@@ -1,0 +1,1 @@
+First version of the dependency table, corrected after criticism (`C/ON-P.md`, section 4). `graph-1-failed.txt`: Lean stopped at its recursion limit. `graph-2-timeout.txt`: a check of all 4,096 premise sets in Lean was stopped after 90 seconds (88 seconds of processor time). The current `X/Graph.lean` checks the listed sets only; the full enumeration is done in `X/graph.py`.

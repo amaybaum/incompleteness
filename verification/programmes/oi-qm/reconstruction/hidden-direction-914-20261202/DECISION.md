@@ -1,0 +1,39 @@
+# Coupling direction and the role of observer preparation
+
+**Goal link (§A.47).** Under #914, identify which operational results require a causal change in hidden degrees of freedom and which can arise from inaccessible information already present. The proposed autonomous hidden dynamics are a scoped classical comparison. [Main §§1.2–1.4](https://github.com/amaybaum/incompleteness/blob/c79d18f647231bef2490c249f1ca0b2b1affe87c/papers/Main.md#L34-L92) · [Reviewed #1726 synthesis](https://github.com/amaybaum/incompleteness/blob/5ae374b74b874f1a40a8eef067ad875c733a27f4/verification/programmes/oi-qm/reconstruction/organized-preparation-914-20261202/SYNTHESIS.md#L1)
+
+## Separate preservation decision
+
+#1726 is ready for a preservation decision at exact draft head `5ae374b74b874f1a40a8eef067ad875c733a27f4`, reviewed tree `afbe1cdbaf011caec74595a567678c955d8e88a9` and compatible current base `c79d18f647231bef2490c249f1ca0b2b1affe87c`. Required ordinary CI passed. Independent synthesis and custody review checked the dependency trace and confirmed that all six planning files and four accepted results retain their reviewed bytes. The source branch is retained. A normal merge requires a separate owner decision at this head. [Draft #1726](https://github.com/amaybaum/incompleteness/pull/1726) · [CI](https://github.com/amaybaum/incompleteness/actions/runs/46888898199) · [Custody acceptance](https://github.com/amaybaum/incompleteness/pull/1726#issuecomment-7346814507)
+
+## Scientific reassessment
+
+The #1726 apparatus work concerns conditions for coarse readiness, resource supply, return and conditional recording. A tracked outlet or a used apparatus cell may retain a distinction even though the current observer cannot resolve it. Whether such a degree belongs to the physically hidden sector depends on the admissible contacts, control and horizon. The evidence does not identify a physical destination in OI's hidden sector. [Shared-fixture results](https://github.com/amaybaum/incompleteness/blob/5ae374b74b874f1a40a8eef067ad875c733a27f4/verification/programmes/oi-qm/reconstruction/organized-preparation-914-20261202/SYNTHESIS.md#L1)
+
+Main's C4 explicitly permits pre-sampled information to mediate later observations. Updating a posterior on that information can change predictions while the actual hidden trajectory proceeds independently. An existing response table can remain unchanged while separate action or history ledgers receive writes. The audit will test the direction of each connection under the boundary the construction actually uses. Equality of hidden marginals is compatible with a causal permutation of hidden states, so the proposed witness will compare pointwise outputs with the non-intervened state held fixed. [C1–C4 and the conditional law](https://github.com/amaybaum/incompleteness/blob/c79d18f647231bef2490c249f1ca0b2b1affe87c/papers/Main.md#L72-L92) · [Main response-table construction](https://github.com/amaybaum/incompleteness/blob/c79d18f647231bef2490c249f1ca0b2b1affe87c/papers/Main.md#L492-L536)
+
+For a reversible factorized map \(F(v,h)=(f_h(v),g(h))\), the starting obstruction concerns an exact reset of two complete visible inputs at the same hidden state. Coarse ready outputs, retention in accessible apparatus, preparation correlations and agreement after averaging are different tests. The finite complete visible carrier in Lane 2 is a local model assumption beyond finite recorded resolution. The four plans leave the cardinality of the whole substratum open.
+
+## Bounded decisions for the next paper phase
+
+| Lane | Exact proposed disposition | Main discriminator |
+| --- | --- | --- |
+| [1. Coupling audit](01-COUPLING-AUDIT.md) | Highest priority. Perform one audit of the pinned Main, H-OBS, Z/X, purification, shared-fixture and native-measurement docket. | Track directly recorded fields, accessible apparatus microstates, hidden influences without independent control and causal isolation. Record both directions, pre-existing correlations, reproducible hidden preparation and first unknowns separately. |
+| [2. Autonomous hidden dynamics](02-AUTONOMOUS-DYNAMICS.md) | Analyze one reversible product model and one binary readiness and memory control. | Test the fixed-hidden-input obstruction and the role of the full product. Compare a visible swap cell, fresh and retained preloads, an unavailable-read branch and a replacement archive read at one common clock. |
+| [3. Z/X without hidden writing](03-ZX-WITHOUT-HIDDEN-WRITE.md) | Test one autonomous stream and common reversible visible map against the exact four-preparation, two-slot fragment, then run one paper reuse control. | Test parity conditional on the complete actionable prefix and include failures, stops, available side records and the assigned shear comparison. Preserve separate tests of admissible joint extensions and partner-only uniqueness. |
+| [4. Embedded control boundary](04-EMBEDDED-CONTROL-BOUNDARY.md) | Retain a conditional conjecture about joint selector control and stock readiness for separate consideration. | Test the shared contact and its allowed compositions with a matched collar null and one reserve path. Independent contact evidence is needed for a placement-specific conclusion. |
+
+Consider Lanes 1–3 as separate bounded paper authorizations that share the boundary and record definitions. Lane 4 supplies a materially different control question for a separate decision. The proposed finite invariant has a testable role in its contact model. Its independent physical qualification and any placement-specific effect remain open. #1723 stays open and deferred. [H-SR disposition](https://github.com/amaybaum/incompleteness/issues/1723#issuecomment-7345978965)
+
+## Exact independent plan acceptance
+
+| Plan | SHA-256 | Review finding |
+| --- | --- | --- |
+| [1. Coupling audit](01-COUPLING-AUDIT.md) | `89ee90183560e6df54a498f7f8c0a4cebd4570c2f31498dd10a71b811196d0bf` | ACCEPT. The reviewer checked the pinned docket, C1–C4, the response table and its ledgers, and the access and intervention classifications. The same reviewer accepted the narrow correction matching the complete state and controller outside the intervention. |
+| [2. Autonomous dynamics](02-AUTONOMOUS-DYNAMICS.md) | `a48df23040a3930e0905c36226266274bada543031ece20dc91948bf2d6945a4` | ACCEPT. The reviewer checked full product versus prepared support, the fixed-hidden-state obstruction, visible stock and the matched fresh/retained, failure and archive controls. The plan distinguishes the autonomous pushforward from a changed posterior. |
+| [3. Z/X without hidden writing](03-ZX-WITHOUT-HIDDEN-WRITE.md) | `9ec20bac38f60a73afbe2f62b346a814f67348220933a071809296400959a917` | ACCEPT. The reviewer checked the exact Z/X benchmark and shear, hidden clock, reversible gate, conditioned parity, complete records, one reuse and the separate purification gates. The same reviewer verified the citation corrections and the single common map across labels and policies. |
+| [4. Embedded control boundary](04-EMBEDDED-CONTROL-BOUNDARY.md) | `6a546146b227362fec32e12fe8e29a4ac7c944786ed3a6d61f28049c8121a9b8` | ACCEPT. The reviewer checked the writable selector, full bounded control menu, matched collar null and counted reserve path. A placement-specific claim must have independently sourced contact asymmetry and a successful matched comparison. |
+
+## Scientific boundaries
+
+The classical substratum remains a working hypothesis. H-OBS and H-SR remain research questions. Conditional conclusions require their stated preparations, common map and complete record boundary. Physical measurement sourcing remains **NOT PASSED**. Purification existence and partner-only uniqueness retain their admission gates and the fixed finite-polytope obstruction retains its scope. QX-4a remains blocked. The plans await execution approval.

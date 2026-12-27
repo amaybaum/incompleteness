@@ -1,3 +1,7 @@
+/* STATUS: historical simulation, kept unchanged; review pending. Its comparison block uses
+ * Pi_s = 0.308 as the limit (SM.md section 6.1: 0.3099) and prints a "required" value taken from a
+ * fit. The output of that block is not evidence for a claim of the papers.
+ */
 /*
  * OI-Induced Gauge Theory: HMC with Dynamical Staggered Fermions
  * ================================================================

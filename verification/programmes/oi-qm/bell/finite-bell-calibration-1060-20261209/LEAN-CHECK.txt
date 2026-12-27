@@ -1,0 +1,12 @@
+'FiniteBellCalibration.nonnegative_on_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.shrunkPairing_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.shrunkPairing_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.tv_of_common_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.behavior_shared_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.centered_pairing_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.exists_quantum_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.productEffect_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.shrunkPairing_maxBody' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.product_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBellCalibration.tableOf_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bell proof CPU user 6.515 sys 1.662 elapsed 5.104

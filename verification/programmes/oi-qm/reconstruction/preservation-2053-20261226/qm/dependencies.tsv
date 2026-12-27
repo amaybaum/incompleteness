@@ -1,0 +1,60 @@
+module	path	direct_imports	project_dependencies_transitive	named_theorems	bundled_structures
+Averages	comparison/Averages.lean	Std		5	0
+Wiring	comparison/Wiring.lean	Averages	Averages	6	0
+PairChecks	comparison/PairChecks.lean	Std		10	0
+Box	comparison/Box.lean	Wiring,PairChecks	Averages,PairChecks,Wiring	5	0
+BoxTest	comparison/BoxTest.lean	Box	Averages,Box,PairChecks,Wiring	3	0
+Distill	prior/Distill.lean	Init		18	0
+Dichotomy	prior/Dichotomy.lean	Init		4	0
+Join	prior/Join.lean	Distill,Dichotomy	Dichotomy,Distill	8	0
+Threshold	prior/Threshold.lean	Join	Dichotomy,Distill,Join	6	0
+Family	prior/Family.lean	Threshold	Dichotomy,Distill,Join,Threshold	5	0
+SplitFilter	prior/SplitFilter.lean	Family	Dichotomy,Distill,Family,Join,Threshold	15	0
+Compare	prior/Compare.lean	SplitFilter	Dichotomy,Distill,Family,Join,SplitFilter,Threshold	8	0
+SplitAxis	prior/SplitAxis.lean	SplitFilter	Dichotomy,Distill,Family,Join,SplitFilter,Threshold	8	0
+Balanced	prior/Balanced.lean	Distill	Distill	1	0
+Quantum	prior/Quantum.lean	Init		9	0
+Wigner	prior/Wigner.lean	Quantum,Family	Dichotomy,Distill,Family,Join,Quantum,Threshold	6	0
+Factor	prior/Factor.lean	Wigner	Dichotomy,Distill,Family,Join,Quantum,Threshold,Wigner	10	0
+Protocol	prior/Protocol.lean	Factor	Dichotomy,Distill,Factor,Family,Join,Quantum,Threshold,Wigner	4	0
+Maximal	prior/Maximal.lean	Wigner	Dichotomy,Distill,Family,Join,Quantum,Threshold,Wigner	2	0
+Tests	prior/Tests.lean	Protocol,Maximal	Dichotomy,Distill,Factor,Family,Join,Maximal,Protocol,Quantum,Threshold,Wigner	4	0
+SplitClass	prior/SplitClass.lean	Compare,SplitAxis,Balanced,Tests	Balanced,Compare,Dichotomy,Distill,Factor,Family,Join,Maximal,Protocol,Quantum,SplitAxis,SplitFilter,Tests,Threshold,Wigner	5	0
+Generated	prior/Generated.lean	SplitClass	Balanced,Compare,Dichotomy,Distill,Factor,Family,Join,Maximal,Protocol,Quantum,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Wigner	10	0
+Reduced	prior/Reduced.lean	Generated	Balanced,Compare,Dichotomy,Distill,Factor,Family,Generated,Join,Maximal,Protocol,Quantum,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Wigner	6	0
+Branches	prior/Branches.lean	Reduced	Balanced,Compare,Dichotomy,Distill,Factor,Family,Generated,Join,Maximal,Protocol,Quantum,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Wigner	19	0
+Records	prior/Records.lean	Branches	Balanced,Branches,Compare,Dichotomy,Distill,Factor,Family,Generated,Join,Maximal,Protocol,Quantum,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Wigner	24	0
+Tree	trit/Tree.lean	Records	Balanced,Branches,Compare,Dichotomy,Distill,Factor,Family,Generated,Join,Maximal,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Wigner	21	0
+Nodes	trit/Nodes.lean	Tree	Balanced,Branches,Compare,Dichotomy,Distill,Factor,Family,Generated,Join,Maximal,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	0	8
+Folds	trit/Folds.lean	Tree	Balanced,Branches,Compare,Dichotomy,Distill,Factor,Family,Generated,Join,Maximal,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	18	0
+Masks	trit/Masks.lean	Folds	Balanced,Branches,Compare,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Maximal,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	14	0
+Local	trit/Local.lean	Folds	Balanced,Branches,Compare,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Maximal,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	10	0
+Circuit	trit/Circuit.lean	Nodes,Masks,Local	Balanced,Branches,Compare,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Local,Masks,Maximal,Nodes,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	9	0
+Compile	trit/Compile.lean	Circuit	Balanced,Branches,Circuit,Compare,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Local,Masks,Maximal,Nodes,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	8	0
+Bridge	trit/Bridge.lean	Compile	Balanced,Branches,Circuit,Compare,Compile,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Local,Masks,Maximal,Nodes,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	13	0
+Mixed	trit/Mixed.lean	Bridge	Balanced,Branches,Bridge,Circuit,Compare,Compile,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Local,Masks,Maximal,Nodes,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	13	0
+FibreTest	comparison/FibreTest.lean	Mixed	Balanced,Branches,Bridge,Circuit,Compare,Compile,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Local,Masks,Maximal,Mixed,Nodes,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	3	0
+RemoteRows	comparison/RemoteRows.lean	Std		3	0
+JointRange	comparison/JointRange.lean	RemoteRows	RemoteRows	6	0
+Gains	comparison/Gains.lean	JointRange	JointRange,RemoteRows	8	0
+Many	comparison/Many.lean	Std		8	0
+Weights	comparison/Weights.lean	Std		12	0
+Extension	extension/Extension.lean	Std		21	0
+Overlap	extension/Overlap.lean	Extension	Extension	17	0
+Restore	extension/Restore.lean	Overlap	Extension,Overlap	25	0
+Coaction	prior/Coaction.lean	Std		8	0
+JointAccess	geometry/JointAccess.lean	Coaction	Coaction	7	0
+AccessControls	geometry/AccessControls.lean	JointAccess	Coaction,JointAccess	4	0
+BinaryRows	geometry/BinaryRows.lean	Std		11	0
+GainBounds	geometry/GainBounds.lean	BinaryRows	BinaryRows	13	0
+MenuBounds	geometry/MenuBounds.lean	GainBounds	BinaryRows,GainBounds	5	0
+GainMenu	geometry/GainMenu.lean	MenuBounds	BinaryRows,GainBounds,MenuBounds	9	0
+JointLaw	geometry/JointLaw.lean	BinaryRows	BinaryRows	8	0
+ExactMenu	geometry/ExactMenu.lean	GainMenu,JointLaw	BinaryRows,GainBounds,GainMenu,JointLaw,MenuBounds	6	0
+Polar	geometry/Polar.lean	JointLaw	BinaryRows,JointLaw	13	0
+PolarControls	geometry/PolarControls.lean	Polar	BinaryRows,JointLaw,Polar	8	0
+ReturnTests	operations/ReturnTests.lean	Std		11	0
+ProbeControl	prior/ProbeControl.lean	Records	Balanced,Branches,Compare,Dichotomy,Distill,Factor,Family,Generated,Join,Maximal,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Wigner	14	0
+Reuse	trit/Reuse.lean	Mixed	Balanced,Branches,Bridge,Circuit,Compare,Compile,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Local,Masks,Maximal,Mixed,Nodes,Protocol,Quantum,Records,Reduced,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	6	0
+Controls	trit/Controls.lean	Reuse,ProbeControl	Balanced,Branches,Bridge,Circuit,Compare,Compile,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Local,Masks,Maximal,Mixed,Nodes,ProbeControl,Protocol,Quantum,Records,Reduced,Reuse,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	5	0
+Stress	trit/Stress.lean	Controls	Balanced,Branches,Bridge,Circuit,Compare,Compile,Controls,Dichotomy,Distill,Factor,Family,Folds,Generated,Join,Local,Masks,Maximal,Mixed,Nodes,ProbeControl,Protocol,Quantum,Records,Reduced,Reuse,SplitAxis,SplitClass,SplitFilter,Tests,Threshold,Tree,Wigner	7	0

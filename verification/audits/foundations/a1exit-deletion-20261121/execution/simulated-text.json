@@ -1,0 +1,27 @@
+{
+ "schema": "a1exit-execution-simulated-text-v1",
+ "commit": "8c7a5baf8e99126207f3a36c4ba5174dc3cbbcdf",
+ "base": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "predicted_tree": "guards_check.py --predict at the plan (record directory copied in, PDFs those of H)",
+ "papers_book_files_compared": 221,
+ "papers_book_files_differing": [
+  "book/The-Incompleteness-of-Observation-FULL.pdf",
+  "papers/Complexity.pdf",
+  "papers/Computation.pdf",
+  "papers/GR.pdf",
+  "papers/Juno.pdf",
+  "papers/Main.pdf",
+  "papers/Methodology.pdf",
+  "papers/SM.pdf",
+  "papers/Structure.pdf",
+  "papers/Substratum.pdf"
+ ],
+ "papers_book_differing_are_exactly_the_ten_ledgered_pdfs": true,
+ "ledgered_files_compared": 49,
+ "ledgered_files_differing_from_predicted": [],
+ "simulated_files_compared": 49,
+ "simulated_files_differing": [
+  "verification/coverage/LEDGER.json"
+ ],
+ "simulated_files_differing_note": "verification/coverage/LEDGER.json differs from the in-memory application of the edits in exactly the fingerprint fields of the seven entries of PREREG \u00a732.4 (MAIN:L-3, STRUCTURE:P-9.5, SUBSTRATUM:C-effective-finiteness-gauge-class-transfer, SUBSTRATUM:T-23, SM:L-1c-canonical-projection-resummed-kernel, SM:P-4b-symmetric-point-custodial-scalarity-component, SM:T-19), which the execution re-affirms; it equals the predicted tree"
+}

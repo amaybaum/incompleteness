@@ -1,0 +1,19 @@
+AxisChamber.lean:153:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'AxCh.step_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.step_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.wos_chamber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.wos_axis_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.wos_axis_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.F25_chamber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.extremum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.axis_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.axis_cov' depends on axioms: [Quot.sound]
+'AxCh.grad_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.traj_cone' depends on axioms: [propext, Quot.sound]
+'AxCh.U_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.D_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.duhamel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.duhamel_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxCh.duhamel_grad' depends on axioms: [propext, Classical.choice, Quot.sound]

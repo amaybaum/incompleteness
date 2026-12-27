@@ -1,0 +1,1 @@
+{"conclusion":"success","created_at":"2026-11-29T20:02:56Z","event":"workflow_dispatch","head_branch":"trial/a1exit-T0dprime-diag-f0fc684e","head_sha":"fdff4cdb55ca799c3f143a96ff6e587424d1843c","id":46304263332,"name":"verify","path":".github/workflows/verify.yml","run_attempt":1,"run_started_at":"2026-11-29T20:02:56Z","status":"completed","updated_at":"2026-11-29T20:40:28Z"}

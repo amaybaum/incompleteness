@@ -1,0 +1,3 @@
+- The selected rule acts on pairs (x(t − 1), x(t)) over (ℤ/q)²; it is a bijective cellular
+  automaton that commutes with lattice translations, exactly for the selected update (R1-INF §2;
+  `papers/SM.md`:332). Ledger (xi) clause 1 (`papers/Main.md`:750) says "up to gauge".

@@ -1,0 +1,19 @@
+{
+ "C0": true,
+ "C1": true,
+ "C2": true,
+ "C2_detail": {
+  "missing": [],
+  "violations": {}
+ },
+ "C3": true,
+ "C3_detail": {
+  "mutant_C1": false,
+  "mutant_C2": false,
+  "mutant_violations": {
+   "affine_cond_count": "propext, sorryAx, Classical.choice, Quot.sound",
+   "translation_count": "propext, sorryAx, Classical.choice, Quot.sound"
+  }
+ },
+ "lines": 508
+}

@@ -1,0 +1,4 @@
+'recurring_obeys' depends on axioms: [propext, Quot.sound]
+'odd_nonneg' depends on axioms: [propext, Quot.sound]
+'steady_flow' depends on axioms: [propext, Quot.sound]
+[exit 0, 0.49 CPU s; B lean used 0.49 of 25]

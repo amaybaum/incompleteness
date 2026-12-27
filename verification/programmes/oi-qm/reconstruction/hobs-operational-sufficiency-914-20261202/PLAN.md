@@ -1,0 +1,100 @@
+# H-OBS — Operational predictive sufficiency and physical information
+
+Accountable Issue #914. Drafting base `d353d5e25b9051a453104a38de7927a50ed0d779`. This record carries three authorized bounded paper investigations. Predictive sufficiency has first priority. Each report receives one independent non-author review, followed by the cross-lane synthesis. H-OBS remains a research question. Physical measurement sourcing remains **NOT PASSED**. OBS-EMPIRICAL is closed as **INCONCLUSIVE**, and QX-4a is blocked. [Owner scope](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7338865093) · [Exact plan acceptance](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7337555810) · [Prior evidence landing](https://github.com/amaybaum/incompleteness/commit/d353d5e25b9051a453104a38de7927a50ed0d779)
+
+## Exact accepted plans
+
+| Plan | SHA-256 including terminal newline |
+| --- | --- |
+| `1-PREDICTIVE-PLAN.md` | `68e527df2f174c2ce72f316e522af697ca99b93ed90b1c6601f7ad7ddbfd6672` |
+| `2-NATIVE-PLAN.md` | `e5756446b521be299835f7e6b9e0aa607809334f03b45fe2a8516ab1431f24ad` |
+| `3-BOUNDARY-PLAN.md` | `95661a061705d8c5770b41a6e786e0028a0e7d5e8f00eb4b9beb6dbe6b26b677` |
+
+These sections preserve the wording at independent plan acceptance. The later owner decision supplies execution authority.
+
+---
+
+# Operational state and predictive sufficiency
+
+**Goal link (§A.47).** Advance OI–QM reconstruction under #914 by determining which distinctions at a common observation cut are necessary to predict the later complete record. The proposed finite-model theorem would give a bound on how long an admitted protocol needs to distinguish two preparations. This is a paper plan awaiting independent review and separate owner execution approval. [Accountable Issue](https://github.com/amaybaum/incompleteness/issues/914) · [Prior synthesis](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/SYNTHESIS.md#L21-L37)
+
+## Model class and matched protocol
+
+Fix a finite complete classical state set \(X\) of size \(n\), a finite common request menu \(A\), a finite record alphabet \(O\) and a maximum of \(H\geq 1\) request slots from the observation cut. A request specifies one operation or one fixed schedule with declared time, contact and storage costs. Admit only menus and budgets under which every word through \(H\) slots can be requested in either arm, with each request's costs and timing matched between arms. A readiness failure or an unavailable response counts as an outcome only when the request and its failure record are meaningful in the declared interface. For a terminated attempt, absorb the halted state with a fixed terminal record label in every remaining slot. This padding represents no further physical action. The model class makes finite closure and request availability explicit hypotheses. OI's finite visible capacity alone supplies a finite display. [Observer definition and joint preparation](https://github.com/amaybaum/incompleteness/blob/45b70c775d2015ac5a77ccdf3bd9a88879a2e86a/papers/Main.md#L42-L54)
+
+For each \(a\in A,o\in O\), use a nonnegative matrix \(M_{a,o}\) with entry \(\Pr(x',o\mid x,a)\), with \(\sum_o M_{a,o}\) row stochastic. Use the same matrices in both arms. The joint state includes the clock phase, retained correlations, reference and control registers and any other variables needed to close this law across slots. The record includes accessible timing, readiness, partial reads, failures and returning side records. At the cut, two row laws \(\mu,\nu\) represent admitted prepared ensembles or laws conditional on the previously recorded history. Keep the environment, apparatus and request policy fixed except for the declared preparation difference. A continuation policy can stop or select its next request using the new record and common randomization independent of the hidden state and arm conditional on that record. Earlier accessible records may enter as common initial information or through admitted reads. Compare the same continuation policy with the same initial policy inputs.
+
+## One finite characterization
+
+For the stated model and budget, attempt to prove that two cut laws have equal complete transcript distributions under every admitted continuation policy exactly when they agree on a finite basis of continuation tests. Start from \(V_0=\operatorname{span}\{\mathbf 1\}\) in \(\mathbb R^n\) and consider
+\[
+V_{k+1}=\operatorname{span}\bigl(V_k\cup\{M_{a,o}v:a\in A,\ o\in O,\ v\in V_k\}\bigr).
+\]
+Test whether agreement of \(\mu,\nu\) on \(V_{\min(H,n-1)}\) suffices and whether inequivalence gives a fixed request string and one differing record string of length at most \(\min(H,n-1)\). The proof must connect fixed transcript probabilities to the span, justify the first stable stage, and cover outcome-dependent requests and stopping, including failure records. For an invariant continuation span, test whether conditioning on a positive-probability outcome yields a closed update in basis coordinates. At a finite-horizon cut use the remaining-budget span, and leave zero-probability branches unconditioned.
+
+Apply the criterion to one proposed summary at a time. A visible configuration law or a retained-history statistic is sufficient for its declared comparison class exactly when each pair of cut laws with that same summary has equal continuation-test values. A counterexample names the equal summary, the admitted request string and the complete record event with unequal probabilities. This yields a prospective check against a short continuation chosen under independently qualified preparations and operations. Equalities in an ideal kernel model alone qualify only that model.
+
+## Required controls
+
+- **OBS-ACCESS:** Preserve the matched XOR preparations and single selected read age. At age one the early signal–reference pair has the same law in both source arms. For the matched late-only schedule, the retained kicks give full source contrast and the fresh kicks give zero. Test the proposed early-pair summary against this conditional control at the specified cut, keeping the kick correlation in the complete law. Use the distinct age schedules as reviewed. A sequential early-plus-late contact would require its own budget and disturbance qualification. [Matched XOR control and physical boundary](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/2-ACCESS.md#L46-L71)
+- **OBS-RESOURCE:** Use the two lawful ring states with equal current slices and differing previous-slice bit. The reviewed next-tick difference tests the visible-state summary on this microscopic class conditional on a distinguishing read. Application to the scheduled selector task also requires the two histories under its common ready law and legal inputs. Preserve that first stop and the separate status of the two-class capacity. [Previous-slice control and physical stop](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/3-RESOURCE.md#L20-L41)
+
+## Decision and stop
+
+Deliver one paper theorem with both controls in their reviewed scopes, or the first counterexample or unresolved premise. Stop physical interpretation at the first unqualified preparation, record boundary or request. Predictive distinctions beyond the displayed configuration can arise in classical hidden-state dynamics and in classical stochastic descriptions of prepared laws. Distinguishing a quantum operational description requires a qualified joint observation law that an explicitly stated classical comparison class excludes. One example would test a screened local class through separated native settings with a common screened preparation and a predetermined outcome rule for every attempt, including failures. That comparison requires a sourced instrument and separate authority. [Screened local comparator](https://github.com/amaybaum/incompleteness/blob/45b70c775d2015ac5a77ccdf3bd9a88879a2e86a/papers/Main.md#L374-L391)
+
+H-OBS remains a research question. Physical measurement sourcing remains **NOT PASSED**. OBS-EMPIRICAL is closed as **INCONCLUSIVE**, and QX-4a remains blocked.
+
+---
+
+# OBS-NATIVE — Can a readable receiver boundary permit delayed first access?
+
+**Goal link (§A.47).** For OI–QM reconstruction under #914, determine whether a native handoff can keep a source distinction unavailable to the consumer until the held value is used. This serves O-ACC/O-REC and the preparation-and-measurement obligation O-INS. This is a bounded paper plan for independent review and a separate execution decision. [Accountable Issue](https://github.com/amaybaum/incompleteness/issues/914)
+
+The compact ring gives one common background with matched listed site histories and a local held-value handoff. A separately readable early controller choice defeats matching for every fixed background in that tested geometry. Actual replay exclusion remains **INCONCLUSIVE** at the unqualified read. The successor tests a class of store-and-forward handoffs, motivated by architectures that expose a receiver-state diagnostic before delivery. An influence on the receiver, selection of a route, access to its record and actual consumer replay each require their own evidence. [Exact ring finding and physical stop](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/1-NATIVE.md#L73-L97)
+
+## Fixed comparison
+
+Use a finite-record protocol with one native evolution and a fixed schedule for acquisition, hold and first use. Compare the four source and mask preparations \((b,m)\in\{0,1\}^2\) under a common ready law, clock, read menu, deadline and resource budget. The acceptance target is matched complete pre-use consumer histories in all four arms and a source contrast in the intended use output at \(m=0\), suppressed at \(m=1\). The proposed attribution still requires tracing acquisition, retention and the route from the held value into use, including any bypass. Score every intended attempt. Include accessible side records, timing, partial and failed attempts in the early history \(H\) and subsequent consumer record \(Y\) at their respective times. A contrast carried by failures alone supplies no use witness. [Predecessor comparison and ordered gates](https://github.com/amaybaum/incompleteness/blob/3dd5ebf2a2f23a61a230e410fd737b02b9defd60/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/PLAN.md#L17-L45)
+
+At the end of the hold and before first use, specify a finite joint receiver boundary \(C\) from the proposed handoff. Test two qualifications independently of the late discrimination result.
+
+1. **Early recovery.** A common decoder \(D(\widehat C\mid H)\) recovers \(C\) with \(\Pr(\widehat C\ne C)\leq\delta_{bm}\) in each arm. Its randomization must implement that conditional law using only the early record and qualified resources. Qualify the diagnostic, its record, its pre-use availability to the consumer and any reference it needs in the same budget. A read performed during separate calibration can estimate error if it qualifies the actual schedule, including disturbance. The tested protocol uses its declared read menu.
+2. **Post-cut screening.** A single conditional law \(K(Y\mid H,C)\) predicts the later record in all arms. Use \(\epsilon_{bm}\) as an independently established upper bound on the total variation distance between that arm's complete joint law of \((H,C,Y)\) and the prediction that keeps its \((H,C)\) law and applies \(K\). Qualify the native paths and the conditional joint law of the remaining feeds, references, previous slices and retained copies that can affect \(Y\). Matching single-record marginals or drawing a separator in the update graph leaves conditional correlations to check. [Retained-reference control](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/2-ACCESS.md#L46-L71) · [Joint feed screening](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/3-RESOURCE.md#L28-L41)
+
+## Paper test and stop
+
+For arms \(a=(b,m)\) and \(a'\), test the bound
+
+\[
+\operatorname{TV}(Y_a,Y_{a'})
+\leq \operatorname{TV}(H_a,H_{a'})+\delta_a+\delta_{a'}+\epsilon_a+\epsilon_{a'},
+\]
+
+where subscripts index the respective laws. Reconstruct the joint receiver boundary from each early history, apply the common post-cut law and compare complete record laws. Exact matched histories and exact recovery and screening would rule out delayed first access within this class. With error, compare the declared active-arm contrast to the independently qualified ceiling. An excess challenges the conjunction of recovery, screening and boundary qualifications.
+
+Use one classical-memory control. On the fixed schedule, toggle the blank held bit by \(b(1-m)\), copy it into an admitted blank early register by XOR, then copy it into a blank use register after the hold. Both copies leave the held value in place. Apply the complete-history test to the admitted earlier copy, which defeats replay exclusion. The later use still reads the held bit. Reuse the reviewed retained XOR kick as the adverse check on screening by pooled calibration. Its late recovery tests conditional screening of a hidden feed. [Classical and replay controls](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/1-NATIVE.md#L95-L97) · [Reversible-kick result](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/2-ACCESS.md#L46-L65)
+
+After approval, stop after one paper implication and its two controls, or at a counterexample satisfying the stated premises. Physical admission stops first at sourcing the matched ready preparations and native schedule, then at the first unqualified diagnostic, boundary or feed. An open admission gate leaves the result conditional and operational attribution **INCONCLUSIVE**. H-OBS remains a research question, physical measurement sourcing is **NOT PASSED**, OBS-EMPIRICAL is closed as **INCONCLUSIVE**, and QX-4a remains blocked.
+
+---
+
+# Physical limits of operational information
+
+**Goal link (§A.47).** For OI–QM reconstruction under #914, determine whether native causal reach and independently screened joint preparations justify a bound on the information carried across one observer boundary. [Accountable issue](https://github.com/amaybaum/incompleteness/issues/914)
+
+**Readiness.** Planning only. A paper execution decision follows independent review of this exact plan. H-OBS remains a research question. Physical measurement sourcing remains **NOT PASSED**. OBS-EMPIRICAL is closed as **INCONCLUSIVE** and QX-4a remains blocked.
+
+## One cut and two read ages
+
+Use the binary second-order ring update from OBS-RESOURCE with \(L=13\) and receiver site 0. At tick two fix \(v_1(2)=1\), let \(u_1(2)=r\) and \(v_0(2)=p\), and set all other ring fields to zero. This is a declared mathematical preparation. The current receiver display \(u_0(2)\) is fixed. The proposed boundary \(B=(r,p)\) keeps a neighboring reference and a previous-slice field. The fixed previous-slice bit at site 1 sets the background of the second update. Compare two schedules using separate attempts, each with one one-bit contact at site 0, a common ready state and a common deadline after tick four. One schedule calls for a read of \(u_0(3)\) and the other of \(u_0(4)\). Hold the plant update fixed and account for disturbance as part of qualifying the read schedules. [Native rule and causal support](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/3-RESOURCE.md#L11-L26)
+
+## Joint preparation control
+
+Draw a fair arm label \(b\) and a fair \(r\) independent of \(b\). In the fresh preparation let \(p\) be an independent fair bit. In the retained preparation set \(p=r\oplus b\). Use the same preparation law at either read age within each context. The ring, guard, output alphabet, contact budget and deadline are common. The two preparations match the separate marginals of \(r\) and \(p\) in every arm. Use the accepted fresh-versus-retained XOR comparison as the control rationale and test whether the two operands' joint law changes the future record contrast under the native update. Keep the model and its physical qualification separate from the earlier XOR apparatus and late-selector task. [Reference control and physical gate](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/2-ACCESS.md#L46-L73)
+
+## Decision test and stop
+
+1. Follow the field-specific read sets back from both endpoints to tick two, including previous slices and guarded operands. Check whether the declared plant responses factor through \(B\) on the prepared support. Count the reachable joint values of \(B\) across the compared preparations and the distinct deterministic response pairs for the two schedules. Each response pair specifies the answers to the two alternative reads. A lower bound from those pairs concerns the specified microscopic preparations. Carry it to operational response classes only with independently qualified access to those preparations and both uses of the port. A binary output at one age gives the alphabet for that read alone.
+2. For each schedule, test whether the complete record law conditional on \(B\) is common across arms and preparation contexts on overlapping occupied cases. The plant calculation addresses causal support. The physical check must include the joint law of clocks, returning reference or control feeds, earlier exports, side records, and ready, partial and failed reads. Keep every intended attempt. Qualify each omitted field by its physical exclusion or conditional screening. An additional unscreened dependency defeats this candidate boundary. Per-feed marginal matching leaves open the conditional joint law. [OI visible capacity and coupled preparations](https://github.com/amaybaum/incompleteness/blob/45b70c775d2015ac5a77ccdf3bd9a88879a2e86a/papers/Main.md#L40-L54) · [Causal reach and statistical screening](https://github.com/amaybaum/incompleteness/blob/45b70c775d2015ac5a77ccdf3bd9a88879a2e86a/papers/Main.md#L366-L383)
+3. Record one finite-horizon count if both checks hold in the specified class. A different future response for matched proposed boundary values rejects that boundary. If the plant gives a count and the complete physical record remains unqualified, preserve the model count and stop at the first unmet condition. Physical sourcing starts with reachable matched preparations, independently fixed read choices and an available native contact. If screening needs a further physical premise, specify the missing property and its evidence obligation under §A.29. The count applies only to the two read ages and declared preparation support. The late-selector ceiling requires its own complete cut and screened feeds. [Scope of the earlier ceiling](https://github.com/amaybaum/incompleteness/blob/81c97febd6cff6045f4ac946123821da3b5008bf/verification/programmes/oi-qm/reconstruction/hobs-causal-reference-resource-914-20261202/3-RESOURCE.md#L28-L41)

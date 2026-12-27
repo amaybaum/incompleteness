@@ -1,0 +1,66 @@
+# main scan
+d=1 L=3 ord=6 regions=4 prep=0
+d=1 L=4 ord=4 regions=7 prep=0
+d=1 L=5 ord=10 regions=12 prep=0
+d=1 L=6 ord=6 regions=18 prep=0
+d=1 L=7 ord=14 regions=25 prep=0
+d=1 L=8 ord=8 regions=33 prep=0
+d=1 L=9 ord=18 regions=42 prep=0
+d=1 L=10 ord=10 regions=52 prep=0
+d=1 L=11 ord=22 regions=63 prep=0
+d=1 L=12 ord=12 regions=75 prep=0
+d=1 L=13 ord=26 regions=88 prep=0
+d=1 L=14 ord=14 regions=102 prep=0
+d=1 L=15 ord=30 regions=117 prep=0
+d=1 L=16 ord=16 regions=133 prep=0
+d=2 L=3 ord=6 regions=3 prep=0
+d=2 L=4 ord=4 regions=3 prep=0
+d=2 L=5 ord=30 regions=3 prep=0
+d=2 L=6 ord=12 regions=3 prep=0
+# summary {'PREP': 0, 'NOPREP': 783, 'UNDECIDED': 0}
+# C1 R = all sites
+C1 d=1 L=3 ord=6 pass=True
+C1 d=1 L=4 ord=4 pass=True
+C1 d=1 L=5 ord=10 pass=True
+C1 d=1 L=6 ord=6 pass=True
+C1 d=1 L=7 ord=14 pass=True
+C1 d=1 L=8 ord=8 pass=True
+C1 d=1 L=9 ord=18 pass=True
+C1 d=1 L=10 ord=10 pass=True
+C1 d=1 L=11 ord=22 pass=True
+C1 d=1 L=12 ord=12 pass=True
+C1 d=1 L=13 ord=26 pass=True
+C1 d=1 L=14 ord=14 pass=True
+C1 d=1 L=15 ord=30 pass=True
+C1 d=1 L=16 ord=16 pass=True
+C1 d=2 L=3 ord=6 pass=True
+C1 d=2 L=4 ord=4 pass=True
+C1 d=2 L=5 ord=30 pass=True
+C1 d=2 L=6 ord=12 pass=True
+# C2 F = 0
+C2 d=1 L=3 ord=2 pass=True
+C2 d=1 L=4 ord=2 pass=True
+C2 d=1 L=5 ord=2 pass=True
+C2 d=1 L=6 ord=2 pass=True
+C2 d=1 L=7 ord=2 pass=True
+C2 d=1 L=8 ord=2 pass=True
+C2 d=1 L=9 ord=2 pass=True
+C2 d=1 L=10 ord=2 pass=True
+C2 d=1 L=11 ord=2 pass=True
+C2 d=1 L=12 ord=2 pass=True
+C2 d=1 L=13 ord=2 pass=True
+C2 d=1 L=14 ord=2 pass=True
+C2 d=1 L=15 ord=2 pass=True
+C2 d=1 L=16 ord=2 pass=True
+C2 d=2 L=3 ord=2 pass=True
+C2 d=2 L=4 ord=2 pass=True
+C2 d=2 L=5 ord=2 pass=True
+C2 d=2 L=6 ord=2 pass=True
+# C3 brute force, d = 1, L = 3..6
+C3 L=3 T=12 pass=True
+C3 L=4 T=8 pass=True
+C3 L=5 T=20 pass=True
+C3 L=6 T=12 pass=True
+# C4 cyclic shift
+C4 ord=5 B1zero=True pass=True
+# controls {'C1': True, 'C2': True, 'C3': True, 'C4': True}

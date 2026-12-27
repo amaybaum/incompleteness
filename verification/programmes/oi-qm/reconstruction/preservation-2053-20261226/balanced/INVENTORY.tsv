@@ -1,0 +1,472 @@
+status	source	kind	name	axioms	imports
+new	trit/Arrays.lean	def	Arrays.acc	propext	Decision
+new	trit/Arrays.lean	theorem	Arrays.zeroS	propext	Decision
+new	trit/Arrays.lean	theorem	Arrays.addS	propext, Classical.choice, Quot.sound	Decision
+new	trit/Arrays.lean	theorem	Arrays.scaleS	propext, Classical.choice, Quot.sound	Decision
+new	trit/Arrays.lean	theorem	Arrays.interchange	propext, Classical.choice, Quot.sound	Decision
+new	trit/Arrays.lean	theorem	Arrays.dots	propext	Decision
+new	trit/Arrays.lean	def	Arrays.tr	none	Decision
+new	trit/Arrays.lean	theorem	Arrays.adj	propext, Classical.choice, Quot.sound	Decision
+new	trit/Arrays.lean	theorem	Arrays.back	propext, Classical.choice, Quot.sound	Decision
+new	trit/Arrays.lean	theorem	Arrays.flip	propext, Classical.choice, Quot.sound	Decision
+new	trit/Arrays.lean	def	Arrays.asSplit	propext, Classical.choice, Quot.sound	Decision
+new	trit/Arrays.lean	def	Arrays.raw	propext	Decision
+new	trit/Arrays.lean	theorem	Arrays.raw_iff	propext, Classical.choice, Quot.sound	Decision
+new	trit/Arrays.lean	theorem	Arrays.complete	propext, Classical.choice, Quot.sound	Decision
+inherited	priors/Averages.lean	theorem	Forecast.Avg.sub	propext, Classical.choice, Quot.sound	-
+inherited	priors/Averages.lean	theorem	Forecast.Avg.mix	propext, Classical.choice, Quot.sound	-
+inherited	priors/Averages.lean	theorem	Forecast.convex	propext, Classical.choice, Quot.sound	-
+inherited	priors/Averages.lean	theorem	Forecast.exchange	propext, Quot.sound	-
+inherited	priors/Averages.lean	theorem	Forecast.sandwich	propext, Classical.choice, Quot.sound	-
+inherited	priors/Balanced.lean	theorem	Balanced.bound	propext, Classical.choice, Quot.sound	Distill
+inherited	priors/Branches.lean	theorem	Branches.trace_inputs	propext, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.record_inputs	propext, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.gate_add	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.gate_scale	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.gate_comm	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.chain_one	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.chain_next	none	Reduced
+inherited	priors/Branches.lean	theorem	Branches.split_filter	propext	Reduced
+inherited	priors/Branches.lean	theorem	Branches.split_cycle	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.gate_cone	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.roll_cone	propext	Reduced
+inherited	priors/Branches.lean	theorem	Branches.chain_cone	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.expand_grid	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.close_cone	propext, Classical.choice	Reduced
+inherited	priors/Branches.lean	theorem	Branches.close_y	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.expand	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.nonneg	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.extract	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Branches.lean	theorem	Branches.reduced	propext, Classical.choice, Quot.sound	Reduced
+inherited	priors/Bridge.lean	theorem	T9Bridge.plan_min	propext, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.finish_min	propext, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.read_plan	propext, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.read_finish	propext, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.write_plan	propext	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.write_finish	propext	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.tree_global	propext, Classical.choice, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.raw_global	propext, Classical.choice, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.compiled	propext, Classical.choice, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.no_unary	propext, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.pure_iff	propext, Classical.choice, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.expansion	propext, Classical.choice, Quot.sound	Compile
+inherited	priors/Bridge.lean	theorem	T9Bridge.extract	propext, Classical.choice, Quot.sound	Compile
+inherited	priors/Circuit.lean	theorem	T9Circuit.Realizes.weighted	propext, Classical.choice, Quot.sound	Nodes,Masks,Local
+inherited	priors/Circuit.lean	theorem	T9Circuit.Realizes.cell	propext, Classical.choice, Quot.sound	Nodes,Masks,Local
+inherited	priors/Circuit.lean	theorem	T9Circuit.cost_seal	propext, Classical.choice, Quot.sound	Nodes,Masks,Local
+inherited	priors/Circuit.lean	theorem	T9Circuit.keep_three	none	Nodes,Masks,Local
+inherited	priors/Circuit.lean	theorem	T9Circuit.run_merge	propext, Classical.choice, Quot.sound	Nodes,Masks,Local
+inherited	priors/Circuit.lean	theorem	T9Circuit.combine	propext, Classical.choice, Quot.sound	Nodes,Masks,Local
+inherited	priors/Circuit.lean	theorem	T9Circuit.atom_ok	propext, Classical.choice, Quot.sound	Nodes,Masks,Local
+inherited	priors/Circuit.lean	theorem	T9Circuit.double_ok	propext, Classical.choice, Quot.sound	Nodes,Masks,Local
+inherited	priors/Circuit.lean	theorem	T9Circuit.triple_ok	propext, Classical.choice, Quot.sound	Nodes,Masks,Local
+new	trit/Close.lean	def	Assembly.effects	propext	ProductState,Promote
+new	trit/Close.lean	def	Assembly.states	propext	ProductState,Promote
+new	trit/Close.lean	def	Assembly.pass	propext, Classical.choice, Quot.sound	ProductState,Promote
+new	trit/Close.lean	def	Assembly.allPass	propext	ProductState,Promote
+new	trit/Close.lean	theorem	Assembly.lift	propext, Classical.choice, Quot.sound	ProductState,Promote
+new	trit/Close.lean	theorem	Assembly.restrict	propext, Classical.choice, Quot.sound	ProductState,Promote
+new	trit/Close.lean	theorem	Assembly.totalOrd	propext, Classical.choice, Quot.sound	ProductState,Promote
+new	trit/Close.lean	theorem	Assembly.ordinary	propext, Classical.choice, Quot.sound	ProductState,Promote
+new	trit/Close.lean	theorem	Assembly.quantum	propext, Classical.choice, Quot.sound	ProductState,Promote
+new	trit/Close.lean	theorem	Assembly.split_class	propext, Classical.choice, Quot.sound	ProductState,Promote
+new	trit/Close.lean	theorem	Assembly.polyEq	propext, Classical.choice, Quot.sound	ProductState,Promote
+inherited	priors/Compare.lean	theorem	SplitCompare.literal	propext	SplitFilter
+inherited	priors/Compare.lean	theorem	SplitCompare.pair_central	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/Compare.lean	theorem	SplitCompare.triple_central	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/Compare.lean	theorem	SplitCompare.preserves	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/Compare.lean	theorem	SplitCompare.rowbound	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/Compare.lean	theorem	SplitCompare.score	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/Compare.lean	theorem	SplitCompare.impossible	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/Compare.lean	theorem	SplitCompare.cap_nonlin	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/Compile.lean	theorem	T9Compile.joined	propext, Classical.choice, Quot.sound	Circuit
+inherited	priors/Compile.lean	theorem	T9Compile.Plan.correct	propext, Classical.choice, Quot.sound	Circuit
+inherited	priors/Compile.lean	theorem	T9Compile.Plan.global	propext, Classical.choice, Quot.sound	Circuit
+inherited	priors/Compile.lean	theorem	T9Compile.read_x	propext, Classical.choice, Quot.sound	Circuit
+inherited	priors/Compile.lean	theorem	T9Compile.read_y	propext, Classical.choice, Quot.sound	Circuit
+inherited	priors/Compile.lean	theorem	T9Compile.compare	propext, Classical.choice, Quot.sound	Circuit
+inherited	priors/Compile.lean	theorem	T9Compile.Finish.correct	propext, Classical.choice, Quot.sound	Circuit
+inherited	priors/Compile.lean	theorem	T9Compile.Finish.global	propext, Classical.choice, Quot.sound	Circuit
+new	effect/Contraction.lean	structure	Contraction.Good	none	Interface
+new	effect/Contraction.lean	def	Contraction.pullback	none	Interface
+new	effect/Contraction.lean	theorem	Contraction.pullback_good	none	Interface
+new	effect/Contraction.lean	theorem	Contraction.Good.comp	none	Interface
+new	effect/Contraction.lean	theorem	Contraction.Good.sum	propext, Classical.choice, Quot.sound	Interface
+new	effect/Contraction.lean	def	Contraction.realMul	none	Interface
+new	effect/Contraction.lean	theorem	Contraction.sReal	propext, Classical.choice, Quot.sound	Interface
+new	effect/Contraction.lean	def	Contraction.term	none	Interface
+new	effect/Contraction.lean	def	Contraction.contract	none	Interface
+new	effect/Contraction.lean	def	Contraction.value	none	Interface
+new	effect/Contraction.lean	theorem	Contraction.contract_good	propext, Classical.choice, Quot.sound	Interface
+new	effect/Contraction.lean	theorem	Contraction.contract_tens	propext, Classical.choice, Quot.sound	Interface
+new	effect/Contraction.lean	theorem	Contraction.assoc	propext, Classical.choice, Quot.sound	Interface
+new	trit/Decision.lean	theorem	Classification.classify	propext, Classical.choice, Quot.sound	Close,Measure
+new	trit/Decision.lean	theorem	Classification.operational	propext, Classical.choice, Quot.sound	Close,Measure
+new	trit/Decision.lean	theorem	Classification.gram_eq	propext, Classical.choice, Quot.sound	Close,Measure
+new	trit/Decision.lean	theorem	Classification.maximal_families	propext, Classical.choice, Quot.sound	Close,Measure
+new	trit/Decision.lean	theorem	Classification.overlap	propext, Classical.choice, Quot.sound	Close,Measure
+inherited	priors/Dichotomy.lean	theorem	Trit.growth	propext, Classical.choice, Quot.sound	-
+inherited	priors/Dichotomy.lean	theorem	Trit.bound	propext, Classical.choice, Quot.sound	-
+inherited	priors/Dichotomy.lean	theorem	Trit.spectral	propext, Classical.choice, Quot.sound	-
+inherited	priors/Dichotomy.lean	theorem	Trit.dichotomy	propext, Classical.choice, Quot.sound	-
+new	lean/Dilute.lean	def	Batch.tagSum	none	Fluctuation
+new	lean/Dilute.lean	theorem	Batch.hidden	propext, Classical.choice, Quot.sound	Fluctuation
+new	lean/Dilute.lean	theorem	Batch.second	propext, Classical.choice, Quot.sound	Fluctuation
+new	lean/Dilute.lean	theorem	Batch.calibrated	propext, Classical.choice, Quot.sound	Fluctuation
+inherited	priors/Distill.lean	theorem	Distill.positive	none	-
+inherited	priors/Distill.lean	theorem	Distill.nonneg	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.mono	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.powers	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.cancel	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.chooseN	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.cross	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.chooseM	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.estimate	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.mass_pow	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.join_ok	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.row_ok	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.symmetry	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.walls	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.columns	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.distill	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.seed	propext, Classical.choice, Quot.sound	-
+inherited	priors/Distill.lean	theorem	Distill.support	propext, Classical.choice, Quot.sound	-
+new	lean/Endpoint.lean	theorem	Endpoint.tangent	propext, Classical.choice, Quot.sound	Five
+new	lean/Endpoint.lean	theorem	Endpoint.bound	propext, Classical.choice, Quot.sound	Five
+new	lean/Endpoint.lean	theorem	Endpoint.reject	propext, Classical.choice, Quot.sound	Five
+inherited	priors/Factor.lean	theorem	Factor.tri	propext	Wigner
+inherited	priors/Factor.lean	theorem	Factor.gram_sq	propext	Wigner
+inherited	priors/Factor.lean	theorem	Factor.gram_id	propext, Classical.choice, Quot.sound	Wigner
+inherited	priors/Factor.lean	theorem	Factor.identity	propext, Classical.choice, Quot.sound	Wigner
+inherited	priors/Factor.lean	theorem	Factor.wig_identity	propext, Classical.choice, Quot.sound	Wigner
+inherited	priors/Factor.lean	theorem	Factor.gram_scale	propext, Classical.choice, Quot.sound	Wigner
+inherited	priors/Factor.lean	theorem	Factor.gram_cancel	propext, Classical.choice, Quot.sound	Wigner
+inherited	priors/Factor.lean	theorem	Factor.sq_zero	propext, Classical.choice, Quot.sound	Wigner
+inherited	priors/Factor.lean	theorem	Factor.from_identity	propext, Classical.choice, Quot.sound	Wigner
+inherited	priors/Factor.lean	theorem	Factor.positive	propext, Classical.choice, Quot.sound	Wigner
+inherited	priors/Family.lean	theorem	Family.compare_id	propext, Classical.choice, Quot.sound	Threshold
+inherited	priors/Family.lean	theorem	Family.total_id	propext	Threshold
+inherited	priors/Family.lean	theorem	Family.update	propext, Classical.choice, Quot.sound	Threshold
+inherited	priors/Family.lean	theorem	Family.cap	propext, Classical.choice, Quot.sound	Threshold
+inherited	priors/Family.lean	theorem	Family.classification	propext, Classical.choice, Quot.sound	Threshold
+inherited	priors/FibreTest.lean	theorem	FibreTest.necessary	propext, Classical.choice, Quot.sound	Mixed
+inherited	priors/FibreTest.lean	theorem	FibreTest.witness	propext, Classical.choice, Quot.sound	Mixed
+inherited	priors/FibreTest.lean	theorem	FibreTest.exercised	propext, Classical.choice, Quot.sound	Mixed
+new	lean/Finite.lean	inductive	FiniteLab.Run	none	Averages
+new	lean/Finite.lean	def	FiniteLab.allowed	none	Averages
+new	lean/Finite.lean	def	FiniteLab.hit	none	Averages
+new	lean/Finite.lean	theorem	FiniteLab.power	propext, Classical.choice, Quot.sound	Averages
+new	lean/Finite.lean	theorem	FiniteLab.grow	propext, Classical.choice, Quot.sound	Averages
+new	lean/Finite.lean	theorem	FiniteLab.tail	propext, Classical.choice, Quot.sound	Averages
+new	lean/Five.lean	abbrev	Five.Ix	none	-
+new	lean/Five.lean	def	Five.total	propext	-
+new	lean/Five.lean	def	Five.norm	propext	-
+new	lean/Five.lean	def	Five.W	propext	-
+new	lean/Five.lean	def	Five.score	propext	-
+new	lean/Five.lean	theorem	Five.energy	propext, Classical.choice, Quot.sound	-
+new	lean/Five.lean	theorem	Five.compare	propext, Classical.choice, Quot.sound	-
+new	lean/Five.lean	theorem	Five.aggregate	propext, Classical.choice, Quot.sound	-
+new	lean/Five.lean	theorem	Five.exclude	propext, Classical.choice, Quot.sound	-
+new	lean/Five.lean	def	Five.S	none	-
+new	lean/Five.lean	def	Five.lim	none	-
+new	lean/Five.lean	def	Five.cost	none	-
+new	lean/Five.lean	theorem	Five.localCert	none	-
+new	lean/Five.lean	theorem	Five.signBound	propext, Quot.sound	-
+new	lean/Five.lean	def	Five.coeff	none	-
+new	lean/Five.lean	def	Five.dot	propext	-
+new	lean/Five.lean	theorem	Five.cert	propext	-
+new	lean/Fluctuation.lean	theorem	Batch.column	propext, Classical.choice, Quot.sound	Five,Averages
+new	lean/Fluctuation.lean	theorem	Batch.response	propext, Classical.choice, Quot.sound	Five,Averages
+new	lean/Fluctuation.lean	theorem	Batch.direction	propext, Classical.choice, Quot.sound	Five,Averages
+new	lean/Fluctuation.lean	theorem	Batch.obstruction	propext, Classical.choice, Quot.sound	Five,Averages
+new	lean/Fluctuation.lean	theorem	Batch.half	propext, Classical.choice, Quot.sound	Five,Averages
+inherited	priors/Folds.lean	theorem	T9Fold.sum_pick	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.swap3	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.sum_scale	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.sub_select	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.plus_select	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.terminal	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.sum_scaleR	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.sigma_scale	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.sigma_scaleR	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.sigma_swap	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.across	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.pairSwap	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.sum_if	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.times_if	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.addLeft	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.subLeft	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.subRight	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Folds.lean	theorem	T9Fold.affine	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Generated.lean	theorem	Generated.grammar	propext	SplitClass
+inherited	priors/Generated.lean	theorem	Generated.all_products	propext, Classical.choice, Quot.sound	SplitClass
+inherited	priors/Generated.lean	theorem	Generated.countertest	propext, Classical.choice, Quot.sound	SplitClass
+inherited	priors/Generated.lean	theorem	Generated.mass_nn	propext, Classical.choice, Quot.sound	SplitClass
+inherited	priors/Generated.lean	theorem	Generated.sum_nn	propext, Classical.choice, Quot.sound	SplitClass
+inherited	priors/Generated.lean	theorem	Generated.scale_nn	propext, Classical.choice, Quot.sound	SplitClass
+inherited	priors/Generated.lean	theorem	Generated.blend_nn	propext, Classical.choice, Quot.sound	SplitClass
+inherited	priors/Generated.lean	theorem	Generated.out_nn	propext, Classical.choice, Quot.sound	SplitClass
+inherited	priors/Generated.lean	theorem	Generated.dot_nn	propext, Classical.choice, Quot.sound	SplitClass
+inherited	priors/Generated.lean	theorem	Generated.ordinary_passes	propext, Classical.choice, Quot.sound	SplitClass
+new	trit/Interface.lean	def	Scope.scale	none	FibreTest
+new	trit/Interface.lean	structure	Scope.Lin	none	FibreTest
+new	trit/Interface.lean	def	Scope.phase	propext	FibreTest
+new	trit/Interface.lean	def	Scope.atom	propext	FibreTest
+new	trit/Interface.lean	def	Scope.base	propext	FibreTest
+new	trit/Interface.lean	def	Scope.Roots	none	FibreTest
+new	lean/Isometry.lean	def	Carrier.q	none	-
+new	lean/Isometry.lean	theorem	Carrier.sum_bound	propext, Classical.choice, Quot.sound	-
+new	lean/Isometry.lean	theorem	Carrier.exact_map	propext, Classical.choice, Quot.sound	-
+new	lean/Isometry.lean	structure	Carrier.Frame	none	-
+new	lean/Isometry.lean	theorem	Carrier.rigid	propext, Classical.choice, Quot.sound	-
+inherited	priors/Join.lean	theorem	Join.plus3	propext	Distill,Dichotomy
+inherited	priors/Join.lean	theorem	Join.minus3	propext	Distill,Dichotomy
+inherited	priors/Join.lean	theorem	Join.pair_id	propext, Classical.choice, Quot.sound	Distill,Dichotomy
+inherited	priors/Join.lean	theorem	Join.triple_id	propext, Classical.choice, Quot.sound	Distill,Dichotomy
+inherited	priors/Join.lean	theorem	Join.nn	propext, Classical.choice, Quot.sound	Distill,Dichotomy
+inherited	priors/Join.lean	theorem	Join.nnGrid	propext	Distill,Dichotomy
+inherited	priors/Join.lean	theorem	Join.ready	propext, Classical.choice, Quot.sound	Distill,Dichotomy
+inherited	priors/Join.lean	theorem	Join.prepare	propext, Classical.choice, Quot.sound	Distill,Dichotomy
+new	lean/JointModel.lean	def	Port.s	none	Weights
+new	lean/JointModel.lean	def	Port.z	none	Weights
+new	lean/JointModel.lean	def	Port.x	none	Weights
+new	lean/JointModel.lean	def	Port.y	none	Weights
+new	lean/JointModel.lean	theorem	Port.sphere	propext, Classical.choice, Quot.sound	Weights
+new	lean/JointModel.lean	theorem	Port.phase	propext, Classical.choice, Quot.sound	Weights
+new	lean/JointModel.lean	def	Port.act	none	Weights
+new	lean/JointModel.lean	theorem	Port.mixer	propext, Classical.choice, Quot.sound	Weights
+new	lean/JointModel.lean	theorem	Port.slot	propext, Classical.choice, Quot.sound	Weights
+new	lean/JointModel.lean	theorem	Port.sharedWeights	propext, Classical.choice, Quot.sound	Weights
+new	lean/JointModel.lean	theorem	Port.pair	propext, Classical.choice, Quot.sound	Weights
+inherited	priors/Local.lean	theorem	T9Local.common	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Local.lean	theorem	T9Local.massD	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Local.lean	theorem	T9Local.fixedThird	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Local.lean	theorem	T9Local.massT	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Local.lean	theorem	T9Local.massX	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Local.lean	theorem	T9Local.massY	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Local.lean	theorem	T9Local.massCmp	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Local.lean	theorem	T9Local.pickX	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Local.lean	theorem	T9Local.pickY	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Local.lean	theorem	T9Local.pickXY	propext, Classical.choice, Quot.sound	Folds
+new	lean/Majority.lean	def	Triple.s	none	-
+new	lean/Majority.lean	def	Triple.maj	none	-
+new	lean/Majority.lean	def	Triple.hit	none	-
+new	lean/Majority.lean	theorem	Triple.symmetry	none	-
+new	lean/Majority.lean	theorem	Triple.fair	none	-
+new	lean/Majority.lean	theorem	Triple.probability	none	-
+new	lean/Majority.lean	def	Triple.score	none	-
+new	lean/Majority.lean	theorem	Triple.local_max	none	-
+new	lean/Majority.lean	theorem	Triple.attained	none	-
+inherited	priors/Masks.lean	theorem	T9Mask.Supply.width	propext	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.Supply.label_at	propext, Quot.sound	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.meets_iff	propext	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.disjoint	none	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.keep_and	none	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.keep_move	none	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.keep_x	propext	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.keep_y	propext	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.sumAll_scale	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.Supply.total_sum	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.Supply.total_zero	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.Supply.total_keep	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.Supply.total_one	propext, Quot.sound	Folds
+inherited	priors/Masks.lean	theorem	T9Mask.fibre_total	propext, Classical.choice, Quot.sound	Folds
+inherited	priors/Maximal.lean	theorem	Maximal.distinct	propext, Classical.choice, Quot.sound	Wigner
+inherited	priors/Maximal.lean	theorem	Maximal.maximal	propext, Classical.choice, Quot.sound	Wigner
+new	effect/Measure.lean	def	Measure.selectX	none	TritReadout
+new	effect/Measure.lean	theorem	Measure.goodX	none	TritReadout
+new	effect/Measure.lean	theorem	Measure.selectX_tens	propext, Classical.choice, Quot.sound	TritReadout
+new	effect/Measure.lean	theorem	Measure.scale_keep	propext, Classical.choice, Quot.sound	TritReadout
+new	effect/Measure.lean	theorem	Measure.normalization	propext, Classical.choice, Quot.sound	TritReadout
+new	effect/Measure.lean	theorem	Measure.leaf	propext, Classical.choice, Quot.sound	TritReadout
+new	effect/Measure.lean	theorem	Measure.act	propext, Classical.choice, Quot.sound	TritReadout
+new	effect/Measure.lean	theorem	Measure.detect	propext, Classical.choice, Quot.sound	TritReadout
+inherited	priors/Mixed.lean	theorem	T9Mixed.unary	propext	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.repeat_labels	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.inputs	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.width	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.unused	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.repeat_no_pair	propext	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.mixed_reads_all	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.repeat_grid	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.scalar	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.weight	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.global	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.raw	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Mixed.lean	theorem	T9Mixed.cross_iff	propext, Classical.choice, Quot.sound	Bridge
+inherited	priors/Nodes.lean	construction	T9Node.one	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Nodes.lean	construction	T9Node.D	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Nodes.lean	construction	T9Node.T	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Nodes.lean	construction	T9Node.X	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Nodes.lean	construction	T9Node.Y	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Nodes.lean	construction	T9Node.cmp	propext, Classical.choice, Quot.sound	Tree
+inherited	priors/Nodes.lean	construction	T9Node.follow	propext	Tree
+inherited	priors/Nodes.lean	construction	T9Node.extend	propext, Classical.choice, Quot.sound	Tree
+new	trit/Normalize.lean	def	RecordDistribution.mass	propext	Arrays
+new	trit/Normalize.lean	theorem	RecordDistribution.fixed	propext, Classical.choice, Quot.sound	Arrays
+new	trit/Normalize.lean	theorem	RecordDistribution.distribute	propext, Classical.choice, Quot.sound	Arrays
+new	trit/Normalize.lean	theorem	RecordDistribution.exchange	propext, Classical.choice, Quot.sound	Arrays
+new	trit/Normalize.lean	theorem	RecordDistribution.normalized	propext, Classical.choice, Quot.sound	Arrays
+new	trit/Phase.lean	def	Transport.va	none	Interface
+new	trit/Phase.lean	theorem	Transport.disp	propext, Classical.choice, Quot.sound	Interface
+new	trit/Phase.lean	theorem	Transport.trans	propext, Classical.choice, Quot.sound	Interface
+new	trit/Phase.lean	theorem	Transport.pMul	propext, Classical.choice, Quot.sound	Interface
+new	trit/Phase.lean	theorem	Transport.atPair	propext, Classical.choice, Quot.sound	Interface
+new	trit/Phase.lean	def	Transport.push	propext	Interface
+new	trit/Phase.lean	theorem	Transport.atom_push	propext, Classical.choice, Quot.sound	Interface
+new	trit/Phase.lean	theorem	Transport.psd_push	propext	Interface
+new	trit/Phase.lean	theorem	Transport.pull	propext	Interface
+new	lean/Preservation.lean	def	Exclusion.total	none	Averages
+new	lean/Preservation.lean	def	Exclusion.count	none	Averages
+new	lean/Preservation.lean	def	Exclusion.cost	none	Averages
+new	lean/Preservation.lean	theorem	Exclusion.triangular	propext, Classical.choice, Quot.sound	Averages
+new	lean/Preservation.lean	def	Exclusion.keep	none	Averages
+new	lean/Preservation.lean	theorem	Exclusion.extend	propext, Classical.choice, Quot.sound	Averages
+new	lean/Preservation.lean	theorem	Exclusion.prefixBound	propext, Classical.choice, Quot.sound	Averages
+new	lean/Preservation.lean	theorem	Exclusion.threshold	propext, Classical.choice, Quot.sound	Averages
+new	lean/Preservation.lean	theorem	Exclusion.support	propext, Classical.choice, Quot.sound	Averages
+new	trit/ProductState.lean	def	ProductState.sumM	propext	Phase
+new	trit/ProductState.lean	def	ProductState.mix	propext	Phase
+new	trit/ProductState.lean	theorem	ProductState.linmix	propext	Phase
+new	trit/ProductState.lean	theorem	ProductState.twice	propext, Classical.choice, Quot.sound	Phase
+new	trit/ProductState.lean	theorem	ProductState.shrunk	propext, Classical.choice, Quot.sound	Phase
+new	trit/ProductState.lean	theorem	ProductState.liftR	propext, Classical.choice, Quot.sound	Phase
+new	trit/ProductState.lean	theorem	ProductState.liftL	propext, Classical.choice, Quot.sound	Phase
+new	trit/ProductState.lean	def	ProductState.density	propext	Phase
+new	trit/ProductState.lean	theorem	ProductState.evaluate	propext, Classical.choice, Quot.sound	Phase
+new	trit/ProductState.lean	theorem	ProductState.positive	propext, Classical.choice, Quot.sound	Phase
+new	op/Promote.lean	theorem	Op.promote	propext, Classical.choice, Quot.sound	Interface,Factor
+inherited	priors/Protocol.lean	theorem	Protocol.stable	propext, Classical.choice, Quot.sound	Factor
+inherited	priors/Protocol.lean	theorem	Protocol.nonnegative	propext, Classical.choice, Quot.sound	Factor
+inherited	priors/Protocol.lean	theorem	Protocol.converse	propext, Classical.choice, Quot.sound	Factor
+inherited	priors/Protocol.lean	theorem	Protocol.distillation_iff	propext, Classical.choice, Quot.sound	Factor
+inherited	priors/Quantum.lean	theorem	Quantum.sAdd	propext, Classical.choice, Quot.sound	-
+inherited	priors/Quantum.lean	theorem	Quantum.sMul	propext, Classical.choice, Quot.sound	-
+inherited	priors/Quantum.lean	theorem	Quantum.sStar	propext, Classical.choice, Quot.sound	-
+inherited	priors/Quantum.lean	theorem	Quantum.product	propext, Classical.choice, Quot.sound	-
+inherited	priors/Quantum.lean	theorem	Quantum.post	propext, Classical.choice, Quot.sound	-
+inherited	priors/Quantum.lean	theorem	Quantum.diagonal	propext, Classical.choice, Quot.sound	-
+inherited	priors/Quantum.lean	theorem	Quantum.off	propext, Classical.choice, Quot.sound	-
+inherited	priors/Quantum.lean	theorem	Quantum.upper	propext, Classical.choice, Quot.sound	-
+inherited	priors/Quantum.lean	theorem	Quantum.impossible	propext, Classical.choice, Quot.sound	-
+inherited	priors/Records.lean	theorem	Records.abc	propext	Branches
+inherited	priors/Records.lean	theorem	Records.cell_mk	propext	Branches
+inherited	priors/Records.lean	theorem	Records.view	propext	Branches
+inherited	priors/Records.lean	theorem	Records.turn_cell	propext	Branches
+inherited	priors/Records.lean	theorem	Records.ext	propext, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.add0	propext	Branches
+inherited	priors/Records.lean	theorem	Records.assoc	none	Branches
+inherited	priors/Records.lean	theorem	Records.moved	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.roll_pull	propext, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.zero	propext	Branches
+inherited	priors/Records.lean	theorem	Records.X_move	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.swapped	propext, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.gate_move	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.readX_move	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.readY_move	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.cmp_move	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.offsets	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.compile	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.copies	propext	Branches
+inherited	priors/Records.lean	theorem	Records.chain_raw	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.mixed	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.expansion	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.extract	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Records.lean	theorem	Records.necessity	propext, Classical.choice, Quot.sound	Branches
+inherited	priors/Reduced.lean	theorem	Reduced.residual_id	propext, Classical.choice, Quot.sound	Generated
+inherited	priors/Reduced.lean	theorem	Reduced.residual_nn	propext, Classical.choice, Quot.sound	Generated
+inherited	priors/Reduced.lean	theorem	Reduced.ordinary_Q	propext, Classical.choice, Quot.sound	Generated
+inherited	priors/Reduced.lean	theorem	Reduced.triple_growth	propext, Classical.choice, Quot.sound	Generated
+inherited	priors/Reduced.lean	theorem	Reduced.detect	propext, Classical.choice, Quot.sound	Generated
+inherited	priors/Reduced.lean	theorem	Reduced.necessity	propext, Classical.choice, Quot.sound	Generated
+new	lean/Short.lean	abbrev	ShortWing.I	none	-
+new	lean/Short.lean	structure	ShortWing.Rep	propext	-
+new	lean/Short.lean	theorem	ShortWing.posSq	propext, Classical.choice, Quot.sound	-
+new	lean/Short.lean	theorem	ShortWing.factor	propext, Classical.choice, Quot.sound	-
+new	lean/Short.lean	theorem	ShortWing.common	propext, Classical.choice, Quot.sound	-
+new	lean/Short.lean	theorem	ShortWing.gains	propext, Classical.choice, Quot.sound	-
+inherited	priors/SplitAxis.lean	theorem	SplitAxis.balance	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/SplitAxis.lean	theorem	SplitAxis.scale_effect	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/SplitAxis.lean	theorem	SplitAxis.x_effect	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/SplitAxis.lean	theorem	SplitAxis.y_effect	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/SplitAxis.lean	theorem	SplitAxis.pass	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/SplitAxis.lean	theorem	SplitAxis.powers	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/SplitAxis.lean	theorem	SplitAxis.norm	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/SplitAxis.lean	theorem	SplitAxis.step	propext, Classical.choice, Quot.sound	SplitFilter
+inherited	priors/SplitClass.lean	theorem	SplitClass.cap_axis	propext, Classical.choice, Quot.sound	Compare,SplitAxis,Balanced,Tests
+inherited	priors/SplitClass.lean	theorem	SplitClass.cap	propext, Classical.choice, Quot.sound	Compare,SplitAxis,Balanced,Tests
+inherited	priors/SplitClass.lean	theorem	SplitClass.necessity	propext, Classical.choice, Quot.sound	Compare,SplitAxis,Balanced,Tests
+inherited	priors/SplitClass.lean	theorem	SplitClass.classification_iff	propext, Classical.choice, Quot.sound	Compare,SplitAxis,Balanced,Tests
+inherited	priors/SplitClass.lean	theorem	SplitClass.maximal_iff	propext, Classical.choice, Quot.sound	Compare,SplitAxis,Balanced,Tests
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.cancel_row	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.central_row	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.cross_flat	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.centre_cross	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.cross_mass	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.centre_power	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.sq	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.norm_nn	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.norm_pos	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.filter_props	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.overtake	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.make_smooth	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.uniform_power	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.force_ordinary	propext, Classical.choice, Quot.sound	Family
+inherited	priors/SplitFilter.lean	theorem	SplitFilter.filtered_growth	propext, Classical.choice, Quot.sound	Family
+inherited	priors/Tests.lean	theorem	Tests.raw_nn	propext, Classical.choice, Quot.sound	Protocol,Maximal
+inherited	priors/Tests.lean	theorem	Tests.suffices_for_tests	propext, Classical.choice, Quot.sound	Protocol,Maximal
+inherited	priors/Tests.lean	theorem	Tests.classification_iff	propext, Classical.choice, Quot.sound	Protocol,Maximal
+inherited	priors/Tests.lean	theorem	Tests.maximal_iff	propext, Classical.choice, Quot.sound	Protocol,Maximal
+inherited	priors/Threshold.lean	theorem	Edge.triangle_identity	propext, Classical.choice, Quot.sound	Join
+inherited	priors/Threshold.lean	theorem	Edge.triangle_nn	propext, Classical.choice, Quot.sound	Join
+inherited	priors/Threshold.lean	theorem	Edge.determinant_only	propext, Classical.choice, Quot.sound	Join
+inherited	priors/Threshold.lean	theorem	Edge.triple_suffices	propext, Classical.choice, Quot.sound	Join
+inherited	priors/Threshold.lean	theorem	Edge.strange_test	propext, Classical.choice, Quot.sound	Join
+inherited	priors/Threshold.lean	theorem	Edge.support_unique	propext, Classical.choice, Quot.sound	Join
+inherited	priors/Tree.lean	theorem	T9.dualT	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.dualD	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.pack_get	propext	Records
+inherited	priors/Tree.lean	theorem	T9.dot_swap	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.dot_zero	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.dot_basis	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.Split.action	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.get_pack	propext	Records
+inherited	priors/Tree.lean	theorem	T9.address_lt	propext, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.address_inj	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.address_onto	propext, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.get_zero	propext	Records
+inherited	priors/Tree.lean	theorem	T9.kron_self	propext	Records
+inherited	priors/Tree.lean	theorem	T9.kron_ne	propext	Records
+inherited	priors/Tree.lean	theorem	T9.Split.actionH	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.Split.applyG	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.Split.applyH	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.Split.GHT	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.column	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.Split.HTG	propext, Classical.choice, Quot.sound	Records
+inherited	priors/Tree.lean	theorem	T9.Split.valid	propext, Classical.choice, Quot.sound	Records
+new	effect/TritReadout.lean	theorem	TritReadout.cases3	propext	Contraction,Phase
+new	effect/TritReadout.lean	theorem	TritReadout.phase_star	propext, Classical.choice, Quot.sound	Contraction,Phase
+new	effect/TritReadout.lean	theorem	TritReadout.along	propext, Classical.choice, Quot.sound	Contraction,Phase
+new	effect/TritReadout.lean	theorem	TritReadout.character	propext, Classical.choice, Quot.sound	Contraction,Phase
+new	effect/TritReadout.lean	def	TritReadout.bra	propext	Contraction,Phase
+new	effect/TritReadout.lean	theorem	TritReadout.entry	propext, Classical.choice, Quot.sound	Contraction,Phase
+new	effect/TritReadout.lean	theorem	TritReadout.readY	propext, Classical.choice, Quot.sound	Contraction,Phase
+new	effect/TritReadout.lean	theorem	TritReadout.readX	propext	Contraction,Phase
+inherited	priors/Weights.lean	theorem	RecordLaw.anchor	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.middle	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.add_if	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.add_small	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.bounded	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.multiples	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.below	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.weights	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.probability	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.intensity	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.possible	propext, Classical.choice, Quot.sound	-
+inherited	priors/Weights.lean	theorem	RecordLaw.quartic	propext, Classical.choice, Quot.sound	-
+inherited	priors/Wigner.lean	theorem	Wigner.trace_eq	propext, Classical.choice, Quot.sound	Quantum,Family
+inherited	priors/Wigner.lean	theorem	Wigner.point	propext, Classical.choice, Quot.sound	Quantum,Family
+inherited	priors/Wigner.lean	theorem	Wigner.square_eq	propext, Classical.choice, Quot.sound	Quantum,Family
+inherited	priors/Wigner.lean	theorem	Wigner.det_eq	propext, Classical.choice, Quot.sound	Quantum,Family
+inherited	priors/Wigner.lean	theorem	Wigner.criterion	propext, Classical.choice, Quot.sound	Quantum,Family
+inherited	priors/Wigner.lean	theorem	Wigner.centre_bound	propext, Classical.choice, Quot.sound	Quantum,Family

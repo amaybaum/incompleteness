@@ -1,0 +1,4 @@
+l = 0  dA/A = 2  dN/N = 2
+l = 2  dA/A = 0  dN/N = 0
+l = 4  dA/A = 0  dN/N = 3/10
+A/A0 = -2*m**2 - 2*m + 1  ratio second/first = 1

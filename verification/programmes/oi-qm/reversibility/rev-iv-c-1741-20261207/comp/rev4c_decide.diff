@@ -1,0 +1,102 @@
+--- REV-IV comp/rev4_decide.py (c9db9687)
++++ REV-IV-C comp/rev4c_decide.py
+@@ -30,11 +30,15 @@
+ import sys
+ 
+ REC = 'verification/programmes/oi-qm/reversibility/rev-iv-1741-20261207'
++RECC = 'verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207'  # REV-IV-C change (1)
++REVIV_AT = 'c9db9687c1398a37bf44222075cdf6e8b1502bf3'  # REV-IV-C change (1)
++OWN = ('comp/rows.tsv', 'comp/review_result.tsv', 'comp/review_premise.tsv', 'comp/review_T5.tsv')  # change (1)
+ PRE = 'verification/programmes/oi-qm/reversibility'
+ REVDEP = ('6555041d15499d4b73f5cf20cab097211e95c652',
+           'verification/audits/foundations/reversibility-dependency-1741-20261203/RESULT.md')
+ OUTS = {
+     'RevIV': [REC + '/lean/RevIV.out'],
++    'REV-IV-C': [RECC + '/lean/RevIVC.out'],  # REV-IV-C change (2)
+     'REV-III': [PRE + '/rev-iii-1741-20261207/lean/RevIII.out'],
+     'REV-MIN': [PRE + '/rev-min-1741-20261206/lean/ForwardChannel.out',
+                 PRE + '/rev-min-1741-20261206/lean/ForwardOrder.out'],
+@@ -217,8 +221,12 @@
+     say = out.append
+     fails, pending = [], []
+ 
+-    def rec(p):
+-        return git_show(rev, REC + '/' + p)
++    def rec(p):  # REV-IV-C change (1): own rows and review files, the rest from REV-IV at REVIV_AT
++        if p in OWN:
++            t = git_show(rev, RECC + '/' + p)
++            if t is not None or p in ('comp/rows.tsv', 'comp/review_result.tsv'):
++                return t
++        return git_show(REVIV_AT, REC + '/' + p)
+ 
+     say(f'REV-IV decide at {rev}')
+     # ---- kernel outputs
+@@ -228,7 +236,7 @@
+     for key, paths in OUTS.items():
+         ax[key] = {}
+         for p in paths:
+-            t = git_show(rev, p)
++            t = git_show(REVIV_AT if p.startswith(REC + '/') else rev, p)  # change (1)
+             if t is None:
+                 fails.append(f'missing output {p}')
+                 continue
+@@ -259,12 +267,46 @@
+         fails.append(f'K: {counted} counted Lean lines exceed the cap {LINE_CAP}')
+     say(f'K: {"green" if k_ok else "FAILED"}; {len(kprints)} axiom lines, all within '
+         f'{sorted(PERMITTED)}; Lean lines {len(lines)} total, {wt_lines} in the W-T block, {counted} counted')
++    # REV-IV-C change (3): the (K) checks on this unit's Lean file, with the line cap of its plan section 7
++    leanc = git_show(rev, RECC + '/lean/RevIVC.lean') or ''
++    outc = git_show(rev, RECC + '/lean/RevIVC.out') or ''
++    kprintsc = re.findall(r'^#print axioms (\S+)', leanc, re.M)
++    kc_ok = bool(leanc) and bool(outc)
++    if FORBIDDEN.search(re.sub(r'#print axioms', '', leanc)):
++        kc_ok = False
++        fails.append('K: forbidden token in RevIVC.lean')
++    if re.search(r'\berror\b', outc):
++        kc_ok = False
++        fails.append('K: error in RevIVC.out')
++    for n in kprintsc:
++        full = n if n.startswith('OIBridge.') else 'OIBridge.RevIVC.' + n
++        a = ax['REV-IV-C'].get(full)
++        if a is None or not set(a) <= PERMITTED:
++            kc_ok = False
++            fails.append(f'K: axiom line missing or not permitted for {n} (RevIVC)')
++    linesc = leanc.split('\n')
++    if linesc and linesc[-1] == '':
++        linesc = linesc[:-1]
++    if len(linesc) > 750:
++        kc_ok = False
++        fails.append(f'K: {len(linesc)} Lean lines in RevIVC.lean exceed the cap 750')
++    say(f'K (RevIVC): {"green" if kc_ok else "FAILED"}; {len(kprintsc)} axiom lines; Lean lines {len(linesc)}')
+     # (S) and (X)
+-    for ctl, names in (('S', ['fwdRouted_toForward', 'fwdRoutedAtStorage_toForward', 'spec_I1', 'spec_I2']),
++    for ctl, names in (('S', ['fwdRouted_toForward', 'fwdRoutedAtStorage_toForward', 'spec_I1', 'spec_I2',
++                              # REV-IV-C change (4)
++                              'RevIVC.mx_spec_bijective', 'RevIVC.fvb_of_injective', 'RevIVC.fwdFamily_equiv',
++                              'RevIVC.fwdOrbit_equiv', 'RevIVC.spec_bounded_gap', 'RevIVC.spec_reviving',
++                              'RevIVC.spec_pIndivisible']),
+                        ('X', ['kc4_countermodel', 'kw_swap_countermodel', 'kw_collapse_countermodel',
+-                              'keq_countermodel', 'p1_six_fiInfty_w4'])):
+-        bad = [n for n in names if f'OIBridge.RevIV.{n}' not in kprints
+-               or not set(ax['RevIV'].get(f'OIBridge.RevIV.{n}', ['x'])) <= PERMITTED]
++                              'keq_countermodel', 'p1_six_fiInfty_w4',
++                              # REV-IV-C change (4)
++                              'RevIVC.mx_countermodel', 'RevIVC.bd_fvb_model', 'RevIVC.bd1_countermodel',
++                              'RevIVC.bd2_countermodel', 'RevIVC.rigid_model', 'RevIVC.rigid_g0_countermodel'])):
++        bad = [n for n in names if (f'OIBridge.RevIV.{n}' not in kprints
++               or not set(ax['RevIV'].get(f'OIBridge.RevIV.{n}', ['x'])) <= PERMITTED)
++               if not n.startswith('RevIVC.')] + \
++              [n for n in names if n.startswith('RevIVC.') and (n[len('RevIVC.'):] not in kprintsc
++               or not set(ax['REV-IV-C'].get(f'OIBridge.{n}', ['x'])) <= PERMITTED)]  # change (4)
+         if bad:
+             fails.append(f'{ctl}: missing or unpermitted {bad}')
+         say(f'{ctl}: {"green" if not bad else "FAILED"} ({", ".join(names)})')
+@@ -451,6 +493,8 @@
+         say('P: pending (writer found no contradiction; reviewer input absent)')
+     if revres.get('classes') != 'ACCEPT':
+         pending.append('result review of the classes, witnesses and Group V/VI readings (not accepted in review_result.tsv)')
++    if revres.get('classes-U') != 'ACCEPT':  # REV-IV-C change (5)
++        pending.append('result review of the three REV-IV-C classes (classes-U not accepted in review_result.tsv)')
+     # ---- tallies
+     def cnt(c):
+         return len([r for r in rows if r['class'] == c])

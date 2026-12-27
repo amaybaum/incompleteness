@@ -1,0 +1,70 @@
+to|from|kind|stated|line|quote|note
+C1|Einstein first law|import|explicit|114|with $dE = (c^2 \kappa / 8\pi G)\,dA$|Einstein equations enter here
+C1|boundary entropy density sigma/eps^2|reason|explicit|114|The entropy density is $\eta = \sigma/\epsilon^2$
+C1|eps := (A/N_modes)^(1/2)|definition|explicit|114|is defined by $\epsilon^2 = A/N_{\rm modes}$
+C1|density constant as A varies|reason|implicit|114|Thus $dS = \sigma\,dA/\epsilon^2$|does not follow from the definition of eps
+C1|Clausius relation dE=TdS|import|explicit|114|showed $dE = T\,dS$ applied to local causal horizons
+C2|H-count:hidden entropy is boundary count up to a constant|reason|explicit|58|$s_H=\sigma A/\epsilon^2$ up to an energy-independent constant
+C2|H-count:A is a state property|reason|explicit|58|with the area $A$ a property of the state
+C2|H-count:hidden energy is first-law energy|reason|explicit|58|the hidden sector's energy being the energy of the horizon first law
+C2|H-count:deep sector takes no energy|reason|explicit|58|contributing no energy-dependent multiplicity and, by the choice of energy zero, no energy
+C2|H-count:energy clause, first order|reason|explicit|68|This gives the slope $\beta_E=s_H'(E)=\beta$ in the exchanged energy
+C2|H-count:smooth below one mode|reason|explicit|72|H-count also assumes a count that varies smoothly below the energy $\sigma/\beta$
+C2|H-count:finite total system|condition|explicit|58|that the total system is finite|only the slope is used
+C2|Einstein first law|import|explicit|64|The first law of this solution is $c^2\kappa\,dA/(8\pi G)=-dm$
+C2|Schwarzschild-de Sitter solution at fixed Lambda|import|explicit|60|the geometry at the horizon is taken to be the Schwarzschild–de Sitter solution|only its first law is needed at first order
+C2|conserved energy shell|condition|explicit|104|the conserved energy shell and the energy clause to first order
+X-classical-ratio|uniform counting on the shell|reason|explicit|58|uniform counting gives $P(i)=\Omega_H(E-e_i)/\sum_j\Omega_H(E-e_j)$|hidden weight depends on i
+X-classical-ratio|H-shell (weak coupling, N_i=Omega_H(E-e_i))|reason|explicit|86|With $N_i=\Omega_H(E-e_i)$ this yields|line 102 calls H-shell not load-bearing
+X-classical-ratio|time reversal and T-even coarse states|reason|explicit|86|time-reversal invariance and time-reversal-even coarse states give a bijection
+X-classical-ratio|C2|reason|explicit|86|taking the boundary-count value above under H-count
+X-tauK|horizon regularity, Killing structure|import|explicit|160|regularity of the Wick-rotated metric requires Euclidean period $\beta = 2\pi c/\kappa$
+H-slope|H-balance|support|explicit|102|H-spectrum $\Rightarrow$ H-balance $\Rightarrow$ H-slope
+H-slope|H-spectrum|support|explicit|104|suffices for the thermal slope in this setting
+H-slope|H-Hawking|support|explicit|674|call them **H-Hawking**|(i),(ii) open
+H-slope|local boost structure|support|explicit|662|local boost structure and symmetric detailed-balance ratio support the calibration
+H-slope|open ancilla/detector lift|condition|explicit|92|so H-slope requires the ancilla-carrying $Q_{\rm fb}$ form
+H-Hawking:(v)|scale separation|support|explicit|674|Conditions (iv) and (v) are discharged by §4.1 and the scale separation
+scale separation|C4 with sigma=1|reason|implicit|176|$\epsilon\kappa/c^2 = \epsilon H / c \sim 10^{-61}$ at $\sigma = 1$|uses the calibrated eps
+C3|C2|reason|explicit|94|Classical horizon counting supplies an inverse energy
+C3|H-slope:value tau_K|reason|explicit|90|Only the infrared slope is load-bearing.
+C3|H-slope:same operational transitions|reason|explicit|86|the classical shell transitions and the frequency-resolved detector transitions are the same operational transitions
+C3|X-classical-ratio|reason|explicit|90|Writing the classical shell rate ratio $R_E$ and the observer frequency response
+C3|emergent state is Gibbs with exponent beta_E a_* Omega|reason|implicit|94|so $e^{-\tau_K\Omega_{\rm eff}}=e^{-\beta_Ea_*\Omega_{\rm eff}}$ up to normalization|not supplied by a named condition
+C3|universal a_*|definition|explicit|94|for some universal $a_*$ with units of action
+C3|same kappa in first law and period|reason|explicit|164|The common surface gravity $\kappa$ cancels
+C3|H-frame|condition|explicit|104|H-slope on identified transitions, H-frame, the relevant H-Hawking horizon|no definition in the text supplied
+C3|H-Hawking|condition|explicit|104|H-frame, the relevant H-Hawking horizon and frame conditions|only supports H-slope
+C3|local boost structure|condition|explicit|104|local boost structure and the symmetric detailed-balance rate ratio|only supports H-slope
+C3|symmetric detailed balance|condition|explicit|104|local boost structure and the symmetric detailed-balance rate ratio|used only in the rate route
+C3|exact de Sitter|condition|explicit|56|stated as a calibration on an exact de Sitter horizon
+C3|dimensional analysis (Step 3)|check|explicit|156|the dimensional argument below checks the form of that result
+C3|boundary-only lemma (Step 2)|check|explicit|146|Steps 2 and 3 are consistency checks
+C3|transition data carry no action scale|support|explicit|188|so no amount of transition data fixes it|shows that a thermal input is needed
+C4|C3|reason|explicit|326|This is algebraically equivalent to the formula for $\hbar$
+C4|measured hbar, G, c via l_p|import|explicit|176|the relation fixes $\epsilon/\sqrt{\sigma}$ from the measured $\hbar$
+C5|C4|reason|explicit|332|With $\epsilon=2\sqrt{\sigma}\,l_p$ from the stated calibration
+C5|S = sigma A/eps^2 with zero constant|reason|explicit|644|The boundary entropy is $S = \sigma A/\epsilon^2$|H-count leaves a constant free
+C5|ratio 2pi/8pi of the two normalizations|reason|explicit|336|the ratio $2\pi/8\pi = 1/4$ between the Euclidean KMS period
+C5|spherical or equal-average link density|condition|explicit|336|requires a sphere in the lattice frame or an equal area-averaged link density
+C5|Jacobson relation, G_eff=G|check|explicit|176|recovers $G_{\text{eff}} = G$, with $\sigma$ cancelling|same algebra reversed
+C6|C3|reason|explicit|56|does not depend on which de Sitter $H$ calibrates it
+C6|same eps^2/sigma, c, G at every horizon|reason|explicit|42|Calibrated horizons that share $c$, $G$, and the boundary counting ratio
+C6|Killing horizon with one kappa|condition|explicit|56|Extending the argument to a genuinely dynamical FLRW horizon would require
+C6|spherical average of the link density|reason|explicit|120|The density depends on orientation|only on the lattice reading
+C7|H-balance|condition|explicit|90|Full H-balance is still required for the global statement
+C7|connected accessible sector|condition|explicit|86|on a connected accessible sector $E_n=\hbar\omega_n+E_0$
+C7|C3|reason|explicit|86|hence $dE/d\omega=\tau_K/\beta_E$ in the infrared
+C7|s_H linear in exchanged energy|reason|implicit|86|up to two corrections, of second or higher order|exactness needs them to vanish
+C8|H-count|condition|explicit|648|H-count holds for the hidden sector of $\mathcal{S}$
+C8|H-slope|condition|explicit|648|H-slope, H-frame and the H-Hawking conditions hold at its horizon
+C8|H-frame, H-Hawking, local boost|condition|explicit|648|the emergent description has local boost structure there|redundant if H-slope is granted
+C8|symmetric detailed balance|condition|explicit|648|the symmetric detailed-balance rate ratio holds
+C8|C1-C4 of the partition|condition|explicit|638|satisfying [Main]'s structural conditions C1|C4 later said not to be used
+C8|S1-S4|condition|explicit|698|For any substratum $\mathcal{S}$ satisfying S1–S4|different class from line 638
+C8|Einstein first law|import|implicit|640|On the stated first-law and boundary-count inputs|absent from S1-S4
+C8|exact de Sitter or single kappa|condition|implicit|662|On exact de Sitter, the H-Hawking and frame conditions|absent from line 648
+C8|C3,C4,C5|reason|explicit|700|The proof is the §3–§6 derivations themselves
+X-U1|Einstein first law|reason|explicit|636|uses the supplied first law and mode count|absent from S1-S4
+X-U1|S3 mode count|reason|explicit|690|supplies a positive area $\epsilon^2$ per counted mode
+X-lattice-density|H-link, single-link reading|reason|explicit|120|Under H-link with the single-link reading|gives mean density, not its change

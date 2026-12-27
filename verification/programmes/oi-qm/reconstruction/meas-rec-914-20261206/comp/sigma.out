@@ -1,0 +1,189 @@
+== Control: linear spans against brute-force partitions (cur, prev, any)
+  [PASS] L=3 q=3 R=(0,) cur: linear 0, brute 0
+  [PASS] L=3 q=3 R=(0,) prev: linear 0, brute 0
+  [PASS] L=3 q=3 R=(0,) any: linear 0, brute 0
+  [PASS] L=3 q=3 R=(0, 1) cur: linear -1, brute -1
+  [PASS] L=3 q=3 R=(0, 1) prev: linear -1, brute -1
+  [PASS] L=3 q=3 R=(0, 1) any: linear 1, brute 1
+  [PASS] L=3 q=3 R=(0, 2) cur: linear -1, brute -1
+  [PASS] L=3 q=3 R=(0, 2) prev: linear -1, brute -1
+  [PASS] L=3 q=3 R=(0, 2) any: linear 1, brute 1
+  [PASS] L=4 q=2 R=(0,) cur: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0,) prev: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0,) any: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 1) cur: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 1) prev: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 1) any: linear 0, brute 0
+  [PASS] L=4 q=2 R=(0, 2) cur: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 2) prev: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 2) any: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 3) cur: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 3) prev: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 3) any: linear 0, brute 0
+  [PASS] L=4 q=2 R=(0, 1, 2) cur: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 1, 2) prev: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 1, 2) any: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 1, 3) cur: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 1, 3) prev: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 1, 3) any: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 2, 3) cur: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 2, 3) prev: linear -1, brute -1
+  [PASS] L=4 q=2 R=(0, 2, 3) any: linear -1, brute -1
+  [PASS] L=4 q=3 R=(0,) cur: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0,) prev: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0,) any: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 1) cur: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 1) prev: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 1) any: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 2) cur: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 2) prev: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 2) any: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 3) cur: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 3) prev: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 3) any: linear 1, brute 1
+  [PASS] L=4 q=3 R=(0, 1, 2) cur: linear 3, brute 3
+  [PASS] L=4 q=3 R=(0, 1, 2) prev: linear 3, brute 3
+  [PASS] L=4 q=3 R=(0, 1, 2) any: linear 3, brute 3
+  [PASS] L=4 q=3 R=(0, 1, 3) cur: linear 3, brute 3
+  [PASS] L=4 q=3 R=(0, 1, 3) prev: linear 3, brute 3
+  [PASS] L=4 q=3 R=(0, 1, 3) any: linear 3, brute 3
+  [PASS] L=4 q=3 R=(0, 2, 3) cur: linear 3, brute 3
+  [PASS] L=4 q=3 R=(0, 2, 3) prev: linear 3, brute 3
+  [PASS] L=4 q=3 R=(0, 2, 3) any: linear 3, brute 3
+  [PASS] L=5 q=2 R=(0,) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0,) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0,) any: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1) cur: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 1) prev: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 1) any: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 2) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 2) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 2) any: linear 1, brute 1
+  [PASS] L=5 q=2 R=(0, 3) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 3) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 3) any: linear 1, brute 1
+  [PASS] L=5 q=2 R=(0, 4) cur: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 4) prev: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 4) any: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 1, 2) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 2) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 2) any: linear 1, brute 1
+  [PASS] L=5 q=2 R=(0, 1, 3) cur: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 1, 3) prev: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 1, 3) any: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 1, 4) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 4) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 4) any: linear 1, brute 1
+  [PASS] L=5 q=2 R=(0, 2, 3) cur: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 2, 3) prev: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 2, 3) any: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 2, 4) cur: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 2, 4) prev: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 2, 4) any: linear 0, brute 0
+  [PASS] L=5 q=2 R=(0, 3, 4) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 3, 4) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 3, 4) any: linear 1, brute 1
+  [PASS] L=5 q=2 R=(0, 1, 2, 3) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 2, 3) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 2, 3) any: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 2, 4) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 2, 4) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 2, 4) any: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 3, 4) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 3, 4) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 1, 3, 4) any: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 2, 3, 4) cur: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 2, 3, 4) prev: linear -1, brute -1
+  [PASS] L=5 q=2 R=(0, 2, 3, 4) any: linear -1, brute -1
+controls: all pass
+
+== T5 table: span of a k-site holder, min..max over regions (up to rotation)
+   entries cls=min..max; -1 = no record at any time
+  L=3 q=2 period=6 k=1: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=3 q=2 period=6 k=2: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=3 q=3 period=9 k=1: cur=0..0 prev=0..0 both=-1..-1 any=0..0
+  L=3 q=3 period=9 k=2: cur=-1..-1 prev=-1..-1 both=1..1 any=1..1
+  L=3 q=5 period=15 k=1: cur=0..0 prev=0..0 both=-1..-1 any=0..0
+  L=3 q=5 period=15 k=2: cur=-1..-1 prev=-1..-1 both=1..1 any=1..1
+  L=4 q=2 period=4 k=1: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=4 q=2 period=4 k=2: cur=-1..-1 prev=-1..-1 both=-1..0 any=-1..0
+  L=4 q=2 period=4 k=3: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=4 q=3 period=12 k=1: cur=1..1 prev=1..1 both=1..1 any=1..1
+  L=4 q=3 period=12 k=2: cur=1..1 prev=1..1 both=0..0 any=1..1
+  L=4 q=3 period=12 k=3: cur=3..3 prev=3..3 both=2..2 any=3..3
+  L=4 q=5 period=20 k=1: cur=1..1 prev=1..1 both=1..1 any=1..1
+  L=4 q=5 period=20 k=2: cur=1..1 prev=1..1 both=0..0 any=1..1
+  L=4 q=5 period=20 k=3: cur=3..3 prev=3..3 both=2..2 any=3..3
+  L=5 q=2 period=10 k=1: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=5 q=2 period=10 k=2: cur=-1..0 prev=-1..0 both=0..1 any=0..1
+  L=5 q=2 period=10 k=3: cur=-1..0 prev=-1..0 both=0..1 any=0..1
+  L=5 q=2 period=10 k=4: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=5 q=3 period=15 k=1: cur=0..0 prev=0..0 both=0..0 any=0..0
+  L=5 q=3 period=15 k=2: cur=-1..0 prev=-1..0 both=1..1 any=1..1
+  L=5 q=3 period=15 k=3: cur=0..2 prev=0..2 both=0..1 any=0..2
+  L=5 q=3 period=15 k=4: cur=-1..-1 prev=-1..-1 both=3..3 any=3..3
+  L=5 q=5 period=25 k=1: cur=0..0 prev=0..0 both=0..0 any=0..0
+  L=5 q=5 period=25 k=2: cur=-1..0 prev=-1..0 both=1..1 any=1..1
+  L=5 q=5 period=25 k=3: cur=0..2 prev=0..2 both=0..1 any=0..2
+  L=5 q=5 period=25 k=4: cur=-1..-1 prev=-1..-1 both=3..3 any=3..3
+  L=6 q=2 period=6 k=1: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=6 q=2 period=6 k=2: cur=-1..1 prev=-1..1 both=-1..0 any=-1..1
+  L=6 q=2 period=6 k=3: cur=-1..1 prev=-1..1 both=0..1 any=0..1
+  L=6 q=2 period=6 k=4: cur=-1..1 prev=-1..1 both=-1..2 any=-1..2
+  L=6 q=2 period=6 k=5: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=6 q=3 period=18 k=1: cur=1..1 prev=1..1 both=1..1 any=1..1
+  L=6 q=3 period=18 k=2: cur=0..1 prev=0..1 both=-1..1 any=0..1
+  L=6 q=3 period=18 k=3: cur=1..3 prev=1..3 both=0..3 any=1..3
+  L=6 q=3 period=18 k=4: cur=-1..3 prev=-1..3 both=0..2 any=1..3
+  L=6 q=3 period=18 k=5: cur=5..5 prev=5..5 both=4..4 any=5..5
+  L=6 q=5 period=30 k=1: cur=1..1 prev=1..1 both=1..1 any=1..1
+  L=6 q=5 period=30 k=2: cur=0..1 prev=0..1 both=-1..1 any=0..1
+  L=6 q=5 period=30 k=3: cur=1..3 prev=1..3 both=0..3 any=1..3
+  L=6 q=5 period=30 k=4: cur=-1..3 prev=-1..3 both=0..2 any=1..3
+  L=6 q=5 period=30 k=5: cur=5..5 prev=5..5 both=4..4 any=5..5
+  L=7 q=2 period=14 k=1: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=7 q=2 period=14 k=2: cur=-1..0 prev=-1..0 both=-1..1 any=-1..1
+  L=7 q=2 period=14 k=3: cur=-1..0 prev=-1..0 both=-1..1 any=-1..1
+  L=7 q=2 period=14 k=4: cur=-1..2 prev=-1..2 both=-1..3 any=-1..3
+  L=7 q=2 period=14 k=5: cur=-1..2 prev=-1..2 both=-1..3 any=-1..3
+  L=7 q=2 period=14 k=6: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=7 q=3 period=21 k=1: cur=0..0 prev=0..0 both=0..0 any=0..0
+  L=7 q=3 period=21 k=2: cur=-1..0 prev=-1..0 both=1..1 any=1..1
+  L=7 q=3 period=21 k=3: cur=0..2 prev=0..2 both=0..2 any=0..2
+  L=7 q=3 period=21 k=4: cur=-1..2 prev=-1..2 both=1..3 any=1..3
+  L=7 q=3 period=21 k=5: cur=0..4 prev=0..4 both=1..3 any=1..4
+  L=7 q=3 period=21 k=6: cur=-1..-1 prev=-1..-1 both=5..5 any=5..5
+  L=7 q=5 period=35 k=1: cur=0..0 prev=0..0 both=0..0 any=0..0
+  L=7 q=5 period=35 k=2: cur=-1..0 prev=-1..0 both=1..1 any=1..1
+  L=7 q=5 period=35 k=3: cur=0..2 prev=0..2 both=0..2 any=0..2
+  L=7 q=5 period=35 k=4: cur=-1..2 prev=-1..2 both=1..3 any=1..3
+  L=7 q=5 period=35 k=5: cur=0..4 prev=0..4 both=1..3 any=1..4
+  L=7 q=5 period=35 k=6: cur=-1..-1 prev=-1..-1 both=5..5 any=5..5
+  L=8 q=2 period=8 k=1: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=8 q=2 period=8 k=2: cur=-1..1 prev=-1..1 both=-1..1 any=-1..1
+  L=8 q=2 period=8 k=3: cur=-1..1 prev=-1..1 both=-1..1 any=-1..1
+  L=8 q=2 period=8 k=4: cur=-1..3 prev=-1..3 both=-1..2 any=-1..3
+  L=8 q=2 period=8 k=5: cur=-1..3 prev=-1..3 both=-1..3 any=-1..3
+  L=8 q=2 period=8 k=6: cur=-1..3 prev=-1..3 both=-1..4 any=-1..4
+  L=8 q=2 period=8 k=7: cur=-1..-1 prev=-1..-1 both=-1..-1 any=-1..-1
+  L=8 q=3 period=24 k=1: cur=1..1 prev=1..1 both=1..1 any=1..1
+  L=8 q=3 period=24 k=2: cur=1..1 prev=1..1 both=0..1 any=1..1
+  L=8 q=3 period=24 k=3: cur=1..3 prev=1..3 both=0..3 any=1..3
+  L=8 q=3 period=24 k=4: cur=1..3 prev=1..3 both=0..3 any=1..3
+  L=8 q=3 period=24 k=5: cur=1..5 prev=1..5 both=1..5 any=1..5
+  L=8 q=3 period=24 k=6: cur=1..5 prev=1..5 both=1..4 any=1..5
+  L=8 q=3 period=24 k=7: cur=7..7 prev=7..7 both=6..6 any=7..7
+  L=8 q=5 period=40 k=1: cur=1..1 prev=1..1 both=1..1 any=1..1
+  L=8 q=5 period=40 k=2: cur=1..1 prev=1..1 both=0..1 any=1..1
+  L=8 q=5 period=40 k=3: cur=1..3 prev=1..3 both=0..3 any=1..3
+  L=8 q=5 period=40 k=4: cur=1..3 prev=1..3 both=0..3 any=1..3
+  L=8 q=5 period=40 k=5: cur=1..5 prev=1..5 both=1..5 any=1..5
+  L=8 q=5 period=40 k=6: cur=1..5 prev=1..5 both=1..4 any=1..5
+  L=8 q=5 period=40 k=7: cur=7..7 prev=7..7 both=6..6 any=7..7
+
+== Checks on the table (generated from the entries above)
+  every single-site span <= 1 (kernel bound site_span_le_one): True
+  every span <= k (all L, q, k computed): True
+  q=3: L even: max span = k (k odd), k - 1 (k even): True; L odd: max span = k - 1: True
+  q=5: L even: max span = k (k odd), k - 1 (k even): True; L odd: max span = k - 1: True
+  cur and prev spans equal in every entry: True

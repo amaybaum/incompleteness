@@ -1,0 +1,33 @@
+# Lane 4 — Tap records and two-slot operational closure
+
+**Goal link (§A.47).** Under #914, test whether one additional timed record exposes information in the #1727 reversible interface while its complete hidden trajectory stays autonomous. Locate the exact comparison class that the expanded record can distinguish. This is a bounded paper plan pending execution approval. [#1727 synthesis][synthesis]
+
+## One added contact
+
+Keep the four #1721 preparation labels, their specified independent biased carrier bits, the #1727 independent fair-tap law, and the same two absolute read slots. At the first slot admit one candidate augmented read. In addition to copying the chosen coordinate \(c\) and masking the unqueried coordinate \(u\), the same tap \(m_1\) controls a copy into one supplied blank record \(r\).
+
+\[
+(c,u,o,r)\longmapsto(c,u\oplus m_1,o\oplus c,r\oplus m_1).
+\]
+
+Count one additional blank and its readiness, routing and retention budget. Supply the same blank to the baseline and expanded models. Denote its augmented readout by \(T\) and distinguish an absent flag from a valid zero. Qualify when \(T\) enters the actionable record, before any decision that can use it. The ordinary read, the second-slot contact and the stop and idle actions stay as specified in #1727. The hidden phase advances at every absolute slot, including idle or stop. Check reversibility at fixed commands and complete hidden input, and pointwise agreement of the full hidden successor under ordinary and augmented reads at matched clock and incoming \(h\). [Exact mask, record and clock][rule]
+
+## Bounded closure and comparison test
+
+- **Original operations.** Check all legal compositions of the original timed generator menu with the counted blank, including decisions and classical processing of available records. Test the paired inputs with the same \(c\), later taps and controller state and opposite values of both old \(u\) and \(m_1\), on the same specified first-read branch. Ask whether they agree in ordinary records and every original continuation from that prefix while their \(m_1\) values differ. This controls both attempts to write the flag by a gate composition and attempts to infer it exactly from existing records. Keep any route the actual menu qualifies.
+- **Expanded record.** At a fixed label and crossed command \(N\) following the augmented first request \(M\), compare the full law of the first result \(b\), \(T\), and the crossed result \(D\). Score recovery of old \(u\) from \(D\oplus T\) and whether the law separates the assigned qubit class below. Test the ordinary record projection using policies that ignore \(T\). For policies that use \(T\), retain the actual commands, choices to stop and any refusal or failure. Include complete timing, readiness, prior and side fields. A blocked or failed flag contact has an unavailable value and its actual status in the record. Keep failures in the joint law and condition only on the stated occupied prefixes. The original ideal controls have zero failure mass.
+- **Prior boundary controls.** Use the assigned shear before any mask, followed by \(Z\), from #1721. Use #1727's retained-mask reuse comparison as the control for distinguishing pooled marginals from complete joint records. Preserve their adjudicated scopes. This test adds one contact to the original two slots. [Assigned shear][shear] · [Exact reuse control][reuse]
+
+The assigned quantum class keeps the four specified qubit states and the usual \(Z/X\) instruments. The first read may carry a flag via completely positive subchannels \(\mathcal I^M_{b,t}\) whose sum over \(t\) equals \(\rho\mapsto\Pi_b^M\rho\Pi_b^M\) as maps on all qubit inputs. The second read is the ordinary projector instrument on the transmitted qubit. The flag can inform the policy choice. The class carries only the qubit and classical records between reads and fixes the dynamics at a chosen command. Test whether the rank-one first branches force a fair crossed result conditional on \(b,t,N\). Compare the projected law, exact extension and one joint-record witness within that class. As a separate comparator allow a finite quantum register encoding the full classical carrier, tape, clock and records diagonally, with the corresponding permutations and basis readouts. Check its complete law with the same declared resources and schedules. This comparator permits a different state and environment representation. [Benchmark preparation and instruments][benchmark]
+
+## Physical gate and deliverable
+
+A second ready target on the existing tap-controlled line is a concrete candidate because the tap already drives the mask. Qualification requires a reproducible matched preparation and clock, a native route that reaches the counted blank in the allotted slot without changing \(g\) or the ordinary gate, a usable flag read, and independently supported timing and retention. The model's controlled XOR supplies the test mechanism. Physical coupling, back-action, accessible record fields and their failure rates require their own evidence. Stop the physical claim at the first unsupported step. A qualified contact that changes the hidden trajectory has a different causal scope. [#1727 source limits][synthesis]
+
+Deliver one closure and record-law comparison with the exact separating policy or the surviving matched class, the resource accounting and the physical source stop. A difference in the assigned class alone leaves accessible beyond-QM physics open. **Physical measurement sourcing remains NOT PASSED.** QX-4a and the existing purification gates remain in force.
+
+[synthesis]: https://github.com/amaybaum/incompleteness/blob/62720f7e06acec0f519a553d31d7447d919d670f/verification/programmes/oi-qm/reconstruction/hidden-direction-914-20261202/SYNTHESIS.md#L14-L32
+[rule]: https://github.com/amaybaum/incompleteness/blob/62720f7e06acec0f519a553d31d7447d919d670f/verification/programmes/oi-qm/reconstruction/hidden-direction-914-20261202/3-ZX-WITHOUT-HIDDEN-WRITE-RESULT.md#L5-L31
+[reuse]: https://github.com/amaybaum/incompleteness/blob/62720f7e06acec0f519a553d31d7447d919d670f/verification/programmes/oi-qm/reconstruction/hidden-direction-914-20261202/3-ZX-WITHOUT-HIDDEN-WRITE-RESULT.md#L42-L52
+[benchmark]: https://github.com/amaybaum/incompleteness/blob/eb63c4323e4d4fe8260a156609ebf33f5958d60d/verification/programmes/oi-qm/reconstruction/hobs-quantum-structure-914-20261202/1-QUANTUM.md#L7-L33
+[shear]: https://github.com/amaybaum/incompleteness/blob/eb63c4323e4d4fe8260a156609ebf33f5958d60d/verification/programmes/oi-qm/reconstruction/hobs-quantum-structure-914-20261202/1-QUANTUM.md#L35-L47

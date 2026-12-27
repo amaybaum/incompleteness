@@ -1,0 +1,237 @@
+{
+  "calibrations": 29,
+  "collisions": [
+    [
+      "full",
+      "original",
+      11,
+      1,
+      0
+    ],
+    [
+      "full",
+      "sham",
+      11,
+      1,
+      0
+    ]
+  ],
+  "digestMapSHA256": "f7408e5799c778320070b31d7729297af70d30a0dc3d6bc5b4d2e0be2d660ba2",
+  "domain": 67253,
+  "histories": 48,
+  "leafRows": 6787,
+  "necessaryOnly": "both stalled",
+  "omittedK": {
+    "-1": {
+      "afterErase": {
+        "A": [
+          [
+            13,
+            -1
+          ]
+        ],
+        "B": [
+          [
+            12,
+            -1
+          ]
+        ]
+      },
+      "local": {
+        "A": [
+          [
+            13,
+            -1
+          ]
+        ],
+        "B": [
+          [
+            12,
+            -1
+          ]
+        ]
+      },
+      "original": {
+        "A": [
+          [
+            11,
+            -1
+          ]
+        ],
+        "B": [
+          [
+            10,
+            -1
+          ]
+        ]
+      }
+    },
+    "1": {
+      "afterErase": {
+        "A": [
+          [
+            13,
+            1
+          ]
+        ],
+        "B": [
+          [
+            12,
+            1
+          ]
+        ]
+      },
+      "local": {
+        "A": [
+          [
+            13,
+            1
+          ]
+        ],
+        "B": [
+          [
+            12,
+            1
+          ]
+        ]
+      },
+      "original": {
+        "A": [
+          [
+            11,
+            1
+          ]
+        ],
+        "B": [
+          [
+            10,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "outsideRows": 6780,
+  "projection": {
+    "full-1": {
+      "actuatorAt5": -2427,
+      "forced": [
+        1,
+        17
+      ],
+      "forwardDiscrepancy": 21845,
+      "implications": 0
+    },
+    "full1": {
+      "actuatorAt5": -2428,
+      "forced": [
+        1,
+        17
+      ],
+      "forwardDiscrepancy": 21845,
+      "implications": 0
+    },
+    "small-1": {
+      "forced": [
+        0,
+        0
+      ],
+      "free": 782,
+      "implications": 284
+    },
+    "small1": {
+      "forced": [
+        0,
+        0
+      ],
+      "free": 782,
+      "implications": 284
+    }
+  },
+  "release": {
+    "full-1": {
+      "holder": [
+        [
+          2481,
+          0
+        ],
+        [
+          4424,
+          0
+        ]
+      ],
+      "protected": [
+        1063,
+        796
+      ]
+    },
+    "full1": {
+      "holder": [
+        [
+          4424,
+          0
+        ],
+        [
+          2483,
+          0
+        ]
+      ],
+      "protected": [
+        1055,
+        790
+      ]
+    },
+    "small-1": {
+      "holder": [
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "protected": [
+        11,
+        10
+      ]
+    },
+    "small1": {
+      "holder": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "protected": [
+        11,
+        10
+      ]
+    },
+    "vacancy": {
+      "holder": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "protected": [
+        0,
+        0
+      ]
+    }
+  },
+  "window": [
+    188,
+    243
+  ]
+}

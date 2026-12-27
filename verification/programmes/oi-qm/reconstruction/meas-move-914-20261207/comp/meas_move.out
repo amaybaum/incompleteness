@@ -1,0 +1,92 @@
+MEAS-MOVE computed checks (comp/meas_move.py)
+
+## Controls (plan section 4)
+  PASS  delay line, tap decoupled: D0 for s = 0..8, w = 0..3: True (required True)
+  PASS  delay line, tap decoupled: D1 for s = 0..8, w = 0..3: True (required True)
+  PASS  delay line, tap decoupled: D2 with {tap} for some s = 0..8, w = 0..3: False (required False)
+  PASS  delay line, {tap}: completion times a + k <= 16 of access events (W1): [4, 8, 12, 16] (required [4, 8, 12, 16])
+        access start times a <= 12 (any k >= 1): [0, 1, 2, 3, 5, 6, 7, 9, 10, 11]
+        access start times a <= 12 with k = 1: [3, 7, 11]
+  PASS  wireLatch, {latch}, s = 1, w = 1: D2: True (required True)
+  PASS  wireLatch: access at the latch time a = 1 with k = 1, (A3) holds: True (required True)
+        access start times a <= 8: [0, 1]
+  PASS  isolated latch: D0 for s = 0..8, w = 0..3: True (required True)
+  PASS  isolated latch, regions disjoint from it: D2 for some s, w: False (required False)
+  PASS  plate, {holder}, holder trajectory the target cell, s = 0, w = 0: D2: True (required True)
+  PASS  plate: the access event is at the trigger time a = 0: True (required True)
+  PASS  clockAdd, {holder}, holder trajectory the target cell, s = 0, w = 0: D2: True (required True)
+  PASS  clockAdd: the access event is at the trigger time a = 0: True (required True)
+  PASS  preCorr, {holder cell}: M1 for some s = 0..8 (so MeasT_2 for some s): False (required False)
+  PASS  screening, reader copies (b, c): (A1), (A2) at a = 0 for every k <= kmax: True (required True)
+  PASS  screening, reader copies (b, c): (A3) at a = 0 for some k: False (required False)
+  PASS  screening, reader copies (b, c): D2 at s = 0, w = 1: False (required False)
+  PASS  screening, reader copies the holder: D2 at s = 0, w = 1: True (required True)
+  PASS  bareWire, all cells: D2 for s = 0..8, w = 0..3: True (required True)
+  PASS  bareWire: each access uses a cell other than the holder at a (W6): True (required True)
+
+controls: all pass (19/19)
+
+## MeasT_0, MeasT_1, MeasT_2 at w = 1 and w = 0 (stated s per W2)
+  w = 1  bareWire, moving cell (s = 1): MeasT_0 passes; MeasT_1 passes; MeasT_2 passes
+  w = 0  bareWire, moving cell (s = 1): MeasT_0 passes; MeasT_1 passes; MeasT_2 passes
+  w = 1  delay line, tap decoupled (s = 1): MeasT_0 passes; MeasT_1 passes; MeasT_2 fails
+  w = 0  delay line, tap decoupled (s = 1): MeasT_0 passes; MeasT_1 passes; MeasT_2 fails
+  w = 1  delay line, tap copies cell 3 (s = 1): MeasT_0 passes; MeasT_1 fails; MeasT_2 passes
+  w = 0  delay line, tap copies cell 3 (s = 1): MeasT_0 passes; MeasT_1 passes; MeasT_2 passes
+  w = 1  wireLatch, wire then latch (s = 1): MeasT_0 passes; MeasT_1 fails; MeasT_2 passes
+  w = 0  wireLatch, wire then latch (s = 1): MeasT_0 passes; MeasT_1 passes; MeasT_2 passes
+
+## MM6: least region holding site 0's initial pair, ring leap(waveHom 1 L q 1)
+  L =  2 q = 3: k(t), t = 0..5: 1 2 2 1 2 2
+         formula matches; least region unique: True; equals propagator support: True
+  L =  2 q = 5: k(t), t = 0..9: 1 2 2 2 2 1 2 2 2 2
+         formula matches; least region unique: True; equals propagator support: True
+  L =  4 q = 3: k(t), t = 0..11: 1 3 4 4 4 3 1 3 4 4 4 3
+         formula matches; least region unique: True; equals propagator support: True
+  L =  4 q = 5: k(t), t = 0..19: 1 3 4 4 4 4 4 4 4 3 1 3 4 4 4 4 4 4 4 3
+         formula matches; least region unique: True; equals propagator support: True
+  L =  6 q = 3: k(t), t = 0..17: 1 3 5 6 6 6 6 5 3 1 3 5 6 6 6 6 5 3
+         formula matches; least region unique: True; equals propagator support: True
+  L =  6 q = 5: k(t), t = 0..29: 1 3 5 6 6 6 6 6 6 6 6 6 6 5 3 1 3 5 6 6 6 6 6 6 6 6 6 6 5 3
+         formula matches; least region unique: True; equals propagator support: True
+  L =  8 q = 3: k(t), t = 0..23: 1 3 5 7 8 8 8 8 8 7 5 3 1 3 5 7 8 8 8 8 8 7 5 3
+         formula matches; least region unique: True; equals propagator support: True
+  L =  8 q = 5: k(t), t = 0..39: 1 3 5 7 8 8 8 8 8 8 8 8 8 8 8 8 8 7 5 3 1 3 5 7 8 8 8 8 8 8 8 8 8 8 8 8 8 7 5 3
+         formula matches; least region unique: True; equals propagator support: True
+  L = 10 q = 3: k(t), t = 0..29: 1 3 5 7 9 10 10 10 10 10 10 9 7 5 3 1 3 5 7 9 10 10 10 10 10 10 9 7 5 3
+         formula matches; least region unique: True; equals propagator support: True
+  L = 10 q = 5: k(t), t = 0..49: 1 3 5 7 9 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 9 7 5 3 1 3 5 7 9 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 9 7 5 3
+         formula matches; least region unique: True; equals propagator support: True
+  brute-force fibre control L = 2, q = 3, t = 0..5: matches formula
+  brute-force fibre control L = 4, q = 3, t = 0..11: matches formula
+
+## Labels (plan section 5)
+  MM1 kernel-proved: True
+  MM2 kernel-proved: True
+  MM3 kernel-proved: True
+  MM4 kernel-proved: True
+  MM5 kernel-proved: True
+  MM6 kernel-proved: True
+  MM7 kernel-proved: True
+  D2 with the designated tap separates delay line from decoupled carrier: w = 1 True; w = 0 True
+
+controls: all pass
+MOVE-REDUCES: A moving record satisfies M2 for the joint holder over its window, and an orbit of a declared symmetry is same-holder retention for the relabelled dynamics.
+ACCESS-NEEDS-INTERFACE: D2 separates the delay line from the decoupled carrier for a reader family fixed before evaluation, and does not with unrestricted region readers on the bare wire.
+RING-CONE: the formula k(t) = min(2 tau + 1, 2(qL/2 - tau) + 1, L) is kernel-proved for all even L and odd q > 1; the computed table (L <= 10, q in {3, 5}) agrees.
+FRAME-NEEDED: No criterion in MM7's class separates the bare wire from same-holder retention under the identity dynamics.
+
+## D2 separation by (s, w): delay line, {tap} vs decoupled carrier, {tap}
+  Y: D2 holds on the tapped delay line and fails on the decoupled carrier; n: otherwise
+  s:      0  1  2  3  4  5  6  7  8  9 10 11 12
+  w = 0:  Y  Y  Y  Y  n  Y  Y  Y  n  Y  Y  Y  n
+  w = 1:  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y
+  w = 2:  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y
+  w = 3:  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y  Y
+  no separation at (s, w; D2 tapped, D2 decoupled): (4, 0; False, False), (8, 0; False, False), (12, 0; False, False)
+
+## Joint holder over [1, 1 + w] on the bare wire: (M1) at s = 1
+  w = 0: cells [1]: M1 holds
+  w = 1: cells [1, 2]: M1 holds
+  w = 2: cells [1, 2, 3]: M1 holds
+  w = 3: cells [1, 2, 3, 0]: M1 fails

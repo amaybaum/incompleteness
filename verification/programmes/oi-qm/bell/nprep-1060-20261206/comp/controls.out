@@ -1,0 +1,12 @@
+PASS C1 outside the cone the remote kick leaves each readout unchanged state by state
+PASS C1 outside the cone, 5760 herald-selected laws on the ring (Z_2, L = 6): max |S| = 2 <= 2
+PASS C2 coset-law PR box: CHSH = 4 exactly
+PASS C2 outcome-level no-signalling holds
+PASS C2 complete-record no-signalling fails (wing B's complete state carries a): T-NB's first alternative
+PASS C3 uniform laws on graphs of Z_4 bijections are no-signalling in complete records for every kick pair
+PASS C3 the 8 affine couplings give max |S| = 2 (values ['2'])
+PASS C3 countercontrol: all 16 non-affine bijections reach |S| = 3 (values ['3'])
+C3 witness (g, d_1, e_1): ((0, 1, 3, 2), (1, 1), (1, 1))
+PASS C4 the point mass of a response table is no-signalling iff the table is local (all 256)
+PASS C4 countercontrol: 16 of 256 tables are local (not all, not none)
+CONTROLS GREEN

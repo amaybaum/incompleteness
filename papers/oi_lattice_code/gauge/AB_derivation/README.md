@@ -5,26 +5,23 @@ This directory contains the finite-lattice perturbation theory calculation of th
 are evaluated independently of the fitted SU(2)/SU(3) product; their extrapolation
 to infinite volume depends on the assumed leading finite-size power.
 
-## Headline result
+## Status
 
-**A·B ≈ 48–62 across finite-size models; comparison inconclusive.**
-The fitted product is **A·B = 46.4**, from observed SU(2)/SU(3) couplings at M_Z.
+**The finite-lattice sums have no infinite-volume limit that tests the fitted product A·B.**
+The per-N values grow with N (SM.md §6.2.1), and the two sums they combine use different
+infrared cutoffs: the volume in one, the gluon mass `m` in the other. Extrapolations
+of the values up to N = 40 depend on the assumed finite-size law: a 1/N² fit to the last three
+values gives about 50, and a 1/N fit to N = 20-40 about 61. They neither support nor contradict
+the fit.
 
-The selected 1/N² fit and Shanks extrapolators give the estimate
-**A·B = 48.0 ± 1.5**, where the quoted spread excludes leading-power uncertainty
-and subleading systematics. A leading 1/N fit gives approximately 61 and fits
-the six-point sequence better. The cross-check remains inconclusive pending
-substantially larger lattices or a derivation of the leading finite-size power
-(SM.md §6.2.1); the 48–62 range is a range of model estimates, not a confidence interval.
+The fitted product A·B = 46.4 printed for comparison comes from the observed couplings
+at M_Z with the input 1/α_0 = 23.25. It enters no sum. With 1/α_0 = 23.36 the
+fitted parameters are those of SM.md §6.2.1. The threshold parameters are fitted, not derived.
 
-The model-conditional A·B calculation supplies a numerical threshold cross-check. The SU(2) and SU(3) entries in SM.md §6.3 remain
-**retrodictions**: δ₀ and the full `C_2`-dependent threshold parameterization are
-still empirical (δ₀ is treated as empirical input — see SM.md §6.2). Per SM.md §6.3,
-deriving the `C_2`-dependent threshold parameters from first-principles lattice PT
-is the open computational task that would upgrade the SU(2) and SU(3) couplings
-from retrodictions to strict predictions. The finite-lattice calculation gives a few-percent comparison with the fit only
-under the selected 1/N²/Shanks extrapolation; the comparison across finite-size
-models remains inconclusive.
+The sections below describe the calculation as it was carried out. Where they call the conversion
+formula validated, or 48 the expected value, this section and SM.md §6.2.1 take precedence.
+`bubble_with_F3.py`, `c_F3_sweep.py`, `v4g_extension.py` and `reproduce_AB_with_wilson_tadpole.py`
+are historical calculations whose review is pending.
 
 ## Quick reproduction
 
@@ -44,7 +41,7 @@ The `C_2`-dependent threshold contributes to `1/α_i(M_Z)` via
 in the induced gauge theory:
 
 1. **Ingredient**: Induced gauge propagator `D_ind(k) = 1/(k̂²·Π_s)`, with
-   `Π_s(0)` the paper's 1-loop staggered VP (converges to 0.308).
+   `Π_s(0)` the paper's 1-loop staggered VP (converges to 0.310).
 
 2. **Diagrams**: Bubble (two Wilson 3-gluon vertices) + FP ghost (with
    induced propagator). Tadpole with continuum V_4g contributes only to
@@ -94,7 +91,7 @@ among the selected estimators, excluding leading-power and subleading uncertaint
 | File | Purpose |
 |------|---------|
 | `reproduce_AB.py` | **End-to-end driver.** Runs all calculations. |
-| `paper_pi_s.py` | Compute `Π_s(0)` (1-loop staggered VP) — reproduces paper's 0.308 |
+| `paper_pi_s.py` | Compute `Π_s(0)` (1-loop staggered VP) — limit 0.310 |
 | `yang_mills_lattice.py` | Wilson-action 3-gluon vertex `V_3g_ym` and continuum reference |
 | `bubble_at_finite_p.py` | `Σ^{μν}_bubble(p)` via 2×V_3g + 2×D_ind |
 | `ghost_self_energy.py` | FP ghost bubble (supports standard and induced propagators) |
@@ -262,10 +259,10 @@ python3 n12_driver.py aggregate  # finalize when done
 The paper's text (SM.md line 564) and code (`oi_lattice_code/gauge/two_loop_vp.py`)
 define `Π_s` with different formulas:
 
-- **Text**: `Π_s = ∫[cos²/D − cos²·sin²/D²]` → converges to 0.308
+- **Text**: `Π_s = ∫[cos²/D − cos²·sin²/D²]` → converges to 0.310
 - **Code**: `Pi_1 = V2/D²` → gives ~40 at N=16, m=0.05
 
-The calculation in `reproduce_AB.py` follows the TEXT convention (matching 1/α_0 = 23.25).
+The calculation in `reproduce_AB.py` follows the TEXT convention (matching 1/α_0 = 23.36).
 The code's `Pi_1` is internally used as `D_gauge = 1/(p²·Pi_1)` but
 does NOT equal the Π_s that appears in 1/α_0 = 24π·Π_s.
 

@@ -1,0 +1,7 @@
+PASS M5-1 Bob's local state before the update, (b, rB) = (c1, K), is independent of Alice's data (the source's step I(a:B) = 0 holds for it)
+PASS M5-2 Bob's post-update outcome is not a function of his own pre-update state and input: the update reads Alice's register, so Bob's processing is not local
+PASS M5-3 operationally, Bob's outcome alone is independent of Alice's data for each K
+PASS M5-4 Bob's response-complete family (b_0, b_1) carries Alice's input x = a0^a1 exactly: I(x : (b_0, b_1)) = 1 bit
+PASS M5-5 on this OI_resp realization van Dam's protocol gives I(a_K : m, b | K) = 1 for both K: the IC sum is 2 > m = 1
+PASS M5-6 two independent copies of the realization form a bijection of the 256 product states; every record is a classical configuration
+ck6_checks: ALL PASS

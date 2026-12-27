@@ -1,0 +1,4421 @@
+{
+ "schema": "clause (f) independent verification, non-author",
+ "candidate": "e5fa0b4648997e8fbacc0459c352f4d82721479d",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "P": "4c79be642ca631573f06b444903be75ec4f5e2b6",
+ "simulated_F_local": "76aea271f800b733e836cf74743d2d9c0df31235",
+ "item2i_check_sha256": "e5f99ef6e18e79f6a37032f03945d66d4f0ab7b90342195dea0fead318ee3df7",
+ "item2i_exit_status": 0,
+ "item2i_result_sha256": "ab404a5f62de639ba2c6e86b20db8559f31bc0905915e54527d7e830797e2916",
+ "M_sha256": "9eccbcf8ac960b0289c921a124e610a73ecded651caebb0c85592ca5fa0bbccf",
+ "method": "Conditions of (c1), (c2), (c3) and (d) re-derived from git objects by scripts/rederive.py, which imports nothing from item2i_check.py; L_f re-implemented and checked equal to the pinned edits_check.line_map on every file (control: 0 mismatches); the admitted sets were also derived independently from M and equal the checker's. Listed sites classified by reading the H line (and the X line where spliced) under #1169 comment 7092885251 (a).",
+ "rederive_summary": {
+  "control_line_map_mismatch_files": [],
+  "sets_equal": {
+   "c1": true,
+   "c2": true,
+   "c3": true
+  },
+  "counts_mine": {
+   "c1": 22,
+   "c2": 7,
+   "c3": 119
+  },
+  "counts_checker": {
+   "c1": 22,
+   "c2": 7,
+   "c3": 119
+  },
+  "only_mine": {
+   "c1": [],
+   "c2": [],
+   "c3": []
+  },
+  "only_checker": {
+   "c1": [],
+   "c2": [],
+   "c3": []
+  },
+  "d": [
+   [
+    "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+    [
+     "D185"
+    ],
+    "D185",
+    true
+   ],
+   [
+    "ptr site book/ch19-open-problems.md:212 has no edit",
+    [
+     "D184"
+    ],
+    "D184",
+    true
+   ]
+  ],
+  "frozen_blob_H": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+  "rows_blob_H": "5efa2ac1029ceda8294007fb8918b877c3ddce9e",
+  "stale_blob_E": "d5bcaba676220cf66dd64b2e3db52c837fe34582",
+  "edits_blob_E": "911bab3b99fd74aaf17b23af4ee5d3925d71961b"
+ },
+ "counts": {
+  "c3/admitted/confirmed": 119,
+  "c1/listed/classified": 5,
+  "c1/admitted/confirmed": 22,
+  "c2/admitted/confirmed": 7,
+  "d/admitted/confirmed": 2,
+  "e/listed/classified": 7
+ },
+ "entries": [
+  {
+   "index": 197,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/README.md:100",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B1: \"finiteness posit\" pointer, outside the P0 pattern set",
+    "maps_back_to": 100,
+    "H_counterparts_of_pin_line": [
+     100
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "754c823bb06d79816f78165a051e4f25561c056d",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "754c823bb06d79816f78165a051e4f25561c056d",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 198,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:167",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B1: FULL readers-guide \"finiteness posit\" pointer",
+    "maps_back_to": 167,
+    "H_counterparts_of_pin_line": [
+     167
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 199,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:436",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): finite-return criterion within the recurrence cycle (finite stated)",
+    "maps_back_to": 436,
+    "H_counterparts_of_pin_line": [
+     436
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 200,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:454",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "none: the (NR) corollary inserted by Phase 1 (E5/B-units); states the weaker condition",
+    "maps_back_to": 454,
+    "H_counterparts_of_pin_line": [
+     454
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 201,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:464",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space",
+    "maps_back_to": 464,
+    "H_counterparts_of_pin_line": [
+     464
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 202,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:494",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "new",
+    "reason": "FULL mirror of book/ch01-observation.md:161: B1: \"indivisibility across the recurrence cycle ... present wherever a rooted visible map is not a permutation\", unqualified",
+    "maps_back_to": 494,
+    "H_counterparts_of_pin_line": [
+     494
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 203,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:617",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated",
+    "maps_back_to": 617,
+    "H_counterparts_of_pin_line": [
+     617
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 204,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:638",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer",
+    "maps_back_to": 638,
+    "H_counterparts_of_pin_line": [
+     638
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 205,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:672",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated",
+    "maps_back_to": 672,
+    "H_counterparts_of_pin_line": [
+     672
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 206,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:712",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "FULL:710",
+    "reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)",
+    "maps_back_to": 712,
+    "H_counterparts_of_pin_line": [
+     712
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 207,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:822",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "FULL:820",
+    "reason": "STAGE1ii NOT FOLLOWING global-phase site",
+    "maps_back_to": 822,
+    "H_counterparts_of_pin_line": [
+     822
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 208,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:999",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated",
+    "maps_back_to": 999,
+    "H_counterparts_of_pin_line": [
+     999
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 209,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1087",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "FULL mirror of book/ch03-structural-realism.md:226: B1: \"finiteness posit\" pointer, outside the P0 pattern set",
+    "maps_back_to": 1087,
+    "H_counterparts_of_pin_line": [
+     1087
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 210,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1152",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "FULL mirror of book/ch04-methodology.md:48: B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1152,
+    "H_counterparts_of_pin_line": [
+     1152
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 211,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1220",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 1220,
+    "H_counterparts_of_pin_line": [
+     1220
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 212,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1250",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "FULL:1248",
+    "reason": "FULL mirror of book/ch04-methodology.md:146: B1: classical-dimension obstruction family",
+    "maps_back_to": 1250,
+    "H_counterparts_of_pin_line": [
+     1250
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 213,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1270",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 1270,
+    "H_counterparts_of_pin_line": [
+     1270
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 214,
+   "clause": "c1",
+   "disposition": "listed",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1282",
+   "H_line_text_sha256": "230e214e102ccf50dc658e2deb63e7f2676931e47232ed385bea260080ee223d",
+   "classification": "finite-scoped",
+   "reason": "The only finiteness on the H line (FULL:1282) is \"An exact finite permutation has recurrent compressions\", a property of a finite permutation used to delimit the exclusion to the iterated coarse description; it attributes no finiteness to S. Byte-identical twin of ch04:178.",
+   "verdict": "classified"
+  },
+  {
+   "index": 216,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1330",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer",
+    "maps_back_to": 1330,
+    "H_counterparts_of_pin_line": [
+     1330
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 217,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1380",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "FULL:1378",
+    "reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)",
+    "maps_back_to": 1380,
+    "H_counterparts_of_pin_line": [
+     1380
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 218,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1510",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 1510,
+    "H_counterparts_of_pin_line": [
+     1510
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 219,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1521",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 1521,
+    "H_counterparts_of_pin_line": [
+     1521
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 220,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1573",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "FULL mirror of book/ch06-matter-content.md:62: B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1573,
+    "H_counterparts_of_pin_line": [
+     1573
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 221,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1605",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "FULL mirror of book/ch06-matter-content.md:94: B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1605,
+    "H_counterparts_of_pin_line": [
+     1605
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 222,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:1719",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "FULL mirror of book/ch06-matter-content.md:208: B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1719,
+    "H_counterparts_of_pin_line": [
+     1719
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 223,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:3990",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:3990",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     3992
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     3992
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 225,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:4919",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:4919",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     4921
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     4921
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 226,
+   "clause": "c2",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:4919",
+   "rederived": {
+    "p0_id": "FULL:4916",
+    "unique_s0": true,
+    "s0_file": "book/The-Incompleteness-of-Observation-FULL.md",
+    "s0_line": 4917,
+    "s0_code": "unit",
+    "h_corresponds_to_s0_line": true,
+    "H_counterparts_of_s0_line": [
+     4919
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 227,
+   "clause": "c1",
+   "disposition": "listed",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:4927",
+   "H_line_text_sha256": "bb7017906da085f000e76305101f78997c7c849568df15e79879f67de8484396",
+   "classification": "finite-scoped",
+   "reason": "H counterpart FULL:4929: the only finiteness is \"reciprocal transition counts under the counting hidden prior of a finite model in Chapter 6 §6.3\", attributed to a stated finite model (the D483/D484 wording). The second anchor-carrying line, FULL:4829, states determinism of the bijection on S and no finiteness.",
+   "verdict": "classified"
+  },
+  {
+   "index": 229,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5150",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5150",
+    "frozen_site_exists": true,
+    "frozen_code": "none",
+    "anchor_lines_at_H": [
+     5152
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     5152
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 231,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5222",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5222",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     5224
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     5224
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 233,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5268",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5268",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     5270
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     5270
+    ]
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 235,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5477",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5477",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     5479
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     5479
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 237,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5532",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5532",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     5534
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     5534
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 239,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5664",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5664",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     5666
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     5666
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 241,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5769",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:5769",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     5771
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     5771
+    ]
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 242,
+   "clause": "c2",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:5769",
+   "rederived": {
+    "p0_id": "FULL:5766",
+    "unique_s0": true,
+    "s0_file": "book/The-Incompleteness-of-Observation-FULL.md",
+    "s0_line": 5767,
+    "s0_code": "none",
+    "h_corresponds_to_s0_line": true,
+    "H_counterparts_of_s0_line": [
+     5769
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 243,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:6092",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:6092",
+    "frozen_site_exists": true,
+    "frozen_code": "none",
+    "anchor_lines_at_H": [
+     6094
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     6094
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 245,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:6265",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:6265",
+    "frozen_site_exists": true,
+    "frozen_code": "ptr",
+    "anchor_lines_at_H": [
+     6267
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     6267
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 246,
+   "clause": "c2",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:6265",
+   "rederived": {
+    "p0_id": "FULL:6262",
+    "unique_s0": true,
+    "s0_file": "book/The-Incompleteness-of-Observation-FULL.md",
+    "s0_line": 6263,
+    "s0_code": "ptr",
+    "h_corresponds_to_s0_line": true,
+    "H_counterparts_of_s0_line": [
+     6265
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 247,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:6428",
+   "rederived": {
+    "K": "book/The-Incompleteness-of-Observation-FULL.md:6428",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     6430
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     6430
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 249,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/appendix-a-prediction-status.md:30",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 30,
+    "H_counterparts_of_pin_line": [
+     30
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 250,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/appendix-a-prediction-status.md:85",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 85,
+    "H_counterparts_of_pin_line": [
+     85
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 251,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/appendix-a-prediction-status.md:217",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 217,
+    "H_counterparts_of_pin_line": [
+     217
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "06081d77ab373d3c5fb21a36e248f03150502421",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 252,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/appendix-b-derivations.md:92",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): CP-indivisibility from \"a non-permutation rooted map and finiteness\" (finite stated)",
+    "maps_back_to": 92,
+    "H_counterparts_of_pin_line": [
+     92
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "0fa1d61bb4e74880c9e2b5c04715b1449646e387",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "f91b596df8f463425076a307566e9f2a44bbe2b8",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 253,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/appendix-b-derivations.md:415",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space",
+    "maps_back_to": 415,
+    "H_counterparts_of_pin_line": [
+     415
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "0fa1d61bb4e74880c9e2b5c04715b1449646e387",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "f91b596df8f463425076a307566e9f2a44bbe2b8",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 254,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/appendix-c-objections.md:110",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B1: \"finiteness posit\" pointer, outside the P0 pattern set",
+    "maps_back_to": 110,
+    "H_counterparts_of_pin_line": [
+     110
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "9942283746c5619f3334a6f631b0f1a82b889401",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "1b2bb7cdf2cbe970b42e229ba981bcf9cec3343a",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 255,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/appendix-c-objections.md:273",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 273,
+    "H_counterparts_of_pin_line": [
+     273
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "9942283746c5619f3334a6f631b0f1a82b889401",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "1b2bb7cdf2cbe970b42e229ba981bcf9cec3343a",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 256,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch01-observation.md:103",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): finite-return criterion within the recurrence cycle (finite stated)",
+    "maps_back_to": 103,
+    "H_counterparts_of_pin_line": [
+     103
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 257,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch01-observation.md:121",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "none: the (NR) corollary inserted by Phase 1 (E5/B-units); states the weaker condition",
+    "maps_back_to": 121,
+    "H_counterparts_of_pin_line": [
+     121
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 258,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch01-observation.md:131",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space",
+    "maps_back_to": 131,
+    "H_counterparts_of_pin_line": [
+     131
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 259,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch01-observation.md:161",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "new",
+    "reason": "B1: \"indivisibility across the recurrence cycle ... present wherever a rooted visible map is not a permutation\", unqualified",
+    "maps_back_to": 161,
+    "H_counterparts_of_pin_line": [
+     161
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 260,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch01-observation.md:284",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated",
+    "maps_back_to": 284,
+    "H_counterparts_of_pin_line": [
+     284
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "67af2ee517f0774d1491b67caa2ab946c8243b3e",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "a8ef82fe8d5cf888600cf2988f709b9390d58d19",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 261,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch02-substratum.md:8",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer",
+    "maps_back_to": 8,
+    "H_counterparts_of_pin_line": [
+     8
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "d604f3892db9c6f404736ca7aea69e1e47c06d8b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 262,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch02-substratum.md:42",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated",
+    "maps_back_to": 42,
+    "H_counterparts_of_pin_line": [
+     42
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "d604f3892db9c6f404736ca7aea69e1e47c06d8b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 263,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch02-substratum.md:82",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "ch02-substratum:82",
+    "reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)",
+    "maps_back_to": 82,
+    "H_counterparts_of_pin_line": [
+     82
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "d604f3892db9c6f404736ca7aea69e1e47c06d8b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 264,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch02-substratum.md:192",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "ch02-substratum:192",
+    "reason": "STAGE1ii NOT FOLLOWING global-phase site",
+    "maps_back_to": 192,
+    "H_counterparts_of_pin_line": [
+     192
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "d604f3892db9c6f404736ca7aea69e1e47c06d8b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "0c58d060b66fb984655e76a4045101c71f60efe4",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 265,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch03-structural-realism.md:138",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated",
+    "maps_back_to": 138,
+    "H_counterparts_of_pin_line": [
+     138
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "8ca1c6cf3c046e5ec9da144507674752b38fdb35",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "8ca1c6cf3c046e5ec9da144507674752b38fdb35",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 266,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch03-structural-realism.md:226",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B1: \"finiteness posit\" pointer, outside the P0 pattern set",
+    "maps_back_to": 226,
+    "H_counterparts_of_pin_line": [
+     226
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "8ca1c6cf3c046e5ec9da144507674752b38fdb35",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "8ca1c6cf3c046e5ec9da144507674752b38fdb35",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 267,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch04-methodology.md:48",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 48,
+    "H_counterparts_of_pin_line": [
+     48
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "843bafd86944dce0f2ceac28ae18967ece90b8ed",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "f6976cea62e54e699b63f4d982282ca5f1e92382",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 268,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch04-methodology.md:116",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 116,
+    "H_counterparts_of_pin_line": [
+     116
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "843bafd86944dce0f2ceac28ae18967ece90b8ed",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "f6976cea62e54e699b63f4d982282ca5f1e92382",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 269,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch04-methodology.md:146",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "ch04-methodology:146",
+    "reason": "B1: classical-dimension obstruction family",
+    "maps_back_to": 146,
+    "H_counterparts_of_pin_line": [
+     146
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "843bafd86944dce0f2ceac28ae18967ece90b8ed",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "f6976cea62e54e699b63f4d982282ca5f1e92382",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 270,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch04-methodology.md:166",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 166,
+    "H_counterparts_of_pin_line": [
+     166
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "843bafd86944dce0f2ceac28ae18967ece90b8ed",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "f6976cea62e54e699b63f4d982282ca5f1e92382",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 271,
+   "clause": "c1",
+   "disposition": "listed",
+   "subject": "book/ch04-methodology.md:178",
+   "H_line_text_sha256": "da4479a39d66a60af2f97d8c86f7b88bd63b062d75ed39ded4022bc86f732154",
+   "classification": "finite-scoped",
+   "reason": "Byte-identical to FULL:1282: \"An exact finite permutation has recurrent compressions\" is a property of a finite permutation, not of S.",
+   "verdict": "classified"
+  },
+  {
+   "index": 273,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch05-gauge-structure.md:15",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer",
+    "maps_back_to": 15,
+    "H_counterparts_of_pin_line": [
+     15
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "47d803c76c5b56e280ec77cea5e77ea652396883",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "936206438372466391d8f913ef2ab702368e83e3",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 274,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch05-gauge-structure.md:65",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "ch05-gauge-structure:65",
+    "reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)",
+    "maps_back_to": 65,
+    "H_counterparts_of_pin_line": [
+     65
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "47d803c76c5b56e280ec77cea5e77ea652396883",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "936206438372466391d8f913ef2ab702368e83e3",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 275,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch05-gauge-structure.md:195",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 195,
+    "H_counterparts_of_pin_line": [
+     195
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "47d803c76c5b56e280ec77cea5e77ea652396883",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "936206438372466391d8f913ef2ab702368e83e3",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 276,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch06-matter-content.md:10",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 10,
+    "H_counterparts_of_pin_line": [
+     10
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "3c2b949ea7ee755065598e37a66032872346278b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b0802add354084f179d7bfb31029b8d2632331c4",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 277,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch06-matter-content.md:62",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 62,
+    "H_counterparts_of_pin_line": [
+     62
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "3c2b949ea7ee755065598e37a66032872346278b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b0802add354084f179d7bfb31029b8d2632331c4",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 278,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch06-matter-content.md:94",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 94,
+    "H_counterparts_of_pin_line": [
+     94
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "3c2b949ea7ee755065598e37a66032872346278b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b0802add354084f179d7bfb31029b8d2632331c4",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 279,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch06-matter-content.md:208",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 208,
+    "H_counterparts_of_pin_line": [
+     208
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "3c2b949ea7ee755065598e37a66032872346278b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b0802add354084f179d7bfb31029b8d2632331c4",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 280,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch15-quantum-engineering.md:113",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): indivisibility \"across the recurrence cycle\" or \"at the recurrence scale\" without a finite-representative or (NR) qualifier in the sentence",
+    "maps_back_to": 113,
+    "H_counterparts_of_pin_line": [
+     113
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "5c393a672c28abda76f5ca82dfdcf269f9603ec6",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "5c393a672c28abda76f5ca82dfdcf269f9603ec6",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 281,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch18-beyond.md:188",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "N13: \"A finite model is periodic with period N\" (ch18 §18.7)",
+    "maps_back_to": 188,
+    "H_counterparts_of_pin_line": [
+     188
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "2c657dc7b2b02c962251bafe0f6abc0f3d8fc416",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d44c29fc48a7b4042c6f3a5f947eade6f028d00c",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 282,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch18-beyond.md:196",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 196,
+    "H_counterparts_of_pin_line": [
+     196
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "2c657dc7b2b02c962251bafe0f6abc0f3d8fc416",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d44c29fc48a7b4042c6f3a5f947eade6f028d00c",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 283,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch19-open-problems.md:80",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 80,
+    "H_counterparts_of_pin_line": [
+     80
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "0831b17683fb8e47e5a16abc296165c264475c7f",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "e1d19321bb1c28739eb674ab0fb2b45dc6a83cd2",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 284,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch19-open-problems.md:152",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 152,
+    "H_counterparts_of_pin_line": [
+     152
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "0831b17683fb8e47e5a16abc296165c264475c7f",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "e1d19321bb1c28739eb674ab0fb2b45dc6a83cd2",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 285,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/ch19-open-problems.md:198",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B1: \"On a finite lattice\" (speculative horizon/flatness remark); owner A4 formulation",
+    "maps_back_to": 198,
+    "H_counterparts_of_pin_line": [
+     198
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "0831b17683fb8e47e5a16abc296165c264475c7f",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "e1d19321bb1c28739eb674ab0fb2b45dc6a83cd2",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 286,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/glossary.md:105",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "glossary:105",
+    "reason": "owner Q3 (#1169 c.7035888700; P2 §13 nit 4): glossary:105 lags M:131 \"or (NR)\"; Phase 3",
+    "maps_back_to": 105,
+    "H_counterparts_of_pin_line": [
+     105
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "23c6664d25234f71ee1c0493acdac1ad164decc2",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "c756371cf1a49944ebf08c297f5819b6b884b57a",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 287,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "book/readers-guide.md:79",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B1: \"finiteness posit\" pointer, outside the P0 pattern set",
+    "maps_back_to": 79,
+    "H_counterparts_of_pin_line": [
+     79
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "5878f7704b208f14f03ce870d3f0f85b8e5c24fd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "5878f7704b208f14f03ce870d3f0f85b8e5c24fd",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 288,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Complexity.md:374",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): recurrence of a closed or fixed finite model, stated as finite",
+    "maps_back_to": 374,
+    "H_counterparts_of_pin_line": [
+     374
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "f7e170931965766c0804a344275ee52ddef9ccba",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "2988ac423c0672d852cae4abc5b8672e48369299",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 289,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Complexity.md:474",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): indivisibility \"across the recurrence cycle\" or \"at the recurrence scale\" without a finite-representative or (NR) qualifier in the sentence",
+    "maps_back_to": 474,
+    "H_counterparts_of_pin_line": [
+     474
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "f7e170931965766c0804a344275ee52ddef9ccba",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "2988ac423c0672d852cae4abc5b8672e48369299",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 290,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/GR.md:90",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space",
+    "maps_back_to": 90,
+    "H_counterparts_of_pin_line": [
+     90
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "a82b97c0ee564fa3e62b21869852fe6db57e8cd5",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "e0b3b70fae82741d5af563f4811bf958962d89c6",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 291,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Introduction.md:67",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): recurrence of a closed or fixed finite model, stated as finite",
+    "maps_back_to": 67,
+    "H_counterparts_of_pin_line": [
+     67
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "91ee2ba36e26607a708de8fef42805b05bce5812",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "91ee2ba36e26607a708de8fef42805b05bce5812",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 292,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Introduction.md:135",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B1: classical-dimension obstruction family",
+    "maps_back_to": 135,
+    "H_counterparts_of_pin_line": [
+     135
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "91ee2ba36e26607a708de8fef42805b05bce5812",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "91ee2ba36e26607a708de8fef42805b05bce5812",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 293,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:60",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "Main:60",
+    "reason": "item (ii) and the status Remark sentence carrying it",
+    "maps_back_to": 60,
+    "H_counterparts_of_pin_line": [
+     60
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 294,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:131",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "none: the (NR) corollary inserted by Phase 1 (E5/B-units); states the weaker condition",
+    "maps_back_to": 131,
+    "H_counterparts_of_pin_line": [
+     131
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 295,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:159",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "new",
+    "reason": "extended scan (read by hand): indivisibility \"across the recurrence cycle\" or \"at the recurrence scale\" without a finite-representative or (NR) qualifier in the sentence",
+    "maps_back_to": 159,
+    "H_counterparts_of_pin_line": [
+     159
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 296,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:356",
+   "rederived": {
+    "K": "papers/Main.md:356",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     360
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     360
+    ]
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 298,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:358",
+   "rederived": {
+    "K": "papers/Main.md:358",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     362
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     362
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 299,
+   "clause": "c2",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:358",
+   "rederived": {
+    "p0_id": "Main:352",
+    "unique_s0": true,
+    "s0_file": "papers/Main.md",
+    "s0_line": 354,
+    "s0_code": "none",
+    "h_corresponds_to_s0_line": true,
+    "H_counterparts_of_s0_line": [
+     358
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 300,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:564",
+   "rederived": {
+    "K": "papers/Main.md:564",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     568
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     568
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 301,
+   "clause": "c2",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:564",
+   "rederived": {
+    "p0_id": "Main:558",
+    "unique_s0": true,
+    "s0_file": "papers/Main.md",
+    "s0_line": 560,
+    "s0_code": "none",
+    "h_corresponds_to_s0_line": true,
+    "H_counterparts_of_s0_line": [
+     564
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 302,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:568",
+   "rederived": {
+    "K": "papers/Main.md:568",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     572
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     572
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 304,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:586",
+   "rederived": {
+    "K": "papers/Main.md:586",
+    "frozen_site_exists": true,
+    "frozen_code": "ptr",
+    "anchor_lines_at_H": [
+     590
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     590
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 306,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:588",
+   "rederived": {
+    "K": "papers/Main.md:588",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     592
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     592
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 308,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:606",
+   "rederived": {
+    "K": "papers/Main.md:606",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     610
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     610
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 310,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:664",
+   "rederived": {
+    "K": "papers/Main.md:664",
+    "frozen_site_exists": true,
+    "frozen_code": "none",
+    "anchor_lines_at_H": [
+     668
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     668
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 311,
+   "clause": "c2",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:664",
+   "rederived": {
+    "p0_id": "Main:658",
+    "unique_s0": true,
+    "s0_file": "papers/Main.md",
+    "s0_line": 660,
+    "s0_code": "none",
+    "h_corresponds_to_s0_line": true,
+    "H_counterparts_of_s0_line": [
+     664
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 312,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:732",
+   "rederived": {
+    "K": "papers/Main.md:732",
+    "frozen_site_exists": true,
+    "frozen_code": "ptr",
+    "anchor_lines_at_H": [
+     736
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     736
+    ]
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 314,
+   "clause": "c1",
+   "disposition": "listed",
+   "subject": "papers/Main.md:748",
+   "H_line_text_sha256": "f6607e025af6ae08c93f5fe17a0791f05881e18ed34d627f6bdc76cf4a6b26cf",
+   "classification": "carrying no finiteness statement",
+   "reason": "H line 752 is the heading \"### 4.6 Structural Exclusion of Observers from Fast-Mixing Regions\"; no sentence states or uses finiteness of the substratum, the universe, S or the total configuration space.",
+   "verdict": "classified"
+  },
+  {
+   "index": 316,
+   "clause": "c1",
+   "disposition": "admitted",
+   "subject": "papers/Main.md:780",
+   "rederived": {
+    "K": "papers/Main.md:780",
+    "frozen_site_exists": true,
+    "frozen_code": "unit",
+    "anchor_lines_at_H": [
+     784
+    ],
+    "one_line": true,
+    "corresponds": true,
+    "H_counterparts_of_p": [
+     784
+    ]
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c01617731f5b71e213aaaf6f98efc282b05a4d7a",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "6e098a60505d8c24ff6c29552c6db32221947240",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 318,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Medicine.md:35",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "new",
+    "reason": "extended scan (read by hand): Medicine (Phase-3 file): \"at the recurrence scale from a non-permutation rooted map and finiteness\"",
+    "maps_back_to": 35,
+    "H_counterparts_of_pin_line": [
+     35
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "02737d919bb99c66b676c1859c4bfc25439b040b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "ac05cbc6f549a42b45bf39e281786753fbd61080",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 319,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:14",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 14,
+    "H_counterparts_of_pin_line": [
+     14
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 320,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:30",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer",
+    "maps_back_to": 30,
+    "H_counterparts_of_pin_line": [
+     30
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 321,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:36",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 36,
+    "H_counterparts_of_pin_line": [
+     36
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 322,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:60",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer",
+    "maps_back_to": 60,
+    "H_counterparts_of_pin_line": [
+     60
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 323,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:202",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "SM:202",
+    "reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)",
+    "maps_back_to": 202,
+    "H_counterparts_of_pin_line": [
+     202
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 324,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:242",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "SM:242",
+    "reason": "Q2 resolved on main at fbca1df9 (Theorem 1a for any set S)",
+    "maps_back_to": 242,
+    "H_counterparts_of_pin_line": [
+     242
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 325,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:286",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "fermion theorem statements (O-A4 row 18; owner Q1)",
+    "maps_back_to": 286,
+    "H_counterparts_of_pin_line": [
+     286
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 326,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:302",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "fermion theorem statements (O-A4 row 18; owner Q1)",
+    "maps_back_to": 302,
+    "H_counterparts_of_pin_line": [
+     302
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 327,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:434",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "fermion theorem statements (O-A4 row 18; owner Q1)",
+    "maps_back_to": 434,
+    "H_counterparts_of_pin_line": [
+     434
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 328,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:440",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "fermion theorem statements (O-A4 row 18; owner Q1)",
+    "maps_back_to": 440,
+    "H_counterparts_of_pin_line": [
+     440
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 329,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:456",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "fermion theorem statements (O-A4 row 18; owner Q1)",
+    "maps_back_to": 456,
+    "H_counterparts_of_pin_line": [
+     456
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 330,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:535",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "fermion theorem statements (O-A4 row 18; owner Q1)",
+    "maps_back_to": 535,
+    "H_counterparts_of_pin_line": [
+     535
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 331,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:539",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "SM:539",
+    "reason": "period-lattice condition sites named by the A1-PHASE2 review (owner Q1)",
+    "maps_back_to": 539,
+    "H_counterparts_of_pin_line": [
+     539
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 332,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:543",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "fermion theorem statements (O-A4 row 18; owner Q1)",
+    "maps_back_to": 543,
+    "H_counterparts_of_pin_line": [
+     543
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 333,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:645",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 645,
+    "H_counterparts_of_pin_line": [
+     645
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 334,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:711",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 711,
+    "H_counterparts_of_pin_line": [
+     711
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 335,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:713",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 713,
+    "H_counterparts_of_pin_line": [
+     713
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 336,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:751",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 751,
+    "H_counterparts_of_pin_line": [
+     751
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 337,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:783",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 783,
+    "H_counterparts_of_pin_line": [
+     783
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 338,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:801",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 801,
+    "H_counterparts_of_pin_line": [
+     801
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 339,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:803",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "SM:803",
+    "reason": "N12: SM:803 states the pushforward of the uniform measure without qualification; its status (\"a load-bearing commitment\") is stated two paragraphs later at SM:809; review decides whether the paragraph-level qualification suffices",
+    "maps_back_to": 803,
+    "H_counterparts_of_pin_line": [
+     803
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 340,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:813",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 813,
+    "H_counterparts_of_pin_line": [
+     813
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 341,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:817",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 817,
+    "H_counterparts_of_pin_line": [
+     817
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 342,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1138",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1138,
+    "H_counterparts_of_pin_line": [
+     1138
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 343,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1140",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1140,
+    "H_counterparts_of_pin_line": [
+     1140
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 344,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1144",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1144,
+    "H_counterparts_of_pin_line": [
+     1144
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 345,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1261",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1261,
+    "H_counterparts_of_pin_line": [
+     1261
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 346,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1267",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1267,
+    "H_counterparts_of_pin_line": [
+     1267
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 347,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1300",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1300,
+    "H_counterparts_of_pin_line": [
+     1300
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 348,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1302",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1302,
+    "H_counterparts_of_pin_line": [
+     1302
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 349,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1520",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 1520,
+    "H_counterparts_of_pin_line": [
+     1520
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 350,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1536",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "period-lattice condition sites named by the A1-PHASE2 review (owner Q1)",
+    "maps_back_to": 1536,
+    "H_counterparts_of_pin_line": [
+     1536
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 351,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1546",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 1546,
+    "H_counterparts_of_pin_line": [
+     1546
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 352,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1582",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 1582,
+    "H_counterparts_of_pin_line": [
+     1582
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 353,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/SM.md:1656",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "B2: finite-L lattice numerics or the A·B extrapolation family",
+    "maps_back_to": 1656,
+    "H_counterparts_of_pin_line": [
+     1656
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "ebf5f675b4147a3c081fe9c8598fee030ded67dd",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "9051f99da7b7000890ab307605d9e4471efd3ccc",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 354,
+   "clause": "c1",
+   "disposition": "listed",
+   "subject": "papers/Structure.md:718",
+   "H_line_text_sha256": "56c64dd9c51959afbb167084ef3e19a87d5ba66ce250e9b7933c50b22e41a1f5",
+   "classification": "finite-scoped",
+   "reason": "H line 718: \"the overall recurrence time of a finite representative\"; finiteness is attributed to a finite representative, and the conclusion is conditioned on the effective-mixing hypothesis and C2 in its timescale form.",
+   "verdict": "classified"
+  },
+  {
+   "index": 355,
+   "clause": "c2",
+   "disposition": "admitted",
+   "subject": "papers/Structure.md:718",
+   "rederived": {
+    "p0_id": "Structure:718",
+    "unique_s0": true,
+    "s0_file": "papers/Structure.md",
+    "s0_line": 718,
+    "s0_code": "unit",
+    "h_corresponds_to_s0_line": true,
+    "H_counterparts_of_s0_line": [
+     718
+    ]
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 356,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Structure.md:730",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "Phase 2 amendment splice (A-C1..A-C6): \"finite under A1\" pointer",
+    "maps_back_to": 730,
+    "H_counterparts_of_pin_line": [
+     730
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 357,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Structure.md:732",
+   "rederived": {
+    "via": "new_site_rules",
+    "p0_id": "new",
+    "reason": "Phase 2 amendment splice A-C4: pointer",
+    "maps_back_to": 732,
+    "H_counterparts_of_pin_line": [
+     732
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "ptr",
+    "frozen_code": "ptr"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 358,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Structure.md:734",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "p2-census",
+    "reason": "STAGE1ii NOT FOLLOWING global-phase site",
+    "maps_back_to": 734,
+    "H_counterparts_of_pin_line": [
+     734
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 359,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Structure.md:1000",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space",
+    "maps_back_to": 1000,
+    "H_counterparts_of_pin_line": [
+     1000
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 360,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Structure.md:1110",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated",
+    "maps_back_to": 1110,
+    "H_counterparts_of_pin_line": [
+     1110
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 361,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Structure.md:1165",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): recurrence-scale P-indivisibility stated with a finite return, finite representative or finite configuration space",
+    "maps_back_to": 1165,
+    "H_counterparts_of_pin_line": [
+     1165
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 362,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Structure.md:1224",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "new",
+    "reason": "B1: \"indivisible at recurrence scale\" in a comparison table, no finite-representative or (NR) qualification",
+    "maps_back_to": 1224,
+    "H_counterparts_of_pin_line": [
+     1224
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "74ed314f12ae308d2ee02e5ecbef0a8c1ecf3f44",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "43e6cd939bf4c01a970e6105b74059b29c4f4152",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 363,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Substratum.md:56",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "Substratum:56",
+    "reason": "STAGE1ii T11b, T11c; also INFLOW (X-82)",
+    "maps_back_to": 56,
+    "H_counterparts_of_pin_line": [
+     56
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 364,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Substratum.md:60",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): explicit finite model or finite torus statement, A1-free as stated",
+    "maps_back_to": 60,
+    "H_counterparts_of_pin_line": [
+     60
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 365,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Substratum.md:98",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "Substratum:98",
+    "reason": "A4 finite periodic lattice clause and its mirrors (O-A4 row 1; P2 §3.3)",
+    "maps_back_to": 98,
+    "H_counterparts_of_pin_line": [
+     98
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 366,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Substratum.md:401",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "Substratum:401",
+    "reason": "STAGE1ii NOT FOLLOWING global-phase site",
+    "maps_back_to": 401,
+    "H_counterparts_of_pin_line": [
+     401
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 367,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Substratum.md:415",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "extended scan (read by hand): Theorem 19 reciprocity stated \"under the counting hidden prior of a finite model\" (finite-only, visible)",
+    "maps_back_to": 415,
+    "H_counterparts_of_pin_line": [
+     415
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "none",
+    "frozen_code": "none"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 368,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Substratum.md:533",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "Substratum:533",
+    "reason": "B1: classical-dimension obstruction family",
+    "maps_back_to": 533,
+    "H_counterparts_of_pin_line": [
+     533
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": true,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 369,
+   "clause": "c3",
+   "disposition": "admitted",
+   "subject": "papers/Substratum.md:542",
+   "rederived": {
+    "via": "site_overrides",
+    "p0_id": "extra",
+    "reason": "STAGE1ii NOT FOLLOWING global-phase site",
+    "maps_back_to": 542,
+    "H_counterparts_of_pin_line": [
+     542
+    ],
+    "h_corresponds_to_h": true,
+    "received_code": "unit",
+    "frozen_code": "unit"
+   },
+   "texts_identical_pin_vs_H": false,
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "bd78df2835c85218cafb72292b256ed25142b3d8",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "b8ba017998bfb5a67c75807c59db430e1d2e41af",
+    "frozen_site_map_blob": "297ce4728fa17c86b64f99745d99b83b8d64eee8",
+    "rows_blob": "5efa2ac1029ceda8294007fb8918b877c3ddce9e"
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 370,
+   "clause": "d",
+   "disposition": "admitted",
+   "subject": "ptr site book/The-Incompleteness-of-Observation-FULL.md:5282 has no edit",
+   "record": "D185",
+   "rederived": {
+    "pin_line": 5282,
+    "H_counterparts": [
+     5284
+    ],
+    "records_meeting": [
+     "D185"
+    ],
+    "h_matches_PTR": false,
+    "h_matches_REPO_PAT": false
+   },
+   "g1_item4_reason_holds_at_h": true,
+   "removal": {
+    "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+    "old_P_count_before": 1,
+    "old_P_count_after": 0,
+    "new_P_count_after": 1
+   },
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "c92f836a54b6a0dc0fa5f391974fc9caff57738b",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "d8173b7dbe0650989eebb99167eef434d136d6ce",
+    "P_edits_blob": "ec384fdfbc12937b860e2f226355e8c5d94820a5",
+    "stale_records_blob": "d5bcaba676220cf66dd64b2e3db52c837fe34582",
+    "H_line": 5284
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 371,
+   "clause": "d",
+   "disposition": "admitted",
+   "subject": "ptr site book/ch19-open-problems.md:212 has no edit",
+   "record": "D184",
+   "rederived": {
+    "pin_line": 212,
+    "H_counterparts": [
+     212
+    ],
+    "records_meeting": [
+     "D184"
+    ],
+    "h_matches_PTR": false,
+    "h_matches_REPO_PAT": false
+   },
+   "g1_item4_reason_holds_at_h": true,
+   "removal": {
+    "parent": "13f5c66aa3a9f995676d99ede847490c829e14f2",
+    "old_P_count_before": 1,
+    "old_P_count_after": 0,
+    "new_P_count_after": 1
+   },
+   "objects": {
+    "pin": "e837e3dbaa605efc867a213f3345cee14c36d8f5",
+    "pin_blob": "0831b17683fb8e47e5a16abc296165c264475c7f",
+    "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+    "H_blob": "e1d19321bb1c28739eb674ab0fb2b45dc6a83cd2",
+    "P_edits_blob": "ec384fdfbc12937b860e2f226355e8c5d94820a5",
+    "stale_records_blob": "d5bcaba676220cf66dd64b2e3db52c837fe34582",
+    "H_line": 212
+   },
+   "verdict": "confirmed"
+  },
+  {
+   "index": 372,
+   "clause": "e",
+   "disposition": "listed",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:770",
+   "H_line_text_sha256": "77e6e5f4f8fb1bf2781da2eb3cca1b64a0fb7bb455bce9252f4607ed14376186",
+   "classification": "finite-scoped",
+   "reason": "\"For a finite set of hidden configurations C_H with the uniform hidden prior and any bijection σ of C_H ...\"; the |C_H|!-element subgroup is stated under that explicit hypothesis. Byte-identical twin of ch02:140.",
+   "verdict": "classified"
+  },
+  {
+   "index": 373,
+   "clause": "e",
+   "disposition": "listed",
+   "subject": "book/The-Incompleteness-of-Observation-FULL.md:774",
+   "H_line_text_sha256": "204b7701303ce0c94036ef0eb2f0e22216965bdcd413a73765a265b144844ac9",
+   "classification": "carrying no finiteness statement",
+   "reason": "Generator (iii): a decoupled ancillary factor \"of any dimension\"; the only finiteness-related clause is that an infinite factor under uniform counting has no normalization and is not covered, a scope limit on the factor, not a statement or use of finiteness of S. Twin of ch02:144; at X the line is spliced by D371/D373 (= D370/D372), which keep that limit.",
+   "verdict": "classified"
+  },
+  {
+   "index": 374,
+   "clause": "e",
+   "disposition": "listed",
+   "subject": "book/ch02-substratum.md:140",
+   "H_line_text_sha256": "77e6e5f4f8fb1bf2781da2eb3cca1b64a0fb7bb455bce9252f4607ed14376186",
+   "classification": "finite-scoped",
+   "reason": "Byte-identical to FULL:770: explicit \"For a finite set of hidden configurations C_H\" hypothesis.",
+   "verdict": "classified"
+  },
+  {
+   "index": 375,
+   "clause": "e",
+   "disposition": "listed",
+   "subject": "book/ch02-substratum.md:144",
+   "H_line_text_sha256": "204b7701303ce0c94036ef0eb2f0e22216965bdcd413a73765a265b144844ac9",
+   "classification": "carrying no finiteness statement",
+   "reason": "Byte-identical to FULL:774 at H: factor of any dimension; the infinite-factor clause is a normalization limit on the factor, not a finiteness statement about S. Spliced at X by D370/D372.",
+   "verdict": "classified"
+  },
+  {
+   "index": 376,
+   "clause": "e",
+   "disposition": "listed",
+   "subject": "papers/Main.md:768",
+   "H_line_text_sha256": "375f3d287641e4a7a7123cffd29dc2b0b9ab66541043d299ca4c669520a39dcc",
+   "classification": "finite-scoped",
+   "reason": "Observer-selection corollary: its one finiteness statement is \"For an equilibrium macrostate of a finite representative of (S, φ), canonical typicality ...\"; finiteness is attributed to a finite representative, and the selection rule is conditional on (EM) at the stated rate.",
+   "verdict": "classified"
+  },
+  {
+   "index": 377,
+   "clause": "e",
+   "disposition": "listed",
+   "subject": "papers/SM.md:122",
+   "H_line_text_sha256": "675607a6c305eeb88a7f86d5f8e2f58f9b738c6a5a58919d19745a358002b854",
+   "classification": "finite-scoped",
+   "reason": "Area-law lemma for the mod-q wave equation in the uniform state class under H-μ(φ,Θ), \"assumed as a hypothesis and not adopted\"; \"a finite carrier's counting law\" is named only as the finite alternative that finite-window data cannot distinguish. No finiteness of S is stated or used.",
+   "verdict": "classified"
+  },
+  {
+   "index": 378,
+   "clause": "e",
+   "disposition": "listed",
+   "subject": "papers/Substratum.md:262",
+   "H_line_text_sha256": "8f373980a426249640c3122ea129b9c38cf1bf1e78dd09a03d8bca4d93c4a665",
+   "classification": "carrying no finiteness statement",
+   "reason": "Theorem 24(iii) extension: \"a fixed-interface result for a factor of any cardinality\"; an unnormalizable infinite factor is excluded by normalization, not by finiteness of S. Spliced at X by D362/D364, which add \"the uniform hidden prior on a finite C_H\" as the theorem hypothesis (finite-scoped at X).",
+   "verdict": "classified"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+== Controls (run first; any failure voids every verdict)
+  [PASS] G0 L=4 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=4 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=6 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=6 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=8 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=8 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=10 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=10 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=12 q=3: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0 L=12 q=5: M = update on a basis; M^(qL) = 1; M^(qL/2) = tau_(L/2)
+  [PASS] G0b binary ring L=9: F^-1 F = id on all 2^18 states
+  K-valid Q4 (L=12, P=4, q=3, |K|=19683): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+  [PASS] K-valid accepted: passes existence
+  K-hard (L=8, q=3): a=T disj=T free0=F XT=T prep=F rec=F persist=T b=F c1=F c2=T c3=F | diag: copy=T prepared-at-some-time<s=T
+  [PASS] K-hard fails (c1) and (c3): c2=T (the record law matches the target law, as built)
+  K-tuned (L=12, P=6, q=3): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=F c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+  [PASS] K-tuned fails (c1) on provenance, passes (c2) and (c3)
+  [PASS] K-inject fails (a): fails (a)
+  [PASS] K-one-tick fails (b) on persistence alone: record held at times [12, 13, 16, 17] of 0..30
+  [PASS] K-one-tick, same arrangement with one opportunity, passes: passes existence
+  [PASS] K-wire (half-turn) fails (b): fails (b) [transfer: record without a holder prepared by the update]
+  [PASS] K-wire (R = T at s = 0) fails (b): fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+  [PASS] K-nocopy (no_copy_unready, L=4 q=3, every t <= qL)
+controls: all pass
+
+== E1 (items 1-2): Q-CON witness cosets and SM 4.1.2's fixed rests; exact over one orbit period
+  Q-CON L=6 P=2 (case B) (q=3, t=9, s=12, |K|=729, literal=True): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     prepared at times [9] of 0..18; records f=[0, 1] at times [4, 5, 12, 13]; budget control T
+  Q-CON L=8 P=4 (case B) (q=3, t=1, s=2, |K|=729, literal=True): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     prepared at times [1, 13] of 0..24; records f=[0, 1, 0, 1] at times [2, 3, 4, 5, 6, 7, 8, 9, 14, 15, 16, 17, 18, 19, 20, 21]; budget control T
+  Q-CON L=4 P=4 (case C) (q=3, t=6, s=8, |K|=27, literal=True): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     prepared at times [6] of 0..12; records f=[1, 0] at times [2, 3, 4, 5, 8, 9, 10, 11]; budget control T
+  Q-CON L=6 P=2 (case B) (q=5, t=15, s=22, |K|=15625, literal=True): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     prepared at times [15] of 0..30; records f=[0, 1] at times [6, 7, 22, 23]; budget control T
+  Q-CON L=8 P=4 (case B) (q=5, t=1, s=2, |K|=15625, literal=True): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     prepared at times [1, 21] of 0..40; records f=[0, 1, 0, 1] at times [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]; budget control T
+  Q-CON L=4 P=4 (case C) (q=5, t=10, s=12, |K|=125, literal=True): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     prepared at times [10] of 0..20; records f=[1, 0] at times [2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19]; budget control T
+  SM prep L=4 q=3: ring_region_prep on all 8 regions R with R ∩ (R+L/2) = ∅ at qL/2: T; site 0 pair prepared at [5, 6, 7], slice at [4, 5, 6, 7] (of 0..12)
+  SM prep L=4 q=5: ring_region_prep on all 8 regions R with R ∩ (R+L/2) = ∅ at qL/2: T; site 0 pair prepared at [9, 10, 11], slice at [8, 9, 10, 11] (of 0..20)
+  SM prep L=6 q=3: ring_region_prep on all 26 regions R with R ∩ (R+L/2) = ∅ at qL/2: T; site 0 pair prepared at [7, 8, 9, 10, 11], slice at [6, 7, 8, 9, 10, 11] (of 0..18)
+  SM prep L=6 q=5: ring_region_prep on all 26 regions R with R ∩ (R+L/2) = ∅ at qL/2: T; site 0 pair prepared at [13, 14, 15, 16, 17], slice at [12, 13, 14, 15, 16, 17] (of 0..30)
+  SM prep L=8 q=3: ring_region_prep on all 80 regions R with R ∩ (R+L/2) = ∅ at qL/2: T; site 0 pair prepared at [9, 10, 11, 12, 13, 14, 15], slice at [8, 9, 10, 11, 12, 13, 14, 15] (of 0..24)
+  SM prep L=8 q=5: ring_region_prep on all 80 regions R with R ∩ (R+L/2) = ∅ at qL/2: T; site 0 pair prepared at [17, 18, 19, 20, 21, 22, 23], slice at [16, 17, 18, 19, 20, 21, 22, 23] (of 0..40)
+  SM prep L=10 q=3: ring_region_prep on all 242 regions R with R ∩ (R+L/2) = ∅ at qL/2: T; site 0 pair prepared at [11, 12, 13, 14, 15, 16, 17, 18, 19], slice at [10, 11, 12, 13, 14, 15, 16, 17, 18, 19] (of 0..30)
+  SM prep L=10 q=5: ring_region_prep on all 242 regions R with R ∩ (R+L/2) = ∅ at qL/2: T; site 0 pair prepared at [21, 22, 23, 24, 25, 26, 27, 28, 29], slice at [20, 21, 22, 23, 24, 25, 26, 27, 28, 29] (of 0..50)
+  SM records L=4 q=3: half_turn_swap T, copy_cur T, copy_cur_only T, window (L-1 times around qL/2) T; window holds at [5, 6, 7]
+    SM half-turn transfer (L=4, q=3, s=6, |K|=6561): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM copy_cur (L=4, q=3, s=7, |K|=2187): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM window (fwd, s=0) (L=4, q=3, s=6, |K|=81): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+  SM records L=4 q=5: half_turn_swap T, copy_cur T, copy_cur_only T, window (L-1 times around qL/2) T; window holds at [9, 10, 11]
+    SM half-turn transfer (L=4, q=5, s=10, |K|=390625): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM copy_cur (L=4, q=5, s=11, |K|=78125): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM window (fwd, s=0) (L=4, q=5, s=10, |K|=625): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+  SM records L=6 q=3: half_turn_swap T, copy_cur T, copy_cur_only T, window (L-1 times around qL/2) T; window holds at [7, 8, 9, 10, 11], memory_reuse T
+    SM half-turn transfer (L=6, q=3, s=9, |K|=531441): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM copy_cur (L=6, q=3, s=10, |K|=177147): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM window (fwd, s=0) (L=6, q=3, s=9, |K|=81): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM memory_reuse first record (L=6, q=3, s=1, |K|=2187): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM memory_reuse reuse record (L=6, q=3, s=10, |K|=2187): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+       verdict: passes existence; budget control T
+  SM records L=6 q=5: half_turn_swap T, copy_cur T, copy_cur_only T, window (L-1 times around qL/2) T; window holds at [13, 14, 15, 16, 17], memory_reuse T
+    SM half-turn transfer (L=6, q=5, s=15, |K|=244140625): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM copy_cur (L=6, q=5, s=16, |K|=48828125): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM window (fwd, s=0) (L=6, q=5, s=15, |K|=625): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM memory_reuse first record (L=6, q=5, s=1, |K|=78125): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM memory_reuse reuse record (L=6, q=5, s=16, |K|=78125): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+       verdict: passes existence; budget control T
+  SM records L=8 q=3: half_turn_swap T, copy_cur T, copy_cur_only T, window (L-1 times around qL/2) T; window holds at [9, 10, 11, 12, 13, 14, 15], memory_reuse T
+    SM half-turn transfer (L=8, q=3, s=12, |K|=43046721): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM copy_cur (L=8, q=3, s=13, |K|=14348907): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM window (fwd, s=0) (L=8, q=3, s=12, |K|=81): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM memory_reuse first record (L=8, q=3, s=1, |K|=177147): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM memory_reuse reuse record (L=8, q=3, s=13, |K|=177147): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+       verdict: passes existence; budget control T
+  SM records L=8 q=5: half_turn_swap T, copy_cur T, copy_cur_only T, window (L-1 times around qL/2) T; window holds at [17, 18, 19, 20, 21, 22, 23], memory_reuse T
+    SM half-turn transfer (L=8, q=5, s=20, |K|=152587890625): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM copy_cur (L=8, q=5, s=21, |K|=30517578125): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM window (fwd, s=0) (L=8, q=5, s=20, |K|=625): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM memory_reuse first record (L=8, q=5, s=1, |K|=48828125): a=T disj=T free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=F
+       verdict: fails (b) [transfer: record without a holder prepared by the update]
+    SM memory_reuse reuse record (L=8, q=5, s=21, |K|=48828125): a=T disj=T free0=T XT=T prep=T rec=T persist=T b=T c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+       verdict: passes existence; budget control T
+
+== E2 (items 4, 5, 25): the request c delivered to the holder; Pi = c uniform, P(c=1) = 1/4
+  E2 identity (preparation-loading 4.1-4.2; NATIVE-PREP-SRC-1 3), exact:
+    L=9: F bijective on 2^18 states T; c=0: U_c[(6)]=1/256 correct-load-under-U_c=1/4 countercontrol(8)=T eta=U_c|(6) T F(eta)=I_c T A_1=c T A_2=Z T beta<eta T F(beta)<=I_c T beta deficit 13 bits; c=1: U_c[(6)]=1/256 correct-load-under-U_c=1/4 countercontrol(8)=T eta=U_c|(6) T F(eta)=I_c T A_1=c T A_2=Z T beta<eta T F(beta)<=I_c T beta deficit 13 bits
+    L=10: F bijective on 2^20 states T; c=0: U_c[(6)]=1/256 correct-load-under-U_c=1/4 countercontrol(8)=T eta=U_c|(6) T F(eta)=I_c T A_1=c T A_2=Z T beta<eta T F(beta)<=I_c T beta deficit 15 bits; c=1: U_c[(6)]=1/256 correct-load-under-U_c=1/4 countercontrol(8)=T eta=U_c|(6) T F(eta)=I_c T A_1=c T A_2=Z T beta<eta T F(beta)<=I_c T beta deficit 15 bits
+    L=11: F bijective on 2^22 states T; c=0: U_c[(6)]=1/256 correct-load-under-U_c=1/4 countercontrol(8)=T eta=U_c|(6) T F(eta)=I_c T A_1=c T A_2=Z T beta<eta T F(beta)<=I_c T beta deficit 17 bits; c=1: U_c[(6)]=1/256 correct-load-under-U_c=1/4 countercontrol(8)=T eta=U_c|(6) T F(eta)=I_c T A_1=c T A_2=Z T beta<eta T F(beta)<=I_c T beta deficit 17 bits
+  E2 eta L=9 (|supp|=128): a=T disj=F free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+     verdict: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+     diag slot-level holder X_1: free0=F copy=F verdict-if-declared: fails (b) [holder's state fixed at time 0 by the arrangement]
+     diag undeclared holder site -1 at s=2: passes existence
+  E2 eta L=10 (|supp|=512): a=T disj=F free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+     verdict: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+     diag slot-level holder X_1: free0=F copy=F verdict-if-declared: fails (b) [holder's state fixed at time 0 by the arrangement]
+     diag undeclared holder site -1 at s=2: passes existence
+  E2 eta L=11 (|supp|=2048): a=T disj=F free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+     verdict: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+     diag slot-level holder X_1: free0=F copy=F verdict-if-declared: fails (b) [holder's state fixed at time 0 by the arrangement]
+     diag undeclared holder site -1 at s=2: passes existence
+  E2 beta L=9 (|supp|=4): a=T disj=F free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+     verdict: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+     diag slot-level holder X_1: free0=F copy=F verdict-if-declared: fails (b) [holder's state fixed at time 0 by the arrangement]
+     diag undeclared holder site -1 at s=2: fails (b) [holder's state fixed at time 0 by the arrangement]
+  E2 beta L=10 (|supp|=4): a=T disj=F free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+     verdict: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+     diag slot-level holder X_1: free0=F copy=F verdict-if-declared: fails (b) [holder's state fixed at time 0 by the arrangement]
+     diag undeclared holder site -1 at s=2: fails (b) [holder's state fixed at time 0 by the arrangement]
+  E2 beta L=11 (|supp|=4): a=T disj=F free0=T XT=T prep=F rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=F prepared-at-some-time<s=F
+     verdict: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+     diag slot-level holder X_1: free0=F copy=F verdict-if-declared: fails (b) [holder's state fixed at time 0 by the arrangement]
+     diag undeclared holder site -1 at s=2: fails (b) [holder's state fixed at time 0 by the arrangement]
+
+== E3 (items 6, 12): physical-interface 5's write into the declared observer (sites 0, 1), retained over two opportunities (s = 2 .. 4)
+  E3 eta L=9 c=0 (|supp|=64): a=T disj=T free0=F XT=T prep=T rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement]; record times of 0..12: [2, 3, 4]
+     diag undeclared holder site 3: t=1 verdict-if-declared: passes existence; persist(2..4)=F
+  E3 eta L=9 c=1 (|supp|=64): a=T disj=T free0=F XT=T prep=T rec=T persist=F b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement] [record not retained over two opportunities]; record times of 0..12: [2, 3]
+     diag undeclared holder site 3: t=1 verdict-if-declared: passes existence; persist(2..4)=F
+  E3 eta L=10 c=0 (|supp|=256): a=T disj=T free0=F XT=T prep=T rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement]; record times of 0..12: [2, 3, 4]
+     diag undeclared holder site 3: t=1 verdict-if-declared: passes existence; persist(2..4)=F
+  E3 eta L=10 c=1 (|supp|=256): a=T disj=T free0=F XT=T prep=T rec=T persist=F b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement] [record not retained over two opportunities]; record times of 0..12: [2, 3]
+     diag undeclared holder site 3: t=1 verdict-if-declared: passes existence; persist(2..4)=F
+  E3 eta L=11 c=0 (|supp|=1024): a=T disj=T free0=F XT=T prep=T rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement]; record times of 0..12: [2, 3, 4]
+     diag undeclared holder site 3: t=1 verdict-if-declared: passes existence; persist(2..4)=F
+  E3 eta L=11 c=1 (|supp|=1024): a=T disj=T free0=F XT=T prep=T rec=T persist=F b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement] [record not retained over two opportunities]; record times of 0..12: [2, 3]
+     diag undeclared holder site 3: t=1 verdict-if-declared: passes existence; persist(2..4)=F
+  E3 beta L=9 c=0 (|supp|=2): a=T disj=T free0=F XT=T prep=T rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement]; record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
+  E3 beta L=9 c=1 (|supp|=2): a=T disj=T free0=F XT=T prep=T rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement]; record times of 0..12: [2, 3, 4, 5, 8, 9, 10, 11, 12]
+  E3 beta L=10 c=0 (|supp|=2): a=T disj=T free0=F XT=T prep=T rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement]; record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  E3 beta L=10 c=1 (|supp|=2): a=T disj=T free0=F XT=T prep=T rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement]; record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  E3 beta L=11 c=0 (|supp|=2): a=T disj=T free0=F XT=T prep=T rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement]; record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  E3 beta L=11 c=1 (|supp|=2): a=T disj=T free0=F XT=T prep=T rec=T persist=T b=F c1=T c2=T c3=T | diag: copy=T prepared-at-some-time<s=T
+     verdict: fails (b) [holder's state fixed at time 0 by the arrangement]; record times of 0..12: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+== E4 (items 8, 9, 11): readiness from a stated configuration; measure-carried readiness against (a)
+  readiness carried by the time-0 law: (a)=T; by conditioning on a later ready event without a herald: (a)=F; on a herald written by the update with failure mass kept: (a)=T
+  E1 passes with the budget control (cone_budget) satisfied: 10
+
+verdict (generated from the check booleans above; valid only over 'controls: all pass')
+item 1  Q-CON L=6 P=2 (case B) q=3: passes existence
+item 1  Q-CON L=8 P=4 (case B) q=3: passes existence
+item 1  Q-CON L=4 P=4 (case C) q=3: passes existence
+item 1  Q-CON L=6 P=2 (case B) q=5: passes existence
+item 1  Q-CON L=8 P=4 (case B) q=5: passes existence
+item 1  Q-CON L=4 P=4 (case C) q=5: passes existence
+item 2  SM 4.1.2 ring statements over one orbit period (preparation L = 4..10, records L = 4..8; q = 3, 5): all confirmed
+item 2  SM half-turn transfer L=4 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM copy_cur L=4 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM window (fwd, s=0) L=4 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM half-turn transfer L=4 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM copy_cur L=4 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM window (fwd, s=0) L=4 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM half-turn transfer L=6 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM copy_cur L=6 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM window (fwd, s=0) L=6 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM memory_reuse first record L=6 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM memory_reuse reuse record L=6 q=3: passes existence
+item 2  SM half-turn transfer L=6 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM copy_cur L=6 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM window (fwd, s=0) L=6 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM memory_reuse first record L=6 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM memory_reuse reuse record L=6 q=5: passes existence
+item 2  SM half-turn transfer L=8 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM copy_cur L=8 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM window (fwd, s=0) L=8 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM memory_reuse first record L=8 q=3: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM memory_reuse reuse record L=8 q=3: passes existence
+item 2  SM half-turn transfer L=8 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM copy_cur L=8 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM window (fwd, s=0) L=8 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM memory_reuse first record L=8 q=5: fails (b) [transfer: record without a holder prepared by the update]
+item 2  SM memory_reuse reuse record L=8 q=5: passes existence
+item 2  torus statements: not checked (plan E1)
+items 4, 5, 25  E2 eta L=9: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+items 4, 5, 25  E2 eta L=10: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+items 4, 5, 25  E2 eta L=11: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+items 4, 5, 25  E2 beta L=9: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+items 4, 5, 25  E2 beta L=10: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+items 4, 5, 25  E2 beta L=11: fails (b) [R meets T: the target lies in the holder's own coordinates at time 0]
+items 4, 5, 25  E2 forward-loading identity: confirmed
+item 4  Fredkin-Toffoli candidate (CP-PREP-1): fails (a) as recorded (another law); its F part is the E2 line
+items 6, 12  E3 eta L=9 c=0: fails (b) [holder's state fixed at time 0 by the arrangement]
+items 6, 12  E3 eta L=9 c=1: fails (b) [holder's state fixed at time 0 by the arrangement] [record not retained over two opportunities]
+items 6, 12  E3 eta L=10 c=0: fails (b) [holder's state fixed at time 0 by the arrangement]
+items 6, 12  E3 eta L=10 c=1: fails (b) [holder's state fixed at time 0 by the arrangement] [record not retained over two opportunities]
+items 6, 12  E3 eta L=11 c=0: fails (b) [holder's state fixed at time 0 by the arrangement]
+items 6, 12  E3 eta L=11 c=1: fails (b) [holder's state fixed at time 0 by the arrangement] [record not retained over two opportunities]
+items 6, 12  E3 beta L=9 c=0: fails (b) [holder's state fixed at time 0 by the arrangement]
+items 6, 12  E3 beta L=9 c=1: fails (b) [holder's state fixed at time 0 by the arrangement]
+items 6, 12  E3 beta L=10 c=0: fails (b) [holder's state fixed at time 0 by the arrangement]
+items 6, 12  E3 beta L=10 c=1: fails (b) [holder's state fixed at time 0 by the arrangement]
+items 6, 12  E3 beta L=11 c=0: fails (b) [holder's state fixed at time 0 by the arrangement]
+items 6, 12  E3 beta L=11 c=1: fails (b) [holder's state fixed at time 0 by the arrangement]
+item 8  N-8 origin rule (F part): passes existence for the arranged configurations of E1 that pass; typicality not tested
+item 9  decision 7 'until readiness is sourced' (F part): passes existence for the arranged configurations of E1 that pass; typicality not tested
+item 11  K-16 H-sel ceiling (T part): undecided (typicality, posit (iv); not tested)
+item 15  SC-04 (#1377): fails (b) as recorded (E5, no control; repeatable-measurement-feasibility DECISION.md L3: at the exact ready signature for a common second request the first result cannot be read from the same four coordinates (kept: two opportunities))
+item 15  SC-05 (#1363): undecided (E5, no control; diffusion-readiness ASSESSMENT.md L3-6: stops at the local temperature gradient; transport, readiness, replenishment and control tests unreached)
+item 15  SC-06 (O-ACC): undecided (E5, no control; O-ACC.md L354: first stop is the producer; selector, held address and read not exhibited)
+item 15  SC-18 (TUNE-1): undecided (E5, no control; TUNE-1-SOURCING-r2.md L14, L282: stop at the ready resource)
+item 15  SC-19 (PSH): undecided (E5, no control; physical-source-hypotheses LEDGER.md: documentary stops; no access chain evaluated)
+item 15  SC-20b (accrec): undecided (E5, no control; accrec: Part B VOID, diagnostic INCONCLUSIVE, positives capped in advance)
+item 15  SC-24 (controller): undecided (E5, no control; substratum native-later-operand-and-controller.md L126-139: physical-source gate open at the controller's original-time source)
+item 16  native-preparation-quantum-behaviour: undecided (E5, no control; first outstanding link: matched incident preparation and delivered setting)
+item 16  native-producer-capture-marker: fails (b) as recorded (E5, no control; 1-NATIVE-PRODUCER-RESULT.md L3: the simultaneous rounding constraints exclude the exact line target for all six preparations of the family)
+item 16  two-path-interference: undecided (E5, no control; first admission test: matched incident and single-arm preparation)
+item 16  organized-preparation: undecided (E5, no control; first stop: no established correspondence for matched loading windows)
+item 16  access-detection-erasure: undecided (E5, no control; stop at production of the matched incident precursor)
+item 16  hobs-* (11 records): undecided (E5, no control; each stops at a preparation, launch or readiness link; several compare laboratory mechanisms not under the (xiii) update)
+item 18  #1059 (c) physical factory: undecided (E5, no control; born physical-law-selection-1059-20261201 RESULT.md L3: stopped at the native preload source)
+item 19  #868 preparer for the pair operation: undecided (E5, no control; oi-qm-ext-1 pair-operation-source.md L166: first gap is the concrete pair update and preparer)
+item 24  SC-03 components (d), (e): undecided (E5, no control; kept components (a)-(c) carry no positive R-o result on main (audit II.5a); i17 is an exclusion)

@@ -1,0 +1,6 @@
+OIBridge declarations named in the screened part (9): C4r, IsRowStochastic, PIndivisibleWithin, c4r_implies_pIndivisible, overlap_of_nonPermutation, rootMass, tv, tv_revives_of_nearReturn, visibleIndicator
+unmodified file: 0 hits
+copy with T.symm reintroduced in section Rigid: 2 hits
+  file: equivalence type: 'nClass V]\n\ndef fwdBack (T : S ≃ S) : S → '
+  file: inverse of the map or an iterate: 'wdBack (T : S ≃ S) : S → S := T.symm\n\n \ndef fw'
+screen: pass (unmodified file passes; mutated copy fails)

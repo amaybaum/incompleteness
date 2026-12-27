@@ -1,0 +1,54 @@
+== C1: membership in class T on the box [-3,3]^6 (exhaustive, 117649 points)
+PASS C1 RZ satisfies (i)-(iv) on box : []
+PASS C1 TOS1 satisfies (i)-(iv) on box : []
+PASS C1 TOS2 satisfies (i)-(iv) on box : []
+PASS C1 TOS3 satisfies (i)-(iv) on box : []
+PASS C1 F25 satisfies (i)-(iv) on box : []
+PASS C1 control: 2max fails (iii) on box : [('odd', (-3, -3, -3, -3, -3, -2))]
+PASS C1 F25 has no rounding ties ((2n+5) odd for every integer n)
+== C2: normalized defect Psi_n(a,b) at mu = l^2, lambda = l^3 (A = l^4), exact
+PASS C2 RZ at a=['1', '3/10', '1/5'] b=['1', '0', '0']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=0, max mu*err=1/3
+PASS C2 RZ at a=['-2/5', '7/10', '1/10'] b=['1/4', '-1/3', '1/5']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=0, max mu*err=19/45
+PASS C2 RZ at a=['1/3', '-1/7', '1/2'] b=['-1/4', '1/8', '1/6']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=0, max mu*err=5/9
+PASS C2 TOS1 at a=['1', '3/10', '1/5'] b=['1', '0', '0']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=4/3, max mu*err=0
+PASS C2 TOS1 at a=['-2/5', '7/10', '1/10'] b=['1/4', '-1/3', '1/5']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=-67/90, max mu*err=1/3
+PASS C2 TOS1 at a=['1/3', '-1/7', '1/2'] b=['-1/4', '1/8', '1/6']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=11/36, max mu*err=2/3
+PASS C2 TOS2 at a=['1', '3/10', '1/5'] b=['1', '0', '0']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=-2/3, max mu*err=0
+PASS C2 TOS2 at a=['-2/5', '7/10', '1/10'] b=['1/4', '-1/3', '1/5']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=19/45, max mu*err=0
+PASS C2 TOS2 at a=['1/3', '-1/7', '1/2'] b=['-1/4', '1/8', '1/6']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=-19/36, max mu*err=0
+PASS C2 TOS3 at a=['1', '3/10', '1/5'] b=['1', '0', '0']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=-2/3, max mu*err=0
+PASS C2 TOS3 at a=['-2/5', '7/10', '1/10'] b=['1/4', '-1/3', '1/5']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=29/90, max mu*err=3/5
+PASS C2 TOS3 at a=['1/3', '-1/7', '1/2'] b=['-1/4', '1/8', '1/6']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=2/9, max mu*err=0
+PASS C2 F25 at a=['1', '3/10', '1/5'] b=['1', '0', '0']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=8/15, max mu*err=1/5
+PASS C2 F25 at a=['-2/5', '7/10', '1/10'] b=['1/4', '-1/3', '1/5']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=-67/225, max mu*err=13/25
+PASS C2 F25 at a=['1/3', '-1/7', '1/2'] b=['-1/4', '1/8', '1/6']: mu*|Psi_n - limit| <= 3 for l=8..256 : limit=11/90, max mu*err=3/5
+PASS C2 F25 response at a=(1,0.3,0.2), b=e1 is 6/5 (limit Psi = 8/15)
+PASS C2 F25 not AL: F25(mu(e1+e4))/mu -> 4/5 against 2/3 : ['4/5', '4/5', '4/5']
+== C3: probing map H -> (H r, diag H / 2), r = (1,1,1)
+PASS C3 probing map invertible : det = 1/4
+PASS C3 quadratic-profile neighbour differences = +-(Hr)_j + H_jj/2 (200 random H)
+== C4: direction-dependent members with isotropic plane-wave response
+PASS C4 sum_j c'_j = 0 (300 rational directions)
+PASS C4 sum_j c'_j n_j^2 = 0 (300 rational directions)
+PASS C4 c' nonzero at n^2 = (1/2,1/3,1/6) : ['-1/648', '1/324', '-1/648']
+PASS C4 G1 response vanishes exactly on plane-wave configurations (b ~ n^2)
+PASS C4 C-PW superposition point: G1 limit response nonzero : limit = 299477925335811252600/2047228144246916096013317
+PASS C4 C-PW point: G1 response at lambda/mu = 1e6 within 1e-9 of limit
+PASS C4 C-PW point: TOS1 and F25 limits nonzero : ['-4814/28665', '-9628/143325']
+PASS C4 G2 response at (lambda a, mu b) decays like (mu/lambda)^2 : [3.254025583761662e-05, 3.2544057109010137e-07, 3.254409512508773e-09]
+PASS C4 G2 is homogeneous of degree 1 and nonzero off V_- (not AL) : 3/140
+== C5: weak-defect identity (Lemma W), exact, 3D torus side 3, T = 9
+PASS C5 sum_t <chi_t, D_t> = sum_t <chi_{t-1}+chi_{t+1}-L chi_t, e_t> (5 random trajectories)
+== C6: oscillation-Lipschitz bound |3(F x - F y) - sum(x-y)| <= 5 osc(x-y)
+PASS C6 RZ: no violation in 20000 random pairs : max ratio 2/3
+PASS C6 TOS1: no violation in 20000 random pairs : max ratio 17/5
+PASS C6 TOS2: no violation in 20000 random pairs : max ratio 13/5
+PASS C6 TOS3: no violation in 20000 random pairs : max ratio 28/9
+PASS C6 F25: no violation in 20000 random pairs : max ratio 13/10
+PASS C6 2max: no violation in 20000 random pairs : max ratio 50/11
+PASS C6 constant 5 attained by 2max at x = e_0, y = 0
+PASS C6 control: covariant non-monotone rule violates the bound : violations 732
+== C7: symbol bound |e^{ik_j} - c|^2 <= 6 (1 - c^2), c = (cos k1 + cos k2 + cos k3)/3, on a rational grid
+PASS C7 polynomial inequality on 41^3 grid points (x = cos k_j)
+== summary
+ALL CONTROLS GREEN

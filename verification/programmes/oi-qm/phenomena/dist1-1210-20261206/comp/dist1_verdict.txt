@@ -1,0 +1,35 @@
+control K-HEL: green
+control K-SPEK: green
+control K-CONT: green
+control K-NONLIN: green
+control K-BB: green
+control K-SITE: green
+D0: proved (kernel lemmas for each step, assembled on paper in RESULT.md); exhaustive check at q=3, rings L=4,5,6 consistent
+D1 ring q=3 L=4 |E|=1, arm A: sufficient (3 of 3 cases); R's pair transparent at 2 of 3 positions
+D1 ring q=3 L=4 |E|=1, arm B (H-ISO-loc, every maximal law, each (position, law) a case): sufficient (48 of 48 cases)
+D1 ring q=3 L=4 |E|=2, arm A: incompatible-capacity (of 3 cases: incompatible-capacity 3); R's pair transparent at 1 of 3 positions
+D1 ring q=3 L=4 |E|=2, arm B (H-ISO-loc, every maximal law, each (position, law) a case): incompatible-capacity (of 12 cases: incompatible-capacity 12)
+D1 ring q=3 L=6 |E|=1, arm A: sufficient (5 of 5 cases); R's pair transparent at 5 of 5 positions
+D1 ring q=3 L=6 |E|=1, arm B (H-ISO-loc, every maximal law, each (position, law) a case): incompatible-pairing (of 1280 cases: incompatible-pairing 60, sufficient 1220)
+D1 ring q=3 L=6 |E|=2, arm A: sufficient (10 of 10 cases); R's pair transparent at 10 of 10 positions
+D1 ring q=3 L=6 |E|=2, arm B (H-ISO-loc, every maximal law, each (position, law) a case): incompatible-pairing (of 640 cases: incompatible-pairing 384, sufficient 256)
+D1 ring q=3 L=8 |E|=1, arm A: sufficient (7 of 7 cases); R's pair transparent at 7 of 7 positions
+D1 ring q=3 L=8 |E|=1, arm B (H-ISO-loc, every maximal law, each (position, law) a case): incompatible-pairing (of 28672 cases: incompatible-pairing 32, sufficient 28640)
+D1 ring q=3 L=8 |E|=2, arm A: sufficient (21 of 21 cases); R's pair transparent at 21 of 21 positions
+D1 ring q=3 L=8 |E|=2, arm B (H-ISO-loc, every maximal law, each (position, law) a case): incompatible-pairing (of 21504 cases: incompatible-pairing 5016, sufficient 16488)
+D1 ring q=5 L=4 |E|=1, arm A: sufficient (3 of 3 cases); R's pair transparent at 2 of 3 positions
+D1 ring q=5 L=4 |E|=1, arm B (H-ISO-loc, every maximal law, each (position, law) a case): sufficient (108 of 108 cases)
+D1 ring q=5 L=4 |E|=2, arm A: incompatible-capacity (of 3 cases: incompatible-capacity 3); R's pair transparent at 1 of 3 positions
+D1 ring q=5 L=4 |E|=2, arm B (H-ISO-loc, every maximal law, each (position, law) a case): incompatible-capacity (of 18 cases: incompatible-capacity 18)
+D1 ring q=5 L=6 |E|=1, arm A: sufficient (5 of 5 cases); R's pair transparent at 5 of 5 positions
+D1 ring q=5 L=6 |E|=1, arm B (H-ISO-loc, every maximal law, each (position, law) a case): incompatible-pairing (of 6480 cases: incompatible-pairing 272, sufficient 6208)
+D1 ring q=5 L=6 |E|=2, arm A: sufficient (10 of 10 cases); R's pair transparent at 10 of 10 positions
+D1 ring q=5 L=6 |E|=2, arm B (H-ISO-loc, every maximal law, each (position, law) a case): incompatible-pairing (of 2160 cases: incompatible-pairing 1296, sufficient 864)
+D1 ring q=5 L=8 |E|=1, arm A: sufficient (7 of 7 cases); R's pair transparent at 7 of 7 positions
+D1 ring q=5 L=8 |E|=1, arm B: open (the 6^6 maximal laws per position were not enumerated within the computation budget)
+D1 ring q=5 L=8 |E|=2, arm A: sufficient (21 of 21 cases); R's pair transparent at 21 of 21 positions
+D1 ring q=5 L=8 |E|=2, arm B: open (the 6^5 maximal laws per position were not enumerated within the computation budget)
+D1 torus q=3 d=2 L=5 |E|=1, arm A: sufficient (24 of 24 cases); R's pair transparent at 24 of 24 positions
+D1 torus q=3 d=2 L=5 |E|=2, arm A: sufficient (276 of 276 cases); R's pair transparent at 276 of 276 positions
+D1 torus q=3 d=2 L=5, arm B: open (sampled only: 60 (position, law) cases at 5 positions, all sufficient; the 4^23 and 4^22 maximal laws per position were not enumerated)
+complement identity on every insufficient arm-B law computed: True

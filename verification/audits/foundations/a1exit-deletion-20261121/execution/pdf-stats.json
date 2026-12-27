@@ -1,0 +1,158 @@
+{
+ "schema": "a1exit-execution-pdf-stats-v1",
+ "H": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "tested_head": "8c7a5baf8e99126207f3a36c4ba5174dc3cbbcdf",
+ "method": "pdfinfo Pages; pdftotext (poppler 24.02.0) text split at form feeds, median characters per page",
+ "rows": [
+  {
+   "pdf": "papers/Complexity.pdf",
+   "H": {
+    "sha256": "6d5126fd299910ca40a46a7fc50c09582a81cf838106d53889c270e517a82101",
+    "pages": 31,
+    "median_chars_per_page": 2369,
+    "text_pages": 31
+   },
+   "T1dd": {
+    "sha256": "f6b8acdea79cd4fbf5a13333dcb4d4a6b8d274f4ab6a2f19c7e44500763b8331",
+    "pages": 31,
+    "median_chars_per_page": 2369,
+    "text_pages": 31
+   }
+  },
+  {
+   "pdf": "papers/Computation.pdf",
+   "H": {
+    "sha256": "74f21be950b11fa7ce2e03306be6a8e100bc984458bbaefb0b46f98daaebf262",
+    "pages": 21,
+    "median_chars_per_page": 2822,
+    "text_pages": 21
+   },
+   "T1dd": {
+    "sha256": "4d5c0c9f4e152c733de0b4766c81dcba5298d89c0913f2e9f6d27ef4264f6035",
+    "pages": 21,
+    "median_chars_per_page": 2822,
+    "text_pages": 21
+   }
+  },
+  {
+   "pdf": "papers/GR.pdf",
+   "H": {
+    "sha256": "8d59d1525d15b36636a3fafeca4b7c9494e1442817198e318eeb5871e9d71c9e",
+    "pages": 84,
+    "median_chars_per_page": 2972.5,
+    "text_pages": 84
+   },
+   "T1dd": {
+    "sha256": "c078fa49a04104a916e372aa64d3a538f43490d495d34e126bdb564cb5d4cf24",
+    "pages": 84,
+    "median_chars_per_page": 2972.5,
+    "text_pages": 84
+   }
+  },
+  {
+   "pdf": "papers/Juno.pdf",
+   "H": {
+    "sha256": "697bd0f1ae05af06ed05bd0a015e173d7c01e19f8cff2ed31be88aa73f822346",
+    "pages": 17,
+    "median_chars_per_page": 2149,
+    "text_pages": 17
+   },
+   "T1dd": {
+    "sha256": "5d6026ef9278bef8c8382c41fb52fcd5ba7431e8d7337037214312129a52738a",
+    "pages": 17,
+    "median_chars_per_page": 2149,
+    "text_pages": 17
+   }
+  },
+  {
+   "pdf": "papers/Main.pdf",
+   "H": {
+    "sha256": "1aea82af12b4b56bcd2cfa71ce4d0649b08d564cc7da2504e488a2cf3951c7ab",
+    "pages": 109,
+    "median_chars_per_page": 3211,
+    "text_pages": 109
+   },
+   "T1dd": {
+    "sha256": "060f07006bf45ae3b5d14e582f5f81aa67393057e64b6b0c9d81ed7af481baa6",
+    "pages": 109,
+    "median_chars_per_page": 3239,
+    "text_pages": 109
+   }
+  },
+  {
+   "pdf": "papers/Methodology.pdf",
+   "H": {
+    "sha256": "d67324172023ffcdb918c287a8fb10117bc0646527740fbbc4973aa762022a58",
+    "pages": 53,
+    "median_chars_per_page": 3058,
+    "text_pages": 53
+   },
+   "T1dd": {
+    "sha256": "b0858ec457e123258683f2e6854defd29c64714a4edc5f2208faec120cae65d7",
+    "pages": 53,
+    "median_chars_per_page": 3058,
+    "text_pages": 53
+   }
+  },
+  {
+   "pdf": "papers/SM.pdf",
+   "H": {
+    "sha256": "59abeae7ed6aab8bb8505345ca479459ac2d0a13267a2f7889b989c9c915123b",
+    "pages": 149,
+    "median_chars_per_page": 2981,
+    "text_pages": 149
+   },
+   "T1dd": {
+    "sha256": "957bf7cd71ac8fd28bd84deebea67e04a1d70fa01662156935b9cd2c59cb3ddf",
+    "pages": 149,
+    "median_chars_per_page": 2986,
+    "text_pages": 149
+   }
+  },
+  {
+   "pdf": "papers/Structure.pdf",
+   "H": {
+    "sha256": "c1236036e473705ef97b582658660cdfafb7e8a6fee1c515afa198f8833e9d5e",
+    "pages": 94,
+    "median_chars_per_page": 2788.0,
+    "text_pages": 94
+   },
+   "T1dd": {
+    "sha256": "1421041d751dae9a82757bf4e0bfffe8d9a8e1a3adff2fcdacc7d1f75149250c",
+    "pages": 95,
+    "median_chars_per_page": 2785,
+    "text_pages": 95
+   }
+  },
+  {
+   "pdf": "papers/Substratum.pdf",
+   "H": {
+    "sha256": "a67dadf1c7eff4ac342a392e8d13bc6264a80255e895f4bc2c37f8243f1fe06e",
+    "pages": 54,
+    "median_chars_per_page": 3111.0,
+    "text_pages": 54
+   },
+   "T1dd": {
+    "sha256": "01718423985ad086dc2f537c068ac5f00df0bb66ef7fb41688827b3236805d23",
+    "pages": 54,
+    "median_chars_per_page": 3132.0,
+    "text_pages": 54
+   }
+  },
+  {
+   "pdf": "book/The-Incompleteness-of-Observation-FULL.pdf",
+   "H": {
+    "sha256": "1fb31d2d4a1c5519cabe36212b3bce8af9ed9098e6872ec54a47b8f023549b1d",
+    "pages": 490,
+    "median_chars_per_page": 2901.5,
+    "text_pages": 490
+   },
+   "T1dd": {
+    "sha256": "d6a150640936a37e4ee513206ff546d2327e5cc359531b8eb986197e435eedb9",
+    "pages": 491,
+    "median_chars_per_page": 2905,
+    "text_pages": 491
+   }
+  }
+ ]
+}

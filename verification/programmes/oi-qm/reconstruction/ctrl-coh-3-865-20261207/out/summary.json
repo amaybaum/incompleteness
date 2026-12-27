@@ -1,0 +1,1920 @@
+{
+ "KB1_planted": [
+  {
+   "bound_ok": true,
+   "d_R1": "1/2",
+   "d_R2": "1/2",
+   "d_R3": "1/2",
+   "dpt": 1,
+   "k": 1
+  },
+  {
+   "bound_ok": true,
+   "d_R1": "1/4",
+   "d_R2": "1/4",
+   "d_R3": "1/4",
+   "dpt": 1,
+   "k": 2
+  },
+  {
+   "bound_ok": true,
+   "d_R1": "1/8",
+   "d_R2": "1/8",
+   "d_R3": "1/8",
+   "dpt": 1,
+   "k": 3
+  },
+  {
+   "bound_ok": true,
+   "d_R1": "1/16",
+   "d_R2": "1/16",
+   "d_R3": "1/16",
+   "dpt": 1,
+   "k": 4
+  },
+  {
+   "bound_ok": true,
+   "d_R1": "1/32",
+   "d_R2": "1/32",
+   "d_R3": "1/32",
+   "dpt": 1,
+   "k": 5
+  },
+  {
+   "bound_ok": true,
+   "d_R1": "1/64",
+   "d_R2": "1/64",
+   "d_R3": "1/64",
+   "dpt": 1,
+   "k": 6
+  }
+ ],
+ "cases": {
+  "R1:q=2:L=01:seed=uniform": {
+   "K_T0": {
+    "1": {
+     "inside_box": true,
+     "marginals": 11,
+     "vertices_expected": 6,
+     "vertices_found": 6
+    },
+    "2": {
+     "inside_box": true,
+     "marginals": 15,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    },
+    "3": {
+     "inside_box": true,
+     "marginals": 15,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    }
+   },
+   "N0": 4,
+   "N1": 2,
+   "W": 10,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 3,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 4
+    },
+    "1": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 16,
+     "words_d_R1_below_d_seq": 16,
+     "words_d_R2_below_d_seq": 16
+    },
+    "2": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "3/8",
+     "min_nonzero_d_R2": "5/8",
+     "min_nonzero_d_R3": "5/8",
+     "min_nonzero_d_seq": "55/64",
+     "min_nonzero_env0_R1": "3/8",
+     "min_nonzero_env0_R2": "3/4",
+     "min_nonzero_env0_R3": "1",
+     "words": 64,
+     "words_d_R1_below_d_seq": 64,
+     "words_d_R2_below_d_seq": 4,
+     "words_d_R3_below_d_seq": 4
+    },
+    "3": {
+     "dpt_one": 256,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "49/64",
+     "min_nonzero_d_R3": "49/64",
+     "min_nonzero_d_seq": "49/64",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 256
+    },
+    "4": {
+     "dpt_one": 1024,
+     "min_nonzero_d_R1": "63/128",
+     "min_nonzero_d_R2": "175/256",
+     "min_nonzero_d_R3": "175/256",
+     "min_nonzero_d_seq": "175/256",
+     "min_nonzero_env0_R1": "63/128",
+     "min_nonzero_env0_R2": "63/64",
+     "min_nonzero_env0_R3": "1",
+     "words": 1024
+    }
+   },
+   "r_max": 4,
+   "seconds": 9.6,
+   "states": 262144
+  },
+  "R2:q=2:L=01:seed=uniform": {
+   "K_T0": {
+    "1": {
+     "inside_box": true,
+     "marginals": 11,
+     "vertices_expected": 6,
+     "vertices_found": 6
+    },
+    "2": {
+     "inside_box": true,
+     "marginals": 15,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    },
+    "3": {
+     "inside_box": true,
+     "marginals": 15,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    }
+   },
+   "N0": 4,
+   "N1": 2,
+   "W": 10,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 3,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 4
+    },
+    "1": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 16,
+     "words_d_R1_below_d_seq": 16,
+     "words_d_R2_below_d_seq": 16
+    },
+    "2": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "3/8",
+     "min_nonzero_d_R2": "5/8",
+     "min_nonzero_d_R3": "5/8",
+     "min_nonzero_d_seq": "55/64",
+     "min_nonzero_env0_R1": "3/8",
+     "min_nonzero_env0_R2": "3/4",
+     "min_nonzero_env0_R3": "1",
+     "words": 64,
+     "words_d_R1_below_d_seq": 64,
+     "words_d_R2_below_d_seq": 4,
+     "words_d_R3_below_d_seq": 4
+    },
+    "3": {
+     "dpt_one": 256,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "49/64",
+     "min_nonzero_d_R3": "49/64",
+     "min_nonzero_d_seq": "49/64",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 256
+    },
+    "4": {
+     "dpt_one": 1024,
+     "min_nonzero_d_R1": "39/128",
+     "min_nonzero_d_R2": "87/256",
+     "min_nonzero_d_R3": "87/256",
+     "min_nonzero_d_seq": "87/256",
+     "min_nonzero_env0_R1": "39/128",
+     "min_nonzero_env0_R2": "39/64",
+     "min_nonzero_env0_R3": "1",
+     "words": 1024
+    }
+   },
+   "r_max": 4,
+   "seconds": 9.4,
+   "states": 262144
+  },
+  "bpswap:q=2:L=01:seed=1/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 4,
+   "W": 14,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 3,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 4
+    },
+    "1": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "31/45",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 16,
+     "words_d_R1_below_d_seq": 16
+    },
+    "2": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "31/45",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 64,
+     "words_d_R1_below_d_seq": 64
+    },
+    "3": {
+     "dpt_one": 256,
+     "min_nonzero_d_R1": "31/45",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 256,
+     "words_d_R1_below_d_seq": 256
+    },
+    "4": {
+     "dpt_one": 1024,
+     "min_nonzero_d_R1": "31/45",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 1024,
+     "words_d_R1_below_d_seq": 1024
+    },
+    "5": {
+     "dpt_one": 4096,
+     "min_nonzero_d_R1": "4/9",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "7/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 4096
+    },
+    "6": {
+     "dpt_one": 16384,
+     "min_nonzero_d_R1": "4/9",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "7/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 16384
+    }
+   },
+   "r_max": 6,
+   "seconds": 153.2,
+   "states": 16384
+  },
+  "bpswap:q=2:L=01:seed=2/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 4,
+   "W": 14,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 3,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 4
+    },
+    "1": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "31/45",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 16,
+     "words_d_R1_below_d_seq": 16
+    },
+    "2": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "31/45",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 64,
+     "words_d_R1_below_d_seq": 64
+    },
+    "3": {
+     "dpt_one": 256,
+     "min_nonzero_d_R1": "31/45",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 256,
+     "words_d_R1_below_d_seq": 256
+    },
+    "4": {
+     "dpt_one": 1024,
+     "min_nonzero_d_R1": "31/45",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 1024,
+     "words_d_R1_below_d_seq": 1024
+    },
+    "5": {
+     "dpt_one": 4096,
+     "min_nonzero_d_R1": "4/9",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "7/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 4096
+    },
+    "6": {
+     "dpt_one": 16384,
+     "min_nonzero_d_R1": "4/9",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "7/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 16384
+    }
+   },
+   "r_max": 6,
+   "seconds": 146.2,
+   "states": 16384
+  },
+  "bpswap:q=2:L=01:seed=uniform": {
+   "K_T0": {
+    "1": {
+     "inside_box": true,
+     "marginals": 11,
+     "vertices_expected": 6,
+     "vertices_found": 6
+    },
+    "2": {
+     "inside_box": true,
+     "marginals": 15,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    },
+    "3": {
+     "inside_box": true,
+     "marginals": 15,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    }
+   },
+   "N0": 6,
+   "N1": 4,
+   "W": 14,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 3,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 4
+    },
+    "1": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 16,
+     "words_d_R1_below_d_seq": 16
+    },
+    "2": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 64,
+     "words_d_R1_below_d_seq": 64
+    },
+    "3": {
+     "dpt_one": 256,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 256,
+     "words_d_R1_below_d_seq": 256
+    },
+    "4": {
+     "dpt_one": 1024,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 1024,
+     "words_d_R1_below_d_seq": 1024
+    },
+    "5": {
+     "dpt_one": 4096,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 4096
+    },
+    "6": {
+     "dpt_one": 16384,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 16384
+    }
+   },
+   "r_max": 6,
+   "seconds": 171.9,
+   "states": 16384
+  },
+  "bpswap:q=2:L=0:seed=1/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 6,
+   "W": 18,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 1,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 2
+    },
+    "1": {
+     "dpt_one": 4,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 4
+    },
+    "2": {
+     "dpt_one": 8,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 8
+    },
+    "3": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 16
+    },
+    "4": {
+     "dpt_one": 32,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 32
+    },
+    "5": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 64
+    },
+    "6": {
+     "dpt_one": 128,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 128
+    }
+   },
+   "r_max": 8,
+   "seconds": 0.7,
+   "states": 512
+  },
+  "bpswap:q=2:L=0:seed=2/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 6,
+   "W": 18,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 1,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 2
+    },
+    "1": {
+     "dpt_one": 4,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 4
+    },
+    "2": {
+     "dpt_one": 8,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 8
+    },
+    "3": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 16
+    },
+    "4": {
+     "dpt_one": 32,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 32
+    },
+    "5": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 64
+    },
+    "6": {
+     "dpt_one": 128,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 128
+    }
+   },
+   "r_max": 8,
+   "seconds": 0.7,
+   "states": 512
+  },
+  "bpswap:q=2:L=0:seed=uniform": {
+   "K_T0": {
+    "1": {
+     "inside_box": true,
+     "marginals": 3,
+     "vertices_expected": 2,
+     "vertices_found": 2
+    },
+    "2": {
+     "inside_box": true,
+     "marginals": 3,
+     "vertices_expected": 2,
+     "vertices_found": 2
+    },
+    "3": {
+     "inside_box": true,
+     "marginals": 3,
+     "vertices_expected": 2,
+     "vertices_found": 2
+    }
+   },
+   "N0": 6,
+   "N1": 6,
+   "W": 18,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 1,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 2
+    },
+    "1": {
+     "dpt_one": 4,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 4
+    },
+    "2": {
+     "dpt_one": 8,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 8
+    },
+    "3": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 16
+    },
+    "4": {
+     "dpt_one": 32,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 32
+    },
+    "5": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 64
+    },
+    "6": {
+     "dpt_one": 128,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 128
+    }
+   },
+   "r_max": 8,
+   "seconds": 0.8,
+   "states": 512
+  },
+  "bpswap:q=3:L=0:seed=2/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 3,
+   "W": 14,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 5,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 6
+    },
+    "1": {
+     "dpt_one": 36,
+     "min_nonzero_d_R1": "5/6",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 36
+    },
+    "2": {
+     "dpt_one": 216,
+     "min_nonzero_d_R1": "5/6",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 216
+    },
+    "3": {
+     "dpt_one": 1296,
+     "min_nonzero_d_R1": "5/6",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 1296
+    },
+    "4": {
+     "dpt_one": 7776,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 7776
+    },
+    "5": {
+     "dpt_one": 46656,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 46656
+    },
+    "6": {
+     "dpt_one": 279936,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 279936
+    }
+   },
+   "r_max": 6,
+   "seconds": 230.4,
+   "states": 2187
+  },
+  "bpswap:q=3:L=0:seed=uniform": {
+   "K_T0": {
+    "1": {
+     "inside_box": true,
+     "marginals": 7,
+     "vertices_expected": 3,
+     "vertices_found": 3
+    },
+    "2": {
+     "inside_box": true,
+     "marginals": 7,
+     "vertices_expected": 3,
+     "vertices_found": 3
+    },
+    "3": {
+     "inside_box": true,
+     "marginals": 7,
+     "vertices_expected": 3,
+     "vertices_found": 3
+    }
+   },
+   "N0": 6,
+   "N1": 3,
+   "W": 14,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 5,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 6
+    },
+    "1": {
+     "dpt_one": 36,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 36
+    },
+    "2": {
+     "dpt_one": 216,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 216
+    },
+    "3": {
+     "dpt_one": 1296,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 1296
+    },
+    "4": {
+     "dpt_one": 7776,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 7776
+    },
+    "5": {
+     "dpt_one": 46656,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 46656
+    },
+    "6": {
+     "dpt_one": 279936,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 279936
+    }
+   },
+   "r_max": 6,
+   "seconds": 280.4,
+   "states": 2187
+  },
+  "lr:q=2:L=01:seed=uniform": {
+   "K_T0": {
+    "1": {
+     "inside_box": true,
+     "marginals": 11,
+     "vertices_expected": 6,
+     "vertices_found": 6
+    },
+    "2": {
+     "inside_box": true,
+     "marginals": 15,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    },
+    "3": {
+     "inside_box": true,
+     "marginals": 15,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    }
+   },
+   "N0": 4,
+   "N1": 2,
+   "W": 10,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 3,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 4
+    },
+    "1": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 16,
+     "words_d_R1_below_d_seq": 16
+    },
+    "2": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 64,
+     "words_d_R1_below_d_seq": 64
+    },
+    "3": {
+     "dpt_one": 256,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 256
+    },
+    "4": {
+     "dpt_one": 1024,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 1024
+    }
+   },
+   "r_max": 4,
+   "seconds": 18.2,
+   "states": 262144
+  },
+  "shift:q=2:L=01:seed=1/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 4,
+   "W": 8,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 3,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 4
+    },
+    "1": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "6/7",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 16,
+     "words_d_R1_below_d_seq": 16
+    },
+    "2": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "47/63",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 64,
+     "words_d_R1_below_d_seq": 64
+    },
+    "3": {
+     "dpt_one": 256,
+     "min_nonzero_d_R1": "47/63",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 256,
+     "words_d_R1_below_d_seq": 256
+    },
+    "4": {
+     "dpt_one": 1024,
+     "min_nonzero_d_R1": "47/63",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 1024,
+     "words_d_R1_below_d_seq": 1024
+    },
+    "5": {
+     "dpt_one": 4096,
+     "min_nonzero_d_R1": "4/9",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "7/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 4096
+    },
+    "6": {
+     "dpt_one": 16384,
+     "min_nonzero_d_R1": "4/9",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "7/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 16384
+    }
+   },
+   "r_max": 6,
+   "seconds": 64.5,
+   "states": 256
+  },
+  "shift:q=2:L=01:seed=2/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 4,
+   "W": 8,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 3,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 4
+    },
+    "1": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "6/7",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 16,
+     "words_d_R1_below_d_seq": 16
+    },
+    "2": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "47/63",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 64,
+     "words_d_R1_below_d_seq": 64
+    },
+    "3": {
+     "dpt_one": 256,
+     "min_nonzero_d_R1": "47/63",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 256,
+     "words_d_R1_below_d_seq": 256
+    },
+    "4": {
+     "dpt_one": 1024,
+     "min_nonzero_d_R1": "47/63",
+     "min_nonzero_d_R2": "8/9",
+     "min_nonzero_d_R3": "8/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 1024,
+     "words_d_R1_below_d_seq": 1024
+    },
+    "5": {
+     "dpt_one": 4096,
+     "min_nonzero_d_R1": "4/9",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "7/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 4096
+    },
+    "6": {
+     "dpt_one": 16384,
+     "min_nonzero_d_R1": "4/9",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "7/9",
+     "min_nonzero_d_seq": "8/9",
+     "words": 16384
+    }
+   },
+   "r_max": 6,
+   "seconds": 68.0,
+   "states": 256
+  },
+  "shift:q=2:L=01:seed=uniform": {
+   "K_T0": {
+    "1": {
+     "inside_box": true,
+     "marginals": 21,
+     "vertices_expected": 6,
+     "vertices_found": 6
+    },
+    "2": {
+     "inside_box": true,
+     "marginals": 33,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    },
+    "3": {
+     "inside_box": true,
+     "marginals": 33,
+     "vertices_expected": 4,
+     "vertices_found": 4
+    }
+   },
+   "N0": 6,
+   "N1": 4,
+   "W": 8,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 3,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 4
+    },
+    "1": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 16,
+     "words_d_R1_below_d_seq": 16
+    },
+    "2": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 64,
+     "words_d_R1_below_d_seq": 64
+    },
+    "3": {
+     "dpt_one": 256,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 256,
+     "words_d_R1_below_d_seq": 256
+    },
+    "4": {
+     "dpt_one": 1024,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 1024,
+     "words_d_R1_below_d_seq": 1024
+    },
+    "5": {
+     "dpt_one": 4096,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 4096
+    },
+    "6": {
+     "dpt_one": 16384,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "3/4",
+     "min_nonzero_d_R3": "3/4",
+     "min_nonzero_d_seq": "3/4",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 16384
+    }
+   },
+   "r_max": 6,
+   "seconds": 102.1,
+   "states": 256
+  },
+  "shift:q=2:L=0:seed=1/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 6,
+   "W": 9,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 1,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 2
+    },
+    "1": {
+     "dpt_one": 4,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 4
+    },
+    "2": {
+     "dpt_one": 8,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 8
+    },
+    "3": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 16
+    },
+    "4": {
+     "dpt_one": 32,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 32
+    },
+    "5": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 64
+    },
+    "6": {
+     "dpt_one": 128,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 128
+    }
+   },
+   "r_max": 8,
+   "seconds": 0.7,
+   "states": 512
+  },
+  "shift:q=2:L=0:seed=2/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 6,
+   "W": 9,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 1,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 2
+    },
+    "1": {
+     "dpt_one": 4,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 4
+    },
+    "2": {
+     "dpt_one": 8,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 8
+    },
+    "3": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 16
+    },
+    "4": {
+     "dpt_one": 32,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 32
+    },
+    "5": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 64
+    },
+    "6": {
+     "dpt_one": 128,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "words": 128
+    }
+   },
+   "r_max": 8,
+   "seconds": 0.6,
+   "states": 512
+  },
+  "shift:q=2:L=0:seed=uniform": {
+   "K_T0": {
+    "1": {
+     "inside_box": true,
+     "marginals": 3,
+     "vertices_expected": 2,
+     "vertices_found": 2
+    },
+    "2": {
+     "inside_box": true,
+     "marginals": 3,
+     "vertices_expected": 2,
+     "vertices_found": 2
+    },
+    "3": {
+     "inside_box": true,
+     "marginals": 3,
+     "vertices_expected": 2,
+     "vertices_found": 2
+    }
+   },
+   "N0": 6,
+   "N1": 6,
+   "W": 9,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 1,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 2
+    },
+    "1": {
+     "dpt_one": 4,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 4
+    },
+    "2": {
+     "dpt_one": 8,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 8
+    },
+    "3": {
+     "dpt_one": 16,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 16
+    },
+    "4": {
+     "dpt_one": 32,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 32
+    },
+    "5": {
+     "dpt_one": 64,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 64
+    },
+    "6": {
+     "dpt_one": 128,
+     "min_nonzero_d_R1": "1/2",
+     "min_nonzero_d_R2": "1/2",
+     "min_nonzero_d_R3": "1/2",
+     "min_nonzero_d_seq": "1/2",
+     "min_nonzero_env0_R1": "1/2",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 128
+    }
+   },
+   "r_max": 8,
+   "seconds": 0.7,
+   "states": 512
+  },
+  "shift:q=3:L=0:seed=2/3": {
+   "K_T0": null,
+   "N0": 6,
+   "N1": 3,
+   "W": 7,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 5,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "words": 6
+    },
+    "1": {
+     "dpt_one": 36,
+     "min_nonzero_d_R1": "5/6",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 36
+    },
+    "2": {
+     "dpt_one": 216,
+     "min_nonzero_d_R1": "5/6",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 216
+    },
+    "3": {
+     "dpt_one": 1296,
+     "min_nonzero_d_R1": "5/6",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 1296
+    },
+    "4": {
+     "dpt_one": 7776,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 7776
+    },
+    "5": {
+     "dpt_one": 46656,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 46656
+    },
+    "6": {
+     "dpt_one": 279936,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "5/6",
+     "min_nonzero_d_R3": "5/6",
+     "min_nonzero_d_seq": "5/6",
+     "words": 279936
+    }
+   },
+   "r_max": 6,
+   "seconds": 224.7,
+   "states": 2187
+  },
+  "shift:q=3:L=0:seed=uniform": {
+   "K_T0": {
+    "1": {
+     "inside_box": true,
+     "marginals": 7,
+     "vertices_expected": 3,
+     "vertices_found": 3
+    },
+    "2": {
+     "inside_box": true,
+     "marginals": 7,
+     "vertices_expected": 3,
+     "vertices_found": 3
+    },
+    "3": {
+     "inside_box": true,
+     "marginals": 7,
+     "vertices_expected": 3,
+     "vertices_found": 3
+    }
+   },
+   "N0": 6,
+   "N1": 3,
+   "W": 7,
+   "by_phi_count": {
+    "0": {
+     "dpt_one": 5,
+     "min_nonzero_d_R1": "1",
+     "min_nonzero_d_R2": "1",
+     "min_nonzero_d_R3": "1",
+     "min_nonzero_d_seq": "1",
+     "min_nonzero_env0_R1": "1",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 6
+    },
+    "1": {
+     "dpt_one": 36,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 36
+    },
+    "2": {
+     "dpt_one": 216,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 216
+    },
+    "3": {
+     "dpt_one": 1296,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 1296
+    },
+    "4": {
+     "dpt_one": 7776,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 7776
+    },
+    "5": {
+     "dpt_one": 46656,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 46656
+    },
+    "6": {
+     "dpt_one": 279936,
+     "min_nonzero_d_R1": "2/3",
+     "min_nonzero_d_R2": "2/3",
+     "min_nonzero_d_R3": "2/3",
+     "min_nonzero_d_seq": "2/3",
+     "min_nonzero_env0_R1": "2/3",
+     "min_nonzero_env0_R2": "1",
+     "min_nonzero_env0_R3": "1",
+     "words": 279936
+    }
+   },
+   "r_max": 6,
+   "seconds": 278.4,
+   "states": 2187
+  }
+ },
+ "consistency": {
+  "affine_below": 0,
+  "affine_rows": 4304382,
+  "odd_below": 0,
+  "odd_rows": 1632,
+  "seed_below": 2,
+  "seed_rows": 2280678
+ },
+ "consistent": false,
+ "controls": {
+  "KB1": true,
+  "KB2": true,
+  "KB2_detail": {
+   "checked": 2148102,
+   "planted_dpt_one": true,
+   "violations": 0
+  },
+  "KB3": true,
+  "KB3_detail": {
+   "K_T0_box": true,
+   "checked": 39872,
+   "envelope_below_measured": 0,
+   "planted_point_mass_rejected": true,
+   "violations": 0
+  },
+  "KB4": true,
+  "KB4_detail": {
+   "P_R_spec_hits": [],
+   "planted_d_flagged": [
+    "/update/type:rotation",
+    "/update/angle:float",
+    "/update/key:pi",
+    "/update/angle_over_pi:irrational",
+    "/preparations:sin",
+    "/preparations:cos",
+    "/preparations:pi",
+    "/tests[0]:cos",
+    "/tests[1]:sin"
+   ]
+  },
+  "KB5": true,
+  "KB6": true,
+  "KB6_detail": {
+   "mismatches": 0,
+   "rows_compared": 1480368
+  },
+  "KB7": true,
+  "runs_complete": true
+ },
+ "draft_bound_below": [
+  [
+   "shift:q=3:L=0:seed=2/3",
+   "1",
+   "d0_R1",
+   "1/5",
+   "seed challenge"
+  ],
+  [
+   "bpswap:q=3:L=0:seed=2/3",
+   "1",
+   "d0_R1",
+   "1/5",
+   "seed challenge"
+  ]
+ ],
+ "green": true,
+ "labels": {
+  "R1 q=2 P_R (under H-SEL)": [
+   "OPEN",
+   "OPEN"
+  ],
+  "R1 q=2 P_R^seq": [
+   "OPEN",
+   "OPEN"
+  ],
+  "R2 q=2 P_R (under H-SEL)": [
+   "OPEN",
+   "OPEN"
+  ],
+  "R2 q=2 P_R^seq": [
+   "OPEN",
+   "OPEN"
+  ],
+  "bpswap q=2 P_R (under H-SEL)": [
+   "OPEN",
+   "OPEN"
+  ],
+  "bpswap q=2 P_R^seq": [
+   "OPEN",
+   "OPEN"
+  ],
+  "bpswap q=3 P_R (under H-SEL)": [
+   "OPEN",
+   "OPEN"
+  ],
+  "bpswap q=3 P_R^seq": [
+   "OPEN",
+   "OPEN"
+  ],
+  "lr q=2 P_R (under H-SEL)": [
+   "OPEN",
+   "OPEN"
+  ],
+  "lr q=2 P_R^seq": [
+   "OPEN",
+   "OPEN"
+  ],
+  "shift q=2 P_R (under H-SEL)": [
+   "OPEN",
+   "OPEN"
+  ],
+  "shift q=2 P_R^seq": [
+   "OPEN",
+   "OPEN"
+  ],
+  "shift q=3 P_R (under H-SEL)": [
+   "OPEN",
+   "OPEN"
+  ],
+  "shift q=3 P_R^seq": [
+   "OPEN",
+   "OPEN"
+  ]
+ },
+ "lean": {
+  "C0": true,
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "lines": 508
+ },
+ "lines": [
+  "controls: KB1=green KB2=green KB3=green KB4=green KB5=green KB6=green KB7=green; runs complete: True",
+  "undecided cases (10-minute per-case limit reached): R1:q=2:L=0:seed=uniform (replay), R2:q=2:L=0:seed=uniform (replay), bpswap:q=3:L=01:seed=uniform (primary), lr:q=2:L=0:seed=uniform (replay), shift:q=3:L=01:seed=uniform (primary)",
+  "draft-bound check: 2 computed lower bounds (operationally distinct words) fall below a bound stated in drafts/paper-steps.md; shift:q=3:L=0:seed=2/3 word 1 d0_R1 = 1/5 (seed challenge); bpswap:q=3:L=0:seed=2/3 word 1 d0_R1 = 1/5 (seed challenge)",
+  "native shift q=2, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "native shift q=2, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "computation alone, shift q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 1/2, d_R2 = 1/2, d_R3 = 1/2, d_seq = 1/2 (decided cases: shift:q=2:L=01:seed=uniform, shift:q=2:L=0:seed=uniform; finite evidence, not a limit)",
+  "native shift q=3, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "native shift q=3, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "computation alone, shift q=3: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 2/3, d_R2 = 2/3, d_R3 = 2/3, d_seq = 2/3 (decided cases: shift:q=3:L=0:seed=uniform; finite evidence, not a limit)",
+  "native bpswap q=2, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "native bpswap q=2, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "computation alone, bpswap q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 1/2, d_R2 = 1/2, d_R3 = 1/2, d_seq = 1/2 (decided cases: bpswap:q=2:L=01:seed=uniform, bpswap:q=2:L=0:seed=uniform; finite evidence, not a limit)",
+  "native bpswap q=3, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "native bpswap q=3, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "computation alone, bpswap q=3: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 2/3, d_R2 = 2/3, d_R3 = 2/3, d_seq = 2/3 (decided cases: bpswap:q=3:L=0:seed=uniform; finite evidence, not a limit)",
+  "native lr q=2, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "native lr q=2, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN",
+  "computation alone, lr q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 1/2, d_R2 = 3/4, d_R3 = 3/4, d_seq = 3/4 (decided cases: lr:q=2:L=01:seed=uniform; finite evidence, not a limit)",
+  "native R1 q=2, P_R (under H-SEL): exact OPEN; approximate OPEN",
+  "native R1 q=2, P_R^seq: exact OPEN; approximate OPEN",
+  "computation alone, R1 q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 3/8, d_R2 = 5/8, d_R3 = 5/8, d_seq = 175/256 (decided cases: R1:q=2:L=01:seed=uniform; finite evidence, not a limit)",
+  "native R2 q=2, P_R (under H-SEL): exact OPEN; approximate OPEN",
+  "native R2 q=2, P_R^seq: exact OPEN; approximate OPEN",
+  "computation alone, R2 q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 39/128, d_R2 = 87/256, d_R3 = 87/256, d_seq = 87/256 (decided cases: R2:q=2:L=01:seed=uniform; finite evidence, not a limit)",
+  "envelope (finitary maps; mathematical, not shown native): kernel-checked finite form only (gk_mov_card, gk_distance_le, gk_distinct; P_R under H-SEL): on a finite carrier, d_R(g_k, id) <= q^(R-k) and g_k is operationally distinct; planted g_k computed: bound holds for k = 1..6",
+  "computation alone, seed challenge, shift q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 4/9, d_R2 = 2/3, d_R3 = 2/3, d_seq = 2/3 (decided cases: shift:q=2:L=01:seed=1/3, shift:q=2:L=01:seed=2/3, shift:q=2:L=0:seed=1/3, shift:q=2:L=0:seed=2/3; finite evidence, not a limit)",
+  "computation alone, seed challenge, shift q=3: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 2/3, d_R2 = 5/6, d_R3 = 5/6, d_seq = 5/6 (decided cases: shift:q=3:L=0:seed=2/3; finite evidence, not a limit)",
+  "computation alone, seed challenge, bpswap q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 4/9, d_R2 = 2/3, d_R3 = 2/3, d_seq = 2/3 (decided cases: bpswap:q=2:L=01:seed=1/3, bpswap:q=2:L=01:seed=2/3, bpswap:q=2:L=0:seed=1/3, bpswap:q=2:L=0:seed=2/3; finite evidence, not a limit)",
+  "computation alone, seed challenge, bpswap q=3: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 2/3, d_R2 = 5/6, d_R3 = 5/6, d_seq = 5/6 (decided cases: bpswap:q=3:L=0:seed=2/3; finite evidence, not a limit)",
+  "withheld: shift q=2 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: shift q=2 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: shift q=3 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: shift q=3 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: bpswap q=2 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: bpswap q=2 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: bpswap q=3 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: bpswap q=3 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: lr q=2 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: lr q=2 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "withheld: R1 q=2 P_R (under H-SEL): isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)",
+  "withheld: R1 q=2 P_R^seq: isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)",
+  "withheld: R2 q=2 P_R (under H-SEL): isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)",
+  "withheld: R2 q=2 P_R^seq: isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)",
+  "withheld: envelope, shift observer: X1+X2 (P_R), X1+X2 (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "withheld: envelope, bpswap observer: X1+X2 (P_R), X1+X2 (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "withheld: envelope, lr observer: X1+X2 (P_R), open (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "withheld: envelope, R1 observer: X1+X2 (P_R), open (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "withheld: envelope, R2 observer: X1+X2 (P_R), open (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "withheld: seed challenge: isolation with constant 1/3 withheld pending independent review of drafts/paper-steps.md section 6"
+ ],
+ "primary_seconds": 3455.2,
+ "replay_seconds": 1682.8,
+ "table": [
+  [
+   "native realized maps, shift q=2",
+   "not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)"
+  ],
+  [
+   "native realized maps, shift q=3",
+   "not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)"
+  ],
+  [
+   "native realized maps, bpswap q=2",
+   "not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)"
+  ],
+  [
+   "native realized maps, bpswap q=3",
+   "not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)"
+  ],
+  [
+   "native realized maps, lr q=2",
+   "not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)"
+  ],
+  [
+   "native realized maps, R1 q=2",
+   "not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)"
+  ],
+  [
+   "native realized maps, R2 q=2",
+   "not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)"
+  ],
+  [
+   "envelope, finitary maps, shift observer (not shown native)",
+   "not placed (withheld pending independent review)"
+  ],
+  [
+   "envelope, finitary maps, bpswap observer (not shown native)",
+   "not placed (withheld pending independent review)"
+  ],
+  [
+   "envelope, finitary maps, lr observer (not shown native)",
+   "not placed (withheld pending independent review)"
+  ],
+  [
+   "envelope, finitary maps, R1 observer (not shown native)",
+   "not placed (withheld pending independent review)"
+  ],
+  [
+   "envelope, finitary maps, R2 observer (not shown native)",
+   "not placed (withheld pending independent review)"
+  ]
+ ],
+ "undecided": {
+  "R1:q=2:L=0:seed=uniform": "replay",
+  "R2:q=2:L=0:seed=uniform": "replay",
+  "bpswap:q=3:L=01:seed=uniform": "primary",
+  "lr:q=2:L=0:seed=uniform": "replay",
+  "shift:q=3:L=01:seed=uniform": "primary"
+ },
+ "withheld": [
+  "shift q=2 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "shift q=2 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "shift q=3 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "shift q=3 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "bpswap q=2 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "bpswap q=2 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "bpswap q=3 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "bpswap q=3 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "lr q=2 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "lr q=2 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)",
+  "R1 q=2 P_R (under H-SEL): isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)",
+  "R1 q=2 P_R^seq: isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)",
+  "R2 q=2 P_R (under H-SEL): isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)",
+  "R2 q=2 P_R^seq: isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)",
+  "envelope, shift observer: X1+X2 (P_R), X1+X2 (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "envelope, bpswap observer: X1+X2 (P_R), X1+X2 (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "envelope, lr observer: X1+X2 (P_R), open (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "envelope, R1 observer: X1+X2 (P_R), open (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "envelope, R2 observer: X1+X2 (P_R), open (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)",
+  "seed challenge: isolation with constant 1/3 withheld pending independent review of drafts/paper-steps.md section 6"
+ ]
+}

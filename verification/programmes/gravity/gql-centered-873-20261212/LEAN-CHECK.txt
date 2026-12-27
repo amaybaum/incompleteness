@@ -1,0 +1,6 @@
+'GQLCentered.summable_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQLCentered.character_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQLCentered.orthogonal_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQLCentered.centered_one_site_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQLCentered.one_site_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GQLCentered.lattice_centered' depends on axioms: [propext, Classical.choice, Quot.sound]

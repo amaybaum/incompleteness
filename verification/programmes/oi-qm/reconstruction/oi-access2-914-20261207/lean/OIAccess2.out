@@ -1,0 +1,59 @@
+K-IMPORT-STATIC OIAccess2.T1a deps=10492 hits=0
+K-IMPORT-STATIC OIAccess2.T1b_i deps=9031 hits=0
+K-IMPORT-STATIC OIAccess2.T1b_ii deps=8651 hits=0
+K-IMPORT-STATIC OIAccess2.sq_ineq deps=6962 hits=0
+K-IMPORT-STATIC OIAccess2.points_descent deps=6395 hits=0
+K-IMPORT-STATIC OIAccess2.T1d deps=12019 hits=0
+K-IMPORT-STATIC OIAccess2.C_joint_mp deps=4262 hits=0
+K-IMPORT-STATIC OIAccess2.C_joint_mpr deps=5454 hits=0
+K-IMPORT-STATIC OIAccess2.C_excl_mp deps=5564 hits=0
+K-IMPORT-STATIC OIAccess2.C_excl_mpr deps=5463 hits=0
+K-IMPORT-STATIC OIAccess2.C_excl_vacuous deps=4268 hits=0
+K-IMPORT-STATIC OIAccess2.ring_closure deps=4605 hits=0
+K-IMPORT-STATIC OIAccess2.star_closure deps=3926 hits=0
+K-IMPORT-STATIC OIAccess2.T1c_refuted deps=9231 hits=0
+K-IMPORT-STATIC OIAccess.A0_refines_of_access deps=74 hits=0
+K-IMPORT-STATIC OIAccess.A0_access_of_refines deps=159 hits=0
+K-IMPORT-STATIC OIAccess.A1_joint_iff deps=5776 hits=0
+K-IMPORT-STATIC OIAccess.A1_extend deps=8668 hits=0
+K-IMPORT-STATIC OIAccess.A1_no_excl deps=8674 hits=0
+K-IMPORT-STATIC OIAccess.A3_mp deps=69 hits=0
+K-IMPORT-STATIC OIAccess.A3_mpr deps=165 hits=0
+K-IMPORT-STATIC OIAccess.no_broadcast deps=5444 hits=0
+K-IMPORT-STATIC OIAccess.A2_fwd deps=5542 hits=0
+K-IMPORT-STATIC OIAccess.A2_excl_mpr deps=7095 hits=0
+K-IMPORT-STATIC OIAccess.A2_excl_mp deps=3822 hits=0
+K-IMPORT-STATIC OIAccess.A2_family_mp deps=7077 hits=0
+K-IMPORT-STATIC OIAccess.A2_family_mpr deps=3786 hits=0
+K-IMPORT-STATIC OIAccess.A1_sharp_nonproduct deps=3682 hits=0
+K-IMPORT-STATIC OIAccess.A1_sharp_capacity deps=5789 hits=0
+K-IMPORT-STATIC OIAccess.A1_sharp_all_ready deps=6325 hits=0
+K-IMPORT-STATIC OIAccess.A2_sharp_zero_divisor deps=7134 hits=0
+K-IMPORT-STATIC OIAccess.A2_armA_broadcast deps=2472 hits=0
+K-IMPORT-STATIC OIAccess.A2_swap_joint deps=2168 hits=0
+K-IMPORT-STATIC-COUNTERCONTROL Complex.I_mul_I hits=17
+'OIAccess2.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.lin_of_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.T1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.T1b_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.sq_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.T1b_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.points_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.T1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.T1c_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.depOn_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.depOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.rec_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.rest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.movedIn_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.exists_movedIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.C_joint_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.C_joint_mpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.C_joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.C_excl_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.C_excl_mpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.C_excl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.C_excl_vacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.ring_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess2.star_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit status 0

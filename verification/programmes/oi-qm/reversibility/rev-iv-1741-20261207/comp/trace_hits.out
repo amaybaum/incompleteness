@@ -1,0 +1,1907 @@
+BASE 3bc7a92607d793196d4be94d2a38f09d34bff0d4
+TERMS 34
+REV3-LINES outside-Main 1250 files 39 Main 178
+FILES-WITH-HITS 45
+HIT-PARAGRAPHS 1456
+FILE book/README.md 4
+FILE book/The-Incompleteness-of-Observation-FULL.md 396
+FILE book/appendix-a-prediction-status.md 2
+FILE book/appendix-b-derivations.md 55
+FILE book/appendix-c-objections.md 17
+FILE book/bibliography.md 3
+FILE book/ch00-introduction.md 9
+FILE book/ch01-observation.md 44
+FILE book/ch02-substratum.md 32
+FILE book/ch03-structural-realism.md 17
+FILE book/ch04-methodology.md 18
+FILE book/ch05-gauge-structure.md 16
+FILE book/ch06-matter-content.md 20
+FILE book/ch07-gravity.md 15
+FILE book/ch08-juno.md 4
+FILE book/ch09-universality.md 37
+FILE book/ch10-chemistry.md 2
+FILE book/ch11-origin-of-life.md 2
+FILE book/ch12-evolution-intelligence.md 2
+FILE book/ch14-quantum-computing.md 13
+FILE book/ch15-quantum-engineering.md 1
+FILE book/ch16-medicine.md 3
+FILE book/ch18-beyond.md 28
+FILE book/ch19-open-problems.md 29
+FILE book/glossary.md 24
+FILE book/preface.md 2
+FILE book/readers-guide.md 1
+FILE papers/Complexity.md 7
+FILE papers/Computation.md 12
+FILE papers/GR.md 81
+FILE papers/Introduction.md 25
+FILE papers/Juno.md 6
+FILE papers/Main.md 168
+FILE papers/Medicine.md 5
+FILE papers/Methodology.md 32
+FILE papers/SM.md 119
+FILE papers/Structure.md 101
+FILE papers/Substratum.md 68
+FILE papers/main_repro/README.md 1
+FILE papers/oi_lattice_code/gauge/AB_derivation/CONVENTIONS.md 7
+FILE verification/lean/OI_Gauge_Certificates.lean 2
+FILE verification/lean/OI_Regulator_Symmetry.lean 9
+FILE verification/lean/OI_Structural_Chain.lean 11
+FILE verification/lean/OI_Structural_Core.lean 2
+FILE verification/lean/OI_Time_Reversal.lean 4
+PARA book/README.md#6@L15	551b1eaf28bc	reversib,unitar
+PARA book/README.md#22@L50	d86f8a34bbfa	reversib,unitar,reversible realization
+PARA book/README.md#29@L64	c0772064b410	bijecti
+PARA book/README.md#40@L86	22c1eaeb9a5e	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#29@L62	c63b17a21003	reversib,permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#30@L64	7b006735a472	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#48@L101	3bd957ced1ba	reversib,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#119@L248	4acecc67b1ca	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#127@L264	ba18735b355d	reversib,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#128@L266	4781507379ea	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#131@L272	e223c6ca4c8c	reversib,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#132@L278	d57e355fc553	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#133@L280	6ddc9031e356	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#139@L292	9b56830b0e4a	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#153@L320	5a371aacb194	bijecti,reversib,permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#154@L322	09e019df1a55	t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#164@L343	3f6ca1202f72	reversib,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#171@L361	37580710e19b	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#177@L373	140523a7f7d1	bijecti,reversib,counting measure,liouville,lemma 3
+PARA book/The-Incompleteness-of-Observation-FULL.md#178@L376	98a2a6ee96b9	bijecti,injectiv,reversib,unitar,liouville,information conservation
+PARA book/The-Incompleteness-of-Observation-FULL.md#184@L388	04795daeefcc	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#189@L398	de865c02fa12	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#194@L408	2245cbf605ac	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#196@L412	1298882e24a2	lemma 3
+PARA book/The-Incompleteness-of-Observation-FULL.md#197@L414	3b47cae6b37d	lemma 3
+PARA book/The-Incompleteness-of-Observation-FULL.md#198@L416	1cbac0cb737f	liouville,lemma 3
+PARA book/The-Incompleteness-of-Observation-FULL.md#199@L420	36b8ad6bbba8	bijecti,counting measure,liouville,lemma 3
+PARA book/The-Incompleteness-of-Observation-FULL.md#201@L424	299895f2cc6c	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#203@L428	a3fe00060543	reversib,permutation,recurrence cycle
+PARA book/The-Incompleteness-of-Observation-FULL.md#204@L430	18b12bfe4986	bijecti,permutation,permutation matrix
+PARA book/The-Incompleteness-of-Observation-FULL.md#205@L434	d9d11daf8d82	invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#206@L438	619e310f265e	recurrence cycle
+PARA book/The-Incompleteness-of-Observation-FULL.md#209@L446	a52d88f380d3	bijecti,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#210@L448	5feac1f45262	permutation,permutation matrix
+PARA book/The-Incompleteness-of-Observation-FULL.md#212@L454	2c440c2b0db8	bijecti,permutation,poincar[eé] recurrence
+PARA book/The-Incompleteness-of-Observation-FULL.md#213@L456	1ea8d0229344	bijecti,permutation,\(NR\),permutation matrix
+PARA book/The-Incompleteness-of-Observation-FULL.md#214@L458	e0f13d173637	bijecti,permutation,recurrence time
+PARA book/The-Incompleteness-of-Observation-FULL.md#218@L466	3831060d0edb	permutation,recurrence cycle
+PARA book/The-Incompleteness-of-Observation-FULL.md#219@L468	2215ab7d1c7e	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#223@L482	ecb109c0aeda	invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#228@L494	56f034f85d86	reversib,permutation,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#229@L496	2bbffcdf1d7e	permutation,unitar,recurrence cycle
+PARA book/The-Incompleteness-of-Observation-FULL.md#230@L498	9998162c0642	bijecti,injectiv,reversib,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#239@L516	a71b42ad28c2	reversib,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#240@L518	c962d02fd0cb	reversib,permutation,recurrence time,recurrence cycle
+PARA book/The-Incompleteness-of-Observation-FULL.md#242@L522	97ee4a5a6c21	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#243@L524	53dcb180b849	permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#246@L530	bed7701ffb22	reversib,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#247@L532	38a938dfa67c	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#250@L538	73ca084d5576	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#252@L542	3f8ed37393d0	bijecti,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#253@L544	67b677e5da94	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#259@L556	0617e12fff44	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#262@L562	c1ab05c2c295	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#266@L570	dfdfbd284edb	bijecti,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#270@L578	ed6548515cc8	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#283@L608	49f0bf70af85	bijecti,reversib,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#284@L610	87ca4da3261c	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#288@L623	fc8dd94fbc60	permutation,unitar,unistochastic
+PARA book/The-Incompleteness-of-Observation-FULL.md#289@L625	d24938d2bc0f	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#298@L644	2427e0bea545	reversib,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#300@L648	ff9761aca12a	reversib,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#303@L654	7d4e5a353a6f	bijecti,reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#304@L656	70d0b77266db	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#305@L658	6ff9dd4688fa	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#306@L660	dc23cf649fc9	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#307@L662	4eaeb7e68973	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#312@L672	92cb9ede29ab	bijecti,reversib,lemma 3
+PARA book/The-Incompleteness-of-Observation-FULL.md#313@L674	8cda99afe2e0	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#316@L680	7cf00659abb1	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#318@L684	d6fbb35e23e5	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#319@L686	2832e5ca9353	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#325@L698	49ba880dc112	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#335@L718	9ad8a2342535	bijecti,injectiv,reversib,eventual image,lemma 3,\(A2\)
+PARA book/The-Incompleteness-of-Observation-FULL.md#339@L726	dd8360798115	invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#341@L730	086e2faada26	bijecti,reversib,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#345@L738	597b232aac34	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#347@L742	85ac755d76e3	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#349@L746	92d5f0b7de85	bijecti,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#362@L774	19639443bf7e	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#363@L776	8f02a8ca65d8	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#365@L780	77e6e5f4f8fb	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#367@L784	9001f3e30645	bijecti,permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#369@L788	dc307b467ddb	bijecti,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#372@L794	43b64331998d	t-invarian,\\varphi\^\{-1\}
+PARA book/The-Incompleteness-of-Observation-FULL.md#373@L796	1106d64d53c0	permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#378@L806	e5ae3800c180	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#388@L826	9d0d18d0187f	reversib,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#391@L832	50bbc551e5ec	bijecti,\\varphi\^\{-1\}
+PARA book/The-Incompleteness-of-Observation-FULL.md#393@L836	f14f249096c0	bijecti,\\varphi\^\{-1\}
+PARA book/The-Incompleteness-of-Observation-FULL.md#400@L850	a470a1e28c8b	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#401@L852	e96a75398a07	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#414@L879	48ffa46f1879	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#421@L893	95c0150b697e	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#428@L907	1ef2e8071609	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#432@L915	578abf4337e2	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#433@L917	f29792b20caa	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#439@L929	a1ea2a5b0276	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#445@L941	ea3675cc95c4	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#447@L945	bd5f411da80e	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#449@L949	f07a106605d0	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#450@L951	ef5a143b23f1	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#452@L955	258fe39cc2d2	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#461@L973	4d46574adf76	permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#464@L979	9331da327273	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#512@L1075	4738b2c043b4	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#517@L1085	8cbdaf47046c	doubly stochastic,unistochastic
+PARA book/The-Incompleteness-of-Observation-FULL.md#529@L1109	310a11e6a93f	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#530@L1111	f35b0ba6dba3	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#542@L1136	45503f55d21f	injectiv
+PARA book/The-Incompleteness-of-Observation-FULL.md#544@L1140	56a256eb24f1	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#545@L1142	2ba559f32e68	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#549@L1150	f695553e9a3d	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#563@L1178	27cffc372f9c	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#564@L1180	4db9f2b1378f	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#566@L1184	dfb39052c485	bijecti,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#578@L1208	1d3db7e01dbe	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#589@L1230	053f9e2e886c	bijecti,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#590@L1232	5bad9e252d1d	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#594@L1240	59f21b55111b	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#604@L1260	a23c1945dbb7	reversib,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#607@L1266	b11e24a7974e	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#614@L1280	82d0092a7a99	t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#616@L1284	8c1c801df0bc	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#620@L1292	6308b34b55f2	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#627@L1306	39b09ba5a9d4	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#628@L1308	fa3568f7fceb	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#643@L1340	9ac5bfdcb2c1	bijecti,permutation,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#647@L1348	a4d8db132416	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#649@L1352	55d75e3ceab0	bijecti,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#654@L1364	e287c3f30dc0	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#670@L1398	2a423e6447ff	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#672@L1402	fbbe4d3803a9	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#675@L1408	8ab6acc4311f	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#676@L1410	1f2945f2965c	bijecti,reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#679@L1420	d8d4998909b7	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#680@L1422	bcadf198e6d9	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#681@L1427	2778554c1809	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#686@L1437	4f0e02d9a3d8	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#689@L1445	80cc952f596b	permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#696@L1465	3e565e9826ed	invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#706@L1487	a9b590638983	invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#721@L1520	d8e5bd433957	bijecti,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#726@L1531	e758622e9083	bijecti,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#728@L1535	4acad582fcf8	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#735@L1551	af1a4c49856b	bijecti,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#747@L1575	acd15c1c9028	bijecti,time-revers,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#748@L1577	2618130d17d6	time-revers,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#749@L1579	6c635a0e3db1	time-revers,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#750@L1581	5687f0faf9a3	time-revers,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#751@L1583	12fe0947658c	bijecti,time-revers,t-invarian,\\varphi\^\{-1\}
+PARA book/The-Incompleteness-of-Observation-FULL.md#752@L1585	0e17732c013d	time-revers,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#753@L1587	74afedc1d978	t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#754@L1589	92ba242b2f91	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#774@L1637	020235972951	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#786@L1681	009cb74fba81	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#795@L1703	8d400c5d48de	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#801@L1720	4961d997e67f	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#806@L1731	8d25ba35c603	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#837@L1811	6428da22e448	t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#838@L1838	724e11ff0499	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#841@L1844	6615f84d9dbc	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#847@L1856	6dee54cb4612	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#862@L1887	568a5720c2b9	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#906@L1985	67920e29dd3a	bijecti,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#907@L1987	b4e95176f6e2	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#908@L1989	f2afdb5973aa	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#910@L1993	dbdf8aae0eb1	bijecti,unitar,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#912@L1999	e932d71ff70d	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#913@L2001	89abe0107f44	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#915@L2005	14c89927a576	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#922@L2026	25bb502b9cbd	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#924@L2030	923be1a610dd	bijecti,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#925@L2034	a87c24c74bb4	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#926@L2036	80aaa99d9432	bijecti,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#940@L2064	bc4923e2731e	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#972@L2137	e4ea6aa61182	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#983@L2165	04cf1904fc13	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1019@L2269	d985dabc227f	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#1038@L2331	e7a12a7e8831	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1042@L2339	faf7b411f68f	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1043@L2341	e96b2fbabb04	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1083@L2437	d7cd6134d143	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1085@L2441	2cb02526c71e	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1087@L2445	705c3d51c369	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#1095@L2461	fd7fd2122511	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1096@L2463	7034d9435df6	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#1099@L2469	3c2fe4b2e674	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#1101@L2473	36ad3471b609	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1105@L2484	6eba1cc68cab	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1106@L2486	51c5572be385	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1108@L2490	aa38ec51c07b	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1111@L2496	323ea6a69e99	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1112@L2503	fb51affd1c68	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1117@L2513	ffa64c6e0385	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1124@L2527	b60b6858be9f	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1126@L2531	5e80f592ba12	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#1127@L2533	e394aa5ce615	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1128@L2535	b7061cfeb56e	bijecti,information conservation,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#1137@L2556	617e640b48a9	bijecti,information conservation
+PARA book/The-Incompleteness-of-Observation-FULL.md#1138@L2558	3b82cf4cceed	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1141@L2564	df8d0200a41c	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1142@L2566	b0f5754c8bc8	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1147@L2585	3152f5e08f2f	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1152@L2604	e9136d69520b	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1156@L2612	4a208083b6dd	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#1159@L2618	3a9023e3482a	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1160@L2620	5c89ec8e9d24	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1162@L2624	99127e772466	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#1168@L2636	93150f74626c	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1169@L2638	44d4f65fb0d5	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1175@L2650	3d0c871c5a6c	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1177@L2654	ab1d2abb5371	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1179@L2658	eae356ca06c3	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1190@L2680	82ff901c0f32	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#1193@L2686	1dc3e8073301	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1197@L2694	b30c92bb5882	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#1225@L2750	eaa87216390f	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1232@L2764	610427d0b3c3	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1276@L2855	9001db0c6cad	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1294@L2893	c6afa8d0e533	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1399@L3114	aafc99b0ebec	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1412@L3140	d847f2dabbeb	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1535@L3396	3f8b4a7014cc	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#1545@L3416	337c8f4271ca	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#1662@L3663	82be49b19206	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#1663@L3665	36c280430e4d	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#1664@L3667	42fcb961c7bf	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#1675@L3689	e9675cd3fce9	reversib,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#1676@L3691	c107432929c2	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#1677@L3693	c80926e5859f	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#1682@L3703	f62ff489be78	reversib,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#1689@L3717	7a2e4c47c317	bijecti,unitar,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#1693@L3729	7e9d8607b7ec	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1715@L3773	4dcf7353831f	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1727@L3797	d84ae9098734	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1752@L3847	85acb6a6c847	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#1766@L3875	d60380c6630d	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#1825@L4001	975037f058d2	reversib,permutation,recurrence cycle
+PARA book/The-Incompleteness-of-Observation-FULL.md#2027@L4432	4b7a9d00e499	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2035@L4448	3ba2d9b81254	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2037@L4452	f093ba7240d7	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2192@L4764	1e9ac921cb86	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2199@L4778	0a1b078f23a5	counting law,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2201@L4782	3f7a24f20ec4	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2207@L4796	082e937ed448	bijecti,counting measure
+PARA book/The-Incompleteness-of-Observation-FULL.md#2209@L4800	d0a8356f66f6	bijecti,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2215@L4816	277656e5656f	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2216@L4818	d107a3e7afc7	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2225@L4836	81cc92b5ad3c	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2227@L4840	0f13d2beb7b5	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2228@L4842	9732e1ee2e62	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2234@L4854	752a1abd8085	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2240@L4866	29421cf51834	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2243@L4872	a8f519575804	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2248@L4882	50bae77b42a9	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2250@L4886	8a28f8d5170d	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2254@L4894	65e8c62a19ca	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2262@L4910	b1400f542ae9	bijecti,permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2265@L4916	759ac3d57d16	bijecti,poincar[eé] recurrence
+PARA book/The-Incompleteness-of-Observation-FULL.md#2266@L4918	c5dbd1839c92	bijecti,permutation,finite order
+PARA book/The-Incompleteness-of-Observation-FULL.md#2267@L4920	5b752de2c3ae	bijecti,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2268@L4922	ece6600dd684	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2269@L4926	c65ea133f81b	bijecti,invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2270@L4930	10fd4b3c08d4	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2271@L4932	9588dfa6d0ce	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2272@L4934	454e58297fb7	bijecti,permutation,recurrence time,recurrence cycle
+PARA book/The-Incompleteness-of-Observation-FULL.md#2275@L4940	c74ed7f3db26	bijecti,t-invarian,\\varphi\^\{-1\}
+PARA book/The-Incompleteness-of-Observation-FULL.md#2278@L4946	ea6e64af3c4a	reversib,time-revers
+PARA book/The-Incompleteness-of-Observation-FULL.md#2319@L5028	4e6ec4d68c0b	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2357@L5105	290c041d5395	information conservation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2361@L5113	cd41950aca88	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2377@L5147	c288b511dac3	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2380@L5153	f5aad43d9c75	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2381@L5155	c5887cadffbc	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2385@L5163	6e0e1a9d7b29	time-revers,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#2398@L5189	035b54c2aec5	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2399@L5191	8ac0bcdfbb2b	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2408@L5209	2529f771f364	bijecti,injectiv,reversib,invertib,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2410@L5213	c6c2f8e6f1c7	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2417@L5233	f7b8b00b655b	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2419@L5237	f8e6afc805a4	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2420@L5239	5e4bf4b2ad32	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2423@L5245	ae74741b03d4	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2432@L5263	114ee8ae1f48	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2433@L5265	61d660125bf7	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#2434@L5267	4b9cf4f7fd78	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2440@L5279	5329992d0345	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2445@L5289	bb8839394342	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2448@L5295	942fb11088e4	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2449@L5297	8e726e168a66	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#2450@L5299	92255980508e	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2453@L5305	0e3aad2eb2dc	bijecti,permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2458@L5315	ef9521ffb00b	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2462@L5323	7c4c83b0950b	t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#2471@L5343	6eeee72ddc49	reversib,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#2472@L5350	44fea6fe737b	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2473@L5358	197e0f51820f	permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2482@L5408	3dc058d0c50f	unitar,t-invarian
+PARA book/The-Incompleteness-of-Observation-FULL.md#2521@L5508	c21535991d09	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#2536@L5562	a4f904052ba2	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2581@L5702	56261af9f7b2	bijecti,permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2586@L5712	9ea0b9dde8bf	reversib,permutation,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#2590@L5720	ab06a3af0df0	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#2592@L5724	1c7e77854ddb	bijecti,permutation,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#2593@L5726	f8ab4d57d621	bijecti,permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2594@L5728	a4d3913b3607	bijecti,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2595@L5730	92cfb5589986	permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2596@L5732	6d0da99f3c79	bijecti,doubly stochastic,deterministic bijection,unistochastic
+PARA book/The-Incompleteness-of-Observation-FULL.md#2597@L5734	bf485ed9e3b8	bijecti,permutation,doubly stochastic
+PARA book/The-Incompleteness-of-Observation-FULL.md#2598@L5736	23e3b63d25ac	bijecti,permutation,counting law,unitar,\(IP\)
+PARA book/The-Incompleteness-of-Observation-FULL.md#2599@L5738	ac6f18d22b40	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2600@L5742	1c8ae3b87535	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2601@L5744	5e1730e9b122	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2602@L5746	e93bf53c811f	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2603@L5748	290267d4a8ce	bijecti,reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2608@L5758	4a54871e4dbd	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2609@L5760	1c9aa2f382bc	invertib,permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2612@L5766	21a7894badfb	invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2614@L5770	a346114c8741	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2615@L5772	292a005a0ee0	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2619@L5780	15b8c825d7e8	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2620@L5782	13d56bbbde4c	permutation,\(NR\),recurrence cycle
+PARA book/The-Incompleteness-of-Observation-FULL.md#2621@L5784	abeafaf25fac	injectiv,permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2622@L5786	c0d932c16849	bijecti,invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2623@L5788	dc7ae2b9d7c7	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2624@L5792	f3438ff92789	bijecti,unitar,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#2638@L5825	c46102ba23cb	invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2654@L5869	dc881e217ff4	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2655@L5873	ed0d094974d2	injectiv
+PARA book/The-Incompleteness-of-Observation-FULL.md#2657@L5877	e2bddebb4aa1	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2659@L5882	21f50aeb41e0	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2676@L5925	d064d8ff3bcd	\(A2\)
+PARA book/The-Incompleteness-of-Observation-FULL.md#2697@L5979	0e771029af84	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#2708@L6006	fce6194610d1	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2712@L6014	473c7d66aa2f	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2724@L6038	a4406ea7f781	permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2738@L6072	765605cd4b3a	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2739@L6074	49fac4a44752	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2742@L6083	d47c8cc1f24f	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2751@L6101	e1b9bbd86238	bijecti,deterministic bijection
+PARA book/The-Incompleteness-of-Observation-FULL.md#2752@L6103	561b0774b64d	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2753@L6105	a0e5792da59a	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2754@L6107	0b1c0dd4d66b	bijecti,permutation,finite order
+PARA book/The-Incompleteness-of-Observation-FULL.md#2755@L6109	e820f66d49aa	permutation,recurrence time
+PARA book/The-Incompleteness-of-Observation-FULL.md#2758@L6115	5dc8be7886d9	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2759@L6117	127c1426edb8	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2760@L6119	b9de2c693885	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2761@L6121	6840387c31a8	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2764@L6127	3f3e5a134b6b	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2767@L6133	95a9ab5bb106	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2768@L6135	8d9c2bfe6ce3	bijecti,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2769@L6137	1c2674630893	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2770@L6139	3fbe70ea26cd	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2771@L6141	a53fcb660c7f	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2773@L6146	798fffb9eb6e	reversib,permutation,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#2800@L6208	2df09d44dec5	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2818@L6244	07168469ee69	permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2820@L6248	4aff97153f78	reversib,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#2821@L6250	4e93bf72c273	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2822@L6252	5e84befe59a3	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2826@L6260	bda0245b3021	reversib,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#2844@L6296	5129be76a667	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2848@L6304	86539bdbc578	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2849@L6306	665816d8bc00	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2856@L6320	8d2af9d4dce2	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2859@L6326	823ae67831a4	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2860@L6328	64a3b8372b4a	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2873@L6354	4a29b2e8a513	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2874@L6356	7fa1ab7a567d	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2885@L6378	f3d50d6dc91d	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2893@L6394	bc9ab5e03d6a	lemma 3
+PARA book/The-Incompleteness-of-Observation-FULL.md#2914@L6439	f99950434405	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2952@L6515	11491a584d41	invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2953@L6517	0a2d6ce9165b	reversib,permutation,unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2956@L6523	0d8db1ec635c	counting law
+PARA book/The-Incompleteness-of-Observation-FULL.md#2957@L6525	1af32f18de5d	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2959@L6529	a9f101c63a7c	permutation
+PARA book/The-Incompleteness-of-Observation-FULL.md#2960@L6531	ae3e704538ea	bijecti,reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#2966@L6543	5c9876ee6d45	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2970@L6551	65d51cdbf3e9	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2975@L6561	b55808f41047	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2978@L6567	c6c098bc5cda	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#2984@L6579	7df477d787a5	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#2985@L6581	2d15a9d70b4a	bijecti,counting measure
+PARA book/The-Incompleteness-of-Observation-FULL.md#2997@L6605	23f1a721b535	invertib
+PARA book/The-Incompleteness-of-Observation-FULL.md#3004@L6619	aef8b2bd19ab	permutation,\(NR\)
+PARA book/The-Incompleteness-of-Observation-FULL.md#3005@L6621	a5bb7a2072b7	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#3008@L6627	ec6aaa84cb41	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#3010@L6631	7246e612fa61	reversib,permutation,recurrence time,unitar,recurrence cycle
+PARA book/The-Incompleteness-of-Observation-FULL.md#3011@L6633	7ba0b4fdbea0	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#3013@L6637	7abac5b471c3	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#3016@L6643	13bea2dad7a4	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#3017@L6645	50e6f24dbc0b	reversib
+PARA book/The-Incompleteness-of-Observation-FULL.md#3023@L6657	55afcf842cbd	reversib,permutation,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#3024@L6659	ac7b987bde62	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#3031@L6673	27e9d3863c9a	bijecti
+PARA book/The-Incompleteness-of-Observation-FULL.md#3041@L6693	7d1a749e0af3	reversib,unitar,reversible realization
+PARA book/The-Incompleteness-of-Observation-FULL.md#3085@L6781	fa541ca89bd4	unitar
+PARA book/The-Incompleteness-of-Observation-FULL.md#3215@L7041	2abdb916d055	permutation
+PARA book/appendix-a-prediction-status.md#23@L48	c21535991d09	bijecti,deterministic bijection
+PARA book/appendix-a-prediction-status.md#38@L102	a4f904052ba2	bijecti
+PARA book/appendix-b-derivations.md#5@L12	56261af9f7b2	bijecti,permutation,unitar
+PARA book/appendix-b-derivations.md#10@L22	9ea0b9dde8bf	reversib,permutation,reversible realization
+PARA book/appendix-b-derivations.md#14@L30	ab06a3af0df0	bijecti,deterministic bijection
+PARA book/appendix-b-derivations.md#16@L34	1c7e77854ddb	bijecti,permutation,deterministic bijection
+PARA book/appendix-b-derivations.md#17@L36	f8ab4d57d621	bijecti,permutation,unitar
+PARA book/appendix-b-derivations.md#18@L38	a4d3913b3607	bijecti,unitar
+PARA book/appendix-b-derivations.md#19@L40	92cfb5589986	permutation,unitar
+PARA book/appendix-b-derivations.md#20@L42	6d0da99f3c79	bijecti,doubly stochastic,deterministic bijection,unistochastic
+PARA book/appendix-b-derivations.md#21@L44	bf485ed9e3b8	bijecti,permutation,doubly stochastic
+PARA book/appendix-b-derivations.md#22@L46	23e3b63d25ac	bijecti,permutation,counting law,unitar,\(IP\)
+PARA book/appendix-b-derivations.md#23@L48	ac6f18d22b40	unitar
+PARA book/appendix-b-derivations.md#24@L52	1c8ae3b87535	bijecti
+PARA book/appendix-b-derivations.md#25@L54	5e1730e9b122	permutation
+PARA book/appendix-b-derivations.md#26@L56	e93bf53c811f	bijecti
+PARA book/appendix-b-derivations.md#27@L58	290267d4a8ce	bijecti,reversib
+PARA book/appendix-b-derivations.md#32@L68	4a54871e4dbd	bijecti
+PARA book/appendix-b-derivations.md#33@L70	1c9aa2f382bc	invertib,permutation,unitar
+PARA book/appendix-b-derivations.md#36@L76	21a7894badfb	invertib
+PARA book/appendix-b-derivations.md#38@L80	a346114c8741	unitar
+PARA book/appendix-b-derivations.md#39@L82	292a005a0ee0	unitar
+PARA book/appendix-b-derivations.md#43@L90	15b8c825d7e8	bijecti
+PARA book/appendix-b-derivations.md#44@L92	13d56bbbde4c	permutation,\(NR\),recurrence cycle
+PARA book/appendix-b-derivations.md#45@L94	abeafaf25fac	injectiv,permutation,unitar
+PARA book/appendix-b-derivations.md#46@L96	c0d932c16849	bijecti,invertib
+PARA book/appendix-b-derivations.md#47@L98	dc7ae2b9d7c7	unitar
+PARA book/appendix-b-derivations.md#48@L102	f3438ff92789	bijecti,unitar,deterministic bijection
+PARA book/appendix-b-derivations.md#62@L135	c46102ba23cb	invertib
+PARA book/appendix-b-derivations.md#78@L179	dc881e217ff4	bijecti
+PARA book/appendix-b-derivations.md#79@L183	ed0d094974d2	injectiv
+PARA book/appendix-b-derivations.md#81@L187	e2bddebb4aa1	bijecti
+PARA book/appendix-b-derivations.md#83@L192	21f50aeb41e0	bijecti
+PARA book/appendix-b-derivations.md#100@L235	d064d8ff3bcd	\(A2\)
+PARA book/appendix-b-derivations.md#121@L289	0e771029af84	bijecti,deterministic bijection
+PARA book/appendix-b-derivations.md#132@L316	fce6194610d1	unitar
+PARA book/appendix-b-derivations.md#136@L324	473c7d66aa2f	unitar
+PARA book/appendix-b-derivations.md#148@L348	a4406ea7f781	permutation,unitar
+PARA book/appendix-b-derivations.md#162@L382	765605cd4b3a	permutation
+PARA book/appendix-b-derivations.md#163@L384	49fac4a44752	permutation
+PARA book/appendix-b-derivations.md#166@L393	d47c8cc1f24f	permutation
+PARA book/appendix-b-derivations.md#175@L411	e1b9bbd86238	bijecti,deterministic bijection
+PARA book/appendix-b-derivations.md#176@L413	561b0774b64d	bijecti
+PARA book/appendix-b-derivations.md#177@L415	a0e5792da59a	permutation
+PARA book/appendix-b-derivations.md#178@L417	0b1c0dd4d66b	bijecti,permutation,finite order
+PARA book/appendix-b-derivations.md#179@L419	e820f66d49aa	permutation,recurrence time
+PARA book/appendix-b-derivations.md#182@L425	5dc8be7886d9	unitar
+PARA book/appendix-b-derivations.md#183@L427	127c1426edb8	unitar
+PARA book/appendix-b-derivations.md#184@L429	b9de2c693885	unitar
+PARA book/appendix-b-derivations.md#185@L431	6840387c31a8	unitar
+PARA book/appendix-b-derivations.md#188@L437	3f3e5a134b6b	unitar
+PARA book/appendix-b-derivations.md#191@L443	95a9ab5bb106	unitar
+PARA book/appendix-b-derivations.md#192@L445	8d9c2bfe6ce3	bijecti,unitar
+PARA book/appendix-b-derivations.md#193@L447	1c2674630893	bijecti
+PARA book/appendix-b-derivations.md#194@L449	3fbe70ea26cd	unitar
+PARA book/appendix-b-derivations.md#195@L451	a53fcb660c7f	unitar
+PARA book/appendix-b-derivations.md#197@L456	798fffb9eb6e	reversib,permutation,unitar,reversible realization
+PARA book/appendix-c-objections.md#19@L40	2df09d44dec5	bijecti
+PARA book/appendix-c-objections.md#37@L76	07168469ee69	permutation,unitar
+PARA book/appendix-c-objections.md#39@L80	4aff97153f78	reversib,unitar,reversible realization
+PARA book/appendix-c-objections.md#40@L82	4e93bf72c273	unitar
+PARA book/appendix-c-objections.md#41@L84	5e84befe59a3	permutation
+PARA book/appendix-c-objections.md#45@L92	bda0245b3021	reversib,reversible realization
+PARA book/appendix-c-objections.md#63@L128	5129be76a667	bijecti
+PARA book/appendix-c-objections.md#67@L136	86539bdbc578	bijecti
+PARA book/appendix-c-objections.md#68@L138	665816d8bc00	bijecti
+PARA book/appendix-c-objections.md#75@L152	8d2af9d4dce2	bijecti
+PARA book/appendix-c-objections.md#78@L158	823ae67831a4	bijecti
+PARA book/appendix-c-objections.md#79@L160	64a3b8372b4a	bijecti
+PARA book/appendix-c-objections.md#92@L186	4a29b2e8a513	bijecti
+PARA book/appendix-c-objections.md#93@L188	7fa1ab7a567d	bijecti
+PARA book/appendix-c-objections.md#104@L210	f3d50d6dc91d	reversib
+PARA book/appendix-c-objections.md#112@L226	bc9ab5e03d6a	lemma 3
+PARA book/appendix-c-objections.md#133@L271	f99950434405	bijecti
+PARA book/bibliography.md#4@L9	7d1a749e0af3	reversib,unitar,reversible realization
+PARA book/bibliography.md#48@L97	fa541ca89bd4	unitar
+PARA book/bibliography.md#178@L357	2abdb916d055	permutation
+PARA book/ch00-introduction.md#11@L23	4acecc67b1ca	unitar
+PARA book/ch00-introduction.md#19@L39	ba18735b355d	reversib,unitar
+PARA book/ch00-introduction.md#20@L41	4781507379ea	unitar
+PARA book/ch00-introduction.md#23@L47	e223c6ca4c8c	reversib,unitar,reversible realization
+PARA book/ch00-introduction.md#24@L53	d57e355fc553	reversib
+PARA book/ch00-introduction.md#25@L55	6ddc9031e356	reversib
+PARA book/ch00-introduction.md#31@L67	9b56830b0e4a	unitar
+PARA book/ch00-introduction.md#45@L95	5a371aacb194	bijecti,reversib,permutation,unitar
+PARA book/ch00-introduction.md#46@L97	09e019df1a55	t-invarian
+PARA book/ch01-observation.md#4@L10	3f6ca1202f72	reversib,unitar,reversible realization
+PARA book/ch01-observation.md#11@L28	37580710e19b	bijecti
+PARA book/ch01-observation.md#17@L40	140523a7f7d1	bijecti,reversib,counting measure,liouville,lemma 3
+PARA book/ch01-observation.md#18@L43	98a2a6ee96b9	bijecti,injectiv,reversib,unitar,liouville,information conservation
+PARA book/ch01-observation.md#24@L55	04795daeefcc	permutation
+PARA book/ch01-observation.md#29@L65	de865c02fa12	bijecti
+PARA book/ch01-observation.md#34@L75	2245cbf605ac	unitar
+PARA book/ch01-observation.md#36@L79	1298882e24a2	lemma 3
+PARA book/ch01-observation.md#37@L81	3b47cae6b37d	lemma 3
+PARA book/ch01-observation.md#38@L83	1cbac0cb737f	liouville,lemma 3
+PARA book/ch01-observation.md#39@L87	36b8ad6bbba8	bijecti,counting measure,liouville,lemma 3
+PARA book/ch01-observation.md#41@L91	299895f2cc6c	permutation
+PARA book/ch01-observation.md#43@L95	a3fe00060543	reversib,permutation,recurrence cycle
+PARA book/ch01-observation.md#44@L97	18b12bfe4986	bijecti,permutation,permutation matrix
+PARA book/ch01-observation.md#45@L101	d9d11daf8d82	invertib
+PARA book/ch01-observation.md#46@L105	619e310f265e	recurrence cycle
+PARA book/ch01-observation.md#49@L113	a52d88f380d3	bijecti,permutation
+PARA book/ch01-observation.md#50@L115	5feac1f45262	permutation,permutation matrix
+PARA book/ch01-observation.md#52@L121	2c440c2b0db8	bijecti,permutation,poincar[eé] recurrence
+PARA book/ch01-observation.md#53@L123	1ea8d0229344	bijecti,permutation,\(NR\),permutation matrix
+PARA book/ch01-observation.md#54@L125	e0f13d173637	bijecti,permutation,recurrence time
+PARA book/ch01-observation.md#58@L133	3831060d0edb	permutation,recurrence cycle
+PARA book/ch01-observation.md#59@L135	2215ab7d1c7e	permutation
+PARA book/ch01-observation.md#63@L149	ecb109c0aeda	invertib
+PARA book/ch01-observation.md#68@L161	56f034f85d86	reversib,permutation,unitar,reversible realization
+PARA book/ch01-observation.md#69@L163	2bbffcdf1d7e	permutation,unitar,recurrence cycle
+PARA book/ch01-observation.md#70@L165	9998162c0642	bijecti,injectiv,reversib,unitar
+PARA book/ch01-observation.md#79@L183	a71b42ad28c2	reversib,unitar,reversible realization
+PARA book/ch01-observation.md#80@L185	c962d02fd0cb	reversib,permutation,recurrence time,recurrence cycle
+PARA book/ch01-observation.md#82@L189	97ee4a5a6c21	reversib
+PARA book/ch01-observation.md#83@L191	53dcb180b849	permutation,unitar
+PARA book/ch01-observation.md#86@L197	bed7701ffb22	reversib,unitar
+PARA book/ch01-observation.md#87@L199	38a938dfa67c	reversib
+PARA book/ch01-observation.md#90@L205	73ca084d5576	reversib
+PARA book/ch01-observation.md#92@L209	3f8ed37393d0	bijecti,permutation
+PARA book/ch01-observation.md#93@L211	67b677e5da94	permutation
+PARA book/ch01-observation.md#99@L223	0617e12fff44	unitar
+PARA book/ch01-observation.md#102@L229	c1ab05c2c295	unitar
+PARA book/ch01-observation.md#106@L237	dfdfbd284edb	bijecti,permutation
+PARA book/ch01-observation.md#110@L245	ed6548515cc8	reversib
+PARA book/ch01-observation.md#123@L275	49f0bf70af85	bijecti,reversib,permutation
+PARA book/ch01-observation.md#124@L277	87ca4da3261c	reversib
+PARA book/ch01-observation.md#128@L290	fc8dd94fbc60	permutation,unitar,unistochastic
+PARA book/ch01-observation.md#129@L292	d24938d2bc0f	permutation
+PARA book/ch02-substratum.md#3@L8	2427e0bea545	reversib,unitar
+PARA book/ch02-substratum.md#5@L12	ff9761aca12a	reversib,reversible realization
+PARA book/ch02-substratum.md#8@L18	7d4e5a353a6f	bijecti,reversib
+PARA book/ch02-substratum.md#9@L20	70d0b77266db	bijecti
+PARA book/ch02-substratum.md#10@L22	6ff9dd4688fa	reversib
+PARA book/ch02-substratum.md#11@L24	dc23cf649fc9	unitar
+PARA book/ch02-substratum.md#12@L26	4eaeb7e68973	reversib
+PARA book/ch02-substratum.md#17@L36	92cb9ede29ab	bijecti,reversib,lemma 3
+PARA book/ch02-substratum.md#18@L38	8cda99afe2e0	permutation
+PARA book/ch02-substratum.md#21@L44	7cf00659abb1	unitar
+PARA book/ch02-substratum.md#23@L48	d6fbb35e23e5	reversib
+PARA book/ch02-substratum.md#24@L50	2832e5ca9353	reversib
+PARA book/ch02-substratum.md#30@L62	49ba880dc112	unitar
+PARA book/ch02-substratum.md#40@L82	9ad8a2342535	bijecti,injectiv,reversib,eventual image,lemma 3,\(A2\)
+PARA book/ch02-substratum.md#44@L90	dd8360798115	invertib
+PARA book/ch02-substratum.md#46@L94	086e2faada26	bijecti,reversib,reversible realization
+PARA book/ch02-substratum.md#50@L102	597b232aac34	reversib
+PARA book/ch02-substratum.md#52@L106	85ac755d76e3	unitar
+PARA book/ch02-substratum.md#54@L110	92d5f0b7de85	bijecti,t-invarian
+PARA book/ch02-substratum.md#67@L138	19639443bf7e	permutation
+PARA book/ch02-substratum.md#68@L140	8f02a8ca65d8	bijecti
+PARA book/ch02-substratum.md#70@L144	77e6e5f4f8fb	bijecti
+PARA book/ch02-substratum.md#72@L148	9001f3e30645	bijecti,permutation,unitar
+PARA book/ch02-substratum.md#74@L152	dc307b467ddb	bijecti,permutation
+PARA book/ch02-substratum.md#77@L158	43b64331998d	t-invarian,\\varphi\^\{-1\}
+PARA book/ch02-substratum.md#78@L160	1106d64d53c0	permutation,unitar
+PARA book/ch02-substratum.md#83@L170	e5ae3800c180	unitar
+PARA book/ch02-substratum.md#93@L190	9d0d18d0187f	reversib,unitar
+PARA book/ch02-substratum.md#96@L196	50bbc551e5ec	bijecti,\\varphi\^\{-1\}
+PARA book/ch02-substratum.md#98@L200	f14f249096c0	bijecti,\\varphi\^\{-1\}
+PARA book/ch02-substratum.md#105@L214	a470a1e28c8b	unitar
+PARA book/ch02-substratum.md#106@L216	e96a75398a07	bijecti,deterministic bijection
+PARA book/ch03-structural-realism.md#3@L8	48ffa46f1879	bijecti
+PARA book/ch03-structural-realism.md#10@L22	95c0150b697e	bijecti
+PARA book/ch03-structural-realism.md#17@L36	1ef2e8071609	permutation
+PARA book/ch03-structural-realism.md#21@L44	578abf4337e2	bijecti
+PARA book/ch03-structural-realism.md#22@L46	f29792b20caa	bijecti
+PARA book/ch03-structural-realism.md#28@L58	a1ea2a5b0276	bijecti
+PARA book/ch03-structural-realism.md#34@L70	ea3675cc95c4	unitar
+PARA book/ch03-structural-realism.md#36@L74	bd5f411da80e	unitar
+PARA book/ch03-structural-realism.md#38@L78	f07a106605d0	unitar
+PARA book/ch03-structural-realism.md#39@L80	ef5a143b23f1	permutation
+PARA book/ch03-structural-realism.md#41@L84	258fe39cc2d2	bijecti
+PARA book/ch03-structural-realism.md#50@L102	4d46574adf76	permutation,unitar
+PARA book/ch03-structural-realism.md#53@L108	9331da327273	unitar
+PARA book/ch03-structural-realism.md#101@L204	4738b2c043b4	bijecti
+PARA book/ch03-structural-realism.md#106@L214	8cbdaf47046c	doubly stochastic,unistochastic
+PARA book/ch03-structural-realism.md#118@L238	310a11e6a93f	unitar
+PARA book/ch03-structural-realism.md#119@L240	f35b0ba6dba3	permutation
+PARA book/ch04-methodology.md#10@L22	45503f55d21f	injectiv
+PARA book/ch04-methodology.md#12@L26	56a256eb24f1	permutation
+PARA book/ch04-methodology.md#13@L28	2ba559f32e68	bijecti
+PARA book/ch04-methodology.md#17@L36	f695553e9a3d	bijecti
+PARA book/ch04-methodology.md#31@L64	27cffc372f9c	bijecti
+PARA book/ch04-methodology.md#32@L66	4db9f2b1378f	bijecti
+PARA book/ch04-methodology.md#34@L70	dfb39052c485	bijecti,unitar
+PARA book/ch04-methodology.md#46@L94	1d3db7e01dbe	bijecti
+PARA book/ch04-methodology.md#57@L116	053f9e2e886c	bijecti,t-invarian
+PARA book/ch04-methodology.md#58@L118	5bad9e252d1d	unitar
+PARA book/ch04-methodology.md#62@L126	59f21b55111b	unitar
+PARA book/ch04-methodology.md#72@L146	a23c1945dbb7	reversib,reversible realization
+PARA book/ch04-methodology.md#75@L152	b11e24a7974e	bijecti
+PARA book/ch04-methodology.md#82@L166	82d0092a7a99	t-invarian
+PARA book/ch04-methodology.md#84@L170	8c1c801df0bc	bijecti
+PARA book/ch04-methodology.md#88@L178	6308b34b55f2	permutation
+PARA book/ch04-methodology.md#95@L192	39b09ba5a9d4	bijecti
+PARA book/ch04-methodology.md#96@L194	fa3568f7fceb	bijecti
+PARA book/ch05-gauge-structure.md#6@L15	9ac5bfdcb2c1	bijecti,permutation,deterministic bijection
+PARA book/ch05-gauge-structure.md#10@L23	a4d8db132416	bijecti,deterministic bijection
+PARA book/ch05-gauge-structure.md#12@L27	55d75e3ceab0	bijecti,permutation
+PARA book/ch05-gauge-structure.md#17@L39	e287c3f30dc0	bijecti
+PARA book/ch05-gauge-structure.md#33@L73	2a423e6447ff	bijecti
+PARA book/ch05-gauge-structure.md#35@L77	fbbe4d3803a9	bijecti
+PARA book/ch05-gauge-structure.md#38@L83	8ab6acc4311f	bijecti
+PARA book/ch05-gauge-structure.md#39@L85	1f2945f2965c	bijecti,reversib
+PARA book/ch05-gauge-structure.md#42@L95	d8d4998909b7	reversib
+PARA book/ch05-gauge-structure.md#43@L97	bcadf198e6d9	reversib
+PARA book/ch05-gauge-structure.md#44@L102	2778554c1809	unitar
+PARA book/ch05-gauge-structure.md#49@L112	4f0e02d9a3d8	permutation
+PARA book/ch05-gauge-structure.md#52@L120	80cc952f596b	permutation,unitar
+PARA book/ch05-gauge-structure.md#59@L140	3e565e9826ed	invertib
+PARA book/ch05-gauge-structure.md#69@L162	a9b590638983	invertib
+PARA book/ch05-gauge-structure.md#84@L195	d8e5bd433957	bijecti,t-invarian
+PARA book/ch06-matter-content.md#4@L10	e758622e9083	bijecti,t-invarian
+PARA book/ch06-matter-content.md#6@L14	4acad582fcf8	bijecti
+PARA book/ch06-matter-content.md#13@L30	af1a4c49856b	bijecti,permutation
+PARA book/ch06-matter-content.md#25@L54	acd15c1c9028	bijecti,time-revers,t-invarian
+PARA book/ch06-matter-content.md#26@L56	2618130d17d6	time-revers,t-invarian
+PARA book/ch06-matter-content.md#27@L58	6c635a0e3db1	time-revers,t-invarian
+PARA book/ch06-matter-content.md#28@L60	5687f0faf9a3	time-revers,t-invarian
+PARA book/ch06-matter-content.md#29@L62	12fe0947658c	bijecti,time-revers,t-invarian,\\varphi\^\{-1\}
+PARA book/ch06-matter-content.md#30@L64	0e17732c013d	time-revers,t-invarian
+PARA book/ch06-matter-content.md#31@L66	74afedc1d978	t-invarian
+PARA book/ch06-matter-content.md#32@L68	92ba242b2f91	bijecti
+PARA book/ch06-matter-content.md#52@L116	020235972951	unitar
+PARA book/ch06-matter-content.md#64@L160	009cb74fba81	bijecti
+PARA book/ch06-matter-content.md#73@L182	8d400c5d48de	bijecti
+PARA book/ch06-matter-content.md#79@L199	4961d997e67f	bijecti
+PARA book/ch06-matter-content.md#84@L210	8d25ba35c603	bijecti
+PARA book/ch06-matter-content.md#115@L290	6428da22e448	t-invarian
+PARA book/ch06-matter-content.md#116@L317	724e11ff0499	bijecti
+PARA book/ch06-matter-content.md#119@L323	6615f84d9dbc	bijecti
+PARA book/ch06-matter-content.md#125@L335	6dee54cb4612	bijecti
+PARA book/ch07-gravity.md#5@L12	568a5720c2b9	bijecti
+PARA book/ch07-gravity.md#49@L110	67920e29dd3a	bijecti,unitar
+PARA book/ch07-gravity.md#50@L112	b4e95176f6e2	unitar
+PARA book/ch07-gravity.md#51@L114	f2afdb5973aa	unitar
+PARA book/ch07-gravity.md#53@L118	dbdf8aae0eb1	bijecti,unitar,deterministic bijection
+PARA book/ch07-gravity.md#55@L124	e932d71ff70d	unitar
+PARA book/ch07-gravity.md#56@L126	89abe0107f44	bijecti
+PARA book/ch07-gravity.md#58@L130	14c89927a576	bijecti
+PARA book/ch07-gravity.md#65@L151	25bb502b9cbd	bijecti
+PARA book/ch07-gravity.md#67@L155	923be1a610dd	bijecti,unitar
+PARA book/ch07-gravity.md#68@L159	a87c24c74bb4	bijecti
+PARA book/ch07-gravity.md#69@L161	80aaa99d9432	bijecti,unitar
+PARA book/ch07-gravity.md#83@L189	bc4923e2731e	unitar
+PARA book/ch07-gravity.md#115@L262	e4ea6aa61182	reversib
+PARA book/ch07-gravity.md#126@L290	04cf1904fc13	bijecti
+PARA book/ch08-juno.md#23@L68	d985dabc227f	permutation
+PARA book/ch08-juno.md#42@L130	e7a12a7e8831	bijecti
+PARA book/ch08-juno.md#46@L138	faf7b411f68f	bijecti
+PARA book/ch08-juno.md#47@L140	e96b2fbabb04	bijecti
+PARA book/ch09-universality.md#4@L10	d7cd6134d143	bijecti
+PARA book/ch09-universality.md#6@L14	2cb02526c71e	bijecti
+PARA book/ch09-universality.md#8@L18	705c3d51c369	bijecti,deterministic bijection
+PARA book/ch09-universality.md#16@L34	fd7fd2122511	bijecti
+PARA book/ch09-universality.md#17@L36	7034d9435df6	bijecti,deterministic bijection
+PARA book/ch09-universality.md#20@L42	3c2fe4b2e674	reversib
+PARA book/ch09-universality.md#22@L46	36ad3471b609	bijecti
+PARA book/ch09-universality.md#26@L57	6eba1cc68cab	bijecti
+PARA book/ch09-universality.md#27@L59	51c5572be385	bijecti
+PARA book/ch09-universality.md#29@L63	aa38ec51c07b	bijecti
+PARA book/ch09-universality.md#32@L69	323ea6a69e99	bijecti
+PARA book/ch09-universality.md#33@L76	fb51affd1c68	bijecti
+PARA book/ch09-universality.md#38@L86	ffa64c6e0385	bijecti
+PARA book/ch09-universality.md#45@L100	b60b6858be9f	bijecti
+PARA book/ch09-universality.md#47@L104	5e80f592ba12	bijecti,deterministic bijection
+PARA book/ch09-universality.md#48@L106	e394aa5ce615	bijecti
+PARA book/ch09-universality.md#49@L108	b7061cfeb56e	bijecti,information conservation,deterministic bijection
+PARA book/ch09-universality.md#58@L129	617e640b48a9	bijecti,information conservation
+PARA book/ch09-universality.md#59@L131	3b82cf4cceed	bijecti
+PARA book/ch09-universality.md#62@L137	df8d0200a41c	bijecti
+PARA book/ch09-universality.md#63@L139	b0f5754c8bc8	bijecti
+PARA book/ch09-universality.md#68@L158	3152f5e08f2f	bijecti
+PARA book/ch09-universality.md#73@L177	e9136d69520b	bijecti
+PARA book/ch09-universality.md#77@L185	4a208083b6dd	bijecti,deterministic bijection
+PARA book/ch09-universality.md#80@L191	3a9023e3482a	bijecti
+PARA book/ch09-universality.md#81@L193	5c89ec8e9d24	bijecti
+PARA book/ch09-universality.md#83@L197	99127e772466	bijecti,deterministic bijection
+PARA book/ch09-universality.md#89@L209	93150f74626c	bijecti
+PARA book/ch09-universality.md#90@L211	44d4f65fb0d5	bijecti
+PARA book/ch09-universality.md#96@L223	3d0c871c5a6c	bijecti
+PARA book/ch09-universality.md#98@L227	ab1d2abb5371	bijecti
+PARA book/ch09-universality.md#100@L231	eae356ca06c3	bijecti
+PARA book/ch09-universality.md#111@L253	82ff901c0f32	unitar
+PARA book/ch09-universality.md#114@L259	1dc3e8073301	bijecti
+PARA book/ch09-universality.md#118@L267	b30c92bb5882	reversib
+PARA book/ch09-universality.md#146@L323	eaa87216390f	bijecti
+PARA book/ch09-universality.md#153@L337	610427d0b3c3	bijecti
+PARA book/ch10-chemistry.md#42@L88	9001db0c6cad	bijecti
+PARA book/ch10-chemistry.md#60@L126	c6afa8d0e533	bijecti
+PARA book/ch11-origin-of-life.md#64@L138	aafc99b0ebec	bijecti
+PARA book/ch11-origin-of-life.md#77@L164	d847f2dabbeb	bijecti
+PARA book/ch12-evolution-intelligence.md#93@L197	3f8b4a7014cc	reversib
+PARA book/ch12-evolution-intelligence.md#103@L217	337c8f4271ca	reversib
+PARA book/ch14-quantum-computing.md#24@L50	82be49b19206	unitar
+PARA book/ch14-quantum-computing.md#25@L52	36c280430e4d	unitar
+PARA book/ch14-quantum-computing.md#26@L54	42fcb961c7bf	unitar
+PARA book/ch14-quantum-computing.md#37@L76	e9675cd3fce9	reversib,unitar
+PARA book/ch14-quantum-computing.md#38@L78	c107432929c2	unitar
+PARA book/ch14-quantum-computing.md#39@L80	c80926e5859f	unitar
+PARA book/ch14-quantum-computing.md#44@L90	f62ff489be78	reversib,permutation
+PARA book/ch14-quantum-computing.md#51@L104	7a2e4c47c317	bijecti,unitar,deterministic bijection
+PARA book/ch14-quantum-computing.md#55@L116	7e9d8607b7ec	bijecti
+PARA book/ch14-quantum-computing.md#77@L160	4dcf7353831f	bijecti
+PARA book/ch14-quantum-computing.md#89@L184	d84ae9098734	bijecti
+PARA book/ch14-quantum-computing.md#114@L234	85acb6a6c847	bijecti
+PARA book/ch14-quantum-computing.md#128@L262	d60380c6630d	permutation
+PARA book/ch15-quantum-engineering.md#51@L111	975037f058d2	reversib,permutation,recurrence cycle
+PARA book/ch16-medicine.md#127@L274	4b7a9d00e499	reversib
+PARA book/ch16-medicine.md#135@L290	3ba2d9b81254	reversib
+PARA book/ch16-medicine.md#137@L294	f093ba7240d7	reversib
+PARA book/ch18-beyond.md#9@L20	1e9ac921cb86	permutation
+PARA book/ch18-beyond.md#16@L34	0a1b078f23a5	counting law,unitar
+PARA book/ch18-beyond.md#18@L38	3f7a24f20ec4	reversib
+PARA book/ch18-beyond.md#24@L52	082e937ed448	bijecti,counting measure
+PARA book/ch18-beyond.md#26@L56	d0a8356f66f6	bijecti,unitar
+PARA book/ch18-beyond.md#32@L72	277656e5656f	unitar
+PARA book/ch18-beyond.md#33@L74	d107a3e7afc7	reversib
+PARA book/ch18-beyond.md#42@L92	81cc92b5ad3c	bijecti
+PARA book/ch18-beyond.md#44@L96	0f13d2beb7b5	bijecti
+PARA book/ch18-beyond.md#45@L98	9732e1ee2e62	bijecti
+PARA book/ch18-beyond.md#51@L110	752a1abd8085	bijecti
+PARA book/ch18-beyond.md#57@L122	29421cf51834	bijecti
+PARA book/ch18-beyond.md#60@L128	a8f519575804	unitar
+PARA book/ch18-beyond.md#65@L138	50bae77b42a9	bijecti
+PARA book/ch18-beyond.md#67@L142	8a28f8d5170d	bijecti
+PARA book/ch18-beyond.md#71@L150	65e8c62a19ca	bijecti
+PARA book/ch18-beyond.md#79@L166	b1400f542ae9	bijecti,permutation,unitar
+PARA book/ch18-beyond.md#82@L172	759ac3d57d16	bijecti,poincar[eé] recurrence
+PARA book/ch18-beyond.md#83@L174	c5dbd1839c92	bijecti,permutation,finite order
+PARA book/ch18-beyond.md#84@L176	5b752de2c3ae	bijecti,permutation
+PARA book/ch18-beyond.md#85@L178	ece6600dd684	bijecti
+PARA book/ch18-beyond.md#86@L182	c65ea133f81b	bijecti,invertib
+PARA book/ch18-beyond.md#87@L186	10fd4b3c08d4	bijecti
+PARA book/ch18-beyond.md#88@L188	9588dfa6d0ce	bijecti
+PARA book/ch18-beyond.md#89@L190	454e58297fb7	bijecti,permutation,recurrence time,recurrence cycle
+PARA book/ch18-beyond.md#92@L196	c74ed7f3db26	bijecti,t-invarian,\\varphi\^\{-1\}
+PARA book/ch18-beyond.md#95@L202	ea6e64af3c4a	reversib,time-revers
+PARA book/ch18-beyond.md#136@L284	4e6ec4d68c0b	bijecti
+PARA book/ch19-open-problems.md#10@L22	290c041d5395	information conservation
+PARA book/ch19-open-problems.md#14@L30	cd41950aca88	bijecti
+PARA book/ch19-open-problems.md#30@L64	c288b511dac3	reversib
+PARA book/ch19-open-problems.md#33@L70	f5aad43d9c75	unitar
+PARA book/ch19-open-problems.md#34@L72	c5887cadffbc	bijecti
+PARA book/ch19-open-problems.md#38@L80	6e0e1a9d7b29	time-revers,t-invarian
+PARA book/ch19-open-problems.md#51@L106	035b54c2aec5	bijecti
+PARA book/ch19-open-problems.md#52@L108	8ac0bcdfbb2b	bijecti
+PARA book/ch19-open-problems.md#61@L126	2529f771f364	bijecti,injectiv,reversib,invertib,unitar
+PARA book/ch19-open-problems.md#63@L130	c6c2f8e6f1c7	unitar
+PARA book/ch19-open-problems.md#70@L150	f7b8b00b655b	bijecti
+PARA book/ch19-open-problems.md#72@L154	f8e6afc805a4	bijecti
+PARA book/ch19-open-problems.md#73@L156	5e4bf4b2ad32	bijecti
+PARA book/ch19-open-problems.md#76@L162	ae74741b03d4	bijecti
+PARA book/ch19-open-problems.md#85@L180	114ee8ae1f48	unitar
+PARA book/ch19-open-problems.md#86@L182	61d660125bf7	bijecti,deterministic bijection
+PARA book/ch19-open-problems.md#87@L184	4b9cf4f7fd78	bijecti
+PARA book/ch19-open-problems.md#93@L196	5329992d0345	bijecti
+PARA book/ch19-open-problems.md#98@L206	bb8839394342	bijecti
+PARA book/ch19-open-problems.md#101@L212	942fb11088e4	bijecti
+PARA book/ch19-open-problems.md#102@L214	8e726e168a66	bijecti,deterministic bijection
+PARA book/ch19-open-problems.md#103@L216	92255980508e	bijecti
+PARA book/ch19-open-problems.md#106@L222	0e3aad2eb2dc	bijecti,permutation
+PARA book/ch19-open-problems.md#111@L232	ef9521ffb00b	permutation
+PARA book/ch19-open-problems.md#115@L240	7c4c83b0950b	t-invarian
+PARA book/ch19-open-problems.md#124@L260	6eeee72ddc49	reversib,unitar,reversible realization
+PARA book/ch19-open-problems.md#125@L267	44fea6fe737b	unitar
+PARA book/ch19-open-problems.md#126@L275	197e0f51820f	permutation,unitar
+PARA book/ch19-open-problems.md#135@L325	3dc058d0c50f	unitar,t-invarian
+PARA book/glossary.md#5@L11	11491a584d41	invertib
+PARA book/glossary.md#6@L13	0a2d6ce9165b	reversib,permutation,unitar
+PARA book/glossary.md#9@L19	0d8db1ec635c	counting law
+PARA book/glossary.md#10@L21	1af32f18de5d	reversib
+PARA book/glossary.md#12@L25	a9f101c63a7c	permutation
+PARA book/glossary.md#13@L27	ae3e704538ea	bijecti,reversib
+PARA book/glossary.md#19@L39	5c9876ee6d45	unitar
+PARA book/glossary.md#23@L47	65d51cdbf3e9	unitar
+PARA book/glossary.md#28@L57	b55808f41047	unitar
+PARA book/glossary.md#31@L63	c6c098bc5cda	unitar
+PARA book/glossary.md#37@L75	7df477d787a5	bijecti
+PARA book/glossary.md#38@L77	2d15a9d70b4a	bijecti,counting measure
+PARA book/glossary.md#50@L101	23f1a721b535	invertib
+PARA book/glossary.md#57@L115	aef8b2bd19ab	permutation,\(NR\)
+PARA book/glossary.md#58@L117	a5bb7a2072b7	reversib
+PARA book/glossary.md#61@L123	ec6aaa84cb41	bijecti
+PARA book/glossary.md#63@L127	7246e612fa61	reversib,permutation,recurrence time,unitar,recurrence cycle
+PARA book/glossary.md#64@L129	7ba0b4fdbea0	unitar
+PARA book/glossary.md#66@L133	7abac5b471c3	reversib
+PARA book/glossary.md#69@L139	13bea2dad7a4	reversib
+PARA book/glossary.md#70@L141	50e6f24dbc0b	reversib
+PARA book/glossary.md#76@L153	55afcf842cbd	reversib,permutation,unitar,reversible realization
+PARA book/glossary.md#77@L155	ac7b987bde62	bijecti
+PARA book/glossary.md#84@L169	27e9d3863c9a	bijecti
+PARA book/preface.md#1@L3	c63b17a21003	reversib,permutation,unitar
+PARA book/preface.md#2@L5	7b006735a472	reversib
+PARA book/readers-guide.md#6@L13	3bd957ced1ba	reversib,unitar,reversible realization
+PARA papers/Complexity.md#11@L27	4f0ed07251e8	unitar
+PARA papers/Complexity.md#95@L212	824c60b7f0c0	bijecti
+PARA papers/Complexity.md#128@L292	10b57fb1aeeb	bijecti
+PARA papers/Complexity.md#139@L314	53b02f63d32e	bijecti,permutation
+PARA papers/Complexity.md#163@L374	b919e1256f6e	reversib
+PARA papers/Complexity.md#192@L432	3e9811c0f9b3	permutation
+PARA papers/Complexity.md#209@L472	e444958c1f63	reversib,permutation,recurrence cycle
+PARA papers/Computation.md#29@L72	5d83e7b7b001	reversib
+PARA papers/Computation.md#32@L78	575279327b83	reversib
+PARA papers/Computation.md#38@L98	0071c6ee3405	unitar
+PARA papers/Computation.md#40@L102	6beb08d48cd0	permutation
+PARA papers/Computation.md#50@L122	938cdc939eed	lemma 3
+PARA papers/Computation.md#59@L140	ad50a7fd5c3d	unitar
+PARA papers/Computation.md#65@L152	5aa5bf896c9d	bijecti
+PARA papers/Computation.md#70@L162	667aebc2ca11	liouville
+PARA papers/Computation.md#71@L164	51878b7e859b	bijecti
+PARA papers/Computation.md#72@L166	fe8280dedf8b	bijecti,invertib
+PARA papers/Computation.md#126@L274	79a2eea06a92	bijecti
+PARA papers/Computation.md#134@L290	bede022a5e4b	bijecti,reversib
+PARA papers/GR.md#8@L20	6697348f0215	bijecti,unitar,lemma 3,deterministic bijection
+PARA papers/GR.md#12@L28	7e9544c6b0f8	bijecti
+PARA papers/GR.md#13@L30	2ce715bdeb87	bijecti
+PARA papers/GR.md#30@L68	7250a5abd204	reversib,time-revers,\\varphi\^\{-1\}
+PARA papers/GR.md#31@L70	4667e82027bd	bijecti,reversib,time-revers
+PARA papers/GR.md#34@L76	81468ec7d889	reversib,permutation,unitar
+PARA papers/GR.md#36@L84	efe5877e6bfb	permutation
+PARA papers/GR.md#39@L90	956a093e85f2	permutation,unitar,recurrence cycle
+PARA papers/GR.md#50@L112	783f3b5d9cb5	bijecti
+PARA papers/GR.md#57@L126	7bf9bbe74c25	injectiv
+PARA papers/GR.md#59@L130	87e22205ce50	bijecti
+PARA papers/GR.md#63@L138	57e563315996	permutation,\(NR\)
+PARA papers/GR.md#74@L160	9a152b978243	lemma 3
+PARA papers/GR.md#80@L172	cad5df659c4a	unitar
+PARA papers/GR.md#81@L174	67978921c7df	unitar
+PARA papers/GR.md#82@L176	db7189c49d21	bijecti,unitar
+PARA papers/GR.md#83@L178	9605be07b5a9	bijecti
+PARA papers/GR.md#84@L180	9c0bfd3fdfdf	unitar
+PARA papers/GR.md#85@L182	b814eaee1bab	unitar
+PARA papers/GR.md#86@L184	5dbea06c7b47	unitar
+PARA papers/GR.md#87@L186	cf042db88ed3	unitar
+PARA papers/GR.md#90@L192	f316e553dfa7	bijecti
+PARA papers/GR.md#91@L194	d17a4353d86a	unitar
+PARA papers/GR.md#92@L196	a55d9640a511	unitar
+PARA papers/GR.md#94@L200	1bf40892d303	unitar
+PARA papers/GR.md#95@L202	101994569a8d	unitar
+PARA papers/GR.md#99@L211	0f1473cc9afe	unitar
+PARA papers/GR.md#100@L213	0445128b4286	reversib,unitar
+PARA papers/GR.md#101@L215	c3a2c4753a55	unitar
+PARA papers/GR.md#106@L225	a543ba23de47	bijecti,reversib
+PARA papers/GR.md#110@L233	6e483f7a07c8	reversib,unitar
+PARA papers/GR.md#114@L241	ef45d1bb569a	reversib,unitar
+PARA papers/GR.md#115@L243	5d3748a1581a	reversib,unitar
+PARA papers/GR.md#117@L247	ec8375454b32	reversib,unitar
+PARA papers/GR.md#118@L249	a1d4c1a4c319	permutation,unitar
+PARA papers/GR.md#122@L257	0961931f1af2	reversib,permutation,unitar
+PARA papers/GR.md#123@L259	28b75f4d1465	bijecti,reversib,permutation,unitar
+PARA papers/GR.md#128@L269	04c9a28e8144	bijecti,reversib,permutation,unitar
+PARA papers/GR.md#131@L275	9bc1290a062b	bijecti
+PARA papers/GR.md#134@L281	ba880ad6ee6f	injectiv,reversib
+PARA papers/GR.md#135@L284	72c78be05343	injectiv
+PARA papers/GR.md#138@L290	018b7ac1d751	bijecti,reversib,unitar
+PARA papers/GR.md#139@L292	8450033ff10b	reversib
+PARA papers/GR.md#141@L296	61d7da7e283d	unitar
+PARA papers/GR.md#142@L298	8f2014621710	unitar
+PARA papers/GR.md#143@L300	5445e02e4e50	liouville,lemma 3
+PARA papers/GR.md#158@L330	b6a9849965e9	unitar
+PARA papers/GR.md#159@L332	de5fe4695300	reversib,permutation
+PARA papers/GR.md#170@L354	5d3c1c9a0ad5	unitar
+PARA papers/GR.md#231@L478	d1766575081b	reversib
+PARA papers/GR.md#284@L592	fc9430f57d9b	\(NR\)
+PARA papers/GR.md#285@L594	426620d7e4a7	permutation,finite order,recurrence cycle
+PARA papers/GR.md#291@L606	e30c598e0790	bijecti
+PARA papers/GR.md#292@L608	bff62c5015cb	unitar
+PARA papers/GR.md#293@L610	185face98b2f	unitar
+PARA papers/GR.md#294@L612	5f9618ed835e	bijecti,unitar
+PARA papers/GR.md#303@L630	8c458c80a3a0	bijecti,reversib,time-revers
+PARA papers/GR.md#312@L652	d307b20295da	permutation
+PARA papers/GR.md#322@L676	bc05b228d184	bijecti,reversib,time-revers
+PARA papers/GR.md#324@L680	ed9c8768c602	bijecti,time-revers
+PARA papers/GR.md#325@L682	25bcc2681c45	bijecti
+PARA papers/GR.md#335@L702	3b389c5f64f5	injectiv,reversib,lemma 3
+PARA papers/GR.md#343@L718	bf105271610b	bijecti
+PARA papers/GR.md#345@L722	85814aead6fa	bijecti
+PARA papers/GR.md#358@L748	ff65d39323ae	unitar
+PARA papers/GR.md#360@L752	1de0ec7c16af	unitar
+PARA papers/GR.md#361@L754	c61664d18fa4	unitar
+PARA papers/GR.md#365@L762	22ff06f35cc3	bijecti
+PARA papers/GR.md#366@L764	6a8a50eb1b46	bijecti,injectiv
+PARA papers/GR.md#377@L786	19cc02c5c435	unitar
+PARA papers/GR.md#378@L788	cbce9c2dc4b2	unitar
+PARA papers/GR.md#381@L794	53da20367297	bijecti
+PARA papers/GR.md#383@L798	5ef3852ca846	injectiv,unitar
+PARA papers/GR.md#390@L812	069341400e1e	bijecti
+PARA papers/GR.md#391@L814	2213eada54cc	bijecti
+PARA papers/GR.md#394@L820	9cb987072633	bijecti,permutation,counting measure
+PARA papers/GR.md#395@L822	c9d50f756159	bijecti,unitar
+PARA papers/GR.md#399@L830	c1601c7f3f9f	bijecti
+PARA papers/GR.md#418@L868	8d7b4e049314	bijecti
+PARA papers/GR.md#419@L870	88d84aec0406	bijecti
+PARA papers/GR.md#427@L890	19d621d34073	bijecti
+PARA papers/Introduction.md#4@L12	06936fef949c	reversib
+PARA papers/Introduction.md#12@L28	35801e1b8958	bijecti,reversib
+PARA papers/Introduction.md#14@L32	1c9ea6e1b03a	reversib
+PARA papers/Introduction.md#15@L34	f4201ca9defe	reversib,unitar
+PARA papers/Introduction.md#16@L36	1d387788b96e	reversib
+PARA papers/Introduction.md#24@L52	4785c9e09466	reversib,unitar
+PARA papers/Introduction.md#25@L56	c06713b85cdc	reversib,unitar
+PARA papers/Introduction.md#27@L63	8bced270ec52	reversib
+PARA papers/Introduction.md#28@L65	3320994cbe16	reversib,permutation,unitar,unistochastic
+PARA papers/Introduction.md#35@L81	0018e8ede8ac	reversib
+PARA papers/Introduction.md#36@L83	51160fe5d30f	reversib
+PARA papers/Introduction.md#41@L93	0f5b0d324455	reversib
+PARA papers/Introduction.md#43@L97	75227a266f42	reversib,reversible realization
+PARA papers/Introduction.md#47@L105	6ce13ed9ae86	reversib,permutation,unitar
+PARA papers/Introduction.md#51@L113	b7f547ee86c7	reversib
+PARA papers/Introduction.md#56@L123	f1324a2767c3	reversib
+PARA papers/Introduction.md#58@L131	d15f5f600c0c	reversib
+PARA papers/Introduction.md#64@L143	bb3432eac2db	permutation
+PARA papers/Introduction.md#78@L171	643636dd9609	reversib
+PARA papers/Introduction.md#79@L173	9212a5e3deb8	reversib
+PARA papers/Introduction.md#80@L175	630f9e24aef4	reversib,permutation
+PARA papers/Introduction.md#82@L179	2eda786d5ffe	reversib,permutation
+PARA papers/Introduction.md#100@L222	428cb9afc191	reversib
+PARA papers/Introduction.md#101@L224	f132eff15e92	permutation
+PARA papers/Introduction.md#108@L238	5cd372245ef3	unistochastic
+PARA papers/Juno.md#43@L95	3da91c6f20e8	unitar
+PARA papers/Juno.md#45@L99	135ce9ed4ccc	unitar
+PARA papers/Juno.md#109@L242	fd653ba084b4	bijecti,unitar
+PARA papers/Juno.md#110@L248	99f196aece48	bijecti
+PARA papers/Juno.md#161@L372	9f7db6b9c156	bijecti,t-invarian
+PARA papers/Juno.md#162@L374	a4dcc00c0615	bijecti
+PARA papers/Main.md#4@L14	6856509eec6a	bijecti,reversib,permutation,recurrence time,unitar,recurrence cycle
+PARA papers/Main.md#5@L20	38408805517b	reversib,unitar,reversible realization
+PARA papers/Main.md#8@L26	3e790c667436	unitar
+PARA papers/Main.md#9@L28	41ae57af3618	reversib,unitar,reversible realization
+PARA papers/Main.md#12@L34	bdef1331a1e6	bijecti
+PARA papers/Main.md#13@L36	d2c78f1c0419	bijecti,unitar
+PARA papers/Main.md#23@L56	7f2d2582e823	bijecti,reversib,counting measure,lemma 3
+PARA papers/Main.md#24@L58	17b20686a4b8	liouville
+PARA papers/Main.md#25@L60	a436459f251d	bijecti,eventual image,counting measure,lemma 3
+PARA papers/Main.md#26@L62	18cc46e6d0a5	bijecti,injectiv,reversib,permutation,eventual image,finite order,doubly stochastic,counting measure,counting law,unitar,liouville,measure-preserving,\(REV\),\(NR\),\(IP\),\(IL\),lemma 3,unistochastic
+PARA papers/Main.md#28@L66	87aa7ad51e4a	bijecti,injectiv,reversib,unitar,liouville,lemma 3,information conservation
+PARA papers/Main.md#32@L74	df8f011738ab	permutation
+PARA papers/Main.md#33@L76	fabf18821038	bijecti,reversib
+PARA papers/Main.md#36@L82	3c67cf474fec	bijecti,reversib,recurrence time,unitar,recurrence cycle
+PARA papers/Main.md#43@L97	9ed3aade75d5	bijecti,injectiv,reversib
+PARA papers/Main.md#46@L105	b4b6a404e7a4	liouville
+PARA papers/Main.md#51@L115	182a69752a82	bijecti
+PARA papers/Main.md#53@L119	e8325bfbdf94	permutation,permutation matrix
+PARA papers/Main.md#54@L121	1c72e6b03e50	doubly stochastic
+PARA papers/Main.md#55@L123	a802334aa107	bijecti
+PARA papers/Main.md#56@L125	c9e024a73fbe	permutation
+PARA papers/Main.md#59@L131	26dd530883df	bijecti,permutation,\(NR\),lemma 3
+PARA papers/Main.md#60@L133	1c1f7134c89e	bijecti,permutation,\(NR\),permutation matrix
+PARA papers/Main.md#61@L135	fae6e45fd175	permutation,permutation matrix
+PARA papers/Main.md#62@L137	90cd5919f99d	invertib
+PARA papers/Main.md#63@L139	88428cc80fce	bijecti,permutation
+PARA papers/Main.md#64@L141	e27a1ebe7d22	bijecti,permutation,finite order
+PARA papers/Main.md#65@L143	f02672729d93	permutation,finite order,recurrence time,\(NR\),recurrence cycle
+PARA papers/Main.md#66@L145	ab039975db4b	bijecti
+PARA papers/Main.md#68@L149	3ad358893b44	reversib,reversible realization
+PARA papers/Main.md#69@L151	a0c3d7080fa4	bijecti,permutation,permutation matrix
+PARA papers/Main.md#71@L155	726d2400147e	bijecti
+PARA papers/Main.md#72@L157	b50a3e987eee	invertib
+PARA papers/Main.md#73@L159	0a16a123ab3e	bijecti,permutation,finite order,liouville,poincar[eé] recurrence
+PARA papers/Main.md#74@L161	9fcadccc91c2	recurrence cycle
+PARA papers/Main.md#83@L182	898596a36929	permutation,recurrence time,\(NR\)
+PARA papers/Main.md#84@L184	7a375bb9d3cd	bijecti,reversib,permutation,finite order
+PARA papers/Main.md#86@L188	25c1be947337	permutation
+PARA papers/Main.md#92@L200	7778c497f67d	invertib
+PARA papers/Main.md#93@L202	b8b3af85d57a	invertib
+PARA papers/Main.md#98@L212	17ab0e1e5430	bijecti,doubly stochastic,unitar,unistochastic
+PARA papers/Main.md#99@L214	caec1093862d	unitar
+PARA papers/Main.md#100@L216	6c87a6c11bff	unitar,unistochastic
+PARA papers/Main.md#101@L218	aa27d152cb53	reversib,unitar
+PARA papers/Main.md#102@L220	91af696bcafc	reversib,unitar,reversible realization
+PARA papers/Main.md#103@L222	b48cda9451e4	unitar
+PARA papers/Main.md#104@L224	ac4970af2a96	liouville
+PARA papers/Main.md#105@L226	c3f296c211e3	\(NR\),\(IP\)
+PARA papers/Main.md#107@L230	a5e9691f1205	counting law
+PARA papers/Main.md#111@L238	5ebc3aec504b	permutation
+PARA papers/Main.md#113@L242	803e6124ca9f	unitar
+PARA papers/Main.md#118@L252	b4771769a73c	unitar
+PARA papers/Main.md#120@L256	fd3efa9625d1	unitar
+PARA papers/Main.md#126@L270	ffbb951cfcd8	permutation,unitar
+PARA papers/Main.md#127@L274	f94c2c50eb30	permutation,unitar,permutation matrix
+PARA papers/Main.md#130@L280	299c66233303	bijecti,eventual image,measure-preserving
+PARA papers/Main.md#131@L282	d9fa15aa0605	bijecti,permutation,unitar
+PARA papers/Main.md#132@L284	a4d3913b3607	bijecti,unitar
+PARA papers/Main.md#133@L286	45115771e572	permutation,unitar
+PARA papers/Main.md#134@L288	fea0497e8ec4	bijecti,doubly stochastic,deterministic bijection,unistochastic
+PARA papers/Main.md#135@L290	fd128b223336	bijecti,permutation,doubly stochastic
+PARA papers/Main.md#136@L292	e1689e5c4a07	bijecti,permutation,doubly stochastic,counting law,unitar,\(IP\)
+PARA papers/Main.md#137@L294	dbe379fb3934	lemma 3
+PARA papers/Main.md#139@L298	45d5c8477646	unitar
+PARA papers/Main.md#141@L302	aba6efd81959	permutation
+PARA papers/Main.md#142@L304	8ec76ed65f86	bijecti
+PARA papers/Main.md#143@L306	09f9baa08bb7	bijecti,reversib
+PARA papers/Main.md#148@L316	4a54871e4dbd	bijecti
+PARA papers/Main.md#149@L318	1c9aa2f382bc	invertib,permutation,unitar
+PARA papers/Main.md#152@L324	21a7894badfb	invertib
+PARA papers/Main.md#154@L328	df592053c453	unitar
+PARA papers/Main.md#155@L330	292a005a0ee0	unitar
+PARA papers/Main.md#159@L338	c130d807ea96	bijecti
+PARA papers/Main.md#160@L340	b2a12a7e085b	permutation,unitar
+PARA papers/Main.md#161@L342	4eb5b96945a3	bijecti,permutation,unitar
+PARA papers/Main.md#162@L344	b440fd63f258	permutation
+PARA papers/Main.md#164@L348	e01135b28e89	bijecti,injectiv,permutation,unitar,\(NR\),permutation matrix
+PARA papers/Main.md#165@L350	b9906b399561	injectiv
+PARA papers/Main.md#166@L352	d62d2d3df002	unitar
+PARA papers/Main.md#167@L354	2b138ed5e2ee	bijecti,invertib
+PARA papers/Main.md#168@L356	a8d1ac7c3c51	reversib,permutation
+PARA papers/Main.md#169@L358	10141f34ef5d	unitar
+PARA papers/Main.md#171@L362	9391bd834648	bijecti,unitar
+PARA papers/Main.md#172@L370	e044728836a9	reversib,permutation,unitar
+PARA papers/Main.md#173@L372	57b04cc0e0a5	permutation,unitar
+PARA papers/Main.md#174@L374	c4869df61332	reversib,permutation
+PARA papers/Main.md#176@L378	08b28b006c4e	reversib,unitar
+PARA papers/Main.md#178@L382	cd0594f4e835	bijecti
+PARA papers/Main.md#191@L455	de5b055d95bf	unitar
+PARA papers/Main.md#192@L457	ee027a3e9efc	doubly stochastic
+PARA papers/Main.md#193@L459	03fb0792a2de	bijecti,permutation
+PARA papers/Main.md#194@L461	6f678e99110f	permutation,doubly stochastic
+PARA papers/Main.md#195@L463	821c7a1eed20	permutation
+PARA papers/Main.md#198@L469	104dfb2f58a1	reversib,reversible realization,poincar[eé] recurrence
+PARA papers/Main.md#200@L473	574437d8dbfd	reversib
+PARA papers/Main.md#202@L477	1f167567abfe	bijecti
+PARA papers/Main.md#207@L487	8e27ce255cc2	bijecti
+PARA papers/Main.md#214@L504	e639740e89f5	bijecti
+PARA papers/Main.md#215@L506	b41c3754e1ca	bijecti,injectiv
+PARA papers/Main.md#216@L508	60969f0cc28e	permutation
+PARA papers/Main.md#217@L510	cccc156b74ce	bijecti
+PARA papers/Main.md#224@L524	46f4d32b6c80	bijecti
+PARA papers/Main.md#230@L536	cd4ddb4be1e0	bijecti
+PARA papers/Main.md#232@L540	14ba7415d843	bijecti,permutation
+PARA papers/Main.md#233@L542	de3835df015c	bijecti
+PARA papers/Main.md#234@L544	87d0675f15ce	bijecti,injectiv,reversib,permutation
+PARA papers/Main.md#235@L546	30d43a194918	doubly stochastic
+PARA papers/Main.md#236@L548	af4bd6ab0aee	doubly stochastic,unitar
+PARA papers/Main.md#237@L550	3e4252b3cdf2	unitar,unistochastic
+PARA papers/Main.md#238@L552	6eb11cf2132f	bijecti,doubly stochastic,unitar,unistochastic
+PARA papers/Main.md#239@L554	073a270ea549	bijecti,permutation,unitar
+PARA papers/Main.md#241@L558	158319422753	permutation,unitar
+PARA papers/Main.md#243@L562	1ea1985c5b2a	unitar
+PARA papers/Main.md#245@L566	4d229e254a43	bijecti,deterministic bijection
+PARA papers/Main.md#247@L570	eb7422303f76	reversib,unitar
+PARA papers/Main.md#248@L572	f62620f5c228	reversib,permutation,unitar
+PARA papers/Main.md#249@L576	4069d39b9ced	bijecti,reversib,permutation,unitar
+PARA papers/Main.md#250@L578	3f284bd62888	permutation,unitar
+PARA papers/Main.md#253@L584	ea03ca01b241	injectiv
+PARA papers/Main.md#254@L586	809027ba266c	reversib,unitar,reversible realization
+PARA papers/Main.md#255@L588	63d633237a5f	bijecti,injectiv,reversib
+PARA papers/Main.md#260@L598	a66c210f0319	reversib
+PARA papers/Main.md#261@L600	d4f0a8642ff5	bijecti
+PARA papers/Main.md#262@L602	571182465102	bijecti,injectiv,invertib
+PARA papers/Main.md#263@L604	dfd563a94439	injectiv,reversib,invertib
+PARA papers/Main.md#264@L606	98da57fd3746	reversib,unitar
+PARA papers/Main.md#265@L608	91f50460c941	reversib
+PARA papers/Main.md#267@L612	5f89ffcb5668	bijecti,injectiv,reversib,unitar
+PARA papers/Main.md#269@L616	5abf42b3ed4d	reversib
+PARA papers/Main.md#271@L620	05c2ed3556fe	reversib,reversible realization
+PARA papers/Main.md#274@L626	9941bbfeb14c	reversib
+PARA papers/Main.md#275@L628	699b41247cfb	bijecti
+PARA papers/Main.md#279@L636	d39d04c9f366	bijecti
+PARA papers/Main.md#280@L638	2f00597c1279	bijecti,reversib,reversible realization
+PARA papers/Main.md#281@L640	0434c890ab9e	bijecti,injectiv,reversib
+PARA papers/Main.md#282@L642	e643f300f277	bijecti,reversib
+PARA papers/Main.md#283@L646	9f4f8626d7c3	bijecti,injectiv,reversib,permutation
+PARA papers/Main.md#284@L648	ac5a2917a952	reversib
+PARA papers/Main.md#286@L652	aa1ce2c81ac4	permutation
+PARA papers/Main.md#287@L654	a65a5f0bd9bb	permutation,unitar
+PARA papers/Main.md#289@L658	3cd92343fe24	permutation
+PARA papers/Main.md#291@L662	2c1191285448	reversib
+PARA papers/Main.md#292@L664	02f39e8c1bdf	bijecti,finite order
+PARA papers/Main.md#293@L666	0a7db0188e3c	bijecti,permutation,unitar
+PARA papers/Main.md#294@L668	6e02ac39ef11	unitar
+PARA papers/Main.md#295@L670	1847c8fe19ca	permutation,unitar
+PARA papers/Main.md#296@L672	5faf01a377a3	permutation,unitar
+PARA papers/Main.md#299@L678	a26836536e96	lemma 3
+PARA papers/Main.md#300@L680	47c2a29eb623	unitar,unistochastic
+PARA papers/Main.md#301@L682	48b41999d057	permutation,unitar,unistochastic
+PARA papers/Main.md#307@L694	c43feff7d526	t-invarian
+PARA papers/Main.md#308@L696	448b49a6ecfd	bijecti
+PARA papers/Main.md#314@L708	56982ccbfbbd	reversib,reversible realization
+PARA papers/Main.md#325@L732	c3d5656a1dbd	bijecti,unitar,deterministic bijection
+PARA papers/Main.md#327@L736	76b7014074ef	permutation,unitar
+PARA papers/Main.md#330@L742	4e6c53f41de3	bijecti,permutation,finite order,\(NR\)
+PARA papers/Main.md#331@L744	be634e6524d0	bijecti,permutation,unitar,deterministic bijection
+PARA papers/Main.md#334@L750	ef246f62e173	bijecti,injectiv,reversib,permutation,eventual image,counting measure,unitar,information-conservation,\(REV\),lemma 3
+PARA papers/Main.md#336@L754	0c4db0ed0e12	bijecti,permutation,recurrence time,unitar
+PARA papers/Main.md#338@L769	b8cb18f8f7b1	bijecti
+PARA papers/Main.md#339@L771	b6e7b9c93e72	permutation,koopman,unitar
+PARA papers/Main.md#343@L783	375f3d287641	unitar
+PARA papers/Main.md#344@L785	d7b28299fd70	bijecti,permutation,koopman,counting law,\(IL\)
+PARA papers/Main.md#347@L791	18faa9817058	bijecti,reversib,unitar,reversible realization
+PARA papers/Main.md#348@L797	d991014f22f6	unitar
+PARA papers/Main.md#349@L799	bdd856e4fab1	reversib
+PARA papers/Main.md#350@L801	7dbb4e1653ab	reversib
+PARA papers/Main.md#352@L805	49001c69ae3a	reversib
+PARA papers/Medicine.md#10@L25	52a3b0f752c5	reversib,permutation,recurrence time,unitar,recurrence cycle
+PARA papers/Medicine.md#15@L35	14b1f8e64de0	permutation
+PARA papers/Medicine.md#36@L88	d6e891221b34	bijecti
+PARA papers/Medicine.md#180@L408	d116f77f4289	reversib
+PARA papers/Medicine.md#257@L580	24b140080f32	reversib
+PARA papers/Methodology.md#4@L13	2ffc1ddba561	unitar
+PARA papers/Methodology.md#13@L31	6f50d3639ebe	injectiv
+PARA papers/Methodology.md#20@L45	7c2c1299d90d	reversib,unitar,reversible realization
+PARA papers/Methodology.md#48@L101	20e23b15ceb3	bijecti,injectiv,reversib
+PARA papers/Methodology.md#49@L110	2e5bb1d901c6	reversib,unitar,reversible realization
+PARA papers/Methodology.md#64@L140	6fb80e6b62f6	bijecti
+PARA papers/Methodology.md#66@L144	c7c407727bda	injectiv
+PARA papers/Methodology.md#67@L146	cc1acddfec83	bijecti,injectiv,eventual image,counting measure
+PARA papers/Methodology.md#68@L148	705e873decf5	bijecti,injectiv,reversib,\(REV\)
+PARA papers/Methodology.md#72@L156	42d72e935727	injectiv
+PARA papers/Methodology.md#73@L158	d8bf0a7cc004	bijecti,injectiv,permutation,\(REV\),permutation matrix
+PARA papers/Methodology.md#111@L235	a2c17f2a1d56	injectiv
+PARA papers/Methodology.md#119@L253	5640e8dd1c6a	bijecti,injectiv
+PARA papers/Methodology.md#123@L261	1f3b05a5b578	bijecti,injectiv
+PARA papers/Methodology.md#134@L283	b2c100cdec9b	bijecti
+PARA papers/Methodology.md#151@L317	0bcaeee93f91	injectiv
+PARA papers/Methodology.md#162@L339	a19451fd4ed1	bijecti
+PARA papers/Methodology.md#169@L353	3d3bfcd0bc70	bijecti,permutation
+PARA papers/Methodology.md#171@L357	b3d75b91bc16	unitar
+PARA papers/Methodology.md#197@L409	09fca615dc5e	bijecti
+PARA papers/Methodology.md#213@L441	d595b3735844	bijecti
+PARA papers/Methodology.md#244@L503	c4f55b4770bf	bijecti
+PARA papers/Methodology.md#245@L505	498995dc273d	bijecti
+PARA papers/Methodology.md#250@L515	1b7e6e57306a	bijecti,deterministic bijection
+PARA papers/Methodology.md#251@L517	b75057f0de73	bijecti
+PARA papers/Methodology.md#253@L521	da88100f89a7	bijecti
+PARA papers/Methodology.md#257@L529	8c2ac39e7280	bijecti
+PARA papers/Methodology.md#262@L539	5fb80a3d1a42	bijecti
+PARA papers/Methodology.md#263@L541	94ecc558fd12	bijecti
+PARA papers/Methodology.md#264@L543	4302d19a65c0	bijecti
+PARA papers/Methodology.md#266@L547	17a46203f0f7	bijecti
+PARA papers/Methodology.md#278@L571	1ad08b4c6e84	bijecti
+PARA papers/SM.md#4@L12	41fae6818e00	permutation
+PARA papers/SM.md#5@L14	0b7d26f1f73d	bijecti,permutation,unitar
+PARA papers/SM.md#8@L20	ddeee32c3e11	bijecti
+PARA papers/SM.md#9@L22	432bda60ab72	bijecti,unitar,deterministic bijection
+PARA papers/SM.md#10@L24	0dcbc8231190	bijecti
+PARA papers/SM.md#13@L30	a7c75b995eaf	bijecti,deterministic bijection
+PARA papers/SM.md#16@L36	d5e12cebde6b	bijecti
+PARA papers/SM.md#20@L44	de9e0d4f7e16	bijecti,permutation,liouville,\(NR\)
+PARA papers/SM.md#28@L60	3b9cb5b3f819	bijecti,reversib,reversible realization
+PARA papers/SM.md#31@L66	8774145a21f2	bijecti
+PARA papers/SM.md#32@L68	588dfa4fbdb9	permutation
+PARA papers/SM.md#40@L84	58d7871ea1fa	bijecti
+PARA papers/SM.md#43@L90	c2dd22b27bcc	permutation
+PARA papers/SM.md#50@L104	eeabc894c9fd	bijecti
+PARA papers/SM.md#51@L106	f27192587378	bijecti,reversib
+PARA papers/SM.md#54@L112	93536cde7f65	bijecti,permutation
+PARA papers/SM.md#59@L122	675607a6c305	counting law
+PARA papers/SM.md#63@L130	6e1a73c67dfa	permutation,t-invarian
+PARA papers/SM.md#67@L138	b84dfd8eab6a	permutation
+PARA papers/SM.md#77@L158	ed507fc84989	bijecti
+PARA papers/SM.md#101@L210	4733c1484bbe	bijecti
+PARA papers/SM.md#107@L222	cd0f97ee4091	bijecti
+PARA papers/SM.md#108@L224	6ac0fb261a58	reversib
+PARA papers/SM.md#109@L226	80589a1a3f89	permutation
+PARA papers/SM.md#110@L228	e92553a8da81	permutation
+PARA papers/SM.md#112@L232	02eaf71202c7	bijecti,permutation
+PARA papers/SM.md#114@L236	155e3fc6b3fe	reversib
+PARA papers/SM.md#116@L240	d6eaf75830d0	reversib
+PARA papers/SM.md#117@L242	f73b1c416fd4	bijecti,koopman
+PARA papers/SM.md#121@L250	8df5154f239e	bijecti,deterministic bijection
+PARA papers/SM.md#122@L252	710232f3cf3e	koopman,counting measure,counting law,measure-preserving,lemma 3
+PARA papers/SM.md#123@L254	c704e45aa714	measure-preserving
+PARA papers/SM.md#129@L266	79a742b77984	permutation
+PARA papers/SM.md#135@L278	4d87a9a93518	reversib
+PARA papers/SM.md#139@L286	6e11b836e237	counting law
+PARA papers/SM.md#140@L288	de607692bad4	counting law
+PARA papers/SM.md#144@L296	4c7dced54714	bijecti
+PARA papers/SM.md#147@L302	8df75a830ca2	reversib
+PARA papers/SM.md#149@L306	61e8b39dd108	reversib
+PARA papers/SM.md#150@L308	3452fa28c2de	bijecti
+PARA papers/SM.md#151@L310	58db4d4fbf12	bijecti
+PARA papers/SM.md#152@L312	9df2e18b3112	bijecti
+PARA papers/SM.md#153@L314	517469a00fe6	bijecti
+PARA papers/SM.md#154@L316	d5df6ab42606	bijecti
+PARA papers/SM.md#160@L328	a97639ce2775	permutation
+PARA papers/SM.md#161@L330	d4ef680625ba	bijecti
+PARA papers/SM.md#162@L332	c2cf948fafb1	invertib
+PARA papers/SM.md#163@L334	286d86ffd8fe	bijecti
+PARA papers/SM.md#168@L344	3814849891b8	reversib
+PARA papers/SM.md#170@L348	c5abab537013	reversib
+PARA papers/SM.md#172@L352	6faa69798532	bijecti
+PARA papers/SM.md#181@L370	38f9d6f9ef6c	permutation,counting measure,counting law
+PARA papers/SM.md#182@L372	d7d248c0b54f	permutation,counting measure
+PARA papers/SM.md#183@L374	dde6630ab206	permutation
+PARA papers/SM.md#185@L378	0814260225f4	unitar
+PARA papers/SM.md#186@L380	97668b255385	unitar
+PARA papers/SM.md#212@L432	4effd57653ec	unitar
+PARA papers/SM.md#222@L464	577177a448fe	bijecti,unitar
+PARA papers/SM.md#227@L474	f47b7e600dc3	permutation
+PARA papers/SM.md#261@L545	2e3a1031b7dc	bijecti
+PARA papers/SM.md#262@L547	533abc5a9741	bijecti
+PARA papers/SM.md#265@L553	9f682e908671	bijecti
+PARA papers/SM.md#278@L579	23e91a0f911e	invertib
+PARA papers/SM.md#288@L599	cc286fc0d7cc	bijecti
+PARA papers/SM.md#289@L601	5695115e470a	bijecti
+PARA papers/SM.md#311@L647	0defcc747fd9	unitar
+PARA papers/SM.md#317@L659	e474dda5dacc	t-invarian
+PARA papers/SM.md#322@L669	f16e5a756dd9	time-revers
+PARA papers/SM.md#323@L671	1025869affdc	t-invarian
+PARA papers/SM.md#326@L677	b499516c259f	counting measure
+PARA papers/SM.md#327@L679	dc710f95ea9f	bijecti,t-invarian,\\varphi\^\{-1\}
+PARA papers/SM.md#329@L683	0ecbb951f7fb	unitar,t-invarian
+PARA papers/SM.md#330@L685	83e5dbe91ef0	unitar
+PARA papers/SM.md#331@L687	f2236da0bec9	bijecti,t-invarian
+PARA papers/SM.md#332@L689	975d115e9135	unitar
+PARA papers/SM.md#335@L695	42e272e6f178	bijecti,unitar
+PARA papers/SM.md#339@L703	b43c81fd6cd9	t-invarian
+PARA papers/SM.md#340@L705	743f2c5fcfd7	t-invarian
+PARA papers/SM.md#401@L845	d6f182acbfb1	unitar
+PARA papers/SM.md#402@L847	0224434529f9	bijecti,unitar
+PARA papers/SM.md#420@L883	84a182c26a82	bijecti
+PARA papers/SM.md#425@L893	21faf6ed2491	unitar
+PARA papers/SM.md#430@L903	ed600f5fef21	permutation,unitar
+PARA papers/SM.md#437@L917	7a9981304e93	bijecti
+PARA papers/SM.md#448@L939	abfd88f7a448	bijecti
+PARA papers/SM.md#450@L943	4d6e2ce1194c	bijecti
+PARA papers/SM.md#452@L947	a5fd5e3208c0	permutation
+PARA papers/SM.md#463@L980	4bba1ad0db20	bijecti
+PARA papers/SM.md#464@L982	f0c1b0599f60	bijecti
+PARA papers/SM.md#466@L988	0729de95d70f	bijecti,deterministic bijection
+PARA papers/SM.md#480@L1019	466366d92b8b	bijecti
+PARA papers/SM.md#481@L1021	cd8fb111894a	bijecti
+PARA papers/SM.md#528@L1128	a3622c0bc275	bijecti
+PARA papers/SM.md#531@L1136	011d62152973	bijecti
+PARA papers/SM.md#581@L1263	2a98f4d4cc3a	bijecti,time-revers,\\varphi\^\{-1\}
+PARA papers/SM.md#583@L1267	6083a7bad53d	bijecti
+PARA papers/SM.md#586@L1275	30a523ffa05c	bijecti
+PARA papers/SM.md#589@L1281	3161c043418b	bijecti
+PARA papers/SM.md#595@L1293	259b00d44285	bijecti
+PARA papers/SM.md#610@L1346	8c0d5fd5ef83	bijecti
+PARA papers/SM.md#639@L1416	eccbd86b73a4	reversib
+PARA papers/SM.md#644@L1426	6f680ea1e613	bijecti
+PARA papers/SM.md#647@L1432	779053dce14c	bijecti,unitar
+PARA papers/SM.md#649@L1436	9c27617463b8	bijecti
+PARA papers/SM.md#652@L1442	8188aa44758b	bijecti
+PARA papers/SM.md#653@L1446	73dcee673274	bijecti
+PARA papers/SM.md#655@L1450	194122e4545b	bijecti
+PARA papers/SM.md#656@L1452	e0d234037fd7	bijecti,t-invarian
+PARA papers/SM.md#657@L1454	21b16fc579aa	bijecti
+PARA papers/SM.md#661@L1462	0ff992142d49	bijecti,permutation
+PARA papers/SM.md#666@L1472	5568538c7d21	bijecti
+PARA papers/SM.md#668@L1476	b8ec569818ce	bijecti,unitar
+PARA papers/SM.md#701@L1542	af1b4d91efb1	t-invarian
+PARA papers/SM.md#702@L1544	40f598ce2560	t-invarian
+PARA papers/SM.md#703@L1556	4a67ef7653ea	t-invarian
+PARA papers/SM.md#711@L1572	5cb80ac4c9fa	t-invarian
+PARA papers/SM.md#716@L1582	df028f8d41bb	t-invarian
+PARA papers/SM.md#729@L1608	a4f6b4614770	bijecti
+PARA papers/SM.md#734@L1618	ab285b380a7f	bijecti,t-invarian
+PARA papers/Structure.md#4@L13	7258dc220583	unitar
+PARA papers/Structure.md#8@L21	ad138fabd406	bijecti,deterministic bijection
+PARA papers/Structure.md#13@L31	c895af1345c4	unitar
+PARA papers/Structure.md#20@L45	a7c257de219d	unitar
+PARA papers/Structure.md#23@L51	0aa0ce704da1	permutation,unitar
+PARA papers/Structure.md#36@L80	dcd3a3e015c0	bijecti,deterministic bijection
+PARA papers/Structure.md#41@L90	ecea2103eff0	unitar
+PARA papers/Structure.md#51@L110	d1453803c606	bijecti
+PARA papers/Structure.md#63@L136	5a4b21ef18c5	bijecti,\(A2\)
+PARA papers/Structure.md#70@L150	f8474e836f7b	unitar
+PARA papers/Structure.md#72@L154	6910e657d2b6	bijecti
+PARA papers/Structure.md#78@L166	21440b5fc7f1	unitar
+PARA papers/Structure.md#82@L177	25153a83b4e1	unitar
+PARA papers/Structure.md#88@L196	50edeaa900c0	unitar
+PARA papers/Structure.md#105@L230	3d0805bfec9d	bijecti,deterministic bijection
+PARA papers/Structure.md#112@L244	213836be9035	bijecti,unitar
+PARA papers/Structure.md#120@L260	94625887c200	bijecti
+PARA papers/Structure.md#127@L274	1b4831412d57	bijecti
+PARA papers/Structure.md#128@L276	aa9f7020ca5b	bijecti,deterministic bijection
+PARA papers/Structure.md#129@L278	cd119bed3a65	bijecti,deterministic bijection
+PARA papers/Structure.md#130@L280	b0479485ea6b	bijecti
+PARA papers/Structure.md#131@L282	61d5428ab20b	bijecti,permutation,unitar
+PARA papers/Structure.md#132@L284	28d9283b70e4	bijecti
+PARA papers/Structure.md#137@L294	3b21ecd4630b	permutation
+PARA papers/Structure.md#142@L304	ae1880b276d8	bijecti
+PARA papers/Structure.md#151@L328	77cfd785fa74	bijecti,deterministic bijection
+PARA papers/Structure.md#154@L334	32bcaa309ff3	bijecti
+PARA papers/Structure.md#158@L342	570c70f336ca	bijecti
+PARA papers/Structure.md#162@L350	7c4065dd6cda	bijecti
+PARA papers/Structure.md#167@L360	a52ad4940717	bijecti,deterministic bijection
+PARA papers/Structure.md#187@L400	68403c8d7835	bijecti
+PARA papers/Structure.md#202@L430	08f2d1359c20	bijecti
+PARA papers/Structure.md#205@L436	ed0fde45ebd4	unitar
+PARA papers/Structure.md#222@L470	f7b75003d925	bijecti
+PARA papers/Structure.md#229@L491	4f47115d3d3f	unitar
+PARA papers/Structure.md#234@L501	3e6c4734865e	bijecti
+PARA papers/Structure.md#270@L580	0e4f45487404	unitar
+PARA papers/Structure.md#273@L589	75c0eaecbea2	bijecti
+PARA papers/Structure.md#283@L612	17514cb46254	unitar
+PARA papers/Structure.md#284@L616	19437bd14867	unitar
+PARA papers/Structure.md#290@L629	7cc55c295ea6	permutation
+PARA papers/Structure.md#296@L641	2488c1349ae1	unitar
+PARA papers/Structure.md#297@L643	b735edebf49d	unitar
+PARA papers/Structure.md#298@L648	37ec34bc8bad	unitar
+PARA papers/Structure.md#299@L650	5678c65ebbc7	unitar
+PARA papers/Structure.md#300@L652	4af51e81aa0a	unitar
+PARA papers/Structure.md#302@L658	6cb93cc651cc	unitar
+PARA papers/Structure.md#304@L662	fc6746d51056	unitar
+PARA papers/Structure.md#305@L664	b3b8ab680e2a	unitar
+PARA papers/Structure.md#306@L666	62b0ad8733b9	unitar
+PARA papers/Structure.md#323@L700	f183d88e5304	recurrence time
+PARA papers/Structure.md#324@L705	90376bb30d30	bijecti
+PARA papers/Structure.md#326@L709	cacbabb229e1	bijecti
+PARA papers/Structure.md#328@L713	1be18d4dfd8f	bijecti
+PARA papers/Structure.md#329@L715	7756ca0acf82	permutation
+PARA papers/Structure.md#330@L717	995ac17eb006	permutation
+PARA papers/Structure.md#334@L725	e74b85cfc878	bijecti,unitar,deterministic bijection
+PARA papers/Structure.md#339@L735	28e17b7d9a5c	unitar
+PARA papers/Structure.md#357@L771	9114f737f4b6	reversib,reversible realization
+PARA papers/Structure.md#358@L773	e683388609eb	permutation,unitar
+PARA papers/Structure.md#367@L796	1af9b6c481af	unitar
+PARA papers/Structure.md#378@L818	5165dd22e43e	unitar
+PARA papers/Structure.md#384@L833	1d54572613f7	unitar
+PARA papers/Structure.md#397@L859	d53f70c1b1a5	unitar
+PARA papers/Structure.md#445@L983	7e71bf76e557	reversib,permutation,unitar,recurrence cycle
+PARA papers/Structure.md#449@L991	7b5d11499779	bijecti,deterministic bijection
+PARA papers/Structure.md#450@L993	19ca87f61398	bijecti,\(A2\)
+PARA papers/Structure.md#451@L995	87520e9fba4d	bijecti
+PARA papers/Structure.md#452@L997	af58606bfcbc	bijecti,\(A2\),deterministic bijection
+PARA papers/Structure.md#453@L999	3374f660e889	unitar
+PARA papers/Structure.md#472@L1037	cfe58285dd6d	bijecti
+PARA papers/Structure.md#474@L1041	9c66a3ce5284	t-invarian
+PARA papers/Structure.md#489@L1071	fac54d9dfb96	unitar
+PARA papers/Structure.md#492@L1077	760044b20dc7	reversib,permutation,unitar,reversible realization
+PARA papers/Structure.md#494@L1081	ff8406e08e8c	reversib,permutation
+PARA papers/Structure.md#496@L1085	9ce19ab0c303	unitar
+PARA papers/Structure.md#497@L1087	b9de3ba4f105	permutation,unitar
+PARA papers/Structure.md#498@L1089	4cd3acd1a233	unitar
+PARA papers/Structure.md#499@L1091	1ba7de45cbb2	unitar
+PARA papers/Structure.md#500@L1093	cc4de92a2c59	unitar
+PARA papers/Structure.md#503@L1099	c3e8f8e496d8	reversib,permutation,recurrence cycle
+PARA papers/Structure.md#506@L1105	945268335829	reversib,permutation
+PARA papers/Structure.md#508@L1109	22fa5747bb5c	unitar
+PARA papers/Structure.md#518@L1129	04d5fdec294d	unitar
+PARA papers/Structure.md#520@L1138	738aaaf71d36	permutation,unitar
+PARA papers/Structure.md#525@L1148	63d6e3f3e842	reversib,permutation,unitar
+PARA papers/Structure.md#533@L1164	f26eeab4d795	bijecti,unitar
+PARA papers/Structure.md#536@L1170	957cb2e310ec	unitar
+PARA papers/Structure.md#540@L1178	d8826f43e1f9	unitar
+PARA papers/Structure.md#543@L1184	980f132134c4	unitar
+PARA papers/Structure.md#547@L1192	6e336c63adc3	unitar
+PARA papers/Structure.md#550@L1198	a8f6de3ecbb5	unitar
+PARA papers/Structure.md#553@L1204	ae92263e44a4	unitar
+PARA papers/Structure.md#555@L1214	598dcb580b2a	bijecti,reversib,permutation,unitar,deterministic bijection
+PARA papers/Structure.md#557@L1218	904cdbfcc299	unitar
+PARA papers/Structure.md#561@L1226	580efb9c7405	unitar
+PARA papers/Structure.md#563@L1230	5064eec669ea	unitar
+PARA papers/Structure.md#564@L1232	a5fa84f8508d	bijecti,unitar,deterministic bijection
+PARA papers/Structure.md#566@L1236	713f2eb70eea	unitar
+PARA papers/Structure.md#571@L1246	c5801a9038e2	unitar
+PARA papers/Structure.md#582@L1268	120fedc96a4e	unitar
+PARA papers/Substratum.md#5@L14	1edb0e9d9835	bijecti,reversib,unitar,reversible realization
+PARA papers/Substratum.md#8@L20	3d794b6c9a0e	unitar
+PARA papers/Substratum.md#9@L22	74c3577a6ad9	bijecti,reversib,unitar,reversible realization,deterministic bijection
+PARA papers/Substratum.md#11@L26	8cc6e5f48a99	bijecti,unitar
+PARA papers/Substratum.md#14@L32	750da00f6170	bijecti
+PARA papers/Substratum.md#21@L46	f90f1bf882d2	bijecti,permutation,unitar,recurrence cycle
+PARA papers/Substratum.md#23@L50	5e191c60bbdd	reversib
+PARA papers/Substratum.md#25@L54	ceb1a98c363b	bijecti,reversib
+PARA papers/Substratum.md#27@L58	12d0db522574	bijecti,φ⁻¹
+PARA papers/Substratum.md#33@L70	2bf9026c03f0	reversib,reversible realization
+PARA papers/Substratum.md#37@L78	297ca52b3add	unitar
+PARA papers/Substratum.md#45@L94	08b5287b4514	bijecti,injectiv,reversib,eventual image,doubly stochastic,unitar,\(REV\),\(A2\)
+PARA papers/Substratum.md#47@L98	27e5d74af1e1	bijecti
+PARA papers/Substratum.md#49@L102	b7d67321207c	invertib
+PARA papers/Substratum.md#52@L108	68b2f9dc3705	bijecti,doubly stochastic,t-invarian
+PARA papers/Substratum.md#55@L123	b9330824f102	unitar
+PARA papers/Substratum.md#56@L125	475f9bac5bff	bijecti,reversib,reversible realization
+PARA papers/Substratum.md#57@L129	c92c340c28ea	bijecti,reversib
+PARA papers/Substratum.md#60@L135	b2221dbd09f7	bijecti
+PARA papers/Substratum.md#61@L137	0aef89677185	bijecti,reversib,permutation,doubly stochastic,unitar,\(NR\),deterministic bijection
+PARA papers/Substratum.md#62@L139	8722b1158c01	unitar
+PARA papers/Substratum.md#70@L159	b8785144403c	reversib
+PARA papers/Substratum.md#72@L163	eaeba9e3f88f	unitar
+PARA papers/Substratum.md#74@L167	b16fe04c1360	bijecti,t-invarian
+PARA papers/Substratum.md#81@L181	a17701910759	bijecti
+PARA papers/Substratum.md#88@L195	f1d7b6f010e9	reversib
+PARA papers/Substratum.md#91@L201	3e04e6f81971	bijecti
+PARA papers/Substratum.md#97@L216	0d127cb4f406	permutation,\(NR\)
+PARA papers/Substratum.md#107@L241	c9a61be38094	bijecti
+PARA papers/Substratum.md#111@L249	642c14961e41	permutation
+PARA papers/Substratum.md#113@L253	03718515ffb9	bijecti,permutation,unitar
+PARA papers/Substratum.md#115@L257	a064f075f513	bijecti,permutation,counting measure,unitar,\(A2\)
+PARA papers/Substratum.md#117@L266	2d9a6fa758e5	bijecti
+PARA papers/Substratum.md#121@L274	cc029dcd0c3e	permutation
+PARA papers/Substratum.md#122@L276	e1159469c931	bijecti,permutation,unitar
+PARA papers/Substratum.md#123@L278	bea57560e51d	unitar
+PARA papers/Substratum.md#124@L280	fdb3b83d3266	unitar
+PARA papers/Substratum.md#125@L282	ff6be669a7e0	unitar
+PARA papers/Substratum.md#130@L292	cb81755569fe	unitar
+PARA papers/Substratum.md#132@L296	9a0351227423	unitar
+PARA papers/Substratum.md#140@L316	845a2889f9cc	invertib
+PARA papers/Substratum.md#142@L331	d6f59841d88a	permutation
+PARA papers/Substratum.md#143@L333	cbff6b520bf8	permutation,finite order
+PARA papers/Substratum.md#144@L335	76593eddd596	permutation
+PARA papers/Substratum.md#145@L337	ba9b3a58a5bf	bijecti,permutation
+PARA papers/Substratum.md#146@L344	4dc65d431209	reversib
+PARA papers/Substratum.md#148@L348	0bab27ebe3d6	permutation
+PARA papers/Substratum.md#149@L353	daa1458cc5d0	bijecti,invertib
+PARA papers/Substratum.md#158@L373	d0f697a303f4	bijecti,reversib
+PARA papers/Substratum.md#166@L389	872b3167f95b	bijecti,deterministic bijection
+PARA papers/Substratum.md#168@L393	3b3608b7e6ad	bijecti
+PARA papers/Substratum.md#169@L395	9371369eb902	unitar
+PARA papers/Substratum.md#172@L401	32ceb4de9335	bijecti
+PARA papers/Substratum.md#174@L405	b3356fd58e87	\\varphi\^\{-1\}
+PARA papers/Substratum.md#175@L407	4f4387239541	bijecti
+PARA papers/Substratum.md#176@L409	06639b10ab2a	bijecti,\\varphi\^\{-1\}
+PARA papers/Substratum.md#179@L415	364ff9123e70	bijecti
+PARA papers/Substratum.md#188@L433	4073b5351650	bijecti
+PARA papers/Substratum.md#192@L441	9f96f37b0fbe	bijecti
+PARA papers/Substratum.md#195@L447	ec68f0d879c7	unitar
+PARA papers/Substratum.md#201@L459	ce3d0007bdc4	bijecti,permutation,counting measure,unitar
+PARA papers/Substratum.md#204@L465	74383c9e8c43	bijecti
+PARA papers/Substratum.md#207@L471	7c5391ab53db	bijecti
+PARA papers/Substratum.md#210@L477	fb238fbc9b46	t-invarian
+PARA papers/Substratum.md#231@L533	c15072104548	unitar
+PARA papers/Substratum.md#234@L540	ddc59ce1b045	bijecti
+PARA papers/Substratum.md#240@L552	52c230fea180	bijecti
+PARA papers/Substratum.md#252@L577	3f926fc4349e	unitar
+PARA papers/main_repro/README.md#2@L6	6c7a2dbab073	bijecti
+PARA papers/oi_lattice_code/gauge/AB_derivation/CONVENTIONS.md#21@L68	e4117e79df53	permutation
+PARA papers/oi_lattice_code/gauge/AB_derivation/CONVENTIONS.md#31@L107	72cd8ede59e0	permutation
+PARA papers/oi_lattice_code/gauge/AB_derivation/CONVENTIONS.md#32@L110	ff00eb24b511	permutation
+PARA papers/oi_lattice_code/gauge/AB_derivation/CONVENTIONS.md#35@L122	26f05498d3e6	permutation
+PARA papers/oi_lattice_code/gauge/AB_derivation/CONVENTIONS.md#36@L126	89fa59ba2ba7	permutation
+PARA papers/oi_lattice_code/gauge/AB_derivation/CONVENTIONS.md#37@L128	7687dac256ef	permutation
+PARA papers/oi_lattice_code/gauge/AB_derivation/CONVENTIONS.md#39@L134	1d98405edb62	permutation
+PARA verification/lean/OI_Gauge_Certificates.lean#53@L279	670d1fbb4645	permutation
+PARA verification/lean/OI_Gauge_Certificates.lean#58@L299	f5752cae84b2	permutation
+PARA verification/lean/OI_Regulator_Symmetry.lean#5@L13	5a21a5920c77	permutation
+PARA verification/lean/OI_Regulator_Symmetry.lean#6@L15	e7ab14eee2c9	permutation
+PARA verification/lean/OI_Regulator_Symmetry.lean#13@L46	c2f001d1c136	permutation
+PARA verification/lean/OI_Regulator_Symmetry.lean#14@L48	689ed0496bf6	bijecti,permutation
+PARA verification/lean/OI_Regulator_Symmetry.lean#20@L84	b0f59d2f9960	bijecti,permutation
+PARA verification/lean/OI_Regulator_Symmetry.lean#24@L100	cf64cece4583	permutation
+PARA verification/lean/OI_Regulator_Symmetry.lean#25@L103	17426f4dd2bc	permutation
+PARA verification/lean/OI_Regulator_Symmetry.lean#29@L116	8d1dc69864cb	permutation
+PARA verification/lean/OI_Regulator_Symmetry.lean#43@L174	8a0ad606387c	permutation
+PARA verification/lean/OI_Structural_Chain.lean#5@L12	7dd16ccb1d49	invertib
+PARA verification/lean/OI_Structural_Chain.lean#6@L19	c8dfab68a120	invertib
+PARA verification/lean/OI_Structural_Chain.lean#8@L27	561a272552d6	permutation
+PARA verification/lean/OI_Structural_Chain.lean#24@L88	b943c07e8bef	invertib
+PARA verification/lean/OI_Structural_Chain.lean#28@L121	55173a04f612	invertib
+PARA verification/lean/OI_Structural_Chain.lean#30@L131	52336374163c	invertib
+PARA verification/lean/OI_Structural_Chain.lean#33@L146	4db2ab307f7f	invertib
+PARA verification/lean/OI_Structural_Chain.lean#35@L160	349790747299	invertib
+PARA verification/lean/OI_Structural_Chain.lean#49@L205	0e631221531d	permutation
+PARA verification/lean/OI_Structural_Chain.lean#52@L216	7ce5ee139863	permutation
+PARA verification/lean/OI_Structural_Chain.lean#56@L227	82f5d545fbee	bijecti,permutation
+PARA verification/lean/OI_Structural_Core.lean#42@L217	89019dd5b5d9	koopman
+PARA verification/lean/OI_Structural_Core.lean#43@L232	f66ce8f54a72	koopman
+PARA verification/lean/OI_Time_Reversal.lean#0@L1	f333dec34d6f	time-revers
+PARA verification/lean/OI_Time_Reversal.lean#5@L27	3a4bb6493434	reversib,time-revers
+PARA verification/lean/OI_Time_Reversal.lean#36@L170	fdf1aa3199ec	reversib
+PARA verification/lean/OI_Time_Reversal.lean#37@L174	d11b1c3fb1f6	time-revers
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#29@L62 book/preface.md#1@L3
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#30@L64 book/preface.md#2@L5
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#48@L101 book/readers-guide.md#6@L13
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#119@L248 book/ch00-introduction.md#11@L23
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#127@L264 book/ch00-introduction.md#19@L39
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#128@L266 book/ch00-introduction.md#20@L41
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#131@L272 book/ch00-introduction.md#23@L47
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#132@L278 book/ch00-introduction.md#24@L53
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#133@L280 book/ch00-introduction.md#25@L55
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#139@L292 book/ch00-introduction.md#31@L67
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#153@L320 book/ch00-introduction.md#45@L95
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#154@L322 book/ch00-introduction.md#46@L97
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#164@L343 book/ch01-observation.md#4@L10
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#171@L361 book/ch01-observation.md#11@L28
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#177@L373 book/ch01-observation.md#17@L40
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#178@L376 book/ch01-observation.md#18@L43
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#184@L388 book/ch01-observation.md#24@L55
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#189@L398 book/ch01-observation.md#29@L65
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#194@L408 book/ch01-observation.md#34@L75
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#196@L412 book/ch01-observation.md#36@L79
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#197@L414 book/ch01-observation.md#37@L81
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#198@L416 book/ch01-observation.md#38@L83
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#199@L420 book/ch01-observation.md#39@L87
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#201@L424 book/ch01-observation.md#41@L91
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#203@L428 book/ch01-observation.md#43@L95
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#204@L430 book/ch01-observation.md#44@L97
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#205@L434 book/ch01-observation.md#45@L101
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#206@L438 book/ch01-observation.md#46@L105
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#209@L446 book/ch01-observation.md#49@L113
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#210@L448 book/ch01-observation.md#50@L115
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#212@L454 book/ch01-observation.md#52@L121
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#213@L456 book/ch01-observation.md#53@L123
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#214@L458 book/ch01-observation.md#54@L125
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#218@L466 book/ch01-observation.md#58@L133
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#219@L468 book/ch01-observation.md#59@L135
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#223@L482 book/ch01-observation.md#63@L149
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#228@L494 book/ch01-observation.md#68@L161
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#229@L496 book/ch01-observation.md#69@L163
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#230@L498 book/ch01-observation.md#70@L165
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#239@L516 book/ch01-observation.md#79@L183
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#240@L518 book/ch01-observation.md#80@L185
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#242@L522 book/ch01-observation.md#82@L189
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#243@L524 book/ch01-observation.md#83@L191
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#246@L530 book/ch01-observation.md#86@L197
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#247@L532 book/ch01-observation.md#87@L199
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#250@L538 book/ch01-observation.md#90@L205
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#252@L542 book/ch01-observation.md#92@L209
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#253@L544 book/ch01-observation.md#93@L211
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#259@L556 book/ch01-observation.md#99@L223
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#262@L562 book/ch01-observation.md#102@L229
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#266@L570 book/ch01-observation.md#106@L237
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#270@L578 book/ch01-observation.md#110@L245
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#283@L608 book/ch01-observation.md#123@L275
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#284@L610 book/ch01-observation.md#124@L277
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#288@L623 book/ch01-observation.md#128@L290
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#289@L625 book/ch01-observation.md#129@L292
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#298@L644 book/ch02-substratum.md#3@L8
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#300@L648 book/ch02-substratum.md#5@L12
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#303@L654 book/ch02-substratum.md#8@L18
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#304@L656 book/ch02-substratum.md#9@L20
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#305@L658 book/ch02-substratum.md#10@L22
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#306@L660 book/ch02-substratum.md#11@L24
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#307@L662 book/ch02-substratum.md#12@L26
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#312@L672 book/ch02-substratum.md#17@L36
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#313@L674 book/ch02-substratum.md#18@L38
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#316@L680 book/ch02-substratum.md#21@L44
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#318@L684 book/ch02-substratum.md#23@L48
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#319@L686 book/ch02-substratum.md#24@L50
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#325@L698 book/ch02-substratum.md#30@L62
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#335@L718 book/ch02-substratum.md#40@L82
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#339@L726 book/ch02-substratum.md#44@L90
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#341@L730 book/ch02-substratum.md#46@L94
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#345@L738 book/ch02-substratum.md#50@L102
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#347@L742 book/ch02-substratum.md#52@L106
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#349@L746 book/ch02-substratum.md#54@L110
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#362@L774 book/ch02-substratum.md#67@L138
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#363@L776 book/ch02-substratum.md#68@L140
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#365@L780 book/ch02-substratum.md#70@L144
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#367@L784 book/ch02-substratum.md#72@L148
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#369@L788 book/ch02-substratum.md#74@L152
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#372@L794 book/ch02-substratum.md#77@L158
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#373@L796 book/ch02-substratum.md#78@L160
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#378@L806 book/ch02-substratum.md#83@L170
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#388@L826 book/ch02-substratum.md#93@L190
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#391@L832 book/ch02-substratum.md#96@L196
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#393@L836 book/ch02-substratum.md#98@L200
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#400@L850 book/ch02-substratum.md#105@L214
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#401@L852 book/ch02-substratum.md#106@L216
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#414@L879 book/ch03-structural-realism.md#3@L8
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#421@L893 book/ch03-structural-realism.md#10@L22
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#428@L907 book/ch03-structural-realism.md#17@L36
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#432@L915 book/ch03-structural-realism.md#21@L44
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#433@L917 book/ch03-structural-realism.md#22@L46
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#439@L929 book/ch03-structural-realism.md#28@L58
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#445@L941 book/ch03-structural-realism.md#34@L70
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#447@L945 book/ch03-structural-realism.md#36@L74
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#449@L949 book/ch03-structural-realism.md#38@L78
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#450@L951 book/ch03-structural-realism.md#39@L80
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#452@L955 book/ch03-structural-realism.md#41@L84
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#461@L973 book/ch03-structural-realism.md#50@L102
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#464@L979 book/ch03-structural-realism.md#53@L108
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#512@L1075 book/ch03-structural-realism.md#101@L204
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#517@L1085 book/ch03-structural-realism.md#106@L214
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#529@L1109 book/ch03-structural-realism.md#118@L238
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#530@L1111 book/ch03-structural-realism.md#119@L240
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#542@L1136 book/ch04-methodology.md#10@L22
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#544@L1140 book/ch04-methodology.md#12@L26
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#545@L1142 book/ch04-methodology.md#13@L28
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#549@L1150 book/ch04-methodology.md#17@L36
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#563@L1178 book/ch04-methodology.md#31@L64
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#564@L1180 book/ch04-methodology.md#32@L66
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#566@L1184 book/ch04-methodology.md#34@L70
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#578@L1208 book/ch04-methodology.md#46@L94
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#589@L1230 book/ch04-methodology.md#57@L116
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#590@L1232 book/ch04-methodology.md#58@L118
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#594@L1240 book/ch04-methodology.md#62@L126
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#604@L1260 book/ch04-methodology.md#72@L146
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#607@L1266 book/ch04-methodology.md#75@L152
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#614@L1280 book/ch04-methodology.md#82@L166
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#616@L1284 book/ch04-methodology.md#84@L170
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#620@L1292 book/ch04-methodology.md#88@L178
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#627@L1306 book/ch04-methodology.md#95@L192
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#628@L1308 book/ch04-methodology.md#96@L194
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#643@L1340 book/ch05-gauge-structure.md#6@L15
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#647@L1348 book/ch05-gauge-structure.md#10@L23
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#649@L1352 book/ch05-gauge-structure.md#12@L27
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#654@L1364 book/ch05-gauge-structure.md#17@L39
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#670@L1398 book/ch05-gauge-structure.md#33@L73
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#672@L1402 book/ch05-gauge-structure.md#35@L77
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#675@L1408 book/ch05-gauge-structure.md#38@L83
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#676@L1410 book/ch05-gauge-structure.md#39@L85
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#679@L1420 book/ch05-gauge-structure.md#42@L95
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#680@L1422 book/ch05-gauge-structure.md#43@L97
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#681@L1427 book/ch05-gauge-structure.md#44@L102
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#686@L1437 book/ch05-gauge-structure.md#49@L112
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#689@L1445 book/ch05-gauge-structure.md#52@L120
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#696@L1465 book/ch05-gauge-structure.md#59@L140
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#706@L1487 book/ch05-gauge-structure.md#69@L162
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#721@L1520 book/ch05-gauge-structure.md#84@L195
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#726@L1531 book/ch06-matter-content.md#4@L10
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#728@L1535 book/ch06-matter-content.md#6@L14
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#735@L1551 book/ch06-matter-content.md#13@L30
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#747@L1575 book/ch06-matter-content.md#25@L54
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#748@L1577 book/ch06-matter-content.md#26@L56
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#749@L1579 book/ch06-matter-content.md#27@L58
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#750@L1581 book/ch06-matter-content.md#28@L60
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#751@L1583 book/ch06-matter-content.md#29@L62
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#752@L1585 book/ch06-matter-content.md#30@L64
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#753@L1587 book/ch06-matter-content.md#31@L66
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#754@L1589 book/ch06-matter-content.md#32@L68
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#774@L1637 book/ch06-matter-content.md#52@L116
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#786@L1681 book/ch06-matter-content.md#64@L160
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#795@L1703 book/ch06-matter-content.md#73@L182
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#801@L1720 book/ch06-matter-content.md#79@L199
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#806@L1731 book/ch06-matter-content.md#84@L210
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#837@L1811 book/ch06-matter-content.md#115@L290
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#838@L1838 book/ch06-matter-content.md#116@L317
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#841@L1844 book/ch06-matter-content.md#119@L323
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#847@L1856 book/ch06-matter-content.md#125@L335
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#862@L1887 book/ch07-gravity.md#5@L12
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#906@L1985 book/ch07-gravity.md#49@L110
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#907@L1987 book/ch07-gravity.md#50@L112
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#908@L1989 book/ch07-gravity.md#51@L114
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#910@L1993 book/ch07-gravity.md#53@L118
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#912@L1999 book/ch07-gravity.md#55@L124
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#913@L2001 book/ch07-gravity.md#56@L126
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#915@L2005 book/ch07-gravity.md#58@L130
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#922@L2026 book/ch07-gravity.md#65@L151
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#924@L2030 book/ch07-gravity.md#67@L155
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#925@L2034 book/ch07-gravity.md#68@L159
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#926@L2036 book/ch07-gravity.md#69@L161
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#940@L2064 book/ch07-gravity.md#83@L189
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#972@L2137 book/ch07-gravity.md#115@L262
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#983@L2165 book/ch07-gravity.md#126@L290
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1019@L2269 book/ch08-juno.md#23@L68
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1038@L2331 book/ch08-juno.md#42@L130
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1042@L2339 book/ch08-juno.md#46@L138
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1043@L2341 book/ch08-juno.md#47@L140
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1083@L2437 book/ch09-universality.md#4@L10
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1085@L2441 book/ch09-universality.md#6@L14
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1087@L2445 book/ch09-universality.md#8@L18
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1095@L2461 book/ch09-universality.md#16@L34
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1096@L2463 book/ch09-universality.md#17@L36
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1099@L2469 book/ch09-universality.md#20@L42
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1101@L2473 book/ch09-universality.md#22@L46
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1105@L2484 book/ch09-universality.md#26@L57
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1106@L2486 book/ch09-universality.md#27@L59
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1108@L2490 book/ch09-universality.md#29@L63
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1111@L2496 book/ch09-universality.md#32@L69
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1112@L2503 book/ch09-universality.md#33@L76
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1117@L2513 book/ch09-universality.md#38@L86
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1124@L2527 book/ch09-universality.md#45@L100
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1126@L2531 book/ch09-universality.md#47@L104
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1127@L2533 book/ch09-universality.md#48@L106
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1128@L2535 book/ch09-universality.md#49@L108
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1137@L2556 book/ch09-universality.md#58@L129
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1138@L2558 book/ch09-universality.md#59@L131
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1141@L2564 book/ch09-universality.md#62@L137
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1142@L2566 book/ch09-universality.md#63@L139
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1147@L2585 book/ch09-universality.md#68@L158
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1152@L2604 book/ch09-universality.md#73@L177
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1156@L2612 book/ch09-universality.md#77@L185
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1159@L2618 book/ch09-universality.md#80@L191
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1160@L2620 book/ch09-universality.md#81@L193
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1162@L2624 book/ch09-universality.md#83@L197
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1168@L2636 book/ch09-universality.md#89@L209
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1169@L2638 book/ch09-universality.md#90@L211
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1175@L2650 book/ch09-universality.md#96@L223
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1177@L2654 book/ch09-universality.md#98@L227
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1179@L2658 book/ch09-universality.md#100@L231
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1190@L2680 book/ch09-universality.md#111@L253
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1193@L2686 book/ch09-universality.md#114@L259
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1197@L2694 book/ch09-universality.md#118@L267
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1225@L2750 book/ch09-universality.md#146@L323
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1232@L2764 book/ch09-universality.md#153@L337
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1276@L2855 book/ch10-chemistry.md#42@L88
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1294@L2893 book/ch10-chemistry.md#60@L126
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1399@L3114 book/ch11-origin-of-life.md#64@L138
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1412@L3140 book/ch11-origin-of-life.md#77@L164
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1535@L3396 book/ch12-evolution-intelligence.md#93@L197
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1545@L3416 book/ch12-evolution-intelligence.md#103@L217
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1662@L3663 book/ch14-quantum-computing.md#24@L50
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1663@L3665 book/ch14-quantum-computing.md#25@L52
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1664@L3667 book/ch14-quantum-computing.md#26@L54
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1675@L3689 book/ch14-quantum-computing.md#37@L76
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1676@L3691 book/ch14-quantum-computing.md#38@L78
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1677@L3693 book/ch14-quantum-computing.md#39@L80
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1682@L3703 book/ch14-quantum-computing.md#44@L90
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1689@L3717 book/ch14-quantum-computing.md#51@L104
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1693@L3729 book/ch14-quantum-computing.md#55@L116
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1715@L3773 book/ch14-quantum-computing.md#77@L160
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1727@L3797 book/ch14-quantum-computing.md#89@L184
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1752@L3847 book/ch14-quantum-computing.md#114@L234
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1766@L3875 book/ch14-quantum-computing.md#128@L262
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#1825@L4001 book/ch15-quantum-engineering.md#51@L111
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2027@L4432 book/ch16-medicine.md#127@L274
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2035@L4448 book/ch16-medicine.md#135@L290
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2037@L4452 book/ch16-medicine.md#137@L294
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2192@L4764 book/ch18-beyond.md#9@L20
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2199@L4778 book/ch18-beyond.md#16@L34
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2201@L4782 book/ch18-beyond.md#18@L38
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2207@L4796 book/ch18-beyond.md#24@L52
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2209@L4800 book/ch18-beyond.md#26@L56
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2215@L4816 book/ch18-beyond.md#32@L72
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2216@L4818 book/ch18-beyond.md#33@L74
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2225@L4836 book/ch18-beyond.md#42@L92
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2227@L4840 book/ch18-beyond.md#44@L96
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2228@L4842 book/ch18-beyond.md#45@L98
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2234@L4854 book/ch18-beyond.md#51@L110
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2240@L4866 book/ch18-beyond.md#57@L122
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2243@L4872 book/ch18-beyond.md#60@L128
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2248@L4882 book/ch18-beyond.md#65@L138
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2250@L4886 book/ch18-beyond.md#67@L142
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2254@L4894 book/ch18-beyond.md#71@L150
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2262@L4910 book/ch18-beyond.md#79@L166
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2265@L4916 book/ch18-beyond.md#82@L172
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2266@L4918 book/ch18-beyond.md#83@L174
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2267@L4920 book/ch18-beyond.md#84@L176
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2268@L4922 book/ch18-beyond.md#85@L178
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2269@L4926 book/ch18-beyond.md#86@L182
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2270@L4930 book/ch18-beyond.md#87@L186
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2271@L4932 book/ch18-beyond.md#88@L188
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2272@L4934 book/ch18-beyond.md#89@L190
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2275@L4940 book/ch18-beyond.md#92@L196
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2278@L4946 book/ch18-beyond.md#95@L202
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2319@L5028 book/ch18-beyond.md#136@L284
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2357@L5105 book/ch19-open-problems.md#10@L22
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2361@L5113 book/ch19-open-problems.md#14@L30
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2377@L5147 book/ch19-open-problems.md#30@L64
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2380@L5153 book/ch19-open-problems.md#33@L70
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2381@L5155 book/ch19-open-problems.md#34@L72
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2385@L5163 book/ch19-open-problems.md#38@L80
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2398@L5189 book/ch19-open-problems.md#51@L106
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2399@L5191 book/ch19-open-problems.md#52@L108
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2408@L5209 book/ch19-open-problems.md#61@L126
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2410@L5213 book/ch19-open-problems.md#63@L130
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2417@L5233 book/ch19-open-problems.md#70@L150
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2419@L5237 book/ch19-open-problems.md#72@L154
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2420@L5239 book/ch19-open-problems.md#73@L156
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2423@L5245 book/ch19-open-problems.md#76@L162
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2432@L5263 book/ch19-open-problems.md#85@L180
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2433@L5265 book/ch19-open-problems.md#86@L182
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2434@L5267 book/ch19-open-problems.md#87@L184
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2440@L5279 book/ch19-open-problems.md#93@L196
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2445@L5289 book/ch19-open-problems.md#98@L206
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2448@L5295 book/ch19-open-problems.md#101@L212
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2449@L5297 book/ch19-open-problems.md#102@L214
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2450@L5299 book/ch19-open-problems.md#103@L216
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2453@L5305 book/ch19-open-problems.md#106@L222
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2458@L5315 book/ch19-open-problems.md#111@L232
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2462@L5323 book/ch19-open-problems.md#115@L240
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2471@L5343 book/ch19-open-problems.md#124@L260
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2472@L5350 book/ch19-open-problems.md#125@L267
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2473@L5358 book/ch19-open-problems.md#126@L275
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2482@L5408 book/ch19-open-problems.md#135@L325
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2521@L5508 book/appendix-a-prediction-status.md#23@L48
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2536@L5562 book/appendix-a-prediction-status.md#38@L102
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2581@L5702 book/appendix-b-derivations.md#5@L12
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2586@L5712 book/appendix-b-derivations.md#10@L22
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2590@L5720 book/appendix-b-derivations.md#14@L30
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2592@L5724 book/appendix-b-derivations.md#16@L34
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2593@L5726 book/appendix-b-derivations.md#17@L36
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2594@L5728 book/appendix-b-derivations.md#18@L38
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2595@L5730 book/appendix-b-derivations.md#19@L40
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2596@L5732 book/appendix-b-derivations.md#20@L42
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2597@L5734 book/appendix-b-derivations.md#21@L44
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2598@L5736 book/appendix-b-derivations.md#22@L46
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2599@L5738 book/appendix-b-derivations.md#23@L48
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2600@L5742 book/appendix-b-derivations.md#24@L52
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2601@L5744 book/appendix-b-derivations.md#25@L54
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2602@L5746 book/appendix-b-derivations.md#26@L56
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2603@L5748 book/appendix-b-derivations.md#27@L58
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2608@L5758 book/appendix-b-derivations.md#32@L68
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2609@L5760 book/appendix-b-derivations.md#33@L70
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2612@L5766 book/appendix-b-derivations.md#36@L76
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2614@L5770 book/appendix-b-derivations.md#38@L80
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2615@L5772 book/appendix-b-derivations.md#39@L82
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2619@L5780 book/appendix-b-derivations.md#43@L90
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2620@L5782 book/appendix-b-derivations.md#44@L92
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2621@L5784 book/appendix-b-derivations.md#45@L94
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2622@L5786 book/appendix-b-derivations.md#46@L96
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2623@L5788 book/appendix-b-derivations.md#47@L98
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2624@L5792 book/appendix-b-derivations.md#48@L102
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2638@L5825 book/appendix-b-derivations.md#62@L135
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2654@L5869 book/appendix-b-derivations.md#78@L179
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2655@L5873 book/appendix-b-derivations.md#79@L183
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2657@L5877 book/appendix-b-derivations.md#81@L187
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2659@L5882 book/appendix-b-derivations.md#83@L192
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2676@L5925 book/appendix-b-derivations.md#100@L235
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2697@L5979 book/appendix-b-derivations.md#121@L289
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2708@L6006 book/appendix-b-derivations.md#132@L316
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2712@L6014 book/appendix-b-derivations.md#136@L324
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2724@L6038 book/appendix-b-derivations.md#148@L348
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2738@L6072 book/appendix-b-derivations.md#162@L382
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2739@L6074 book/appendix-b-derivations.md#163@L384
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2742@L6083 book/appendix-b-derivations.md#166@L393
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2751@L6101 book/appendix-b-derivations.md#175@L411
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2752@L6103 book/appendix-b-derivations.md#176@L413
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2753@L6105 book/appendix-b-derivations.md#177@L415
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2754@L6107 book/appendix-b-derivations.md#178@L417
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2755@L6109 book/appendix-b-derivations.md#179@L419
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2758@L6115 book/appendix-b-derivations.md#182@L425
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2759@L6117 book/appendix-b-derivations.md#183@L427
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2760@L6119 book/appendix-b-derivations.md#184@L429
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2761@L6121 book/appendix-b-derivations.md#185@L431
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2764@L6127 book/appendix-b-derivations.md#188@L437
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2767@L6133 book/appendix-b-derivations.md#191@L443
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2768@L6135 book/appendix-b-derivations.md#192@L445
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2769@L6137 book/appendix-b-derivations.md#193@L447
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2770@L6139 book/appendix-b-derivations.md#194@L449
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2771@L6141 book/appendix-b-derivations.md#195@L451
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2773@L6146 book/appendix-b-derivations.md#197@L456
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2800@L6208 book/appendix-c-objections.md#19@L40
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2818@L6244 book/appendix-c-objections.md#37@L76
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2820@L6248 book/appendix-c-objections.md#39@L80
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2821@L6250 book/appendix-c-objections.md#40@L82
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2822@L6252 book/appendix-c-objections.md#41@L84
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2826@L6260 book/appendix-c-objections.md#45@L92
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2844@L6296 book/appendix-c-objections.md#63@L128
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2848@L6304 book/appendix-c-objections.md#67@L136
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2849@L6306 book/appendix-c-objections.md#68@L138
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2856@L6320 book/appendix-c-objections.md#75@L152
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2859@L6326 book/appendix-c-objections.md#78@L158
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2860@L6328 book/appendix-c-objections.md#79@L160
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2873@L6354 book/appendix-c-objections.md#92@L186
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2874@L6356 book/appendix-c-objections.md#93@L188
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2885@L6378 book/appendix-c-objections.md#104@L210
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2893@L6394 book/appendix-c-objections.md#112@L226
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2914@L6439 book/appendix-c-objections.md#133@L271
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2952@L6515 book/glossary.md#5@L11
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2953@L6517 book/glossary.md#6@L13
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2956@L6523 book/glossary.md#9@L19
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2957@L6525 book/glossary.md#10@L21
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2959@L6529 book/glossary.md#12@L25
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2960@L6531 book/glossary.md#13@L27
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2966@L6543 book/glossary.md#19@L39
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2970@L6551 book/glossary.md#23@L47
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2975@L6561 book/glossary.md#28@L57
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2978@L6567 book/glossary.md#31@L63
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2984@L6579 book/glossary.md#37@L75
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2985@L6581 book/glossary.md#38@L77
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#2997@L6605 book/glossary.md#50@L101
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3004@L6619 book/glossary.md#57@L115
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3005@L6621 book/glossary.md#58@L117
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3008@L6627 book/glossary.md#61@L123
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3010@L6631 book/glossary.md#63@L127
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3011@L6633 book/glossary.md#64@L129
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3013@L6637 book/glossary.md#66@L133
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3016@L6643 book/glossary.md#69@L139
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3017@L6645 book/glossary.md#70@L141
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3023@L6657 book/glossary.md#76@L153
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3024@L6659 book/glossary.md#77@L155
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3031@L6673 book/glossary.md#84@L169
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3041@L6693 book/bibliography.md#4@L9
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3085@L6781 book/bibliography.md#48@L97
+MIRROR book/The-Incompleteness-of-Observation-FULL.md#3215@L7041 book/bibliography.md#178@L357
+NOFULL book/README.md#22@L50
+NOFULL book/README.md#29@L64
+NOFULL book/README.md#40@L86
+NOFULL book/README.md#6@L15
+MIRROR-COUNTS matched 396 unmatched 0 chapter-without-FULL 4

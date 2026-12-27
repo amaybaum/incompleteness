@@ -1,0 +1,32 @@
+# Can native sector symmetry select a successive record law?
+
+**Draft for independent plan review under #1059, part (b).** Test one finite source mechanism without assigning a Born distribution. The question is whether sign-neutral preparation of two dynamically distinct sectors can supply a predictive law at two consecutive reads of the same site. BSM-1 already rules out selecting one global law by invariance alone, and its fresh-noise argument has a separate physical premise. Start from those conclusions. Use the existing restriction on further diffusivity work. [BSM-1 evidence](https://github.com/amaybaum/incompleteness/blob/31c96ead37e5df5b7854ebc7032a4b5c2aa2473d/verification/programmes/oi-qm/reconstruction/born-sel-measure-1059-20261130/PRESERVATION.md#L11) · [Diffusivity disposition](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7284538982)
+
+## One update and one observation window
+
+Use the exact centre-free linear rule from SM §4.1, with $q=3$, $\alpha=1$, a side-six cubic torus and the joint two-slice state $(u_0,u_{-1})$. For this finite comparison the state at site $i$ and tick $t+1$ is
+$$
+u_{t+1}(i)=\sum_{j\sim i}u_t(j)-u_{t-1}(i)\pmod 3.
+$$
+Read $u_t(0)$ at ticks 1 and 2. Keep its three values $0,+1,-1$ distinct. The zero is a native signal value. The readiness, missed or failed read, retention and stopping fields are separate parts of the record. Retain the fixed clock and the outgoing state. Compare always requesting both reads with omitting the first and requesting the second at the same tick. Establish the status of each actual recorder contact before any physical claim. The coordinate read is a declared mathematical interface. [Fixed local rule and its status](https://github.com/amaybaum/incompleteness/blob/31c96ead37e5df5b7854ebc7032a4b5c2aa2473d/papers/SM.md#L220) · [Observation and retained records](https://github.com/amaybaum/incompleteness/blob/31c96ead37e5df5b7854ebc7032a4b5c2aa2473d/papers/Substratum.md#L302)
+
+## Preparation and controls
+
+Predeclare one physical candidate. The two sectors begin in separately prepared reservoirs with no physical preference for either sign. A sector consists of the space–time sites of one parity of $i_1+i_2+i_3+t$. Check whether changing the sign in either sector acts as a symmetry of the update, the fixed starting control and every included preparation, clock and read operation. The first and second sample belong to different sectors. Ask which features of a realizable preparation could actually make the *joint* incoming distribution invariant under each sign change, even when the sectors are correlated. Candidate motivation is the absence of a signed bias in each separately prepared reservoir and a recorder whose availability depends on an unsigned signal. Require independent evidence for the preparation and for the stated conditioning, from the source or other recorded physical controls. A relabelling symmetry of the equations leaves that obligation open.
+
+Compare separate sign reversal of the two reservoirs with a common reversal that can retain a common sign through both attempts. Keep the complete sign-blind preparation evidence, including publicly available prior records, fixed in that comparison. Use the accepted retained-mask result as a control on agreement of single-read probabilities with different successive correlations. Track whether a first read physically changes the conditional distribution for the next one. Carry the spent state into the second slot and count every eligible attempt. [Retained-mask comparison](https://github.com/amaybaum/incompleteness/blob/31c96ead37e5df5b7854ebc7032a4b5c2aa2473d/verification/programmes/oi-qm/reconstruction/autonomous-extension-914-20261202/2-PREPARATION-LAW-RESULT.md#L13)
+
+## Four questions for the review
+
+| Claim | Test in the two-read window |
+| --- | --- |
+| Symmetry constraint | Check the sign transformations on the native update, the preparation procedure and the read contacts, including the parity of the clock tick. In the complete joint record table, identify the entries each transformation exchanges. Condition on a signed first record only after forming the joint table. |
+| Invariant distribution | For each proposed incoming law, check invariance under the sign transformations separately from stationarity under one tick of the autonomous carrier. Track the transported law through the actual contacts, including the spent state and failures. |
+| Uniqueness | Identify any orbit masses left free, including those of zero signals and unsuccessful observations. Ask separately whether the admissible preparations fix the full incoming law and whether they imply a unique two-read law. A comparison with a source invariant only under common reversal tests how much information the individual sign frequencies leave open. |
+| Physical probability selection | Identify the physical preparation or independently supported dynamics that fixes any weights used to predict the complete records. Compare distinct admitted initial laws over the stated window. An equal-weight assumption or the preservation of a chosen starting law leaves the selection question open. |
+
+Keep every attempt in the joint table, including branches with zero weight. Give a conditional probability only for a positive-weight history. Fix the start and read times and the preparation definitions independently of the target quantum frequencies.
+
+## Decision
+
+Use Valentini and Westman's distinction between transport of a reference law and observable relaxation, and Goldstein and Struyve's distinction between equivariance and a uniqueness principle. Their guiding wave supplies no input here. If the candidate forces only equality of sign weights at fixed readiness, identify what would additionally choose the orbit masses and the failure-inclusive joint law. If physical preparation or contact is unsupported, report that first missing link and preserve any scoped mathematical implication. A full positive result needs a source-justified distribution and predictions for individual and ordered conditional records under the same update and resources. A fair two-read special case does not resolve the Born exponent or establish quantum measurement sourcing. Paper comparison only. Existing source stops and the C1 and C2 deferrals govern the scope. [Equilibrium and transport](https://arxiv.org/pdf/quant-ph/0403034#page=16) · [Uniqueness under an additional condition](https://arxiv.org/abs/0704.3070)

@@ -1,0 +1,12 @@
+Trial T1″: T0″ with the ten CI-built PDFs (PREREG §31.8, §32.1)
+
+The tree of T0″ (fdff4cdb, built from plan F f0fc684e) with the ten PDFs of the
+ledgered sources replaced by those of T0″'s a1exit-trial-verify run. No other
+path differs from T0″. The parent is exactly the ledger base H feca0cd4.
+
+This is a disposable trial commit. It is not for merge and applies nothing to
+main. Dispatch awaits owner authorization: a1exit-trial-verify.yml from main with
+trial_sha=T1″ and plan_sha=F, and verify.yml on a branch whose head is exactly T1″.
+
+Co-Authored-By: Claude Opus 5.5 <<commit identity e-mail>>
+Claude-Session: https://claude.ai/code/session_013T6pfKuv5mi3MXtKjH2tZb

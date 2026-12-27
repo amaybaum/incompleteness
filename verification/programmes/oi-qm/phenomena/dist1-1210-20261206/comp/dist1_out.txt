@@ -1,0 +1,130 @@
+DIST-1 computations (exact unless marked numerical)
+== controls
+  overlap 1/3; Helstrom success sqrt(6)/6 + 1/2 = (1 + sqrt(6)/3)/2: True
+  lower boundary beta = -2*sqrt(2)*sqrt(a)*sqrt(1 - a)/3 + a/3 + 1/3 runs from (0, 1/3) to (1/3, 0): True; its second derivative is positive at alpha = k/300, k = 1..99 (50-digit evaluation of an exact expression): True
+  symmetric boundary point alpha = beta = 1/2 - sqrt(6)/6 lies on the curve: True and strictly below the chord's 1/6: True
+CONTROL K-HEL      green 
+  toy pair (q = 3, one common point in three): lower boundary [(0, Fraction(1, 3)), (Fraction(1, 3), 0)]; single cut True with a* = 1/3, b* = 1/3; equal-prior success 5/6
+CONTROL K-SPEK     green 
+  exact non-uniform pair (1/2, 1/3, 1/6) vs (1/6, 1/3, 1/2): lower boundary [(Fraction(0, 1), Fraction(1, 1)), (Fraction(1, 6), Fraction(1, 2)), (Fraction(1, 2), Fraction(1, 6)), (Fraction(1, 1), Fraction(0, 1))]; single cut False
+  Gaussian pair, three boundary points [(0.5, 0.158655), (0.308538, 0.308538), (0.158655, 0.5)]; orientation -0.014193 (nonzero: curved; numerical)
+CONTROL K-CONT     green 
+  F_i = c_(i-1) c_(i+1) over Z/2, ring L = 5, R = {0}, E = {1}, rest fixed at (p2, p3, p4, c2, c3, c4) = (0, 0, 0, 0, 1, 0), holders: nonempty subsets of {2, 3, 4}, t = 1..12
+  ordered pairs of distinct two-dimensional cosets of (p0, c0, p1, c1): 19460; native region (hull over all those protocols) not a single cut for 2128 pairs
+  first: law 1 on [(0, 0, 0, 0), (0, 0, 0, 1), (0, 0, 1, 0), (0, 0, 1, 1)], law 2 on [(0, 0, 0, 0), (0, 0, 0, 1), (1, 0, 0, 0), (1, 0, 0, 1)]; lower boundary [(Fraction(0, 1), Fraction(3, 4)), (Fraction(1, 2), Fraction(1, 4)), (Fraction(1, 1), Fraction(0, 1))]
+  same class with the additive rule F_i = c_(i-1) + c_(i+1): 0 pairs not a single cut
+CONTROL K-NONLIN   green 
+  Beltrametti-Bugajski model with the supplied Born response kernel: success sqrt(6)/6 + 1/2; equals Helstrom's value: True (a value match with a supplied kernel; not credited)
+CONTROL K-BB       green 
+  torus q=3 d=2 L=5, R = {(0, 0)}, E empty, rest fixed, holder = the rest, t = 3: reach dimension 2 of 2
+CONTROL K-SITE     green 
+== D0 exhaustive check: ring, q = 3, R = {0} prepared on every ordered pair of distinct cosets of its pair, E = {1} free, rest fixed, every holder set in the rest, every time in the period
+  L=4: 462 preparation pairs, 16632 protocols; protocols whose region is not a single cut with a, b in {0} u {3^-k}: 0; pairs whose native region is not the single cut (min a, min b): 0
+  L=5: 462 preparation pairs, 48510 protocols; protocols whose region is not a single cut with a, b in {0} u {3^-k}: 0; pairs whose native region is not the single cut (min a, min b): 0
+  L=6: 462 preparation pairs, 124740 protocols; protocols whose region is not a single cut with a, b in {0} u {3^-k}: 0; pairs whose native region is not the single cut (min a, min b): 0
+== D1 ring (R = {0}; E of size 1 and 2 in every position; holder = complement of R u E)
+  ring q=3 L=4 E=[1] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 4) | arm B: sufficient dimA=4 best=4 transparent=True: 16 laws
+  ring q=3 L=4 E=[2] | arm A: sufficient (dimA=2, best=2, transparent=False, holder slots 4) | arm B: sufficient dimA=2 best=2 transparent=False: 16 laws
+  ring q=3 L=4 E=[3] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 4) | arm B: sufficient dimA=4 best=4 transparent=True: 16 laws
+  ring q=3 L=4 E=[1, 2] | arm A: incompatible-capacity (dimA=4, best=2, transparent=False, holder slots 2) | arm B: incompatible-capacity dimA=4 best=2 transparent=False: 4 laws
+  ring q=3 L=4 E=[1, 3] | arm A: incompatible-capacity (dimA=4, best=2, transparent=True, holder slots 2) | arm B: incompatible-capacity dimA=4 best=2 transparent=True: 4 laws
+  ring q=3 L=4 E=[2, 3] | arm A: incompatible-capacity (dimA=4, best=2, transparent=False, holder slots 2) | arm B: incompatible-capacity dimA=4 best=2 transparent=False: 4 laws
+  ring q=3 L=6 E=[1] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: sufficient dimA=4 best=4 transparent=True: 256 laws
+  ring q=3 L=6 E=[2] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: sufficient dimA=4 best=4 transparent=True: 256 laws
+  ring q=3 L=6 E=[3] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: incompatible-pairing dimA=4 best=2 transparent=True: 4 laws; incompatible-pairing dimA=4 best=3 transparent=True: 56 laws; sufficient dimA=3 best=3 transparent=False: 2 laws; sufficient dimA=4 best=4 transparent=True: 194 laws
+  ring q=3 L=6 E=[4] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: sufficient dimA=4 best=4 transparent=True: 256 laws
+  ring q=3 L=6 E=[5] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: sufficient dimA=4 best=4 transparent=True: 256 laws
+  ring q=3 L=6 E=[1, 2] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: sufficient dimA=6 best=6 transparent=True: 64 laws
+  ring q=3 L=6 E=[1, 3] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 28 laws; incompatible-pairing dimA=6 best=4 transparent=True: 34 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=3 L=6 E=[1, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 28 laws; incompatible-pairing dimA=6 best=4 transparent=True: 34 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=3 L=6 E=[1, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: sufficient dimA=6 best=6 transparent=True: 64 laws
+  ring q=3 L=6 E=[2, 3] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 28 laws; incompatible-pairing dimA=6 best=4 transparent=True: 34 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=3 L=6 E=[2, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: sufficient dimA=6 best=6 transparent=True: 64 laws
+  ring q=3 L=6 E=[2, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 28 laws; incompatible-pairing dimA=6 best=4 transparent=True: 34 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=3 L=6 E=[3, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 28 laws; incompatible-pairing dimA=6 best=4 transparent=True: 34 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=3 L=6 E=[3, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 28 laws; incompatible-pairing dimA=6 best=4 transparent=True: 34 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=3 L=6 E=[4, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: sufficient dimA=6 best=6 transparent=True: 64 laws
+  ring q=5 L=4 E=[1] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 4) | arm B: sufficient dimA=4 best=4 transparent=True: 36 laws
+  ring q=5 L=4 E=[2] | arm A: sufficient (dimA=2, best=2, transparent=False, holder slots 4) | arm B: sufficient dimA=2 best=2 transparent=False: 36 laws
+  ring q=5 L=4 E=[3] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 4) | arm B: sufficient dimA=4 best=4 transparent=True: 36 laws
+  ring q=5 L=4 E=[1, 2] | arm A: incompatible-capacity (dimA=4, best=2, transparent=False, holder slots 2) | arm B: incompatible-capacity dimA=4 best=2 transparent=False: 6 laws
+  ring q=5 L=4 E=[1, 3] | arm A: incompatible-capacity (dimA=4, best=2, transparent=True, holder slots 2) | arm B: incompatible-capacity dimA=4 best=2 transparent=True: 6 laws
+  ring q=5 L=4 E=[2, 3] | arm A: incompatible-capacity (dimA=4, best=2, transparent=False, holder slots 2) | arm B: incompatible-capacity dimA=4 best=2 transparent=False: 6 laws
+  ring q=5 L=6 E=[1] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: sufficient dimA=4 best=4 transparent=True: 1296 laws
+  ring q=5 L=6 E=[2] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: sufficient dimA=4 best=4 transparent=True: 1296 laws
+  ring q=5 L=6 E=[3] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: incompatible-pairing dimA=4 best=2 transparent=True: 16 laws; incompatible-pairing dimA=4 best=3 transparent=True: 256 laws; sufficient dimA=3 best=3 transparent=False: 2 laws; sufficient dimA=4 best=4 transparent=True: 1022 laws
+  ring q=5 L=6 E=[4] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: sufficient dimA=4 best=4 transparent=True: 1296 laws
+  ring q=5 L=6 E=[5] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 8) | arm B: sufficient dimA=4 best=4 transparent=True: 1296 laws
+  ring q=5 L=6 E=[1, 2] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: sufficient dimA=6 best=6 transparent=True: 216 laws
+  ring q=5 L=6 E=[1, 3] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 136 laws; incompatible-pairing dimA=6 best=4 transparent=True: 78 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=5 L=6 E=[1, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 136 laws; incompatible-pairing dimA=6 best=4 transparent=True: 78 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=5 L=6 E=[1, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: sufficient dimA=6 best=6 transparent=True: 216 laws
+  ring q=5 L=6 E=[2, 3] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 136 laws; incompatible-pairing dimA=6 best=4 transparent=True: 78 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=5 L=6 E=[2, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: sufficient dimA=6 best=6 transparent=True: 216 laws
+  ring q=5 L=6 E=[2, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 136 laws; incompatible-pairing dimA=6 best=4 transparent=True: 78 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=5 L=6 E=[3, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 136 laws; incompatible-pairing dimA=6 best=4 transparent=True: 78 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=5 L=6 E=[3, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: incompatible-pairing dimA=6 best=3 transparent=True: 136 laws; incompatible-pairing dimA=6 best=4 transparent=True: 78 laws; incompatible-pairing dimA=6 best=5 transparent=True: 2 laws
+  ring q=5 L=6 E=[4, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 6) | arm B: sufficient dimA=6 best=6 transparent=True: 216 laws
+  ring q=3 L=8 E=[1] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=3 L=8 E=[2] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=3 L=8 E=[3] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=3 L=8 E=[4] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=3 L=8 E=[5] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=3 L=8 E=[6] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=3 L=8 E=[7] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=3 L=8 E=[1, 2] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[1, 3] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[1, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[1, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[1, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[1, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[2, 3] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[2, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[2, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[2, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[2, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[3, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[3, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[3, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[3, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[4, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[4, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[4, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[5, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[5, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=3 L=8 E=[6, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[1] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=5 L=8 E=[2] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=5 L=8 E=[3] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=5 L=8 E=[4] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=5 L=8 E=[5] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=5 L=8 E=[6] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=5 L=8 E=[7] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 12) | arm B: not in this script
+  ring q=5 L=8 E=[1, 2] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[1, 3] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[1, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[1, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[1, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[1, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[2, 3] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[2, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[2, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[2, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[2, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[3, 4] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[3, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[3, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[3, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[4, 5] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[4, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[4, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[5, 6] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[5, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+  ring q=5 L=8 E=[6, 7] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 10) | arm B: not in this script
+== D1 torus q=3 d=2 L=5, five hidden-region positions; arm B on the 4 uniform-line laws and 8 fixed pseudo-random laws (not exhaustive)
+  torus E=[[0, 1]] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 46) | arm B (12 laws): sufficient dimA=4 best=4 transparent=True: 12 laws
+  torus E=[[2, 2]] | arm A: sufficient (dimA=4, best=4, transparent=True, holder slots 46) | arm B (12 laws): sufficient dimA=4 best=4 transparent=True: 12 laws
+  torus E=[[0, 1], [1, 0]] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 44) | arm B (12 laws): sufficient dimA=6 best=6 transparent=True: 12 laws
+  torus E=[[0, 1], [0, 4]] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 44) | arm B (12 laws): sufficient dimA=6 best=6 transparent=True: 12 laws
+  torus E=[[2, 2], [3, 1]] | arm A: sufficient (dimA=6, best=6, transparent=True, holder slots 44) | arm B (12 laws): sufficient dimA=6 best=6 transparent=True: 12 laws
+wrote dist1_main.json

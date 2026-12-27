@@ -1,0 +1,4 @@
+'LA6.link_count_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LA6.metric_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LA6.isotropic_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0, 6.39 CPU s; LEAN lean used 130.87 of 150]

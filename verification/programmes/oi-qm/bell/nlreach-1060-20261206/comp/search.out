@@ -1,0 +1,2 @@
+edge A-B: 4096 laws, 3048 admitted; max |S| admitted = 2 (witness {'F': (0, 0), 't': 1, 'k': 1, 'W': (), 'P': (), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 16}); unfiltered max = 4
+path A-C-B: 2959360 laws, 2640832 admitted; max |S| admitted = 2 (witness {'F': (0, 0, 0), 't': 1, 'k': 1, 'W': (), 'P': (), 'tp': 0, 'vals': [0], 'kick': ((0, 0), (0, 0)), 'N': 64}); unfiltered max = 4

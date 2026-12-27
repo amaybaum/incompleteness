@@ -1,0 +1,13 @@
+K-reach pos (fitted 4-cycle): dimQ=3 rank_mod=[3, 3] dimM=3 rays=4 label=mixing embed=simplex-embeddable
+  exponent C p=2: no (L-eff: effect (0, 0) vanishes on rays [1, 2])
+  exponent C p=4: no (L-d3)
+  exponent R p=2: no (L-eff: effect (0, 0) vanishes on rays [1, 2])
+  exponent R p=3: no (L-ind: rays [0, 1, 2, 3] dependent)
+  exponent R p=4: no (L-d3)
+  exponent sets: R=[] C=[] head=non-Born rule
+  expected (plan): mixing, simplex-embeddable, exponent set {2} over R, K-generic generic, head represents
+  label part: green; exponent part: FAILED; K-exact ranks: green
+K-reach pos (fitted 4-cycle): FAILED
+K-reach pos (native R3, C4, beta=id, cylinder on all sites): dimQ=2 rank_mod=[2, 2] label=monomial G1cond=True -> green
+controls green: False
+hard stop: a K-reach positive control failed; K-red, K-hand, K-generic, K-G, the remaining K-reach records and the R3 instances were not run; no verdict line

@@ -1,0 +1,168 @@
+OIAccess.lean:271:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+OIAccess.lean:335:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OIAccess.lean:380:0: warning: automatically included section variable(s) unused in theorem `OIAccess.alt_antisymm`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:455:8: warning: automatically included section variable(s) unused in theorem `OIAccess.prodForm_apply`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:509:0: warning: automatically included section variable(s) unused in theorem `OIAccess.cellForm_apply`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:512:8: warning: automatically included section variable(s) unused in theorem `OIAccess.cellForm_alt`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:515:0: warning: automatically included section variable(s) unused in theorem `OIAccess.cellForm_perfect`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:531:0: warning: automatically included section variable(s) unused in theorem `OIAccess.regForm_apply`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:536:0: warning: automatically included section variable(s) unused in theorem `OIAccess.sum_single_left`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:539:53: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OIAccess.lean:542:0: warning: automatically included section variable(s) unused in theorem `OIAccess.sum_single_right`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:545:53: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OIAccess.lean:575:0: warning: automatically included section variable(s) unused in theorem `OIAccess.gate_apply`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:589:13: warning: This simp argument is unused:
+  neg_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [anti u.2 (a _), add_mul, mul_add, sub_eq_add_neg, neg_add, Finset.sum_add_distrib, mul_neg,
+    Finset.sum_neg_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OIAccess.lean:613:35: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OIAccess.lean:625:0: warning: automatically included section variable(s) unused in theorem `OIAccess.cellIn_apply`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:638:0: warning: automatically included section variable(s) unused in theorem `OIAccess.fibre_of_dec`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:669:12: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OIAccess.lean:748:0: warning: automatically included section variable(s) unused in theorem `OIAccess.A2_armA_broadcast`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OIAccess.lean:770:0: warning: automatically included section variable(s) unused in theorem `OIAccess.A2_swap_joint`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+K-IMPORT-STATIC OIAccess.A0_refines_of_access deps=74 hits=0
+K-IMPORT-STATIC OIAccess.A0_access_of_refines deps=159 hits=0
+K-IMPORT-STATIC OIAccess.A1_joint_iff deps=5776 hits=0
+K-IMPORT-STATIC OIAccess.A1_extend deps=8668 hits=0
+K-IMPORT-STATIC OIAccess.A1_no_excl deps=8674 hits=0
+K-IMPORT-STATIC OIAccess.A3_mp deps=69 hits=0
+K-IMPORT-STATIC OIAccess.A3_mpr deps=165 hits=0
+K-IMPORT-STATIC OIAccess.no_broadcast deps=5444 hits=0
+K-IMPORT-STATIC OIAccess.A2_fwd deps=5542 hits=0
+K-IMPORT-STATIC OIAccess.A2_excl_mpr deps=7095 hits=0
+K-IMPORT-STATIC OIAccess.A2_excl_mp deps=3822 hits=0
+K-IMPORT-STATIC OIAccess.A2_family_mp deps=7077 hits=0
+K-IMPORT-STATIC OIAccess.A2_family_mpr deps=3786 hits=0
+K-IMPORT-STATIC OIAccess.A1_sharp_nonproduct deps=3682 hits=0
+K-IMPORT-STATIC OIAccess.A1_sharp_capacity deps=5789 hits=0
+K-IMPORT-STATIC OIAccess.A1_sharp_all_ready deps=6325 hits=0
+K-IMPORT-STATIC OIAccess.A2_sharp_zero_divisor deps=7134 hits=0
+K-IMPORT-STATIC OIAccess.A2_armA_broadcast deps=2472 hits=0
+K-IMPORT-STATIC OIAccess.A2_swap_joint deps=2168 hits=0
+K-IMPORT-STATIC-COUNTERCONTROL Complex.I_mul_I hits=17
+'OIAccess.A0_refines_of_access' depends on axioms: [Quot.sound]
+'OIAccess.A0_access_of_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A3_mp' depends on axioms: [Quot.sound]
+'OIAccess.A3_mpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.cont_only_rest' depends on axioms: [Quot.sound]
+'OIAccess.read_variant' depends on axioms: [propext, Quot.sound]
+'OIAccess.A1_joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.copy_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A1_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A1_no_excl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A1_sharp_nonproduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A1_sharp_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A1_sharp_all_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.baer_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.no_broadcast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A2_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.gate_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A2_family_mpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A2_family_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A2_excl_mpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A2_excl_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A2_sharp_zero_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIAccess.A2_armA_broadcast' depends on axioms: [propext, Quot.sound]
+'OIAccess.A2_swap_joint' depends on axioms: [propext, Quot.sound]

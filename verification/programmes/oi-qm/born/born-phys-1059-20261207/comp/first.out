@@ -1,0 +1,50 @@
+# BORN-PHYS C-P6 and controls (first). Exact arithmetic over Z/q and Q(zeta_q).
+
+# K-mono
+  permutation model: monomial (9 joint eigenspaces, each mapped into one)
+  Fourier-block model: nonmonomial (readouts at times 0 and 2 do not commute on K)
+  column-stochastic record action: nonmonomial-stochastic 
+  permutation record action: monomial 
+  K-mono green: True
+# K-hand (iii)
+  fine-graining embedding, p consistent per r: {1: [1], 2: [2], 3: [3], 4: [4]}
+  B-b1 under (ii), p consistent per r: {1: [1], 2: [2], 3: [3], 4: [4]}
+  B-b1 under (i), p consistent per r: {1: [2], 2: [2], 3: [2], 4: [2]}
+  fine-graining embedding: represents; B-b1: kinematic-2; K-hand (iii) green: True
+
+## C5, q=3: n=5 sites, period P=15
+  t with ell^K_t != 0: [2, 4, 5, 9, 10, 12]
+  per time (t, dim ell_t, dim ell^01_t, dim ell^K_t, dim C_t(cap_i N_i^01)) at those t: [(2, 1, 1, 1, 0), (4, 1, 1, 1, 0), (5, 1, 1, 1, 0), (9, 1, 1, 1, 0), (10, 1, 1, 1, 0), (12, 1, 1, 1, 0)]
+  dim cap_i N_i^01 = 0
+  native Weil class: dim of M-invariant alternating forms = 9; admissible (vanishing on each single-site preparation's fixed coordinates and on the time-0 readouts) = 0
+    -> Omega = 0: every Weyl operator commutes, every readout is diagonal on K; record: monomial (L4); record action a permutation of V (non-negative)
+  native classical permutation rule: record monomial (M invertible: x -> M x permutes V)
+    t=2: C_t(cap_i N_i^01) = 0; NS does not apply; open
+    t=4: C_t(cap_i N_i^01) = 0; NS does not apply; open
+    t=5: C_t(cap_i N_i^01) = 0; NS does not apply; open
+    t=9: C_t(cap_i N_i^01) = 0; NS does not apply; open
+    t=10: C_t(cap_i N_i^01) = 0; NS does not apply; open
+    t=12: C_t(cap_i N_i^01) = 0; NS does not apply; open
+  instance label: open; fitted times []; open times [2, 4, 5, 9, 10, 12]
+
+## K1,3, q=3: n=4 sites, period P=12
+  t with ell^K_t != 0: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11]
+  per time (t, dim ell_t, dim ell^01_t, dim ell^K_t, dim C_t(cap_i N_i^01)) at those t: [(1, 1, 1, 1, 1), (2, 1, 2, 2, 1), (3, 1, 1, 1, 1), (4, 1, 2, 2, 1), (5, 0, 1, 1, 1), (7, 1, 1, 1, 1), (8, 1, 2, 2, 1), (9, 1, 1, 1, 1), (10, 1, 2, 2, 1), (11, 0, 1, 1, 1)]
+  dim cap_i N_i^01 = 1
+  native Weil class: dim of M-invariant alternating forms = 6; admissible (vanishing on each single-site preparation's fixed coordinates and on the time-0 readouts) = 0
+    -> Omega = 0: every Weyl operator commutes, every readout is diagonal on K; record: monomial (L4); record action a permutation of V (non-negative)
+  native classical permutation rule: record monomial (M invertible: x -> M x permutes V)
+    t=1: in the window T = {0, 1}; diagonal by the decomposition hypothesis
+    t=2: fitted NS clock model, w=[1, 0, 0, 0, 0, 0, 0, 0]; w in every N_i^01: True; C_s w in Im_i^(s) for s=0,1: {0: True, 1: True}; line Gram q I: True; [Q_1, Q_2] != 0 on |0, sector 0>: True; <0|Q_2(C_2 0)|0> = 1/3; enumeration of single-site fibres at s=0,1 fails on 0; record: nonmonomial, no record basis (not non-negative); DQ (i)+HM exact: True
+    t=3: fitted NS clock model, w=[1, 0, 0, 0, 0, 0, 0, 0]; w in every N_i^01: True; C_s w in Im_i^(s) for s=0,1: {0: True, 1: True}; line Gram q I: True; [Q_1, Q_3] != 0 on |0, sector 0>: True; <0|Q_3(C_3 0)|0> = 1/3; enumeration of single-site fibres at s=0,1 fails on 0; record: nonmonomial, no record basis (not non-negative); DQ (i)+HM exact: True
+    t=4: fitted NS clock model, w=[1, 0, 0, 0, 0, 0, 0, 0]; w in every N_i^01: True; C_s w in Im_i^(s) for s=0,1: {0: True, 1: True}; line Gram q I: True; [Q_1, Q_4] != 0 on |0, sector 0>: True; <0|Q_4(C_4 0)|0> = 1/3; enumeration of single-site fibres at s=0,1 fails on 0; record: nonmonomial, no record basis (not non-negative); DQ (i)+HM exact: True
+    t=5: fitted NS clock model, w=[1, 0, 0, 0, 0, 0, 0, 0]; w in every N_i^01: True; C_s w in Im_i^(s) for s=0,1: {0: True, 1: True}; line Gram q I: True; [Q_1, Q_5] != 0 on |0, sector 0>: True; <0|Q_5(C_5 0)|0> = 1/3; enumeration of single-site fibres at s=0,1 fails on 0; record: nonmonomial, no record basis (not non-negative); DQ (i)+HM exact: True
+    t=7: fitted NS clock model, w=[1, 0, 0, 0, 0, 0, 0, 0]; w in every N_i^01: True; C_s w in Im_i^(s) for s=0,1: {0: True, 1: True}; line Gram q I: True; [Q_1, Q_7] != 0 on |0, sector 0>: True; <0|Q_7(C_7 0)|0> = 1/3; enumeration of single-site fibres at s=0,1 fails on 0; record: nonmonomial, no record basis (not non-negative); DQ (i)+HM exact: True
+    t=8: fitted NS clock model, w=[1, 0, 0, 0, 0, 0, 0, 0]; w in every N_i^01: True; C_s w in Im_i^(s) for s=0,1: {0: True, 1: True}; line Gram q I: True; [Q_1, Q_8] != 0 on |0, sector 0>: True; <0|Q_8(C_8 0)|0> = 1/3; enumeration of single-site fibres at s=0,1 fails on 0; record: nonmonomial, no record basis (not non-negative); DQ (i)+HM exact: True
+    t=9: fitted NS clock model, w=[1, 0, 0, 0, 0, 0, 0, 0]; w in every N_i^01: True; C_s w in Im_i^(s) for s=0,1: {0: True, 1: True}; line Gram q I: True; [Q_1, Q_9] != 0 on |0, sector 0>: True; <0|Q_9(C_9 0)|0> = 1/3; enumeration of single-site fibres at s=0,1 fails on 0; record: nonmonomial, no record basis (not non-negative); DQ (i)+HM exact: True
+    t=10: fitted NS clock model, w=[1, 0, 0, 0, 0, 0, 0, 0]; w in every N_i^01: True; C_s w in Im_i^(s) for s=0,1: {0: True, 1: True}; line Gram q I: True; [Q_1, Q_10] != 0 on |0, sector 0>: True; <0|Q_10(C_10 0)|0> = 1/3; enumeration of single-site fibres at s=0,1 fails on 0; record: nonmonomial, no record basis (not non-negative); DQ (i)+HM exact: True
+    t=11: fitted NS clock model, w=[1, 0, 0, 0, 0, 0, 0, 0]; w in every N_i^01: True; C_s w in Im_i^(s) for s=0,1: {0: True, 1: True}; line Gram q I: True; [Q_1, Q_11] != 0 on |0, sector 0>: True; <0|Q_11(C_11 0)|0> = 1/3; enumeration of single-site fibres at s=0,1 fails on 0; record: nonmonomial, no record basis (not non-negative); DQ (i)+HM exact: True
+  instance label: nonmonomial-fitted; fitted times [2, 3, 4, 5, 7, 8, 9, 10, 11]; open times []
+
+# controls green: True
+# instance labels: {'C5 q=3': 'open', 'K1,3 q=3': 'nonmonomial-fitted'}

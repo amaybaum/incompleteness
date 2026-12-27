@@ -1,0 +1,1387 @@
+{
+ "schema": "bs-nl-c1/1",
+ "plan_blob": "5e9f0723edf98c37f086bec6bcb811d9f7fd0cc4",
+ "mode": "controls",
+ "script_sha256": "57550565c9e25c6610692c9400f25f2d5b6234c79d5b243bd3232003c0f39444",
+ "records": [
+  {
+   "instance": {
+    "d": 1,
+    "L": 5,
+    "q": 3,
+    "states": 59049
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 3,
+    "3": 2,
+    "5": 3936,
+    "15": 2624
+   },
+   "cycles": 6565,
+   "longest_length": 15,
+   "longest_count": 2624,
+   "largest_cycle_fraction": "5/19683",
+   "longest_invariance": {
+    "translations": {
+     "0": 64
+    },
+    "all_translations": 64,
+    "R": 0
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "LIN (alpha = 1)",
+   "role": "control K-LIN-C1",
+   "energy_conserved_mod_q": true,
+   "shell_E1_states": 19440,
+   "shell_E1_cycles": 2160,
+   "expected": {
+    "shell_E1_states": 19440,
+    "shell_E1_cycles": 2160
+   },
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.17,
+   "peak_rss_kib": 40884
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 5,
+    "q": 2,
+    "states": 1024
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "5": 102,
+    "10": 51
+   },
+   "cycles": 156,
+   "longest_length": 10,
+   "longest_count": 51,
+   "largest_cycle_fraction": "5/512",
+   "longest_invariance": {
+    "translations": {
+     "0": 6
+    },
+    "all_translations": 6,
+    "R": 15
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "X-NL",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "5": 102,
+    "10": 51
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.122,
+   "peak_rss_kib": 33940,
+   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 5,
+    "q": 2,
+    "states": 1024
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "5": 102,
+    "10": 51
+   },
+   "cycles": 156,
+   "longest_length": 10,
+   "longest_count": 51,
+   "largest_cycle_fraction": "5/512",
+   "longest_invariance": {
+    "translations": {
+     "0": 6
+    },
+    "all_translations": 6,
+    "R": 15
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S3",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "5": 102,
+    "10": 51
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.116,
+   "peak_rss_kib": 33804,
+   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 6,
+    "q": 2,
+    "states": 4096
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "cycles": 700,
+   "longest_length": 6,
+   "longest_count": 670,
+   "largest_cycle_fraction": "3/2048",
+   "longest_invariance": {
+    "translations": {
+     "0": 20
+    },
+    "all_translations": 20,
+    "R": 138
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "X-NL",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.116,
+   "peak_rss_kib": 34320,
+   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 6,
+    "q": 2,
+    "states": 4096
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "cycles": 700,
+   "longest_length": 6,
+   "longest_count": 670,
+   "largest_cycle_fraction": "3/2048",
+   "longest_invariance": {
+    "translations": {
+     "0": 20
+    },
+    "all_translations": 20,
+    "R": 138
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S3",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.113,
+   "peak_rss_kib": 34344,
+   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 7,
+    "q": 2,
+    "states": 16384
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "cycles": 1758,
+   "longest_length": 14,
+   "longest_count": 585,
+   "largest_cycle_fraction": "7/8192",
+   "longest_invariance": {
+    "translations": {
+     "0": 18
+    },
+    "all_translations": 18,
+    "R": 63
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "X-NL",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.125,
+   "peak_rss_kib": 35776,
+   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 7,
+    "q": 2,
+    "states": 16384
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "cycles": 1758,
+   "longest_length": 14,
+   "longest_count": 585,
+   "largest_cycle_fraction": "7/8192",
+   "longest_invariance": {
+    "translations": {
+     "0": 18
+    },
+    "all_translations": 18,
+    "R": 63
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S3",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.126,
+   "peak_rss_kib": 35876,
+   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 8,
+    "q": 2,
+    "states": 65536
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "4": 60,
+    "8": 8160
+   },
+   "cycles": 8230,
+   "longest_length": 8,
+   "longest_count": 8160,
+   "largest_cycle_fraction": "1/8192",
+   "longest_invariance": {
+    "translations": {
+     "0": 72
+    },
+    "all_translations": 72,
+    "R": 600
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "X-NL",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "4": 60,
+    "8": 8160
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.175,
+   "peak_rss_kib": 43288,
+   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 8,
+    "q": 2,
+    "states": 65536
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "4": 60,
+    "8": 8160
+   },
+   "cycles": 8230,
+   "longest_length": 8,
+   "longest_count": 8160,
+   "largest_cycle_fraction": "1/8192",
+   "longest_invariance": {
+    "translations": {
+     "0": 72
+    },
+    "all_translations": 72,
+    "R": 600
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S3",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "4": 60,
+    "8": 8160
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.173,
+   "peak_rss_kib": 43108,
+   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
+  },
+  {
+   "instance": {
+    "d": 2,
+    "L": 3,
+    "q": 2,
+    "states": 262144
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 32,
+    "2": 496,
+    "3": 2720,
+    "6": 42160
+   },
+   "cycles": 45408,
+   "longest_length": 6,
+   "longest_count": 42160,
+   "largest_cycle_fraction": "3/131072",
+   "longest_invariance": {
+    "translations": {
+     "0": 7,
+     "1": 7
+    },
+    "all_translations": 4,
+    "R": 7440
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "X-NL",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 32,
+    "2": 496,
+    "3": 2720,
+    "6": 42160
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.564,
+   "peak_rss_kib": 72192,
+   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
+  },
+  {
+   "instance": {
+    "d": 2,
+    "L": 3,
+    "q": 2,
+    "states": 262144
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 32,
+    "2": 496,
+    "3": 2720,
+    "6": 42160
+   },
+   "cycles": 45408,
+   "longest_length": 6,
+   "longest_count": 42160,
+   "largest_cycle_fraction": "3/131072",
+   "longest_invariance": {
+    "translations": {
+     "0": 7,
+     "1": 7
+    },
+    "all_translations": 4,
+    "R": 7440
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S3",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 32,
+    "2": 496,
+    "3": 2720,
+    "6": 42160
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.651,
+   "peak_rss_kib": 71712,
+   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
+  },
+  {
+   "instance": {
+    "d": 3,
+    "L": 2,
+    "q": 2,
+    "states": 65536
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 256,
+    "2": 32640
+   },
+   "cycles": 32896,
+   "longest_length": 2,
+   "longest_count": 32640,
+   "largest_cycle_fraction": "1/32768",
+   "longest_invariance": {
+    "translations": {
+     "0": 240,
+     "1": 240,
+     "2": 240
+    },
+    "all_translations": 8,
+    "R": 32640
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "X-NL",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 256,
+    "2": 32640
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.244,
+   "peak_rss_kib": 44664,
+   "degenerate_form": "X-NL at n = 1 is the exclusive-or of bits"
+  },
+  {
+   "instance": {
+    "d": 3,
+    "L": 2,
+    "q": 2,
+    "states": 65536
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 256,
+    "2": 32640
+   },
+   "cycles": 32896,
+   "longest_length": 2,
+   "longest_count": 32640,
+   "largest_cycle_fraction": "1/32768",
+   "longest_invariance": {
+    "translations": {
+     "0": 240,
+     "1": 240,
+     "2": 240
+    },
+    "all_translations": 8,
+    "R": 32640
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S3",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 256,
+    "2": 32640
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "phi_squared_is_identity": true,
+   "pass": true,
+   "cpu_seconds": 0.203,
+   "peak_rss_kib": 44544,
+   "degenerate_form": "S3 at q = 2: count of ones mod 2 is the neighbour sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 5,
+    "q": 2,
+    "states": 1024
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "5": 102,
+    "10": 51
+   },
+   "cycles": 156,
+   "longest_length": 10,
+   "longest_count": 51,
+   "largest_cycle_fraction": "5/512",
+   "longest_invariance": {
+    "translations": {
+     "0": 6
+    },
+    "all_translations": 6,
+    "R": 15
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S2",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "5": 102,
+    "10": 51
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.122,
+   "peak_rss_kib": 33800,
+   "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 5,
+    "q": 2,
+    "states": 1024
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 1,
+    "3": 1,
+    "5": 6,
+    "7": 5,
+    "9": 20,
+    "11": 20,
+    "13": 5,
+    "15": 8,
+    "20": 2,
+    "25": 2,
+    "40": 2,
+    "50": 4
+   },
+   "cycles": 76,
+   "longest_length": 50,
+   "longest_count": 4,
+   "largest_cycle_fraction": "25/512",
+   "longest_invariance": {
+    "translations": {
+     "0": 4
+    },
+    "all_translations": 4,
+    "R": 0
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "R_q",
+   "role": "control K-DEG",
+   "reference": "S1",
+   "reference_cycle_lengths": {
+    "1": 1,
+    "3": 1,
+    "5": 6,
+    "7": 5,
+    "9": 20,
+    "11": 20,
+    "13": 5,
+    "15": 8,
+    "20": 2,
+    "25": 2,
+    "40": 2,
+    "50": 4
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.107,
+   "peak_rss_kib": 33708,
+   "degenerate_form": "R_q at d = 1, q = 2 is OR, the duplicate of S1"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 6,
+    "q": 2,
+    "states": 4096
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "cycles": 700,
+   "longest_length": 6,
+   "longest_count": 670,
+   "largest_cycle_fraction": "3/2048",
+   "longest_invariance": {
+    "translations": {
+     "0": 20
+    },
+    "all_translations": 20,
+    "R": 138
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S2",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "3": 20,
+    "6": 670
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.109,
+   "peak_rss_kib": 34216,
+   "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 6,
+    "q": 2,
+    "states": 4096
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 1,
+    "3": 3,
+    "5": 3,
+    "6": 15,
+    "7": 3,
+    "9": 2,
+    "10": 24,
+    "14": 33,
+    "18": 37,
+    "30": 9,
+    "42": 9,
+    "70": 9,
+    "90": 6,
+    "126": 6
+   },
+   "cycles": 160,
+   "longest_length": 126,
+   "longest_count": 6,
+   "largest_cycle_fraction": "63/2048",
+   "longest_invariance": {
+    "translations": {
+     "0": 0
+    },
+    "all_translations": 0,
+    "R": 0
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "R_q",
+   "role": "control K-DEG",
+   "reference": "S1",
+   "reference_cycle_lengths": {
+    "1": 1,
+    "3": 3,
+    "5": 3,
+    "6": 15,
+    "7": 3,
+    "9": 2,
+    "10": 24,
+    "14": 33,
+    "18": 37,
+    "30": 9,
+    "42": 9,
+    "70": 9,
+    "90": 6,
+    "126": 6
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.112,
+   "peak_rss_kib": 34140,
+   "degenerate_form": "R_q at d = 1, q = 2 is OR, the duplicate of S1"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 7,
+    "q": 2,
+    "states": 16384
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "cycles": 1758,
+   "longest_length": 14,
+   "longest_count": 585,
+   "largest_cycle_fraction": "7/8192",
+   "longest_invariance": {
+    "translations": {
+     "0": 18
+    },
+    "all_translations": 18,
+    "R": 63
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S2",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 2,
+    "2": 1,
+    "7": 1170,
+    "14": 585
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.124,
+   "peak_rss_kib": 35724,
+   "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 7,
+    "q": 2,
+    "states": 16384
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 1,
+    "3": 1,
+    "7": 10,
+    "9": 7,
+    "11": 63,
+    "13": 175,
+    "14": 2,
+    "15": 175,
+    "17": 63,
+    "19": 7,
+    "21": 34,
+    "28": 8,
+    "35": 2,
+    "42": 6,
+    "49": 14,
+    "56": 2,
+    "70": 4,
+    "77": 4,
+    "84": 18,
+    "91": 8,
+    "98": 28,
+    "112": 16
+   },
+   "cycles": 648,
+   "longest_length": 112,
+   "longest_count": 16,
+   "largest_cycle_fraction": "7/1024",
+   "longest_invariance": {
+    "translations": {
+     "0": 16
+    },
+    "all_translations": 16,
+    "R": 0
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "R_q",
+   "role": "control K-DEG",
+   "reference": "S1",
+   "reference_cycle_lengths": {
+    "1": 1,
+    "3": 1,
+    "7": 10,
+    "9": 7,
+    "11": 63,
+    "13": 175,
+    "14": 2,
+    "15": 175,
+    "17": 63,
+    "19": 7,
+    "21": 34,
+    "28": 8,
+    "35": 2,
+    "42": 6,
+    "49": 14,
+    "56": 2,
+    "70": 4,
+    "77": 4,
+    "84": 18,
+    "91": 8,
+    "98": 28,
+    "112": 16
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.119,
+   "peak_rss_kib": 35656,
+   "degenerate_form": "R_q at d = 1, q = 2 is OR, the duplicate of S1"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 8,
+    "q": 2,
+    "states": 65536
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "4": 60,
+    "8": 8160
+   },
+   "cycles": 8230,
+   "longest_length": 8,
+   "longest_count": 8160,
+   "largest_cycle_fraction": "1/8192",
+   "longest_invariance": {
+    "translations": {
+     "0": 72
+    },
+    "all_translations": 72,
+    "R": 600
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S2",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 4,
+    "2": 6,
+    "4": 60,
+    "8": 8160
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.17,
+   "peak_rss_kib": 43076,
+   "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 8,
+    "q": 2,
+    "states": 65536
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 1,
+    "3": 1,
+    "4": 6,
+    "6": 2,
+    "8": 52,
+    "12": 82,
+    "16": 424,
+    "20": 100,
+    "24": 324,
+    "40": 32,
+    "48": 200,
+    "56": 98,
+    "60": 36,
+    "80": 64,
+    "112": 64,
+    "120": 32,
+    "168": 50,
+    "280": 16
+   },
+   "cycles": 1584,
+   "longest_length": 280,
+   "longest_count": 16,
+   "largest_cycle_fraction": "35/8192",
+   "longest_invariance": {
+    "translations": {
+     "0": 0
+    },
+    "all_translations": 0,
+    "R": 0
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "R_q",
+   "role": "control K-DEG",
+   "reference": "S1",
+   "reference_cycle_lengths": {
+    "1": 1,
+    "3": 1,
+    "4": 6,
+    "6": 2,
+    "8": 52,
+    "12": 82,
+    "16": 424,
+    "20": 100,
+    "24": 324,
+    "40": 32,
+    "48": 200,
+    "56": 98,
+    "60": 36,
+    "80": 64,
+    "112": 64,
+    "120": 32,
+    "168": 50,
+    "280": 16
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.174,
+   "peak_rss_kib": 41692,
+   "degenerate_form": "R_q at d = 1, q = 2 is OR, the duplicate of S1"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 5,
+    "q": 4,
+    "states": 1048576
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 4,
+    "2": 2,
+    "4": 2,
+    "5": 52428,
+    "10": 26214,
+    "20": 26214
+   },
+   "cycles": 104864,
+   "longest_length": 20,
+   "longest_count": 26214,
+   "largest_cycle_fraction": "5/262144",
+   "longest_invariance": {
+    "translations": {
+     "0": 204
+    },
+    "all_translations": 204,
+    "R": 0
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S2",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 4,
+    "2": 2,
+    "4": 2,
+    "5": 52428,
+    "10": 26214,
+    "20": 26214
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 2.394,
+   "peak_rss_kib": 152136,
+   "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
+  },
+  {
+   "instance": {
+    "d": 1,
+    "L": 6,
+    "q": 4,
+    "states": 16777216
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 8,
+    "2": 28,
+    "3": 680,
+    "4": 48,
+    "6": 698700,
+    "12": 1048560
+   },
+   "cycles": 1748024,
+   "longest_length": 12,
+   "longest_count": 1048560,
+   "largest_cycle_fraction": "3/4194304",
+   "longest_invariance": {
+    "translations": {
+     "0": 40
+    },
+    "all_translations": 40,
+    "R": 1020
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S2",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 8,
+    "2": 28,
+    "3": 680,
+    "4": 48,
+    "6": 698700,
+    "12": 1048560
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 72.818,
+   "peak_rss_kib": 1721348,
+   "degenerate_form": "S2 at d = 1: max + min of two values is their sum"
+  },
+  {
+   "instance": {
+    "d": 3,
+    "L": 2,
+    "q": 2,
+    "states": 65536
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 256,
+    "2": 32640
+   },
+   "cycles": 32896,
+   "longest_length": 2,
+   "longest_count": 32640,
+   "largest_cycle_fraction": "1/32768",
+   "longest_invariance": {
+    "translations": {
+     "0": 240,
+     "1": 240,
+     "2": 240
+    },
+    "all_translations": 8,
+    "R": 32640
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "LIN (alpha = 1)",
+   "role": "control K-DEG",
+   "reference": "LIN (alpha = 1)",
+   "reference_cycle_lengths": {
+    "1": 256,
+    "2": 32640
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "phi_squared_is_identity": true,
+   "pass": true,
+   "cpu_seconds": 0.223,
+   "peak_rss_kib": 44592,
+   "degenerate_form": "d = 3, L = 2, q = 2: F = 2(a + b + c) = 0, phi^2 = id"
+  },
+  {
+   "instance": {
+    "d": 3,
+    "L": 2,
+    "q": 2,
+    "states": 65536
+   },
+   "bijective": true,
+   "cycle_lengths": {
+    "1": 1,
+    "3": 85,
+    "6": 10880
+   },
+   "cycles": 10966,
+   "longest_length": 6,
+   "longest_count": 10880,
+   "largest_cycle_fraction": "3/32768",
+   "longest_invariance": {
+    "translations": {
+     "0": 80,
+     "1": 80,
+     "2": 80
+    },
+    "all_translations": 8,
+    "R": 240
+   },
+   "q4b_instance_label": "NON-UNIQUE",
+   "marginal_summary": null,
+   "q4c_label": null,
+   "q4c_note": "Q4c is not part of a control record",
+   "member": "S4",
+   "role": "control K-DEG",
+   "reference": "LIN-ONCE",
+   "reference_cycle_lengths": {
+    "1": 1,
+    "3": 85,
+    "6": 10880
+   },
+   "map_equal_on_every_state": true,
+   "outputs_equal": true,
+   "traversal_crosscheck": true,
+   "pass": true,
+   "cpu_seconds": 0.203,
+   "peak_rss_kib": 42108,
+   "degenerate_form": "d = 3, L = 2, q = 2: e2 of {a,a,b,b,c,c} = a + b + c, the once-read neighbour sum"
+  }
+ ],
+ "controls": {
+  "K-LIN-C1": {
+   "pass": true
+  },
+  "K-DEG X-NL d=1 L=5 q=2": {
+   "pass": true
+  },
+  "K-DEG S3 d=1 L=5 q=2": {
+   "pass": true
+  },
+  "K-DEG X-NL d=1 L=6 q=2": {
+   "pass": true
+  },
+  "K-DEG S3 d=1 L=6 q=2": {
+   "pass": true
+  },
+  "K-DEG X-NL d=1 L=7 q=2": {
+   "pass": true
+  },
+  "K-DEG S3 d=1 L=7 q=2": {
+   "pass": true
+  },
+  "K-DEG X-NL d=1 L=8 q=2": {
+   "pass": true
+  },
+  "K-DEG S3 d=1 L=8 q=2": {
+   "pass": true
+  },
+  "K-DEG X-NL d=2 L=3 q=2": {
+   "pass": true
+  },
+  "K-DEG S3 d=2 L=3 q=2": {
+   "pass": true
+  },
+  "K-DEG X-NL d=3 L=2 q=2": {
+   "pass": true
+  },
+  "K-DEG S3 d=3 L=2 q=2": {
+   "pass": true
+  },
+  "K-DEG S2 d=1 L=5 q=2": {
+   "pass": true
+  },
+  "K-DEG R_q d=1 L=5 q=2": {
+   "pass": true
+  },
+  "K-DEG S2 d=1 L=6 q=2": {
+   "pass": true
+  },
+  "K-DEG R_q d=1 L=6 q=2": {
+   "pass": true
+  },
+  "K-DEG S2 d=1 L=7 q=2": {
+   "pass": true
+  },
+  "K-DEG R_q d=1 L=7 q=2": {
+   "pass": true
+  },
+  "K-DEG S2 d=1 L=8 q=2": {
+   "pass": true
+  },
+  "K-DEG R_q d=1 L=8 q=2": {
+   "pass": true
+  },
+  "K-DEG S2 d=1 L=5 q=4": {
+   "pass": true
+  },
+  "K-DEG S2 d=1 L=6 q=4": {
+   "pass": true
+  },
+  "K-DEG LIN d=3 L=2 q=2": {
+   "pass": true
+  },
+  "K-DEG S4 d=3 L=2 q=2": {
+   "pass": true
+  }
+ },
+ "open_points": [
+  {
+   "id": "OP-1 Q4c marginals",
+   "plan_text": [
+    "- *Q4c (computation C1, only if approved).* Per instance: the Q4b label, the fraction of phase space in the largest cycle, and TYPICAL or NOT-TYPICAL.",
+    "- TYPICAL: cycles whose one-site and adjacent-pair empirical marginals lie within total variation 0.05 of uniform hold at least 0.99 of phase space."
+   ],
+   "readings": [
+    "site variable: the (current, previous) pair in (Z/q)^2 (section 2, S-tor) or the current value in Z/q",
+    "per cycle: the marginal at every site and every adjacent pair (each within 0.05), or the marginal averaged over sites and over adjacent pairs",
+    "adjacent pairs at d >= 2: along every axis, or along one axis"
+   ]
+  },
+  {
+   "id": "OP-2 d = 2 analogs, R_q",
+   "plan_text": [
+    "All the rules are test objects, not premises (\u00a7A.50 item 6). The definitions are those on `main`. The d = 1 analogs, which only the computations of \u00a79 use, are fixed here.",
+    "| `R_q` | `\u230a(\u03a3_{j\u223ci}\u27e6x_j\u27e7 + 1)/3\u230b`; d = 1: `\u230a(\u03a3 + 1)/2\u230b` | SM:294 | member, flag MS3 | way out (i) of SM:294, motivated by the target; credited only with the flag |",
+    "- The d = 1 analogs replace the six neighbours by two and keep each formula; S3's count lies in `{0, 1, 2}`.",
+    "- d = 2, L = 3, `q = 2`: 2\u00b9\u2078 states."
+   ],
+   "readings": [
+    "the plan fixes the d = 3 and d = 1 forms only; for members written over the neighbours the four-neighbour reading at d = 2 is literal, but R_q's divisor at d = 2 is not fixed (3 as at d = 3, 2 as at d = 1, or no R_q cell at d = 2)"
+   ]
+  }
+ ],
+ "resolution": {
+  "record": "#1059 comment 7445531577, owner amaybaum, 2026-12-05",
+  "quote": [
+   "- OP-1: adopt the strict full-carrier-pair reading at every site and adjacent pair along every axis. Report the current-value-only reading as a secondary, non-governing result.",
+   "- OP-2: select option (a), omitting the undefined two-dimensional R_q case."
+  ],
+  "governing_rule": "a cycle counts toward TYPICAL iff (i) at every site its empirical marginal of the carrier pair in (Z/q)^2 and (ii) at every adjacent pair of sites along every axis its empirical marginal of the joint carrier pairs in (Z/q)^4 are each within TV 0.05 of uniform (TV <= 1/20, exact); TYPICAL iff such cycles cover at least 99/100 of phase space; marginals over the cycle's states, each weighted equally",
+  "secondary_rule": "the same rule with current values: Z/q at one site, (Z/q)^2 at an adjacent pair"
+ },
+ "resources": {
+  "cpu_seconds_total": 530.076,
+  "cpu_budget_seconds": 7200,
+  "rlimit_as_bytes": 4294967296,
+  "peak_rss_kib_max": 1721348
+ },
+ "summary": {
+  "K-LIN-C1": "PASS",
+  "K-DEG": "PASS",
+  "K-DEG_instances": 24,
+  "verdict_rule": "K-LIN-C1 and K-DEG are in the VOID set (BS-PLAN section 8): if either fails, every computed cell is void",
+  "verdict": "controls green: census cells may be computed"
+ },
+ "status": "complete"
+}

@@ -1,0 +1,59 @@
+# Independent stock and additive readiness
+
+For a full-row-rank affine readiness map on independent free coordinates, the output Shannon deficit is at most the smallest sum of marginal deficits over an invertible pivot set. The probability of an exact ready value is at most the smallest product of pivot maximum atoms. On the fixed four-cycle, readiness has probability $1/3$ from uniform product stock and $1$ from stock with the supplied relation $p_0=c_1+c_3$. Both preparations have the same initial one-coordinate laws. The second focuses $\log_2 3$ bits of joint deficit into one field. Physical measurement sourcing remains **NOT PASSED**. [Accountable Issue #1147 and execution activation](https://github.com/amaybaum/incompleteness/issues/1147#issuecomment-7597754830)
+
+## Execution record
+
+The owner approved the plan with SHA-256 `42a13568b395e9d0a6220a59347bc80a4531dc8e282690db321c9123e4cfea42`, preregistered at `d22ed3f8203650a7b3e55845dd7790147da739f2` on #1887. Activation was at 19:24:53 UTC on 2026-12-10. The author `execute_independent_stock` completed the rank argument and the one frozen four-cycle comparison within the 45-minute paper cap, with zero computational trials. This is the author result for one independent nonauthor review. [Owner decision](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7597691746) · [PR #1887](https://github.com/amaybaum/incompleteness/pull/1887) · [Frozen scope](https://github.com/amaybaum/incompleteness/blob/d22ed3f8203650a7b3e55845dd7790147da739f2/verification/programmes/oi-qm/reconstruction/independent-stock-readiness-1147-20261210/PLAN.md#L11-L15) · [Independent plan verdict](https://github.com/amaybaum/incompleteness/blob/d22ed3f8203650a7b3e55845dd7790147da739f2/verification/programmes/oi-qm/reconstruction/independent-stock-readiness-1147-20261210/PLAN-REVIEW.md#L11-L15)
+
+## Rank bounds on a calibrated input cone
+
+After fixing any declared calibration coordinates, absorb their contribution into an offset $b$ and write the readiness field as $Y=F(X)=b+MX\in\mathbb F_q^r$. The matrix $M$ has row rank $r$ on the $n$ free phase coordinates. Check this rank after calibration even for a projection of an invertible update. The preparation law of $X=(X_1,\ldots,X_n)$ on this slice is a product law $\bigotimes_i\mu_i$, evaluated before any unknown input, setting or selection by readiness. Its law may be nonstationary. Write $U_k$ for the uniform law on $\mathbb F_q^k$. Every output has $q^{n-r}$ preimages under $F$, so the common calibrated reference obeys $F_\#U_n=U_r$. If the rank drops, the reference output is uniform on the proper affine image $b+\operatorname{im}M$. Relative to an uncalibrated uniform cone, fixing $k$ field coordinates itself carries $k\log_2 q$ bits of deficit.
+
+Let $\mathcal B$ be the set of $r$-element column sets $B$ for which $M_B$ is invertible, and let $N$ denote the complement of a given $B$. Use entropies in bits and put $h_i=H(\mu_i)$, $\delta_i=\log_2q-h_i$, and $m_i=\max_{a\in\mathbb F_q}\mu_i(a)$. For every $z$ with positive $X_N$ probability, $Y\mid X_N=z$ has the law of $M_BX_B$ translated by $t(z)=b+M_Nz$. Independence makes the pivot law the same product $\bigotimes_{i\in B}\mu_i$ for each such $z$. Invertibility gives conditional entropy $\sum_{i\in B}h_i$ and conditional maximum atom $\prod_{i\in B}m_i$. Conditioning reduces entropy, and averaging conditional probabilities for a fixed value bounds its unconditional probability. Optimizing gives
+
+$$
+\begin{aligned}
+H(Y)&\ge \max_{B\in\mathcal B}\sum_{i\in B}h_i,\\
+D(P_Y\Vert U_r)&\le \min_{B\in\mathcal B}\sum_{i\in B}\delta_i,\\
+P(Y=y_*)&\le \max_yP(Y=y)\le \min_{B\in\mathcal B}\prod_{i\in B}m_i.
+\end{aligned}
+$$
+
+When only caps $\delta_i\le d_i$ and $m_i\le a_i$ are supplied, the two upper bounds also hold with $d_i$ and $a_i$ in place of the exact quantities. The entropy and atom optimizations may choose different pivots. With common caps $d,a$, the deficit bound is $rd$ and the exact-ready probability bound is $a^r$, regardless of cone size. The uniform-stock baseline is $q^{-r}$, and even one full pivot set of uniform independent marginals forces that output law.
+
+Applying the binary readiness indicator also gives $d_{\mathrm{Ber}}(P(Y=y_*)\Vert q^{-r})\le D(P_Y\Vert U_r)$, where $d_{\mathrm{Ber}}$ is Bernoulli relative entropy. The prior causal budget charges the entire cone deficit $D(P_X\Vert U_n)=\sum_i\delta_i$ for a product law. The pivot result can restrict that budget to $r$ coordinates and separately bounds the maximum atom. The affine rank check supplies the reference transport directly. [PREP-REGRESS readiness ceiling](https://github.com/amaybaum/incompleteness/blob/228fb382515801a855e3271df48aab598eab907b/verification/programmes/oi-qm/reconstruction/prep-regress-1-20261119/RESULT.md#L330-L334) · [PREP-REGRESS local form](https://github.com/amaybaum/incompleteness/blob/228fb382515801a855e3271df48aab598eab907b/verification/programmes/oi-qm/reconstruction/prep-regress-1-20261119/RESULT.md#L375-L384) · [Advisory §3](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7596688569)
+
+### Equality for a fixed map
+
+For each pivot set $B$, let $\nu_B$ be the law of $M_BX_B$ and let $T_B$ be the set of shifts $t(z)$ at positive-probability $z$.
+
+- **Shannon entropy.** The gap $H(Y)-\sum_{i\in B}h_i$ is $I(Y;X_N)$. It vanishes exactly when all translations of $\nu_B$ by shifts in $T_B$ agree. Equivalently, every difference of two supported shifts preserves $\nu_B$ under translation. This is also the equality criterion for the associated deficit bound.
+- **Exact-ready atom.** The mode set of $\nu_B$ is $S_B=M_B\bigl(\prod_{i\in B}\arg\max_a\mu_i(a)\bigr)$. The average at $y_*$ attains $\prod_{i\in B}m_i$ exactly when $y_*\in\bigcap_{t\in T_B}(S_B+t)$, since every term of positive weight must attain the conditional maximum there. The unconditional maximum atom attains the bound exactly when this intersection is nonempty.
+
+For each optimized bound use its own optimizing basis. The displayed condition for one optimizer gives equality, and equality forces the condition for every optimizer of that bound. With nominal caps the optimizing pivot marginals must also attain their respective caps for equality. For the universal attainment control, choose a map that selects $r$ coordinates. Give the pivots independent copies of a marginal $\mu$ and place a mode at each target coordinate by translation. The output has entropy $rH(\mu)$ and exact-ready mass $(\max_a\mu(a))^r$. This attains both optimized bounds at those equal marginal budgets.
+
+## Frozen four-cycle comparison
+
+On $\Omega=\mathbb F_3^4\times\mathbb F_3^4$, use the unweighted cycle adjacency $A$ and $\Phi(p,c)=(c,Ac-p)$, with inverse $(p',c')\mapsto(Ap'-c',p')$. The read is $Y=c_0(1)=c_1+c_3-p_0$. Freeze $R=\{Y=0\}$. There is no fixed calibration coordinate in either arm. The read has rank one on its three-coordinate cone, with any one of $p_0,c_1,c_3$ serving as a pivot. [Pinned wave carrier and read](https://github.com/amaybaum/incompleteness/blob/057c987e0fb96d01a239621e8a9dfe2b84034ad3/verification/programmes/oi-qm/born/current-only-stabilizer-quotient-1059-20261210/RESULT.md#L9-L15)
+
+The product arm $U=U_8$ saturates the optimized bounds with $H(Y)=\log_2 3$ and maximum atom $1/3$. The supplied correlated law $C$ draws the seven coordinates other than $p_0$ independently and uniformly, then sets $p_0=c_1+c_3$. Its initial law is uniform on the size-$3^7$ hyperplane $R$ in input coordinates, so $C=U(\cdot\mid R)$. In particular $p_0$ is uniform, and even every pair in the cone is independent because either summand is uniform independently of the other. Joint independence in the cone fails. Given $c_1,c_3$, the pivot $p_0$ is deterministic. Reparametrizing the hyperplane by seven independent coordinates yields a constant readiness read of rank zero and changes the uniform pushforward reference to a point mass.
+
+| Score | Uniform product $U$ | Supplied correlated stock $C$ |
+| --- | --- | --- |
+| Initial deficit relative to $U_8$ | $0$ | $\log_2 3$ |
+| Output masses at $0,1,2$ | $(1/3,1/3,1/3)$ | $(1,0,0)$ |
+| Ready probability | $1/3$ | $1$ |
+| Failure probability | $2/3$ | $0$ |
+
+The correlated arm’s initial deficit lies entirely in dependence, since all eight one-coordinate deficits vanish. The rule sends its hyperplane bijectively to $c'_0=0$, with all seven other output coordinates jointly uniform. The full phase deficit is conserved under this bijection, and the one-field output deficit is $\log_2 3$. The same value is charged by the Bernoulli bound at success probability $1$ and reference success probability $1/3$. This is exact focusing of supplied deficit. The earlier #1838 control used matched one-site laws with different block variances. Here the matched initial marginals yield different probabilities for one exact readiness event. [PREP-REGRESS conservation](https://github.com/amaybaum/incompleteness/blob/228fb382515801a855e3271df48aab598eab907b/verification/programmes/oi-qm/reconstruction/prep-regress-1-20261119/RESULT.md#L295-L304) · [Reviewed #1838 concentration control](https://github.com/amaybaum/incompleteness/blob/f5b9caa5ebef92d6cdeda8cdbaa8021c031d9741/verification/programmes/oi-qm/reconstruction/repeatable-control-limits-914-20261208/OI-SCALE-1-CONCENTRATION-RESULT.md#L47-L58)
+
+### Conditioning and failure
+
+**Selection on later success.** Conditioning the product arm on the mathematical success $R$ yields $C$. The conditioning costs $-\log_2U(R)=\log_2 3$ bits relative to the original reference and breaks product independence in the cone. Its conditional success probability is $1$ on the selected $1/3$ of original draws, with the other $2/3$ scored as failures above. Conditioning $C$ on $R$ leaves $C$ as supplied. If the reference itself is restricted to $R$, its pushforward is a point mass, so the original uniform-output baseline no longer applies.
+
+**Initial unreadiness.** Use the same field at the initial cut and set $I=\{c_0(0)\ne 0\}$. It has probability $2/3$ in each arm and depends on a coordinate outside the read cone that is independent of the cone in both laws. The product arm conditional on $I$ is still a product, with $c_0(0)$ uniform on $\{1,2\}$. The cone law and rank are unchanged, and the read under the conditioned reference $U(\cdot\mid I)$ is still uniform. The selected product law has $\log_2(3/2)$ bits of deficit relative to $U_8$, all in $c_0(0)$. The correlated arm retains its joint constraint, with $D(C(\cdot\mid I)\Vert U(\cdot\mid I))=\log_2 3$, since the cone relation still has reference probability $1/3$. The initial restriction keeps ready and failure probabilities at $(1/3,2/3)$ in the product arm and $(1,0)$ in the correlated arm. These are scores on all initially unready draws in each arm.
+
+## Physical sourcing disposition
+
+The comparison uses supplied stock before contact with an unknown input or setting. The pivot ceiling applies to product laws on the full-rank affine cut. Uniform marginals and pairwise independence admit both readiness scores in the four-cycle. A physically sourced attempt still requires an independently justified reservoir or prior opportunity, an executing forward contact into a common initially unready receiver and a readable relative herald before the new input or setting. Persistence until use, the fate of failed attempts, any actual export sink, renewable stock and typical formation remain unestablished. Physical measurement sourcing remains **NOT PASSED**. No new physical premises were adopted. [Physical source gate](https://github.com/amaybaum/incompleteness/blob/d22ed3f8203650a7b3e55845dd7790147da739f2/verification/programmes/oi-qm/reconstruction/independent-stock-readiness-1147-20261210/PLAN.md#L17-L25)

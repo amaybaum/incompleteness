@@ -1,0 +1,48 @@
+Cal.lean:18:4: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x_1 : Bool),
+    (if x_1 = true then w x else 0) + wt w up l +
+        ((if (!x_1 && up (f x)) = true then w x else 0) + wt w (fun x => !up x && up (f x)) l) =
+      (if up (f x) = true then w x else 0) + wt w (fun x => up (f x)) l +
+        ((if (x_1 && !up (f x)) = true then w x else 0) + wt w (fun x => up x && !up (f x)) l)
+
+case cons
+α : Type
+w : α → Int
+f : α → α
+up : α → Bool
+x : α
+l : List α
+ih : wt w up l + wt w (fun x => !up x && up (f x)) l = wt w (fun x => up (f x)) l + wt w (fun x => up x && !up (f x)) l
+⊢ (if up x = true then w x else 0) + wt w up l +
+      ((if (!up x && up (f x)) = true then w x else 0) + wt w (fun x => !up x && up (f x)) l) =
+    (if up (f x) = true then w x else 0) + wt w (fun x => up (f x)) l +
+      ((if (up x && !up (f x)) = true then w x else 0) + wt w (fun x => up x && !up (f x)) l)
+Cal.lean:41:31: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Cal.lean:41:44: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Cal.lean:50:72: warning: Variable name `hk₂` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk₂
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'two_state_balance' depends on axioms: [propext, sorryAx, Quot.sound]
+'three_state_current' does not depend on any axioms
+'merging_example' does not depend on any axioms
+'portable_forces_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_slope_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_common_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m12.399s
+user	0m0.553s
+sys	0m0.227s

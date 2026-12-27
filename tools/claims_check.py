@@ -101,6 +101,18 @@ OI_CLAIMS = [
 # match of the rule in the same file or paragraph, is still checked. Paths are
 # relative to --root, with '/' separators.
 EXEMPTIONS = [
+    ("verification/programmes/oi-qm/reconstruction/bsm2-1059-20261130/REPORT.md",
+     "state-independent displacement (core)",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "BSM-2 record; describes the additive displacement of the E-int-S "
+     "complement noise, not GR's T_Q (owner decision #914 comment "
+     "7432960777, item 2)"),
+    ("verification/programmes/oi-qm/reconstruction/bsm2-1059-20261130/REPORT.md",
+     "IND-UNLINKED: state-independent (core)",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "BSM-2 record; describes the displacement of the E-int-H hidden-sector "
+     "noise in the same table, not GR's T_Q (owner decision #914 comment "
+     "7432960777, item 2)"),
     ("verification/programmes/oi-qm/reconstruction/drafts/tune-1-20261111/"
      "TUNE-1-STEP2-AMENDMENT-1.md",
      "unamended Q3 (state-independent gate records of the model `\U0001D514`)",
@@ -108,6 +120,24 @@ EXEMPTIONS = [
      "frozen TUNE-1 record; describes TUNE-1's own Q3 condition on the gate "
      "records of the model, not GR's T_Q (owner decision on PR #1237, "
      "2026-11-12)"),
+    ("verification/programmes/gravity/e3-vol-1245-20261130/stage0/MEMO.md",
+     "entropy defined up to a state-independent constant",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "reviewed E3-VOL record (#1661); reports the additive normalization of the "
+     "de Sitter static-patch entropy in Chandrasekaran-Longo-Penington-Witten, "
+     "not GR's T_Q (owner decision, #914 comment 7431835012, item 4)"),
+    ("verification/programmes/gravity/g3-scope-873-20261130/PLAN.md",
+     "entropy is defined up to a state-independent constant",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "reviewed G3-SCOPE record (#1663); states the additive normalization of the "
+     "renormalized entropy (Main:722), not GR's T_Q (owner decision, #914 "
+     "comment 7431835012, item 4)"),
+    ("verification/programmes/gravity/g3-scope-873-20261130/REPORT.md",
+     "defined up to a state-independent additive constant",
+     "GR: T_Q asserted state-independent (H-balance)",
+     "reviewed G3-SCOPE record (#1663); states the additive normalization of the "
+     "renormalized entropy (Main:722), not GR's T_Q (owner decision, #914 "
+     "comment 7431835012, item 4)"),
 ]
 _RULES = {why: rx for rx, why in CLAIMS + OI_CLAIMS}
 for _path, _phrase, _rule, _reason in EXEMPTIONS:

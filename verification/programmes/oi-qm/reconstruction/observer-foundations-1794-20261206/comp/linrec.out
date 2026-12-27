@@ -1,0 +1,53 @@
+d=1 L=2 H={0}, T={e0} (neighbour) period=2
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:0,0,0 2:0,0,0 3:0,0,0 4:0,0,0
+  control (direct simulation, class count): agrees [0, 0, 0, 0, 0]
+d=1 L=2 H=all sites but e0, T={e0} (no environment) period=2
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:0,0,0 2:0,0,0 3:0,0,0 4:0,0,0
+  control (direct simulation, class count): agrees [0, 0, 0, 0, 0]
+d=1 L=3 H={0}, T={e0} (neighbour) period=6
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:1,1,0 2:2,2,0 3:1,1,0 4:2,2,0 5:1,1,0 6:0,0,0 7:1,1,0 8:2,2,0 9:1,1,0 10:2,2,0 11:1,1,0 12:0,0,0
+  control (direct simulation, class count): agrees [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+d=1 L=3 H=all sites but e0, T={e0} (no environment) period=6
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:1,0,1 2:2,0,2 3:1,0,1 4:2,0,2 5:1,0,1 6:0,0,0 7:1,0,1 8:2,0,2 9:1,0,1 10:2,0,2 11:1,0,1 12:0,0,0
+  control (direct simulation, class count): agrees [0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 2, 1, 0]
+d=1 L=4 H={0}, T={e0} (neighbour) period=4
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:1,1,0 2:2,2,0 3:1,1,0 4:0,0,0 5:1,1,0 6:2,2,0 7:1,1,0 8:0,0,0
+  control (direct simulation, class count): agrees [0, 0, 0, 0, 0, 0, 0, 0, 0]
+d=1 L=4 H={0}, T={far} period=4
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:0,1,0 2:0,2,0 3:0,1,0 4:0,0,0 5:0,1,0 6:0,2,0 7:0,1,0 8:0,0,0
+  control (direct simulation, class count): agrees [0, 0, 0, 0, 0, 0, 0, 0, 0]
+d=1 L=4 H=all sites but e0, T={e0} (no environment) period=4
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:1,0,1 2:2,0,2 3:1,0,1 4:0,0,0 5:1,0,1 6:2,0,2 7:1,0,1 8:0,0,0
+  control (direct simulation, class count): agrees [0, 1, 2, 1, 0, 1, 2, 1, 0]
+d=2 L=2 H={0}, T={e0} (neighbour) period=2
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:0,0,0 2:0,0,0 3:0,0,0 4:0,0,0
+  control (direct simulation, class count): agrees [0, 0, 0, 0, 0]
+d=2 L=2 H=all sites but e0, T={e0} (no environment) period=2
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:0,0,0 2:0,0,0 3:0,0,0 4:0,0,0
+  control (direct simulation, class count): agrees [0, 0, 0, 0, 0]
+d=2 L=3 H={0}, T={e0} (neighbour) period=6
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:1,1,0 2:2,2,0 3:1,1,0 4:2,2,0 5:1,1,0 6:0,0,0 7:1,1,0 8:2,2,0 9:1,1,0 10:2,2,0 11:1,1,0 12:0,0,0
+  control (direct simulation, class count): agrees [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+d=2 L=3 H=all sites but e0, T={e0} (no environment) period=6
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:1,0,1 2:2,0,2 3:1,0,1 4:2,0,2 5:1,0,1 6:0,0,0 7:1,0,1 8:2,0,2 9:1,0,1 10:2,0,2 11:1,0,1 12:0,0,0
+  control (direct simulation, class count): agrees [0, 1, 2, 1, 2, 1, 0, 1, 2, 1, 2, 1, 0]
+d=2 L=4 H={0}, T={e0} (neighbour) period=4
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:1,1,0 2:2,2,0 3:1,1,0 4:0,0,0 5:1,1,0 6:2,2,0 7:1,1,0 8:0,0,0
+d=2 L=4 H={0}, T={far} period=4
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:0,1,0 2:0,2,0 3:0,1,0 4:0,0,0 5:0,1,0 6:0,2,0 7:0,1,0 8:0,0,0
+d=2 L=4 H=all sites but e0, T={e0} (no environment) period=4
+  t: rank M_t, rank N_t, r_t
+  0:0,0,0 1:1,0,1 2:2,0,2 3:1,0,1 4:0,0,0 5:1,0,1 6:2,0,2 7:1,0,1 8:0,0,0

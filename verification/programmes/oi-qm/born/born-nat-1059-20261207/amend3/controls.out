@@ -1,0 +1,128 @@
+== plan, AMEND-1 and AMEND-2 controls (run.py controls), at this code ==
+  K-reach square (fitted 4-cycle; A2.1 as amended by AMEND-2 B3): dimQ=3 rank_mod=[3, 3] dimM=3 rays=4 label=mixing embed=nonclassical (LP) stages=['label', 'LP', 'exponent', 'kgeneric'] control failure=None
+    R p=2: no (L-eff); R p=3: no (L-ind); R p=4: no (L-d3); C p=2: no (L-eff); C p=4: no (L-d3)
+    exponent sets R=[] C=[] head=non-Born rule
+    expected: mixing, nonclassical, sets {} over R and C, head non-Born rule -> green
+  K-reach native monomial (R3, C4, beta=id, cylinders on all sites, both phases): dimQ=2 label=monomial G1cond=True control failure=None -> green
+  K-red N1 (C4, q=3, site-0 readout, all point laws): dimQ=25 label=monomial G1cond=True control failure=None -> green
+  K-red N2 (C4, free site 0): V = point laws on the orbit of the supports (6561 points): label=monomial control failure=None -> green
+    non-native instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=25 label=monomial embed=None G1cond=True stages=['label'] undecided stage=None control failure=None
+  K-red N2 (C4, free site 1): V = point laws on the orbit of the supports (6561 points): label=monomial control failure=None -> green
+    non-native instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=25 label=monomial embed=None G1cond=True stages=['label'] undecided stage=None control failure=None
+  K-red N2 (C4, free site 2): V = point laws on the orbit of the supports (6561 points): label=monomial control failure=None -> green
+    non-native instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=25 label=monomial embed=None G1cond=True stages=['label'] undecided stage=None control failure=None
+  K-red N2 (C4, free site 3): V = point laws on the orbit of the supports (6561 points): label=monomial control failure=None -> green
+    non-native instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=25 label=monomial embed=None G1cond=True stages=['label'] undecided stage=None control failure=None
+  K-red N1 (K1,3, q=3, site-0 readout, all point laws): dimQ=13 label=monomial G1cond=True control failure=None -> green
+  K-red N2 (K1,3, free site 0): V = point laws on the orbit of the supports (6561 points): label=monomial control failure=None -> green
+    non-native instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=1 label=uninformative embed=None G1cond=False stages=['label'] undecided stage=None control failure=None
+  K-red N2 (K1,3, free site 1): V = point laws on the orbit of the supports (6561 points): label=monomial control failure=None -> green
+    non-native instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=13 label=monomial embed=None G1cond=True stages=['label'] undecided stage=None control failure=None
+  K-red N2 (K1,3, free site 2): V = point laws on the orbit of the supports (6561 points): label=monomial control failure=None -> green
+    non-native instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=13 label=monomial embed=None G1cond=True stages=['label'] undecided stage=None control failure=None
+  K-red N2 (K1,3, free site 3): V = point laws on the orbit of the supports (6561 points): label=monomial control failure=None -> green
+    non-native instance (reported, not a control): V = span of the 729 fixed-rest laws: dimQ=13 label=monomial embed=None G1cond=True stages=['label'] undecided stage=None control failure=None
+  K-hand (i)/(ii) routes: fine-graining embedding=represents B-b1=kinematic-2 (3,2) Weil model=kinematic-2
+    expected: represents, kinematic-2, kinematic-2 -> green
+  K-hand (iii) rebit fragment (plain coordinates): R p=2: yes (closed-form); R p=3: no (L-ind); R p=4: no (L-ind); C p=2: yes (closed-form); C p=4: no (L-d3)
+    routine=yes (independent check True); closed-form certificate independent check=True; sets R=[2] C=[2] -> green
+  K-hand (iii) rebit fragment (scrambled coordinates): R p=2: yes (closed-form); R p=3: no (L-ind); R p=4: no (L-ind); C p=2: yes (closed-form); C p=4: no (L-d3)
+    routine=yes (independent check True); closed-form certificate independent check=True; sets R=[2] C=[2] -> green
+  K-hand (iii) square: sets R=[] C=[] (K-reach line above) -> green
+  K-hand (iii) (3,2) Weil model, record laws at the site-0 readout (reported, not expected): P=6, 19 preparations, 55 signature points, dim Q=13, deterministic history signatures in Q=729, record-monomial=True, extreme points=54
+  K-hand (iv) calibration r=2: exclusion of r: None; certificate (both checkers): True; routine=yes R p=2: yes (closed-form); R p=3: no (L-ind); R p=4: no (L-ind); C p=2: yes (routine); C p=4: no (L-d3); sets R=[2] C=[2] -> green
+  K-hand (iv) calibration r=3: exclusion of r: None; certificate (both checkers): True; R p=2: undecided; R p=3: yes (closed-form); R p=4: no (L-ind); C p=2: undecided; C p=4: undecided; sets R=[3] C=[] -> green
+  K-hand (iv) calibration r=4: exclusion of r: None; certificate (both checkers): True; R p=2: undecided; R p=3: undecided; R p=4: yes (closed-form); C p=2: undecided; C p=4: undecided; sets R=[4] C=[] -> green
+  Routine control K5-int: yes (independent recomputation yes) -> green
+  Routine control K5-facet: effect values on the rays ['0', '0', '24/25', '24/25', '1']; routine no at step d (independent ('no', 'd')) -> green
+  Routine control K5-sharp: effect values on the rays ['1/10', '1/10', '53/50', '53/50', '11/10']; routine no at step d (independent ('no', 'd')) -> green
+  K-generic non-vacuity, square draws: {'R2': 'non-generic', 'R3': 'non-generic', 'R4': 'non-generic', 'C2': 'non-generic', 'C4': 'non-generic'}; rejections per draw [324, 423, 306, 46, 225, 42, 36, 137, 178, 0, 49, 118, 29, 287, 798, 543, 335, 190, 86, 122] -> green
+  K-generic non-vacuity, K5-int: routine yes; draws reading yes R2=13 C2=13 of 20 (certificates independently verified: True); per-draw R2 ['yes', 'no', 'undecided', 'yes', 'yes', 'yes', 'no', 'yes', 'undecided', 'undecided', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'yes', 'yes']; rejections [133, 1364, 2000, 1350, 1038, 1167, 1823, 744, 2000, 2000, 904, 174, 1136, 22, 105, 42, 1173, 634, 1629, 1491] -> green
+  K-generic K5 (reported): {'R2': 'generic', 'C2': 'generic'}; per-draw R2 ['yes', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no']; rejections [77, 870, 332, 304, 262, 69, 109, 195, 82, 489, 172, 139, 713, 640, 315, 215, 68, 443, 50, 255]
+  K-generic rebit (reported): {'R2': 'non-generic', 'C2': 'non-generic'}; per-draw R2 ['no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no', 'no']; rejections [238, 365, 98, 378, 284, 529, 455, 72, 468, 203, 356, 225, 134, 503, 54, 34, 5, 23, 817, 238]
+  B4 decomposition of L4 noisy hexagon, eta=1/3 (checker): True -> green
+  B4 decomposition of L6 noisy square, eta=1/2 (checker): True -> green
+  L1 fragment in the coordinates of RESULT.md section 2: True; preregistered Farkas matrix [[0,1,1],[0,-1,0],[1,1,0]] verified by the checker: True
+  LP control L1 square (A2.1): nonclassical (checker True) Farkas matrix [['0', '1', '1'], ['0', '-1', '0'], ['1', '1', '0']]; expected nonclassical -> green
+  LP control L2 hexagon: nonclassical (checker True) Farkas matrix [['4/3', '0', '2/3'], ['1/3', '-1', '0'], ['-2/3', '0', '-1']]; expected nonclassical -> green
+  LP control L3 noisy hexagon, eta=33/100: nonclassical (checker True) Farkas matrix [['400/201', '0', '200/201'], ['1/3', '-1', '0'], ['-2/3', '0', '-1']]; expected nonclassical -> green
+  LP control L4 noisy hexagon, eta=1/3: simplex-embeddable (checker True); expected simplex-embeddable -> green
+  LP control L5 triangle: simplex-embeddable (checker True); expected simplex-embeddable -> green
+  LP control L6 noisy square, eta=1/2: simplex-embeddable (checker True); expected simplex-embeddable -> green
+  LP control L7 triangle rays; effects e1*, unit: precondition: non-spanning (checker True) (no LP run; failure confirmed by the checker: True); expected precondition: non-spanning -> green
+  LP control L8 triangle rays; effects e1*, e2*, unit: precondition: not complement-closed (checker True) (no LP run; failure confirmed by the checker: True); expected precondition: not complement-closed -> green
+  K-generic: non-vacuous
+  failed controls: none
+  controls green: True
+  (reported) lines differing from amend2/controls.out: 0 of 55
+run.py controls: controls green: True; K-generic non-vacuous: True -> green
+K-S2 positive (L5): rays a basis; decomposition sum rho_i w_i^T accepted by the checker: True -> green
+K-S2 negative (L1 rays, L1 effects): S2 applies: False (4 rays); LP nonclassical, certificate accepted True -> green
+K-S3 positive (L1): nonclassical_by_S3 True (certificate accepted True); LP nonclassical (accepted True) -> green
+K-S3 positive (HEX): nonclassical_by_S3 True (certificate accepted True); LP nonclassical (accepted True) -> green
+K-S3 positive (L5): inclusion C_eff* in the ray cone: True; 3 rays, a basis: T-simp gives simplex-embeddable -> green
+K-S3 negative (L6): S3 applies: False (a generator of the effect-dual cone is outside the ray cone) -> green
+K-S3 negative (L2): S3 applies: False; LP nonclassical (accepted True), B4 expects nonclassical -> green
+K-S3 negative (L3): S3 applies: False; LP nonclassical (accepted True), B4 expects nonclassical -> green
+K-S3 negative (L4): S3 applies: False; LP simplex-embeddable (accepted True), B4 expects simplex-embeddable -> green
+K-S3 negative (L1, one generator dropped): checker rejects the shortened generator list: True -> green
+K-S4 positive (L1): reduced nonclassical (S4 used True, 4 orbits of 16 columns, accepted True); unreduced nonclassical (accepted True) -> green
+K-S4 positive (L2): reduced nonclassical (S4 used True, 6 orbits of 36 columns, accepted True); unreduced nonclassical (accepted True) -> green
+K-S4 positive (L3): reduced nonclassical (S4 used True, 6 orbits of 36 columns, accepted True); unreduced nonclassical (accepted True) -> green
+K-S4 positive (L4): reduced simplex-embeddable (S4 used True, 6 orbits of 36 columns, accepted True); unreduced simplex-embeddable (accepted True) -> green
+K-S4 positive (L5): reduced simplex-embeddable (S4 used True, 3 orbits of 9 columns, accepted True); unreduced simplex-embeddable (accepted True) -> green
+K-S4 positive (L6): reduced simplex-embeddable (S4 used True, 4 orbits of 16 columns, accepted True); unreduced simplex-embeddable (accepted True) -> green
+K-S4 negative (L2, shear): S4 used False (order of A not found); fallback reads nonclassical (accepted True) -> green
+  K-S4 Farkas mutation on L1: orbit sums of z' non-negative and z'.b < 0; checker rejects z' unexpanded; accepts pi(z')
+K-S4 negative (Farkas vector expanded without pi): rejected without pi, accepted with pi: True -> green
+K-S4 toy orbit {1,2}: s_O = 1 expands to (1,1), accepted; (1/2,1/2) rejected -> green
+K-LP3 L1: nonclassical (accepted True; route I1 infeasible) -> green
+K-LP3 L2: nonclassical (accepted True; route I1 infeasible) -> green
+K-LP3 L3: nonclassical (accepted True; route I1 infeasible) -> green
+K-LP3 L4: simplex-embeddable (accepted True; route I1 feasible) -> green
+K-LP3 L5: simplex-embeddable (accepted True; route I1 feasible) -> green
+K-LP3 L6: simplex-embeddable (accepted True; route I1 feasible) -> green
+K-LP3 L7: precondition non-spanning confirmed by the checker -> green
+K-LP3 L8: precondition not complement-closed confirmed by the checker -> green
+K-LP3 HEX: nonclassical (accepted True; route I1 infeasible) -> green
+K-LP3 L1 relabelling 0: nonclassical (accepted True) -> green
+K-LP3 L1 relabelling 1: nonclassical (accepted True) -> green
+K-LP3 L1 relabelling 2: nonclassical (accepted True) -> green
+K-LP3 L1 relabelling 3: nonclassical (accepted True) -> green
+K-LP3 L2 under R: nonclassical (accepted True) -> green
+K-LP3 L3 under R: nonclassical (accepted True) -> green
+K-LP3 mutation: one coefficient changed (L6): checker rejects -> green
+K-LP3 mutation: one Farkas entry changed (L1): checker rejects -> green
+K-LP3 mutation: injected infeasibility claim (L4): reading simplex-embeddable (accepted True; route exact column generation) -> green
+K-LP3 mutation: injected infeasibility claim (L6): reading simplex-embeddable (accepted True; route exact column generation) -> green
+K-LP3 mutation: wrong support (L1): reading nonclassical (accepted True; route exact column generation) -> green
+K-cap: A stopped at its cap: True; A done 2, stopped 2, not run 1; B done 2; empty stratum C skipped and its cap released (final caps {'A': 4.5, 'B': 7.5, 'C': 0.0}); budget lost: False -> green
+K-S1 sample: the 18 simplex-embeddable instances and 50 of the 302 LP-undecided instances
+K-S1 negative (corrupted transported certificate, R1b 1 C3 q=2 X k=2): checker rejects -> green
+K-replay negative (one field altered, R1b 1 C3 q=2 X k=2): mismatch reported on ['dimQ'] -> green
+K-S1 positive: 68 instances: same extreme points and every certificate accepted; S1 used on 68 -> green
+K-replay positive: 68 regenerated label stages equal their records -> green
+K-S1 negative (one orbit point removed, square): S1 used False; A(P) != P -> green
+  R1b 1 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 36 of 144 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 104 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 36 of 144 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 128 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 36 of 144 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 130 C3 q=2 X k=5: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 132 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 144 C3 q=2 X k=9: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 168 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 18 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 36 of 144 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 21 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 22 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 36 of 144 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 224 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 33 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 50 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 65 C3 q=2 X k=5: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 7 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 72 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 36 of 144 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 76 C3 q=2 X k=2: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+  R1b 9 C3 q=2 X k=9: reduced simplex-embeddable (S4 True, 80 of 400 columns, accepted True, route I1 feasible); unreduced simplex-embeddable (accepted True, route I1 feasible)
+K-S4 positive (18 preserved): reduced and unreduced agree, both accepted -> green
+K-LP3 (18 preserved): each reads simplex-embeddable with an accepted certificate -> green
+failed controls: none
+controls CPU 493.1 s
+AMEND-3 controls green: True

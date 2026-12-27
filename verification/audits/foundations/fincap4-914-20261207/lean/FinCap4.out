@@ -1,0 +1,24 @@
+lean/FinCap4.lean:187:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'FinCap4.d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.d_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.d5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.d4_nec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.d4_ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.c3_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.combReal_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.c3_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.c3_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.c3_iv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.cc0a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.cc0b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.cc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinCap4.cc4' depends on axioms: [propext, Classical.choice, Quot.sound]

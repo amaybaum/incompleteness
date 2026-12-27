@@ -1,0 +1,34 @@
+# Lane 3 — A reciprocal contact with restricted control
+
+**Goal link (§A.47).** Under #914, decide whether one classical Hamiltonian contact can convey hidden information to an observer while its admitted controls leave the complete hidden trajectory unchanged across choices. Compare global autonomy on the carrier product with the finite intervention test from the coupling audit. This is a bounded paper plan. [Main §§1.2–1.4][main] · [Exact coupling audit][audit]
+
+## Declared classical contact
+
+Use one canonical apparatus pointer \((q_V,p_V)\) and one canonical source pair \((q_H,p_H)\) in a connected product of open phase-space domains with smooth nondegenerate split symplectic forms. This is a complete carrier model with finitely many scored record bins. Test one conditional-translation pulse with a fixed smooth profile on \([0,T]\) and interaction Hamiltonian
+
+\[
+K(t)=\kappa(t)q_Hp_V,\qquad \Lambda=\int_0^T\kappa(t)\,dt\ne0.
+\]
+
+The pointer coupling motivates a calibration of visible displacement against a source coordinate and a separate check of the reciprocal conjugate kick. Use the ideal interaction picture with no residual drift over the pulse. Supply the same finite pulse, clock and recording resources in each arm. The pulse drive is a stipulated schedule for the carrier map. If physical clock, medium or drive degrees participate dynamically, include their states and channels in a revised boundary before applying the product test. The contact and its restricted menu are provisional under §A.29. [Product model and preparation scope][main] · [Earlier matched-source limits][fixture]
+
+## One obstruction test and one intervention comparison
+
+Test whether a smooth symplectic carrier endpoint on the complete connected product can have the form \(F(v,h)=(f_h(v),g(h))\) with genuine dependence of \(f_h\) on \(h\). Examine the pullback of the symplectic form on visible and hidden tangent variations, using the nondegenerate visible restriction to decide what the mixed pairing permits. State the conclusion for a common sampled endpoint and for a smooth flow with this structure at every intermediate cut. Track complete hidden pairs. Keep any statement about a prepared subset or a recorded projection separate from a statement about the full product. The discrete permutation benchmark of #1727 retains its scope. [Autonomous record result][autonomous] · [Partition and capacity scope][main]
+
+Derive the carrier trajectories and test conservation of \(p_V\) over the one pulse. In the base intervention comparison, match the complete incoming state, controller history, resource allowance and absolute clock before the choice. At the matched pre-pulse command slot admit either of two calibrated active canonical carrier shifts \((q_V,p_V)\mapsto(q_V+\delta_i,p_V)\), with \(\delta_0\ne\delta_1\) and \(h\) fixed by each ideal command. Keep the pulse profile fixed. Compare the full hidden trajectories at matched times in the model. The record test uses the common post-pulse cut before the terminal read. Separately vary the prepared \(q_H\) over one calibrated contrast at matched \(p_H,v\) and command, and test whether the visible pointer bins resolve its effect. Score the proposed displacement \(\Lambda\Delta q_H\) against predeclared resolution and tolerance. Preparation of the contrast is a separate source requirement from an observer's ability to set a hidden coordinate. [Matched-intervention criterion][audit]
+
+In one countercontrol replace the carrier shift with a calibrated \(p_V\) impulse in the same initial slot, under a matched clock and accounted resource ceiling. The scored terminal read may resolve the conjugate \(p_H\) in place of the pointer read if that contact independently qualifies. Test the prediction \(-\Lambda\Delta p_V\) for a difference in hidden momentum at matched incoming \(h\). A verified path of this kind would defeat action-independence for the enlarged menu. The result would establish the particular intervention dependence and leave independent preparation of arbitrary hidden targets open. Access to a conjugate read alone can expose a reciprocal displacement and leaves intervention availability open. [Coupling and control criteria][audit]
+
+## Records, source stop and deliverable
+
+Fix one preparation, one command, one pulse and at most one terminal read. Record the preparation and command, pulse timing and area, pointer or qualified conjugate bin, accessible controller and resource fields, unavailability and failures. Stopping or idling in the base comparison skips the read on the same pulse clock. If an admitted stop changes the pulse or the carrier before the cut, score it as another causal path and leave the base direction claim unqualified for that menu. Check closure over the declared actions, including any admitted reference that can change \(p_V\) or the pulse. Physical separation needs a resolvable record contrast. A finite joint law may also conceal trajectory differences through averaging. [Contact and record limits][fixture]
+
+An unread component of usable apparatus remains part of its physical state. The source coordinate can influence pointer records despite the absence of an independent source control in the proposed menu. A conjugate kick would reveal back-action in the complete hidden dynamics even when equal-time observer choices yield the same kick. Diagnose complete causal disconnection only if both directions are excluded over the stated regime. Physical scoring stops until a reproducible, independently calibrated joint preparation and native timed contact realize the matched incoming states, the two pointer commands and the source contrast. Conjugate-path admission remains a separate gate. [Access and source diagnosis][audit]
+
+Deliver one scoped mathematical verdict on the triangular product test and one contact table with matched states, records, source checks and the first missing condition. End at the post-pulse comparison and its single terminal read. Physical measurement sourcing remains **NOT PASSED**. Purification retains its admission gates, and QX-4a stays blocked. Execution awaits independent plan acceptance and separate approval.
+
+[main]: https://github.com/amaybaum/incompleteness/blob/f58e6bab255c3798237b0e805223151499693545/papers/Main.md#L40-L92
+[audit]: https://github.com/amaybaum/incompleteness/blob/62720f7e06acec0f519a553d31d7447d919d670f/verification/programmes/oi-qm/reconstruction/hidden-direction-914-20261202/1-COUPLING-AUDIT-RESULT.md#L5-L33
+[fixture]: https://github.com/amaybaum/incompleteness/blob/5ae374b74b874f1a40a8eef067ad875c733a27f4/verification/programmes/oi-qm/reconstruction/organized-preparation-914-20261202/SYNTHESIS.md#L16-L24
+[autonomous]: https://github.com/amaybaum/incompleteness/blob/62720f7e06acec0f519a553d31d7447d919d670f/verification/programmes/oi-qm/reconstruction/hidden-direction-914-20261202/3-ZX-WITHOUT-HIDDEN-WRITE-RESULT.md#L5-L12

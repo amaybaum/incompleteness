@@ -1,0 +1,19 @@
+Pinned Lean 4.33.0 kernel check with warnings as errors.
+
+BORNFullHistory.lean stdout (exit 0)
+'BORNFullHistory.factorsThroughRange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BORNFullHistory.ker_eq_of_mutual_factorization' depends on axioms: [propext, Quot.sound]
+'BORNFullHistory.fixed_schedule_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BORNFullHistoryArchiveData.lean compiled with exit 0 and empty output.
+
+BORNFullHistoryArchive.lean output and timing (exit 0)
+'BORNFullHistory.Archive.singleton_eq_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BORNFullHistory.Archive.fullWord_eq_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BORNFullHistory.Archive.archive_kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BORNFullHistory.Archive.archive_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BORNFullHistory.Archive.archive_fixed_schedule_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BORNFullHistory.Archive.archive_word_cycle_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 75.65
+user 74.40
+sys 2.32

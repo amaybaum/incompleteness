@@ -1,0 +1,224 @@
+{
+ "schema": "r-sel-classification/1",
+ "plan": {
+  "file": "01-R-SEL-PLAN.md",
+  "frozen_commit": "2c3699bc"
+ },
+ "D1": {
+  "F1": "forced",
+  "F2": "forced",
+  "F3": "forced",
+  "F4": "forced",
+  "T1": "task-relative",
+  "T1_removed_by_D1": false,
+  "P1_classA": "forced",
+  "P1_envelope": "chosen",
+  "P2_selection": "forced",
+  "P2_truncation_h0_2": "chosen",
+  "X1": "chosen"
+ },
+ "D2": {
+  "limiting_frequencies": {
+   "routes": [
+    "Hardy"
+   ],
+   "finite": "needs an additional premise",
+   "premise": "unbounded independent repetition"
+  },
+  "simplicity": {
+   "routes": [
+    "Hardy"
+   ],
+   "finite": "needs an additional premise"
+  },
+  "subspaces": {
+   "routes": [
+    "Hardy",
+    "Masanes-Mueller"
+   ],
+   "finite": "needs an additional premise"
+  },
+  "composite_multiplicativity": {
+   "routes": [
+    "Hardy"
+   ],
+   "finite": "needs an additional premise"
+  },
+  "continuous_reversibility": {
+   "routes": [
+    "Hardy",
+    "Masanes-Mueller"
+   ],
+   "finite": "fails",
+   "non_discriminating": true,
+   "limiting": "needs an additional premise"
+  },
+  "finiteness": {
+   "routes": [
+    "Masanes-Mueller"
+   ],
+   "finite": "follows",
+   "limiting": "needs an additional premise"
+  },
+  "no_restriction": {
+   "routes": [
+    "Masanes-Mueller"
+   ],
+   "finite": "needs an additional premise"
+  },
+  "causality": {
+   "routes": [
+    "CDP"
+   ],
+   "finite": "follows"
+  },
+  "local_tomography": {
+   "routes": [
+    "CDP",
+    "Masanes-Mueller"
+   ],
+   "finite": "needs an additional premise"
+  },
+  "perfect_distinguishability": {
+   "routes": [
+    "CDP"
+   ],
+   "finite": "needs an additional premise"
+  },
+  "ideal_compression": {
+   "routes": [
+    "CDP"
+   ],
+   "finite": "needs an additional premise"
+  },
+  "pure_conditioning": {
+   "routes": [
+    "CDP"
+   ],
+   "finite": "needs an additional premise"
+  },
+  "purification": {
+   "routes": [
+    "CDP"
+   ],
+   "finite": "needs an additional premise",
+   "unresolved": "whether it fails in finite form (literature check not readable here); limiting form needs an additional premise either way"
+  },
+  "no_signalling": {
+   "routes": [],
+   "finite": "conditional",
+   "hypotheses": [
+    "(viii)",
+    "(ix)",
+    "wing-local settings or writes, readouts outside the other wing's cone (deadline of the T1 kind, task-relative)"
+   ]
+  },
+  "information_causality": {
+   "routes": [],
+   "finite": "conditional",
+   "hypotheses": [
+    "(viii)",
+    "(ix)",
+    "(xiv)",
+    "wing-local settings or writes, readouts outside the other wing's cone (deadline of the T1 kind, task-relative)"
+   ]
+  },
+  "macroscopic_locality": {
+   "routes": [],
+   "finite": "conditional",
+   "hypotheses": [
+    "(viii)",
+    "(ix)",
+    "(xiv)",
+    "wing-local settings or writes, readouts outside the other wing's cone (deadline of the T1 kind, task-relative)"
+   ]
+  },
+  "local_orthogonality": {
+   "routes": [],
+   "finite": "conditional",
+   "hypotheses": [
+    "(viii)",
+    "(ix)",
+    "(xiv)",
+    "wing-local settings or writes, readouts outside the other wing's cone (deadline of the T1 kind, task-relative)"
+   ]
+  },
+  "embeddability_transfer": {
+   "routes": [],
+   "finite": "unclassified",
+   "reason": "named sources not readable in this execution"
+  }
+ },
+ "fragments": [
+  {
+   "id": "arm N, t_R=0 layouts (6)",
+   "procedure": "classA",
+   "preparations": "P2",
+   "T1": true,
+   "placement": "R-C",
+   "support": "single X-independent record: the state space is a point"
+  },
+  {
+   "id": "arm N, t_R=1 layouts (5)",
+   "procedure": "classA",
+   "preparations": "P2",
+   "T1": true,
+   "placement": "unclassified (R-C or R-N; not R-B)",
+   "support": "V = Fun(J), dim 16 (CM/02 K3); POM <= 3/4 under E (CM/02 Lemma T); R-C under P2 not computed"
+  },
+  {
+   "id": "arm N, n=7, Sigma=4",
+   "procedure": "classA",
+   "preparations": "P2",
+   "T1": true,
+   "placement": "from C2",
+   "c2": "r-sel-c2-classA.json"
+  },
+  {
+   "id": "arm N, n=7, Sigma=4",
+   "procedure": "classA",
+   "preparations": "point masses (supplied)",
+   "T1": true,
+   "placement": "R-B",
+   "support": "C1 square, Lemma D"
+  },
+  {
+   "id": "arm N, n=7, Sigma=4",
+   "procedure": "envelope",
+   "preparations": "point masses (supplied)",
+   "T1": true,
+   "placement": "R-B",
+   "support": "C1 square, Lemma D"
+  },
+  {
+   "id": "arm N, n=7, Sigma=4",
+   "procedure": "envelope",
+   "preparations": "P2",
+   "T1": true,
+   "placement": "from C2",
+   "c2": "r-sel-c2-envelope.json"
+  },
+  {
+   "id": "arm L, n=8 (T1 layouts)",
+   "procedure": "classA",
+   "preparations": "P2",
+   "T1": true,
+   "placement": "unclassified (R-C or R-N; not R-B)",
+   "support": "V subalgebra (CM/02 K4); POM <= 3/4 under E (CM/02 Lemma T); R-C under P2 not computed"
+  },
+  {
+   "id": "arm N, |R|=1 layouts",
+   "procedure": "classA",
+   "preparations": "P2",
+   "T1": true,
+   "placement": "unclassified (not computed)"
+  },
+  {
+   "id": "any layout without T1",
+   "procedure": "classA",
+   "preparations": "P2",
+   "T1": false,
+   "placement": "not computed"
+  }
+ ]
+}

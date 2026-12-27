@@ -1,0 +1,39 @@
+# Local preparation resources and operational access
+
+**Goal link (§A.47).** Under #914, identify what supplies repeatable readiness, what keeps displaced information out of the accessible record, and what selects the probability law seen by the observer. The classical substratum remains a working hypothesis. [Reviewed reversible-readiness synthesis](https://github.com/amaybaum/incompleteness/blob/3ece24d215cc46afb7cfac505b95cb5897388831/verification/programmes/oi-qm/reconstruction/reversible-readiness-914-20261202/SYNTHESIS.md#L1)
+
+## Separate preservation decision
+
+**#1725 is ready for a preservation decision.** The exact draft head is `3ece24d215cc46afb7cfac505b95cb5897388831`, tree `949bff6327b63065c9772ed5ed1c6d594d286bd9`, and the compatible base is `a3d0ff7f6a380ae3f6d78eebc14cc276ab41c1fe`. Required ordinary CI passed. The four report and seven planning files are byte-identical to their reviewed versions. An independent review accepted the synthesis and custody and traced the dependencies. The source branch is retained. A normal merge requires a separate owner decision at this exact head. [Draft #1725](https://github.com/amaybaum/incompleteness/pull/1725) · [Successful CI](https://github.com/amaybaum/incompleteness/actions/runs/46883527626) · [Independent custody receipt](https://github.com/amaybaum/incompleteness/pull/1725#issuecomment-7346024229)
+
+## Scientific reassessment
+
+Reversibility requires enough compatible joint output states to preserve the distinction among admitted inputs. The restriction to native maps can still prevent preparation of one ready class from the full support. The paired binary model permits a bounded ready window followed by old-bit recovery when the menu adds a later contact. The two-well analysis supplies a conditional work bound at a calibrated load. With matched resources and contacts, the internal and exterior verifiers give the same outcomes in the tested model. Together these results identify the physical evidence needed for a common preparation, maintained resources and a stable observation window. The conditional probability law needs independent justification. [Exact synthesis](https://github.com/amaybaum/incompleteness/blob/3ece24d215cc46afb7cfac505b95cb5897388831/verification/programmes/oi-qm/reconstruction/reversible-readiness-914-20261202/SYNTHESIS.md#L1)
+
+The plans use the reported two-valve pneumatic circuit as a shared classical fixture. The paper documents an internal pressure trigger and coarse recurrent retraction under supplied constant inlet flow. A matched family of old states, qualified finite delivery at load, a usable return contact and a law for newly acquired tags each require separate evidence. The local pressure difference motivates a test of work supply. Global H-PH is a separate question. Each lane inherits the existing source assessment for this fixture. [Primary apparatus, Fig. 4](https://ir.amolf.nl/pub/11080/17043publishedVersion.pdf#page=5) · [Prior source assessment](https://github.com/amaybaum/incompleteness/blob/2626fc622aac7079ec09d0aa121968767dc81bb6/verification/programmes/oi-qm/reconstruction/hobs-reset-914-20261201/REPORT.md#L5-L26)
+
+## Recommended bounded paper scopes
+
+| Lane | Scope for the owner's decision | Decision limit |
+| --- | --- | --- |
+| [1. Local preparation resources](01-LOCAL-PREPARATION.md) | Highest priority. Compare continued and blocked feed after the same first attempt under one matched architecture and one reuse. Track compatible output capacity, the common native map and usable work delivered at the load separately. | Match initial alternatives and qualify both load probes, finite delivery and the failure-inclusive response. The existing sectorwise theorem and restricted-map counterexample are mandatory controls. |
+| [2. Stability and information return](02-STABILITY-RETURN.md) | Compare storage with one delayed outlet return. Establish a conditional earliest-contact bound that includes faster pressure signals, references, joint records and timing. Use the two prior timing controls. | Qualify a usable separating read against the matched storage control and its calibrated margin. The return comparison is scoped to the fixed menu and deadline. Any beyond-QM claim needs a physically sourced witness and a stated quantum comparison class. |
+| [3. Conditional preparation and refresh](03-CONDITIONAL-REFRESH.md) | Test one unequal-pair extraction at the declared junction on two distinct admitted input laws, with one reuse and the return control. Compare fairness conditional on success with the complete record law. | Independently source the two tags, their conditional law and the reversible routing. Count rejections, delivery failures, the complete prior history and retained correlations. The Z/X target is the specific #1721 fragment. |
+| [4. Physical premises](04-PHYSICAL-PREMISES.md) | Use a single dependency matrix to decide whether the results point to an existing OI consequence, a missing physical mechanism, a model limit or a justified provisional hypothesis. Test the local replenishment candidate's necessity and sufficiency. | Require an independently calibrated trigger-latency prediction that adds a testable constraint beyond the ready-state deadline. Keep A1 retirement, local resources and H-PH distinct. |
+
+Consider the four scopes together for one bounded paper report per lane. The three comparisons share the control apparatus and records. Their conditional arguments can proceed independently under the stated assumptions, and the premise reassessment can use the existing evidence first. Physical scoring stops at each lane's first unsupported link. New execution is pending approval of the exact accepted plans.
+
+## Exact independent plan acceptance
+
+| Plan | SHA-256 | Review finding |
+| --- | --- | --- |
+| [1. Local preparation](01-LOCAL-PREPARATION.md) | `b7aae23faa10b1ab03141e10fd99c42894d1f19280085a75126a5ac32302dbe6` | ACCEPT. The same reviewer verified the two citation-only corrections. The matched feed comparison, fixed timing, one reuse and capacity, control and work distinctions passed. |
+| [2. Stability and return](02-STABILITY-RETURN.md) | `a8af2775da3c4af052d144589f195828e480f3f786ea2d1c25ff7ba059cd599e` | ACCEPT. The same reviewer verified the matched actuator contact, separate outlet qualification and usable return-read threshold. The scope of the causal lower bound and the quantum comparison passed. |
+| [3. Conditional refresh](03-CONDITIONAL-REFRESH.md) | `50eb704a02af970d6782c71868c8ffba6852a90c70e1c5c6b8f29137394db4b5` | ACCEPT. The reviewer checked the exact prior record laws, source boundaries, conditional extraction, failure-inclusive controls, side records and the actual correlations on reuse. |
+| [4. Physical premises](04-PHYSICAL-PREMISES.md) | `9c40ad0ad3975e7a45923e9ec0568b8aa264562d16bc5a98abe94041f5dad2e9` | ACCEPT. The reviewer checked the source/model/premise distinction, the scoped necessity and sufficiency tests, the independently calibrated trigger-latency prediction and the H-SR, H-PH and purification dispositions. |
+
+## Programme disposition
+
+#1723 remains open. H-SR execution is deferred pending a materially different mechanism or conjecture. The earlier prediction-feedback result realizes known diagonalization. The matched self-verification result stays within its declared comparison. H-OBS and H-SR remain research questions. [Recorded H-SR disposition](https://github.com/amaybaum/incompleteness/issues/1723#issuecomment-7345978965)
+
+The finite-polytope obstruction keeps its original preparation and mixing assumptions. Physical purification existence and uniqueness retain their admission gates. Conditional reconstruction can clarify physical requirements within the scopes presented here. Physical measurement sourcing remains **NOT PASSED**, and QX-4a remains blocked.

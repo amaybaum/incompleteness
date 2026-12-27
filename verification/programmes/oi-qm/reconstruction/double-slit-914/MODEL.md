@@ -1,0 +1,92 @@
+# From propagation to a physical count
+
+**Goal link (§A.47).** For #914 and #1723, distinguish what can be predicted at a screen, what enters a register and what a subsequent reader can do with that register. The following is the common conditional model for the [three apparatus configurations](PLAN.md#2-apparatus-and-empirical-targets) with [fixed comparisons](TESTS.md). The equations in this file are analytical. They use no simulated data or fits. The instruments have different contacts, source laws and units.
+
+## From a window of illumination to a counted history
+
+Let $r$ identify the apparatus, acquisition mode and exposure stratum. A start $h$ specifies illumination or pair pulses, occupied and empty channels, source position, phase spread, background, device state, clocks, propagation delays, gaps to firing, existing records and reset stock. At fixed $r$ push the **same** law $\mu_r$ through each allowed physical setting $a$. Where only a support is known retain the set of outputs. The program sets boundaries, marker contacts or transmission. It has no input specifying where the answer should be recorded. Denote the delivered history by $H_{r,a}(h)$. Preserve prior window states and labels for lost, rejected, late, stale, invalid and multiple effects.
+
+A drive example in units of detector threshold is
+
+$$
+d_j(t)=b_j(t)+g_j\int R_j(x,t)\|F(x,t)\|^2\,dx .
+$$
+
+Here $F$ is a pair of real quadratures per component, $R_j$ a nonnegative local spatial response, $g_j$ the mode-specific gain, and $b_j$ an accumulated background increment. For concision complex multiplication below denotes the corresponding rotations and scalings. The drive, optics and weights are **P1–P3, P5**. The native test separately investigates what a change to these inputs would require.
+
+* With initial positive gap $G_j$, a ready cell integrates these increments until their sum reaches or exceeds $G_j$. Log the first upward crossing and its timestamp, update the latch and disarm until recovery. Record overshoot, further deposition, resets, and which prior marks remain readable. Defective stock, off-window crossings and losses still have statuses. A local latch is not a certificate of a fresh incident particle.
+* Give each read a delivery delay, retained edge and receiver gate. For a delivered edge during the gate, a ready register with spare room changes $n$ to $n+1$, disarms and consumes a recovery opportunity. Otherwise retain the prior value and record the cause, including overflow. Coincidence processing instead commits an increment only for a mutually isolated in-window pair after the required evidence has arrived. Multiple input pulses are kept through this test. Two runs with the same final total can have different physical transitions.
+* A fresh write, persistence and delivery are successive requirements. The short ideal subcase supplies a fresh armed latch, no overwrite through the read, enough storage for all edges, successful delivery and recovery before reuse. Under these conditions the stored edge time and region persist to the second contact and the above pulse updates the counter. A stale-high latch with no new edge can give the same static image but no increment. Loss before delivery defeats use despite initial capture. No uncharged reset or reversible implementation is inferred.
+* For a counter $C$ report $\int C(H_{r,a}(h))\,d\mu_r(h)$ per opportunity, or the expected sum over the actual windows divided by exposure. For a selected report retain the admitted joint mass and divide only by its own positive selection mass. Model invalid opportunities separately. Conditioning a signal count on a partner is a different task from predicting an unconditional signal count.
+
+### When a spatial pattern can survive the change from drive to events
+
+Take the isolated single-pulse, no-background, initially ready subcase. Let accumulated doses satisfy $0\le D_j<1$ on finitely many cells. For this example supply uniform gaps in $(0,1]$ independent of illumination. Then the **mean number of raw writes** at $j$ is $D_j$ conditional on this dose, regardless of dependence between cells. Only the values of the one-cell gap distribution functions at the attained doses are needed for this step. The means already carry the chosen drive law. Strictly positive dose alone implies no click probability without a gap law.
+
+Add independent gaps across cells. The empty pattern has probability $\prod_i(1-D_i)$. The probability that **only** $j$ fires is $D_j\prod_{i\ne j}(1-D_i)$. Hence the accepted location conditional on exactly one write has weights proportional to $D_j/(1-D_j)$. Two positive doses allow multiple writes. For fluctuating illumination, average the joint masses before dividing. For small fixed doses, with maximum $\epsilon<1$ and positive sum, the ratio of each nonzero conditional location mass to the normalized dose lies in $[1-\epsilon,1/(1-\epsilon)]$, since the reweighting factors lie in $[1,1/(1-\epsilon)]$. At finite dose the conditional law is generally distorted. Selecting one cluster, logging the first arrival and accepting exactly one raw edge can all give different laws.
+
+Thus a dilute build-up with approximately the shape of the intensity can be obtained conditionally, even though this device allows empty and multiple outcomes. At equal exposures with independent repetitions and stable accepted probabilities $p_j$, the accepted frequency in $n$ successive one-write samples has mean $p_j$ and variance $p_j(1-p_j)/n$. This is an illustration of sampling conditional on the reporting rule. Unknown launch rate, clustering, correlations and missed events preclude identifying this ensemble with Bach’s event log.
+
+## E · A separate downstream mask
+
+Use [Bach et al.](https://doi.org/10.1088/1367-2630/15/3/033018), Fig. 2 and supplement §§1–3. The 600 eV calibration supplies $\lambda=50.07\pm0.13$ pm. The use of an electron wavelength is an input. Write $S$ for the two slit intervals and $M_m$ for a width-$W$ strip centred at $m$. Let $K_z$ have paraxial phase $\pi(x-s)^2/(\lambda z)$ with the usual free propagation normalization. At detector coordinate $X$ before magnification take
+
+$$
+F_m(X) = \int_{M_m}K_{L-g}(X,x)T_m(x)
+            \int_S K_g(x,s)T_S(s)F_{\rm in}(s)\,ds\,dx .
+$$
+
+Here $g=240$ µm is the gap, $L$ the sampling-plane distance and $T$ includes any declared edge phase and attenuation. For a source point propagate from the collimator to get $F_{\rm in}$, then average intensities over mutually incoherent source points if that distribution is supplied. Keep losses in blocked modes. The lens and camera follow this propagation. For the sampling slit integrate over its 5 µm window instead. An incoherent sum of the intensities of the two contributions from $S$ discards their cross term. A wave comparator that keeps both fields retains it. A moving material boundary can violate the assumptions of pure path deletion even before registration.
+
+**Central-order prediction.** Neglect edge action in the both-open central field, assume equal rectangular apertures of width $a$ and pitch $d$, negligible wavefront curvature over the openings, and take a real positive effective contrast $v$ after a common phase calibration. In the far field the Fourier integral of either opening gives the single-opening sinc, and the two centres give relative phase $2\pi Xd/(\lambda L)$. With $\operatorname{sinc}(u)=\sin(u)/u$ and $P=\lambda L/d$, the drive up to background and scale is
+
+$$
+f(X)=\operatorname{sinc}^2(\pi aX/(dP))\, [1+v\cos(2\pi X/P)] .
+$$
+
+This reproduces the **form** of S1 under the stated wave assumptions. Let $s_j=\operatorname{sinc}^2(j\pi a/d)$. A central crest exceeds both half-order points. A first-order sample exceeds its inner half-order sample precisely when $v>(s_{1/2}-s_1)/(s_{1/2}+s_1)$, about 0.066 for the SEM ratio. It then exceeds the outer half-order sample too, by monotonicity of the envelope in its first lobe. This gives two side maxima between the flanking half orders without asserting that each maximum lies exactly at $P$. At zero contrast this conclusion fails. The fitted contrasts clear this diagnostic, which does not predict their magnitudes.
+
+Direct arithmetic at $L=240$ mm with the Table S1 SEM pitch 282.7 nm and width 64.6 nm gives $P$ about 42.5 µm and the first envelope zero about 186 µm. The nominal journal pitch of 272 nm gives about 44.2 µm. Imaging the former at 16.58 gives about 0.705 mm per period, **conditional** on the related diffraction fit used to calibrate magnification. These are scale checks. The event zoom has its own calibration. For a slowly varying envelope a box average of width $w$ multiplies the harmonic by $\operatorname{sinc}(\pi w/P)$, about 0.98 for the sampling slit. A general image response instead contributes its normalized Fourier coefficient at the fringe frequency. The reported spot resolution alone does not specify that coefficient or the source coherence. Neither fitted visibility is an independent native prediction.
+
+**Edges and transition.** In the symmetric idealization, reflecting the incident ensemble, mask and screen gives $I_{-m}(-X)=I_m(X)$ by changing variables in both integrals. Residual modulation in the negative order at +2320 nm maps to the positive order at −2320 nm. Symmetry alone does not supply the magnitude or the initial sign. The gap gives a Fresnel length $\sqrt{\lambda g}$ of about 110 nm. With the nominal 4.5 µm opening at +2080 nm the inner edge lies at −170 nm, only 3 nm beyond the nominal −167 nm outside slit edge. The SEM and simulation widths differ. Edge transfer and position uncertainty cannot be ignored here. A geometrical pass/block relay would pass both openings at this nominal setting and would miss the reported asymmetry. Even the authors’ S3 calculation differs from Fig. 2 there. No new fit is used to repair this failure.
+
+Under the assumed drive, detection and exposure law, spatial modulation can survive into expected counter increments. The low-rate display can be produced by accumulating accepted localizations with a fixed point-spread response. The five panel sizes are successive stopping counts. They provide no direct measure of the probability of two fresh raw writes. The separate native contact and detector tests determine how much more is established.
+
+## W · The operative difference between storing a tag and using it
+
+Use [Walborn et al.](https://arxiv.org/pdf/quant-ph/0106078), §§III–V. Treat the two apertures as feeding local quadrature fields $u(x),v(x)$ with the diffractive phase included. Integrate their local bilinears over the collection slit. Denote the resulting sum of individual intensities by $B$, and the real and imaginary cross terms by $C$ and $Z$ respectively, with factors of two. Take real signals in the plate basis with linear polarization $(c,d)$, $c^2+d^2=1$, and partner $(-d,c)$. Write $X=c^2-d^2$. Relative quarter turns on opposite components at the two apertures give signal components $c(u+i v),d(i u+v)$. In this convention $Z=2\operatorname{Im}(\bar u v)$ before integration.
+
+A particularly economical control uses the two plate axes with common weights $(1+m)/2,(1-m)/2$ across all four ordinary settings and their delayed counterparts. Then $X=\pm1$. In the linear range with ready uniform-gap detection, unit efficiency for an unfiltered partner, isolated matched pulses and no background, the following are joint rates per opportunity up to one common scale. Unit transmission and complete rejection at the analyzer are limiting calibrations. The two analyzer orientations are separate programs.
+
+| Program | Rate | Cause |
+|---|---|---|
+| Plates out, analyzer out | $B+C$ | Coherent real cross term |
+| Plates in, analyzer out | $B-mZ$ | Averaging opposite phase shifts |
+| Plates in, analyzer along first axis | $(1-m)(B+Z)/2$ | Partner transmits the $X=-1$ subensemble |
+| Plates in, analyzer along second axis | $(1+m)(B-Z)/2$ | Partner transmits the $X=1$ subensemble |
+
+The two last rows sum to the second. With $m=0$ the unsorted harmonic cancels and the selected rates have opposite modulation when $Z$ varies. An imbalance can leave a residual. This is a sensitivity calculation. No measured amount of imbalance is inferred. A physically stored classical label copied to a timed partner pulse can implement exactly this selection if supplied the same correlation with the signal. With an independently shuffled label the balanced groups both give $B/2$ in expectation. Removing the plates retains the real cross term. Deleting the analyzer loses sorting. Mistiming can lose valid pairs or admit unrelated pulses. If all that survives is a signal total, the paired counts do not follow from that total.
+
+In this control the signal in either isolated slit at a fixed source label has the same polarization up to a phase, with the same partner polarization. A circular signal measurement combined with a linear partner measurement cannot then identify the slit from these polarizations. Matching a conditional fringe is easier than furnishing the required joint marker. The measured scans themselves contain no such discrimination trials. The paper also mentions separate Bell checks. This restricted classical control makes no claim to account for them or the entire prepared state.
+
+**Comparison to the quantum reference.** For the ideal input in Eqs. 5–9 the two joint markers are orthogonal. Circular signal and ordinary linear partner outcomes have opposite pairing for the two apertures. In the alternative measurement of Eq. 14 the relative phases are opposite quarter turns. Under the reference probability rule this allows the opposed coincidence modulations and a cancellation on summation. Eq. 16 also depends on the source phase. These are predictions with supplied quantum structure. The classical field control obtains a similar subset of statistics by retaining an ordinary correlation, without producing that same tag.
+
+**Limits of the comparison.** A coincidence at detector position $x$ requires a fresh pulse on each side and a committed match. In the isolated subcase a fixed correction of propagation delays leaves the table unchanged under reversal of order provided acceptance and the associated response law are unchanged. W changes the partner aperture, distance and exposure. Apply the collection and gate kernels for each configuration. A common collection factor would cancel from a normalized shape. Angle-dependent admission can change $m$ and the shapes. The reported comparison is qualitative. In the ordinary scans compare $N_4/800+N_5/800$ with $N_3/400$ in counts per second. Use $N_8/1000+N_9/1000$ and $N_7/500$ separately. No exact bin-wise identity is reported. The baseline peak and trough test the real cross term. They may **both** have zero imaginary cross term. Opposed modulations over the scan therefore need not give opposite nonzero contrasts at that pair. Without a registered phase the sign there is unresolved. A timing argument for an unchanged earlier signal requires the same initial history and no earlier influence from a changed contact. All outcomes on the other side must be included. Neither that premise nor signal singles can be read off the coincidence plots.
+
+## D · Which ingredient removes the interference term?
+
+[The Nature experiment](https://doi.org/10.1038/25653) uses two momentum paths and two output envelopes. For each output let $u,v$ include the signed Bragg coefficients, phases and shifted beam profiles. Normalize two internal vectors $b,c$ to unity. The quadratic drive prior to the detector response is
+
+$$
+\|u b+v c\|^2 = |u|^2+|v|^2+2\operatorname{Re}(\bar u v\langle b,c\rangle).
+$$
+
+For an ideal balanced splitter the outputs have opposite signs of the cross term. A common component permits fringes. Orthogonal components remove the term in the sum, even with no read of the internal state. Resolving the corresponding components separately leaves the two individual profiles. Equal integrated weights and matched fluorescence response give half the pooled yield per component. The ideal quantum calculation of Eqs. 1–4 uses internal atomic states as the tags. A vector-wave control has the same quadratic algebra. A random relative phase with zero mean phasor also removes the pooled cross term without requiring a usable tag. This latter control alone supplies no resolved internal-state read. A sham that keeps the phase averaging but disconnects the record tests that difference.
+
+For the simple competing model of an independent random translation $Y$ of the entire pattern, variances of normalized finite-variance envelopes add. At spatial frequency $k$ the Fourier modulus is multiplied by $|\mathbb{E}\exp(i kY)|$. Recentring and applying $\cos z\ge1-z^2/2$ gives a lower bound $1-k^2\operatorname{Var}(Y)/2$. Reducing that modulus to a fraction at most $\eta<1$ therefore requires added variance at least $2(1-\eta)/k^2$. This concerns a convolution and a nonzero Fourier component. The reported fitted visibility is not automatically that component. The observed envelope comparison and the authors’ recoil calculation challenge a simple large random kick. Missing width errors, the recoil tails and a finite-resolution fringe null prevent a numerical exclusion here.
+
+Apply the two output responses and fluorescence gate over the reported 1 ms exposure. For equal and then orthogonal internal components the model permits the shorter-spacing comparison of Figs. 2a and 4. Finer fringes at the longer pulse separation are more vulnerable to a low-pass response. The exact unmarked visibilities would require the response and coherence calibration. The derivation assumes the relevant component structure and loading. It does not derive hyperfine dynamics, a transferable slit trajectory or a quantum eraser in D.
+
+## Interfaces that remain conditional
+
+The preparation law, masks and contact programs, quadratic response, stock law, gain, recovery, delivery and gate supply distinct physical functions. In particular an assumed measurement channel cannot become a conclusion by representing it as reversible evolution. A substitution from the cubic model would have to preserve the input and rejected modes, spatiotemporal calibration and full distribution of receiver effects. No such calibration is used here. The three empirical comparisons constrain different projections of a common sequence of operations. They do not supply a joint law across instruments.

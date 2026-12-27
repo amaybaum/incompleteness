@@ -1,0 +1,39 @@
+lean/RevIV.lean:424:52: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [swapStep]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+lean/RevIV.lean:503:25: warning: Variable name `hν` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hν
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OIBridge.RevIV.fwd_overlap_forces_return_indivisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.fwdRouted_toForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.fwdRoutedAtStorage_toForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.fwd_routed_forces_return_indivisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.fwd_routedAtStorage_forces_return_indivisibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.RevIV.fwd_return_after_of_W2s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.fwd_overlap_return_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.fwd_routed_forces_indivisible_somewhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.fwd_routedAtStorage_forces_indivisible_somewhere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OIBridge.RevIV.spec_I1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.spec_I2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.kc4_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.kw_influence_of_full_support_w4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.kw_influence_of_ds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.kw_swap_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.kw_collapse_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.keq_gap_of_indivisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.keq_nonperm_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.keq_indivisible_of_gap_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.keq_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.p1_six_fiInfty_w4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIV.wt_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]

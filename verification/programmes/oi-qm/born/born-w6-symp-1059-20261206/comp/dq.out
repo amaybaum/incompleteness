@@ -1,0 +1,18 @@
+== l_t = intersection of site images under (0|I)M^t, dimension per t = 0..P-1
+q=3 L=2 P=6 dim l_t: [0, 2, 0, 0, 2, 0]  all zero: False
+q=3 L=3 P=9 dim l_t: [0, 1, 1, 1, 0, 1, 1, 1, 0]  all zero: False
+q=3 L=4 P=12 dim l_t: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  all zero: True
+q=3 L=5 P=15 dim l_t: [0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0]  all zero: False
+q=5 L=2 P=10 dim l_t: [0, 2, 2, 2, 0, 0, 2, 2, 2, 0]  all zero: False
+q=5 L=3 P=15 dim l_t: [0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0]  all zero: False
+q=5 L=4 P=20 dim l_t: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  all zero: True
+q=5 L=5 P=25 dim l_t: [0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0]  all zero: False
+== literal DQ: window-artefact model, N = P+1, sector P blurred along p_0
+q=3 L=3: PVM blocks exact: True; DQ (i) for t=0..P-1: True (2439 (preparation,t) pairs, all preparations); DQ (ii) by construction; [Q_0(y),Q_1(y')] U^(P-1)|0,0> != 0 at (y,y')=((0, 0, 0), (0, 0, 0))
+q=3 L=4: PVM blocks exact: True; DQ (i) for t=0..P-1: True (34992 (preparation,t) pairs, single-site preparations; the rest by linearity); DQ (ii) by construction; [Q_0(y),Q_1(y')] U^(P-1)|0,0> != 0 at (y,y')=((0, 0, 0, 0), (0, 0, 0, 0))
+== all-times variant: clock model N = P, Fourier PVM on sectors with l_t != 0
+q=3 L=3: blurred times [1, 2, 3, 5, 6, 7]; PVM blocks exact: True; DQ (i) for t=0..2P-1: True (4878 pairs, all preparations); U^P = I; [Q_0(y), Q_1(y')] |0,0> != 0 at (y,y')=((0, 0, 0), (0, 0, 0)); |0,0> lies in S
+q=5 L=3: blurred times [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13]; PVM blocks exact: True; DQ (i) for t=0..2P-1: True (56250 pairs, single-site preparations; the rest by linearity); U^P = I; [Q_0(y), Q_1(y')] |0,0> != 0 at (y,y')=((0, 0, 0), (0, 0, 0)); |0,0> lies in S
+q=3 L=5: blurred times [2, 4, 5, 9, 10, 12]; PVM blocks exact: True; DQ (i) for t=0..2P-1: True (984150 pairs, single-site preparations; the rest by linearity); U^P = I; [Q_0(y), Q_2(y')] |0,0> != 0 at (y,y')=((0, 0, 0, 0, 0), (0, 0, 0, 0, 0)); |0,0> lies in S
+== support bound at q=3, L=3
+single-site preparations: 243; the 81 fibres free at site 0 are pairwise disjoint: True; clique bound dim K >= 81 = |V|/q^2 (maximal: disjoint q^2-sets in |V| = 729 points); on the first 120 preparations, forced orthogonality coincides with disjoint fibres: True

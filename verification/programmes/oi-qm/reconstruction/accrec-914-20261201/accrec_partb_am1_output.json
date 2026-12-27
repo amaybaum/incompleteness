@@ -1,0 +1,718 @@
+{
+ "C-NULL": {
+  "DS": true,
+  "Departure": true,
+  "R": true,
+  "R1": false,
+  "R2": false,
+  "R4": 0,
+  "contact_ticks": [
+   2,
+   3,
+   4
+  ],
+  "known_answer": "NO-WRITE",
+  "label": "NO-WRITE",
+  "pass": true,
+  "t_c": 4,
+  "t_f": 2,
+  "t_w": 5
+ },
+ "C-PASS": {
+  "DS": true,
+  "Departure": true,
+  "R": true,
+  "R1": true,
+  "R2": true,
+  "R4": 1,
+  "contact_ticks": [
+   2,
+   3,
+   4
+  ],
+  "known_answer": "WRITE-HOLD",
+  "label": "WRITE-HOLD",
+  "pass": true,
+  "t_c": 4,
+  "t_f": 2,
+  "t_w": 5
+ },
+ "C-TRANS": {
+  "DS": true,
+  "Departure": true,
+  "R": true,
+  "R1": true,
+  "R2": false,
+  "R4": 0,
+  "contact_ticks": [
+   2,
+   3,
+   4
+  ],
+  "known_answer": "WRITE-TRANSIENT",
+  "label": "WRITE-TRANSIENT",
+  "pass": true,
+  "t_c": 4,
+  "t_f": 2,
+  "t_w": 5
+ },
+ "K1": {
+  "first_failure": null,
+  "first_tick_defect_off_line": null,
+  "first_tick_defect_outside_ternary": null,
+  "max_abs_y_free_b1": 1,
+  "n_defect_sites_at_horizon": 3,
+  "pass": true,
+  "trace_t0_to_t30": [
+   {
+    "dev_sites_x1": [
+     -11,
+     -10
+    ],
+    "max_abs_y": 1,
+    "t": 0
+   },
+   {
+    "dev_sites_x1": [
+     -11,
+     -10,
+     -9
+    ],
+    "max_abs_y": 1,
+    "t": 1
+   },
+   {
+    "dev_sites_x1": [
+     -11,
+     -10,
+     -9
+    ],
+    "max_abs_y": 1,
+    "t": 2
+   },
+   {
+    "dev_sites_x1": [
+     -10,
+     -9
+    ],
+    "max_abs_y": 1,
+    "t": 3
+   },
+   {
+    "dev_sites_x1": [
+     -10,
+     -9,
+     -8
+    ],
+    "max_abs_y": 1,
+    "t": 4
+   },
+   {
+    "dev_sites_x1": [
+     -10,
+     -9,
+     -8
+    ],
+    "max_abs_y": 1,
+    "t": 5
+   },
+   {
+    "dev_sites_x1": [
+     -9,
+     -8
+    ],
+    "max_abs_y": 1,
+    "t": 6
+   },
+   {
+    "dev_sites_x1": [
+     -9,
+     -8,
+     -7
+    ],
+    "max_abs_y": 1,
+    "t": 7
+   },
+   {
+    "dev_sites_x1": [
+     -9,
+     -8,
+     -7
+    ],
+    "max_abs_y": 1,
+    "t": 8
+   },
+   {
+    "dev_sites_x1": [
+     -8,
+     -7
+    ],
+    "max_abs_y": 1,
+    "t": 9
+   },
+   {
+    "dev_sites_x1": [
+     -8,
+     -7,
+     -6
+    ],
+    "max_abs_y": 1,
+    "t": 10
+   },
+   {
+    "dev_sites_x1": [
+     -8,
+     -7,
+     -6
+    ],
+    "max_abs_y": 1,
+    "t": 11
+   },
+   {
+    "dev_sites_x1": [
+     -7,
+     -6
+    ],
+    "max_abs_y": 1,
+    "t": 12
+   },
+   {
+    "dev_sites_x1": [
+     -7,
+     -6,
+     -5
+    ],
+    "max_abs_y": 1,
+    "t": 13
+   },
+   {
+    "dev_sites_x1": [
+     -7,
+     -6,
+     -5
+    ],
+    "max_abs_y": 1,
+    "t": 14
+   },
+   {
+    "dev_sites_x1": [
+     -6,
+     -5
+    ],
+    "max_abs_y": 1,
+    "t": 15
+   },
+   {
+    "dev_sites_x1": [
+     -6,
+     -5,
+     -4
+    ],
+    "max_abs_y": 1,
+    "t": 16
+   },
+   {
+    "dev_sites_x1": [
+     -6,
+     -5,
+     -4
+    ],
+    "max_abs_y": 1,
+    "t": 17
+   },
+   {
+    "dev_sites_x1": [
+     -5,
+     -4
+    ],
+    "max_abs_y": 1,
+    "t": 18
+   },
+   {
+    "dev_sites_x1": [
+     -5,
+     -4,
+     -3
+    ],
+    "max_abs_y": 1,
+    "t": 19
+   },
+   {
+    "dev_sites_x1": [
+     -5,
+     -4,
+     -3
+    ],
+    "max_abs_y": 1,
+    "t": 20
+   },
+   {
+    "dev_sites_x1": [
+     -4,
+     -3
+    ],
+    "max_abs_y": 1,
+    "t": 21
+   },
+   {
+    "dev_sites_x1": [
+     -4,
+     -3,
+     -2
+    ],
+    "max_abs_y": 1,
+    "t": 22
+   },
+   {
+    "dev_sites_x1": [
+     -4,
+     -3,
+     -2
+    ],
+    "max_abs_y": 1,
+    "t": 23
+   },
+   {
+    "dev_sites_x1": [
+     -3,
+     -2
+    ],
+    "max_abs_y": 1,
+    "t": 24
+   },
+   {
+    "dev_sites_x1": [
+     -3,
+     -2,
+     -1
+    ],
+    "max_abs_y": 1,
+    "t": 25
+   },
+   {
+    "dev_sites_x1": [
+     -3,
+     -2,
+     -1
+    ],
+    "max_abs_y": 1,
+    "t": 26
+   },
+   {
+    "dev_sites_x1": [
+     -2,
+     -1
+    ],
+    "max_abs_y": 1,
+    "t": 27
+   },
+   {
+    "dev_sites_x1": [
+     -2,
+     -1,
+     0
+    ],
+    "max_abs_y": 1,
+    "t": 28
+   },
+   {
+    "dev_sites_x1": [
+     -2,
+     -1,
+     0
+    ],
+    "max_abs_y": 1,
+    "t": 29
+   },
+   {
+    "dev_sites_x1": [
+     -1,
+     0
+    ],
+    "max_abs_y": 1,
+    "t": 30
+   }
+  ]
+ },
+ "K2": {
+  "pass": true
+ },
+ "evaluator_free_b0_equals_N(t)": true,
+ "headline": "NEGATIVE-SCOPED",
+ "parameters": {
+  "T_h": 24,
+  "amendment": "AM1",
+  "c": 32768,
+  "cap": 72,
+  "horizon": 97,
+  "q": 65536,
+  "signal_window_t0": {
+   "-10": [
+    0,
+    -1
+   ],
+   "-11": [
+    -1,
+    0
+   ],
+   "-12": [
+    0,
+    -1
+   ],
+   "-13": [
+    -1,
+    0
+   ],
+   "-14": [
+    0,
+    1
+   ],
+   "-15": [
+    1,
+    0
+   ],
+   "-8": [
+    0,
+    -1
+   ],
+   "-9": [
+    -1,
+    0
+   ]
+  },
+  "wire_segment": [
+   -200,
+   200
+  ]
+ },
+ "placements": [
+  {
+   "delta": 1,
+   "k": 0,
+   "label": "NOT-READY"
+  },
+  {
+   "delta": 1,
+   "k": 1,
+   "label": "NOT-READY"
+  },
+  {
+   "delta": 1,
+   "k": 2,
+   "label": "NOT-READY"
+  },
+  {
+   "delta": 1,
+   "k": 3,
+   "label": "NOT-READY"
+  },
+  {
+   "delta": 2,
+   "k": 0,
+   "label": "NOT-READY"
+  },
+  {
+   "DESTRUCTIVE": true,
+   "DS": true,
+   "Departure": false,
+   "R": true,
+   "R1": true,
+   "R2": false,
+   "R4": 0,
+   "contact_ticks": [
+    25,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72
+   ],
+   "delta": 2,
+   "k": 1,
+   "label": "CARRIER-RETAINED",
+   "line_residue_after_t_c": true,
+   "t_c": 72,
+   "t_f": 25,
+   "t_w": 73
+  },
+  {
+   "DESTRUCTIVE": true,
+   "DS": true,
+   "Departure": false,
+   "R": true,
+   "R1": true,
+   "R2": false,
+   "R4": 0,
+   "contact_ticks": [
+    25,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72
+   ],
+   "delta": 2,
+   "k": 2,
+   "label": "CARRIER-RETAINED",
+   "line_residue_after_t_c": true,
+   "t_c": 72,
+   "t_f": 25,
+   "t_w": 73
+  },
+  {
+   "delta": 2,
+   "k": 3,
+   "label": "NOT-READY"
+  }
+ ],
+ "plan": {
+  "commit": "6149ddd155260ecd5bd43c91a400319854969c14",
+  "path": "verification/programmes/oi-qm/reconstruction/accrec-914-20261201/QM-ACCREC-PLAN.md"
+ },
+ "procedural": {
+  "P1_current_slice_reads_only": true,
+  "P2_no_decoder_receives_b": true,
+  "P3_exact_region": "wire segment |x1| <= 200; sites with |x1| <= 200 - t are exact at tick t; all reads at |x1| <= 103",
+  "P4_lemma21_window_all_runs": true
+ },
+ "readiness": [
+  {
+   "decided_in_4_ticks": true,
+   "delta": 1,
+   "first_deviation": {
+    "clause": "other",
+    "n_dev": 1,
+    "nbr_sum_prev_tick": 2,
+    "site": [
+     -1,
+     1,
+     0
+    ],
+    "t": 2,
+    "y": 1
+   },
+   "k": 0,
+   "max_abs_y": 1,
+   "ready": false,
+   "window_ok": true
+  },
+  {
+   "decided_in_4_ticks": true,
+   "delta": 1,
+   "first_deviation": {
+    "clause": "block",
+    "n_dev": 1,
+    "nbr_sum_prev_tick": -2,
+    "site": [
+     0,
+     1,
+     0
+    ],
+    "t": 1,
+    "y": -1
+   },
+   "k": 1,
+   "max_abs_y": 1,
+   "ready": false,
+   "window_ok": true
+  },
+  {
+   "decided_in_4_ticks": true,
+   "delta": 1,
+   "first_deviation": {
+    "clause": "block",
+    "n_dev": 1,
+    "nbr_sum_prev_tick": -2,
+    "site": [
+     1,
+     1,
+     0
+    ],
+    "t": 2,
+    "y": -1
+   },
+   "k": 2,
+   "max_abs_y": 1,
+   "ready": false,
+   "window_ok": true
+  },
+  {
+   "decided_in_4_ticks": true,
+   "delta": 1,
+   "first_deviation": {
+    "clause": "other",
+    "n_dev": 1,
+    "nbr_sum_prev_tick": 2,
+    "site": [
+     2,
+     1,
+     0
+    ],
+    "t": 1,
+    "y": 1
+   },
+   "k": 3,
+   "max_abs_y": 1,
+   "ready": false,
+   "window_ok": true
+  },
+  {
+   "decided_in_4_ticks": true,
+   "delta": 2,
+   "first_deviation": {
+    "clause": "other",
+    "n_dev": 1,
+    "nbr_sum_prev_tick": -2,
+    "site": [
+     1,
+     1,
+     0
+    ],
+    "t": 2,
+    "y": -1
+   },
+   "k": 0,
+   "max_abs_y": 1,
+   "ready": false,
+   "window_ok": true
+  },
+  {
+   "decided_in_4_ticks": true,
+   "delta": 2,
+   "first_deviation": null,
+   "k": 1,
+   "max_abs_y": 1,
+   "ready": true,
+   "window_ok": true
+  },
+  {
+   "decided_in_4_ticks": true,
+   "delta": 2,
+   "first_deviation": null,
+   "k": 2,
+   "max_abs_y": 1,
+   "ready": true,
+   "window_ok": true
+  },
+  {
+   "decided_in_4_ticks": true,
+   "delta": 2,
+   "first_deviation": {
+    "clause": "other",
+    "n_dev": 1,
+    "nbr_sum_prev_tick": -2,
+    "site": [
+     0,
+     1,
+     0
+    ],
+    "t": 1,
+    "y": -1
+   },
+   "k": 3,
+   "max_abs_y": 1,
+   "ready": false,
+   "window_ok": true
+  }
+ ],
+ "runs_executed": [
+  "free b=0",
+  "free b=1 (K1)",
+  "block alone (K2)",
+  "with-block b=0 delta=1 k=0",
+  "with-block b=0 delta=1 k=1",
+  "with-block b=0 delta=1 k=2",
+  "with-block b=0 delta=1 k=3",
+  "with-block b=0 delta=2 k=0",
+  "with-block b=0 delta=2 k=1",
+  "with-block b=0 delta=2 k=2",
+  "with-block b=0 delta=2 k=3",
+  "with-block b=1 delta=2 k=1",
+  "with-block b=1 delta=2 k=2"
+ ],
+ "runs_not_executed": [],
+ "schema": "qm-accrec-partb-am1/1",
+ "verdict_text": "No ready listed placement gives a persistent record in Q at c. This is a negative for the listed data only; it is not an obstruction for R_q or for nonlinear rules."
+}

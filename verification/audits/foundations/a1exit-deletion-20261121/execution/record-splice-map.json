@@ -1,0 +1,5733 @@
+{
+ "schema": "a1exit-execution-record-splice-map-v1",
+ "plan": "f0fc684e19319f1ed8a725c84d2d7cc415f97fbd",
+ "base": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "edits_json_sha256": "fe3218f5f5493aa18bcfa1221b690947fb0f6a4587ca31544c22a65c5614eafc",
+ "ledger_json_sha256": "d3baa034851045696de5e5111ac8f3cd5fdf90c62abd4726caeb94238ec2f4e0",
+ "ledger_edits_sha256": "fe3218f5f5493aa18bcfa1221b690947fb0f6a4587ca31544c22a65c5614eafc",
+ "records": 477,
+ "splices": 475,
+ "retained_unchanged": [
+  "D032",
+  "D039"
+ ],
+ "splices_without_record": [],
+ "mismatches": [],
+ "method": "each record of edits.json at F is matched to the splice of ledger.json at F with its id; the splice file equals the record file, the old bytes at the span of H hash to the splice and record old sha256, and the new text equals the record new; D032 and D039 are listed in retained_unchanged with old equal to new and no splice",
+ "rows": [
+  {
+   "record": "D001",
+   "splice": "D001",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    10569,
+    10742
+   ],
+   "old_sha256": "4d5a861592b9e90472141cb16146924d07dea2f3ba12a196915740201d65b216",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D002",
+   "splice": "D002",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    14341,
+    14460
+   ],
+   "old_sha256": "2e8fb765789141a8158a7235141d563bf969464690966934a1941be600363063",
+   "new_sha256": "121f4c66258cdd2ec30613bc4862635ffc3da2b8186117845f1d1f9a15589be9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D003",
+   "splice": "D003",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    45452,
+    45546
+   ],
+   "old_sha256": "ef1b28528c68e803020be1b75372c48b18017ff5ad4b6fa2be79446221c897d5",
+   "new_sha256": "3730b72617cfb68f3442baafabe370049ac686b94d8e4ff72a7c81859c74abdc",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D004",
+   "splice": "D004",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    47882,
+    47957
+   ],
+   "old_sha256": "ff231ff7869e6c6f3b3f26467b2968467b302234ff1a1592536456570bcec974",
+   "new_sha256": "80088feef5ba358262b13993ab65e6497f031d3bba30c219771adc935999a8d6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D005",
+   "splice": "D005",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    88537,
+    88641
+   ],
+   "old_sha256": "7fdacf99124901e712bb5aee018d63fcb552bcac84c22bd1782e1ba35131b491",
+   "new_sha256": "4cea362dcb42f5dfcf4c62cfa17738ce4fae964bfdc3acca55202a07ea6f91bc",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D006",
+   "splice": "D006",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    105956,
+    106019
+   ],
+   "old_sha256": "a8bd4977c48f0281260b6e18777338966d628d09f3686ea77222ca1980afedd8",
+   "new_sha256": "de6f22c8cac95b39b141dccf4e05265c224e3c2d0d4636b57aa5034d68df2bbf",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D007",
+   "splice": "D007",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    231236,
+    231323
+   ],
+   "old_sha256": "f53ac6c958f50f69b674edc8cb94dc3ef935883bf2ec8f6bec0f9452e910b069",
+   "new_sha256": "817b9bef2fdef53416bb5d01f786888b8b9fd38a3a42a6bcdb53e285d73ab1b7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D008",
+   "splice": "D008",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    236724,
+    236800
+   ],
+   "old_sha256": "1bb885ddf54d214bfb186d8be8b09f0018fd91322ae8cfb323f6c3aa3c4c6209",
+   "new_sha256": "8eb2d011c80e2876f5a8a95e2585ea9db3446a52f8ed71cac9fadb98b779a3a2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D009",
+   "splice": "D009",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    274420,
+    274490
+   ],
+   "old_sha256": "78fe089607517915ba4b2672b7b3d2a25507e2c1e4b45ebe9de903fcf6504628",
+   "new_sha256": "5244bf5f0a6f303d79d713951db46e08768d97fd1ff95b8dc958bd55f711d497",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D010",
+   "splice": "D010",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    303566,
+    303836
+   ],
+   "old_sha256": "682ae3131f84e61dacc68285634dd3db2758e73efbcb02aa9760fc3ec022e466",
+   "new_sha256": "8c8a026542111623748de1a22f078b90c8d38e41b93d5d9d4d5d5991a88e7b50",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D011",
+   "splice": "D011",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    304197,
+    304273
+   ],
+   "old_sha256": "4c243a43548a25bd07a4c22e0f7f9a85c67a1194f650e6fb14d3f9e063d41ff5",
+   "new_sha256": "6e27fdd6b003735158537fd85b41d385f4f885f31dcea34e0e345b5d1dcbb6e7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D012",
+   "splice": "D012",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    313661,
+    313870
+   ],
+   "old_sha256": "41d63e466077dc80cbdb3e708a8601ae616c33c3821ea31a489cbd25296b7296",
+   "new_sha256": "3ed664b481f44d7d41f780eaa71ea510904279105bcfbbe8715fe78e64988ab8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D013",
+   "splice": "D013",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    17625,
+    17654
+   ],
+   "old_sha256": "cc10da9fc084bfa86a62ef668a7562777737ec28c8008e680cfeeea52a3bc8a3",
+   "new_sha256": "2180e6922fc2264b339a11485307b49d315445467f7bbe43f3ae2871205f2b73",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D014",
+   "splice": "D014",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    17765,
+    17800
+   ],
+   "old_sha256": "aae5490ecca97de1af5506096ad479b92ef237fa1089cbad4f49d735abc6605f",
+   "new_sha256": "7d436b583b43e959c42d48fcb9e006a81b5f95007a61ebcc9862717e31dc2c81",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D015",
+   "splice": "D015",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    21505,
+    21543
+   ],
+   "old_sha256": "b4ab55a382c4ecb4d66dd306c99c5d2a64b2b8884288a396dc3a145ea1a33c0b",
+   "new_sha256": "c84515c86dd14abc60844295309f34e5ed497b94d14c3a414cc4a76bc80951b8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D016",
+   "splice": "D016",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    36480,
+    36523
+   ],
+   "old_sha256": "c97760b0b4169a4e34b830844399783dac9b9c7bf010f773974687002959a100",
+   "new_sha256": "3e8c908d18807d0d8e344271dd877e46a4d9e1d55bf3fb4ba2d65cb7e29d2f78",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D017",
+   "splice": "D017",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    36657,
+    36692
+   ],
+   "old_sha256": "58760fc44e56b3d7ed462b5ad503a93bc86e9af266064a5659086d0ac66a733e",
+   "new_sha256": "029e87e87cfefc0d48fbd148779fe7781ed5adcc255af913344398f0003e1554",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D018",
+   "splice": "D018",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    37256,
+    37290
+   ],
+   "old_sha256": "cc9cc7e822482cb3169f9aa83c4af94846aded4f593afdec900d33524b8d663b",
+   "new_sha256": "b51c67ba709cc01364a269c05952480745905317e7e58b1c2175dbdca1a26d88",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D019",
+   "splice": "D019",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    39374,
+    39407
+   ],
+   "old_sha256": "02c6dee2581e48b6f2c59a91f510f2df59a2ff2cbfe5aa2f8a411af63f99bcc2",
+   "new_sha256": "6bd2d7bf691709be83ca34752864831967ea2402be2907c99cf4b659b9c2e636",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D020",
+   "splice": "D020",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    40910,
+    40962
+   ],
+   "old_sha256": "8fdeed63045f1920f9ead6584bf7a3241b3548a5a3141cc67d485e2175277b02",
+   "new_sha256": "a2ae3a49d708bc84fbccafac89e1d97a77cf2fb2cb2aac00c7232a85ae63fbbb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D021",
+   "splice": "D021",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    45245,
+    45314
+   ],
+   "old_sha256": "757cf19dae0bad3b8fe9a9437a509142b7cc2ba9c01ef95bfaad21661343feda",
+   "new_sha256": "59311347ba5943e1ea16524b72a68f6c3027c0ec73280a797339666f40d0bfae",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D022",
+   "splice": "D022",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    60408,
+    60454
+   ],
+   "old_sha256": "f331c691b5974741a5dbef340b9118dbd6fca8d49b1a0136e732aab16ed104b6",
+   "new_sha256": "51e397250193e98197b20714791277639e269c6d6804ae902a21361f3caf4593",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D023",
+   "splice": "D023",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    67304,
+    67368
+   ],
+   "old_sha256": "05504e68c563dfd893eea07a909ae039cd613d2d5a4ba3296060efdbc48d8aa5",
+   "new_sha256": "de6331bfb3763a9389cac0846bbeaab1ca55f405495edebe665a828f5ec38e65",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D024",
+   "splice": "D024",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    67397,
+    67444
+   ],
+   "old_sha256": "fa8cfb009006d83a494a43e02db9e9b1041324c7909f11f9c96bf7740da4e2b4",
+   "new_sha256": "6dc5ccedbe364c8e8cbc2cc61910571357d5cdd092bbfcbe2c71d0a5b534c2a0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D025",
+   "splice": "D025",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    67957,
+    68004
+   ],
+   "old_sha256": "31b914170186c768f57184c0c60b20b216a9c0ade0a0f4f2eb1d8178d7706842",
+   "new_sha256": "33ad8905d5fc89926cbcab97dfb78c0ee28c3182fc384f65143644b2287f33ad",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D026",
+   "splice": "D026",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    68245,
+    68444
+   ],
+   "old_sha256": "da6d288790475ce677ba2eac17f1da75a76b0dd611dc527e67da03a744e22c32",
+   "new_sha256": "1096fea476ba417ae50a3868c3429b72c966f09110cb4f067bb51ceb96fb3a0e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D027",
+   "splice": "D027",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    69511,
+    69548
+   ],
+   "old_sha256": "8cd4f1f13f90f8549e9d9ff7159ff65383369eb4a64f714367ed095146afa82d",
+   "new_sha256": "23640bdcefefa8f580c853676c79601c363ef16d8c3f18cddf27caa771a54ea2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D028",
+   "splice": "D028",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    74364,
+    74403
+   ],
+   "old_sha256": "76621c4ac31719e14459488516a04b3e357cfeab4d39ec7944ba577a59e85707",
+   "new_sha256": "baaa85c29e2a0a42e6086d09568db96608ecd57f13410dcb212ea3181762f9e1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D029",
+   "splice": "D029",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    86135,
+    86183
+   ],
+   "old_sha256": "dc3f894df0bc2749c446c5037c60634bc04d6be81642508732219fcf19f49906",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D030",
+   "splice": "D030",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    91887,
+    91943
+   ],
+   "old_sha256": "55786d3d374ed1c15465346379aa179929b49a6775ef2716e12fca9323eeef8f",
+   "new_sha256": "797b14be61e9b94a3b83a811d93511ba78a1e16b0ac2621880599bb8137ad394",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D031",
+   "splice": "D031",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    117813,
+    117867
+   ],
+   "old_sha256": "c163aabe9eae793f594adf4fbcdef4c0041a0f101790f0510eba145ad63fe675",
+   "new_sha256": "320fbfd6dc4d4281f714c5ec4f382a84032a5806462ef08cb66d708af7f9bd01",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D032",
+   "file": "papers/SM.md",
+   "disposition": "retained-site record (ledger retained_unchanged), no splice",
+   "old_equals_new": true,
+   "in_splices": false
+  },
+  {
+   "record": "D033",
+   "splice": "D033",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    11344,
+    11430
+   ],
+   "old_sha256": "d6e853ef4e4b053452283a879cc31afabab0a23bf39b4b2787e0d4303b41c99b",
+   "new_sha256": "dc5d93046175c1e55be27f279848c91cf5eb15a7885379863037dd90eeea87e2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D034",
+   "splice": "D034",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    22595,
+    22642
+   ],
+   "old_sha256": "1c71dd3b6af2cfc3305e8636611e2efe383a66bde6be7da7b6d146cda2d00ec9",
+   "new_sha256": "35a07a3cef9afc66d37576987854e6624e1419487ec4ffedd8851834d426da89",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D035",
+   "splice": "D035",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    74915,
+    74970
+   ],
+   "old_sha256": "2200ca4d31271902d2176e3262527ea88a648e672c98a922f84b575baa59fc4b",
+   "new_sha256": "68aaf71120ebebb33bf7b3956fa10004bfd390179eb0ac8b65cb892bd0a5a8b6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D036",
+   "splice": "D036",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    87637,
+    87730
+   ],
+   "old_sha256": "5eb96dad93585762139f6d3927ea890e98a95be2f554e1d445773e003380cb5a",
+   "new_sha256": "5ea30a8717593997eaf954173769e5193ae8851e55b404f87464c15aa4297db4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D037",
+   "splice": "D037",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    92326,
+    92393
+   ],
+   "old_sha256": "b6616ac415588916e0ba94535cab2de9d381d70e142312801ce7be9950b66981",
+   "new_sha256": "b36d727c7bbb30c678c37eedc9ce06dbbc70ddc13666cb223db67f504eb1053c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D038",
+   "splice": "D038",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    121300,
+    121351
+   ],
+   "old_sha256": "d0fb377b3815fc74974a27119b6a6a93f6fb0a357f3e733e1161ef7fc43b8459",
+   "new_sha256": "5c14ebdad401d59208f5bc6088129e0744eb63514b9d7397bba4a7ff930426d9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D039",
+   "file": "papers/GR.md",
+   "disposition": "retained-site record (ledger retained_unchanged), no splice",
+   "old_equals_new": true,
+   "in_splices": false
+  },
+  {
+   "record": "D040",
+   "splice": "D040",
+   "file": "papers/GR.md",
+   "span_at_H": [
+    16851,
+    16896
+   ],
+   "old_sha256": "4efd665790a59b421f7edb77dfa60ba03c423efdfc16f7fa55aee386f2d80039",
+   "new_sha256": "f175ad42e0cdd1832c6a51ffff3811d3ae40ce71bde374a384b9f0bb8486300a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D041",
+   "splice": "D041",
+   "file": "papers/GR.md",
+   "span_at_H": [
+    17343,
+    17383
+   ],
+   "old_sha256": "429e35b11309516de71c4f4a2881bb0c8a1a7d4b275a322ca67701d5142e6fe8",
+   "new_sha256": "0bb6083f381b65e78825f0530374a593e62ff43691d21e59b937dea59efe75e1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D042",
+   "splice": "D042",
+   "file": "papers/GR.md",
+   "span_at_H": [
+    29565,
+    29626
+   ],
+   "old_sha256": "0c9f18ffe9af455f8848ddd047af3258ec347395231d927df9afea0ddd4418df",
+   "new_sha256": "44dffbab17de6a328374e480ad1268f8d2515546d8e0a23dacba5cf83ec33f56",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D043",
+   "splice": "D043",
+   "file": "papers/GR.md",
+   "span_at_H": [
+    94180,
+    94233
+   ],
+   "old_sha256": "220b288fe96e946a68ddc3110400fb2eaaf1ccfa447231db994c9f277a0d6b11",
+   "new_sha256": "8e5f4d879a69e98bc9310ee311a5e8c6f25792456ee9947884b8b3f4870a2f4f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D044",
+   "splice": "D044",
+   "file": "papers/GR.md",
+   "span_at_H": [
+    97803,
+    97859
+   ],
+   "old_sha256": "5929fda88e317a60ac37a555e5c70fbe51324fa381b60e3f6a5e2d8649ff92f9",
+   "new_sha256": "58db280d3ccdd5232cd6af4958e6ffd4478e99ebc15f3bea4756a610f279bd6b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D045",
+   "splice": "D045",
+   "file": "papers/GR.md",
+   "span_at_H": [
+    174564,
+    174640
+   ],
+   "old_sha256": "a903fa64742ee1925dec3a1002f23de363c36aab9bedc71a86f1a69461d4433c",
+   "new_sha256": "32f1b4a7eb5018ba62672f9b5e1bddbf49f54e2acbec72cd736f0ea8cc19b80b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D046",
+   "splice": "D046",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    14706,
+    14778
+   ],
+   "old_sha256": "c3a2fa879f9c15a782b18b6e34c5157872b92cfda1e1556a3be9bf73ed891553",
+   "new_sha256": "67e4a6428d96546be78799a39fd171cd1d485b5f254f8f4b0c41bb65a7d0a4c2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D047",
+   "splice": "D047",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    14566,
+    14631
+   ],
+   "old_sha256": "21fe5751405a4b8fe0d839b72fe1d65b97d08b8254f2a3c30e6da03e9607bd92",
+   "new_sha256": "30f48d752ddae241a41a30403cdb99eaef344a6c5d1683e19b080d029adbfa10",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D048",
+   "splice": "D048",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    14865,
+    14915
+   ],
+   "old_sha256": "2bd1a39361481d5af0e0665989fb84b6a4fcf374d249548b8748ea2a30b77f11",
+   "new_sha256": "0aa0fe24bd39db2082f471074b4686ea757a2b75c40328d99c074a086cf15510",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D049",
+   "splice": "D049",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    15370,
+    15408
+   ],
+   "old_sha256": "ff49e606c063d1d9e90f5b1535456d6cd83623a5174f04e6ddfd2cb96bc18410",
+   "new_sha256": "4e74f0141f1c31c964a026a35ecaa36ffb0db87b03384ac0102cd8b7a0bd70c1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D050",
+   "splice": "D050",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    23318,
+    23375
+   ],
+   "old_sha256": "f54014a14cf21fbd3a32ea70a8eb2d11dd4f25f3e4a0476bc3f7fae5e2d4386f",
+   "new_sha256": "93a06d4a9d082623c4b462cb768e99978d15e3ef2316604682a531b6113ddc84",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D051",
+   "splice": "D051",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    23377,
+    23410
+   ],
+   "old_sha256": "311559439676f302ab1fab9ffbceeb501fb0e533aea76d1c2ffa925d899858f1",
+   "new_sha256": "77ff1c701438c32de47bb56606d912ac30a8f434ea4887144de706b818f9598a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D052",
+   "splice": "D052",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    23806,
+    23861
+   ],
+   "old_sha256": "2963a8bd597a2186765c7c614d423bb2a7b1d40e92135b956641284ae8dcfeb7",
+   "new_sha256": "ebae4dd9c3c337b077ae4547d657ef4085e4bc791719f1df6e8749fa050dad40",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D053",
+   "splice": "D053",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    23980,
+    24057
+   ],
+   "old_sha256": "a898f7c5d5c981eb76916f3b11f2308f891fbdc6fc02b43ce7c4f788d5169f62",
+   "new_sha256": "1b2ff891f16c219de0a3c5048aececc97b6b31ebe8adc8ae41247c619a9bc5ba",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D054",
+   "splice": "D054",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    24069,
+    24135
+   ],
+   "old_sha256": "f7d59c163243508cc241016eea2b2c6e628aa03b32d3ed8e979bb1d6c8e01b4c",
+   "new_sha256": "c359324ce2ba1e80e09e6d555b63d6a8c78f536c095469375bf206374b40a1df",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D055",
+   "splice": "D055",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    33400,
+    33422
+   ],
+   "old_sha256": "559cbd32e82549ccddb98d99ceb45725e367a9fa1ee5d49c0cf01987b87e3bf4",
+   "new_sha256": "27d3a848b5f90f466c4468057932ef68d3b75d31a7a2853236639e9c4adf8ff2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D056",
+   "splice": "D056",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    35507,
+    35546
+   ],
+   "old_sha256": "1c1556cdf663cd67df19d2d5d1f86dc2c90af7b385718c6c426fe7ecb182e2c6",
+   "new_sha256": "cfa959ed64aecb3e1cdd97040ad8cd71018d7508754814dd0f68cd1b62d6dd1d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D057",
+   "splice": "D057",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    38292,
+    38353
+   ],
+   "old_sha256": "0b4ce89902ec243cd19e0dcce29d8634311719c96a5e59c088ae71842d254ac7",
+   "new_sha256": "40d97edcd2895e16b9be871abe76b1f4355ba2ad2133dd7f987373f37bd18f73",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D058",
+   "splice": "D058",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    39591,
+    39646
+   ],
+   "old_sha256": "60eb5fe12ee1967a06d20473abc8f9e909522823a414c37cadac46a9e36c9a9c",
+   "new_sha256": "f46c4cd4c6d33d1508ed997adec4b0af09f8be16b8d6b4168914de635181d20f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D059",
+   "splice": "D059",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    43520,
+    43586
+   ],
+   "old_sha256": "ef478914ea6b22a6cb2b94c16041f76db88cf4f0a60e1f28c2917e5853c0a5e1",
+   "new_sha256": "937c4e549aaeb005595507387107eef7f0fe2df22c0ead12d94f762647e41800",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D060",
+   "splice": "D060",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    44155,
+    44190
+   ],
+   "old_sha256": "4df1d4da9e6719ebb5068d5826c92de1e23ab436693aaa0d7a94dab0cefa071d",
+   "new_sha256": "925e86a42d6a59efd14be186b3b41b62127ec48f707ed0ac16ae9964f3b67995",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D061",
+   "splice": "D061",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    44240,
+    44291
+   ],
+   "old_sha256": "ce27adb6a5fadb85f432c539cc8e017635c60166a74d70c51de49597deeefcc3",
+   "new_sha256": "22118d8b86c2f635d9c55f8c5e4acc0358aa60fc71ec4547e12d8dfc3ec36754",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D062",
+   "splice": "D062",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    44364,
+    44414
+   ],
+   "old_sha256": "a0917dddad9a22c7e91237c04fc0624e56676964e2eb901460f8424a6c8c0399",
+   "new_sha256": "ed671677e360a0fcf8425b5b376d8ca1abab01088cbb59b92f08e4cfd2a6cd6e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D063",
+   "splice": "D063",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    45410,
+    45433
+   ],
+   "old_sha256": "f622c006991b7b25d87ea0827eeda4223a9be1238aa6b6ef9680c875ea71f021",
+   "new_sha256": "067ff04fc86cc787f46a8dd5d585d54186a6e4b6eeb6584ef79744114a97f3c5",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D064",
+   "splice": "D064",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    46351,
+    46377
+   ],
+   "old_sha256": "a96ed08cd11a3c042a39914ec4eb9f3637368c48dd3961f5403c9141e1074313",
+   "new_sha256": "0a2a48b985a29667e19be20f72da05e97326c214843971a947c32e86e25b2af5",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D065",
+   "splice": "D065",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    46441,
+    46480
+   ],
+   "old_sha256": "c502aa4a7aae78753b94e92c721915cf255d04086ddc5dc8dfe19d407f71a6f8",
+   "new_sha256": "be9e7f397b6381403b82902be0e4d2fe686a0dcf18cef1cdcb0e2016a3d4d17d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D066",
+   "splice": "D066",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    52846,
+    52879
+   ],
+   "old_sha256": "670a6913e103e471e44bbae6d0e6055342710471cfda81c627a027f1f35b0709",
+   "new_sha256": "de71eaecbda99c8e896bc26525d986f47953e581755a19a282b0c60fac4994bb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D067",
+   "splice": "D067",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    52881,
+    52906
+   ],
+   "old_sha256": "369abae005320815c97e9b74cdf6f148ec35017949aed233ade4d154fe23a9d3",
+   "new_sha256": "5294021585055681bc986f8ed0acb2fc19415b554be7ee436220652e665f3fe4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D068",
+   "splice": "D068",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    52960,
+    52979
+   ],
+   "old_sha256": "f2a83b752691dc7132473e819ce6021f19b28ee0426e9bca6e433aa50170c11f",
+   "new_sha256": "1a6addd3e1c0d49839f86aba9b97841815210e895cd4c0b78cc2c5cb045b0029",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D069",
+   "splice": "D069",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    53658,
+    53709
+   ],
+   "old_sha256": "c625c4381574f5c75a786fb51caa0c1b868eecc53992676b8360dcae4e6e40e5",
+   "new_sha256": "691922ed7e07584a9abae10e1e0c985041aab9fe9913d37353d2dd5d2d588929",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D070",
+   "splice": "D070",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    54702,
+    54770
+   ],
+   "old_sha256": "376bc581cca900be17a487a73973c093dcd90e5a14d2775729a1650d51cc8be8",
+   "new_sha256": "2d41e281e0096c6a2814506bc44f3f8364e36a878dfe925ec2238760d73efdb6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D071",
+   "splice": "D071",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    56168,
+    56218
+   ],
+   "old_sha256": "9bb97aefddbe4a13fb5c9d6c478f0dd667bd380e52c593fd58ed2d2f7a3a09e4",
+   "new_sha256": "bd277725ddd057111f68c02a750d41d094ca8de6c14dfffc85d7e6ffccc7f36a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D072",
+   "splice": "D072",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    61666,
+    61759
+   ],
+   "old_sha256": "a4780b3ce9b1cbec15fa09d7122c48343f7af87e394baf51ad16f2fcc74907e9",
+   "new_sha256": "dcc3555448d7605e6c45d994c4dfb9f7b4c4d46d2698a7291be863af1d4d4a21",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D073",
+   "splice": "D073",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    62624,
+    62722
+   ],
+   "old_sha256": "52dfc0f5343f14528e77f6f6a98e38252adaa8315e022d9d7948b3ee63082d75",
+   "new_sha256": "06fb0fbb934b385da0f446cdbb09178f27fe4b50985cc1b6899a620185681175",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D074",
+   "splice": "D074",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    67125,
+    67171
+   ],
+   "old_sha256": "3a8842c2b693c1cdb0f8a0122eb29f787094f34646cd82e847d9c35193cb2f61",
+   "new_sha256": "0b931725aab2c9c6700beafc860f27fd91fb12ed645c6320c12157d39c2ca8b6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D075",
+   "splice": "D075",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    102257,
+    102324
+   ],
+   "old_sha256": "38d17c3b91603c82cc17563dfd2c88bad8b0db73702184e77e1903bde5e7a38e",
+   "new_sha256": "fe192fbca2cb940518eb7f41fc3dcbc039f18a34250b9f8692fd38900e2d9a97",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D076",
+   "splice": "D076",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    114488,
+    114528
+   ],
+   "old_sha256": "c94ce1ec177b6d3279ac528b763b7659ebd3e7ab0776e49d528b8f09b80afd0c",
+   "new_sha256": "39f4bfc125ac982b57a90a6b8506076fdec97516d5512ce3fa6aa51cdef5d417",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D077",
+   "splice": "D077",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    124140,
+    124178
+   ],
+   "old_sha256": "1d3a848654c0bf1fbdac5cdf9befcdf4af584a577d379eda684f28cb16e36f0e",
+   "new_sha256": "77d3efba6e2181652b92e74001a2838bc8c99c4cd50516c8d24da3f94552a8ce",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D078",
+   "splice": "D078",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    128925,
+    128964
+   ],
+   "old_sha256": "42783d3fa8a430566514b211f0758643973cdb9355cb466f336f919391c2b636",
+   "new_sha256": "5340490da57734006feaa9800ea1cda32eff96dfcd5abd2b5213e824bad493c1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D079",
+   "splice": "D079",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    129174,
+    129247
+   ],
+   "old_sha256": "7e9f230362533922a299a56f9018692ac8018ebd5bd96677f124da59c2ce2dcf",
+   "new_sha256": "4978b60515f911ab3c3ea54a2a116af219b824a157c27aa49047f813ea1c0868",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D080",
+   "splice": "D080",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    133629,
+    133693
+   ],
+   "old_sha256": "1a7ded750c01b1df208f0525793b8a036785cd58fb3bb5b702f0b606f0aca60b",
+   "new_sha256": "be020612cf2a8bcd7b19bde7cc14f96444b18f7d430f8b7c176a862e65f3eef7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D081",
+   "splice": "D081",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    136344,
+    136386
+   ],
+   "old_sha256": "cd8a369330c56bfd32e33cc76a179cb1756236ce6568dd03ddcde15ef992081e",
+   "new_sha256": "3941fe342f8772f6e0c32358e072def66107a0764a79b397adde921f6aa8f08e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D082",
+   "splice": "D082",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    149252,
+    149292
+   ],
+   "old_sha256": "060e2e3fa08ea285e724775c325fe0b273fdf452ac008bdf150aadeefddaf907",
+   "new_sha256": "b56ee8c2d29ee82b82d2b3b1023ceb7a0174d91bbc1d4ca5ffa10613237683eb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D083",
+   "splice": "D083",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    175264,
+    175306
+   ],
+   "old_sha256": "1a09ecb15fa84895364a03f938a9196c0e432090c3d68eb9d1e6ef44e039655e",
+   "new_sha256": "93be140a5c719f5a267877ffb3f10e027f72755c0f52f3614518657db08697ce",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D084",
+   "splice": "D084",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    176033,
+    176092
+   ],
+   "old_sha256": "d818473075a6b9f239426df65a31225a79142be10b33d10be86dda665dec0403",
+   "new_sha256": "6b0e93783021636bf396f069303fe5975092d768e83799991ebfba4b0748e55d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D085",
+   "splice": "D085",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    177201,
+    177221
+   ],
+   "old_sha256": "fa95720fc941710305df922f5a9dff01f813d8fdd12f682b8cdf2d205cd7826e",
+   "new_sha256": "a6f73c7fb88a0a4c94c48b9a661c50220025eee483a0a35b4e1898b0f09e5d33",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D086",
+   "splice": "D086",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    177403,
+    177439
+   ],
+   "old_sha256": "bc6340f8e07cacdfd22030318a078ee7e4f54ec19f070f83699dc15c20ad7655",
+   "new_sha256": "5f259406e1984cb2728beac64328d846154ef972953aa4b9373caac1b6befc5b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D087",
+   "splice": "D087",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    177957,
+    178017
+   ],
+   "old_sha256": "15527ceb4311589e7199c46c9f470fc6cbf4fdbf6efd2ccb1922758b47cd132b",
+   "new_sha256": "0e47e722afa508978e562bbddeadcb61e5c7b09904773bc34f5a3c2ead9b64fe",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D088",
+   "splice": "D088",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    178970,
+    178992
+   ],
+   "old_sha256": "36412b40a1f831167da113c504ac66a04b6150dd418f35ebd672c06218ba6882",
+   "new_sha256": "efc5074686c25271fb83b36d2e7514b05a7f0b5c7ed8e7a468de1ead34aa9fcb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D089",
+   "splice": "D089",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    179670,
+    179729
+   ],
+   "old_sha256": "1d8fe65740976f21d7d63061ecf81ceabc5fce507836a9077169ac5815ca7774",
+   "new_sha256": "fa367f06ae53414e8c31e319b8021169f0229489c43d4e3736ef445f446e5782",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D090",
+   "splice": "D090",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    180350,
+    180366
+   ],
+   "old_sha256": "05bb638f3741678d5980c073afb57abd823e001cfbfd656cf8a7cca2927c0eb4",
+   "new_sha256": "a6c399c7da30907b07b0b3e623a216b3a9a883b5f07e683b597ee3a751ce4af6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D091",
+   "splice": "D091",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    180775,
+    180835
+   ],
+   "old_sha256": "1c91ee77594f78f04bbebb49021c288d03c95123ec5b6cc30375fe081b01ff6c",
+   "new_sha256": "d830da0d4c3409c49f13fc7faa4e11f7b0e09b2a91e3928fdd7856fdf2bd35d2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D092",
+   "splice": "D092",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    180983,
+    181057
+   ],
+   "old_sha256": "d5468c79e1beb9c675e7897ae0d479402e8a84a33d04405e294129eef03fe55b",
+   "new_sha256": "0257a8f9ea5ed8251a55d1b529824f37bb392d07fa864d1a8c73340dc476558f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D093",
+   "splice": "D093",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    181739,
+    181800
+   ],
+   "old_sha256": "e0b4418c7381e52084d5913e45a3e125f16ba18c04d8095f47e674e087a0e295",
+   "new_sha256": "b933293ee4e9ce5aeb96c1f1757182ae3e0e165b33de6ef8bf721e476350035d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D094",
+   "splice": "D094",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    185155,
+    185186
+   ],
+   "old_sha256": "a6e447605b7bf4400a76efc5b9914fdf2ed371e550f1aa02d8ff36a33f9ce68b",
+   "new_sha256": "76ced6b3c151caf2c1b8463f07806f6342fb8ccddc3de1785dc7224e69e0c07e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D095",
+   "splice": "D095",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    200043,
+    200115
+   ],
+   "old_sha256": "038082e4c5a2c6f3318cc4fdb00fa98646cb33a4aa415bae0de424cc2b806c74",
+   "new_sha256": "624b089bda608a11edacb03be82d7b7cc5c66568cb1d8973b26b8115fb75443d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D096",
+   "splice": "D096",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    237022,
+    237054
+   ],
+   "old_sha256": "930c013034c69e8fe30b9b9171c214685a6097703c1dd264862d5b0dd6e6b4e3",
+   "new_sha256": "a4bd4211ecf8d148089c8319bb2b529aca3614af9423b6cb1aa572fb78d72e8f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D097",
+   "splice": "D097",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    237432,
+    237470
+   ],
+   "old_sha256": "08c4f78c59a5f06f05c2e2d18df967ebcf08619c9d73410bd60452bb2e4502c6",
+   "new_sha256": "166add88ee540b99603a4230702b369808255674a36ed8828528dc95ab07998c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D098",
+   "splice": "D098",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    253470,
+    253507
+   ],
+   "old_sha256": "abfdcc7d367597e03927295328ebb0da432ae27f5994de082e3c917edb979ca6",
+   "new_sha256": "ff34fffe59951cedd3c347d3d05de6cfc931bf9514fa704ed828d6924da11991",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D099",
+   "splice": "D099",
+   "file": "book/README.md",
+   "span_at_H": [
+    18123,
+    18148
+   ],
+   "old_sha256": "aea197174e0829a2c9adb10582bfa6fb8173bdbd4ebf715ceea925439daf0445",
+   "new_sha256": "4565ac5a8b51083c7422451e6fbc22da39aa0499cf89214723996d6b9a3c9d8e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D100",
+   "splice": "D100",
+   "file": "book/readers-guide.md",
+   "span_at_H": [
+    8694,
+    8715
+   ],
+   "old_sha256": "707f72d54dacb707dd6f505225808421a7abe5a7fdae259add7bdfe1a78709c4",
+   "new_sha256": "b888dc9df1a93dc3257d685b16ec25d6e6bf681b89293ab6c23ddfbf00b99524",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D101",
+   "splice": "D101",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    19674,
+    19695
+   ],
+   "old_sha256": "707f72d54dacb707dd6f505225808421a7abe5a7fdae259add7bdfe1a78709c4",
+   "new_sha256": "b888dc9df1a93dc3257d685b16ec25d6e6bf681b89293ab6c23ddfbf00b99524",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D102",
+   "splice": "D102",
+   "file": "book/ch00-introduction.md",
+   "span_at_H": [
+    27353,
+    27540
+   ],
+   "old_sha256": "32de56084fc608462f511a35b5a2565c36ad58bf4a0887e17f0cbc7a50620e74",
+   "new_sha256": "04c9e714681d7b0ef4a32d47eb4e2eadc02be8e94db83ebcd065f2a46f2a54b9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D103",
+   "splice": "D103",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    56975,
+    57162
+   ],
+   "old_sha256": "32de56084fc608462f511a35b5a2565c36ad58bf4a0887e17f0cbc7a50620e74",
+   "new_sha256": "04c9e714681d7b0ef4a32d47eb4e2eadc02be8e94db83ebcd065f2a46f2a54b9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D104",
+   "splice": "D104",
+   "file": "book/ch01-observation.md",
+   "span_at_H": [
+    6326,
+    6434
+   ],
+   "old_sha256": "50e6df92b49bb339ec0aacefb799e63c021926e7c0d023f7df6f92333cb8fab2",
+   "new_sha256": "ca91652f1e0c1813b0a0e93e6e6c0645b8b2172bce5460cf017d5744510413f7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D105",
+   "splice": "D105",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    71744,
+    71852
+   ],
+   "old_sha256": "50e6df92b49bb339ec0aacefb799e63c021926e7c0d023f7df6f92333cb8fab2",
+   "new_sha256": "ca91652f1e0c1813b0a0e93e6e6c0645b8b2172bce5460cf017d5744510413f7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D106",
+   "splice": "D106",
+   "file": "book/ch01-observation.md",
+   "span_at_H": [
+    40257,
+    40707
+   ],
+   "old_sha256": "696e1493979427763df701368c5b625e7f43fdbfde5f0f321d28fc12a43464c2",
+   "new_sha256": "193e2ff596cbe670c7059535d32fdf829a54a8eafffa6827a95704f5c1f105dc",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D107",
+   "splice": "D107",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    105675,
+    106125
+   ],
+   "old_sha256": "696e1493979427763df701368c5b625e7f43fdbfde5f0f321d28fc12a43464c2",
+   "new_sha256": "193e2ff596cbe670c7059535d32fdf829a54a8eafffa6827a95704f5c1f105dc",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D108",
+   "splice": "D108",
+   "file": "book/ch01-observation.md",
+   "span_at_H": [
+    47939,
+    47976
+   ],
+   "old_sha256": "da580a146eaccc26a1286cf8d8da7b44c4cf22151cf6145e941ba167b492f48a",
+   "new_sha256": "2666141c822241e540fe80ff674428bb098cb940950abb1d008592aa070b7467",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D109",
+   "splice": "D109",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    113357,
+    113394
+   ],
+   "old_sha256": "da580a146eaccc26a1286cf8d8da7b44c4cf22151cf6145e941ba167b492f48a",
+   "new_sha256": "2666141c822241e540fe80ff674428bb098cb940950abb1d008592aa070b7467",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D110",
+   "splice": "D110",
+   "file": "book/ch01-observation.md",
+   "span_at_H": [
+    48335,
+    48416
+   ],
+   "old_sha256": "028a8f0cb2dc0a0f21f7e13602acf291e39c363fed40c0a7964dbb7903428eda",
+   "new_sha256": "bdeb0072996dc665a1cce031ce2444408ebe97564be98cd5257d9fc5f12cc1f9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D111",
+   "splice": "D111",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    113753,
+    113834
+   ],
+   "old_sha256": "028a8f0cb2dc0a0f21f7e13602acf291e39c363fed40c0a7964dbb7903428eda",
+   "new_sha256": "bdeb0072996dc665a1cce031ce2444408ebe97564be98cd5257d9fc5f12cc1f9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D112",
+   "splice": "D112",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    430,
+    489
+   ],
+   "old_sha256": "e59adc05f5e1cd287092568d7e57123ae070ba19614f6c1f50d21fea0d5ddf24",
+   "new_sha256": "31d34ca998344eb4d139431153cd0032bec5e5423a28b6ba558e028314423685",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D113",
+   "splice": "D113",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    145724,
+    145783
+   ],
+   "old_sha256": "e59adc05f5e1cd287092568d7e57123ae070ba19614f6c1f50d21fea0d5ddf24",
+   "new_sha256": "31d34ca998344eb4d139431153cd0032bec5e5423a28b6ba558e028314423685",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D114",
+   "splice": "D114",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    1881,
+    2041
+   ],
+   "old_sha256": "ac39c60d821b8c44add02f4fa92a3fa72eed2c4ae5c821b39f3db1ba122e6c37",
+   "new_sha256": "8e1e6d40ac25109b6a9ba0f72e5de704e5ed973401af0bf250c65af20ff70092",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D115",
+   "splice": "D115",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    147175,
+    147335
+   ],
+   "old_sha256": "ac39c60d821b8c44add02f4fa92a3fa72eed2c4ae5c821b39f3db1ba122e6c37",
+   "new_sha256": "8e1e6d40ac25109b6a9ba0f72e5de704e5ed973401af0bf250c65af20ff70092",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D116",
+   "splice": "D116",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    19445,
+    19480
+   ],
+   "old_sha256": "a24d9ad0b294e8c689fa178d00a3e45c80ffaadb074ce52ea8c4e254bd088328",
+   "new_sha256": "c51ef4fca0f6ad903c434f4744d03c6fe512861452287c7c6455a5fd563f282c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D117",
+   "splice": "D117",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    164739,
+    164774
+   ],
+   "old_sha256": "a24d9ad0b294e8c689fa178d00a3e45c80ffaadb074ce52ea8c4e254bd088328",
+   "new_sha256": "c51ef4fca0f6ad903c434f4744d03c6fe512861452287c7c6455a5fd563f282c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D118",
+   "splice": "D118",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    20098,
+    20148
+   ],
+   "old_sha256": "78049aef36fa5c041565c7b2fcb982c0ceff42decec61ef811d3f6622b2a62d3",
+   "new_sha256": "f364290963352a1460d65d9f1a57d8026a40846d530db12c2e44e762f3858eca",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D119",
+   "splice": "D119",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    165392,
+    165442
+   ],
+   "old_sha256": "78049aef36fa5c041565c7b2fcb982c0ceff42decec61ef811d3f6622b2a62d3",
+   "new_sha256": "f364290963352a1460d65d9f1a57d8026a40846d530db12c2e44e762f3858eca",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D120",
+   "splice": "D120",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    26874,
+    26920
+   ],
+   "old_sha256": "5c3763308f57255e3c30b59f11765c5cab205a904ac2626aad486a5e3ab08a97",
+   "new_sha256": "84227ae74577e258badf573f7ed3a95c45f5d286195c94f0fc7b7347d6780fae",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D121",
+   "splice": "D121",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    172168,
+    172214
+   ],
+   "old_sha256": "5c3763308f57255e3c30b59f11765c5cab205a904ac2626aad486a5e3ab08a97",
+   "new_sha256": "84227ae74577e258badf573f7ed3a95c45f5d286195c94f0fc7b7347d6780fae",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D122",
+   "splice": "D122",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    29052,
+    29139
+   ],
+   "old_sha256": "65d8875d63744cc0f678ed53d6947aac5e96cd263ba36247c790fabd2b382a20",
+   "new_sha256": "ace563581392d460fbcf3f680f3a661ccb1ff0c0325aeb4b125d223f94b92cb6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D123",
+   "splice": "D123",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    174346,
+    174433
+   ],
+   "old_sha256": "65d8875d63744cc0f678ed53d6947aac5e96cd263ba36247c790fabd2b382a20",
+   "new_sha256": "ace563581392d460fbcf3f680f3a661ccb1ff0c0325aeb4b125d223f94b92cb6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D124",
+   "splice": "D124",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    29246,
+    29260
+   ],
+   "old_sha256": "3c9e4f42ee336b94ff9c44f1269596ffe6404a11bb4084805d1f45c066c38de9",
+   "new_sha256": "532bb8ef8cadc967d4e0326d70ee2f72ea27b50c5a2dfea8af3aa545fbae7a61",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D125",
+   "splice": "D125",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    174540,
+    174554
+   ],
+   "old_sha256": "3c9e4f42ee336b94ff9c44f1269596ffe6404a11bb4084805d1f45c066c38de9",
+   "new_sha256": "532bb8ef8cadc967d4e0326d70ee2f72ea27b50c5a2dfea8af3aa545fbae7a61",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D126",
+   "splice": "D126",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    29463,
+    29502
+   ],
+   "old_sha256": "f95e09e272acfa0a635df05f09c26b7af4bbef6b608709f8e40fe865e9612d98",
+   "new_sha256": "c10430abbfadeb46bce9f97a20f0cd2564a8927a5a49272e9ca90a33c3b8b9d8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D127",
+   "splice": "D127",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    174757,
+    174796
+   ],
+   "old_sha256": "f95e09e272acfa0a635df05f09c26b7af4bbef6b608709f8e40fe865e9612d98",
+   "new_sha256": "c10430abbfadeb46bce9f97a20f0cd2564a8927a5a49272e9ca90a33c3b8b9d8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D128",
+   "splice": "D128",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    31778,
+    31856
+   ],
+   "old_sha256": "2edc2832c6fcea1803eef2e20d7c25fc13fc5f16819a4c8296e4dde1fc8cf521",
+   "new_sha256": "3853f88c6093d39249ec84d0feb4f58ad8b55eb157b742f70eae92b365a22c64",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D129",
+   "splice": "D129",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    177072,
+    177150
+   ],
+   "old_sha256": "2edc2832c6fcea1803eef2e20d7c25fc13fc5f16819a4c8296e4dde1fc8cf521",
+   "new_sha256": "3853f88c6093d39249ec84d0feb4f58ad8b55eb157b742f70eae92b365a22c64",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D130",
+   "splice": "D130",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    38675,
+    38731
+   ],
+   "old_sha256": "55786d3d374ed1c15465346379aa179929b49a6775ef2716e12fca9323eeef8f",
+   "new_sha256": "797b14be61e9b94a3b83a811d93511ba78a1e16b0ac2621880599bb8137ad394",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D131",
+   "splice": "D131",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    183969,
+    184025
+   ],
+   "old_sha256": "55786d3d374ed1c15465346379aa179929b49a6775ef2716e12fca9323eeef8f",
+   "new_sha256": "797b14be61e9b94a3b83a811d93511ba78a1e16b0ac2621880599bb8137ad394",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D132",
+   "splice": "D132",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    58425,
+    58485
+   ],
+   "old_sha256": "c844c03ce6dcdcdadab1d9a4d453b692ff38664293f30305833bf7e863e6461b",
+   "new_sha256": "39f1bde928320be8c7b987dfb579ffa575a75bea353dd28d2f78e558950ea09b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D133",
+   "splice": "D133",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    203719,
+    203779
+   ],
+   "old_sha256": "c844c03ce6dcdcdadab1d9a4d453b692ff38664293f30305833bf7e863e6461b",
+   "new_sha256": "39f1bde928320be8c7b987dfb579ffa575a75bea353dd28d2f78e558950ea09b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D134",
+   "splice": "D134",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    8369,
+    8427
+   ],
+   "old_sha256": "482f101b8d246c478ffc9fc65ca046300317aa51132589bb91e394923755204c",
+   "new_sha256": "de5d5289a7f4029da0077361b589519deef4cceb52b221e396a647c25f0ffed9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D135",
+   "splice": "D135",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    219051,
+    219109
+   ],
+   "old_sha256": "482f101b8d246c478ffc9fc65ca046300317aa51132589bb91e394923755204c",
+   "new_sha256": "de5d5289a7f4029da0077361b589519deef4cceb52b221e396a647c25f0ffed9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D136",
+   "splice": "D136",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    12357,
+    12410
+   ],
+   "old_sha256": "67be99ebb3dd7a23f744b9b9541fc1d0775ae028f64c3d98fc89b50c884ae527",
+   "new_sha256": "2cb9c30d91734a39997cbc5dad306620f13ef7309d41996e85e06b82bfc0c668",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D137",
+   "splice": "D137",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    223039,
+    223092
+   ],
+   "old_sha256": "67be99ebb3dd7a23f744b9b9541fc1d0775ae028f64c3d98fc89b50c884ae527",
+   "new_sha256": "2cb9c30d91734a39997cbc5dad306620f13ef7309d41996e85e06b82bfc0c668",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D138",
+   "splice": "D138",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    12570,
+    12647
+   ],
+   "old_sha256": "31a74657581c2628be186717a149d37a0c8d73789c07156c9dfca0bd47158cba",
+   "new_sha256": "f8f6026466e738a5d87481d00d45de3f2f0496a328a27f5f1a549fb29230b10a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D139",
+   "splice": "D139",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    223252,
+    223329
+   ],
+   "old_sha256": "31a74657581c2628be186717a149d37a0c8d73789c07156c9dfca0bd47158cba",
+   "new_sha256": "f8f6026466e738a5d87481d00d45de3f2f0496a328a27f5f1a549fb29230b10a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D140",
+   "splice": "D140",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    12686,
+    12825
+   ],
+   "old_sha256": "145fe2da182b2a7b1798b48ca6209087b2ab72b6f6f2976e97a8eb7ccad69e27",
+   "new_sha256": "d2557edf12a79a1bb4daf790d8116badedfa80f41ff6aa76fcd5e4ecdf177079",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D141",
+   "splice": "D141",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    223368,
+    223507
+   ],
+   "old_sha256": "145fe2da182b2a7b1798b48ca6209087b2ab72b6f6f2976e97a8eb7ccad69e27",
+   "new_sha256": "d2557edf12a79a1bb4daf790d8116badedfa80f41ff6aa76fcd5e4ecdf177079",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D142",
+   "splice": "D142",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    23120,
+    23194
+   ],
+   "old_sha256": "93d86d98bc5d9f8f0a095af82c29ac2d4558da933b2f96862733ee63d2b4aac5",
+   "new_sha256": "1ec18c99dd8cf95abc12f859bcc696ff4e138ac6d024790cc5ac3139b10e2cd2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D143",
+   "splice": "D143",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    233802,
+    233876
+   ],
+   "old_sha256": "93d86d98bc5d9f8f0a095af82c29ac2d4558da933b2f96862733ee63d2b4aac5",
+   "new_sha256": "1ec18c99dd8cf95abc12f859bcc696ff4e138ac6d024790cc5ac3139b10e2cd2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D144",
+   "splice": "D144",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    72082,
+    72202
+   ],
+   "old_sha256": "e67fafeb50c98bdc2aa0f07e3c9f3386ffe315c294665f4ac5e53a2a27597d50",
+   "new_sha256": "1b150d28076efe9c2b915c4f93372b8c927cb797f8773e23dc3f86bb9b45405d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D145",
+   "splice": "D145",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    282764,
+    282884
+   ],
+   "old_sha256": "e67fafeb50c98bdc2aa0f07e3c9f3386ffe315c294665f4ac5e53a2a27597d50",
+   "new_sha256": "1b150d28076efe9c2b915c4f93372b8c927cb797f8773e23dc3f86bb9b45405d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D146",
+   "splice": "D146",
+   "file": "book/ch04-methodology.md",
+   "span_at_H": [
+    943,
+    1007
+   ],
+   "old_sha256": "187a2258ea5c03110c1d001d43de9bf1b6f6b5dfe2366b25e5b211ea7d43773d",
+   "new_sha256": "6a6f18c494eb39d108646ebec341172152a820235a722428ce2d08d03e5c36b4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D147",
+   "splice": "D147",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    288625,
+    288689
+   ],
+   "old_sha256": "187a2258ea5c03110c1d001d43de9bf1b6f6b5dfe2366b25e5b211ea7d43773d",
+   "new_sha256": "6a6f18c494eb39d108646ebec341172152a820235a722428ce2d08d03e5c36b4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D148",
+   "splice": "D148",
+   "file": "book/ch04-methodology.md",
+   "span_at_H": [
+    6233,
+    6435
+   ],
+   "old_sha256": "e6c1dd6f889d2cad4ef63517c76bce575951ff6fe3aed5e07016c565c383c730",
+   "new_sha256": "4e679603bf004f12f91319fd7dfbe98927d1e5edd0041014baab80c5285afad3",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D149",
+   "splice": "D149",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    293915,
+    294117
+   ],
+   "old_sha256": "e6c1dd6f889d2cad4ef63517c76bce575951ff6fe3aed5e07016c565c383c730",
+   "new_sha256": "4e679603bf004f12f91319fd7dfbe98927d1e5edd0041014baab80c5285afad3",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D150",
+   "splice": "D150",
+   "file": "book/ch04-methodology.md",
+   "span_at_H": [
+    6637,
+    6702
+   ],
+   "old_sha256": "ffcd90e269c6c04d5137af50926409b9ab7e361f8b38a75af2fb2a2a144cf4ef",
+   "new_sha256": "ebfa7aace620cd0ebc94bc748192748df178e125adccadfc68449e6a60f3f8be",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D151",
+   "splice": "D151",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    294319,
+    294384
+   ],
+   "old_sha256": "ffcd90e269c6c04d5137af50926409b9ab7e361f8b38a75af2fb2a2a144cf4ef",
+   "new_sha256": "ebfa7aace620cd0ebc94bc748192748df178e125adccadfc68449e6a60f3f8be",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D152",
+   "splice": "D152",
+   "file": "book/ch04-methodology.md",
+   "span_at_H": [
+    6786,
+    6980
+   ],
+   "old_sha256": "034fa2d0774d1d2fa647e2b3b4259a6e1d03d2b1abfd8b0824f0487634bd2c34",
+   "new_sha256": "c9603edd33697d2a0f6cd16cb1216cb2a6ad9d49fcf40e764de8c35c4f16c0ba",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D153",
+   "splice": "D153",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    294468,
+    294662
+   ],
+   "old_sha256": "034fa2d0774d1d2fa647e2b3b4259a6e1d03d2b1abfd8b0824f0487634bd2c34",
+   "new_sha256": "c9603edd33697d2a0f6cd16cb1216cb2a6ad9d49fcf40e764de8c35c4f16c0ba",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D154",
+   "splice": "D154",
+   "file": "book/ch05-gauge-structure.md",
+   "span_at_H": [
+    3335,
+    3409
+   ],
+   "old_sha256": "6a335e6049f82594c72e0326ccb35da3c39678d33aca6be8ffb68bf43623dbe9",
+   "new_sha256": "320fbfd6dc4d4281f714c5ec4f382a84032a5806462ef08cb66d708af7f9bd01",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D155",
+   "splice": "D155",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    359591,
+    359665
+   ],
+   "old_sha256": "6a335e6049f82594c72e0326ccb35da3c39678d33aca6be8ffb68bf43623dbe9",
+   "new_sha256": "320fbfd6dc4d4281f714c5ec4f382a84032a5806462ef08cb66d708af7f9bd01",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D156",
+   "splice": "D156",
+   "file": "book/ch05-gauge-structure.md",
+   "span_at_H": [
+    5844,
+    5902
+   ],
+   "old_sha256": "ab0e417d97132d116601ea8e3ebeb1664b56005f3e79975e13100266eb396dc9",
+   "new_sha256": "7e1028b84ac6515c495bc112bbd81190c624fe5db9897f97a2b94335cdbce032",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D157",
+   "splice": "D157",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    362100,
+    362158
+   ],
+   "old_sha256": "ab0e417d97132d116601ea8e3ebeb1664b56005f3e79975e13100266eb396dc9",
+   "new_sha256": "7e1028b84ac6515c495bc112bbd81190c624fe5db9897f97a2b94335cdbce032",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D158",
+   "splice": "D158",
+   "file": "book/ch05-gauge-structure.md",
+   "span_at_H": [
+    6658,
+    6739
+   ],
+   "old_sha256": "c75b29cef3a3d67b65ae5c9c48e2eede06ee93bd80be3d8105c28f6243b6ac98",
+   "new_sha256": "bcf7cc54d845736e8073df8f14585c0a3e6d73cd63bd2b6e4d7a0f69d5c3fd29",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D159",
+   "splice": "D159",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    362914,
+    362995
+   ],
+   "old_sha256": "c75b29cef3a3d67b65ae5c9c48e2eede06ee93bd80be3d8105c28f6243b6ac98",
+   "new_sha256": "bcf7cc54d845736e8073df8f14585c0a3e6d73cd63bd2b6e4d7a0f69d5c3fd29",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D160",
+   "splice": "D160",
+   "file": "book/ch05-gauge-structure.md",
+   "span_at_H": [
+    21927,
+    21981
+   ],
+   "old_sha256": "397a75eedb87e91d1d3d3846159abab15c94e2169c7e828d51410ba2a55fff94",
+   "new_sha256": "11e4584f04d7630cb94510fbbf41f98f2fdacf179861c78074f4f378e932d063",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D161",
+   "splice": "D161",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    378183,
+    378237
+   ],
+   "old_sha256": "397a75eedb87e91d1d3d3846159abab15c94e2169c7e828d51410ba2a55fff94",
+   "new_sha256": "11e4584f04d7630cb94510fbbf41f98f2fdacf179861c78074f4f378e932d063",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D162",
+   "splice": "D162",
+   "file": "book/ch05-gauge-structure.md",
+   "span_at_H": [
+    22868,
+    22922
+   ],
+   "old_sha256": "6fcbecba8932e6108ca50c78dfb367991031ddcebb95f5624b481c6a1734d0d7",
+   "new_sha256": "0085c04400f0e4115e09d5bb19694a4671929862db2df32f142352b19cb3e67c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D163",
+   "splice": "D163",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    379124,
+    379178
+   ],
+   "old_sha256": "6fcbecba8932e6108ca50c78dfb367991031ddcebb95f5624b481c6a1734d0d7",
+   "new_sha256": "0085c04400f0e4115e09d5bb19694a4671929862db2df32f142352b19cb3e67c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D164",
+   "splice": "D164",
+   "file": "book/ch07-gravity.md",
+   "span_at_H": [
+    8436,
+    8486
+   ],
+   "old_sha256": "1593c6d9c4f9a1e0073cdf6a3bc1a9f693666ca7a24c66cd13c788a3a75d0b70",
+   "new_sha256": "a4ed2c32814fbab8f17293ad3336908a3198129d5bffd9a435f77b95c73cd654",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D165",
+   "splice": "D165",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    492928,
+    492978
+   ],
+   "old_sha256": "1593c6d9c4f9a1e0073cdf6a3bc1a9f693666ca7a24c66cd13c788a3a75d0b70",
+   "new_sha256": "a4ed2c32814fbab8f17293ad3336908a3198129d5bffd9a435f77b95c73cd654",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D166",
+   "splice": "D166",
+   "file": "book/ch07-gravity.md",
+   "span_at_H": [
+    33327,
+    33380
+   ],
+   "old_sha256": "79a00e7f79ea2a4b7190925fd621a2889d8f36ca3dd10f04cdc25bc760a139ff",
+   "new_sha256": "152f92b162fec5875677f43da5eb5f938fa68606b307264f53821ca0257dcb6b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D167",
+   "splice": "D167",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    517819,
+    517872
+   ],
+   "old_sha256": "79a00e7f79ea2a4b7190925fd621a2889d8f36ca3dd10f04cdc25bc760a139ff",
+   "new_sha256": "152f92b162fec5875677f43da5eb5f938fa68606b307264f53821ca0257dcb6b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D168",
+   "splice": "D168",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    3644,
+    3706
+   ],
+   "old_sha256": "86b84c1b68f1916986b2845f9a004b8c02a6c6127cf67b170903c53359a4099c",
+   "new_sha256": "5408a59fc0cbf8349bab8a206646f81fbed6ea351a28dc78bea64c0f4440d425",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D169",
+   "splice": "D169",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    598646,
+    598708
+   ],
+   "old_sha256": "86b84c1b68f1916986b2845f9a004b8c02a6c6127cf67b170903c53359a4099c",
+   "new_sha256": "5408a59fc0cbf8349bab8a206646f81fbed6ea351a28dc78bea64c0f4440d425",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D170",
+   "splice": "D170",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    6838,
+    6953
+   ],
+   "old_sha256": "44860840543be48d982db1a3f6eab0f171fe0bbef1eef66bc8e5a2657184af40",
+   "new_sha256": "96ae65334f2fda62ef649a5ae1a3e166f36d99ad649d8a5c7215d1821757041b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D171",
+   "splice": "D171",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    601840,
+    601955
+   ],
+   "old_sha256": "44860840543be48d982db1a3f6eab0f171fe0bbef1eef66bc8e5a2657184af40",
+   "new_sha256": "96ae65334f2fda62ef649a5ae1a3e166f36d99ad649d8a5c7215d1821757041b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D172",
+   "splice": "D172",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    22093,
+    22235
+   ],
+   "old_sha256": "c18d54c15be24186deb685decc7cfc5532bff8fe6d7c568a41bd0a97f91b34a4",
+   "new_sha256": "224572ea29c24e7fcc5e41618a9da3df8f75a765d9c35ed651b01f5b4fb3fe7f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D173",
+   "splice": "D173",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    617095,
+    617237
+   ],
+   "old_sha256": "c18d54c15be24186deb685decc7cfc5532bff8fe6d7c568a41bd0a97f91b34a4",
+   "new_sha256": "224572ea29c24e7fcc5e41618a9da3df8f75a765d9c35ed651b01f5b4fb3fe7f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D174",
+   "splice": "D174",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    32912,
+    33072
+   ],
+   "old_sha256": "8fa928adf3bdf1a513c65cf0ac8ff50d6cd0a6fd2232b0f6cf90b783be0bfa7d",
+   "new_sha256": "a9f6a3e91bb542201440814e9d76ee8ccfddf89c3e3acda25b69d9569a8f3b74",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D175",
+   "splice": "D175",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    627914,
+    628074
+   ],
+   "old_sha256": "8fa928adf3bdf1a513c65cf0ac8ff50d6cd0a6fd2232b0f6cf90b783be0bfa7d",
+   "new_sha256": "a9f6a3e91bb542201440814e9d76ee8ccfddf89c3e3acda25b69d9569a8f3b74",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D176",
+   "splice": "D176",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    34179,
+    34230
+   ],
+   "old_sha256": "920bfcae2f7c5046f07b793887c0d9ff84c898fe3330be6541837c7bdc297758",
+   "new_sha256": "01b0a10c858e30d382e28b1d31cda7cb6063aaa093ec4a9d873b748ca9c8a28a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D177",
+   "splice": "D177",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    629181,
+    629232
+   ],
+   "old_sha256": "920bfcae2f7c5046f07b793887c0d9ff84c898fe3330be6541837c7bdc297758",
+   "new_sha256": "01b0a10c858e30d382e28b1d31cda7cb6063aaa093ec4a9d873b748ca9c8a28a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D178",
+   "splice": "D178",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    34782,
+    34849
+   ],
+   "old_sha256": "f56495f9fc0f8dd049c07e6cefe76c60744c41fbc614d754c31e047cb40e1ded",
+   "new_sha256": "481a1f952f5f78ba5d9aed8a37ae4a6b9e45c0df7be3c0d629a67f8d4f3b7832",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D179",
+   "splice": "D179",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    629784,
+    629851
+   ],
+   "old_sha256": "f56495f9fc0f8dd049c07e6cefe76c60744c41fbc614d754c31e047cb40e1ded",
+   "new_sha256": "481a1f952f5f78ba5d9aed8a37ae4a6b9e45c0df7be3c0d629a67f8d4f3b7832",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D180",
+   "splice": "D180",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    35160,
+    35239
+   ],
+   "old_sha256": "5c7354b47f69839cd694d7548f5dd32c2d8200a5e55010e231e45abf6c035303",
+   "new_sha256": "baf367eebb3b1ba3a1d6dc0f2c16b95b4622d6efcf1482bcb6aab8b9636627b1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D181",
+   "splice": "D181",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    630162,
+    630241
+   ],
+   "old_sha256": "5c7354b47f69839cd694d7548f5dd32c2d8200a5e55010e231e45abf6c035303",
+   "new_sha256": "baf367eebb3b1ba3a1d6dc0f2c16b95b4622d6efcf1482bcb6aab8b9636627b1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D182",
+   "splice": "D182",
+   "file": "book/ch19-open-problems.md",
+   "span_at_H": [
+    27087,
+    27537
+   ],
+   "old_sha256": "451e251030854a809524ab2e93ff692cbcf4e1263a02be7b44e0236373515ef4",
+   "new_sha256": "37431b95c1171d0657b520b9157befe9f16ba4d13c962a935914ed3eda9f514a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D183",
+   "splice": "D183",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1071797,
+    1072247
+   ],
+   "old_sha256": "451e251030854a809524ab2e93ff692cbcf4e1263a02be7b44e0236373515ef4",
+   "new_sha256": "37431b95c1171d0657b520b9157befe9f16ba4d13c962a935914ed3eda9f514a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D186",
+   "splice": "D186",
+   "file": "book/ch19-open-problems.md",
+   "span_at_H": [
+    52563,
+    52621
+   ],
+   "old_sha256": "9c57cf8900d6085820828c8bcaa390c218f50d856151a7dfb0e30de27e587ff6",
+   "new_sha256": "9aab0eb3a8b8b50fc873dd60272f637384b381d97b6fa0929b6dbf80425dc6d2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D187",
+   "splice": "D187",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1097273,
+    1097331
+   ],
+   "old_sha256": "9c57cf8900d6085820828c8bcaa390c218f50d856151a7dfb0e30de27e587ff6",
+   "new_sha256": "9aab0eb3a8b8b50fc873dd60272f637384b381d97b6fa0929b6dbf80425dc6d2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D188",
+   "splice": "D188",
+   "file": "book/ch19-open-problems.md",
+   "span_at_H": [
+    53141,
+    53218
+   ],
+   "old_sha256": "c2013cd8eb4c80a1c52f31e648f27056c72716f2ab07697db7b4d8e3ecfb5d22",
+   "new_sha256": "d6ab351cc663f67e63eef595475d83be728d819fe218b8ded7910705d9bf202c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D189",
+   "splice": "D189",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1097851,
+    1097928
+   ],
+   "old_sha256": "c2013cd8eb4c80a1c52f31e648f27056c72716f2ab07697db7b4d8e3ecfb5d22",
+   "new_sha256": "d6ab351cc663f67e63eef595475d83be728d819fe218b8ded7910705d9bf202c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D190",
+   "splice": "D190",
+   "file": "book/ch19-open-problems.md",
+   "span_at_H": [
+    89375,
+    89518
+   ],
+   "old_sha256": "0f0d5503dc2b39bf3b6aa64381a76e64f0aa5181eba0978c7f7bd94d006e0305",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D191",
+   "splice": "D191",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1134085,
+    1134228
+   ],
+   "old_sha256": "0f0d5503dc2b39bf3b6aa64381a76e64f0aa5181eba0978c7f7bd94d006e0305",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D192",
+   "splice": "D192",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    2331,
+    2395
+   ],
+   "old_sha256": "ff82afe561585ccabdcaec7e822181b4d61ff5cae9452a0f4e403eeca341b3bd",
+   "new_sha256": "1066521d9c389d6cf3742652ef869a6a4a1322c2c0e0666c2fa846daf6d79a0d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D193",
+   "splice": "D193",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1271177,
+    1271241
+   ],
+   "old_sha256": "ff82afe561585ccabdcaec7e822181b4d61ff5cae9452a0f4e403eeca341b3bd",
+   "new_sha256": "1066521d9c389d6cf3742652ef869a6a4a1322c2c0e0666c2fa846daf6d79a0d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D194",
+   "splice": "D194",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    19367,
+    19409
+   ],
+   "old_sha256": "22b81c9792c8fdf37e75271f0dcef52629c375f5db8c65c42f4c219db0122dbe",
+   "new_sha256": "8d4df6455a971b07653979150df5f2520978d1d8e523a58b41535f6e7d3e6cc9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D195",
+   "splice": "D195",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1288213,
+    1288255
+   ],
+   "old_sha256": "22b81c9792c8fdf37e75271f0dcef52629c375f5db8c65c42f4c219db0122dbe",
+   "new_sha256": "8d4df6455a971b07653979150df5f2520978d1d8e523a58b41535f6e7d3e6cc9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D196",
+   "splice": "D196",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    19442,
+    19639
+   ],
+   "old_sha256": "8a92c4daadde85194e8051f6ef801f5f25a19799e848a5dd106ece2f4fcba762",
+   "new_sha256": "3e2708e85480dc5e2b4f6be727d5da65c29fb44e31292ed7e505a2f42be3f9ff",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D197",
+   "splice": "D197",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1288288,
+    1288485
+   ],
+   "old_sha256": "8a92c4daadde85194e8051f6ef801f5f25a19799e848a5dd106ece2f4fcba762",
+   "new_sha256": "3e2708e85480dc5e2b4f6be727d5da65c29fb44e31292ed7e505a2f42be3f9ff",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D198",
+   "splice": "D198",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    20046,
+    20203
+   ],
+   "old_sha256": "97008c96f73ff11b37764fa1d11c5bf6d608bd23095cd06a74136c2e77baae88",
+   "new_sha256": "1ff93ccf8435df0fda368f0900800ff7ec8ac0637a059d65c03c4e348e64b230",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D199",
+   "splice": "D199",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1288892,
+    1289049
+   ],
+   "old_sha256": "97008c96f73ff11b37764fa1d11c5bf6d608bd23095cd06a74136c2e77baae88",
+   "new_sha256": "1ff93ccf8435df0fda368f0900800ff7ec8ac0637a059d65c03c4e348e64b230",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D200",
+   "splice": "D200",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    20244,
+    20431
+   ],
+   "old_sha256": "0fdd311285edfec6a751ab1d48b26b60c93460eac5d38b536f19d9c1e9005fdd",
+   "new_sha256": "647371056f620e4932121221f7a18b2e48e9f91ce4344b7af563314cce5138d4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D201",
+   "splice": "D201",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1289090,
+    1289277
+   ],
+   "old_sha256": "0fdd311285edfec6a751ab1d48b26b60c93460eac5d38b536f19d9c1e9005fdd",
+   "new_sha256": "647371056f620e4932121221f7a18b2e48e9f91ce4344b7af563314cce5138d4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D202",
+   "splice": "D202",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    21556,
+    21763
+   ],
+   "old_sha256": "8543111c3e347fd298dd52fac01daef59f7cb8983839ccb53e4baf3e92b984d5",
+   "new_sha256": "3113f51021819aebba5ac346e6420fb31ed1802db6dc01f3b337a11c1d1f2050",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D203",
+   "splice": "D203",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1290402,
+    1290609
+   ],
+   "old_sha256": "8543111c3e347fd298dd52fac01daef59f7cb8983839ccb53e4baf3e92b984d5",
+   "new_sha256": "3113f51021819aebba5ac346e6420fb31ed1802db6dc01f3b337a11c1d1f2050",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D204",
+   "splice": "D204",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    22348,
+    22452
+   ],
+   "old_sha256": "952626ec2ceeaa14a0956c5110efc558cf96d6fb4e6190664192070db0e26f2c",
+   "new_sha256": "65e906c7481b14f578ad9fa5021d60b573aa2686dbe6b725647cd8ef0060b8a2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D205",
+   "splice": "D205",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1291194,
+    1291298
+   ],
+   "old_sha256": "952626ec2ceeaa14a0956c5110efc558cf96d6fb4e6190664192070db0e26f2c",
+   "new_sha256": "65e906c7481b14f578ad9fa5021d60b573aa2686dbe6b725647cd8ef0060b8a2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D206",
+   "splice": "D206",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    22729,
+    22936
+   ],
+   "old_sha256": "b04e8cb5c0535be42ceebe561bed94febf0d8db7e710168163b2fe38ac2e1109",
+   "new_sha256": "bcecd59d3a9f37ab7f75f6272ec556e65bcf4eb77a02969649820a53e181200d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D207",
+   "splice": "D207",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1291575,
+    1291782
+   ],
+   "old_sha256": "b04e8cb5c0535be42ceebe561bed94febf0d8db7e710168163b2fe38ac2e1109",
+   "new_sha256": "bcecd59d3a9f37ab7f75f6272ec556e65bcf4eb77a02969649820a53e181200d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D208",
+   "splice": "D208",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    23292,
+    23357
+   ],
+   "old_sha256": "5c2c7c54193009cf0c0548d6dc5bd6de2c7aa0e4079f06eff9dace738af0d7ed",
+   "new_sha256": "fe2782b867155693f69c2fc97b6d437bc0bbfea97a668ac64d201623da396a3c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D209",
+   "splice": "D209",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1292138,
+    1292203
+   ],
+   "old_sha256": "5c2c7c54193009cf0c0548d6dc5bd6de2c7aa0e4079f06eff9dace738af0d7ed",
+   "new_sha256": "fe2782b867155693f69c2fc97b6d437bc0bbfea97a668ac64d201623da396a3c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D210",
+   "splice": "D210",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    23628,
+    23704
+   ],
+   "old_sha256": "fea92cd60257181ff04ed2091f8a273c2b6b98d139374e55cabe454c18131e8a",
+   "new_sha256": "6f6c89002c2a8ffda8d74deea9051ec8adfcabc707f8b234cd7119c927cc5afa",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D211",
+   "splice": "D211",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1292474,
+    1292550
+   ],
+   "old_sha256": "fea92cd60257181ff04ed2091f8a273c2b6b98d139374e55cabe454c18131e8a",
+   "new_sha256": "6f6c89002c2a8ffda8d74deea9051ec8adfcabc707f8b234cd7119c927cc5afa",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D212",
+   "splice": "D212",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    23877,
+    23934
+   ],
+   "old_sha256": "ec7ec3aea61e238aee64f15dd20109a4e53ebd3d062331eef84c7ed70ee1ff5d",
+   "new_sha256": "6b3e954de10f17a607842f3787f86cbbb77925e5c7fa08a511af83cfff510125",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D213",
+   "splice": "D213",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1292723,
+    1292780
+   ],
+   "old_sha256": "ec7ec3aea61e238aee64f15dd20109a4e53ebd3d062331eef84c7ed70ee1ff5d",
+   "new_sha256": "6b3e954de10f17a607842f3787f86cbbb77925e5c7fa08a511af83cfff510125",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D214",
+   "splice": "D214",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    23986,
+    24214
+   ],
+   "old_sha256": "541bb01693c8e485ac718e83ff113ba94b64a5bb902a86173a0d3f30b96c4ee4",
+   "new_sha256": "ece013bc81c3ba37684e232d6c201d5a902a058c1409a8aab8056e4d4bd8db5c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D215",
+   "splice": "D215",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1292832,
+    1293060
+   ],
+   "old_sha256": "541bb01693c8e485ac718e83ff113ba94b64a5bb902a86173a0d3f30b96c4ee4",
+   "new_sha256": "ece013bc81c3ba37684e232d6c201d5a902a058c1409a8aab8056e4d4bd8db5c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D216",
+   "splice": "D216",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    24335,
+    24500
+   ],
+   "old_sha256": "121638ecf8aad4f6e5e587cce071bb3e8a388b03f8c7c3ec3e43766d43de9750",
+   "new_sha256": "2133d16d5c7cd63a8da9780bf75dc82ddcc66e117c04bca303f45c24deb88eb1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D217",
+   "splice": "D217",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1293181,
+    1293346
+   ],
+   "old_sha256": "121638ecf8aad4f6e5e587cce071bb3e8a388b03f8c7c3ec3e43766d43de9750",
+   "new_sha256": "2133d16d5c7cd63a8da9780bf75dc82ddcc66e117c04bca303f45c24deb88eb1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D218",
+   "splice": "D218",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    27492,
+    27580
+   ],
+   "old_sha256": "4eda74d914b56e844764b3b06a248a774006501b428304f260d931ba43e8bf4e",
+   "new_sha256": "ad375e59393d2f223040e12de89313484eb7b784a4c17688c262dcde21fae898",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D219",
+   "splice": "D219",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1296338,
+    1296426
+   ],
+   "old_sha256": "4eda74d914b56e844764b3b06a248a774006501b428304f260d931ba43e8bf4e",
+   "new_sha256": "ad375e59393d2f223040e12de89313484eb7b784a4c17688c262dcde21fae898",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D220",
+   "splice": "D220",
+   "file": "book/glossary.md",
+   "span_at_H": [
+    1802,
+    1862
+   ],
+   "old_sha256": "441c2a11734c16d65a78272bae29235a6e7e190b9a11f34eab191698043e3b71",
+   "new_sha256": "8b7bb2469e1a2ca4739929490948e3e6176aca8ad75013ad250b5b251cbf5dfb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D221",
+   "splice": "D221",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1338393,
+    1338453
+   ],
+   "old_sha256": "441c2a11734c16d65a78272bae29235a6e7e190b9a11f34eab191698043e3b71",
+   "new_sha256": "8b7bb2469e1a2ca4739929490948e3e6176aca8ad75013ad250b5b251cbf5dfb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D222",
+   "splice": "D222",
+   "file": "book/glossary.md",
+   "span_at_H": [
+    39959,
+    40055
+   ],
+   "old_sha256": "44a583d09fa8466a3a9be53edfcb8f14ba6c8013bfb1f720e85e91b7831df610",
+   "new_sha256": "26a5ac9086ec153e60b21f7bb0a7f4c86f5a0df57a59b3d9b18a50d4937eb459",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D223",
+   "splice": "D223",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1376550,
+    1376646
+   ],
+   "old_sha256": "44a583d09fa8466a3a9be53edfcb8f14ba6c8013bfb1f720e85e91b7831df610",
+   "new_sha256": "26a5ac9086ec153e60b21f7bb0a7f4c86f5a0df57a59b3d9b18a50d4937eb459",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D224",
+   "splice": "D224",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    318343,
+    320883
+   ],
+   "old_sha256": "e72c1fde159f2f0a95554b8b70eb7178ab6637a0d80ba7eb5554192bb9ca21e6",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D225",
+   "splice": "D225",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    321007,
+    321073
+   ],
+   "old_sha256": "a0afe0e872baa93d79fd7284aec7d95981251778b7cf6b8fed712acbba391a4e",
+   "new_sha256": "1961178b7908f2cb6943ae642a466e1728ef76c7d0a236f85b0f7968cee54437",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D226",
+   "splice": "D226",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    325706,
+    325791
+   ],
+   "old_sha256": "beb42a66ed5f5db833cc23fb41c1cc202851460323248c73144dcfa8b7d09fb4",
+   "new_sha256": "8ed49241f05735a348615dbb3a830c69bfb342f185264a52fb1f3bd04ea903a1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D227",
+   "splice": "D227",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    326677,
+    326765
+   ],
+   "old_sha256": "c882a2f352af0fac265f78695992b984471f3890b152af98352489b1aeadc12d",
+   "new_sha256": "0626752565d395ddece153f4996f88e6b12c32496f3fb9c95f183d7bf38b3aae",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D228",
+   "splice": "D228",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    327190,
+    327399
+   ],
+   "old_sha256": "fba1c77fb796b39ee6cf91be1e90778dcecd13eb75fe35977ef652859519f798",
+   "new_sha256": "7b677d699e5fece464b505a819f1619ec429cf0840aefd7d5eecc0d55a06cd8e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D253",
+   "splice": "D253",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    317849,
+    317957
+   ],
+   "old_sha256": "494fe50b89da37998ab5a56f1b241838ca632c970b40e5c10cdb8ef337c33cd6",
+   "new_sha256": "c3319f744eba812d41a19245c4baadc4f87eabf591b3a4485f04ceb3f98cf2b9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D229",
+   "splice": "D229",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    18220,
+    18595
+   ],
+   "old_sha256": "bcc2be52b853cb73cfaa2078f31c89764570b6e8f6adec6f83e39cdf477e7e1a",
+   "new_sha256": "fc2fb3cee48b54706acbe2d3f956cc94898e500aee192a67216f0f0ec527f6db",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D230",
+   "splice": "D230",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    18831,
+    19163
+   ],
+   "old_sha256": "31afa6ead0a625714d75e156f73b215b1cb20c76af9eac6c0b7e0be10d844273",
+   "new_sha256": "b358b266d1ff2b0132ea57af2ce91a1f3baa54c968d83fa9fc37b083620073d2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D254",
+   "splice": "D254",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    20271,
+    20383
+   ],
+   "old_sha256": "02943a6e81a8fd9866eeef4fd99b666d0923fc270072a98e6089890c896e1a9e",
+   "new_sha256": "4d3255d3a71a4aca484e9177872b6cec5e1aea88b104bee67a07aeb9f3cfcef7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D231",
+   "splice": "D231",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    19895,
+    19959
+   ],
+   "old_sha256": "38806daa364605a96e78e5fe2af12480e2ff8362387e26bddfa8461186fc6e9b",
+   "new_sha256": "3eb71aad6c585faef546dd2114632674942c796ef08cfad23dc05cc8368bb1a7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D232",
+   "splice": "D232",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    29905,
+    31285
+   ],
+   "old_sha256": "e572792bdacaf04b93caf669fb33442fff9d8362c11c367fdfd1fc040d53b5de",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D233",
+   "splice": "D233",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    15951,
+    16453
+   ],
+   "old_sha256": "44392eab3644fb80ff5aba8a7d29a3a5f37cfe506ddb1ae5a96b0931c8d83139",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D234",
+   "splice": "D234",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    161245,
+    161747
+   ],
+   "old_sha256": "44392eab3644fb80ff5aba8a7d29a3a5f37cfe506ddb1ae5a96b0931c8d83139",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D235",
+   "splice": "D235",
+   "file": "book/glossary.md",
+   "span_at_H": [
+    1131,
+    1768
+   ],
+   "old_sha256": "c2bd307e24606f973e433a2732197595981b8c5ccb15371dbc8d112807277fb1",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D236",
+   "splice": "D236",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1337722,
+    1338359
+   ],
+   "old_sha256": "c2bd307e24606f973e433a2732197595981b8c5ccb15371dbc8d112807277fb1",
+   "new_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D237",
+   "splice": "D237",
+   "file": "book/glossary.md",
+   "span_at_H": [
+    21282,
+    21312
+   ],
+   "old_sha256": "d691bda89f028748065136e515d234aca4cfcc173efb5e98ded30316a742a01b",
+   "new_sha256": "620d79a5c19a2567be55bf56ebc1bc464e696aca229bdc96dc9108977e29cb22",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D238",
+   "splice": "D238",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1357873,
+    1357903
+   ],
+   "old_sha256": "d691bda89f028748065136e515d234aca4cfcc173efb5e98ded30316a742a01b",
+   "new_sha256": "620d79a5c19a2567be55bf56ebc1bc464e696aca229bdc96dc9108977e29cb22",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D239",
+   "splice": "D239",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    15860,
+    15949
+   ],
+   "old_sha256": "b165287399ac7c8fa0bcb181bee37fcee1f7bdc4f4679cac239b58d2822f0abf",
+   "new_sha256": "3c6b40678cdbfa0d66f957d902d1a17ef43d9c4490601f59ba6141e80cef14e3",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D240",
+   "splice": "D240",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    161154,
+    161243
+   ],
+   "old_sha256": "b165287399ac7c8fa0bcb181bee37fcee1f7bdc4f4679cac239b58d2822f0abf",
+   "new_sha256": "3c6b40678cdbfa0d66f957d902d1a17ef43d9c4490601f59ba6141e80cef14e3",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D241",
+   "splice": "D241",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    28082,
+    28159
+   ],
+   "old_sha256": "9a948becb2ce4a1f853639d4dd04d539d284480518f7710c9df17427cc3f47c5",
+   "new_sha256": "c2f34416084e87ef05cbe60bc0ef7c2ae893bc42734b17e9298a7d691e6e702c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D242",
+   "splice": "D242",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    173376,
+    173453
+   ],
+   "old_sha256": "9a948becb2ce4a1f853639d4dd04d539d284480518f7710c9df17427cc3f47c5",
+   "new_sha256": "c2f34416084e87ef05cbe60bc0ef7c2ae893bc42734b17e9298a7d691e6e702c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D243",
+   "splice": "D243",
+   "file": "papers/GR.md",
+   "span_at_H": [
+    197995,
+    198119
+   ],
+   "old_sha256": "a9381dd5795fa136a9792fc149ca0086c7468405587b9b73e92191a9d46af579",
+   "new_sha256": "2cc1d1c2a6fb9d0cf480c2421f9cadaf50bc8b332a8c7a338b405ca18a96575b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D244",
+   "splice": "D244",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    23932,
+    23989
+   ],
+   "old_sha256": "e8b423702f4d1a0dde9030897c3a619707bd80176d16e1f346397ef46c189e74",
+   "new_sha256": "efc6ec7e0277d1c7c2dadc0e01e4e3c1ab9b196dbbfd17ae2b9ec398d8ec7f00",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D245",
+   "splice": "D245",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    47296,
+    47353
+   ],
+   "old_sha256": "6cc4badc6584ac0c34af8f03adacab5d56482654f210c82d650e4c1bb662d0ae",
+   "new_sha256": "bdd69ba17fc0b2073c93870fba7c75c940291a5a3410faaf49d19a715af02cbd",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D257",
+   "splice": "D257",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    34704,
+    34780
+   ],
+   "old_sha256": "190e7468b1604f70b9c85a34c0f966a5d9248d8691553476b7477e70cff47401",
+   "new_sha256": "de9a35f0ef76fca9ea221b6f59a744a608337040ddd97bf2b1bd1347c9c912f7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D258",
+   "splice": "D258",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    629706,
+    629782
+   ],
+   "old_sha256": "190e7468b1604f70b9c85a34c0f966a5d9248d8691553476b7477e70cff47401",
+   "new_sha256": "de9a35f0ef76fca9ea221b6f59a744a608337040ddd97bf2b1bd1347c9c912f7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D259",
+   "splice": "D259",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    14555,
+    14610
+   ],
+   "old_sha256": "e8823aa4b1ec1e91d35f5a38d7b2a4713882292db073a408d5a2180b7d89257c",
+   "new_sha256": "a210c7bdb2cb2f8f801848dd0349a3c29da0a0c7260a1a042f2b4c4a23a025ff",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D260",
+   "splice": "D260",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    15983,
+    16077
+   ],
+   "old_sha256": "2258f67440211548a7f818dfb45aa54bf4668132173f07aacc7ca5f53e4a8517",
+   "new_sha256": "6669eab57d999523bc9f2d25e986fc0629f91c1ffc8deff071fb65fe7f55572f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D261",
+   "splice": "D261",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    17557,
+    17580
+   ],
+   "old_sha256": "e837ad6048fdaad1384c970131004d2997f60d8009ed8a52bfbc56f24962440e",
+   "new_sha256": "77ba8d19036a15aad130bee1200015271513e79b85c62631dacbaf5732368738",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D246",
+   "splice": "D246",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    27894,
+    27993
+   ],
+   "old_sha256": "b7f20e34583eb59ea1aaef358dd239109a1a455e1de679a0a226c72a842196d6",
+   "new_sha256": "baccb6dbdeea27aede0617246d1c8788e68a1135388c8781ba4798ae113630fc",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D247",
+   "splice": "D247",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1296740,
+    1296839
+   ],
+   "old_sha256": "b7f20e34583eb59ea1aaef358dd239109a1a455e1de679a0a226c72a842196d6",
+   "new_sha256": "baccb6dbdeea27aede0617246d1c8788e68a1135388c8781ba4798ae113630fc",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D309",
+   "splice": "D309",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    16518,
+    16628
+   ],
+   "old_sha256": "5a2cf79f5708445a6e7d3444952a58dacc565f9d616d5e8a7dce9cf39d231056",
+   "new_sha256": "4e5dbe8101dff2e2ee8bab73166fbea007b1089cab623b486e3f972b7f4d98e0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D310",
+   "splice": "D310",
+   "file": "book/ch01-observation.md",
+   "span_at_H": [
+    6529,
+    6588
+   ],
+   "old_sha256": "a51b501731e87e7592fb6eafd27f7958819d51020b32cbbb4fc990c8f49f53d6",
+   "new_sha256": "b0c94d8f55b9ec6eae0fa3e39e4107e34b184bbbcac015c53a4549c9ea0271d1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D311",
+   "splice": "D311",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    71947,
+    72006
+   ],
+   "old_sha256": "a51b501731e87e7592fb6eafd27f7958819d51020b32cbbb4fc990c8f49f53d6",
+   "new_sha256": "b0c94d8f55b9ec6eae0fa3e39e4107e34b184bbbcac015c53a4549c9ea0271d1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D312",
+   "splice": "D312",
+   "file": "book/ch01-observation.md",
+   "span_at_H": [
+    7910,
+    7980
+   ],
+   "old_sha256": "d129ec5d34c4948855a6f08001b585a8b3b79cc898463d2beb23a9b239a1b49a",
+   "new_sha256": "a5e7e0ef7044c28d346b3f892e34d01107fffc3cb2bc9578bacd947f0d5a490d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D313",
+   "splice": "D313",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    73328,
+    73398
+   ],
+   "old_sha256": "d129ec5d34c4948855a6f08001b585a8b3b79cc898463d2beb23a9b239a1b49a",
+   "new_sha256": "a5e7e0ef7044c28d346b3f892e34d01107fffc3cb2bc9578bacd947f0d5a490d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D349",
+   "splice": "D349",
+   "file": "book/ch01-observation.md",
+   "span_at_H": [
+    7716,
+    7797
+   ],
+   "old_sha256": "3cabe5390d8f5cb690e25d4c98c4415b2b4eed2cb6c2ddc654ff545975856c82",
+   "new_sha256": "ca1f0db72bf305717b0646bb35d2e2682450d87475015fef4d96b665b15958e2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D350",
+   "splice": "D350",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    73134,
+    73215
+   ],
+   "old_sha256": "3cabe5390d8f5cb690e25d4c98c4415b2b4eed2cb6c2ddc654ff545975856c82",
+   "new_sha256": "ca1f0db72bf305717b0646bb35d2e2682450d87475015fef4d96b665b15958e2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D248",
+   "splice": "D248",
+   "file": "papers/Computation.md",
+   "span_at_H": [
+    22045,
+    22155
+   ],
+   "old_sha256": "0b8269b83bc4c2bad08209e6415ecccd6c47937d90eb0abb1d0fd0f9cba4c939",
+   "new_sha256": "f846f7aa65ab57180b84e3a2612f34006aa906ecebafea7eae684571dc63125f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D249",
+   "splice": "D249",
+   "file": "papers/Methodology.md",
+   "span_at_H": [
+    32206,
+    32441
+   ],
+   "old_sha256": "df4e7e76854bb20e8429609489f2fdb47f864b264cce956d1f1645df22e265d6",
+   "new_sha256": "674a470725395f3d892afbbc8b34ede0f24ab8c30e34437c4ceae8a6f84c8156",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D250",
+   "splice": "D250",
+   "file": "papers/Methodology.md",
+   "span_at_H": [
+    33343,
+    33400
+   ],
+   "old_sha256": "debec8d17fa85a8d2ade00209211783a5081e506a3026e9c7cf6d4d2a9b9a1f1",
+   "new_sha256": "e96a21f7abc16228778697034d3a1f926a1412c80e5e2fc5692b43d1a24adbdb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D251",
+   "splice": "D251",
+   "file": "book/ch18-beyond.md",
+   "span_at_H": [
+    12817,
+    12897
+   ],
+   "old_sha256": "6e5856d3f90efa278ecd92775594063e54f22d3214d509106e9468286604581c",
+   "new_sha256": "08e0c18fd53b34d828b8966b677c7e43f86da1c3f38b5dcd570a84cb66119424",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D252",
+   "splice": "D252",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    962353,
+    962433
+   ],
+   "old_sha256": "6e5856d3f90efa278ecd92775594063e54f22d3214d509106e9468286604581c",
+   "new_sha256": "08e0c18fd53b34d828b8966b677c7e43f86da1c3f38b5dcd570a84cb66119424",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D262",
+   "splice": "D262",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    28,
+    99
+   ],
+   "old_sha256": "bec0ef05b904abe62b6d0e8ca6688da2770f31b644fd5208b95c5b4cd361e1a9",
+   "new_sha256": "869f8d55269e3e1f3907e8b2d211ac7f0b746a0f6cdf3cfcd688bea7ee05add5",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D263",
+   "splice": "D263",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    335,
+    491
+   ],
+   "old_sha256": "7f006787b948e77df0c01f663930d9432400592f7ea35776660db85d13f4215c",
+   "new_sha256": "24af76f5758462d4fe81e303681ee32852b9d0ee62dc2dad1d46617273787696",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D264",
+   "splice": "D264",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    836,
+    887
+   ],
+   "old_sha256": "391a0eafc2ca252ded85cfaafed6a820bc8d59aaaa2f02ea3ce235af5e10617d",
+   "new_sha256": "39eb199560c2ee584c8c123c01d799d04b03a5b7691b3752be74d9cef7ecfd26",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D265",
+   "splice": "D265",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    1221,
+    1332
+   ],
+   "old_sha256": "99776bfa262b2570e5213f265618d45839124a557cd1aea1a95f20a3ac3d7155",
+   "new_sha256": "a9868160cb26f57aac3548ba2eb0a3534f533af4ffbd1fc56074f935aee11802",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D266",
+   "splice": "D266",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    1569,
+    1603
+   ],
+   "old_sha256": "5ad6d75490a8f9b69206fcf6001692b4c633b6c0317db0e5d0da48264aa9c828",
+   "new_sha256": "e94af299d518961735b84090a9531a8689d76b552df199e7c2d512a4a5f1bcf1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D267",
+   "splice": "D267",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    1752,
+    1789
+   ],
+   "old_sha256": "2d69afad666bce294d083e6fdc839c8f667e5ca1ccc51f1edbe2ba03f2d16327",
+   "new_sha256": "a92066fad674e85edf652f9c3ffe5dd83bd226ced7bf5023af00d0ae9e5c3cd3",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D268",
+   "splice": "D268",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    4562,
+    4617
+   ],
+   "old_sha256": "67e33982796271f423b707bd3db702fd357c55fcd12afed0ae08129e9adf3e50",
+   "new_sha256": "42df6da31db886d1040ba71173d2af64cf0210268ff21af9d32f0a80fe6ce136",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D269",
+   "splice": "D269",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    4649,
+    4707
+   ],
+   "old_sha256": "648d9c3bb5fbaa77f1aaa2ad53959d1d6e6172fb5443750c58bd63c0b7cff462",
+   "new_sha256": "bd7f5da4de0f56e8c570e2b150e2437826e45f599a55562095a6d6242625af02",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D270",
+   "splice": "D270",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    4916,
+    4964
+   ],
+   "old_sha256": "338d0f3b69fa781d22ec7022d3d4a0d960091fb1afacf72cbc8fbd9a8df7f4bb",
+   "new_sha256": "a78e876d8491111f7f571d22ed2337ddfbde2f3b0ef22f7e44799801d652ee53",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D271",
+   "splice": "D271",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    5876,
+    5934
+   ],
+   "old_sha256": "053e042f157bf20799b1933fbd5d599b22850447e63e51ebaf2f3cd07e51106b",
+   "new_sha256": "ff4c5de29f6b63eccc16d01a8925740c0aaad57a7c2523de3e76b04068219dcc",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D272",
+   "splice": "D272",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    6040,
+    6079
+   ],
+   "old_sha256": "6bacbe36437b50adf12430d061966901aa1a0d1497be75f4929ed674ee41459d",
+   "new_sha256": "b76adb9187bdf343f535ad276a2ebf8f5ce8cfb7b4252f40e5dc5a7271aad703",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D273",
+   "splice": "D273",
+   "file": "verification/lean-mathlib/OIBridge/ManuscriptAxioms.lean",
+   "span_at_H": [
+    6246,
+    6285
+   ],
+   "old_sha256": "a10e484bf3ea79db86b489808236246fdbabfbe5a3998e7797937e596dc0ba57",
+   "new_sha256": "a7f714e17d6a0127781df67b0253fd42eae1a3cfbf0f0468d3c73db76ba07ee0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D274",
+   "splice": "D274",
+   "file": "verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean",
+   "span_at_H": [
+    219,
+    299
+   ],
+   "old_sha256": "e7a1fea55defafb88521ec52d6e2a465bfecdcec17770520bee7f0307b4bdd90",
+   "new_sha256": "d8e918b375305832d9444f252ed5088145c4ae9780511119949d171e999696f6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D275",
+   "splice": "D275",
+   "file": "verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean",
+   "span_at_H": [
+    668,
+    739
+   ],
+   "old_sha256": "670ff6450744675625b2a732e874ad0a1940f41e2c98c97fc91d0a333db47582",
+   "new_sha256": "764282c9012c642b954fc457fdf8faf4aed69a6f05a55b60dafc4b3f213d3573",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D276",
+   "splice": "D276",
+   "file": "verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean",
+   "span_at_H": [
+    909,
+    969
+   ],
+   "old_sha256": "8a591b3921654eb24250d8c3f88fe493d65bde101b4fb2bd65fe96076032e3d9",
+   "new_sha256": "507c984f71400e5b3daa3c72249f33c4faff3d25d248c0c7d11552ac5e96d0d3",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D277",
+   "splice": "D277",
+   "file": "verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean",
+   "span_at_H": [
+    4304,
+    4359
+   ],
+   "old_sha256": "b78921c79ba7672d36fee53ec9aea2d7ca67c77d041951517dfbf351559624b8",
+   "new_sha256": "ed61695b6e3e423322383c10355621ea352da9fc4aeb4f83286312f00de4365f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D278",
+   "splice": "D278",
+   "file": "verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean",
+   "span_at_H": [
+    5518,
+    5578
+   ],
+   "old_sha256": "5af46fe8c32b4535f63159a4f00bd182c2cfb4a9a99ddc2d5ad46c1dcd843eba",
+   "new_sha256": "311aa72820bc5695d085e02f821b5e3d0a8c3c0c548466a823d65282a08abbf0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D279",
+   "splice": "D279",
+   "file": "verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean",
+   "span_at_H": [
+    8179,
+    8248
+   ],
+   "old_sha256": "17607124e08ef34aa995bc5863ecb4b881d01cb7df5f073d7445a11fd7224444",
+   "new_sha256": "ea06574d8c49239f4c11136869564250f53148eb170917b37f5b9f365b05cbe8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D280",
+   "splice": "D280",
+   "file": "verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean",
+   "span_at_H": [
+    36514,
+    36547
+   ],
+   "old_sha256": "7ac60260578816c65bc10a513f7170ddc2cab5ba40079f622884fa92a9ff42df",
+   "new_sha256": "9f2ff5d5370b05d61cc4c2f3aaac2a658b63964a20f668d22b07a9fbe5a31778",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D281",
+   "splice": "D281",
+   "file": "verification/lean-mathlib/OIBridge/SubstratumInterfaceAudit.lean",
+   "span_at_H": [
+    37346,
+    37390
+   ],
+   "old_sha256": "62ff4bbbdce6bcf2941985fbea9e4f55aa46de40d9f014fe092043a829c96ecf",
+   "new_sha256": "7b1f653e29dea6da110198deb49ffc3426f0b40322718d8f8a3da7023c09708e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D282",
+   "splice": "D282",
+   "file": "verification/lean-mathlib/OIBridge/FrozenSourcing.lean",
+   "span_at_H": [
+    4306,
+    4344
+   ],
+   "old_sha256": "f5998103439498bdc0c02c8b82137dddb02ce57436b739c5befaed91da361ae9",
+   "new_sha256": "962ea4333df60989120a82c6c4be593132caf471f096947451a2600cfcf59368",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D283",
+   "splice": "D283",
+   "file": "verification/lean-mathlib/OIBridge/HexLatticeGas.lean",
+   "span_at_H": [
+    8358,
+    8406
+   ],
+   "old_sha256": "18b1e3b01e7ea276884cd031e9cd80f526e712b3e051c9e5d316fce524e48d26",
+   "new_sha256": "8f677b5ea7b88d2b76b5fe7f97290403839246edbbba236daf8027c3d53ecd4e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D284",
+   "splice": "D284",
+   "file": "verification/lean-mathlib/OIBridge/HydroSourceAudit.lean",
+   "span_at_H": [
+    6771,
+    6803
+   ],
+   "old_sha256": "eb4428d8dad5bcddd3e5a1c193a80ffd71cac8bb3c4df1660706a14b5a251c65",
+   "new_sha256": "9a2f33378015e4911659601bdef4477cfe51dcee6f25ef7faa2a74dc95f78d5a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D285",
+   "splice": "D285",
+   "file": "verification/lean-mathlib/OIBridge/RouteB.lean",
+   "span_at_H": [
+    7426,
+    7459
+   ],
+   "old_sha256": "2c0edac14734943aeb602058b38b3ba1927456d85c8a00ca7dd0a38de1d99ad0",
+   "new_sha256": "228f9f04ef9c635abae06f3e648f63b952496a39996c60f109de8aad356d3fab",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D286",
+   "splice": "D286",
+   "file": "verification/lean-mathlib/OIBridge/SubstratumSource.lean",
+   "span_at_H": [
+    3420,
+    3472
+   ],
+   "old_sha256": "3f2b4489aee3b9a984a1392f15e823b6acf80738f9c8a7e152984391eb3dec17",
+   "new_sha256": "1e035b12796c60bf96d7eaf1374809bf0cdb8ad25d7cfd9cd1b00d2f9afa0c22",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D314",
+   "splice": "D314",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    2641,
+    2686
+   ],
+   "old_sha256": "7849cc4dc47a9e6b5b028394e931d0f63d4d47720422c024e8aca0bf6b22d50d",
+   "new_sha256": "932a7ccea75c5cf4efb94d3f9c53a685d9ec4549d19d23cafa2c4fdb019963a4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D315",
+   "splice": "D315",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    5129,
+    5186
+   ],
+   "old_sha256": "2f1a2b0cbf5dc20d2523ce65c9122261c52edc1a3c8fab35b0dee57c5dcc183e",
+   "new_sha256": "2494f7ebd2b2bf5374d4b306ef5108d0951c5f2da8a1ed1c16197d53607b33bb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D316",
+   "splice": "D316",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    15675,
+    15717
+   ],
+   "old_sha256": "b6ead10b0001ea9ef1a51592892d804a08eccaf1703d19748f3f13b7556f795a",
+   "new_sha256": "34485ad79a8f9f57a354e09840d4cc8033b30147efc5dfd6f194fbd4f20fd44e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D317",
+   "splice": "D317",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    29193,
+    29272
+   ],
+   "old_sha256": "9bd0757ade5e1a764363950c32568958134855f26d2c5c3058d34e7bdb26a8a8",
+   "new_sha256": "dd93f10a7fa8fbc7d068317fd92a84b2612fd364494adc5ce674fa3373b41fee",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D318",
+   "splice": "D318",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    29272,
+    29316
+   ],
+   "old_sha256": "bf138cbbcfdaf40e54476f186a695fcfa54f5f4624146bbe3d51856da3fe6492",
+   "new_sha256": "8d6554ece4b0abe3e5f9673ed151227552920608f5cfbe8742bb2669909b2c27",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D319",
+   "splice": "D319",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    30217,
+    30241
+   ],
+   "old_sha256": "645d7990664fc1d72e2b61d6494d774f9bb04058ccade4010285beff7cd4b805",
+   "new_sha256": "134daac08802c4eea1a427d4e8aa4209945c8df122a615d9a0a61dcf40f74c9a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D320",
+   "splice": "D320",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    33262,
+    33291
+   ],
+   "old_sha256": "367d14a1180f5ee1329d4c2c976b8782e049b17b7171bd2313a8ca4ca745125b",
+   "new_sha256": "237acceda1026a16ebdce1ff98cc55ca2eed6dd92cfd427bdb605ff6bbfca4da",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D321",
+   "splice": "D321",
+   "file": "verification/lean-mathlib/OIBridge/HexLatticeGas.lean",
+   "span_at_H": [
+    2389,
+    2423
+   ],
+   "old_sha256": "178b7154ebafd520d0f6f5c48a00a70f0d23929eaee6831d2ceafd013d694dc4",
+   "new_sha256": "e61c9f5d15f7ea41a78f52ffaab72c1f17861db71f1b5328a9c17391426d80cf",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D322",
+   "splice": "D322",
+   "file": "verification/lean-mathlib/OIBridge/HexLatticeGas.lean",
+   "span_at_H": [
+    18761,
+    18815
+   ],
+   "old_sha256": "3d4ca03e253ed500a13ea6bd37f58637bd94fa320854ec0be7434b4321d38585",
+   "new_sha256": "14f653ddf6a15b7e47e2c91da53fe61616e7455de64538083ff10e3ef04d0425",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D323",
+   "splice": "D323",
+   "file": "verification/lean-mathlib/OIBridge/WaveSubstratumUnbounded.lean",
+   "span_at_H": [
+    1171,
+    1244
+   ],
+   "old_sha256": "06224e7f3323e06a1d9c5b234fc12180c61111bf4e32645b0a6ab917a0ae52b6",
+   "new_sha256": "cb606da3be6773f4755a29a5fa5648ba424ddb35e281454cce7fdc88d07e6cea",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D324",
+   "splice": "D324",
+   "file": "verification/lean-mathlib/OIBridge/WaveSubstratumUnbounded.lean",
+   "span_at_H": [
+    3223,
+    3293
+   ],
+   "old_sha256": "36c5d96e84cfabb9705b1577ff35cd8d17a4f4f8244d08158ac0bd6d338286b3",
+   "new_sha256": "4261da3ca0894b79b3d9716b564d563543c8ed71c920f5900cf8c60e573257c6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D287",
+   "splice": "D287",
+   "file": "verification/README.md",
+   "span_at_H": [
+    78641,
+    78675
+   ],
+   "old_sha256": "7109cc4cadc6c2ef3969ea58a9c3e12d529c1fac4b5188aee95139a10967bd70",
+   "new_sha256": "550238478ea2e1f1db1cf4a95d781a508cecabe39c2e9cbb5b65073a4f4fefad",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D288",
+   "splice": "D288",
+   "file": "verification/README.md",
+   "span_at_H": [
+    79022,
+    79156
+   ],
+   "old_sha256": "8bfe68dd7576add13c72b7cc5590299bcb07c28a33fcefbd4c9ace7f07a51ddd",
+   "new_sha256": "c6e0dd5559ba6b6a8a210916c9e556bf98bf905e76cb9d49ca4bbc621051673c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D289",
+   "splice": "D289",
+   "file": "verification/README.md",
+   "span_at_H": [
+    79477,
+    79591
+   ],
+   "old_sha256": "d1c0373160a0688ce39881d3f046b2a50ccddb71b194347f319477a81240573d",
+   "new_sha256": "07cea451f701c1bfd9374b95c6af5f0a708131a04ab27f6b476a91144456f265",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D290",
+   "splice": "D290",
+   "file": "verification/README.md",
+   "span_at_H": [
+    79961,
+    80022
+   ],
+   "old_sha256": "853a964f8427788fab778493ee23413210881bf1b9cb9c42fb7f280c2a5d00fb",
+   "new_sha256": "58ec5cf7f37fadc29adb1dd2d944a57320c4d3e07e0a150b3c4ce7b69a522a6e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D291",
+   "splice": "D291",
+   "file": "verification/README.md",
+   "span_at_H": [
+    81590,
+    81658
+   ],
+   "old_sha256": "62d436df247a114983e5fe2044a7a947631b4ae38b281d71bbdebc3abe68b749",
+   "new_sha256": "eb42a8995b5d87ba65561b69c6f4baa83d6cc27605b112d97ebbad757a904071",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D292",
+   "splice": "D292",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    22984,
+    23059
+   ],
+   "old_sha256": "ee0a01c2e13099919d5ab65533a5cb2469b5bb76c9ce9867d2158df12711a52b",
+   "new_sha256": "6cefb7ebe434182e75b86ff31b58c80c4808721aaaa5d49a2ebd01fe2794d6af",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D293",
+   "splice": "D293",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    23539,
+    23737
+   ],
+   "old_sha256": "1f16dba560a00534d42399a2b912ec9d83997394eebfba198ff8b09bb12274ae",
+   "new_sha256": "8892995c2fe77b2bc9b307b6610571439cffd3da76c7741f6cbc021afcbca51d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D294",
+   "splice": "D294",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    24648,
+    24851
+   ],
+   "old_sha256": "39a319eb37f3b132dcb1586294379460b1584e53bda2ff30af4a70b665db8b14",
+   "new_sha256": "77d21a3a7956e109710ddd53cd14857fd9ccd9e7daae982dd5760f8c1063eabb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D295",
+   "splice": "D295",
+   "file": "verification/coverage/LEDGER.json",
+   "span_at_H": [
+    12032,
+    12091
+   ],
+   "old_sha256": "0901faf7361ea333b48513e6ade8b37b45def86da036747fa6fb74b4db801b02",
+   "new_sha256": "a86338f3bb02209bd963314984bae7ee899b6bdebef7f71c88e759ecd3d7b6aa",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D296",
+   "splice": "D296",
+   "file": "AGENTS.md",
+   "span_at_H": [
+    2332,
+    2382
+   ],
+   "old_sha256": "8711166bd781e39db75b410808aa17a00d5decf5f6f58544d3eacf459da00e6f",
+   "new_sha256": "532c5919b0acfcb31e0c16b799e1b2832b1c07a77d2865d136267c044e9cf051",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D297",
+   "splice": "D297",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    165442,
+    165484
+   ],
+   "old_sha256": "91ac60790de74e4ee4734bbef6930664111f37f35c46490260b192aca15e7274",
+   "new_sha256": "73d643ae85e7bc15946ebee7df5f036c53b21b47c3b52bab26c21646a329b4c8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D298",
+   "splice": "D298",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    166553,
+    166591
+   ],
+   "old_sha256": "7bee73f98570a9a584ecf910df488533e060fe245abe9a7f22367a804ca5637b",
+   "new_sha256": "c070f85f58a635078f337293beeea4d69b3383e340f722a1ed4187223e00bd15",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D299",
+   "splice": "D299",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    174906,
+    174922
+   ],
+   "old_sha256": "21013616a7b5dfc03e2e7618ef9fb747db6d9f7cd9a04b38e0fa62ca2a521932",
+   "new_sha256": "712d5bcc51c3a140faa1f2794aa86f55e679d419598a4232b24135d9c6d6c0e1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D325",
+   "splice": "D325",
+   "file": "verification/README.md",
+   "span_at_H": [
+    86244,
+    86299
+   ],
+   "old_sha256": "24f400ae34050a43b2dac20266d23be4a58c62dc673e8867d0cf51c3f4c563c5",
+   "new_sha256": "0ba0508dbaf034b1e07717266e63ee8551deff446bc475bb7ded497e055d8435",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D326",
+   "splice": "D326",
+   "file": "verification/README.md",
+   "span_at_H": [
+    86625,
+    86673
+   ],
+   "old_sha256": "c9693ba9b49932a79a6696117901c78a93648dee88c67a7dfecbc5076c79d4fe",
+   "new_sha256": "00785b6efc274f9bf464dad3a000e6e8e3a3b8d5c2e697dec98fd84ea4570b5e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D327",
+   "splice": "D327",
+   "file": "verification/README.md",
+   "span_at_H": [
+    201063,
+    201094
+   ],
+   "old_sha256": "485c6f1ce98c3d4299f1b12036d3f36a85b349636faac3948ac88f531bee2247",
+   "new_sha256": "6da78768b2e641a2d838f22cd0ba5009d703d7329a7f67c1b657ca47aa624284",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D328",
+   "splice": "D328",
+   "file": "verification/README.md",
+   "span_at_H": [
+    203229,
+    203281
+   ],
+   "old_sha256": "b77fc19a11a397d8a9a40ae70b156a8a3879321f65d772bcdfa6c06b9692e8ea",
+   "new_sha256": "a36c5f0867b9477eb9ddda4334f5447f85e97153d41ffdcc70ad8c8f86546b38",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D329",
+   "splice": "D329",
+   "file": "verification/README.md",
+   "span_at_H": [
+    217159,
+    217204
+   ],
+   "old_sha256": "2d4925a6ac958b49b1f99f82e4c05c3463ce550d88407316fc3afb5eab068180",
+   "new_sha256": "9bb77f4415d4e47840cca826d36cbd96a8336df735e4ff39d348919d114a4a0e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D330",
+   "splice": "D330",
+   "file": "verification/README.md",
+   "span_at_H": [
+    218188,
+    218288
+   ],
+   "old_sha256": "8cb94ccf87a16da6edb62ab69f7a1a0a385622f0ed4441ac338c659660a3916d",
+   "new_sha256": "8afb5aa2d527b5e8f93f84f24fc0ea8ec1a60a9113026246bfab5be5c5570cb3",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D331",
+   "splice": "D331",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    27583,
+    27638
+   ],
+   "old_sha256": "92de1cf78b907327a21765525959d138cad3071cc7cee7b225f88525240281f8",
+   "new_sha256": "14361fd8d83fd4ca79333aee041e8e2e3870f8f333644e3c00ba79ee9417ec90",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D332",
+   "splice": "D332",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    27761,
+    27794
+   ],
+   "old_sha256": "61dda0ccfb52292979237aea741ae8602d33898ab0c1e076da3faf630b878da8",
+   "new_sha256": "a1b7c1e7bfff0e0814d9c3dbdd427f3171cc47965efb744165087ff9f06a0150",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D333",
+   "splice": "D333",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    30135,
+    30174
+   ],
+   "old_sha256": "abf6bcf8e31dcdd56ef47749e168475b26524c6d3b2494cd3957deee5fbaf9a2",
+   "new_sha256": "6748723b010d446ece9318f686d30290cc0c55bfc370acfa445f7225e0140ffb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D334",
+   "splice": "D334",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    169681,
+    169710
+   ],
+   "old_sha256": "994689ad7651de877f1ed0a225e0701e02144e589a99acbf268469c66ab50605",
+   "new_sha256": "256721dec536cf1ad72858792ad7f9ed1ad58f6f866e68585a7e163d03e7647f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D335",
+   "splice": "D335",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    174173,
+    174235
+   ],
+   "old_sha256": "89f6aed014cb7c353bf9ce56ef267e518f17c5d60f2ac391993b08cfcfd7bbcf",
+   "new_sha256": "0911ed68b4218557ffbab888f55b6a8ccfa8e7c5e25c7df20fcee6972462f78a",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D336",
+   "splice": "D336",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    201606,
+    201636
+   ],
+   "old_sha256": "419b96367a744cc539c16657391218028cd04b5e876a69313c126fcc1fa07f34",
+   "new_sha256": "39bc43dad87c0c1aef22a9b7acc816479784a362a6a8de50adc2c75b9ddc3cf7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D337",
+   "splice": "D337",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    203422,
+    203474
+   ],
+   "old_sha256": "03b019966e22ccb42ebc21169f2cf182ba0593f63f3b8aebff965c6903e5947e",
+   "new_sha256": "a70525bd8ff17c4f430e9df47366797af07cbb3117676bf10040a8a90d7f3f1b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D338",
+   "splice": "D338",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    203543,
+    203597
+   ],
+   "old_sha256": "a07ed15adb7376d76e5b4d2eaba185cabbedb90f0d8ee24999c208a4d4d3f230",
+   "new_sha256": "48e1430eb7a66c5117b58def53731e7dc8921c97c6096a779e4b52857d9dc1a7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D339",
+   "splice": "D339",
+   "file": "verification/lean-manuscript-census.json",
+   "span_at_H": [
+    203900,
+    203953
+   ],
+   "old_sha256": "cd76cfd0b0290aac805c7c2e15be9f90bd76c23023ed1d9dd940171ac7d789ae",
+   "new_sha256": "b02a74f8d70bfca7b1809eddaf889904a91e3d383322ee2783688f6938251634",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D340",
+   "splice": "D340",
+   "file": "verification/programmes/hydrodynamics/PROGRAMME.md",
+   "span_at_H": [
+    2315,
+    2381
+   ],
+   "old_sha256": "a0018bf874ed8a958072d0172527c2ef63b50c1a8f723054cc43163f2c4ea796",
+   "new_sha256": "31f55597a1d3c9d5c744304e7600648f029870d3a6ebc3c8ec57c8e76642d421",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D341",
+   "splice": "D341",
+   "file": "verification/programmes/hydrodynamics/PROGRAMME.md",
+   "span_at_H": [
+    2455,
+    2522
+   ],
+   "old_sha256": "a276de5afc5a00cfddfdad2d51fb93bb06b10eae59b702ef6ca471a0dda1a077",
+   "new_sha256": "43443ce3e6fc579aa574a909ed168e0606ad71037610add3be6cc4188440e507",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D342",
+   "splice": "D342",
+   "file": "verification/programmes/hydrodynamics/PROGRAMME.md",
+   "span_at_H": [
+    3901,
+    3972
+   ],
+   "old_sha256": "7fd89b95991e9cd56941ef9a912a36104f90b4b023f706f0a9f8dbe430cdbbba",
+   "new_sha256": "d6986a6df9aa8f89ecf7ec63bb6becf43d09d8258fd1883077f52d32275465ee",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D343",
+   "splice": "D343",
+   "file": "verification/programmes/oi-qm/reconstruction/native-y-continuation-20261024/README.md",
+   "span_at_H": [
+    2994,
+    3052
+   ],
+   "old_sha256": "2a249446bda1508d18bfb95219dcbb871f8b1f41978729636d620f0739296315",
+   "new_sha256": "4366a0da6cd02a2253b68b7b6c74acfaa5ac38904d1a08d2fe203ef72f5d80be",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D344",
+   "splice": "D344",
+   "file": "verification/programmes/substratum/continuous-substates/README.md",
+   "span_at_H": [
+    7680,
+    7769
+   ],
+   "old_sha256": "3d57576827483d9f1963d81474e1e05748e951e0f980bdacf2afc880b9940797",
+   "new_sha256": "46853729698383b31e17f4bbaf89ac70b878169d02c10f57f9128b4c0613d0f8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D345",
+   "splice": "D345",
+   "file": "verification/programmes/substratum/continuous-substates/README.md",
+   "span_at_H": [
+    8117,
+    8188
+   ],
+   "old_sha256": "eb11b22612150e7f9ee783cfacfc88d2e78609343b2faae937d375a380c13915",
+   "new_sha256": "93ad9416d5439be3a35395c58f60f2bbdabf2dabb8197ef8e03c38c7cce33727",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D300",
+   "splice": "D300",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    143886,
+    143956
+   ],
+   "old_sha256": "11b75836ae9feeca4391d37c1f455c5ae95d2c4a16c2f3729cb2375d1d1975a8",
+   "new_sha256": "7f2cb47d92c5cd15ffa88c514e84517c69fe002d9c8f8ba67f7e24bfec2b8f26",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D301",
+   "splice": "D301",
+   "file": "verification/lean/bohr_frequency_probe.py",
+   "span_at_H": [
+    523154,
+    523226
+   ],
+   "old_sha256": "f89fe457eb22ff0988871a489fe8d93a46547a90399bc0e8a3712356d4109f9b",
+   "new_sha256": "f719e77fb758ab9534e7d7cd27beb1481d360e033a565190a90ac7948193b110",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D302",
+   "splice": "D302",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    255659,
+    255739
+   ],
+   "old_sha256": "be7cf8f60c7514d4d61740236f2fa874f9f1325ca3c6da3078d7df35eaf1ec88",
+   "new_sha256": "000cbb57aa633e7c868bd7fe4acc9e30ed889c822fe885aac18c675b5d96c6b0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D303",
+   "splice": "D303",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    265100,
+    265212
+   ],
+   "old_sha256": "a6fd22fc3cf3cedee05b787d5e959baff0f07a061370501f574cd8130b3b947d",
+   "new_sha256": "2d40d3670f2fd2493a81dee980c4bbcd2f6f94e71f4b1dcccc38744820173cc8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D304",
+   "splice": "D304",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    265957,
+    266049
+   ],
+   "old_sha256": "0088efb2d93928b41390d41dabee9404f29843d453671a1afe8cacfc0e878dab",
+   "new_sha256": "f5dde6cfb9389e2cd52de282b2e63b94d373689cef0d8b0677b5068bf612e495",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D305",
+   "splice": "D305",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    266226,
+    266320
+   ],
+   "old_sha256": "8f2f4306f5f7b7c8c717af547025e579be5186ae7e9d30e38b5e0b2d72af3aa9",
+   "new_sha256": "d4c0fc28a075335a4815472a4cac4a22e1e05270ac75db4fb9b3206b3d60298e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D306",
+   "splice": "D306",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    758093,
+    758199
+   ],
+   "old_sha256": "409eceec45ce4063525905650104b6f7eddcb76cfc3b0473069b1904d79b7ff7",
+   "new_sha256": "484ed132b83ba84a965003a1d53dbfa8302f63672d23dc12242550cdc9034107",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D307",
+   "splice": "D307",
+   "file": "verification/lean/bohr_frequency_probe.py",
+   "span_at_H": [
+    525456,
+    525547
+   ],
+   "old_sha256": "049d058852db12ab8be6835e927c19e7e9c1359a99de6be13d75d93353b90b2c",
+   "new_sha256": "f9d1d0a20bb17284fad0365a5c434d72f5271d8eb75fb0b5bc586912c0c09242",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D308",
+   "splice": "D308",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    143127,
+    143194
+   ],
+   "old_sha256": "61cc499d2b93cff413616a6531515a3c77fbc2a3613f73e774a48d05b0d9315f",
+   "new_sha256": "392d6b60ed7fbc660deedddb645273c520a88f0509306dcff9afabc9d3cd243e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D346",
+   "splice": "D346",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    256592,
+    256743
+   ],
+   "old_sha256": "f549915644b1a08cd3616bc69c8f6ec2cc97a73144ad7e5753d703609524930e",
+   "new_sha256": "60dc899f1c4d7ba8e7ceac2a71e4ed3daafc0a142f0c77f0c722b4a58f728da9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D347",
+   "splice": "D347",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    738239,
+    738276
+   ],
+   "old_sha256": "a97ec870196a028a7e2e0623d33985fe9d42c1bd3f394e832ae9b1e36c3a0f57",
+   "new_sha256": "5ccba76f9dbc81804abab7d9a3814be6efc214a4ac23777cb83aacf1e6783b9c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D348",
+   "splice": "D348",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    831544,
+    831615
+   ],
+   "old_sha256": "b0790620ceebe8931617ad4a1418875e1042500b9f4ca023eeacc31eb01f9b3a",
+   "new_sha256": "00681ca8cf97463ad7674cfd42033594b0fb0ba70f71cbb9c16967e548a115d8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D351",
+   "splice": "D351",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    266896,
+    266991
+   ],
+   "old_sha256": "f3be119430749b5f1dd04e984d189ce2c39c451210d79681e08968734dea3aa2",
+   "new_sha256": "56440a2d3f1179f95d6f6263561fe78a4cfe7316fcb966c0df85914eb37bedf3",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D352",
+   "splice": "D352",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    267304,
+    267402
+   ],
+   "old_sha256": "6fe55bb8e4887ff39345ab39ade40303df2cd37e8b8024030a5309289505ead3",
+   "new_sha256": "e542e966850d378236b2dfb62da188d61ca1a9093eacb99bd22ea939f90efe23",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D353",
+   "splice": "D353",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    291129,
+    291199
+   ],
+   "old_sha256": "8342b37e42731df01867bca059b70f7dc4375de28778271216a0e4c6631e0ed1",
+   "new_sha256": "369de7c0ff592b173d67cbb67c86733a0f72ce41fbd8cc241841e3d01882ce8d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D354",
+   "splice": "D354",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    746030,
+    746123
+   ],
+   "old_sha256": "141d1a7cd2a9269ad4923977faa3f3d37810664e0c2ef01b223d30c754699840",
+   "new_sha256": "5e3aabaff595d755ac479f4a69573329748fd9e84c52023d96ce301bbaeeaacd",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D355",
+   "splice": "D355",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    835303,
+    835358
+   ],
+   "old_sha256": "c46f954db534372da08089df3b85184757bf7069134cbc67f092d07f15e7da13",
+   "new_sha256": "d3fada151dd1fb8b94cae7b9546827c49c25b1b50881ad7a813d052792651150",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D356",
+   "splice": "D356",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    838483,
+    838532
+   ],
+   "old_sha256": "d3ca2224cca059122c8f132b0e56702aeadd6bcaba5ec6ead628b97f9656d425",
+   "new_sha256": "8449576f5f440dd56044bfb4f3d100b6dce690fb5058fee6fa6a45de47d4c056",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D357",
+   "splice": "D357",
+   "file": "verification/lean/edge_rigidity_probe.py",
+   "span_at_H": [
+    851937,
+    852012
+   ],
+   "old_sha256": "9dc01c6db0a9102a0d2d5c7a557d9051b604781dfc049c26f98f420923821a1a",
+   "new_sha256": "7dbd5dd856c2bf018cc96b79ef6010b134dc21b760adb0ef858f5e63a32ccfa1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D358",
+   "splice": "D358",
+   "file": "verification/programmes/hydrodynamics/PROGRAMME.md",
+   "span_at_H": [
+    15126,
+    15213
+   ],
+   "old_sha256": "9cc3f12bd4c0f6760d80b8a27775ed29a392d8be2632f39361e6538a55510e45",
+   "new_sha256": "d66f4f0161f3ad108362c86f9d6833704cb5e29065b7bb697b854bb94f0b46e6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D359",
+   "splice": "D359",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    34850,
+    34912
+   ],
+   "old_sha256": "75e391ae486b678a69cfbd971ed323d1a0b69f0a6788f9071178a51f634ed2ed",
+   "new_sha256": "b72218addaa7573e2315855afdae302e736546ec10c3f3274c1a28501cce658c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D360",
+   "splice": "D360",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    629852,
+    629914
+   ],
+   "old_sha256": "75e391ae486b678a69cfbd971ed323d1a0b69f0a6788f9071178a51f634ed2ed",
+   "new_sha256": "b72218addaa7573e2315855afdae302e736546ec10c3f3274c1a28501cce658c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D361",
+   "splice": "D361",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    78658,
+    78750
+   ],
+   "old_sha256": "427ec1ed679baed1daa6aedac875f596d3a1ea7a73c765bc7b17cdb14fa74d1a",
+   "new_sha256": "e1a1373f1ba3c7a6f78aa8e9943561851834cc0856892d87d13a70eb9416d0e0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D362",
+   "splice": "D362",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    80919,
+    81037
+   ],
+   "old_sha256": "a5f67b9489d6116288021eff5307fc1ff5ccc2ae40b074b844ad0aa3ba21548a",
+   "new_sha256": "d0944f1493a7b1c11931f5de48edfde356122378113d6d1d40463293dd2e070b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D363",
+   "splice": "D363",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    79982,
+    80213
+   ],
+   "old_sha256": "f1b6b8ff1d5c38e9e8785cbfa22dddb0f77ddee726967bb27ae381007bbc03c2",
+   "new_sha256": "1294dd887cb2f94979a1f647e6372d4aeaae7b4d3c189aea62d45abf99758b9d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D364",
+   "splice": "D364",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    81369,
+    81487
+   ],
+   "old_sha256": "4e18d7b164eccc77e73f7d48653d7ff8e78154af57ba93b802b5f07d7e4d98ce",
+   "new_sha256": "bc14a73d779c8691215c8b1b9a6114310b0b8301da90f5fdfc3a42f14485f770",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D365",
+   "splice": "D365",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    78083,
+    78170
+   ],
+   "old_sha256": "00908aa50b92007305f0490d6a0860230467b12943d19a1d63198fa9813cf6b5",
+   "new_sha256": "40d268884e951aeff44741d5c8d51e805789e94f89bd969aae2895631ef6d6b7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D366",
+   "splice": "D366",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    63564,
+    63615
+   ],
+   "old_sha256": "ec1627a92851ca8b6a9db4b3f6be7d53830f43dabcaa1d4d4eba73b899ca6165",
+   "new_sha256": "9193dca5a7dd2fce07803c3e06b61292be863dca5f6141c51ab5ac2e436afdc1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D367",
+   "splice": "D367",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    22443,
+    22538
+   ],
+   "old_sha256": "00e58610068bb4f7e0e40c4ea8370e61abd286ec5eacbe4e95f94eedfea52e1a",
+   "new_sha256": "54f56a9f3591da20b37ce88d35baf41b8f27faed9e04bb777c0fac725621661b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D368",
+   "splice": "D368",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    9608,
+    9746
+   ],
+   "old_sha256": "e71967dd0aeef246b2bb6df8389c1053e338b06c26231ba5f14152f8654d8f96",
+   "new_sha256": "be102307b5a491c63edac38ccd3de39e4082db6c05d67b5a56aed6cd518cddc2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D369",
+   "splice": "D369",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    26641,
+    26758
+   ],
+   "old_sha256": "3a8beb1e1119ab65ebdd83bd7498621fa5f64a64123830a2f2583276cdec6821",
+   "new_sha256": "060d1aec8d540c56fe67122621a5baf17360ec8872f7d3dc8f7832581173cfc2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D370",
+   "splice": "D370",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    33917,
+    34141
+   ],
+   "old_sha256": "d4b80e56d0c891a33f4cd0671b3cd4beb5a855b9944fdfe800d95daeb8a23f24",
+   "new_sha256": "c71af565a4f865a2fada5033945e3aefaec2b98b8e94656eb51ec1eac10da533",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D371",
+   "splice": "D371",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    179211,
+    179435
+   ],
+   "old_sha256": "d4b80e56d0c891a33f4cd0671b3cd4beb5a855b9944fdfe800d95daeb8a23f24",
+   "new_sha256": "c71af565a4f865a2fada5033945e3aefaec2b98b8e94656eb51ec1eac10da533",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D372",
+   "splice": "D372",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    34379,
+    34576
+   ],
+   "old_sha256": "30a54618ebedf3d9bcaea77fe05fee0f043a87eaccd6b20450d4aa91af8b4c86",
+   "new_sha256": "1cd1d4c5bdd7def2699bca9ec2490c14664d9b78946937f01e06bd870465537d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D373",
+   "splice": "D373",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    179673,
+    179870
+   ],
+   "old_sha256": "30a54618ebedf3d9bcaea77fe05fee0f043a87eaccd6b20450d4aa91af8b4c86",
+   "new_sha256": "1cd1d4c5bdd7def2699bca9ec2490c14664d9b78946937f01e06bd870465537d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D374",
+   "splice": "D374",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    31746,
+    31898
+   ],
+   "old_sha256": "648a4e6b239fe84d6bae2c1b043222e252f6a38ad3512c219cfba04343a795cd",
+   "new_sha256": "3bf462034072408c2bac7598ba442da5c80bedc15517c5a29141d777cfbe4d91",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D375",
+   "splice": "D375",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    31427,
+    31542
+   ],
+   "old_sha256": "4f5253dbbbd26f595071d44e71684e33103abb09a0792ec320b0cd92e957c799",
+   "new_sha256": "92f2ae560c1c16eeb4095d71d4ade5de9626dd68f39786f6e71cc0731f9d8d49",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D376",
+   "splice": "D376",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    176721,
+    176836
+   ],
+   "old_sha256": "4f5253dbbbd26f595071d44e71684e33103abb09a0792ec320b0cd92e957c799",
+   "new_sha256": "92f2ae560c1c16eeb4095d71d4ade5de9626dd68f39786f6e71cc0731f9d8d49",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D377",
+   "splice": "D377",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    41091,
+    41234
+   ],
+   "old_sha256": "6c10a52162fcd7eb653f67a5d8d04daca0c5c96fa24c066e5383b2b1a6c3d20e",
+   "new_sha256": "93cd545c6173f00c7e77da97f57547b85b1247290604490c7981c1096bfc7c66",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D378",
+   "splice": "D378",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    186385,
+    186528
+   ],
+   "old_sha256": "6c10a52162fcd7eb653f67a5d8d04daca0c5c96fa24c066e5383b2b1a6c3d20e",
+   "new_sha256": "93cd545c6173f00c7e77da97f57547b85b1247290604490c7981c1096bfc7c66",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D379",
+   "splice": "D379",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    22010,
+    22145
+   ],
+   "old_sha256": "cab198a7356197e09fb704f0d4d464ada5ab9f6b5ca0aa5bdc8a448de6d242d1",
+   "new_sha256": "6c863a22516b07829ad4fb787f8fa50caef7a212406281ff46d77666a0db745e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D380",
+   "splice": "D380",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    232692,
+    232827
+   ],
+   "old_sha256": "cab198a7356197e09fb704f0d4d464ada5ab9f6b5ca0aa5bdc8a448de6d242d1",
+   "new_sha256": "6c863a22516b07829ad4fb787f8fa50caef7a212406281ff46d77666a0db745e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D381",
+   "splice": "D381",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    35279,
+    35408
+   ],
+   "old_sha256": "8bcb62b098bcbc7ae7a3f0759e01adde776e59b5b2657e6f92e8805fc3004683",
+   "new_sha256": "e21c1f87870dc0151c78a3f1e65fe21f049a9745a452c4b68c4b246435ed041b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D382",
+   "splice": "D382",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    245961,
+    246090
+   ],
+   "old_sha256": "8bcb62b098bcbc7ae7a3f0759e01adde776e59b5b2657e6f92e8805fc3004683",
+   "new_sha256": "e21c1f87870dc0151c78a3f1e65fe21f049a9745a452c4b68c4b246435ed041b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D383",
+   "splice": "D383",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    36610,
+    36781
+   ],
+   "old_sha256": "2e787602a305607006c79dadf7ec3796a973850b6dcef8c6618a91893fe0ce51",
+   "new_sha256": "55378203a35efb6bd24665f49d5fb0a319e62d5688b28d1a1824ac6f533a321b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D384",
+   "splice": "D384",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    247292,
+    247463
+   ],
+   "old_sha256": "2e787602a305607006c79dadf7ec3796a973850b6dcef8c6618a91893fe0ce51",
+   "new_sha256": "55378203a35efb6bd24665f49d5fb0a319e62d5688b28d1a1824ac6f533a321b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D385",
+   "splice": "D385",
+   "file": "book/ch04-methodology.md",
+   "span_at_H": [
+    54599,
+    54722
+   ],
+   "old_sha256": "85395ff69b4593ab782b349e3b19cf44c8a367f5e1f91c29e7374fbb65fce019",
+   "new_sha256": "70137bee130c9413a559c1d1798aae8be5d18266eace6b70f1e9708a2528b41d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D386",
+   "splice": "D386",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    342281,
+    342404
+   ],
+   "old_sha256": "85395ff69b4593ab782b349e3b19cf44c8a367f5e1f91c29e7374fbb65fce019",
+   "new_sha256": "70137bee130c9413a559c1d1798aae8be5d18266eace6b70f1e9708a2528b41d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D387",
+   "splice": "D387",
+   "file": "papers/Complexity.md",
+   "span_at_H": [
+    22160,
+    22246
+   ],
+   "old_sha256": "2eb6d653c0b5c7b4a26018da569ea4e862be6c0a53d618be99fb58476fc4dc7c",
+   "new_sha256": "b224ded5dca11f2b264e99671a16131876a306570f1c2cd21c77e908bfa6ae46",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D388",
+   "splice": "D388",
+   "file": "papers/Methodology.md",
+   "span_at_H": [
+    79103,
+    79207
+   ],
+   "old_sha256": "7a16bacf220909025c2c85ef7041d6d15e11deeb050f5b5eb8488e6f7d0877b1",
+   "new_sha256": "8854d2047bc564fad6f2395058b9432cdaf721f9bc531e1b23e086a47c582310",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D389",
+   "splice": "D389",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    98143,
+    98221
+   ],
+   "old_sha256": "d9deafa718ccde1ef774e4c6e0f9c2a15af40f7c7b7cb15ff5da91fcc4343124",
+   "new_sha256": "8f19a65d36dfe8bb018e7738b0e2d338c231f9c23cceaaa59a4291ede834fd35",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D390",
+   "splice": "D390",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    123442,
+    123541
+   ],
+   "old_sha256": "da43b72a109a14c707fa4591f2bac6507ccaefed53e4a0540af4b52597d75ce2",
+   "new_sha256": "6dc15a8748fd371a857af1cf08a6133b78ab1dc2c2831b0ae99f0b810ded4dd8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D391",
+   "splice": "D391",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    199884,
+    199933
+   ],
+   "old_sha256": "21b884b2548fe5f1e57154b240f54cbda07dead2198343bc99efd570da191caa",
+   "new_sha256": "246d66b5f4cd75ce66c6691614ab4d081a0034bd9d7db5bd7cafc8c0b1ebf5e5",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D392",
+   "splice": "D392",
+   "file": "verification/lean-mathlib/OIBridge/StochasticInterface.lean",
+   "span_at_H": [
+    5247,
+    5346
+   ],
+   "old_sha256": "828e2efab8d5542dd067bcf6aa48b786e8fe901b3b1fd784a6f213d398e3732f",
+   "new_sha256": "ef7dce4178ccb6088db7bdd1d972418b9ede5f2438fa387620912eb5283d04e3",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D393",
+   "splice": "D393",
+   "file": "verification/lean-mathlib/OIBridge/StochasticInterface.lean",
+   "span_at_H": [
+    8437,
+    8478
+   ],
+   "old_sha256": "edd22f0d52b7b40a5ae09aa8f9cc8d07f0984c17661c616b8ed9d1177db7f586",
+   "new_sha256": "28b8851a9f83c385083dce9282a806b5d958cf1f4792c6fbb4835d6eff3e1827",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D394",
+   "splice": "D394",
+   "file": "verification/lean-mathlib/OIBridge/LiftSource.lean",
+   "span_at_H": [
+    2567,
+    2627
+   ],
+   "old_sha256": "11316ec9315a7c87cfe213bde4fa5bd2c733433a13d4b3f679ad321b0b97a2c6",
+   "new_sha256": "a602028c296045e3a2ccc1659e7c7fb750ad5249b3eb19b7ddb2bca2d844ac48",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D395",
+   "splice": "D395",
+   "file": "verification/lean-mathlib/OIBridge/ExecSource.lean",
+   "span_at_H": [
+    664,
+    732
+   ],
+   "old_sha256": "15939dbc93fd7cd2aabea95677855464a969959bd78e8ee2ad71bcc9f0819d90",
+   "new_sha256": "d123ba0cb8d3c7a80fa3d986a2d4d197b440147ff4a96538ae56fc7968ec8401",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D396",
+   "splice": "D396",
+   "file": "verification/README.md",
+   "span_at_H": [
+    109113,
+    109174
+   ],
+   "old_sha256": "70ed78b885f7b4042040d08ae398b8483fe3db4c00ff2bd8fcf7716e384a534d",
+   "new_sha256": "a042230a546eb8449b05cb4b0d1fb36d3a2743aea64753e1e0ddf4a8e5fbcd7f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D397",
+   "splice": "D397",
+   "file": "verification/README.md",
+   "span_at_H": [
+    113761,
+    113811
+   ],
+   "old_sha256": "4010098cb3950639e6a08286ff1d00dcde9fe091479d0dd1f834cab7ea895be2",
+   "new_sha256": "62bd11c3b7593e8adc7caa27ac30820107cb335ab89a4079c3933105a428408e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D398",
+   "splice": "D398",
+   "file": "verification/README.md",
+   "span_at_H": [
+    143459,
+    143531
+   ],
+   "old_sha256": "1833d087b2f321a9068a39c3c04e3b5ef3bdc5eb79c110b8233e710509805459",
+   "new_sha256": "a20ed97cb9fdbb1bbefda0d8db97ef080194e5b92a1c0ee30a6074f829862a8e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D399",
+   "splice": "D399",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    30048,
+    30111
+   ],
+   "old_sha256": "944748dfa102e5a4d1a43109e150b90982a3fa25d4617a39532d63bff5c26bb8",
+   "new_sha256": "103561c270b43aaae6ff10270dd1f890147af1ee6f6123e0322697659f452f63",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D400",
+   "splice": "D400",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    3658,
+    3753
+   ],
+   "old_sha256": "62ee80305e6de43723b41db1e313f0e22fed7fef3b6ec45ea292b1f28782ca75",
+   "new_sha256": "0bfbc28d59c7ed3a019dee6452407d19560c46192cbc7d3123667a3f6484c22c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D401",
+   "splice": "D401",
+   "file": "verification/lean-mathlib/OIBridge/A6Instantiation.lean",
+   "span_at_H": [
+    29874,
+    29967
+   ],
+   "old_sha256": "fbdbfa6dd8c69f1987f1645a7637af818c377325dfb31e15d7556e2ee595609b",
+   "new_sha256": "e2bcd5ce59941df47f74bde2695b5bbe9fa72d643e6b33547134e92ae4d82143",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D402",
+   "splice": "D402",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    405547,
+    405656
+   ],
+   "old_sha256": "8d53771eee1c55a3b43483e2ea251c222e3b30329e41c7e707231a10d624636a",
+   "new_sha256": "ac5a1b8504586ec1432cba5ec278947a6ecc025f2df101e1d794bd7c78592c32",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D403",
+   "splice": "D403",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    406385,
+    406480
+   ],
+   "old_sha256": "13d29b79536f017b85ed3a098ed71fa523cb869b86e71e16be06a68c6edd2d7c",
+   "new_sha256": "9b4e94b118f933c8f6bbfa5e0a3b24f7f83c9e0ebcd62a288a90dffde9b5f230",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D410",
+   "splice": "D410",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    405806,
+    405863
+   ],
+   "old_sha256": "61aee339b7b5fd2258bc76da5f5536f9b7767d50d8d495da76839a2ac39e1a14",
+   "new_sha256": "60165e7ced64da66c2da633a41acb475290fa7a6429712c762c1f3d350bc0582",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D411",
+   "splice": "D411",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    406021,
+    406110
+   ],
+   "old_sha256": "d19aeb52bf949a18fd801ae3981493a6bc7cc29e2c4b8058230f1676f811dfea",
+   "new_sha256": "ec826227c78a97aa02321a0f6bb751cd7b2be4c2fce018c3802407ce837591f9",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D412",
+   "splice": "D412",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    405752,
+    405805
+   ],
+   "old_sha256": "84248f693bafe923251c44979e5382f7d0f1a5cc0361f2e34cb99c85cb1875bc",
+   "new_sha256": "758c165782d84541bf4e4c2612d50adb5d3710da0c4949bccc5669b8d8e82210",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D413",
+   "splice": "D413",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    408230,
+    408278
+   ],
+   "old_sha256": "200b2209a14ba352d1ced621a942db4feafeec7803a76dd1ea6a81fc69955e3a",
+   "new_sha256": "0bcfd35a22e0a8939f6076050700f1f17265d001d0c6b6108373e83cdb705445",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D414",
+   "splice": "D414",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    408445,
+    408477
+   ],
+   "old_sha256": "580e90ceac33d80c444cc722d8f1d58225b58325b16ab34df8cb900f19d570a6",
+   "new_sha256": "99acddd6abff2e032e13cdde95bd394121c2da2498f0f047a53867cc3461cd4e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D415",
+   "splice": "D415",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    408478,
+    408603
+   ],
+   "old_sha256": "211dc464030c23d9ec6948d112c660a4bb355acf04b74028c55694fc6d15def2",
+   "new_sha256": "88163b5d90348457efc100f4123843bbd2d810abbdad95eacd68715f69e406f4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D416",
+   "splice": "D416",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    408605,
+    408646
+   ],
+   "old_sha256": "22dc8e77fdf868c987b13096d383f56fc9e47d9ba90183e73397b3fda6a2810c",
+   "new_sha256": "36b368c5c9f01b461689e0d5948a99eada1dff6a34d8ccf07ae72f90a74b0472",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D417",
+   "splice": "D417",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    409143,
+    409192
+   ],
+   "old_sha256": "fb0c268e2a9b702b35d5e96f06c19225ce5dd4bdfe617cc7ab1cbed75a01551d",
+   "new_sha256": "b3f1dd5e1bb2002a9b3e94620843cc53debbcd5916f05abdd076fea05b9130e7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D418",
+   "splice": "D418",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    409994,
+    410055
+   ],
+   "old_sha256": "6372bce8f689e0105a9d2772544670483f1dbcbd3101c37ad5e0f27797f836e2",
+   "new_sha256": "78fa89860ac6caf32911e3c905c13a8d4abad31044ef512f42ba70a382083c72",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D419",
+   "splice": "D419",
+   "file": "papers/Juno.md",
+   "span_at_H": [
+    20694,
+    20743
+   ],
+   "old_sha256": "fb0c268e2a9b702b35d5e96f06c19225ce5dd4bdfe617cc7ab1cbed75a01551d",
+   "new_sha256": "046fb48ae389ed7490109556467ce0b12fe77d3cafcac55c264f6ed412d2a5bd",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D420",
+   "splice": "D420",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    7543,
+    7581
+   ],
+   "old_sha256": "6649ea0ff590589ee6302635fd9e45a0ed8995f89fca8d2d0ff4663d893ae138",
+   "new_sha256": "91e30104f81d996dc5b7488482150833e5adb053aafd1b5142fd43ebbb9fe2f7",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D421",
+   "splice": "D421",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    46895,
+    46949
+   ],
+   "old_sha256": "abfd550a47709a665e5d6f52cae941c5d68a1545f6a63bcdfe17947de74943e5",
+   "new_sha256": "ed2b213795b1326040e7acf1ca39e862d1dbe02089fa03ccbeef6fd9a4b61879",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D422",
+   "splice": "D422",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    192189,
+    192243
+   ],
+   "old_sha256": "abfd550a47709a665e5d6f52cae941c5d68a1545f6a63bcdfe17947de74943e5",
+   "new_sha256": "ed2b213795b1326040e7acf1ca39e862d1dbe02089fa03ccbeef6fd9a4b61879",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D423",
+   "splice": "D423",
+   "file": "book/glossary.md",
+   "span_at_H": [
+    4417,
+    4478
+   ],
+   "old_sha256": "bf5d0ea2f0fe0ae624bb387c7342fdfd5ef649e068825ece68cdfb44a841259e",
+   "new_sha256": "0041b70c5592ddb7a332773fd91c85283d873321aca3afc1bd9e818c5967fb54",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D424",
+   "splice": "D424",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1341008,
+    1341069
+   ],
+   "old_sha256": "bf5d0ea2f0fe0ae624bb387c7342fdfd5ef649e068825ece68cdfb44a841259e",
+   "new_sha256": "0041b70c5592ddb7a332773fd91c85283d873321aca3afc1bd9e818c5967fb54",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D425",
+   "splice": "D425",
+   "file": "book/glossary.md",
+   "span_at_H": [
+    22078,
+    22140
+   ],
+   "old_sha256": "f4d58523beafb3cba22af17a06bd013a5638cca29ce31690d8e7baaf662d35ba",
+   "new_sha256": "1297b190ebe6de7b649e694ca09e00eb76a9c3b320283b18b8fe9aed47054dec",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D426",
+   "splice": "D426",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1358669,
+    1358731
+   ],
+   "old_sha256": "f4d58523beafb3cba22af17a06bd013a5638cca29ce31690d8e7baaf662d35ba",
+   "new_sha256": "1297b190ebe6de7b649e694ca09e00eb76a9c3b320283b18b8fe9aed47054dec",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D427",
+   "splice": "D427",
+   "file": "papers/Juno.md",
+   "span_at_H": [
+    21060,
+    21110
+   ],
+   "old_sha256": "1d6ac0bd674316aeaf7844dce358fe758ca8eab08523c4bf7502eeaa74a7c16a",
+   "new_sha256": "3a3377557b128b3bd278374a50764c8956a06c39bbfac61c371d5efc2f2edad1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D428",
+   "splice": "D428",
+   "file": "book/ch04-methodology.md",
+   "span_at_H": [
+    8556,
+    8591
+   ],
+   "old_sha256": "1d2dd1bb1a380e42db20d31d756dfd86eb3e64d76c2e1343847d4a13acd63923",
+   "new_sha256": "b882a669ba5c2c70de1f752e88178d60850c8277108985af75f5b71e35e18490",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D429",
+   "splice": "D429",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    296238,
+    296273
+   ],
+   "old_sha256": "1d2dd1bb1a380e42db20d31d756dfd86eb3e64d76c2e1343847d4a13acd63923",
+   "new_sha256": "b882a669ba5c2c70de1f752e88178d60850c8277108985af75f5b71e35e18490",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D430",
+   "splice": "D430",
+   "file": "book/ch04-methodology.md",
+   "span_at_H": [
+    46415,
+    46460
+   ],
+   "old_sha256": "6734862c0515072be34d4f3deb822cc7850d4effd4cf6e2d7bec09592ffd8ab9",
+   "new_sha256": "2019664d7554edd13da6fef3974ad7b111542a4f4f25f4621ae754982e27e1c6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D431",
+   "splice": "D431",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    334097,
+    334142
+   ],
+   "old_sha256": "6734862c0515072be34d4f3deb822cc7850d4effd4cf6e2d7bec09592ffd8ab9",
+   "new_sha256": "2019664d7554edd13da6fef3974ad7b111542a4f4f25f4621ae754982e27e1c6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D432",
+   "splice": "D432",
+   "file": "book/ch06-matter-content.md",
+   "span_at_H": [
+    3622,
+    3678
+   ],
+   "old_sha256": "c3d625dd425b8ccb45b45477e5e5025d4f68e1745140e15972d4607c6fa1d4d8",
+   "new_sha256": "223dd34a4f0a52d1fdb9da579db779bbbdc8c1383632497dbfef1ffc36e26c89",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D433",
+   "splice": "D433",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    407023,
+    407079
+   ],
+   "old_sha256": "c3d625dd425b8ccb45b45477e5e5025d4f68e1745140e15972d4607c6fa1d4d8",
+   "new_sha256": "223dd34a4f0a52d1fdb9da579db779bbbdc8c1383632497dbfef1ffc36e26c89",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D434",
+   "splice": "D434",
+   "file": "book/ch07-gravity.md",
+   "span_at_H": [
+    24471,
+    24520
+   ],
+   "old_sha256": "ec611ec19a9fbf91cb7eb31459a8c469e9c8103f77296df105638c1b6c5130cf",
+   "new_sha256": "3e9909bd4cc74d460ebc69cc34fb94c61c9dd7212d52c1ffeab726ce82a098e1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D435",
+   "splice": "D435",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    508963,
+    509012
+   ],
+   "old_sha256": "ec611ec19a9fbf91cb7eb31459a8c469e9c8103f77296df105638c1b6c5130cf",
+   "new_sha256": "3e9909bd4cc74d460ebc69cc34fb94c61c9dd7212d52c1ffeab726ce82a098e1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D436",
+   "splice": "D436",
+   "file": "book/appendix-c-objections.md",
+   "span_at_H": [
+    48983,
+    49024
+   ],
+   "old_sha256": "ff92c5ce7c34ee6151fc2c16bcb9a454b6acd4a04602a6c190e9f4e68d7d97f4",
+   "new_sha256": "443b032bf59f66738cfdf610cf40fc76506e6675872008313ddb44c4eda76223",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D437",
+   "splice": "D437",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1317829,
+    1317870
+   ],
+   "old_sha256": "ff92c5ce7c34ee6151fc2c16bcb9a454b6acd4a04602a6c190e9f4e68d7d97f4",
+   "new_sha256": "443b032bf59f66738cfdf610cf40fc76506e6675872008313ddb44c4eda76223",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D438",
+   "splice": "D438",
+   "file": "book/appendix-a-prediction-status.md",
+   "span_at_H": [
+    18066,
+    18113
+   ],
+   "old_sha256": "95d669b6965d247f4123bd296a50249ccfc5cf4f0b938ec54455d392ce5c3dd3",
+   "new_sha256": "1647b1cd64f6189546d879a9c0f9d60c88c6e0ab7ff6677c6a1b5d6cdd496fb8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D439",
+   "splice": "D439",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1155966,
+    1156013
+   ],
+   "old_sha256": "95d669b6965d247f4123bd296a50249ccfc5cf4f0b938ec54455d392ce5c3dd3",
+   "new_sha256": "1647b1cd64f6189546d879a9c0f9d60c88c6e0ab7ff6677c6a1b5d6cdd496fb8",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D440",
+   "splice": "D440",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    86893,
+    86922
+   ],
+   "old_sha256": "88ea145482e45d7c93297440119b8ff5965ec8a24b51e67fdb7fd5bcb28d1a1e",
+   "new_sha256": "8d287710feae772e6d89b20e5a4aa873b5edc4f1aeceb6c7607ab4e27b144abb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D441",
+   "splice": "D441",
+   "file": "book/ch14-quantum-computing.md",
+   "span_at_H": [
+    33376,
+    33459
+   ],
+   "old_sha256": "7b1e33dec25f61987d363f5530c2bc1145326ad78a860048149ae3ef06169734",
+   "new_sha256": "d361933b3964249e2df960910ae055301f02e9681ffef55db7f91f67914c432b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D442",
+   "splice": "D442",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    820800,
+    820883
+   ],
+   "old_sha256": "7b1e33dec25f61987d363f5530c2bc1145326ad78a860048149ae3ef06169734",
+   "new_sha256": "d361933b3964249e2df960910ae055301f02e9681ffef55db7f91f67914c432b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D443",
+   "splice": "D443",
+   "file": "papers/Main.md",
+   "span_at_H": [
+    87128,
+    87188
+   ],
+   "old_sha256": "d3b6cc4dc8c47dd85d79fb124b91b626669fb6aca0256326991c7df98a9f86cc",
+   "new_sha256": "ab224feb626c7974e421abaaaf61366499ea8e812848895b5b870222fa43b5bd",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D444",
+   "splice": "D444",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    60750,
+    60865
+   ],
+   "old_sha256": "37c2809f866d6a0c456bb4d373d15b38b0b7c8bb2c0486ca88fc4e7bbb918111",
+   "new_sha256": "2ab32a1ca4a282b6a01b83611f0f178f917e6d8a4198516acb44ee2704dbd6a1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D445",
+   "splice": "D445",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    206044,
+    206159
+   ],
+   "old_sha256": "37c2809f866d6a0c456bb4d373d15b38b0b7c8bb2c0486ca88fc4e7bbb918111",
+   "new_sha256": "2ab32a1ca4a282b6a01b83611f0f178f917e6d8a4198516acb44ee2704dbd6a1",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D446",
+   "splice": "D446",
+   "file": "book/ch02-substratum.md",
+   "span_at_H": [
+    53588,
+    53682
+   ],
+   "old_sha256": "ea4c4401ee4204f7ec4ad6dce73ba35e7d7fd3b94d15d55752ec6e12943bb90a",
+   "new_sha256": "9e3c6d10df6ed7730a40070fdd7949f4c9fd472865e3b81e19e3b32a1dc3d946",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D447",
+   "splice": "D447",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    198882,
+    198976
+   ],
+   "old_sha256": "ea4c4401ee4204f7ec4ad6dce73ba35e7d7fd3b94d15d55752ec6e12943bb90a",
+   "new_sha256": "9e3c6d10df6ed7730a40070fdd7949f4c9fd472865e3b81e19e3b32a1dc3d946",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D448",
+   "splice": "D448",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    66002,
+    66119
+   ],
+   "old_sha256": "709a131f4a0321520d3a476069cd3e1e9e733abb25f2cd4e275cc246ebf352bc",
+   "new_sha256": "cbfa0084c02bb0dd052e91852d9e8619ffe62a95722615a4ec43bf1f4c29bbd6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D449",
+   "splice": "D449",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    276684,
+    276801
+   ],
+   "old_sha256": "709a131f4a0321520d3a476069cd3e1e9e733abb25f2cd4e275cc246ebf352bc",
+   "new_sha256": "cbfa0084c02bb0dd052e91852d9e8619ffe62a95722615a4ec43bf1f4c29bbd6",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D450",
+   "splice": "D450",
+   "file": "book/ch03-structural-realism.md",
+   "span_at_H": [
+    24739,
+    24792
+   ],
+   "old_sha256": "76194d27bf06d94384d2280fdf2c28ce3e80bdbce09058d40dd5f3d03e3d5616",
+   "new_sha256": "54f3e3625fff2b906a144ea5b1f47e1824afd8bd85d9f8fd52173140d5a06739",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D451",
+   "splice": "D451",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    235421,
+    235474
+   ],
+   "old_sha256": "76194d27bf06d94384d2280fdf2c28ce3e80bdbce09058d40dd5f3d03e3d5616",
+   "new_sha256": "54f3e3625fff2b906a144ea5b1f47e1824afd8bd85d9f8fd52173140d5a06739",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D452",
+   "splice": "D452",
+   "file": "book/ch09-universality.md",
+   "span_at_H": [
+    63605,
+    63666
+   ],
+   "old_sha256": "5a4fdd69ad8455308ca15307beae80b27cf44689216b98c86a0b954270bf18f3",
+   "new_sha256": "f4c2c8138a6ab86b533621bdb7f18c7a831509a3d6228b878f7e366875cc63b4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D453",
+   "splice": "D453",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    658607,
+    658668
+   ],
+   "old_sha256": "5a4fdd69ad8455308ca15307beae80b27cf44689216b98c86a0b954270bf18f3",
+   "new_sha256": "f4c2c8138a6ab86b533621bdb7f18c7a831509a3d6228b878f7e366875cc63b4",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D454",
+   "splice": "D454",
+   "file": "book/ch14-quantum-computing.md",
+   "span_at_H": [
+    44785,
+    44858
+   ],
+   "old_sha256": "da00d8acf60ec8256c9090718c4513bd7ddd68f5b034d5949f78faccf9d363ef",
+   "new_sha256": "504f0ea52b7bec5b543b5bf8832c6b19f78a6eb2b5783bc5cc2a24782009eb8c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D455",
+   "splice": "D455",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    832209,
+    832282
+   ],
+   "old_sha256": "da00d8acf60ec8256c9090718c4513bd7ddd68f5b034d5949f78faccf9d363ef",
+   "new_sha256": "504f0ea52b7bec5b543b5bf8832c6b19f78a6eb2b5783bc5cc2a24782009eb8c",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D456",
+   "splice": "D456",
+   "file": "papers/Complexity.md",
+   "span_at_H": [
+    38490,
+    38530
+   ],
+   "old_sha256": "92140b2df364313d47d8457d8fda106724ad6c1e002cc7a8c33e9b1a80908951",
+   "new_sha256": "fb10c6c85cd68850ba7e44cd7371a0960f59e4760f1440357128916ac8222e8b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D457",
+   "splice": "D457",
+   "file": "papers/Computation.md",
+   "span_at_H": [
+    54193,
+    54307
+   ],
+   "old_sha256": "6e9bf4915993767fbacc666b78609bca5b36018e11e698b7e50c4644e2950a6a",
+   "new_sha256": "a42dfc456e6eb3e7efd538de67c517eeda9381cd75b4dc8b2f6d7d25625242ef",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D458",
+   "splice": "D458",
+   "file": "papers/Methodology.md",
+   "span_at_H": [
+    139242,
+    139287
+   ],
+   "old_sha256": "fbb897b92c1a3101b31efc9ce8408c12caa4b77c4a7da580c33b3aed547063a3",
+   "new_sha256": "625890a32eaaf613929710dab54eb51fa2962293ddfdf575556c494775853ed0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D459",
+   "splice": "D459",
+   "file": "papers/SM.md",
+   "span_at_H": [
+    451306,
+    451398
+   ],
+   "old_sha256": "afa6b96ed21d9f5ec9461c281e788acc405cc026698b949203fa668b2265268e",
+   "new_sha256": "824aed7b464281c1ff5ce33dc851e836a3b8dc4aad1c57cf7fb3bebf615a3e21",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D460",
+   "splice": "D460",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    88648,
+    88689
+   ],
+   "old_sha256": "09c0ae7b910be60ba23ffdbd6de82133da97d8dbd9e6831be1cb8b829886c002",
+   "new_sha256": "a51349c65a8df8d6c732de77961284c1ed04789ab7310e8328e27f0cf6f2a166",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D461",
+   "splice": "D461",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    131136,
+    131214
+   ],
+   "old_sha256": "95cf6a8d06356afb8ccdd4239ce9c050937404a8ffde5418602b13e496a3370d",
+   "new_sha256": "acc33e35029b6f8c512a6238ebe9e16e7ffc85f406ad56fbdae431a82f4c8f7e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D462",
+   "splice": "D462",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    12305,
+    12363
+   ],
+   "old_sha256": "2e3bf53bc88b5376ff85e522d82db18eadbb3be00a2c4ae78b01ac1c6eeb6fd5",
+   "new_sha256": "5e5e794a04c617716409d6953e52f171b51e837c1d619c3326208458d85b0980",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D463",
+   "splice": "D463",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    18820,
+    18918
+   ],
+   "old_sha256": "5ebdd6c1748a2ce52683ab7f05bd6b64ec33892b94aa8c08deadb33b089830e8",
+   "new_sha256": "b18647d928587b91c23fb7223670e725ba6c5da641c0f59d6420f16e1f55123e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D464",
+   "splice": "D464",
+   "file": "papers/Structure.md",
+   "span_at_H": [
+    67524,
+    67597
+   ],
+   "old_sha256": "e1eda912649c4e20fd12966cf87ed54f80ee26ec17d792a9ac2c5db9331919a2",
+   "new_sha256": "e9af6f05926dbc9558e7028e4a8be6afe6d31aed77e392663d1aa22c67146781",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D465",
+   "splice": "D465",
+   "file": "papers/Computation.md",
+   "span_at_H": [
+    3245,
+    3574
+   ],
+   "old_sha256": "a0ee79482b6ef35e53341d024d7ac473eb2b38eb52250c135ccb08e4bfb9a15d",
+   "new_sha256": "942bbe2e30d91cf413c52f8b51c5ce535939e47bb9d6c242edd8281ac1a65b9b",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D466",
+   "splice": "D466",
+   "file": "papers/Computation.md",
+   "span_at_H": [
+    35269,
+    35341
+   ],
+   "old_sha256": "62e2b3df346d6e0daa473905f361885559c3df01a1788dd64da0d788860ba850",
+   "new_sha256": "7b59e63e41bd3b2966c11bf1acbe1d795aec041cdc4ff417eac58bfe9696db22",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D467",
+   "splice": "D467",
+   "file": "book/ch14-quantum-computing.md",
+   "span_at_H": [
+    43113,
+    43185
+   ],
+   "old_sha256": "62e2b3df346d6e0daa473905f361885559c3df01a1788dd64da0d788860ba850",
+   "new_sha256": "7b59e63e41bd3b2966c11bf1acbe1d795aec041cdc4ff417eac58bfe9696db22",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D468",
+   "splice": "D468",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    830537,
+    830609
+   ],
+   "old_sha256": "62e2b3df346d6e0daa473905f361885559c3df01a1788dd64da0d788860ba850",
+   "new_sha256": "7b59e63e41bd3b2966c11bf1acbe1d795aec041cdc4ff417eac58bfe9696db22",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D469",
+   "splice": "D469",
+   "file": "book/ch14-quantum-computing.md",
+   "span_at_H": [
+    48861,
+    48930
+   ],
+   "old_sha256": "aec01eee559e3e53a0c0516156d268eba127db9bf7bfd0be13a228ff47c12c34",
+   "new_sha256": "ddeedab71ae9ff48640c4c4e6c2584448f565bb1ba447638217b8a41ddad3182",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D470",
+   "splice": "D470",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    836285,
+    836354
+   ],
+   "old_sha256": "aec01eee559e3e53a0c0516156d268eba127db9bf7bfd0be13a228ff47c12c34",
+   "new_sha256": "ddeedab71ae9ff48640c4c4e6c2584448f565bb1ba447638217b8a41ddad3182",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D471",
+   "splice": "D471",
+   "file": "book/README.md",
+   "span_at_H": [
+    13576,
+    13764
+   ],
+   "old_sha256": "57312ac586ffcd18025c349ea78b213e450cea5fb73d2268445255a269d2e440",
+   "new_sha256": "d1ea0cc9d35065216d1e0720713cd3ab16e341b68d6432250d3efb89a3c88e6f",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D472",
+   "splice": "D472",
+   "file": "book/ch14-quantum-computing.md",
+   "span_at_H": [
+    42430,
+    42526
+   ],
+   "old_sha256": "74a08407b03e0273e98b600efa4cdcfcbe9fb4a0812514e3e28a884ac12cbde5",
+   "new_sha256": "878140bdbf313c1904d39e5d2e979b637f28bd5f385d17ae5e5e0e32216ba424",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D473",
+   "splice": "D473",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    829854,
+    829950
+   ],
+   "old_sha256": "74a08407b03e0273e98b600efa4cdcfcbe9fb4a0812514e3e28a884ac12cbde5",
+   "new_sha256": "878140bdbf313c1904d39e5d2e979b637f28bd5f385d17ae5e5e0e32216ba424",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D474",
+   "splice": "D474",
+   "file": "papers/Computation.md",
+   "span_at_H": [
+    41695,
+    41772
+   ],
+   "old_sha256": "068f9677cddee724f21a3eb03d3228e74be794ef819aae8e8a2fed7888e197fa",
+   "new_sha256": "f9519a8b95fca2dadf8931158b5f30785f48f445558d1665544b6875110be6d0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D475",
+   "splice": "D475",
+   "file": "papers/Computation.md",
+   "span_at_H": [
+    39409,
+    39488
+   ],
+   "old_sha256": "d75f9b6fe536cbd6d206b51e543f79df62ffedfdd8723e6e3041e444aa782c5a",
+   "new_sha256": "268be2c13588f2d8fb0165adcefd50e880d7c2c9e0cba7c322ad80cf38064bf2",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D476",
+   "splice": "D476",
+   "file": "papers/Computation.md",
+   "span_at_H": [
+    38954,
+    39012
+   ],
+   "old_sha256": "71f3c9c8424d14f83955bd8ff1266988add7db1e882975ddc780d242c4d9dd5c",
+   "new_sha256": "bf728a1713e300025bb5e72b3ec132d805212fba19a6777223a4dc9f9f934f1d",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D477",
+   "splice": "D477",
+   "file": "book/ch14-quantum-computing.md",
+   "span_at_H": [
+    42235,
+    42296
+   ],
+   "old_sha256": "5213b89569d9bba1b6d160eeaba8d6246a04c572d8e080eb2ce470a13ce57a5a",
+   "new_sha256": "82f8d88ff869292c199cec7e2fddb9fe8ebf88fea04c116a7f6f7b18196ff744",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D478",
+   "splice": "D478",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    829659,
+    829720
+   ],
+   "old_sha256": "5213b89569d9bba1b6d160eeaba8d6246a04c572d8e080eb2ce470a13ce57a5a",
+   "new_sha256": "82f8d88ff869292c199cec7e2fddb9fe8ebf88fea04c116a7f6f7b18196ff744",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D479",
+   "splice": "D479",
+   "file": "papers/Computation.md",
+   "span_at_H": [
+    40759,
+    40833
+   ],
+   "old_sha256": "3a564ed35bc5512476925bd1efd1b9335a75d94e8e1abbb565d3633458e3ece8",
+   "new_sha256": "be7af3e174c686b4b77f1f1f6a2308936bc7a001da0576edf19165d7d0c78b33",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D480",
+   "splice": "D480",
+   "file": "book/ch14-quantum-computing.md",
+   "span_at_H": [
+    46046,
+    46122
+   ],
+   "old_sha256": "ad81f1b627243c797f2221e0df57b666a663546e14f3eef1c6bff8a0a424f2d1",
+   "new_sha256": "d5e3e8d52efffa315cfbd42e2d208e5fe20432231bdaa5d7b88d94b2ed2c429e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D481",
+   "splice": "D481",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    833470,
+    833546
+   ],
+   "old_sha256": "ad81f1b627243c797f2221e0df57b666a663546e14f3eef1c6bff8a0a424f2d1",
+   "new_sha256": "d5e3e8d52efffa315cfbd42e2d208e5fe20432231bdaa5d7b88d94b2ed2c429e",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D482",
+   "splice": "D482",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    18990,
+    19169
+   ],
+   "old_sha256": "36525c990c801811d76745f0df0630cedfb0d3ec799df4406f3c99d02e283d60",
+   "new_sha256": "b5ab4ae5411f5f489c1004552b90cb8c9d9ceff2793ff99bfe535ef972335262",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D483",
+   "splice": "D483",
+   "file": "book/ch06-matter-content.md",
+   "span_at_H": [
+    17971,
+    18696
+   ],
+   "old_sha256": "2216b32c0faa66f2cf0dde045a409d23af9bcdc89166b8ba7d9e6469672448a3",
+   "new_sha256": "6cb2031ab53f15b473b964049326be36fd255a1d53bfca2119709a0ac542d4eb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D484",
+   "splice": "D484",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    421372,
+    422097
+   ],
+   "old_sha256": "2216b32c0faa66f2cf0dde045a409d23af9bcdc89166b8ba7d9e6469672448a3",
+   "new_sha256": "6cb2031ab53f15b473b964049326be36fd255a1d53bfca2119709a0ac542d4eb",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D485",
+   "splice": "D485",
+   "file": "book/appendix-b-derivations.md",
+   "span_at_H": [
+    4889,
+    4904
+   ],
+   "old_sha256": "26638cc7415e77293b704ab29944b7e50782dd2328eea0af251a00e00b6e4516",
+   "new_sha256": "72602853150b0a6daf1bcb0d5bb105bf45597ffd69b3780112053c137deeabc0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D486",
+   "splice": "D486",
+   "file": "book/The-Incompleteness-of-Observation-FULL.md",
+   "span_at_H": [
+    1178774,
+    1178789
+   ],
+   "old_sha256": "26638cc7415e77293b704ab29944b7e50782dd2328eea0af251a00e00b6e4516",
+   "new_sha256": "72602853150b0a6daf1bcb0d5bb105bf45597ffd69b3780112053c137deeabc0",
+   "record_old_and_new_match_splice": true
+  },
+  {
+   "record": "D487",
+   "splice": "D487",
+   "file": "papers/Substratum.md",
+   "span_at_H": [
+    18919,
+    18989
+   ],
+   "old_sha256": "5d1f6085f01950a3482a9edf8b55be6a0306a19f01434d7c5588bf2e1a0e0450",
+   "new_sha256": "e5813872a2b0cfa7870d975749a82c7072575d3679c3ddbee7d91b747a15ca42",
+   "record_old_and_new_match_splice": true
+  }
+ ]
+}

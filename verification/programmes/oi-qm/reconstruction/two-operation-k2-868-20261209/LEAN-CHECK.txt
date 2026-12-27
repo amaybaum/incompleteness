@@ -1,0 +1,8 @@
+'TwoOperationK2.pure_mem_of_products_scaling_rightBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoOperationK2.subset_Q3_of_maxCone_rightBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoOperationK2.pairCone_eq_Q3_of_rightBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoOperationK2.closure_eq_Q3_of_menu_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoOperationK2.phase_word_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoOperationK2.phaseZ_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoOperationK2.cycle_lift_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+K2 proof CPU user 12.497 sys 1.618 elapsed 6.665

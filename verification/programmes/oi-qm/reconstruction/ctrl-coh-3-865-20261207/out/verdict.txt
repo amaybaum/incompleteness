@@ -1,0 +1,61 @@
+controls: KB1=green KB2=green KB3=green KB4=green KB5=green KB6=green KB7=green; runs complete: True
+undecided cases (10-minute per-case limit reached): R1:q=2:L=0:seed=uniform (replay), R2:q=2:L=0:seed=uniform (replay), bpswap:q=3:L=01:seed=uniform (primary), lr:q=2:L=0:seed=uniform (replay), shift:q=3:L=01:seed=uniform (primary)
+draft-bound check: 2 computed lower bounds (operationally distinct words) fall below a bound stated in drafts/paper-steps.md; shift:q=3:L=0:seed=2/3 word 1 d0_R1 = 1/5 (seed challenge); bpswap:q=3:L=0:seed=2/3 word 1 d0_R1 = 1/5 (seed challenge)
+native shift q=2, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+native shift q=2, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+computation alone, shift q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 1/2, d_R2 = 1/2, d_R3 = 1/2, d_seq = 1/2 (decided cases: shift:q=2:L=01:seed=uniform, shift:q=2:L=0:seed=uniform; finite evidence, not a limit)
+native shift q=3, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+native shift q=3, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+computation alone, shift q=3: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 2/3, d_R2 = 2/3, d_R3 = 2/3, d_seq = 2/3 (decided cases: shift:q=3:L=0:seed=uniform; finite evidence, not a limit)
+native bpswap q=2, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+native bpswap q=2, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+computation alone, bpswap q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 1/2, d_R2 = 1/2, d_R3 = 1/2, d_seq = 1/2 (decided cases: bpswap:q=2:L=01:seed=uniform, bpswap:q=2:L=0:seed=uniform; finite evidence, not a limit)
+native bpswap q=3, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+native bpswap q=3, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+computation alone, bpswap q=3: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 2/3, d_R2 = 2/3, d_R3 = 2/3, d_seq = 2/3 (decided cases: bpswap:q=3:L=0:seed=uniform; finite evidence, not a limit)
+native lr q=2, P_R (under H-SEL): label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+native lr q=2, P_R^seq: label withheld pending independent review of B5a; without it the rule gives exact OPEN; approximate OPEN
+computation alone, lr q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 1/2, d_R2 = 3/4, d_R3 = 3/4, d_seq = 3/4 (decided cases: lr:q=2:L=01:seed=uniform; finite evidence, not a limit)
+native R1 q=2, P_R (under H-SEL): exact OPEN; approximate OPEN
+native R1 q=2, P_R^seq: exact OPEN; approximate OPEN
+computation alone, R1 q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 3/8, d_R2 = 5/8, d_R3 = 5/8, d_seq = 175/256 (decided cases: R1:q=2:L=01:seed=uniform; finite evidence, not a limit)
+native R2 q=2, P_R (under H-SEL): exact OPEN; approximate OPEN
+native R2 q=2, P_R^seq: exact OPEN; approximate OPEN
+computation alone, R2 q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 39/128, d_R2 = 87/256, d_R3 = 87/256, d_seq = 87/256 (decided cases: R2:q=2:L=01:seed=uniform; finite evidence, not a limit)
+envelope (finitary maps; mathematical, not shown native): kernel-checked finite form only (gk_mov_card, gk_distance_le, gk_distinct; P_R under H-SEL): on a finite carrier, d_R(g_k, id) <= q^(R-k) and g_k is operationally distinct; planted g_k computed: bound holds for k = 1..6
+computation alone, seed challenge, shift q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 4/9, d_R2 = 2/3, d_R3 = 2/3, d_seq = 2/3 (decided cases: shift:q=2:L=01:seed=1/3, shift:q=2:L=01:seed=2/3, shift:q=2:L=0:seed=1/3, shift:q=2:L=0:seed=2/3; finite evidence, not a limit)
+computation alone, seed challenge, shift q=3: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 2/3, d_R2 = 5/6, d_R3 = 5/6, d_seq = 5/6 (decided cases: shift:q=3:L=0:seed=2/3; finite evidence, not a limit)
+computation alone, seed challenge, bpswap q=2: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 4/9, d_R2 = 2/3, d_R3 = 2/3, d_seq = 2/3 (decided cases: bpswap:q=2:L=01:seed=1/3, bpswap:q=2:L=01:seed=2/3, bpswap:q=2:L=0:seed=1/3, bpswap:q=2:L=0:seed=2/3; finite evidence, not a limit)
+computation alone, seed challenge, bpswap q=3: smallest nonzero computed lower bound over the enumerated subclass, d_R1 = 2/3, d_R2 = 5/6, d_R3 = 5/6, d_seq = 5/6 (decided cases: bpswap:q=3:L=0:seed=2/3; finite evidence, not a limit)
+withheld: shift q=2 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: shift q=2 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: shift q=3 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: shift q=3 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: bpswap q=2 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: bpswap q=2 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: bpswap q=3 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: bpswap q=3 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: lr q=2 P_R (under H-SEL): NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: lr q=2 P_R^seq: NATIVE-OBSTRUCTED / NATIVE-APPROX-OBSTRUCTED withheld pending independent review of B5a (drafts/paper-steps.md section 4)
+withheld: R1 q=2 P_R (under H-SEL): isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)
+withheld: R1 q=2 P_R^seq: isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)
+withheld: R2 q=2 P_R (under H-SEL): isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)
+withheld: R2 q=2 P_R^seq: isolation of odd phi-count words withheld pending independent review of B5b parity (drafts/paper-steps.md section 5)
+withheld: envelope, shift observer: X1+X2 (P_R), X1+X2 (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)
+withheld: envelope, bpswap observer: X1+X2 (P_R), X1+X2 (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)
+withheld: envelope, lr observer: X1+X2 (P_R), open (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)
+withheld: envelope, R1 observer: X1+X2 (P_R), open (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)
+withheld: envelope, R2 observer: X1+X2 (P_R), open (P_R^seq) withheld pending independent review of B4 X2, the passage to the infinite carrier and section 3.6 (drafts/paper-steps.md section 3)
+withheld: seed challenge: isolation with constant 1/3 withheld pending independent review of drafts/paper-steps.md section 6
+table: native realized maps, shift q=2: not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)
+table: native realized maps, shift q=3: not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)
+table: native realized maps, bpswap q=2: not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)
+table: native realized maps, bpswap q=3: not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)
+table: native realized maps, lr q=2: not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)
+table: native realized maps, R1 q=2: not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)
+table: native realized maps, R2 q=2: not placed (OPEN in both classes; labels relying on unreviewed paper steps withheld)
+table: envelope, finitary maps, shift observer (not shown native): not placed (withheld pending independent review)
+table: envelope, finitary maps, bpswap observer (not shown native): not placed (withheld pending independent review)
+table: envelope, finitary maps, lr observer (not shown native): not placed (withheld pending independent review)
+table: envelope, finitary maps, R1 observer (not shown native): not placed (withheld pending independent review)
+table: envelope, finitary maps, R2 observer (not shown native): not placed (withheld pending independent review)

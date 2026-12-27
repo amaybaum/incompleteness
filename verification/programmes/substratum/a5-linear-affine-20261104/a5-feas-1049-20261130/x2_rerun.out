@@ -1,0 +1,8 @@
+(a) F(0)=0, F(e_j)=32768 (centred -32768), q/2=32768
+    smooth y (l=8, A=1): first site with odd neighbour sum k=0, neighbours=[0, 1, 1, 1, 1, 1], F(c+y)-F(c) centred=-32768; q/4=16384
+(b) linear countercontrol, torus L=11: (t, centre readout uniform?, rank of 27 readouts over unprepared bits)
+    (1, False, 26)
+    (2, True, 27)
+    (3, True, 27)
+    (4, True, 27)
+(c) X-NL t=1: rank of the 27 readouts over digit-1 bits = 27

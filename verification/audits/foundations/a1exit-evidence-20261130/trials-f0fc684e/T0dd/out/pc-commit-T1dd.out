@@ -1,0 +1,15 @@
+plan: f0fc684e19319f1ed8a725c84d2d7cc415f97fbd; 10 record files; pin findings 0
+ledger: 475 splices in 49 files at feca0cd4368d; sha256 d3baa034851045696de5e5111ac8f3cd5fdf90c62abd4726caeb94238ec2f4e0; 0 validation findings
+scope assertions (PREREG §31.7 item 6): 46 present, 25 absent required; 0 findings
+candidate: 0 findings; PDFs of ledgered sources rebuilt (checked by the CI build): 10
+  PDF book/The-Incompleteness-of-Observation-FULL.pdf
+  PDF papers/Complexity.pdf
+  PDF papers/Computation.pdf
+  PDF papers/GR.pdf
+  PDF papers/Juno.pdf
+  PDF papers/Main.pdf
+  PDF papers/Methodology.pdf
+  PDF papers/SM.pdf
+  PDF papers/Structure.pdf
+  PDF papers/Substratum.pdf
+RESULT PASS

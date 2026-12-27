@@ -1,0 +1,265 @@
+id	group	dir	class	need	suff	nonG	sharp	other	layer	source	pending	note
+R3-Nat2	REV-III	-	D	-	-	-	-	REV-III:k0_fwd_equivalence	kernel	-	-	carried; law-level identification
+R3-Nat3	REV-III	-	D	-	-	-	-	REV-III:k1_eventual_image	kernel	-	-	carried; D on the eventual image E
+R3-SDQ	REV-III	-	D	-	-	-	-	REV-III:k0_fwd_equivalence,REV-III:k0_fwd_specialization	kernel	-	-	carried; directions as II2
+R3-L3	REV-III	-	B	G	REV-III:k1_specialization,REV-III:k1_unif_invariant	-	REV-III:k0_lemma3_literal_countermodel	-	kernel	-	-	carried; whole-carrier counting measure; D form on E is R3-Nat3
+R3-DS	REV-III	-	C	E1	REV-III:k3,REV-III:unif_iff_E1	REV-III:k3_sharpness	REV-III:k0_ds_countermodel	-	kernel	-	-	carried
+R3-CP	REV-III	-	C	W4 (FI-inf for trace preservation)	REV-III:k0_cp_indivisible,REV-MIN:PhiF_cpIndivisible	REV-III:k0_lemma3_literal_countermodel	REV-III:k0_cp_countermodel	-	kernel	-	-	carried
+R3-PI	REV-III	-	C	W4	REV-MIN:fwd_pIndivisible_of_return_nonperm	REV-MIN:m3_facts	-	-	kernel	-	-	carried
+R3-C5	REV-III	-	B	G	REV-MIN:pushMat_mem_unitaryGroup_iff	-	-	-	kernel	-	-	carried; unitarity of the update permutation matrix iff bijective
+R3-inv	REV-III	-	D	-	-	-	-	REV-III:k1_eventual_image	kernel	-	-	carried; census invariance_does_not_select
+R3-DQ	REV-III	-	D	-	-	-	-	REV-III:k0_fwd_equivalence	kernel	-	-	carried; census D_imp_Qfb
+R3-isDiag	REV-III	-	D	-	-	-	-	REV-MIN:PhiF_isDiag	kernel	-	-	carried; census isDiag_Phi
+R3-perm	REV-III	-	B	G	REV-MIN:pushMat_mem_unitaryGroup_iff	-	-	-	kernel	-	-	carried; census permMatrix_mem_unitaryGroup (two rows)
+R3-per	REV-III	-	C	W2s	REV-FR:forwardReturnRealizable_iff_pper,REV-FR:fr1_support_return	REV-FR:c3_support_return_not_bijective	REV-FR:c4_return_not_periodic	-	kernel	-	-	carried; census rootedMap_periodic, pper_of_finiteRootedRealizable; sharpness shown at W4 only, open at FI-inf
+R3-xiii	REV-III	-	B	G	-	-	-	main:SubstratumInterfaceAudit.Substratum.a2_every_substratum,main:SecondOrderDrive.ruleDynamics	kernel	(xiii)	-	carried; 7 Quasilocal/SecondOrderDrive census rows
+R3-lift	REV-III	-	D	-	-	-	-	-	reading	-	-	carried; 13 LiftAudit/LiftSource/DerivedQ3/ExecSource census rows; operator-basis or layer permutations
+I1	I	-	C	W4>s (W2s sufficient)	RevIV:fwd_routed_forces_return_indivisibility,RevIV:fwd_routed_forces_indivisible_somewhere,RevIV:fwd_overlap_return_after	REV-FR:c3_support_return_not_bijective,RevIV:fwd_return_after_of_W2s	RevIV:kc4_countermodel	RevIV:spec_I1	kernel	-	-	weakest condition found: a TV revival of the overlapping rows after s (off-menu; main tv_revives_of_nearReturn, c4r_implies_pIndivisible); kc4_countermodel satisfies both readback predicates, W4 and FI-inf and is P-divisible within every horizon; rr's hidden prior is not of full support
+I2	I	-	C	W4>s (W2s sufficient)	RevIV:fwd_routedAtStorage_forces_return_indivisibility,RevIV:fwd_routedAtStorage_forces_indivisible_somewhere,RevIV:fwd_overlap_return_after	REV-FR:c3_support_return_not_bijective,RevIV:fwd_return_after_of_W2s	RevIV:kc4_countermodel	RevIV:spec_I2	kernel	-	-	weakest condition found: a TV revival of the overlapping rows after s (off-menu; main tv_revives_of_nearReturn, c4r_implies_pIndivisible); kc4_countermodel satisfies both readback predicates, W4 and FI-inf and is P-divisible within every horizon; rr's hidden prior is not of full support
+I3	I	-	B	G	RevIV:wt_bijective	-	-	-	kernel (exact algebra)	(xiii)	-	hypothesis phi^-1 = T phi T with T involutive entails bijectivity; consumer SM Thm 19 is asserted of the (xiii) update, source (xiii) via SM Thm 17
+I4	I	-	B	G	-	-	-	-	reading	-	-	permutation operator taken as a substratum intervention (GR substratum-source form); the kernel statement holds for every permutation
+I5	I	-	B	G	-	-	-	-	reading	-	-	coherent completion of a substratum bijection g taken as hypothesis; the kernel statement holds for every permutation
+I6	I	-	D	-	-	-	-	-	reading	-	-	tau relabels energy levels
+I7	I	-	D	-	-	-	-	-	reading	-	-	permutations relabel a spectrum
+I8	I	-	D	-	-	-	-	-	reading	-	-	permutations of the operator repertoire
+II1	II	mp (realizable => PPer)	C	W2s	REV-FR:forwardReturnRealizable_iff_pper	REV-FR:c3_support_return_not_bijective	REV-FR:c4_return_not_periodic	-	kernel	-	-	classed by its forward form, as R3-per; c2_collapse shows W2s not necessary
+II1	II	mpr (PPer => realizable)	D	-	-	-	-	main:RootedClassification.pper_has_responseRealization	kernel	-	-	construction; bijection only in the conclusion
+II2	II	S => D	D	-	-	-	-	main:Equivalence.S_imp_D	kernel	-	-	construction
+II2	II	D => Q_fb	D	-	-	-	-	REV-III:k0_fwd_equivalence	kernel	-	-	forward realizations give exactly the stochastic laws
+II2	II	Q_fb => S	D	-	-	-	-	main:Equivalence.Qfb_imp_S	kernel	-	-	uses unitarity of U, not of the update
+II3	II	-	D	-	-	-	-	main:Equivalence.S_imp_D	kernel	-	-	construction
+II4	II	-	D	-	-	-	-	main:Equivalence.exists_perm_extending	kernel	-	-	extends an injection to a permutation inside the S => D construction; bijection only in the conclusion
+II5	II	-	B	G	-	-	-	main:SecondOrderDrive.ruleDynamics	kernel	(xiii)	-	-
+II6	II	-	D	-	-	-	-	-	reading	-	-	Perm (Fin 4) acts on corners
+II7	II	-	D	-	-	-	-	-	reading	-	-	symmetry group of states, not the update; uniqueness, not an equivalence
+II8	II	-	D	-	-	-	-	-	reading	-	-	relabelling permutations in a disjunctive conclusion
+II9	II	-	D	-	-	-	-	-	reading	-	-	fixed swap layer, bijective by definition; no hypothesis on the update
+II10	II	-	D	-	-	-	-	-	reading	-	-	operator-repertoire permutation
+II11	II	-	D	-	-	-	-	-	reading	-	-	operator-repertoire permutation
+II12	II	-	D	-	-	-	-	-	reading	-	-	operator-repertoire permutation
+II13	II	-	D	-	-	-	-	-	reading	-	-	operator-repertoire permutation
+II14	II	-	D	-	-	-	-	-	reading	-	-	monomial operators and their permutations
+II15	II	-	D	-	-	-	-	-	reading	-	-	monomial operators and their permutations
+M1	III	-	B	G	REV-III:k1_specialization,REV-III:k1_unif_invariant	-	REV-III:k0_lemma3_literal_countermodel	REV-III:k1_eventual_image	kernel	-	-	as R3-L3 on the whole carrier; D on the eventual image; the continuum (Liouville) limit is a comparison, not a formal statement
+M2	III	C1 clause (non-permutation => hidden influence)	C	W4 under a full-support prior, or one-step double stochasticity	RevIV:kw_influence_of_full_support_w4,RevIV:kw_influence_of_ds	REV-III:k0_lemma3_literal_countermodel	RevIV:kw_swap_countermodel,RevIV:kw_collapse_countermodel	-	kernel	-	-	off-menu condition (full support with W4); swap: W4 without full support fails; collapse: neither condition, fails
+M2	III	return clause (P-indivisibility)	C	W4	REV-MIN:fwd_pIndivisible_of_return_nonperm	REV-III:k0_lemma3_literal_countermodel	REV-MIN:m3_facts	-	kernel	-	-	as R3-PI; m3 (full support, FI-inf, not W4) is P-divisible
+M3	III	-	D	-	-	-	-	premise:R22	paper (REV-DEP; premise review)	-	-	read sets, propagation and the Bell corollary use no inverse; the (xiii) update enters the corollary as a hypothesis whose bijectivity is not used
+M4	III	no-gap clause	D	-	-	-	-	premise:R19b	paper (REV-DEP; premise review)	-	-	D in the narrowed scope: no dissipative gap and no exponential mixing on the eventual image, equivalently under every invariant law (the setting of (IL)), and for t >= n; as worded for the whole carrier of a non-injective map the clause fails (constant map on {a,b}: Koopman eigenvalues {1, 0}), so the whole-carrier wording needs G or W2s-type support and is an edit target
+M4	III	unitarity clause	B	G	REV-MIN:pushMat_mem_unitaryGroup_iff	-	-	-	kernel	-	-	as R3-perm; D on the eventual image
+M5	III	-	D	-	-	-	-	main:EquivalenceChain.isPermMatrix_of_stochastic_inverse	kernel	-	-	matrix algebra
+M6	III	-	D	-	-	-	-	premise:H5	paper (REV-DEP; premise review)	-	-	the readback lemma and the (iii)=>(ii) direction read only the visible multi-time law
+M7	III	maximal form (disjoint posteriors, every law)	C	W1	premise:R14	premise:H9	-	-	paper (REV-DEP; premise review)	-	-	sufficient at W1; fails with no condition (phi(v,h)=(h,0)); W1 not necessary, sharpness open; not a W5 statement
+M7	III	retention required for memory-bearing laws	D	-	-	-	-	premise:H6	paper (REV-DEP; premise review)	-	-	holds in every deterministic completion by H6(b); rests on the paper verdict and reading; the premise reviewer's kernel check for arbitrary maps is review evidence only and is not reproduced here
+M8	III	-	C	FI-inf + NR	premise:H12-6m	REV-FR:c3_support_return_not_bijective,REV-MIN:fiInfty_of_returnsOnSupport	-	-	paper (REV-DEP; premise review)	-	-	fibrewise injectivity (FI-inf, pointwise in h) and (NR) after a non-permutation Gamma_s, both stated hypotheses of Main; c3 returns exactly on its support, so (NR) holds there (paper); sharpness open; whether FI-inf can be dropped is open
+M9	III	-	D	-	-	-	-	premise:R26	paper (REV-DEP; premise review)	-	-	the characterization and (iv) concern the operational carrier; the no-supply clause is the B row V-substratumGen_not_control
+M10	III	-	B	G	-	-	-	premise:R29	paper (REV-DEP; premise review)	(xiii)	-	the displayed update is the item (xiii) second-order form with an explicit inverse; G from the row's own hypothesis
+M11	III	past recoverable (H9)	C	W1	premise:H9	premise:H9	-	-	paper (REV-DEP; premise review)	-	-	W1 sufficient; fails with no condition (phi(0)=phi(1)=1); phi(0)=phi(1)=0 with support {0} satisfies W1 and not G; W1 not necessary, sharpness open
+M11	III	global information preservation (H10)	B	G	-	-	-	premise:H10	paper (REV-DEP; premise review)	-	-	global information preservation on a finite carrier entails G (pigeonhole)
+M12	III	all integer times	C	W2s	premise:H13p-at	REV-FR:c3_support_return_not_bijective	-	-	paper (REV-DEP; premise review)	-	-	finite carrier: law-level realization by an extension of phi restricted to E; fails with no condition; sharpness at W4 or FI-inf not addressed
+M12	III	finite horizon, law level	D	-	-	-	-	main:Equivalence.S_imp_D	kernel	-	-	REV-DEP H13p-fh superseded by the kernel S => D construction
+M13	III	indivisible within n => readback gap below n	D	-	-	-	-	RevIV:keq_gap_of_indivisible	kernel	-	-	full-support visible prior; no condition on the update; the recurrence order L of Main is replaced by the indivisibility horizon n
+M13	III	gap at k => indivisible	C	W4>k (a return after k)	RevIV:keq_indivisible_of_gap_return,RevIV:keq_nonperm_of_gap	REV-FR:c3_support_return_not_bijective,RevIV:fwd_return_after_of_W2s	RevIV:keq_countermodel	-	kernel	-	-	rr has a gap at order 2, a return at 1 only, and no indivisibility
+M13	III	gap at k => non-permutation Gamma_s, 1 <= s <= k	D	-	-	-	-	RevIV:keq_nonperm_of_gap	kernel	-	-	any update
+M13	III	indivisible within n => non-permutation Gamma_s, s < n	D	-	-	-	-	RevIV:keq_gap_of_indivisible,RevIV:keq_nonperm_of_gap	kernel	-	-	full-support visible prior; any update
+M13	III	non-permutation Gamma_s => indivisible	C	W4>s (a return after s)	REV-MIN:fwd_pIndivisible_of_return_nonperm	REV-FR:c3_support_return_not_bijective,RevIV:fwd_return_after_of_W2s	-	-	kernel	-	-	as R3-PI
+M13	III	non-permutation Gamma_s => gap below n	C	W4>s (a return after s)	REV-MIN:fwd_pIndivisible_of_return_nonperm,RevIV:keq_gap_of_indivisible	REV-FR:c3_support_return_not_bijective,RevIV:fwd_return_after_of_W2s	-	-	kernel	-	-	full-support visible prior; without a return the direction fails (exhaustive: 14,994 maps on |V| = 2, |H| = 3 with a non-permutation Gamma_s and no gap at any order <= 8); kernel sharpness open
+M14	III	-	C	W2s	REV-FR:forwardReturnRealizable_iff_pper	REV-FR:c3_support_return_not_bijective	REV-FR:c4_return_not_periodic	-	kernel	-	-	no-go as worded, by its forward form (R3-per); with no condition only targets that are not eventually periodic are excluded (REV-DEP section 5, paper), reported under Layer-0 (a)
+M15	III	-	O	G0	-	-	-	REV-OBS:nr_of_bijective,REV-OBS:fiInfty_w4_of_nr,REV-RED:fr_reduced_agreement,REV-III:k0_fwd_equivalence	kernel with one reviewed paper step (REV-OBS 5.3)	-	-	reading (b), owner ruling (#914 comment 7487438236): finite accessible observational evidence is the empirical input and forces no menu condition; reading (a), exact agreement with a reversible description at every horizon, is an additional mathematical hypothesis under which FI-inf and W4 follow (conditional theorem, witnesses in column other), not a commitment
+MX1	IV-S	-	D	-	-	-	-	-	reading	-	-	reverse lemma: a doubly stochastic law has a bijective realization; bijection constructed in the conclusion
+MX2	IV-S	-	D	-	-	-	-	RevIV:fwd_overlap_forces_return_indivisibility	kernel	-	-	overlap-and-return theorem; no condition on the update
+MX5	IV-S	-	D	-	-	-	-	-	reading	-	-	intervention dilation, gluing, operational realization: constructions
+MX5b	IV-S	-	D	-	-	-	-	-	reading	-	-	no uniform finite realization: finite counting
+MX-sel	IV-S	-	U	-	-	-	-	-	reading	-	witness	Main 3.3 Remark (selection of the identification): the proof uses beta∘phi as an identification, which needs phi bijective; G sufficient (paper); need = G not established (no countermodel at a weaker condition); provisional B; consumer: ledger item (viii)
+SB-arrow	IV-S	-	B	G	main:SecondOrderDrive.ruleDynamics	-	-	-	kernel	(xiii)	-	no arrow of time at the substratum level; reversibility of the (xiii) update
+SB-branch	IV-S	-	D	-	-	-	-	-	reading	-	-	unique trajectory: determinism only
+SB-24.4	IV-S	-	B	G	-	-	-	-	reading	-	-	passive finite-permutation quotient: the hypothesis entails G
+SB-24.5	IV-S	-	B	G	-	-	-	-	reading	-	-	record fibres of a bijective update: the hypothesis entails G
+SM-1a	IV-S	-	D	-	-	-	-	-	reading	-	-	Koopman block algebra of SM Theorem 1a; no inverse of the update used
+SM-d3	IV-S	-	D	-	-	-	-	-	reading	-	-	d = 3 selection; no inverse of the update used
+SM-rec	IV-S	-	B	G	-	-	-	-	reading	-	-	recurrence statements with G as hypothesis; (xiii) supplies it for the selected model
+SM-prep	IV-S	-	B	G	-	-	-	-	reading	-	-	preparation statements with G as hypothesis; (xiii) supplies it for the selected model
+SM-ready	IV-S	-	B	G	-	-	-	-	reading	-	-	readiness budget with G as hypothesis; (xiii) supplies it for the selected model
+GR-R17	IV-S	-	B	G	RevIV:wt_bijective	-	-	-	kernel (exact algebra)	(xiii)	-	thermal ratio from microreversibility Theta phi Theta = phi^-1, which entails G (W-T); source (xiii) via SM Thm 17
+GR-scr	IV-S	-	D	-	-	-	-	-	reading	-	-	H-scramble fails for every bijection: a negative statement
+GR-GSL	IV-S	-	B	G	-	-	-	-	reading	-	-	unitarity of phi used for the GSL argument; the GSL result itself is open
+GR-A	IV-S	-	B	G	-	-	-	-	reading	-	-	App. A frozen deep sector: G as hypothesis
+IN-bh	IV-S	-	B	G	-	-	-	-	reading	-	-	black-hole information statements with G as hypothesis
+CO-gate	IV-S	-	B	G	-	-	-	-	reading	-	-	gate statements with G as hypothesis
+BK-rec	IV-S	-	B	G	-	-	-	-	reading	-	-	recurrence-period bounds for a bijection
+GR-BD	IV-S	-	U	-	-	-	-	-	reading	-	witness	boundary-only lemma using injectivity: C at W1 by reading, with no sufficiency witness
+GR-R25	IV-S	-	D	-	-	-	-	premise:R25	paper (REV-DEP; premise review)	-	-	A.8/A.9 as stated hold for every deterministic map (vacuously for eps < S_Page, trivially otherwise); G is used by the proof route only, and W1, W2, W2s collapse to G under its counting
+MT-rung6	IV-S	-	O	G0	-	-	-	-	reading	-	-	Methodology injectivity/bijectivity rung offered as support; forcing as M15 under reading (b); under reading (a) its conditional consequence is that of M15
+DEP-H1	III-DEP	-	D	-	-	-	-	premise:H1	paper (REV-DEP; premise review)	-	-	observational incompleteness is definitional; phi arbitrary
+DEP-H8	III-DEP	-	C	W5	premise:H8	premise:H8	-	-	paper (REV-DEP; premise review)	-	-	C read as "X sufficient, independent of G" (W5 is not weaker than G); not a G consumer; W5 sufficient by definition; G neither necessary nor sufficient; no corpus statement, so no consumer
+DEP-H11	III-DEP	-	B	G	-	-	-	premise:H11	paper (REV-DEP; premise review)	-	-	return of every state of a finite carrier entails G
+DEP-H11p	III-DEP	-	C	W2s	premise:H11p	REV-FR:c3_support_return_not_bijective	-	-	paper (REV-DEP; premise review)	-	-	finite carrier; W1 also sufficient; fails with no condition (phi(0)=phi(1)=1, support {0})
+DEP-H11pp	III-DEP	-	D	-	-	-	-	premise:H11pp	paper (REV-DEP; premise review)	-	-	E is the union of cycles of a finite map
+DEP-H12-4	III-DEP	-	C	NR	premise:H12-4	REV-FR:c3_support_return_not_bijective	-	-	paper (REV-DEP; premise review)	-	-	(NR) sufficient on any measurable carrier with any measurable map; (REV) alone insufficient (A1-10 C-1); c3 returns exactly on its support (paper)
+DEP-R20a	III-DEP	-	C	W5	premise:R20a	premise:H8	-	-	paper (REV-DEP; premise review)	-	-	C read as "X sufficient, independent of G" (W5 is not weaker than G); not a G consumer; record preservation (W5 type) gives injectivity on pairs carrying distinct records (W6); the H8 map keeps records and is not injective
+DEP-R21	III-DEP	-	D	-	-	-	-	premise:R21	paper (REV-DEP; premise review)	-	-	Stage 1 construction: bijection in the conclusion; C1, C3, C4 via H6; its C2-structural clause is as M7
+DEP-R23	III-DEP	-	D	-	-	-	-	premise:R23	paper (REV-DEP; premise review)	-	-	A2-A6 membership checks are definitional; the Structure 6.2 sentence remains an edit target
+DEP-R24-RIGID	III-DEP	-	U	-	-	-	-	premise:R24-RIGID	paper (REV-DEP)	-	witness	sufficiency of G only (kernel); no countermodel shows need = G, and the reading indicates that a measure-preserving map with compact orbit closure suffices, pending a kernel generalization beyond the Lean line cap; provisional B not supported
+DEP-R24-HIST	III-DEP	-	C	IL	premise:R24-HIST	REV-FR:c3_support_return_not_bijective	-	-	paper (REV-DEP; premise review)	-	-	bound (2) under invariance of a law (REV-DEP W3) plus the stated read/write operation; c3 carries the uniform invariant law on its cycle (paper); the rolling-log state realization still uses the inverse; no sharpness
+DEP-R24-GLUE	III-DEP	-	D	-	-	-	-	premise:R24-GLUE	paper (REV-DEP; premise review)	-	-	existence construction of a reversible realization: bijection in the conclusion
+DEP-R30	III-DEP	-	D	-	-	-	-	premise:R30	paper (REV-DEP; premise review)	-	-	Markov kernel, TV contraction and Fannes-Audenaert; no bijection used
+DEP-R31	III-DEP	-	D	-	-	-	-	premise:R31	paper (REV-DEP; premise review)	-	-	predictive quotient by determinism; the ledger permutation is constructed
+DEP-R32	III-DEP	-	D	-	-	-	-	premise:R32	paper (REV-DEP; premise review)	-	-	an exact count over the set of bijections; whether the genericity claim needs restating over maps is a consumer question
+V-IteratedAncillaClosure	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-compositeCompleteness	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-diagTheory	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-countermodel	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-Qfb_imp_S	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-exactAll_iff_physical_general	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-exactAll_iff_physical_general	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-exactAll_iff_substantive	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-exactAll_iff_substantive	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-exactAll_of_physical_general	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-general_characterization	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-main_result	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oi_alone_not_qm	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oi_compatible_classification	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-carrier_general_oiPlusLocal	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-instAvail_trace	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-observationalIndependence_of_implementationLocality	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-redundancy_fails	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-validity_of_implementationLocality	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-sameData_unitary_or_transpose	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-SystemToLevelOne	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-exactAll_of_levelOne	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-carrier_general_oiPlusElem	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-lieRank_not_redundant	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-lieRank_of_elementary	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusElem_iff_qm	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusElem_iff_qm	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-coherentLiftClass_eq_substratumClass	V	-	B	G	-	-	-	-	reading	-	-	since the class contains the operator of the autonomous update (`bijectiveOperator`: 'autonomous evolution or a selectable permutation … A2'), which is monomial exactly when the update is bijective; the selectable permutations are bijective by stipulation; the kernel statements hold of monomial operators
+V-carrier_general_oiPlusMicro	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-control_of_lieRank_inverse	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-inverseAccessibility_of_generated_daggerStable	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-inverseAccessibility_of_lieRank	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-reversibleImplementationLocality_of_qm	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-carrier_general_oiPlusMin	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-control_at_level	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-control_of_phaseFree	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-descend	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusMin_iff_oiPlusPos	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusMin_iff_oiPlusPos	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusMin_iff_qm	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusMin_iff_qm	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-CompletedOI	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OICore	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchy.OIPlus	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-closure_of_observerRecursion	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-completedOI_iff_physical	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-completedOI_iff_physical	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchy.control_of_reversibleRichness	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchy.observationalIndependence_iff_inert	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchy.observationalIndependence_iff_inert	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-observerRecursion_of_closure	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlus_iff_completedOI	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlus_iff_completedOI	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchy.oiPlus_independence	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchy.oiPlus_of_qm	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchy.parallel_of_observationalIndependence	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-qm_implies_oiCore	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchy.qm_of_oiPlus	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchy.reversibleRichness_of_control	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchyGeneral.OIPlus	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-carrier_general_oiPlus	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchyGeneral.control_of_reversibleRichness	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchyGeneral.observationalIndependence_iff_inert	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchyGeneral.observationalIndependence_iff_inert	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchyGeneral.oiPlus_independence	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchyGeneral.oiPlus_of_qm	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlus_qubit_iff	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlus_qubit_iff	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchyGeneral.parallel_of_observationalIndependence	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchyGeneral.qm_of_oiPlus	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-OIHierarchyGeneral.reversibleRichness_of_control	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-RealizesSealedOICore	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-realizesSealedOICore_of_control	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-krausSoundExt_of_validity_inert	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-universalReachability_of_lieRank_unconditional	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-sameData_unitary_of_orientedReference	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-sameData_unitary_of_shellRepresentation	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-sameData_unitary_of_transitionIdentification	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-twoBranch_of_BGSignedClassification	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-twoBranch_of_triangleGeneric	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-twoBranch_of_triangleGeneric_source	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiCore_to_passive_vacuous	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-passive_nondiscriminating	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-passivelyIncomplete_without_oiCore	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-onesFixing_not_phasesAvailable	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-physical_of_exactAll	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-carrier_general_oiPlusPos	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusPos_iff_oiPlusElem	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusPos_iff_oiPlusElem	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusPos_iff_qm	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-oiPlusPos_iff_qm	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-EmbeddedObservation	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-carrier_general_oiPlusEmbedded	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-observerRecursion_of_embeddedObservation	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-systemToLevelOne_of_embeddedObservation	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-canonEquiv	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-canon_unique	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-systemEquiv_unique	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-five_way_minimality	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-gapTheory	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-twoBranch_of_BGClassification	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-leap_leap_symm	V	-	B	G	-	-	-	-	reading	(xiii)	-	built on the (xiii) update (leap, layerQ, swapQ, driveQ, heisQ)
+V-driveQ_one_eq_heisQ	V	-	B	G	-	-	-	-	reading	(xiii)	-	built on the (xiii) update (leap, layerQ, swapQ, driveQ, heisQ)
+V-driveQ_smul	V	-	B	G	-	-	-	-	reading	(xiii)	-	built on the (xiii) update (leap, layerQ, swapQ, driveQ, heisQ)
+V-layerQ_one_eq_heisQ	V	-	B	G	-	-	-	-	reading	(xiii)	-	built on the (xiii) update (leap, layerQ, swapQ, driveQ, heisQ)
+V-swapQ_one_eq_heisQ	V	-	B	G	-	-	-	-	reading	(xiii)	-	built on the (xiii) update (leap, layerQ, swapQ, driveQ, heisQ)
+V-layerQ_add_time	V	-	B	G	-	-	-	-	reading	(xiii)	-	built on the (xiii) update (leap, layerQ, swapQ, driveQ, heisQ)
+V-qm_generated_by_substratum_extension	V	-	B	G	-	-	-	-	reading	-	-	since the class contains the operator of the autonomous update (`bijectiveOperator`: 'autonomous evolution or a selectable permutation … A2'), which is monomial exactly when the update is bijective; the selectable permutations are bijective by stipulation; the kernel statements hold of monomial operators
+V-substratumClass_structurallyClosed	V	-	B	G	-	-	-	-	reading	-	-	since the class contains the operator of the autonomous update (`bijectiveOperator`: 'autonomous evolution or a selectable permutation … A2'), which is monomial exactly when the update is bijective; the selectable permutations are bijective by stipulation; the kernel statements hold of monomial operators
+V-substratumGen_not_control	V	-	B	G	-	-	-	-	reading	-	-	since the class contains the operator of the autonomous update (`bijectiveOperator`: 'autonomous evolution or a selectable permutation … A2'), which is monomial exactly when the update is bijective; the selectable permutations are bijective by stipulation; the kernel statements hold of monomial operators
+V-substratum_plus_control_qm	V	-	B	G	-	-	-	-	reading	-	-	since the class contains the operator of the autonomous update (`bijectiveOperator`: 'autonomous evolution or a selectable permutation … A2'), which is monomial exactly when the update is bijective; the selectable permutations are bijective by stipulation; the kernel statements hold of monomial operators
+V-substratum_residual	V	-	B	G	-	-	-	-	reading	-	-	since the class contains the operator of the autonomous update (`bijectiveOperator`: 'autonomous evolution or a selectable permutation … A2'), which is monomial exactly when the update is bijective; the selectable permutations are bijective by stipulation; the kernel statements hold of monomial operators
+V-genTheory_qm_of_quantumArchitecture	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-qm_generated_by_quantumArchitecture	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-swapQ_add_time	V	-	B	G	-	-	-	-	reading	(xiii)	-	built on the (xiii) update (leap, layerQ, swapQ, driveQ, heisQ)
+V-realData_traj_stochastic	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-typed_determined_iff	V	mp	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-typed_determined_iff	V	mpr	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-typed_determined_of_oiPlusElem	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-typed_interface_not_quantum	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-typed_determined_of_oiPlusMin	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-typed_determined_of_oiPlusPos	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-entanglementBreaking_twirl	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+V-shadow_embeddedObservation	V	-	D	-	-	-	-	-	reading	-	-	operational, algebraic or emergent-unitary object; no hypothesis on the update (screen and reading)
+VI-c3_necessity	VI	-	D	-	-	-	-	-	reading	-	-	proof applies R.step forward only (capacity_floor_of_fun is general in the readout)
+VI-c3_necessity_and_capacity	VI	-	D	-	-	-	-	-	reading	-	-	as c3_necessity
+VI-c3_necessity_via_hidden	VI	-	D	-	-	-	-	-	reading	-	-	as c3_necessity; supports Main's paper premise for non-injective completions at reading level only
+VI-card_hidden_ge_two_pow_Istar	VI	-	D	-	-	-	-	-	reading	-	-	as c3_necessity
+VI-ohInvariant_iff	VI	mp	D	-	-	-	-	-	reading	-	-	O_h symmetry group of the lattice
+VI-ohInvariant_iff	VI	mpr	D	-	-	-	-	-	reading	-	-	O_h symmetry group of the lattice
+VI-gateFlow_isolation_flip	VI	-	D	-	-	-	-	-	reading	-	-	gate permutation of the operator repertoire
+VI-isPermMatrix_of_stochastic_inverse	VI	-	D	-	-	-	-	-	reading	-	-	matrix algebra (M5)
+VI-capacity_floor	VI	-	D	-	-	-	-	-	reading	-	-	forward-only proof
+VI-distinguishability_floor	VI	-	D	-	-	-	-	-	reading	-	-	forward-only proof
+VI-pushforward_identity	VI	-	D	-	-	-	-	-	reading	-	-	forward-only proof
+VI-unavoidable_hidden_predictive_memory	VI	-	D	-	-	-	-	-	reading	-	-	forward-only proof
+VI-matrixJordan_unitary_or_transpose	VI	-	D	-	-	-	-	-	reading	-	-	injective Jordan map of matrix algebras, not the update
+VI-gateFlow_half_not_preservesDiag	VI	-	D	-	-	-	-	-	reading	-	-	gate permutation (as R3-lift)
+VI-stochasticChannel_kraus_monomial	VI	-	D	-	-	-	-	-	reading	-	-	Kraus operators of a channel
+VI-theorem_7	VI	-	D	-	-	-	-	-	reading	-	-	symmetry group of the link set
+VI-routed_forces_return_indivisibility	VI	-	C	W4>s	RevIV:fwd_routed_forces_return_indivisibility	REV-FR:c3_support_return_not_bijective,RevIV:fwd_return_after_of_W2s	RevIV:kc4_countermodel	RevIV:fwdRouted_toForward	kernel	-	-	hypothesis of the conclusion is a return after s; forward form by control (S)
+VI-routedAtStorage_forces_return_indivisibility	VI	-	C	W4>s	RevIV:fwd_routedAtStorage_forces_return_indivisibility	REV-FR:c3_support_return_not_bijective,RevIV:fwd_return_after_of_W2s	RevIV:kc4_countermodel	RevIV:fwdRoutedAtStorage_toForward	kernel	-	-	hypothesis of the conclusion is a return after s; forward form by control (S)
+VI-routedReadback_not_implies_storageReadback	VI	-	D	-	-	-	-	-	reading	-	-	non-implication; its witness is itself
+VI-storageReadback_not_implies_routedReadback	VI	-	D	-	-	-	-	-	reading	-	-	non-implication; its witness is itself
+VI-card_rot	VI	-	D	-	-	-	-	-	reading	-	-	symmetry group
+VI-card_sym	VI	-	D	-	-	-	-	-	reading	-	-	symmetry group
+VI-chiLink	VI	-	D	-	-	-	-	-	reading	-	-	class function on a symmetry group
+VI-readWriteOperator_eq_perm	VI	-	D	-	-	-	-	-	reading	-	-	monomial operator repertoire (II14 family)
+VI-c4r_of_rooted_identity_return_of_overlap	VI	-	C	W4>s	RevIV:fwd_overlap_forces_return_indivisibility	REV-FR:c3_support_return_not_bijective,RevIV:fwd_return_after_of_W2s	RevIV:kc4_countermodel	-	kernel	-	-	return and overlap are stated hypotheses; the forward form needs no condition on the update; the original is a one-line use of a RecurrenceHorizon lemma over any row-stochastic family; control (S) as checked covers the routed predicates only
+VI-pIndivisible_of_rooted_identity_return_of_overlap	VI	-	C	W4>s	RevIV:fwd_overlap_forces_return_indivisibility	REV-FR:c3_support_return_not_bijective,RevIV:fwd_return_after_of_W2s	RevIV:kc4_countermodel	-	kernel	-	-	return and overlap are stated hypotheses; the forward form needs no condition on the update; the original is a one-line use of a RecurrenceHorizon lemma over any row-stochastic family; control (S) as checked covers the routed predicates only
+VI-pper_has_responseRealization	VI	-	D	-	-	-	-	-	reading	-	-	construction (II1 mpr)
+VI-RootedClassification.rootedMap_zero	VI	-	D	-	-	-	-	REV-FR:forwardRootedMap_zero	kernel	-	-	forward form
+VI-ruleDynamics	VI	-	B	G	-	-	-	-	reading	(xiii)	-	the (xiii) update as reversible dynamics; G is a theorem of (xiii)
+VI-readWriteOperator_supplied	VI	-	B	G	-	-	-	-	reading	-	-	since the class contains the operator of the autonomous update (`bijectiveOperator`: 'autonomous evolution or a selectable permutation … A2'), which is monomial exactly when the update is bijective; the selectable permutations are bijective by stipulation; the kernel statements hold of monomial operators
+VI-bijectiveOperator_monomial	VI	-	B	G	-	-	-	-	reading	-	-	since the class contains the operator of the autonomous update (`bijectiveOperator`: 'autonomous evolution or a selectable permutation … A2'), which is monomial exactly when the update is bijective; the selectable permutations are bijective by stipulation; the kernel statements hold of monomial operators
+VI-phaseOperator_monomial	VI	-	D	-	-	-	-	-	reading	-	-	phase operator
+VI-phase_monomial	VI	-	D	-	-	-	-	-	reading	-	-	phase operator
+VI-orientation_excludes_reflection	VI	-	D	-	-	-	-	-	reading	-	-	tau relabels energy levels
+VI-TransposeBridge.rootedMap_zero	VI	-	D	-	-	-	-	REV-FR:forwardRootedMap_zero	kernel	-	-	forward form

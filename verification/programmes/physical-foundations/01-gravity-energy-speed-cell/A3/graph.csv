@@ -1,0 +1,100 @@
+from,to,kind,file:line,layer,rule
+METRIC,CUT,imported,GR.md:40;GR.md:350,papers,r01
+CUT,QFT,derived (conditional),GR.md:32;GR.md:330-334,papers,r02
+PRIOR,QFT,derived (conditional),GR.md:32;GR.md:330-334,papers,r02
+NET,QFT,derived (conditional),GR.md:32;GR.md:330-334,papers,r02
+LOCLIFT,QFT,derived (conditional),GR.md:32;GR.md:330-334,papers,r02
+FL_DS,T_CL,derived,GR.md:98-102,papers,r03
+ETA_SPH,T_CL,derived,GR.md:98-102,papers,r03
+G,T_CL,derived,GR.md:98-102,papers,r03
+EFE,FL_DS,imported,GR.md:98;GR.md:162,papers,r04
+FL_DS,BETA_E,derived,GR.md:58,papers,r05
+HCOUNT,BETA_E,derived,GR.md:58,papers,r05
+ETA_SPH,BETA_E,derived,GR.md:58,papers,r05
+G,BETA_E,derived,GR.md:58,papers,r05
+SHELL,BETA_E,derived,GR.md:58,papers,r05
+MICROREV,DB,derived,GR.md:68-70,papers,r06
+TEVEN,DB,derived,GR.md:68-70,papers,r06
+METRIC,DS,assumed,GR.md:56,papers,r07
+HSPEC,HSLOPE,derived (conditional),GR.md:86;GR.md:144,papers,r08
+DS,HSLOPE,derived (conditional),GR.md:86;GR.md:144,papers,r08
+QFT,HSLOPE,derived (conditional),GR.md:86;GR.md:144,papers,r08
+LB,HSPEC,motivated,GR.md:88;GR.md:646,papers,r09
+HHAWK,HSPEC,motivated,GR.md:88;GR.md:646,papers,r09
+HFRAME,HSPEC,motivated,GR.md:88;GR.md:646,papers,r09
+VAC,HSPEC,motivated,GR.md:88;GR.md:646,papers,r09
+BETA_E,GAP,derived,GR.md:74-82;GR.md:144-154,papers,r10
+DB,GAP,derived,GR.md:74-82;GR.md:144-154,papers,r10
+HSLOPE,GAP,derived,GR.md:74-82;GR.md:144-154,papers,r10
+IDENT,GAP,derived,GR.md:74-82;GR.md:144-154,papers,r10
+DS,GAP,derived,GR.md:74-82;GR.md:144-154,papers,r10
+GAP,EPSRATIO,derived,GR.md:306-310,papers,r11
+G,EPSRATIO,derived,GR.md:306-310,papers,r11
+HBAR_M,EPSRATIO,derived,GR.md:306-310,papers,r11
+GAP,BH14,derived,GR.md:316-320,papers,r12
+ETA_SPH,BH14,derived,GR.md:316-320,papers,r12
+CS,LB,assumed,GR.md:646;GR.md:658,papers,r13
+CONE,CS,motivated,GR.md:658;SM.md:138,papers,r14
+HBLIND,CS,motivated,GR.md:658;SM.md:138,papers,r14
+HOP,CS,motivated,GR.md:658;SM.md:138,papers,r14
+RUN,CS,motivated,GR.md:658;SM.md:138,papers,r14
+HWEIGHT,CS,derived (conditional),SM.md:140-144,papers,r15
+NET,CONE,derived,GR.md:648;SM.md:126,papers,r16
+LB,T_U,derived (conditional),SM.md:154-156,papers,r17
+BW,T_U,derived (conditional),SM.md:154-156,papers,r17
+VAC,T_U,derived (conditional),SM.md:154-156,papers,r17
+HHAWK,T_U,derived (conditional),SM.md:154-156,papers,r17
+HBAR_M,T_U,derived (conditional),SM.md:154-156,papers,r17
+METRIC,EFE,"derived (conditional, open)",SM.md:120;SM.md:164;SM.md:174,papers,r18
+CURV,EFE,"derived (conditional, open)",SM.md:120;SM.md:164;SM.md:174,papers,r18
+ETA_LOC,EFE,"derived (conditional, open)",SM.md:120;SM.md:164;SM.md:174,papers,r18
+T_U,EFE,"derived (conditional, open)",SM.md:120;SM.md:164;SM.md:174,papers,r18
+CS,EFE,"derived (conditional, open)",SM.md:120;SM.md:164;SM.md:174,papers,r18
+SRC,EFE,"derived (conditional, open)",SM.md:120;SM.md:164;SM.md:174,papers,r18
+CONS,EFE,"derived (conditional, open)",SM.md:120;SM.md:164;SM.md:174,papers,r18
+METRIC,EFE,imported,GR.md:162,papers,r19
+CS,EFE,imported,GR.md:162,papers,r19
+DIFFEO,EFE,imported,GR.md:162,papers,r19
+SPIN2,CS,imported,GR.md:162,papers,r20
+SOFTHYP,CS,imported,GR.md:162,papers,r20
+SPIN2,UC,imported,GR.md:162,papers,r21
+SOFTHYP,UC,imported,GR.md:162,papers,r21
+GAP,NEWTON,derived,GR.md:704-706,papers,r22
+T_CL,NEWTON,derived,GR.md:704-706,papers,r22
+ETA_SPH,NEWTON,derived,GR.md:704-706,papers,r22
+G,NEWTON,derived,GR.md:704-706,papers,r22
+SHELL,NEWTON,derived,GR.md:704-706,papers,r22
+EQUIP,NEWTON,derived,GR.md:704-706,papers,r22
+PROPG,D3,motivated,SM.md:188-194,papers,r23
+STABLE,D3,motivated,SM.md:188-194,papers,r23
+EFE,PROPG,motivated,SM.md:188,papers,r24
+CONE,METRIC,open programme; the derivations take the metric as input,GR.md:700-706;SM.md:164,combined,r25
+D3,METRIC,open programme; the derivations take the metric as input,GR.md:700-706;SM.md:164,combined,r25
+CURV,METRIC,open programme; the derivations take the metric as input,GR.md:700-706;SM.md:164,combined,r25
+EPSRATIO,RUN,number,GR.md:658;SM.md:138,"papers, size only",n1
+EPSRATIO,HHAWK,number,GR.md:160;GR.md:654-658,"papers, size only",n2
+FFGROUND,HHAWK,number,GR.md:160;GR.md:654-658,"papers, size only",n2
+SMOOTHH,HHAWK,number,GR.md:160;GR.md:654-658,"papers, size only",n2
+EFE,FL_LOC,proved T1,PROOFS T1,combined,c1
+FL_LOC,EFE,Jacobson step; proved T1,Substratum.md:369,one reading of a paper,c2
+METRIC,EFE,Jacobson step; proved T1,Substratum.md:369,one reading of a paper,c2
+CONS,EFE,Jacobson step; proved T1,Substratum.md:369,one reading of a paper,c2
+SRC,EFE,Jacobson step; proved T1,Substratum.md:369,one reading of a paper,c2
+T_CL,FL_LOC,T_cl read as the Clausius temperature at all local horizons,Substratum.md:369;GR.md:98,one reading of a paper,c3
+ETA_LOC,FL_LOC,T_cl read as the Clausius temperature at all local horizons,Substratum.md:369;GR.md:98,one reading of a paper,c3
+EFE,SPIN2,published: linearised field equations,"W4 report, sec. 2",combined,c4
+GAP,HBAR,reading 1: hbar as output,GR.md:154;Substratum.md:369,combined,c5
+G,HBAR,reading 1: hbar as output,GR.md:154;Substratum.md:369,combined,c5
+ETA_SPH,HBAR,reading 1: hbar as output,GR.md:154;Substratum.md:369,combined,c5
+LB,T_U,reading 1 fed to the temperature,SM.md:174,combined,c6
+BW,T_U,reading 1 fed to the temperature,SM.md:174,combined,c6
+VAC,T_U,reading 1 fed to the temperature,SM.md:174,combined,c6
+HHAWK,T_U,reading 1 fed to the temperature,SM.md:174,combined,c6
+HBAR,T_U,reading 1 fed to the temperature,SM.md:174,combined,c6
+ETA_LOC,G,reading 2: G as output (Jacobson),GR.md:160,combined,c7
+HBAR,G,reading 2: G as output (Jacobson),GR.md:160,combined,c7
+EFE,METRIC,dynamical metric,SM.md:172,combined,c8
+EFE,CS,proved T6,PROOFS T6,combined,c9
+EXCH,CS,proved T6,PROOFS T6,combined,c9
+ETA_SPH,ETA_LOC,isotropy needed,GR.md:104;GR.md:160,combined,c10
+ISO,ETA_LOC,isotropy needed,GR.md:104;GR.md:160,combined,c10

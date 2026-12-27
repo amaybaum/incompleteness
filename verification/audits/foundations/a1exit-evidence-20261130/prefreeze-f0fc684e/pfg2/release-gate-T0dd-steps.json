@@ -1,0 +1,284 @@
+{
+ "tree_dir": "<workspace>/pfg-2b/t0dd",
+ "head": "fdff4cdb55ca799c3f143a96ff6e587424d1843c",
+ "gate_exit": 1,
+ "steps": [
+  {
+   "step": "toolchain",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/toolchain_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "33911111692d48238d58aa57d99eb355af86621610c976b11aa5e23a7daa2106",
+   "output_file": "<workspace>/pfg-2b/b1-gate/toolchain.out"
+  },
+  {
+   "step": "staleness",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/staleness_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "0ca135dadaee7ceb875017d0941ca9b73a16155bbf265763df8161fe904c2dfc",
+   "output_file": "<workspace>/pfg-2b/b1-gate/staleness.out"
+  },
+  {
+   "step": "baseline-label",
+   "argv": [
+    "/usr/local/bin/python3",
+    "<workspace>/pfg-2b/t0dd/tools/baseline_label_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "9dbb246b548f236f6b823d50f88ee8a16056f9d03f97d3d92ed7270833cd275c",
+   "output_file": "<workspace>/pfg-2b/b1-gate/baseline-label.out"
+  },
+  {
+   "step": "voice",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/voice_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "cb956a487dd3715ac251a54381c66cf3a53bca6987020f1ad493ea9657d567d4",
+   "output_file": "<workspace>/pfg-2b/b1-gate/voice.out"
+  },
+  {
+   "step": "voice-scope",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/voice_scope_test.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "11f7ff9a3eaae2e2e2a63d595fe5126c305286ebc8e045706290b6d0117e6b65",
+   "output_file": "<workspace>/pfg-2b/b1-gate/voice-scope.out"
+  },
+  {
+   "step": "ci-gate-presence",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/ci_gate_presence_test.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "878e3675b55574a4ca91a41a8022e70e7e7a6a314000454c068b816bc57f8343",
+   "output_file": "<workspace>/pfg-2b/b1-gate/ci-gate-presence.out"
+  },
+  {
+   "step": "artifact-placement",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/artifact_placement_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "a5ce1a8e84d98d606947f7d1dcf909943fb916973af864d0e6238d42a6180c35",
+   "output_file": "<workspace>/pfg-2b/b1-gate/artifact-placement.out"
+  },
+  {
+   "step": "manifest-drift",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/build_migration_manifest.py",
+    "--check"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "1182980ed7cbb9d2b5dd81990d19907a7a6b45138b9b0666e8f496e34eacb892",
+   "output_file": "<workspace>/pfg-2b/b1-gate/manifest-drift.out"
+  },
+  {
+   "step": "claims",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/claims_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "e6d8e49d990071cb027bcec9545bcdc64315cf3e54e015f22fa6bc7299d7eef5",
+   "output_file": "<workspace>/pfg-2b/b1-gate/claims.out"
+  },
+  {
+   "step": "claims-controls",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/claims_check_r4_test.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "b9dc0c9e05286eebc5961041fff76acec65b56c1c1ab6de46f6f23b2a2dd9f6c",
+   "output_file": "<workspace>/pfg-2b/b1-gate/claims-controls.out"
+  },
+  {
+   "step": "claims-r4-report",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/claims_check_r4_test.py",
+    "report",
+    "--json",
+    "<workspace>/pfg-2b/b1-gate/claims-r4-report.json"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "e3841c9a809553f3e866480b4d15002df58212419e2f930d3fc709b635a082dc",
+   "output_file": "<workspace>/pfg-2b/b1-gate/claims-r4-report.out"
+  },
+  {
+   "step": "duplicate",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/duplicate_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "011f2a8e4a5eed965e4a90a28ced932780afe9b0c9ad31a07b1ac08414367be1",
+   "output_file": "<workspace>/pfg-2b/b1-gate/duplicate.out"
+  },
+  {
+   "step": "mirror",
+   "argv": [
+    "/usr/local/bin/python3",
+    "papers/oi_lattice_code/mirror_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "65058c3272efa7aab8e861bad199069f063174bfc81a38992667ba5ba5b5c9dc",
+   "output_file": "<workspace>/pfg-2b/b1-gate/mirror.out"
+  },
+  {
+   "step": "citation",
+   "argv": [
+    "/usr/local/bin/python3",
+    "papers/oi_lattice_code/citation_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "ed8cc8f674af09a2827319cad7b9ed02b0cacbb37cc1c56fd1f6d199aaaec37a",
+   "output_file": "<workspace>/pfg-2b/b1-gate/citation.out"
+  },
+  {
+   "step": "architecture",
+   "argv": [
+    "/usr/local/bin/python3",
+    "papers/oi_lattice_code/architecture_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "e3f0042a31a248df428af581f3ec6a6c1594303fe06f4aa121ecf80336504db2",
+   "output_file": "<workspace>/pfg-2b/b1-gate/architecture.out"
+  },
+  {
+   "step": "dependency-label",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/dependency_label_check.py",
+    "--strict"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "08e7b4aa16582fda01a655cae0639b9501d21f8074dadb26ea780e563c9435e8",
+   "output_file": "<workspace>/pfg-2b/b1-gate/dependency-label.out"
+  },
+  {
+   "step": "coverage",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/coverage_check.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "64059dd19e1755ffe3471e7f03d9b0544c2b3848f76ffa5368739b6e30bb7a33",
+   "output_file": "<workspace>/pfg-2b/b1-gate/coverage.out"
+  },
+  {
+   "step": "lean-axioms",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/lean_axiom_check.py",
+    "--require-lake"
+   ],
+   "exit": 1,
+   "result": "fail",
+   "output_sha256": "2018cb7f74da16e89b8d591e9378d1babec3cc874d44950c5d919fb7c3aa6be4",
+   "output_file": "<workspace>/pfg-2b/b1-gate/lean-axioms.out"
+  },
+  {
+   "step": "lean-manuscript",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/lean_manuscript_census.py"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "f60336c723146aa167f25d0e2218b095bf6fae8774d8397e5e0d6901d1d4aa96",
+   "output_file": "<workspace>/pfg-2b/b1-gate/lean-manuscript.out"
+  },
+  {
+   "step": "legacy-records",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/legacy_records_check.py",
+    "fdff4cdb55ca799c3f143a96ff6e587424d1843c"
+   ],
+   "exit": 1,
+   "result": "fail",
+   "output_sha256": "e94f9b40c4080595ab30657ebbf8b359ef42e057241302262dacaec2f3d7290d",
+   "output_file": "<workspace>/pfg-2b/b1-gate/legacy-records.out"
+  },
+  {
+   "step": "v3-self-test",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/v3_verifier.py",
+    "--self-test"
+   ],
+   "exit": 0,
+   "result": "pass",
+   "output_sha256": "bd0d43c6377acabce56e0b1c9b700a9e9e1e8057db63b6beb7e5cab68d5cbb85",
+   "output_file": "<workspace>/pfg-2b/b1-gate/v3-self-test.out"
+  },
+  {
+   "step": "v3-corpus",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/v3_verifier.py",
+    "--corpus"
+   ],
+   "exit": 1,
+   "result": "fail",
+   "output_sha256": "c474d848545d10acf2b24cf5bcc9ed3865fa6d4910f5031a6f5d6128c3f11e40",
+   "output_file": "<workspace>/pfg-2b/b1-gate/v3-corpus.out"
+  },
+  {
+   "step": "v3-receipts",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/v3_verifier.py",
+    "--receipts",
+    "fdff4cdb55ca799c3f143a96ff6e587424d1843c"
+   ],
+   "exit": 1,
+   "result": "fail",
+   "output_sha256": "906152840cffed47b1c780886657b544d340423ec61ae038a64778494ed6acc4",
+   "output_file": "<workspace>/pfg-2b/b1-gate/v3-receipts.out"
+  },
+  {
+   "step": "citation-roles",
+   "argv": [
+    "/usr/local/bin/python3",
+    "tools/citation_roles_check.py",
+    "fdff4cdb55ca799c3f143a96ff6e587424d1843c"
+   ],
+   "exit": 1,
+   "result": "fail",
+   "output_sha256": "e640a1e3f58021dcfef397ab922b70ec1dd63727dd935814b725824aa4101ead",
+   "output_file": "<workspace>/pfg-2b/b1-gate/citation-roles.out"
+  }
+ ],
+ "gate_stdout_sha256": "660301e61c531d44a5ad77f581bae85f2649dd3b3e51c3247e07c65a85436414"
+}

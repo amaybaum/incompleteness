@@ -1,0 +1,47 @@
+verification/programmes/oi-qm/reversibility/rev-iii-1741-20261207/lean/RevIII.lean:70:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+verification/programmes/oi-qm/reversibility/rev-iii-1741-20261207/lean/RevIII.lean:89:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+verification/programmes/oi-qm/reversibility/rev-iii-1741-20261207/lean/RevIII.lean:93:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+SubstratumInterfaceAudit.Substratum.a2_every_substratum : ∀ (𝒮 : SubstratumInterfaceAudit.Substratum), 𝒮.A2
+@SecondOrderDrive.ruleDynamics : {ι : Type} →
+  [inst : DecidableEq ι] →
+    {V : Type} → [AddCommGroup V] → SecondOrderLayer.Rule ι V → QuasilocalAlgebra.ReversibleDynamics ι (V × V)
+'OIBridge.RevIII.invF_iff_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k1_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.evImg_bijOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.evImg_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k1_unif_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k1_entropy_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k1_entropy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k1_eventual_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k1_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.ds_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.unif_iff_E1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k3_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k3_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k3_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k0_nat1_w2s_not_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k0_fwd_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k0_fwd_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k0_lemma3_literal_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k0_ds_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k0_cp_indivisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OIBridge.RevIII.k0_cp_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]

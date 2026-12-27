@@ -1,0 +1,1350 @@
+[
+ {
+  "site": "papers/GR.md:12",
+  "sentences": [
+   "Under H-count, H-slope on identified transitions, the horizon and frame conditions of §§2 and 8.5, local boost structure and symmetric detailed-balance rates, the thermal calibration gives $\\hbar=c^3\\epsilon^2/(4G\\sigma)$ and $\\epsilon=2\\sqrt{\\sigma}\\,l_p$, with $\\sigma$ the entropy per counted boundary mode."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:24",
+  "sentences": [
+   "Under H-count, H-slope, the horizon and frame conditions, local boost structure and the symmetric detailed-balance ratio, it gives $\\hbar=c^3\\epsilon^2/(4G\\sigma)$."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:28",
+  "sentences": [
+   "The results built on these carry named conditions: $\\hbar = c^3\\epsilon^2/(4G\\sigma)$, $\\epsilon = 2\\sqrt{\\sigma}\\,l_p$ and the $1/4$ coefficient are conditional on H-slope together with H-count, the horizon and frame conditions (§§2, 5), local boost structure at the horizon and the symmetric detailed-balance rate ratio (§8.5), and the quoted value $\\epsilon = 2\\,l_p$ additionally on the assumption $\\sigma = 1$ of one nat per boundary mode (§3.1), of which the $1/4$ coefficient is independent; the descriptive-level distinction behind the cosmological-constant dissolution is established while the dynamical dissolution is conditional on the G3 coupling theorem (§6.2); and the Type II running-vacuum functional form is not presently derived, its local expansion being shared by every smooth model (§7.1)."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Status sentence for ħ, ε and 1/4: \"conditional on H-slope together with H-count, …\".",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:52",
+  "sentences": [
+   "**Not presently discharged.** The action-scale calibration is carried by H-slope together with the horizon and frame conditions and H-count, without a readback premise."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Calibration \"carried by H-slope together with the horizon and frame conditions and H-count\".",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:66",
+  "sentences": [
+   "H-slope retains the infrared part of this condition for the calibration."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Describes H-slope itself (the infrared part of the detailed-balance condition); no status of ħ or 1/4.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:74",
+  "sentences": [
+   "**H-slope: the minimal condition the calibration needs, and its status.** Only the infrared slope is load-bearing.",
+   "Writing the classical shell rate ratio $R_E$ and the observer frequency response $R_\\omega$ for the same operational transition with $\\Delta E=E(\\omega)$, $E(0)=0$, and $-\\partial_{\\Delta E}\\ln R_E|_0=\\beta_E$, the single requirement is $-\\partial_\\omega\\ln R_\\omega|_0=\\tau_K$ (**H-slope**), whence, with $\\beta_E$ at its H-count value, $E'(0)=\\tau_K/\\beta_E=c^3\\epsilon^2/(4G\\sigma)=\\hbar$."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Defines H-slope; the derivation sentence uses \"β_E at its H-count value\".",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:76",
+  "sentences": [
+   "So finite realization, reversibility and finite intervention statistics do not give H-balance, and by the $\\alpha$-vacuum slope above the failure already occurs at H-slope.",
+   "Note also that a bare visible-space transition law read off a closed unitary would be bistochastic — for two levels the forward and reverse moduli coincide, giving ratio $1$, the infinite-temperature value — which is one more reason that form is unavailable in general (Main §3.1); so H-slope requires the ancilla-carrying $Q_{\\rm fb}$ form together with a detector gap, an interaction and an identification of excitation and de-excitation channels.",
+   "**H-slope is therefore not an independent bridge to gravity; it is a horizon-specific selection test on that open lift.** Complete passivity is the natural candidate selector — it forces every transition to carry one common temperature and singles out Gibbs/KMS states — but it quantifies over composites, so invoking it relocates H-slope into the same open layer rather than discharging it."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "About the status of H-slope itself (selection test on the open lift), not of ħ or 1/4.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:86",
+  "sentences": [
+   "**H-slope is the one load-bearing state condition: H-spectrum $\\Rightarrow$ H-balance $\\Rightarrow$ H-slope, and only the last is needed for the calibration.**"
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Describes H-slope as the one load-bearing *state* condition; the same paragraph states β_E \"under H-count\". No status of ħ or 1/4 on H-slope alone.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:88",
+  "sentences": [
+   "**Status of $\\hbar$ and the $1/4$.** The exact de Sitter calibration requires H-count, including A1 and the conserved energy shell (§2.3), H-slope on identified transitions, H-frame, the relevant H-Hawking horizon and frame conditions (§8.5), local boost structure and the symmetric detailed-balance rate ratio.",
+   "The calibration uses H-slope itself."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "\"Status of ħ and the 1/4\" paragraph requires H-count. D042 rewrites \"including A1\" to \"including finiteness of the total system\"; H-count kept at X.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [
+   "D042"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "**Status of $\\hbar$ and the $1/4$.** The exact de Sitter calibration requires H-count, including finiteness of the total system and the conserved energy shell (§2.3), H-slope on identified transitions, H-frame, the relevant H-Hawking horizon and frame conditions (§8.5), local boost structure and the symmetric detailed-balance rate ratio. The freely falling adiabatic/de Sitter vacuum class (H-state with H-spectrum) suffices for the thermal slope in this setting. The calibration uses H-slope itself. The finite representation admits different fixed hidden priors for the same update and partition. Selection of the physical slope remains an additional condition."
+ },
+ {
+  "site": "papers/GR.md:144",
+  "sentences": [
+   "Under H-BD, Step 2's boundary-only dependence shows that the visible transition data from which the emergent QFT is reconstructed are fixed, up to $\\mathcal{O}(t/\\tau_{BD})$, by these same $V \\times B$ dynamics; the matching does not use it, the identification of the two descriptions' transitions being part of H-slope (§2.3).",
+   "H-slope fixes the frequency slope for the same operational transitions as those counted under H-count."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Describes the transition identification as part of H-slope; next sentence pairs it with H-count.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:154",
+  "sentences": [
+   "H-slope supplies $\\tau_K$ for the identified transitions."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Mechanism (H-slope supplies τ_K); preceding sentence: \"H-count gives … β_E\". No status statement.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:225",
+  "sentences": [
+   "The action-scale calibration uses the fixed-basis representation with H-count and H-slope on the identified operational transitions."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:318",
+  "sentences": [
+   "The Bekenstein-Hawking $1/4$ is therefore not an arbitrary constant but the consistency condition between gravitational and quantum thermal physics, conditional on H-slope (§3.2), H-count (§2.3), H-frame (§2.3), the H-Hawking conditions of §8.5, local boost structure at the horizon and the symmetric detailed-balance rate ratio (§8.5)."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Also cites the H-Hawking conditions of §8.5.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:320",
+  "sentences": [
+   "The coefficient, fixed here as the exact ratio $2\\pi/8\\pi$ between Euclidean KMS periodicity (thermal physics) and Jacobson's Einstein-equation prefactor (gravitational coupling), is the ratio of the two normalizations that the calibration matches, conditional on H-slope, H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio (§8.5), with no direct empirical test at present; the area comparison uses the Kerr inference of [5]."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:470",
+  "sentences": [
+   "**Inherited conditions.** The chain below rests on the de Sitter temperature of §3.2, which is conditional: $T_{\\rm dS}$ requires H-count (the hidden sector's energy-dependent entropy is its boundary count), H-slope (the infrared detailed-balance slope), H-frame (the preferred foliation is the comoving one), the H-Hawking conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio (§8.5), and the action-scale calibration is stated on an exact de Sitter horizon."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:615",
+  "sentences": [
+   "Matching the thermal slopes gives the action scale $\\hbar$, the discreteness scale $\\epsilon=2\\sqrt{\\sigma}\\,l_p$ and the $1/4$ coefficient under H-count, H-slope, the horizon and frame conditions, local boost structure and symmetric detailed-balance rates."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:627",
+  "sentences": [
+   "*(b) Conditional universality.* If, in addition, H-count holds for the hidden sector of $\\mathcal{S}$, H-slope, H-frame and the H-Hawking conditions hold at its horizon, the emergent description has local boost structure there (the boost-channel Lorentz-sector item of [Main §3.5], carried by the KMS step below) and the symmetric detailed-balance rate ratio holds (obtained on the OI branch from microreversibility under the time-reversal-even coarse-state condition of §2.3; an additional condition for general non-bijective dynamics), then with the same numerical content as for OI's substratum:"
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "GR §8.5(b) itself; opens \"If, in addition, H-count holds\".",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:641",
+  "sentences": [
+   "- The *$\\hbar$ derivation* (§3) uses the classical shell slope under H-count and the emergent frequency slope on the same operational transitions under H-slope."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Mechanism; sentence names H-count and H-slope.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:673",
+  "sentences": [
+   "The calibration $\\hbar = c^3 \\epsilon^2/(4G\\sigma)$, $\\epsilon = 2\\sqrt{\\sigma}\\,l_p$ and the area law with its $1/4$ coefficient use in addition, on the classical side, the symmetric detailed-balance rate ratio used above — obtained on the OI branch from microreversibility under the stated time-reversal-even coarse-state condition; for general non-bijective dynamics that ratio is an additional condition, supplied neither by S1–S4 nor by H-slope, H-frame and H-Hawking, and the calibration holds for such a substratum only where it is established, with the partial-trace machinery and thermal self-consistency."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "About the symmetric detailed-balance ratio not being supplied by H-slope, H-frame, H-Hawking; not a status of ħ/1/4 on H-slope alone. D243 edits an earlier sentence of the line; the H-slope clause is unchanged.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [
+   "D243"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "These conditions are weaker than OI's full structural conditions (finiteness and A2–A6) except at S3: finiteness makes the number of configurations finite but supplies neither the discreteness scale $\\epsilon$ of the boundary count nor its relation to the substratum's lattice structure, which S3 requires; A6 (background independence) is required for the SM gauge-group derivation but not for the partition-geometry results; A2-A5 (determinism, bounded coupling, center independence, linearity) are required for OI's specific universality-class representative but not for the universality-class-level claims. A substratum satisfying S1-S4 but violating some of A2-A5 (e.g., a substratum with stochastic dynamics, or with nonlinear evolution) would still produce (U1)–(U3). The calibration $\\hbar = c^3 \\epsilon^2/(4G\\sigma)$, $\\epsilon = 2\\sqrt{\\sigma}\\,l_p$ and the area law with its $1/4$ coefficient use in addition, on the classical side, the symmetric detailed-balance rate ratio used above — obtained on the OI branch from microreversibility under the stated time-reversal-even coarse-state condition; for general non-bijective dynamics that ratio is an additional condition, supplied neither by S1–S4 nor by H-slope, H-frame and H-Hawking, and the calibration holds for such a substratum only where it is established, with the partial-trace machinery and thermal self-consistency."
+ },
+ {
+  "site": "papers/GR.md:677",
+  "sentences": [
+   "*Theorem (universality of the partition-geometry results).* For any substratum $\\mathcal{S}$ satisfying S1–S4, (U1)–(U3) follow with the same content as derived in this paper for OI's specific substratum; if in addition H-count holds for its hidden sector, H-slope, H-frame and the H-Hawking conditions hold at its horizon and the emergent description has local boost structure there, together with the symmetric detailed-balance rate ratio used above — obtained on the OI branch under the stated time-reversal-even coarse-state condition, and an additional condition for general non-bijective dynamics — so do (C1$'$)–(C3$'$) with the same numerical content."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/GR.md:705",
+  "sentences": [
+   "Its physical memory-bearing application has the conditions of §2.2. On identified transitions, matching the H-count and H-slope thermal slopes under the horizon, frame and detailed-balance conditions gives $\\hbar=c^3\\epsilon^2/(4G\\sigma)$ and $\\epsilon=2\\sqrt{\\sigma}\\,l_p$."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Methodology.md:339",
+  "sentences": [
+   "The matter results retain H-spin' and H-χ', and the action-scale relation uses H-slope, H-count and the horizon conditions of [GR §8.5(b)].",
+   "The reconstruction yields, as forced outputs rather than fitted parameters, a finite set with a bijection of bounded coupling degree and statistical isotropy; spatial dimension three; the block multiplicities $(3,2,1)$; the Standard Model gauge group $\\mathrm{SU}(3)\\times\\mathrm{SU}(2)\\times\\mathrm{U}(1)$ (conditional on H-link, [SM §4.5]); three generations (physical reading conditional on H-spin', [SM §4.7]; chirality on H-χ', [SM §4.8]); one Higgs doublet (taken as input and accommodated in the E projection of the singlet taste, [SM §4.7, Theorem 11]); anomaly-free hypercharges (given the chiral structure and family pattern, [SM §4.9, Theorem 15]); and the relation $\\hbar = c^3\\epsilon^2/(4G\\sigma)$, conditional on H-slope ([GR §3.2]), tying Planck's constant to the discretization scale, the gravitational constant and the entropy $\\sigma$ per boundary mode."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "BORDERLINE. Second hit \"the relation ħ = …, conditional on H-slope ([GR §3.2])\" by itself omits H-count, but it is an item of the reconstruction-outputs list governed by the same paragraph's premise statement, which opens \"For a finite substratum …\" and states \"the action-scale relation uses H-slope, H-count and the horizon conditions of [GR §8.5(b)]\" (same line). The governing statement carries H-count and §8.5(b), and the paragraph shows the finiteness scope, so the finding-2 harm (no finiteness dependence visible) does not arise. The parenthetical is less complete than its governing statement; noted, not counted.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Methodology.md:507",
+  "sentences": [
+   "Examples with their own supplied calculations are the conditional Cabibbo magnitude $\\lambda=1/(\\pi\\sqrt{2})$ and Koide ratio $2/3$ ([SM §7.6]), the entropy coefficient $1/4$ under H-slope and the horizon calibration ([GR §8.5]), and the MOND scale $a_0=cH/6$ with its imported dimensional factor ([GR §7.3])."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "BORDERLINE. \"the entropy coefficient 1/4 under H-slope and the horizon calibration ([GR §8.5])\": not H-slope alone; the further condition \"the horizon calibration\" is referenced to GR §8.5, whose part (b) (GR:627) states the calibration under H-count. Reference resolves to H-count; not counted.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/SM.md:166",
+  "sentences": [
+   "**The $\\eta = 1/4$ coefficient.** The Bekenstein-Hawking formula $S = A/(4l_P^2)$ follows from $\\varepsilon = 2\\sqrt{\\sigma}\\,l_P$ (the gap equation [GR, §3], conditional on H-slope and the further conditions of [GR §8.5(b)]): an entropy $\\sigma$ per cell of area $\\varepsilon^2 = 4\\sigma l_P^2$, giving $S = \\sigma A/\\varepsilon^2 = A/(4l_P^2)$ for every $\\sigma$."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/SM.md:1394",
+  "sentences": [
+   "The horizon calibration $\\hbar = c^3\\epsilon^2/(4G\\sigma)$ and the Bekenstein-Hawking coefficient it matches hold for the same class as consistency relations conditional on H-slope ([GR §3.2, §4–§5])."
+  ],
+  "classification": "ALREADY-CORRECTED-BY-D403",
+  "reason": "At H the sentence reads \"… consistency relations conditional on H-slope ([GR §3.2, §4–§5])\": the defect. O-13 record D403 (r5 bytes, old 13d29b79…, new 9b4e94b1…) rewrites it to \"conditional on H-count, which includes finiteness of the total system and a conserved energy shell, and on H-slope on identified transitions, H-frame, …([GR §2.3, §3.2, §4–§5, §8.5])\". Resolved at X.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [
+   "D402",
+   "D403",
+   "D410",
+   "D411",
+   "D412"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "**Structural predictions** are properties of the equivalence class [(S, φ)]/$\\mathcal{G}_{\\text{sub}}$ — they rest on the local spatial/gauge construction of §2.3 and on cubic-group representation theory, each entry under the further conditions of the theorems cited for it; it is not established whether the entries require finiteness of the substratum; this turns in particular on the measure conditions of Lemma 1c or Proposition 4b, the continuum conditions of the $d = 3$ selection (§3.2) and, for $1/\\alpha_0$, which is computed from the lattice momentum integral of §6.1 over the whole Brillouin zone, on that integral's counterpart for a finite substratum and on the normalization of the vertex coupling. These include, conditionally on H-link with its single-copy clause and H-cust (§4.5–§4.6): SU(3) × SU(2) × U(1) with multiplicities (3, 2, 1), whose reduction from the stabilizer U(3) × U(2) × U(1) of Theorem 5 carries the amplitude-scale-gauge and background-independence premises of §4.6, a specified charged matter action and the further physical input of Proposition 14a (§4.9), three generations (spin-1/2 sectors under H-spin', Theorems 9–10; chirality conditional on H-χ', §4.8; light-spectrum selection, Theorem 10) with identical gauge quantum numbers, one Higgs doublet (1, 2, +1/2), taken as input and accommodated in the E projection of the singlet taste (Theorem 11), unique hypercharges from anomaly cancellation, given the observed family pattern in the five representations per family, family-universal charges and chirality under H-χ' (Theorem 15; apart from the exceptional branch $Y_Q=0$), and the universal induced coupling $1/\\alpha_0 = 23.25$ (§6.1). These are theorems on the branch stated in §1 (Tier 2), with the conditions marked at each entry. The horizon calibration $\\hbar = c^3\\epsilon^2/(4G\\sigma)$ and the Bekenstein-Hawking coefficient it matches hold for the same class as consistency relations conditional on H-count, which includes finiteness of the total system and a conserved energy shell, and on H-slope on identified transitions, H-frame, the H-Hawking horizon and frame conditions, local boost structure and the symmetric detailed-balance rate ratio, with selection of the physical slope an additional condition ([GR §2.3, §3.2, §4–§5, §8.5]). They do not depend on which specific φ describes our universe."
+ },
+ {
+  "site": "papers/Structure.md:180",
+  "sentences": [
+   "- *Bekenstein-Hawking $A/4$* — holds for every substratum satisfying S1–S4 of [GR §8.5], conditional on H-slope, the further conditions of [GR §8.5(b)] and the symmetric detailed-balance rate ratio; it does not distinguish OI from other members of that class."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:184",
+  "sentences": [
+   "The JUNO match to $\\sin^2\\theta_{12} = 1/3 - 1/(4\\pi^2)$ is a Level G3 × Level D result (retrodictive); the boundary count's agreement with the $A/4$ coefficient is a consistency relation of the horizon calibration that holds for every substratum satisfying S1–S4 of [GR §8.5], conditional on H-slope and the further conditions of [GR §8.5(b)], with the coefficient itself fixed by the Hawking temperature and the first law [GR §5], and has no direct empirical test (GW250114 constrains the classical area theorem, not the coefficient)."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:341",
+  "sentences": [
+   "OI's GR §5 recovers the Bekenstein-Hawking $A/4$ entropy, conditional on H-slope and the further conditions of [GR §8.5(b)], through a thermal-self-consistency calibration that is structurally distinct from string theory's microscopic D-brane count [StromingerVafa1996], the coefficient being the ratio of the KMS and first-law normalizations that the calibration matches; the D-brane count yields the same coefficient."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:439",
+  "sentences": [
+   "§6.8 identified five partial recoveries, ordered roughly from most to least consequential. *Emergent string-theoretic features from OI's substratum* (recovery (ii)) is the most consequential if it holds: OI's GR §5 already produces the Bekenstein-Hawking $A/4$ entropy through thermal self-consistency, conditional on H-slope and the further conditions of [GR §8.5(b)] [StromingerVafa1996 has the microscopic derivation]; whether OI similarly produces holographic-duality structure analogous to AdS/CFT, graviton modes from long-distance dynamics, and T/S-dualities at appropriate emergent scales is an open technical question."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:451",
+  "sentences": [
+   "OI's [GR §5] recovers the $A/4$ coefficient from thermal self-consistency at the cosmological-horizon scale, as the ratio of the KMS and first-law normalizations that the calibration matches, with the entropy density emerging as a partial-trace invariant of the embedded-observer marginal. The derivation does not appeal to specific string-theoretic content; it invokes only the framework's structural features (the trace-out, the cosmological-horizon information capacity) and thermal matching at the horizon, in the form of the infrared detailed-balance condition H-slope, with the further conditions of [GR §8.5(b)]; H-slope is a selection condition ([GR §2.3]) that the trace-out does not supply."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:453",
+  "sentences": [
+   "The observation tests classical area increase, and the $1/4$ coefficient itself (in OI as the ratio matched by the horizon calibration, conditional on H-slope and the further conditions of [GR §8.5(b)], in string theory by microscopic state counting [StromingerVafa1996]) has no direct empirical test."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:463",
+  "sentences": [
+   "The assessment: OI naturally produces horizon holography (the $A/4$ entropy law, conditional on H-slope and the further conditions of [GR §8.5(b)], and the holographic bound) but does not naturally produce full AdS/CFT-style correspondence as an emergent feature."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:497",
+  "sentences": [
+   "| Horizon holography ($A/4$ law, holographic bound) | Yes | Structural consequence of partial-trace observation; $A/4$ conditional on H-slope and the further conditions of [GR §8.5(b)] |"
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:504",
+  "sentences": [
+   "The pattern: OI produces the horizon holography and the holographic bound of string-theoretic frameworks (the $A/4$ coefficient conditional on H-slope and the further conditions of [GR §8.5(b)]), would share their IR graviton content if an emergent spin-two sector is obtained (the open Level-G3 target), and does not produce the *specifically string-theoretic UV content* (string worldsheet, Regge tower, T-duality, AdS/CFT bulk-boundary dictionary)."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:882",
+  "sentences": [
+   "| Bekenstein-Hawking $1/4$ coefficient | Conditional on H-slope and the further conditions of [GR §8.5(b)]; no direct empirical test (GW250114 constrains the area theorem) | [GR §2, §8.5, GW250114] |"
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Structure.md:1030",
+  "sentences": [
+   "Quantum-gravity content lives at varying levels: holographic entropy laws ($S = A/4$, conditional on H-slope and the further conditions of [GR §8.5(b)]) are at the partial-trace-features level (per §11) since the same coefficient is reached by different substrata through different mechanisms; specific Planck-scale corrections to dispersion relations or graviton propagators are substratum-level (different programs predict different corrections)."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627). D094 edits another sentence of the line; this clause unchanged.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [
+   "D094"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "Q5 asks whether the universality-class framework is too coarse to capture features relevant for fundamental physics — particularly quantum gravity, which might depend on substratum-level features that universality classes wash out. The Q1–Q4 developments give a partial answer: the framework operates at multiple levels of abstraction, with the partial-trace-features class as the most universal, the SM-reproducing class as intermediate, the finite OI class (A2–A6) narrower, and substratum-level features narrowest. Quantum-gravity content lives at varying levels: holographic entropy laws ($S = A/4$, conditional on H-slope and the further conditions of [GR §8.5(b)]) are at the partial-trace-features level (per §11) since the same coefficient is reached by different substrata through different mechanisms; specific Planck-scale corrections to dispersion relations or graviton propagators are substratum-level (different programs predict different corrections). The framework's claim is therefore not that universality-class abstraction is the *only* relevant level, but that different physical predictions live at different levels, with the abstraction level matching the prediction's structural status. The concern remains: if QG predictions of phenomenological interest (specific signatures of substratum discreteness in cosmic-ray observations, specific corrections to graviton dispersion, specific non-perturbative effects at Planck scale) are intrinsically substratum-level, then universality-class framing offers limited purchase on them — these are framework-specific predictions, not class-level ones. Whether this is a limit or a feature depends on whether the prediction class one cares about is universal or class-specific; the framework itself does not adjudicate. The methodological answer is that universality-class abstraction is the appropriate level *for those predictions that live at it*, with framework-specific predictions retaining their status as predictions of the specific representative — in OI's case, of OI's universality-class representative within the broader meta-class."
+ },
+ {
+  "site": "papers/Substratum.md:22",
+  "sentences": [
+   "The projection from the same underlying object to general relativity is the thermodynamic limit at the partition boundary, formalized in [GR] as the cosmological-horizon application: applied to the cosmological horizon as a causal partition, the framework relates the action scale to the discreteness scale through the calibration $\\hbar = c^3 \\epsilon^2 / (4G\\sigma)$, which fixes only $\\epsilon/\\sqrt{\\sigma} = 2\\,l_p$ for an entropy $\\sigma$ per boundary mode, and recovers the Bekenstein-Hawking entropy with the $1/4$ coefficient as a consistency relation of that calibration, both conditional on H-slope [GR §3.2], and proposes a dissolution of the cosmological constant problem conditional on the covariant coupling step [GR §6.2]."
+  ],
+  "classification": "ALREADY-CORRECTED-BY-D420",
+  "reason": "At H: \"both conditional on H-slope [GR §3.2]\" for ħ and 1/4: the defect (delta finding 2). D420 appends \"and the further conditions of [GR §8.5(b)]\"; X text matches the resolved form. Paper; no mirror.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [
+   "D420"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "This paper proposes that distinct projections of a common underlying object could account for the quantum and gravitational regimes. The four-paper synthesis — [Main], [SM], [GR], and the present paper — specifies the proposed object and the projection constructions. The underlying object is a deterministic bijection $(S, \\varphi)$ on a configuration space partitioned into a visible sector accessible to an embedded observer and a hidden sector beyond the observer's causal reach. The projection from the underlying object to the observer's reduced description is the trace-out over the hidden sector. [Main] proves the exact finite observable-law equivalence $S\\iff D\\iff Q_{\\mathrm{fb}}$: finite stochastic laws, finite reversible realizations, and fixed-basis unitary/Born representations coincide. The representation itself is universal; the memory-bearing OI sector is singled out instead by history readback, which forces hidden predictive memory. For spatial systems the same construction supplies graph causal cones for finite-range couplings. What remains conditional on the quantum side is the strongest operational reading — one common standard quantum instrument/composite theory for the whole coherent intervention family. Bell is separate: the response-complete deterministic layer keeps measurement independence and reproduces quantum Bell violation only on the ontically parameter-dependent branch of [Main §3.3], with operational no-signaling. The projection from the same underlying object to general relativity is the thermodynamic limit at the partition boundary, formalized in [GR] as the cosmological-horizon application: applied to the cosmological horizon as a causal partition, the framework relates the action scale to the discreteness scale through the calibration $\\hbar = c^3 \\epsilon^2 / (4G\\sigma)$, which fixes only $\\epsilon/\\sqrt{\\sigma} = 2\\,l_p$ for an entropy $\\sigma$ per boundary mode, and recovers the Bekenstein-Hawking entropy with the $1/4$ coefficient as a consistency relation of that calibration, both conditional on H-slope [GR §3.2] and the further conditions of [GR §8.5(b)], and proposes a dissolution of the cosmological constant problem conditional on the covariant coupling step [GR §6.2]. The Standard Model comparison uses a bijection on a cubic lattice with the observer wave equation. In the stated Bravais comparison the observed $\\mathrm{SU}(3)$ isolates the cubic crystal system. The physical $(3,2,1)$ branch uses the normalized observer operator, single-copy H-link, H-cust and the specified charged action. The three staggered sectors have a physical reading conditional on H-spin', H-χ' and light-spectrum selection, and the singlet taste accommodates the supplied Higgs [SM §§4.5–4.9]. Strong CP is open (H-top, H-det). The framework's hierarchical structural realism and its relationship to other unification programs are developed in the fifth core paper [Structure]."
+ },
+ {
+  "site": "papers/Substratum.md:181",
+  "sentences": [
+   "The derivation uses: thermal matching at the boundary layer, in the form of the infrared detailed-balance condition H-slope, with the further conditions of [GR §8.5(b)]; H-slope is a selection condition ([GR §2.3]) that does not follow from $\\varphi$ being a bijection ([GR §3.2]) and is an assumption beyond Stages 1–2."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Substratum.md:185",
+  "sentences": [
+   "**Status:** Conditional on H-slope and the further conditions of [GR §8.5(b)]."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "\"Status: Conditional on H-slope and the further conditions of [GR §8.5(b)].\"",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Substratum.md:191",
+  "sentences": [
+   "Under H-slope and H-count, Stage 3 fixes the same gap-equation relation $\\hbar=c^3\\epsilon^2/(4G\\sigma)$; an alphabet change can change the bound $\\sigma \\leq \\ln q$, and the equality of $\\hbar$ across it is part of that hypothesis."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "\"Under H-slope and H-count, Stage 3 fixes …\".",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Substratum.md:193",
+  "sentences": [
+   "Under H-slope, H-count and the further conditions of [GR §8.5(b)], Stage 3 fixes $\\hbar=c^3\\epsilon^2/(4G\\sigma)$."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Theorem 23 statement: \"Under H-slope, H-count and the further conditions of [GR §8.5(b)]\". D022 edits another clause of the line; this clause unchanged.",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [
+   "D022"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "**Theorem 23** (Layered local reconstruction with Bell compatibility). *Let $(S,\\varphi)$ be a finite substratum, with A4 applying in its finite periodic case under the wrapping conditions on $P$ of Stage 2 [SM §4.1], and let E1–E7, M1-T, M1-B, A2–A6, the Stage-2 nearest-neighbor and continuum premises, and the stated observer-operator conditions hold. The local geometric reconstruction selects $d=3$ with six-link block dimensions $(3,2,1)$. The physical branch has $K=6$ under single-copy H-link, the generic condensate stabilizer under H-cust, and the local Standard Model gauge algebra under A6 and the specified charged action. The matter conclusions depend on H-spin', H-χ', light-spectrum selection and the supplied Higgs representation, with the stated nonzero-$Y_Q$ hypercharge branch and CKM-CP qualification. Under H-slope, H-count and the further conditions of [GR §8.5(b)], Stage 3 fixes $\\hbar=c^3\\epsilon^2/(4G\\sigma)$. The slow-bath form of C2 additionally uses the stated mixing hypothesis. A single measurement-independent deterministic completion for the M1-B Bell composites exists conditional on H-Bell. Its uniqueness remains open.*"
+ },
+ {
+  "site": "papers/Substratum.md:195",
+  "sentences": [
+   "Stage 3, under H-slope, H-count and the other conditions of [GR §8.5(b)], fixes the relation $\\hbar=c^3\\epsilon^2/(4G\\sigma)$."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Also §8.5(b).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Substratum.md:375",
+  "sentences": [
+   "Applied to the cosmological horizon as a causal partition ([GR, §2]), this projection gives the action-scale relation $\\hbar = c^3 \\epsilon^2 / (4G\\sigma)$ from thermal self-consistency ([GR, §3]), which, with the measured $\\hbar$, fixes $\\epsilon = 2\\sqrt{\\sigma}\\, l_p$, for an entropy $\\sigma$ per boundary mode ($\\epsilon = 2 l_p$ at one nat per mode) ([GR, §4]), recovers the Bekenstein-Hawking entropy $S = A/(4 l_p^2)$, the mode count reproducing it once the calibration fixes $\\epsilon/\\sqrt{\\sigma} = 2 l_p$ and the $1/4$ being the ratio $2\\pi/8\\pi$ of the KMS and first-law normalizations ([GR, §5]) — the action scale, the discreteness scale and the coefficient conditional on H-slope and the further conditions of [GR, §8.5(b)]; GW250114 confirms the classical area theorem, the coefficient itself untested directly — and addresses the cosmological constant problem by identifying the quantum vacuum energy and the effective $\\Lambda$ as properties of logically distinct levels of description rather than commensurable quantities whose $10^{122}$ ratio requires cancellation ([GR, §6]), the descriptive distinction established and the dissolution conditional on the open coupling step ([GR, §6.2])."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "papers/Substratum.md:529",
+  "sentences": [
+   "It is conditional on the infrared detailed-balance condition H-slope on the horizon reservoir and the further conditions of [GR §8.5(b)]; the counting $S = \\sigma A/\\epsilon^2$, for an entropy $\\sigma$ per boundary mode, is unconditional and the coefficient enters through $\\epsilon^2 = 4\\sigma\\,l_p^2$, from which $\\sigma$ cancels."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": null,
+  "counterpart_kind": null,
+  "counterpart_exists": null,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:420",
+  "sentences": [
+   "Chapter 7 relates $\\hbar$ to the counting scale under H-slope, H-count and the stated horizon conditions."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch01-observation.md:87; classified with it.",
+  "counterpart": "book/ch01-observation.md:87",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:740",
+  "sentences": [
+   "The argument is that thermal self-consistency at the partition boundary — established in Chapter 7 from the boundary layer's emergent thermodynamics, conditional on H-slope and the further conditions of [GR §8.5(b)] — forces the relation"
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627). Byte-identical FULL mirror of book/ch02-substratum.md:110; classified with it.",
+  "counterpart": "book/ch02-substratum.md:110",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:820",
+  "sentences": [
+   "The emergent action scale $\\hbar = c^3 \\epsilon^2 / (4G\\sigma)$, with $\\epsilon = 2\\sqrt{\\sigma}\\,\\ell_P$, follows from thermal self-consistency at the boundary layer under the infrared detailed-balance condition H-slope."
+  ],
+  "classification": "ALREADY-CORRECTED-BY-D422",
+  "reason": "At H: ħ \"follows … under the infrared detailed-balance condition H-slope.\" — the defect (delta finding 2). D422 appends \"and the further conditions of [GR §8.5(b)]\"; X matches the resolved form and agrees with the 1/4 sentence that follows (H-count). FULL mirror of book/ch02-substratum.md:190.",
+  "counterpart": "book/ch02-substratum.md:190",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [
+   "D422"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "Applied to the cosmological horizon as a causal partition, the boundary-thermodynamic projection produces, conditionally on the open covariant rung G3 (Chapter 19 §19.2.1), general relativity with quantitative predictions. The emergent action scale $\\hbar = c^3 \\epsilon^2 / (4G\\sigma)$, with $\\epsilon = 2\\sqrt{\\sigma}\\,\\ell_P$, follows from thermal self-consistency at the boundary layer under the infrared detailed-balance condition H-slope and the further conditions of [GR §8.5(b)]. The boundary-mode count reproduces the Bekenstein-Hawking entropy $S = A/(4 \\ell_P^2)$, the $1/4$ coefficient being the ratio $2\\pi/8\\pi$ that the calibration matches and conditional on H-count and the horizon conditions of Chapter 7; the September 2025 analysis of GW250114, observed on January 14, supports the classical area theorem from inferred Kerr areas — the $1/4$ coefficient itself has no direct empirical test. The cosmological constant problem receives a conditional treatment: the quantum vacuum energy and the effective $\\Lambda$ are properties of logically distinct levels of description rather than commensurable quantities whose $10^{122}$ ratio requires cancellation; the dissolution is conditional on the covariant coupling step (Chapter 7). The boundary-entropy proposal gives the MOND scale $a_0 = cH/6 \\approx 1.1 \\times 10^{-10}$ m/s² on the de Sitter branch with the specified heat input, using the numerical factor from Verlinde's emergent-gravity analysis. Chapter 7 develops each of these."
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:981",
+  "sentences": [
+   "The boundary count's agreement with the Bekenstein-Hawking $1/4$ factor is not class-specific: it is a consistency relation of the horizon calibration (H-slope, H-count and the horizon conditions, Chapter 7) that holds at the universality-class level (Chapter 9), with the factor itself fixed by the Hawking temperature and the first law, and with no direct empirical test (GW250114 constrains the classical area theorem, not the coefficient); any framework that yields the area law under the same thermal calibration gives the same factor."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "\"(H-slope, H-count and the horizon conditions, Chapter 7)\". Byte-identical FULL mirror of book/ch03-structural-realism.md:120; classified with it.",
+  "counterpart": "book/ch03-structural-realism.md:120",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1132",
+  "sentences": [
+   "The Bekenstein-Hawking $1/4$ coefficient traces through boundary mode counting (Chapter 7), to the thermal-self-consistency gap equation — where the infrared detailed-balance condition H-slope enters as a named condition — to the substratum's bijection structure (Chapter 2), to the embedded-observer construction (Chapter 1)."
+  ],
+  "classification": "DEFECT",
+  "reason": "BORDERLINE, counted. The paragraph states each prediction's audit trail (\"Every prediction … can be traced back … to either the foundational premise or to one of the explicitly-acknowledged structural assumptions\"; \"The chain of derivation is explicit at each step\"). For the 1/4 it names H-slope as the only condition entering the gap equation, where H-count also enters (GR:74 \"β_E at its H-count value\"; ch07:52). It thus states what the 1/4 rests on — a status — with H-slope alone; neither the sentence nor the paragraph carries H-count or §8.5(b), and at X the preceding paragraph (ch04:26, D148–D152) gives finiteness only as the reconstruction theorem's scope, not the calibration's. Not merely mechanism. Corpus form for the fix exists: \"H-slope, with the further conditions of [GR §8.5(b)]\" (Structure:451, Substratum:181). Byte-identical FULL mirror of book/ch04-methodology.md:28; classified with it.",
+  "counterpart": "book/ch04-methodology.md:28",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1246",
+  "sentences": [
+   "The Bekenstein-Hawking coefficient $A/(4\\ell_P^2)$, conditional on the infrared detailed-balance condition H-slope on the horizon reservoir ([GR §3.2]), is a consistency relation with no direct test — GW250114 constrains the area theorem — and is not counted among them."
+  ],
+  "classification": "DEFECT",
+  "reason": "\"The Bekenstein-Hawking coefficient A/(4ℓ_P²), conditional on the infrared detailed-balance condition H-slope on the horizon reservoir ([GR §3.2]), is a consistency relation …\": status of the 1/4 on H-slope alone. Owner listed as clear; confirmed. Byte-identical FULL mirror of book/ch04-methodology.md:142; classified with it.",
+  "counterpart": "book/ch04-methodology.md:142",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1525",
+  "sentences": [
+   "The Bekenstein-Hawking $1/4$ factor — developed in Chapter 7 — is a consistency relation, conditional on H-slope at the horizon (Chapter 7 §7.3)."
+  ],
+  "classification": "DEFECT",
+  "reason": "\"The Bekenstein-Hawking 1/4 factor … is a consistency relation, conditional on H-slope at the horizon (Chapter 7 §7.3)\": status of the 1/4 on H-slope alone. Owner listed as clear; confirmed. Byte-identical FULL mirror of book/ch06-matter-content.md:14; classified with it.",
+  "counterpart": "book/ch06-matter-content.md:14",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1877",
+  "sentences": [
+   "Section 7.3 obtains the action-scale relation $\\hbar = c^3 \\epsilon^2 / (4G\\sigma)$, with $\\sigma$ the entropy of one boundary mode, by matching energy and frequency slopes for the same transitions on the exact de Sitter branch, conditional on the infrared detailed-balance slope of the horizon reservoir matching the Killing period (H-slope) together with H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch07-gravity.md:12; classified with it.",
+  "counterpart": "book/ch07-gravity.md:12",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1879",
+  "sentences": [
+   "The calibration of $\\hbar$, $\\epsilon$ and the $1/4$ coefficient adds H-count, H-slope on identified transitions, the horizon and frame conditions, local boost structure, and symmetric detailed-balance rates."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch07-gravity.md:14; classified with it.",
+  "counterpart": "book/ch07-gravity.md:14",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1897",
+  "sentences": [
+   "The calibration uses H-count, H-slope on identified transitions, the horizon and frame conditions, local boost structure and symmetric detailed-balance rates."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch07-gravity.md:32; classified with it.",
+  "counterpart": "book/ch07-gravity.md:32",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1915",
+  "sentences": [
+   "The calibration itself uses the infrared slope H-slope."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Step 4 of the derivation: \"The calibration itself uses the infrared slope H-slope.\" Mechanism, no status; the next line (ch07:52) completes the step \"under H-count\". Byte-identical FULL mirror of book/ch07-gravity.md:50; classified with it.",
+  "counterpart": "book/ch07-gravity.md:50",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1922",
+  "sentences": [
+   "H-count supplies the classical energy slope and H-slope the frequency slope for the same operational transitions."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch07-gravity.md:57; classified with it.",
+  "counterpart": "book/ch07-gravity.md:57",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1955",
+  "sentences": [
+   "The framework reproduces the same ratio from its horizon calibration: with the discreteness scale $\\epsilon = 2\\sqrt{\\sigma}\\, l_p$ fixed in Section 7.4 under the condition H-slope, the boundary-mode count gives the area law with the coefficient $1/4$."
+  ],
+  "classification": "DEFECT",
+  "reason": "BORDERLINE, counted. Opening statement of §7.5: \"The framework reproduces the same ratio from its horizon calibration: with … ε = 2√σ l_p fixed in Section 7.4 under the condition H-slope, the boundary-mode count gives the area law with the coefficient 1/4.\" It states the condition under which the 1/4 is obtained, naming H-slope only. The pointer is to §7.4, which states no conditions (lines 69–86); H-count appears only in later, separate paragraphs (ch07:104, :106), which do not govern this sentence. Same pattern as ch02:190 (inconsistent with a sibling statement in the same unit), which Q2 corrects. Byte-identical FULL mirror of book/ch07-gravity.md:90; classified with it.",
+  "counterpart": "book/ch07-gravity.md:90",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1969",
+  "sentences": [
+   "The coefficient, fixed by the calibration of Section 7.4 as the ratio $2\\pi/8\\pi$ between Euclidean KMS periodicity and the Jacobson Einstein-equation prefactor, is the ratio of the two normalizations that the calibration matches, conditional on H-slope, H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio ([GR §8.5]), with no direct empirical test at present."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch07-gravity.md:104; classified with it.",
+  "counterpart": "book/ch07-gravity.md:104",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:1971",
+  "sentences": [
+   "**Falsification status.** The Bekenstein-Hawking $1/4$ is a consistency relation of the horizon calibration, not a counted Class B prediction (Chapter 4 §4.5) — conditional at the universality-class level, holding under H-slope together with H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio on the gap-equation chain (Section 7.1)."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch07-gravity.md:106; classified with it.",
+  "counterpart": "book/ch07-gravity.md:106",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:2125",
+  "sentences": [
+   "The entropy-displacement chain inherits the conditions on the de Sitter temperature (H-count, H-slope, H-frame, H-Hawking, local boost structure at the horizon and the symmetric detailed-balance rate ratio; see [GR §7.3]) and the assumption that a static configuration delivers its full rest energy $Q=M_Bc^2$ as heat to the boundary — a coupling statement belonging to the open G3 map rather than a consequence of C1."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch07-gravity.md:260; classified with it.",
+  "counterpart": "book/ch07-gravity.md:260",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:2127",
+  "sentences": [
+   "*Step 1: Entropy displacement by baryonic matter (conditional).* This step rests on the de Sitter temperature $T_{\\text{dS}}$, which inherits the conditions on the gap equation (H-slope with H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio, Section 7.3), and on the assumption that the entire rest energy $Q = M_B c^2$ of a static configuration is delivered as heat to the boundary — a statement about how the emergent sector couples to the boundary, which the open covariant coupling theorem ([GR §6.2]) would have to supply."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch07-gravity.md:262; classified with it.",
+  "counterpart": "book/ch07-gravity.md:262",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:2153",
+  "sentences": [
+   "The action-scale and entropy-coefficient relations require H-count, H-slope on identified transitions and the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio; the physical dark-sector interpretation requires the matter-to-boundary coupling map; and the Page curve requires H-scramble and H-decouple, of which H-scramble fails for every bijection acting on an initial configuration with the bipartition aligned to the configuration coordinates."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Byte-identical FULL mirror of book/ch07-gravity.md:288; classified with it.",
+  "counterpart": "book/ch07-gravity.md:288",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:2476",
+  "sentences": [
+   "The Bekenstein–Hawking $1/4$ follows for the stated horizon calibration with H-count, H-slope and the horizon conditions of Chapter 7 §7.3 and [GR §8.5(b)]."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Also §8.5(b). Byte-identical FULL mirror of book/ch09-universality.md:61; classified with it.",
+  "counterpart": "book/ch09-universality.md:61",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:2503",
+  "sentences": [
+   "*The Bekenstein-Hawking entropy.* $S = A/(4 l_p^2)$ is recovered in Chapter 7 §7.5 from boundary-mode counting combined with thermal self-consistency at the cosmological horizon, conditional on H-slope and the further conditions of [GR §8.5(b)]."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627). Byte-identical FULL mirror of book/ch09-universality.md:88; classified with it.",
+  "counterpart": "book/ch09-universality.md:88",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:2507",
+  "sentences": [
+   "*The action-scale relation from partition geometry.* $\\hbar = c^3 \\epsilon^2/(4G\\sigma)$ follows in Chapter 7 §7.3 from thermal self-consistency at the cosmological horizon, conditional on H-slope and the further conditions of [GR §8.5(b)], with the discreteness scale $\\epsilon$ and the entropy $\\sigma$ per boundary mode the only substratum-specific inputs."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627). Byte-identical FULL mirror of book/ch09-universality.md:92; classified with it.",
+  "counterpart": "book/ch09-universality.md:92",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:5551",
+  "sentences": [
+   "The horizon and radiation entries inherit H-slope and the horizon/frame/state conditions (Chapter 7; [GR §§3, 8.5])."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Governs the G-table entries of §A.4.2 (G2 Bekenstein bound, G5 Hawking radiation, …), not ħ or the 1/4; ħ and the 1/4 are stated at appA:117 under \"Consistency relations\", where the 1/4 carries §8.5(b). Also cites [GR §§3, 8.5]. Byte-identical FULL mirror of book/appendix-a-prediction-status.md:102; classified with it.",
+  "counterpart": "book/appendix-a-prediction-status.md:102",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:5566",
+  "sentences": [
+   "The Bekenstein-Hawking coefficient $1/4$ is the ratio $2\\pi/8\\pi$ of the KMS period to the first-law prefactor that the horizon calibration matches, conditional on H-slope and the further conditions of [GR §8.5(b)]; it agrees with the normalization fixed by the Hawking temperature and the first law, and has no direct empirical test: GW250114 constrains the classical area theorem, not the coefficient (Ch 7 §7.5)."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627). (The ħ clause of the same line states no condition and no H-slope; outside this sweep.) Byte-identical FULL mirror of book/appendix-a-prediction-status.md:117; classified with it.",
+  "counterpart": "book/appendix-a-prediction-status.md:117",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:5848",
+  "sentences": [
+   "The framework derives the relation $\\hbar = c^3\\epsilon^2/(4G\\sigma)$ between Planck's constant and the discreteness scale by matching the classical horizon temperature to the KMS temperature of the emergent quantum field theory, conditional on H-slope and the further conditions of [GR §8.5(b)]; with $\\epsilon$ not independently known, it fixes only $\\epsilon/\\sqrt{\\sigma} = 2\\,l_p$ (Chapter 7 §7.4), not the value of $\\hbar$."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627). Byte-identical FULL mirror of book/appendix-b-derivations.md:169; classified with it.",
+  "counterpart": "book/appendix-b-derivations.md:169",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:5889",
+  "sentences": [
+   "Under H-BD, Step 1's boundary-only dependence shows that the visible transition data from which the emergent QFT is reconstructed are fixed, up to $\\mathcal{O}(t/\\tau_{BD})$, by these same $V \\times B$ dynamics; the matching does not use it, the identification of the two descriptions' transitions being part of H-slope.",
+   "It requires H-count and H-slope, with the same operational transitions and the stated horizon conditions (Chapter 7 §7.3 and [GR §§2.3, 8.5])."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "First hit describes the transition identification as part of H-slope; second: \"It requires H-count and H-slope …\". Byte-identical FULL mirror of book/appendix-b-derivations.md:210; classified with it.",
+  "counterpart": "book/appendix-b-derivations.md:210",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:6396",
+  "sentences": [
+   "- Classical-temperature matching → $\\hbar$ fixed in terms of $\\epsilon$ (conditional on H-slope, Chapter 7 §7.3)."
+  ],
+  "classification": "DEFECT",
+  "reason": "\"Classical-temperature matching → ħ fixed in terms of ε (conditional on H-slope, Chapter 7 §7.3)\": a status parenthesis on ħ naming H-slope only; no H-count or §8.5(b) in the bullet or in the governing \"structure of the derivation\" list. Owner listed as clear; confirmed. Byte-identical FULL mirror of book/appendix-c-objections.md:239; classified with it.",
+  "counterpart": "book/appendix-c-objections.md:239",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:6510",
+  "sentences": [
+   "In the framework it is the ratio $2\\pi/8\\pi$ fixed by the horizon calibration of Chapter 7 (conditional on H-slope); the mode count reproduces it for any cell size once the calibration is imposed."
+  ],
+  "classification": "ALREADY-CORRECTED-BY-D424",
+  "reason": "At H: \"(conditional on H-slope)\" for the 1/4 — the defect. D424 rewrites to \"(conditional on H-slope and the further conditions of [GR §8.5(b)])\". FULL mirror of book/glossary.md:17.",
+  "counterpart": "book/glossary.md:17",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [
+   "D424"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "**Bekenstein-Hawking entropy.** The entropy $S = A/(4 l_p^2)$ assigned to a horizon of area $A$ in units of the Planck length $l_p$. The factor $1/4$ follows from the Hawking temperature and the first law. In the framework it is the ratio $2\\pi/8\\pi$ fixed by the horizon calibration of Chapter 7 (conditional on H-slope and the further conditions of [GR §8.5(b)]); the mode count reproduces it for any cell size once the calibration is imposed. The September 2025 analysis of GW250114, observed on January 14, supports the classical area theorem from inferred Kerr areas; the $1/4$ coefficient has no direct empirical test. Developed in Chapter 7 §7.5."
+ },
+ {
+  "site": "book/The-Incompleteness-of-Observation-FULL.md:6566",
+  "sentences": [
+   "It relates Planck's constant to the discreteness scale, conditional on H-slope, and fixes only $\\epsilon/\\sqrt{\\sigma} = 2\\,l_p$: a self-consistency condition, not an independent determination of the value of $\\hbar$."
+  ],
+  "classification": "ALREADY-CORRECTED-BY-D426",
+  "reason": "At H: \"conditional on H-slope,\" for ħ — the defect. D426 rewrites to \"conditional on H-slope and the further conditions of [GR §8.5(b)],\". FULL mirror of book/glossary.md:73.",
+  "counterpart": "book/glossary.md:73",
+  "counterpart_kind": "chapter counterpart",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [
+   "D426"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "**Gap equation (for $\\hbar$).** The thermal self-consistency condition between the classical horizon temperature $T_{cl} = c^2\\epsilon^2 \\kappa/(8\\pi G k_B \\sigma)$ and the KMS temperature $T_Q = \\hbar\\kappa/(2\\pi c k_B)$ of the emergent QFT, producing $\\hbar = c^3 \\epsilon^2/(4G\\sigma)$, with $\\sigma$ the entropy of one boundary mode. It relates Planck's constant to the discreteness scale, conditional on H-slope and the further conditions of [GR §8.5(b)], and fixes only $\\epsilon/\\sqrt{\\sigma} = 2\\,l_p$: a self-consistency condition, not an independent determination of the value of $\\hbar$. Developed in Chapter 7 §7.3 and Appendix B §B.4."
+ },
+ {
+  "site": "book/appendix-a-prediction-status.md:102",
+  "sentences": [
+   "The horizon and radiation entries inherit H-slope and the horizon/frame/state conditions (Chapter 7; [GR §§3, 8.5])."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Governs the G-table entries of §A.4.2 (G2 Bekenstein bound, G5 Hawking radiation, …), not ħ or the 1/4; ħ and the 1/4 are stated at appA:117 under \"Consistency relations\", where the 1/4 carries §8.5(b). Also cites [GR §§3, 8.5].",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:5551",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/appendix-a-prediction-status.md:117",
+  "sentences": [
+   "The Bekenstein-Hawking coefficient $1/4$ is the ratio $2\\pi/8\\pi$ of the KMS period to the first-law prefactor that the horizon calibration matches, conditional on H-slope and the further conditions of [GR §8.5(b)]; it agrees with the normalization fixed by the Hawking temperature and the first law, and has no direct empirical test: GW250114 constrains the classical area theorem, not the coefficient (Ch 7 §7.5)."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627). (The ħ clause of the same line states no condition and no H-slope; outside this sweep.)",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:5566",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/appendix-b-derivations.md:169",
+  "sentences": [
+   "The framework derives the relation $\\hbar = c^3\\epsilon^2/(4G\\sigma)$ between Planck's constant and the discreteness scale by matching the classical horizon temperature to the KMS temperature of the emergent quantum field theory, conditional on H-slope and the further conditions of [GR §8.5(b)]; with $\\epsilon$ not independently known, it fixes only $\\epsilon/\\sqrt{\\sigma} = 2\\,l_p$ (Chapter 7 §7.4), not the value of $\\hbar$."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:5848",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/appendix-b-derivations.md:210",
+  "sentences": [
+   "Under H-BD, Step 1's boundary-only dependence shows that the visible transition data from which the emergent QFT is reconstructed are fixed, up to $\\mathcal{O}(t/\\tau_{BD})$, by these same $V \\times B$ dynamics; the matching does not use it, the identification of the two descriptions' transitions being part of H-slope.",
+   "It requires H-count and H-slope, with the same operational transitions and the stated horizon conditions (Chapter 7 §7.3 and [GR §§2.3, 8.5])."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "First hit describes the transition identification as part of H-slope; second: \"It requires H-count and H-slope …\".",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:5889",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/appendix-c-objections.md:239",
+  "sentences": [
+   "- Classical-temperature matching → $\\hbar$ fixed in terms of $\\epsilon$ (conditional on H-slope, Chapter 7 §7.3)."
+  ],
+  "classification": "DEFECT",
+  "reason": "\"Classical-temperature matching → ħ fixed in terms of ε (conditional on H-slope, Chapter 7 §7.3)\": a status parenthesis on ħ naming H-slope only; no H-count or §8.5(b) in the bullet or in the governing \"structure of the derivation\" list. Owner listed as clear; confirmed.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:6396",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch01-observation.md:87",
+  "sentences": [
+   "Chapter 7 relates $\\hbar$ to the counting scale under H-slope, H-count and the stated horizon conditions."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:420",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch02-substratum.md:110",
+  "sentences": [
+   "The argument is that thermal self-consistency at the partition boundary — established in Chapter 7 from the boundary layer's emergent thermodynamics, conditional on H-slope and the further conditions of [GR §8.5(b)] — forces the relation"
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:740",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch02-substratum.md:190",
+  "sentences": [
+   "The emergent action scale $\\hbar = c^3 \\epsilon^2 / (4G\\sigma)$, with $\\epsilon = 2\\sqrt{\\sigma}\\,\\ell_P$, follows from thermal self-consistency at the boundary layer under the infrared detailed-balance condition H-slope."
+  ],
+  "classification": "ALREADY-CORRECTED-BY-D421",
+  "reason": "At H: ħ \"follows … under the infrared detailed-balance condition H-slope.\" — the defect (delta finding 2). D421 appends \"and the further conditions of [GR §8.5(b)]\"; X matches the resolved form and agrees with the 1/4 sentence that follows (H-count).",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:820",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [
+   "D421"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "Applied to the cosmological horizon as a causal partition, the boundary-thermodynamic projection produces, conditionally on the open covariant rung G3 (Chapter 19 §19.2.1), general relativity with quantitative predictions. The emergent action scale $\\hbar = c^3 \\epsilon^2 / (4G\\sigma)$, with $\\epsilon = 2\\sqrt{\\sigma}\\,\\ell_P$, follows from thermal self-consistency at the boundary layer under the infrared detailed-balance condition H-slope and the further conditions of [GR §8.5(b)]. The boundary-mode count reproduces the Bekenstein-Hawking entropy $S = A/(4 \\ell_P^2)$, the $1/4$ coefficient being the ratio $2\\pi/8\\pi$ that the calibration matches and conditional on H-count and the horizon conditions of Chapter 7; the September 2025 analysis of GW250114, observed on January 14, supports the classical area theorem from inferred Kerr areas — the $1/4$ coefficient itself has no direct empirical test. The cosmological constant problem receives a conditional treatment: the quantum vacuum energy and the effective $\\Lambda$ are properties of logically distinct levels of description rather than commensurable quantities whose $10^{122}$ ratio requires cancellation; the dissolution is conditional on the covariant coupling step (Chapter 7). The boundary-entropy proposal gives the MOND scale $a_0 = cH/6 \\approx 1.1 \\times 10^{-10}$ m/s² on the de Sitter branch with the specified heat input, using the numerical factor from Verlinde's emergent-gravity analysis. Chapter 7 develops each of these."
+ },
+ {
+  "site": "book/ch03-structural-realism.md:120",
+  "sentences": [
+   "The boundary count's agreement with the Bekenstein-Hawking $1/4$ factor is not class-specific: it is a consistency relation of the horizon calibration (H-slope, H-count and the horizon conditions, Chapter 7) that holds at the universality-class level (Chapter 9), with the factor itself fixed by the Hawking temperature and the first law, and with no direct empirical test (GW250114 constrains the classical area theorem, not the coefficient); any framework that yields the area law under the same thermal calibration gives the same factor."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "\"(H-slope, H-count and the horizon conditions, Chapter 7)\".",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:981",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch04-methodology.md:28",
+  "sentences": [
+   "The Bekenstein-Hawking $1/4$ coefficient traces through boundary mode counting (Chapter 7), to the thermal-self-consistency gap equation — where the infrared detailed-balance condition H-slope enters as a named condition — to the substratum's bijection structure (Chapter 2), to the embedded-observer construction (Chapter 1)."
+  ],
+  "classification": "DEFECT",
+  "reason": "BORDERLINE, counted. The paragraph states each prediction's audit trail (\"Every prediction … can be traced back … to either the foundational premise or to one of the explicitly-acknowledged structural assumptions\"; \"The chain of derivation is explicit at each step\"). For the 1/4 it names H-slope as the only condition entering the gap equation, where H-count also enters (GR:74 \"β_E at its H-count value\"; ch07:52). It thus states what the 1/4 rests on — a status — with H-slope alone; neither the sentence nor the paragraph carries H-count or §8.5(b), and at X the preceding paragraph (ch04:26, D148–D152) gives finiteness only as the reconstruction theorem's scope, not the calibration's. Not merely mechanism. Corpus form for the fix exists: \"H-slope, with the further conditions of [GR §8.5(b)]\" (Structure:451, Substratum:181).",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1132",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch04-methodology.md:142",
+  "sentences": [
+   "The Bekenstein-Hawking coefficient $A/(4\\ell_P^2)$, conditional on the infrared detailed-balance condition H-slope on the horizon reservoir ([GR §3.2]), is a consistency relation with no direct test — GW250114 constrains the area theorem — and is not counted among them."
+  ],
+  "classification": "DEFECT",
+  "reason": "\"The Bekenstein-Hawking coefficient A/(4ℓ_P²), conditional on the infrared detailed-balance condition H-slope on the horizon reservoir ([GR §3.2]), is a consistency relation …\": status of the 1/4 on H-slope alone. Owner listed as clear; confirmed.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1246",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch06-matter-content.md:14",
+  "sentences": [
+   "The Bekenstein-Hawking $1/4$ factor — developed in Chapter 7 — is a consistency relation, conditional on H-slope at the horizon (Chapter 7 §7.3)."
+  ],
+  "classification": "DEFECT",
+  "reason": "\"The Bekenstein-Hawking 1/4 factor … is a consistency relation, conditional on H-slope at the horizon (Chapter 7 §7.3)\": status of the 1/4 on H-slope alone. Owner listed as clear; confirmed.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1525",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:12",
+  "sentences": [
+   "Section 7.3 obtains the action-scale relation $\\hbar = c^3 \\epsilon^2 / (4G\\sigma)$, with $\\sigma$ the entropy of one boundary mode, by matching energy and frequency slopes for the same transitions on the exact de Sitter branch, conditional on the infrared detailed-balance slope of the horizon reservoir matching the Killing period (H-slope) together with H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1877",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:14",
+  "sentences": [
+   "The calibration of $\\hbar$, $\\epsilon$ and the $1/4$ coefficient adds H-count, H-slope on identified transitions, the horizon and frame conditions, local boost structure, and symmetric detailed-balance rates."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1879",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:32",
+  "sentences": [
+   "The calibration uses H-count, H-slope on identified transitions, the horizon and frame conditions, local boost structure and symmetric detailed-balance rates."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1897",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:50",
+  "sentences": [
+   "The calibration itself uses the infrared slope H-slope."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Step 4 of the derivation: \"The calibration itself uses the infrared slope H-slope.\" Mechanism, no status; the next line (ch07:52) completes the step \"under H-count\".",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1915",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:57",
+  "sentences": [
+   "H-count supplies the classical energy slope and H-slope the frequency slope for the same operational transitions."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1922",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:90",
+  "sentences": [
+   "The framework reproduces the same ratio from its horizon calibration: with the discreteness scale $\\epsilon = 2\\sqrt{\\sigma}\\, l_p$ fixed in Section 7.4 under the condition H-slope, the boundary-mode count gives the area law with the coefficient $1/4$."
+  ],
+  "classification": "DEFECT",
+  "reason": "BORDERLINE, counted. Opening statement of §7.5: \"The framework reproduces the same ratio from its horizon calibration: with … ε = 2√σ l_p fixed in Section 7.4 under the condition H-slope, the boundary-mode count gives the area law with the coefficient 1/4.\" It states the condition under which the 1/4 is obtained, naming H-slope only. The pointer is to §7.4, which states no conditions (lines 69–86); H-count appears only in later, separate paragraphs (ch07:104, :106), which do not govern this sentence. Same pattern as ch02:190 (inconsistent with a sibling statement in the same unit), which Q2 corrects.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1955",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:104",
+  "sentences": [
+   "The coefficient, fixed by the calibration of Section 7.4 as the ratio $2\\pi/8\\pi$ between Euclidean KMS periodicity and the Jacobson Einstein-equation prefactor, is the ratio of the two normalizations that the calibration matches, conditional on H-slope, H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio ([GR §8.5]), with no direct empirical test at present."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1969",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:106",
+  "sentences": [
+   "**Falsification status.** The Bekenstein-Hawking $1/4$ is a consistency relation of the horizon calibration, not a counted Class B prediction (Chapter 4 §4.5) — conditional at the universality-class level, holding under H-slope together with H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio on the gap-equation chain (Section 7.1)."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:1971",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:260",
+  "sentences": [
+   "The entropy-displacement chain inherits the conditions on the de Sitter temperature (H-count, H-slope, H-frame, H-Hawking, local boost structure at the horizon and the symmetric detailed-balance rate ratio; see [GR §7.3]) and the assumption that a static configuration delivers its full rest energy $Q=M_Bc^2$ as heat to the boundary — a coupling statement belonging to the open G3 map rather than a consequence of C1."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:2125",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:262",
+  "sentences": [
+   "*Step 1: Entropy displacement by baryonic matter (conditional).* This step rests on the de Sitter temperature $T_{\\text{dS}}$, which inherits the conditions on the gap equation (H-slope with H-count, the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio, Section 7.3), and on the assumption that the entire rest energy $Q = M_B c^2$ of a static configuration is delivered as heat to the boundary — a statement about how the emergent sector couples to the boundary, which the open covariant coupling theorem ([GR §6.2]) would have to supply."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:2127",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch07-gravity.md:288",
+  "sentences": [
+   "The action-scale and entropy-coefficient relations require H-count, H-slope on identified transitions and the horizon and frame conditions, local boost structure at the horizon and the symmetric detailed-balance rate ratio; the physical dark-sector interpretation requires the matter-to-boundary coupling map; and the Page curve requires H-scramble and H-decouple, of which H-scramble fails for every bijection acting on an initial configuration with the bipartition aligned to the configuration coordinates."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly.",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:2153",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch09-universality.md:61",
+  "sentences": [
+   "The Bekenstein–Hawking $1/4$ follows for the stated horizon calibration with H-count, H-slope and the horizon conditions of Chapter 7 §7.3 and [GR §8.5(b)]."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries H-count explicitly. Also §8.5(b).",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:2476",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch09-universality.md:88",
+  "sentences": [
+   "*The Bekenstein-Hawking entropy.* $S = A/(4 l_p^2)$ is recovered in Chapter 7 §7.5 from boundary-mode counting combined with thermal self-consistency at the cosmological horizon, conditional on H-slope and the further conditions of [GR §8.5(b)]."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:2503",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/ch09-universality.md:92",
+  "sentences": [
+   "*The action-scale relation from partition geometry.* $\\hbar = c^3 \\epsilon^2/(4G\\sigma)$ follows in Chapter 7 §7.3 from thermal self-consistency at the cosmological horizon, conditional on H-slope and the further conditions of [GR §8.5(b)], with the discreteness scale $\\epsilon$ and the entropy $\\sigma$ per boundary mode the only substratum-specific inputs."
+  ],
+  "classification": "NOT-DEFECT",
+  "reason": "Sentence carries \"the further conditions of [GR §8.5(b)]\" (resolves to H-count, GR:627).",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:2507",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [],
+  "line_at_X_contains_Hslope": true
+ },
+ {
+  "site": "book/glossary.md:17",
+  "sentences": [
+   "In the framework it is the ratio $2\\pi/8\\pi$ fixed by the horizon calibration of Chapter 7 (conditional on H-slope); the mode count reproduces it for any cell size once the calibration is imposed."
+  ],
+  "classification": "ALREADY-CORRECTED-BY-D423",
+  "reason": "At H: \"(conditional on H-slope)\" for the 1/4 — the defect. D423 rewrites to \"(conditional on H-slope and the further conditions of [GR §8.5(b)])\".",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:6510",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [
+   "D423"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "**Bekenstein-Hawking entropy.** The entropy $S = A/(4 l_p^2)$ assigned to a horizon of area $A$ in units of the Planck length $l_p$. The factor $1/4$ follows from the Hawking temperature and the first law. In the framework it is the ratio $2\\pi/8\\pi$ fixed by the horizon calibration of Chapter 7 (conditional on H-slope and the further conditions of [GR §8.5(b)]); the mode count reproduces it for any cell size once the calibration is imposed. The September 2025 analysis of GW250114, observed on January 14, supports the classical area theorem from inferred Kerr areas; the $1/4$ coefficient has no direct empirical test. Developed in Chapter 7 §7.5."
+ },
+ {
+  "site": "book/glossary.md:73",
+  "sentences": [
+   "It relates Planck's constant to the discreteness scale, conditional on H-slope, and fixes only $\\epsilon/\\sqrt{\\sigma} = 2\\,l_p$: a self-consistency condition, not an independent determination of the value of $\\hbar$."
+  ],
+  "classification": "ALREADY-CORRECTED-BY-D425",
+  "reason": "At H: \"conditional on H-slope,\" for ħ — the defect. D425 rewrites to \"conditional on H-slope and the further conditions of [GR §8.5(b)],\".",
+  "counterpart": "book/The-Incompleteness-of-Observation-FULL.md:6566",
+  "counterpart_kind": "FULL mirror",
+  "counterpart_exists": true,
+  "edits_touching_line_at_H": [
+   "D425"
+  ],
+  "line_at_X_contains_Hslope": true,
+  "X_line": "**Gap equation (for $\\hbar$).** The thermal self-consistency condition between the classical horizon temperature $T_{cl} = c^2\\epsilon^2 \\kappa/(8\\pi G k_B \\sigma)$ and the KMS temperature $T_Q = \\hbar\\kappa/(2\\pi c k_B)$ of the emergent QFT, producing $\\hbar = c^3 \\epsilon^2/(4G\\sigma)$, with $\\sigma$ the entropy of one boundary mode. It relates Planck's constant to the discreteness scale, conditional on H-slope and the further conditions of [GR §8.5(b)], and fixes only $\\epsilon/\\sqrt{\\sigma} = 2\\,l_p$: a self-consistency condition, not an independent determination of the value of $\\hbar$. Developed in Chapter 7 §7.3 and Appendix B §B.4."
+ }
+]

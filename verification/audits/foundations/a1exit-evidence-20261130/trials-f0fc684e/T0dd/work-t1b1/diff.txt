@@ -1,0 +1,10 @@
+book/The-Incompleteness-of-Observation-FULL.pdf
+papers/Complexity.pdf
+papers/Computation.pdf
+papers/GR.pdf
+papers/Juno.pdf
+papers/Main.pdf
+papers/Methodology.pdf
+papers/SM.pdf
+papers/Structure.pdf
+papers/Substratum.pdf

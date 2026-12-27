@@ -39,13 +39,62 @@ MUTATIONS = {
     'achieved_no_signaling': ('papers/Main.md', 'with operational no-signaling required.', 'with operational no-signaling established.', 'Bell summary requires rather than derives no-signaling'),
     'fr_partition_escape': ('papers/Methodology.md', "The Wigner's-friend construction is an observer-relative interpretation of a common underlying law; an unconditional Frauchiger–Renner resolution does not follow from it.", 'The Frauchiger–Renner theorem does not apply because the framework has multiple observer partitions.', 'FR scope requires the actual protocol rather than partition multiplicity'),
 }
+# Owner-authorized local-path exception (#1438 comment 7030785927, amaybaum, 2026-11-20): the
+# preserved EOI PACKAGE r3, whose SHA-256 a frozen preregistration cites, uses the bare word
+# "scratch" "pad" as a location label. Only the `local-path` category, only at this exact path, and
+# only while the file is this exact Git blob; every other category, secrets included, still applies.
+EXEMPT_PATH = 'verification/programmes/oi-qm/reconstruction/drafts/recovered-1169-20261113/eoi-package/eoi-audit/PACKAGE.md'
+EXEMPT_BLOB = '8e5808e559cf03fd22b1beb5293902741ba148e4'
+EXEMPT_README = 'verification/programmes/oi-qm/reconstruction/drafts/recovered-1169-20261113/eoi-package/README.md'
+
+# These quoted Codex agent identifiers are attributions in exact archived
+# blobs. Other paths and blobs, and other text in the pinned blobs, stay in scope.
+# Owner decision: #914 comment 7607567562 (2026-12-11).
+ARCHIVED_AGENT_ATTRIBUTIONS = {
+    'verification/programmes/oi-qm/reconstruction/finite-word-composite-positivity-868-20261210/SOURCE-CONTROL.md': (
+        '93da5bb5d4eb094e8c204e072d16b8f4e022e84b', '`/root/quantum_gain_corpus`'),
+    'verification/programmes/oi-qm/reconstruction/classical-two-use-premise-sufficiency-914-20261210/SOURCE-CONTROL.md': (
+        '525f78602625b31c96a49488649f01dbeb50ba84', '`/root/premise_sufficiency_planning`'),
+    'verification/programmes/oi-qm/reconstruction/q2r-post-capture-source-admission-914-20261210/SOURCE-CONTROL.md': (
+        '44a017db8a1055067a4a8fff45abc2d002383e25', '`/root/preparation_geometry_plan`'),
+    'verification/programmes/oi-qm/reconstruction/stationary-probability-selection-914-20261210/SOURCE-CONTROL.md': (
+        '3e3ac14b8d8b987cf6b7136fdac4de334c2961ab', '`/root/observer_relative_prediction`'),
+    'verification/programmes/oi-qm/reconstruction/stationary-probability-selection-914-20261210/RESULT-REVIEW.md': (
+        '0b6ef80c7d4ac396a51ece87ab8b3055b878675b', '`/root/preparation_geometry_plan`'),
+    'verification/programmes/oi-qm/reconstruction/matched-local-records-concentration-1838-20261210/SOURCE-CONTROL.md': (
+        'f36ad5e7cd10e7be8dfe31ccf3223661e7b73d93', '`/root/review_preservation_dependencies`'),
+    # Owner decision for these three signed reviews, #914 comment 7643564507 (2026-12-12).
+    'verification/programmes/oi-qm/reconstruction/boost-vac-1739-20261212/PLAN-REVIEW.md': (
+        '9af1049b9ebaa7eaa96837168725410d0989a972', '`/root/boost_plan_review`'),
+    'verification/programmes/oi-qm/reconstruction/boost-vac-1739-20261212/RESULT-REVIEW.md': (
+        'e81762f12babb92b2f2a6658f808b241c1b18421', '`/root/boost_result_review`'),
+    'verification/programmes/substratum/propagating-hidden-clock-1597-20261210/RESULT-REVIEW.md': (
+        'b1a0bd5626234ad0d1913fc0426ceb20c158dbfc', '`/root/review_propagating_clock_result`'),
+}
+
+MUTATIONS.update({
+    # Must-fail: a local path in an unrelated file, the exempted file's sibling, still fails.
+    'unrelated_local_path': (EXEMPT_README, None, '\nkept in a scratch' + 'pad directory\n', 'added-text scan: 1 hit(s)'),
+    # Must-fail: a modified copy at the exempted path has another blob and loses the exception.
+    'exempt_path_other_blob': (EXEMPT_PATH, None, '\nmodified copy\n', 'added-text scan: 2 hit(s)'),
+})
+# Must-fail: a secret-pattern line attributed to the exempted path while its blob is unchanged, so
+# the exception is in force, is still reported. Injected into the scan only (the blob cannot hold it).
+SCAN_INJECTIONS = {'exempt_blob_secret': (EXEMPT_PATH, 'token ghp_' + 'x' * 24, 'added-text scan: 1 hit(s)'),
+    # Must-fail, with the exception in force: no directory-level exemption (another file in the
+    # exempted file's directory) and no name-level exemption (a PACKAGE.md copy at another path).
+    'exempt_dir_other_file': (os.path.dirname(EXEMPT_PATH) + '/NOTES.md', '| S1B draft r5 (scratch' + 'pad, pre-`F`) |', 'added-text scan: 1 hit(s)'),
+    'exempt_name_other_path': (os.path.dirname(EXEMPT_README) + '/PACKAGE.md', '| S1B draft r5 (scratch' + 'pad, pre-`F`) |', 'added-text scan: 1 hit(s)'),
+    # The same quoted identifier elsewhere remains a local-path hit.
+    'archived_agent_other_path': (EXEMPT_README, 'Codex agent `/root/quantum_gain_corpus`', 'added-text scan: 1 hit(s)'),
+}
 
 def read(p, rev=None):
     text = original_read(p, rev)
     if rev is None and MUTANT:
-        if MUTANT not in MUTATIONS:
+        if MUTANT not in MUTATIONS and MUTANT not in SCAN_INJECTIONS:
             raise SystemExit('unknown mutation')
-        target, before, after, _ = MUTATIONS[MUTANT]
+        target, before, after, _ = MUTATIONS.get(MUTANT, (None, None, None, None))
         if p == target:
             if before is None:
                 changed = text + after
@@ -100,7 +149,7 @@ if '--self-test' in sys.argv:
         baseline = {}
     controls = [{'control': 'unchanged_source', 'exit_code': result.returncode,
                  'passed': result.returncode == 0 and baseline.get('verdict') == 'PASS'}]
-    for name, (_, _, _, expected) in MUTATIONS.items():
+    for name, expected in [(n, v[3]) for n, v in MUTATIONS.items()] + [(n, v[2]) for n, v in SCAN_INJECTIONS.items()]:
         run = subprocess.run(command + ['--mutant', name], cwd=ROOT, capture_output=True, text=True)
         try:
             data = json.loads(run.stdout)
@@ -293,12 +342,30 @@ for l in added:
 diagnostic('[5] added-text scan')
 diff = subprocess.run(['git', 'diff', '-U0', '--word-diff=porcelain', BASE, '--', '*.md', '*.py'],
                       capture_output=True, text=True, check=True).stdout
+if MUTANT in MUTATIONS:
+    read(MUTATIONS[MUTANT][0])  # register the mutation even when no earlier check reads its target
 if MUTANT:
     extra = []
     for path, (before, after) in MUTATED_READS.items():
         extra.append('+++ b/' + path)
         extra.extend('+' + line[2:] for line in difflib.ndiff(before.splitlines(), after.splitlines()) if line.startswith('+ '))
+    if MUTANT in SCAN_INJECTIONS:
+        extra.extend(['+++ b/' + SCAN_INJECTIONS[MUTANT][0], '+' + SCAN_INJECTIONS[MUTANT][1]])
     diff += '\n' + '\n'.join(extra)
+def scanned_blob(path):
+    """Git blob of the file as scanned, including mutations, or None if absent."""
+    file = Path(ROOT, path)
+    data = (MUTATED_READS[path][1].encode('utf-8') if path in MUTATED_READS
+            else file.read_bytes() if file.is_file() else None)
+    if data is None:
+        return None
+    return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
+
+
+exempt_live = scanned_blob(EXEMPT_PATH) == EXEMPT_BLOB
+archived_agents = {path: token for path, (blob, token) in ARCHIVED_AGENT_ATTRIBUTIONS.items()
+                   if scanned_blob(path) == blob}
+diagnostic(f'        local-path exception for {EXEMPT_PATH} at blob {EXEMPT_BLOB}: {"applies" if exempt_live else "does not apply"}')
 cur = None; hits = []; scanned = 0
 REGISTER = re.compile(r'should not be read|the reader should|reader should note|discipline|honest|'
                       r'temptation|stated in that register|neither borrows', re.I)
@@ -325,8 +392,11 @@ for l in diff.splitlines():
             hits.append((cur, 'caps', c))
     if SECRET.search(t):
         hits.append((cur, 'secret', SECRET.search(t).group(0)))
-    if LOCAL.search(t):
-        hits.append((cur, 'local-path', LOCAL.search(t).group(0)))
+    agent_token = archived_agents.get(cur)
+    local_text = t.replace(agent_token, ' ', 1) if agent_token else t
+    local_match = LOCAL.search(local_text)
+    if local_match and not (exempt_live and cur == EXEMPT_PATH):
+        hits.append((cur, 'local-path', local_match.group(0)))
 diagnostic(f'        scanned {scanned} added text chunk(s)')
 for h in hits:
     diagnostic('        hit', h)

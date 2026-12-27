@@ -1,0 +1,36 @@
+== K-symp and T1 (linear algebra), rings q in {3,5}, L = 2..5
+q=3 L=2 P=6 K-symp=True T1-readable-pair(c_j@0, p_j@P-1, omega=1)=True
+q=3 L=3 P=9 K-symp=True T1-readable-pair(c_j@0, p_j@P-1, omega=1)=True
+q=3 L=4 P=12 K-symp=True T1-readable-pair(c_j@0, p_j@P-1, omega=1)=True
+q=3 L=5 P=15 K-symp=True T1-readable-pair(c_j@0, p_j@P-1, omega=1)=True
+q=5 L=2 P=10 K-symp=True T1-readable-pair(c_j@0, p_j@P-1, omega=1)=True
+q=5 L=3 P=15 K-symp=True T1-readable-pair(c_j@0, p_j@P-1, omega=1)=True
+q=5 L=4 P=20 K-symp=True T1-readable-pair(c_j@0, p_j@P-1, omega=1)=True
+q=5 L=5 P=25 K-symp=True T1-readable-pair(c_j@0, p_j@P-1, omega=1)=True
+K-symp and T1 linear algebra all hold: True
+== K-neg: (p,c) -> (c, Ac - Bp), B = diag(1,2), q=3, L=2
+symplectic: False  anti-symplectic: False  (K-neg green iff both False)
+== T1 by enumeration: every preparation with site j fixed reads c_j at t=0 and p_j at t=P-1
+q=3 L=2: 18 (preparation, fixed site) cases, all deterministic with the fixed pair: True
+q=3 L=3: 513 (preparation, fixed site) cases, all deterministic with the fixed pair: True
+q=5 L=2: 50 (preparation, fixed site) cases, all deterministic with the fixed pair: True
+q=3 L=2, site 1 fixed at (a,b): c_0 = a at t=2 and c_0 = b at t=3, all nine (a,b): True
+== HW (Omega = omega): commutation exponents {('p0', 'p1'): 0, ('p0', 'c0'): 2, ('p0', 'c1'): 0, ('p1', 'c0'): 0, ('p1', 'c1'): 2, ('c0', 'c1'): 0}; M-invariant: True
+== T2 Omega = p0^c1 + p1^c0: commutation exponents {('p0', 'p1'): 0, ('p0', 'c0'): 0, ('p0', 'c1'): 2, ('p1', 'c0'): 2, ('p1', 'c1'): 0, ('c0', 'c1'): 0}; M-invariant: True
+== HW Weil operator at (3,2)
+U built by twirl; W(f) U = U W(fM) for all 81 f and U U^dag = lambda I: checked
+K-pos: Born table of |b><b| under HW equals the counting law of {c=b}, all b, t, y: True
+T1 under HW: E(p_j=a) F(c_j=b) E(p_j=a) = E(p_j=a)/q for all j,a,b (no common eigenvector): True
+K-comm (permutation model): commuting
+K-comm (HW, state |0><0| on isotropic fibre, dim K = 3): non-commuting, witness (s,t,y,y',v)=(0, 1, (2, 1), (1, 0), 0)
+== (3,2) candidate: Weil model of T2's Omega
+U built by twirl; W(f) U = U W(fM) for all 81 f and U U^dag = lambda I: checked
+Omega matrix [[0, 0, 0, 2], [0, 0, 2, 0], [0, 1, 0, 0], [1, 0, 0, 0]] rank mod 3: 4
+single-site states are Hermitian rank-one projectors: True  number of preparations: 19
+DQ (i): Born = counting for all preparations, t = 0..5, y: True (1026 entries)
+DQ (ii): both partitions of the free fibre average to the maximally mixed state: True
+dim K: 9
+[Q_0(c0=0), Q_2(c0=0)] nonzero: True  sample entries: [(0, 6, '1/3*z^0'), (0, 3, '1/3*z^0')]
+c_0 at t=2 is the functional (0, 1, 0, 0)  Omega(c0, that) exponent: 1
+commutation test on K: non-commuting, witness (s,t,y,y',v)=(0, 1, (2, 1), (1, 0), 0)
+U^6 is a scalar multiple of I (DQ (i) then holds at every t >= 0): True

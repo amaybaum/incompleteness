@@ -1,0 +1,17 @@
+# Independent plan reviews and paper scope
+
+One independent non-author reviewer accepted each exact plan. The same reviewers checked narrow corrections where needed. The authority is the owner's recorded decision under #914. [Owner decision](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7352536332) · [Preserved comparison #1729](https://github.com/amaybaum/incompleteness/commit/5142712812493c550ca2666ce8fa1bf8fab59677)
+
+| Plan | Exact SHA-256 | Independent reviewer | Verdict |
+| --- | --- | --- | --- |
+| [01-NATIVE-PREPARATION.md](01-NATIVE-PREPARATION.md) | `1f0ffec29afab92620651f841d7a84ec70b4467050fd71ac9af6768c945f7dc1` | Exchange and Bell plan author | ACCEPT. Pinned update and K0 inputs, matched causal cut, clock and reference, contact and disabled-selector controls, first joint precursor source gate. |
+| [02-WHICH-PATH.md](02-WHICH-PATH.md) | `afef71c32cec356c0aedebfa1426f374e977c09557c6aefabdfa676799f87d68` | Non-author reviewer of the preserved three-path result | ACCEPT. Fixed reciprocal action contact, energy and work ledger, physical marking and readout split, matched sham, shared read bins and action-preserving jitter. |
+| [03-INDIVIDUAL-DETECTION.md](03-INDIVIDUAL-DETECTION.md) | `90d9f2d1689758f940d1de98320075f3e1188b9e0fbc6ba4794ccb9230c07018` | Contextuality plan author | ACCEPT. Equal-energy pre-contact cut, source eligibility and complete retained flags, sharp product-law comparison and distinct shared-stock control. |
+| [04-ERASURE.md](04-ERASURE.md) | `e4d07d2bab50360089c647c2a137017bcef29097b9759cf54d2ef9a224a757db` | Non-author reviewer of the preserved three-path result | ACCEPT. Entry from the reviewed which-path result, one marker with two fixed late reads, all branches and earlier marginal, physical source stop. |
+| [05-CONTEXTUALITY.md](05-CONTEXTUALITY.md) | `52e5c1d916c386bcca91f4044112b16703289f1817b015f540ce4403c7b000af` | Individual detection plan author | ACCEPT. Complete-record parity equivalence, source-label access and scoring controls, separate two-slot tap test and native gates. |
+| [06-EXCHANGE.md](06-EXCHANGE.md) | `9228dceca18af63f01616a71ef04c27742676dd84fd465e5c77976adf4680686` | Which-path and erasure plan author | ACCEPT. Fixed splitter and overlap comparison, scoped classical count-response control, full coincidence and failure counts, pair-source gate. |
+| [07-BELL.md](07-BELL.md) | `3f8e97f01db47cedee63fdbb404fee97833b165705ea97fce3f8b713a75ef15f` | Which-path and erasure plan author | ACCEPT. One response-path source screen, fixed joint prior and complete histories, preservation of parked experiments and distinction between ontic dependence and no-signaling. |
+
+The preparation paper checks one candidate's native source chain through its first unsupported link. The which-path, individual detection and contextuality paper comparisons can proceed conditionally. The erasure paper uses the same marker and enters after the independent which-path result review confirms its conditional entry. Exchange and Bell are planning only. [QPHEN](https://github.com/amaybaum/incompleteness/issues/1210) · [Composition](https://github.com/amaybaum/incompleteness/issues/868)
+
+The conditional paper comparisons preserve the existing readiness, scope and writer requirements. Q-C2-1 and Q-C2-2 stay parked and the original QPHEN experiments keep their gates. Physical measurement sourcing is **NOT PASSED**. Spatial-screen work and purification retain their admission gates. QX-4a stays blocked and #1723 open and deferred.

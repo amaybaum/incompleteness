@@ -1,0 +1,150 @@
+{
+  "CHSH": {
+    "EK": "40/11",
+    "cells": 100,
+    "full": "8/11",
+    "guess": "19/22"
+  },
+  "NS": {
+    "EK": "105/22",
+    "cells": 100,
+    "full": "21/22",
+    "guess": "43/44"
+  },
+  "NS_half": {
+    "EK": "35/8",
+    "cells": 100,
+    "full": "7/8",
+    "guess": "15/16"
+  },
+  "aligned_atom": {
+    "EK": "15/22",
+    "cells": 100,
+    "full": "3/22",
+    "guess": "7/11"
+  },
+  "card1": {
+    "EK": "0",
+    "cells": 100,
+    "full": "0",
+    "guess": "1/2"
+  },
+  "card2": {
+    "EK": "15/11",
+    "cells": 100,
+    "full": "3/11",
+    "guess": "17/22"
+  },
+  "card3": {
+    "EK": "30/11",
+    "cells": 100,
+    "full": "6/11",
+    "guess": "17/22"
+  },
+  "joint_signs": {
+    "EK": "2",
+    "cells": 100,
+    "full": "0",
+    "guess": "8/11"
+  },
+  "local": {
+    "EK": "5",
+    "cells": 100,
+    "full": "1",
+    "guess": "1"
+  },
+  "local_L_W_differing_two_scores_matching": [
+    60,
+    25,
+    6,
+    36,
+    8
+  ],
+  "mixed_columns_and_pairs": [
+    32,
+    1024
+  ],
+  "one_sign": {
+    "EK": "1",
+    "cells": 100,
+    "full": "0",
+    "guess": "7/11"
+  },
+  "quantum_0": {
+    "EK": "31/11",
+    "cells": 100,
+    "full": "3/11",
+    "guess": "43/55"
+  },
+  "quantum_1": {
+    "EK": "31/11",
+    "cells": 100,
+    "full": "3/11",
+    "guess": "43/55"
+  },
+  "quantum_2": {
+    "EK": "31/11",
+    "cells": 100,
+    "full": "3/11",
+    "guess": "43/55"
+  },
+  "quantum_3": {
+    "EK": "31/11",
+    "cells": 100,
+    "full": "3/11",
+    "guess": "43/55"
+  },
+  "quantum_4": {
+    "EK": "31/11",
+    "cells": 100,
+    "full": "3/11",
+    "guess": "43/55"
+  },
+  "quantum_None": {
+    "EK": "31/11",
+    "cells": 100,
+    "full": "3/11",
+    "guess": "43/55"
+  },
+  "rejected_control": "fixed + Alice, fair Bob, unmodified ray products violate positivity",
+  "second": {
+    "EK": "35/11",
+    "cells": 100,
+    "full": "7/11",
+    "guess": "9/11"
+  },
+  "ternary_minima_59049_6561_6561": [
+    [
+      0,
+      28,
+      56,
+      76,
+      80,
+      80
+    ],
+    [
+      0,
+      20,
+      36,
+      48,
+      48
+    ],
+    [
+      0,
+      4,
+      8,
+      10,
+      8
+    ]
+  ],
+  "triple": {
+    "EK": "35/11",
+    "cells": 100,
+    "full": "1/11",
+    "guess": "9/11"
+  },
+  "triples_scores": [
+    25,
+    29
+  ]
+}

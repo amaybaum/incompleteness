@@ -26,6 +26,8 @@ import OIBridge.RecursiveFiniteFactor
 import OIBridge.NativePadicReduction
 import OIBridge.ObservableFactorRecurrence
 import OIBridge.ObservableMeasureReturn
+import OIBridge.ObservableRigidity
+import OIBridge.PrepRegressBudget
 import OIBridge.GradientLinkFlatness
 import OIBridge.ChiralCenterRecovery
 import Mathlib.RepresentationTheory.Invariants
@@ -43,7 +45,8 @@ import Mathlib.GroupTheory.Perm.Fin
 -- `OIBridge.HiddenMemory` the unavoidable-hidden-predictive-memory theorem,
 -- `OIBridge.Equivalence` the finite-horizon stochastic/reversible/unitary equivalence,
 -- `OIBridge.C3Necessity` the C3 capacity theorem, `OIBridge.CanonicalMeasure` Lemma 3's
--- selected measure, `OIBridge.Finiteness` Lemma 1's conditional finiteness, and `OIBridge.CubicIsotropy`
+-- selected measure, `OIBridge.Finiteness` finiteness under boundary-mode and cell-count
+-- hypotheses, and `OIBridge.CubicIsotropy`
 -- [SM] Corollary 1a, and `OIBridge.IdempotentTrace` the trace-of-restriction lemma
 -- Theorem 7 was blocked on, `OIBridge.FactorUniqueness` the factor-uniqueness lemma
 -- [Structure] Proposition 9.7a was blocked on and `OIBridge.KrausUniqueness` that
@@ -82,6 +85,7 @@ import OIBridge.WeylTwirl
 import OIBridge.WeylLift
 import OIBridge.BoundaryRank
 import OIBridge.Reciprocity
+import OIBridge.MeasuredReciprocity
 import OIBridge.GaugeDimension
 import OIBridge.BohrFrequency
 import OIBridge.FrequencyMatching
@@ -155,6 +159,7 @@ import OIBridge.LieRankSource
 import OIBridge.SubstratumSource
 import OIBridge.SubstratumInterface
 import OIBridge.ReadWriteControl
+import OIBridge.ReadWriteNonvacuity
 import OIBridge.StructuralClosure
 import OIBridge.TypedCompletion
 import OIBridge.RegionLimit
@@ -182,6 +187,7 @@ import OIBridge.RouteB
 import OIBridge.ManuscriptAxioms
 import OIBridge.LiftAudit
 import OIBridge.SubstratumInterfaceAudit
+import OIBridge.WaveSubstratumUnbounded
 import OIBridge.BackgroundIndependence
 import OIBridge.A6Instantiation
 import OIBridge.ScalarClosure

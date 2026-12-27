@@ -1,0 +1,33 @@
+name: Lean bounds record
+
+# Compiles the four standalone Lean files of verification/audits/foundations/bounds-20261225/ and compares
+# their axiom reports with the record's expected.json. They are not part of the OIBridge library, so the
+# `Mathlib bridge` check does not compile them. This job adds a check; it replaces none.
+on:
+  pull_request:
+    paths:
+      - 'verification/audits/foundations/bounds-20261225/**'
+      - '.github/workflows/lean-bounds-record.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  bounds-record:
+    name: Lean bounds record
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.33.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain leanprover/lean4:v4.33.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Self-test of the comparison
+        run: python3 -I verification/audits/foundations/bounds-20261225/check_axioms.py --self-test
+      - name: Compile and compare axioms
+        run: python3 -I verification/audits/foundations/bounds-20261225/check_axioms.py

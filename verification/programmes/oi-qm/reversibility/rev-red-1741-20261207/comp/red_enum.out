@@ -1,0 +1,48 @@
+R1 perm: |H|<=3, S=H, N(K) for K<=3, by (Red, G): [((False, False), 1482), ((False, True), 104), ((True, False), 0), ((True, True), 642)]
+R1 reset: |H|<=3, S=H, N(K) for K<=3, by (Red, G): [((False, False), 1482), ((False, True), 104), ((True, False), 0), ((True, True), 642)]
+R4 |H|<=3, S=H, matched within |H'|<=4 (count by family, K): [(('perm', 1), 14678), (('perm', 2), 2804), (('perm', 3), 2228), (('reset', 1), 14678), (('reset', 2), 2804), (('reset', 3), 2228)]
+L3 |H|<=3 maps satisfying S1, by family: [('passive', 1284), ('perm', 820), ('reset', 820)]
+R2 bijections with |H|<=4 checked: 41066
+R3 TM members built, |H|=1, by |H_E|: [(1, 2)]
+R3 TM members built, |H|=2, by |H_E|: [(1, 4), (2, 24)]
+R3 TM members built, |H|=3, by |H_E|: [(1, 6), (3, 720)]
+R3 TM members built, |H|=4, by |H_E|: [(1, 8), (2, 576), (4, 40320)]
+R3 non-bijective TM members matched by the restriction for words of length <= 5 in perm, reset, passive: 594
+R3 non-bijective TM members by (|H|, Red): [((2, False), 4), ((3, False), 6), ((4, False), 392), ((4, True), 192)]
+R3 fr matched by its restriction (|H'| = 2) for every word of length <= 12 in perm, reset, passive: True
+R3 |H|=6 TM members built, by (|H_E|, Red, G): [((2, False, False), 12960), ((3, False, False), 414720), ((3, True, False), 103680)]
+C sweep: maps 16777216
+C sweep: bijective 40320
+C sweep: N(1) and N(2) in E_perm 421376
+C sweep: candidates (N(1), N(2), Red, not G, Coup) 191856
+C sweep: candidates matched within |H'|<=4, E_perm, K=2: 191856 (least |H'| 1..4: 0 192 0 191664; with TM 192)
+C sweep: candidates matched within |H'|<=4, E_perm, K=3: 11136 (least |H'| 1..4: 0 192 0 10944; with TM 192)
+C sweep: candidates matched within |H'|<=4, E_perm, K=4: 192 (least |H'| 1..4: 0 192 0 0; with TM 192)
+C sweep: candidates matched within |H'|<=4, E_perm, K=5: 192 (least |H'| 1..4: 0 192 0 0; with TM 192)
+C sweep: candidates matched within |H'|<=4, E_reset, K=2: 191856 (least |H'| 1..4: 0 192 0 191664; with TM 192)
+C sweep: candidates matched within |H'|<=4, E_reset, K=3: 11136 (least |H'| 1..4: 0 192 0 10944; with TM 192)
+C sweep: candidates matched within |H'|<=4, E_reset, K=4: 192 (least |H'| 1..4: 0 192 0 0; with TM 192)
+C sweep: candidates matched within |H'|<=4, E_reset, K=5: 192 (least |H'| 1..4: 0 192 0 0; with TM 192)
+C sweep: TM members 40904 (|H_E| = 1..4: 8 576 0 40320)
+C sweep: TM and N(1), N(2), Red, not G 192
+C sweep: TM candidates 192; TM candidates matched at K=5 in both families 192
+C sweep: E_perm: TreeSep and TreeStat at depth 8 37440; of them not bijective 0
+C sweep: E_reset: TreeSep and TreeStat at depth 8 37440; of them not bijective 0
+C sweep: Red maps 10441728; Red maps not tree-separated at depth 8: E_perm 0, E_reset 0
+C sweep: matched candidates failing the stationarity condition at the matched horizon 0
+CS sample of 167772 maps (seed 1): mismatches 0
+fr Gamma_t, t = 0..6: [[['1', '0'], ['0', '1']], [['1/2', '1/2'], ['1/2', '1/2']], [['1/2', '1/2'], ['1/2', '1/2']], [['1', '0'], ['0', '1']], [['1/2', '1/2'], ['1/2', '1/2']], [['1/2', '1/2'], ['1/2', '1/2']], [['1', '0'], ['0', '1']]]
+R1=pass
+R2=pass
+R3=pass
+R4=pass
+R5=pass
+L3=pass
+L4s=pass
+CS=pass
+NM fr=pass
+NM fc=pass
+NM six_state=pass
+NM swap=pass
+NM hidden_merge=pass
+VERDICT: every control holds; controls green

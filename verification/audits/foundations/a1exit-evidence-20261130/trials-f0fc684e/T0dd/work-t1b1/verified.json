@@ -1,0 +1,15 @@
+{
+ "artifact_sha256": "41755f9015209f2c613aec31a1eb3da1ff9f34ec34fd0afb23f53adbc7d99aa9",
+ "pdfs": {
+  "book/The-Incompleteness-of-Observation-FULL.pdf": "d6a150640936a37e4ee513206ff546d2327e5cc359531b8eb986197e435eedb9",
+  "papers/Complexity.pdf": "f6b8acdea79cd4fbf5a13333dcb4d4a6b8d274f4ab6a2f19c7e44500763b8331",
+  "papers/Computation.pdf": "4d5c0c9f4e152c733de0b4766c81dcba5298d89c0913f2e9f6d27ef4264f6035",
+  "papers/GR.pdf": "c078fa49a04104a916e372aa64d3a538f43490d495d34e126bdb564cb5d4cf24",
+  "papers/Juno.pdf": "5d6026ef9278bef8c8382c41fb52fcd5ba7431e8d7337037214312129a52738a",
+  "papers/Main.pdf": "060f07006bf45ae3b5d14e582f5f81aa67393057e64b6b0c9d81ed7af481baa6",
+  "papers/Methodology.pdf": "b0858ec457e123258683f2e6854defd29c64714a4edc5f2208faec120cae65d7",
+  "papers/SM.pdf": "957bf7cd71ac8fd28bd84deebea67e04a1d70fa01662156935b9cd2c59cb3ddf",
+  "papers/Structure.pdf": "1421041d751dae9a82757bf4e0bfffe8d9a8e1a3adff2fcdacc7d1f75149250c",
+  "papers/Substratum.pdf": "01718423985ad086dc2f537c068ac5f00df0bb66ef7fb41688827b3236805d23"
+ }
+}

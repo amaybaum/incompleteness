@@ -1,0 +1,28 @@
+{
+ "base": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "candidate": null,
+ "checker": "preserve_check.py",
+ "checks": [
+  {
+   "discrepancies": [],
+   "name": "record pins (PREREG §26.4) and the plan's own checker",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "ledger spans and hashes at the base",
+   "status": "pass"
+  },
+  {
+   "discrepancies": [],
+   "name": "trial run record: workflow base on main, trial a single-parent child of the ledger base",
+   "status": "pass"
+  }
+ ],
+ "ledger_base": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "ledger_sha256": "d3baa034851045696de5e5111ac8f3cd5fdf90c62abd4726caeb94238ec2f4e0",
+ "mode": "verify-run",
+ "plan": "f0fc684e19319f1ed8a725c84d2d7cc415f97fbd",
+ "schema": "a1exit-checker-result-v1",
+ "verdict": "pass"
+}

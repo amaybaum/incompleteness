@@ -1,3 +1,7 @@
+/* STATUS: historical search, kept unchanged; review pending. It looks for cycle lengths equal to
+ * chosen target numbers (among them 93/4 = 23.25, 48 and 10; the integral of SM.md section 6.1 is
+ * 23.36). A match found by such a search is not evidence, and no claim of the papers rests on it.
+ */
 /* cycle_1d.c
  *
  * Phase 2 A1: 1D cycle-length enumeration for the OI substratum wave equation.

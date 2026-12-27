@@ -1,0 +1,3 @@
+checked four-cycle: dimQ=3 extreme points=4 monomial=False label=mixing exponent certificates=5
+checked R3-C4-id-full: dimQ=2 extreme points=2 monomial=True label=monomial exponent certificates=0
+certificate check: all 2 models verified

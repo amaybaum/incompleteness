@@ -1,0 +1,13 @@
+PASS K4 countercontrol: C3's law passes the evaluator as no-signalling (ns = True) with |S| = 3
+PASS K5 countercontrol: one-time-pad PR law, |S| = 4, no-signalling = True
+PASS K5 refining by lambda as a native pre-setting record flags signalling
+PASS K6 P-3: the point mass of a response table is no-signalling iff local (256 tables, 16 local)
+EVALUATOR CONTROLS GREEN
+PASS W the herald-selected law has 4 initial states (u uniform on Z_4, v = g(u) + 1)
+PASS W every cell of C's complete pair at t'' = 0, 1 is no-signalling in the complete readouts: True
+PASS W |S| = 3 over all +-1 functions of the complete readout pairs (3 > 2 sqrt 2: S^2 = 9 > 8)
+W over all 256 kick pairs: 256 admitted, max |S| = 4; first kick pair reaching 4: ((0, 1), (0, 2))
+W O-site (outcomes +-1 functions of the wing site's current value): max |S| over admitted kick pairs = 3; at kicks (3, 1), (3, 1): 3
+PASS W kicks (0, 1) on A and (0, 2) on B: admitted = True, |S| = 4
+R kicks (3, 1), (3, 1): with recorders R_A, R_B reading the wings by h, the witness survives H-REC-R for 4 of 256 rules h (4 of them constant; survivors [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2), (3, 3, 3, 3)]), |S| among survivors ['3']
+R kicks (0, 1), (0, 2): with recorders R_A, R_B reading the wings by h, the witness survives H-REC-R for 4 of 256 rules h (4 of them constant; survivors [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2), (3, 3, 3, 3)]), |S| among survivors ['4']

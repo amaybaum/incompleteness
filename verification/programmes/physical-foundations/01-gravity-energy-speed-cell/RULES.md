@@ -1,0 +1,15 @@
+# Sealed before the work: questions, controls and verdict rules
+**A1. Readable energy.** Kept apart: (a) energy encoded at the boundary at one time; (b) inferable from the boundary's history; (c) accessible after causal propagation; (d) boundary constraint kept by the dynamics; (e) relation that holds only in attainable states.
+Control: electric charge with link flux must pass (a), (d). 
+Verdict per level a-e, for total energy and for its centre. *Possible* = explicit bounded local deterministic example with two species exchanging energy inside, energy >= 0, all checked. *Excluded* = proof for a stated class. Else *open*. Failure for freely specifiable cells is never counted against constrained state spaces.
+**A2. One cell size.** Six uses at once: gravitational calibration; entropy per boundary mode; Planck-scale relations; gauge couplings (matching scale, running); dispersion corrections; composite particles. 
+Control: coefficients -sigma/3, 0, -2 sigma/15; epsilon = 2 sqrt(sigma) l_P.
+Verdict: *range exists* (give it with every assumption) / *empty* (which pair clashes) / *undetermined* (which relation lacks a convention). It is not assumed that a smaller cell repairs Lorentz violation: every use repaired and every use damaged by a change of sigma is listed. Dimension-four speed differences don't shrink with sigma unless shown.
+**A3. Gravity argument.** Complete graph: nodes = statements, edges = "needs", each with file:line and class (derived / imported / assumed / motivated / circular).
+Control: a known non-circular chain (a published textbook derivation with its inputs) must come out loop-free; an artificial loop must be found.
+Verdict: *genuine circle* (the conclusion is a needed premise and no independent support) / *simultaneous constraints with an independently established solution* / *simultaneous constraints without one* / *no loop*. Give the smallest sets of independent inputs. Distinguish: circle within one paper's argument, and circle that arises only if several routes are combined. For each of the three ways out (independent principle; common mechanism; consistency only) say what evidence exists.
+**A4. Common speed with unequal couplings.** Kept apart: equal propagation speeds; equal kinetic normalisations; equal interaction strengths; equal gauge couplings; universal effective geometry.
+Controls: equal couplings and equal charges give equal shifts; a field redefinition that changes normalisation only leaves speeds unchanged; an ordinary Lorentz-symmetric theory has unequal couplings AND one speed.
+Verdict: *incompatible* only with a demonstrated dynamical link from unequal couplings to unequal speeds in a stated class; *compatible case* = explicit protected case; else *open*. Unequal strengths alone are never evidence.
+**General.** A failed control voids the verdict. A reached limit = open. A result that matters needs a non-author critic. Same AI family: no outside confirmation.
+**Limits.** 90 min from 14:29:28 UTC (ends 15:59). 9 agents incl. coordinator, at most 5 at once. CPU 900 s: Lean 400, other 300, reserve 200 (not used without a stated reason).

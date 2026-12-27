@@ -1,0 +1,136 @@
+# BORN-WINDOW scans. Exact arithmetic over Z/q (q prime) and Z/9.
+
+# K-coord: ell'_t = cap_i span{U_{t+1}e_i, U_t e_i, U_t e_k : k ~ i} over one period,
+# independent code; to be compared with BORN-GRAPH comp/scan.out
+C4          q=3 window_cond=False P=12 #t(ell'!=0)=6 t=[2, 3, 4, 8, 9, 10]
+C4          q=5 window_cond=False P=20 #t(ell'!=0)=10 t=[2, 4, 5, 6, 8, 12, 14, 15]
+C4          q=7 window_cond=False P=28 #t(ell'!=0)=14 t=[2, 4, 6, 7, 8, 10, 12, 16]
+C6          q=3 window_cond=True P=18 #t(ell'!=0)=4 t=[3, 6, 12, 15]
+C6          q=5 window_cond=True P=30 #t(ell'!=0)=8 t=[3, 6, 9, 12, 18, 21, 24, 27]
+C6          q=7 window_cond=True P=42 #t(ell'!=0)=12 t=[3, 6, 9, 12, 15, 18, 24, 27]
+cube        q=3 window_cond=True P=12 #t(ell'!=0)=2 t=[3, 9]
+cube        q=5 window_cond=True P=30 #t(ell'!=0)=8 t=[3, 6, 9, 12, 18, 21, 24, 27]
+cube        q=7 window_cond=True P=24 #t(ell'!=0)=6 t=[3, 6, 9, 15, 18, 21]
+K3,3        q=3 window_cond=True P=12 #t(ell'!=0)=4 t=[2, 4, 8, 10]
+K3,3        q=5 window_cond=True P=20 #t(ell'!=0)=8 t=[2, 4, 6, 8, 12, 14, 16, 18]
+K3,3        q=7 window_cond=True P=8 #t(ell'!=0)=2 t=[2, 6]
+torus4x4    q=3 window_cond=True P=12 #t(ell'!=0)=0 t=[]
+torus4x4    q=5 window_cond=True P=60 #t(ell'!=0)=4 t=[10, 20, 40, 50]
+torus4x4    q=7 window_cond=True P=56 #t(ell'!=0)=2 t=[14, 42]
+torus4x6    q=3 window_cond=True P=36 #t(ell'!=0)=0 t=[]
+torus4x6    q=5 window_cond=True P=60 #t(ell'!=0)=2 t=[15, 45]
+torus4x6    q=7 window_cond=True P=168 #t(ell'!=0)=0 t=[]
+torus6x6    q=3 window_cond=True P=36 #t(ell'!=0)=0 t=[]
+torus6x6    q=5 window_cond=True P=60 #t(ell'!=0)=0 t=[]
+torus6x6    q=7 window_cond=True P=168 #t(ell'!=0)=0 t=[]
+torus4x4x4  q=3 window_cond=True P=12 #t(ell'!=0)=0 t=[]
+torus4x4x4  q=5 window_cond=True P=60 #t(ell'!=0)=0 t=[]
+torus4x4x4  q=7 window_cond=True P=168 #t(ell'!=0)=4 t=[28, 56, 112, 140]
+
+# Pinned modules and pinned common images over one period.
+# dimN01, dimN012: sets of dim N_i^T over sites; t01, t012, t: times with
+# ell^{01}_t, ell^{012}_t, ell_t nonzero (first 8); eq012: ell^{012}_t = ell_t (dims) at all t
+C4          q=3 P=12 dimN01=[3] dimN012=[2] t01=[2, 4, 8, 10](#4) t012=[](#0) t=[](#0) eq012=True
+C4          q=5 P=20 dimN01=[3] dimN012=[2] t01=[2, 4, 6, 8, 12, 14, 16, 18](#8) t012=[](#0) t=[](#0) eq012=True
+C4          q=7 P=28 dimN01=[3] dimN012=[2] t01=[2, 4, 6, 8, 10, 12, 16, 18](#12) t012=[](#0) t=[](#0) eq012=True
+C6          q=3 P=18 dimN01=[3] dimN012=[2] t01=[3, 6, 12, 15](#4) t012=[](#0) t=[](#0) eq012=True
+C6          q=5 P=30 dimN01=[3] dimN012=[2] t01=[3, 6, 9, 12, 18, 21, 24, 27](#8) t012=[](#0) t=[](#0) eq012=True
+C6          q=7 P=42 dimN01=[3] dimN012=[2] t01=[3, 6, 9, 12, 15, 18, 24, 27](#12) t012=[](#0) t=[](#0) eq012=True
+K3,3        q=3 P=12 dimN01=[3] dimN012=[3] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+K3,3        q=5 P=20 dimN01=[3] dimN012=[2] t01=[2, 4, 6, 8, 12, 14, 16, 18](#8) t012=[](#0) t=[](#0) eq012=True
+K3,3        q=7 P=8 dimN01=[3] dimN012=[2] t01=[2, 6](#2) t012=[](#0) t=[](#0) eq012=True
+cube        q=3 P=12 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+cube        q=5 P=30 dimN01=[3] dimN012=[2] t01=[3, 6, 9, 12, 18, 21, 24, 27](#8) t012=[](#0) t=[](#0) eq012=True
+cube        q=7 P=24 dimN01=[3] dimN012=[2] t01=[3, 6, 9, 15, 18, 21](#6) t012=[](#0) t=[](#0) eq012=True
+K2          q=3 P=6 dimN01=[3] dimN012=[2] t01=[1, 2, 4, 5](#4) t012=[1, 4](#2) t=[1, 4](#2) eq012=True
+K2          q=5 P=6 dimN01=[3] dimN012=[2] t01=[1, 2, 4, 5](#4) t012=[1, 4](#2) t=[1, 4](#2) eq012=True
+K2          q=7 P=6 dimN01=[3] dimN012=[2] t01=[1, 2, 4, 5](#4) t012=[1, 4](#2) t=[1, 4](#2) eq012=True
+K5,5-I      q=3 P=6 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+K5,5-I      q=5 P=30 dimN01=[3] dimN012=[2] t01=[3, 6, 9, 12, 18, 21, 24, 27](#8) t012=[](#0) t=[](#0) eq012=True
+K5,5-I      q=7 P=24 dimN01=[3] dimN012=[2] t01=[3, 6, 9, 15, 18, 21](#6) t012=[](#0) t=[](#0) eq012=True
+star3       q=3 P=12 dimN01=[3] dimN012=[2, 3] t01=[1, 2, 3, 4, 5, 7, 8, 9](#10) t012=[1, 2, 3, 4, 7, 8, 9, 10](#8) t=[1, 2, 3, 4, 7, 8, 9, 10](#8) eq012=True
+star3       q=5 P=12 dimN01=[3] dimN012=[2, 3] t01=[1, 2, 3, 4, 5, 7, 8, 9](#10) t012=[1, 2, 3, 4, 7, 8, 9, 10](#8) t=[1, 2, 3, 4, 7, 8, 9, 10](#8) eq012=True
+star3       q=7 P=12 dimN01=[3] dimN012=[2, 3] t01=[1, 2, 3, 4, 5, 7, 8, 9](#10) t012=[1, 2, 3, 4, 7, 8, 9, 10](#8) t=[1, 2, 3, 4, 7, 8, 9, 10](#8) eq012=True
+torus4x4    q=3 P=12 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+torus4x4    q=5 P=60 dimN01=[3] dimN012=[2] t01=[10, 20, 40, 50](#4) t012=[](#0) t=[](#0) eq012=True
+torus4x4    q=7 P=56 dimN01=[3] dimN012=[2] t01=[14, 42](#2) t012=[](#0) t=[](#0) eq012=True
+torus4x6    q=3 P=36 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+torus4x6    q=5 P=60 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+torus4x6    q=7 P=168 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+torus6x6    q=3 P=36 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+torus6x6    q=5 P=60 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+torus6x6    q=7 P=168 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+torus4x4x4  q=3 P=12 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+torus4x4x4  q=5 P=60 dimN01=[3] dimN012=[2] t01=[](#0) t012=[](#0) t=[](#0) eq012=True
+torus4x4x4  q=7 P=168 dimN01=[3] dimN012=[2] t01=[28, 56, 112, 140](#4) t012=[](#0) t=[](#0) eq012=True
+
+# K-formula (L1): C_t N_i^{01} = span{U_{t-1}e_i, U_t e_i, U_{t+1}e_i}, all i, 1 <= t < P
+torus4x4  q=3 P=12 L1 holds at all (i, t): True
+torus4x4  q=5 P=60 L1 holds at all (i, t): True
+torus4x4  q=7 P=56 L1 holds at all (i, t): True
+torus4x6  q=3 P=36 L1 holds at all (i, t): True
+torus4x6  q=5 P=60 L1 holds at all (i, t): True
+torus4x6  q=7 P=168 L1 holds at all (i, t): True
+C6        q=3 P=18 L1 holds at all (i, t): True
+C6        q=5 P=30 L1 holds at all (i, t): True
+C6        q=7 P=42 L1 holds at all (i, t): True
+
+# K-33, K-deg1 (L2): predicted dim N_i^{012} (2 iff A^2e_i notin span{e_i,Ae_i},
+# or deg i = 1 in Z/q, or i isolated; else 3) against the computed dimension, all sites
+K3,3      q=3 A^2e_i in span{e_i,Ae_i}: [True] predicted=[3] agrees=True
+K3,3      q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+K3,3      q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+K5,5-I    q=3 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K5,5-I    q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+K5,5-I    q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+K2        q=3 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2        q=5 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2        q=7 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2+K1     q=3 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2+K1     q=5 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+K2+K1     q=7 A^2e_i in span{e_i,Ae_i}: [True] predicted=[2] agrees=True
+C4        q=3 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C4        q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C4        q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C6        q=3 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C6        q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+C6        q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+cube      q=3 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+cube      q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+cube      q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+star3     q=3 A^2e_i in span{e_i,Ae_i}: [False, True] predicted=[2, 3] agrees=True
+star3     q=5 A^2e_i in span{e_i,Ae_i}: [False, True] predicted=[2, 3] agrees=True
+star3     q=7 A^2e_i in span{e_i,Ae_i}: [False, True] predicted=[2, 3] agrees=True
+torus4x4  q=3 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+torus4x4  q=5 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+torus4x4  q=7 A^2e_i in span{e_i,Ae_i}: [False] predicted=[2] agrees=True
+
+# K-C4: ell^{01}_2 (dimension)
+C4          q=3 dim ell^{01}_2=2
+C4          q=5 dim ell^{01}_2=2
+C4          q=7 dim ell^{01}_2=2
+star3       q=3 dim ell^{01}_2=2
+star3       q=5 dim ell^{01}_2=2
+star3       q=7 dim ell^{01}_2=2
+K3,3        q=3 dim ell^{01}_2=0
+K3,3        q=5 dim ell^{01}_2=2
+K3,3        q=7 dim ell^{01}_2=2
+torus4x4    q=3 dim ell^{01}_2=0
+torus4x4    q=5 dim ell^{01}_2=0
+torus4x4    q=7 dim ell^{01}_2=0
+torus4x6    q=3 dim ell^{01}_2=0
+torus4x6    q=5 dim ell^{01}_2=0
+torus4x6    q=7 dim ell^{01}_2=0
+torus6x6    q=3 dim ell^{01}_2=0
+torus6x6    q=5 dim ell^{01}_2=0
+torus6x6    q=7 dim ell^{01}_2=0
+torus4x4x4  q=3 dim ell^{01}_2=0
+torus4x4x4  q=5 dim ell^{01}_2=0
+torus4x4x4  q=7 dim ell^{01}_2=0
+
+# Non-field check over Z/9 (enumeration): |N_i^T| for T = {0,1}, {0,1,2},
+# L1 as sets at t = 1..6, and whether N_i^{012} = D_i
+C4    Z/9: |N01|=[729] |N012|=[81] N012=D_i:[True] L1 sets equal:[True]
+K3,3  Z/9: |N01|=[729] |N012|=[243] N012=D_i:[False] L1 sets equal:[True]
+K2    Z/9: |N01|=[729] |N012|=[81] N012=D_i:[True] L1 sets equal:[True]
+C6    Z/9: |N01|=[729] |N012|=[81] N012=D_i:[True] L1 sets equal:[True]

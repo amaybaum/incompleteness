@@ -1,0 +1,29 @@
+ring q=3 L=8 E=[1] | arm A: sufficient | arm B (4096 laws): sufficient|4|4|True: 4096
+ring q=3 L=8 E=[2] | arm A: sufficient | arm B (4096 laws): sufficient|4|4|True: 4096
+ring q=3 L=8 E=[3] | arm A: sufficient | arm B (4096 laws): sufficient|4|4|True: 4096
+ring q=3 L=8 E=[4] | arm A: sufficient | arm B (4096 laws): incompatible-pairing|4|3|True: 32; sufficient|3|3|False: 32; sufficient|4|4|True: 4032
+ring q=3 L=8 E=[5] | arm A: sufficient | arm B (4096 laws): sufficient|4|4|True: 4096
+ring q=3 L=8 E=[6] | arm A: sufficient | arm B (4096 laws): sufficient|4|4|True: 4096
+ring q=3 L=8 E=[7] | arm A: sufficient | arm B (4096 laws): sufficient|4|4|True: 4096
+ring q=3 L=8 E=[1, 2] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[1, 3] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[1, 4] | arm A: sufficient | arm B (1024 laws): incompatible-pairing|6|5|True: 334; sufficient|6|6|True: 690
+ring q=3 L=8 E=[1, 5] | arm A: sufficient | arm B (1024 laws): incompatible-pairing|6|5|True: 334; sufficient|6|6|True: 690
+ring q=3 L=8 E=[1, 6] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[1, 7] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[2, 3] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[2, 4] | arm A: sufficient | arm B (1024 laws): incompatible-pairing|5|4|False: 6; incompatible-pairing|6|4|True: 20; incompatible-pairing|6|5|True: 978; sufficient|4|4|False: 2; sufficient|6|6|True: 18
+ring q=3 L=8 E=[2, 5] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[2, 6] | arm A: sufficient | arm B (1024 laws): incompatible-pairing|5|4|True: 6; incompatible-pairing|6|4|True: 20; incompatible-pairing|6|5|True: 978; sufficient|4|4|True: 2; sufficient|6|6|True: 18
+ring q=3 L=8 E=[2, 7] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[3, 4] | arm A: sufficient | arm B (1024 laws): incompatible-pairing|6|5|True: 334; sufficient|6|6|True: 690
+ring q=3 L=8 E=[3, 5] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[3, 6] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[3, 7] | arm A: sufficient | arm B (1024 laws): incompatible-pairing|6|5|True: 334; sufficient|6|6|True: 690
+ring q=3 L=8 E=[4, 5] | arm A: sufficient | arm B (1024 laws): incompatible-pairing|6|5|True: 334; sufficient|6|6|True: 690
+ring q=3 L=8 E=[4, 6] | arm A: sufficient | arm B (1024 laws): incompatible-pairing|5|4|False: 6; incompatible-pairing|6|4|True: 20; incompatible-pairing|6|5|True: 978; sufficient|4|4|False: 2; sufficient|6|6|True: 18
+ring q=3 L=8 E=[4, 7] | arm A: sufficient | arm B (1024 laws): incompatible-pairing|6|5|True: 334; sufficient|6|6|True: 690
+ring q=3 L=8 E=[5, 6] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[5, 7] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+ring q=3 L=8 E=[6, 7] | arm A: sufficient | arm B (1024 laws): sufficient|6|6|True: 1024
+wrote dist1_armB8.json

@@ -1,0 +1,169 @@
+{
+ "drift_files": {},
+ "drift_nonempty": false,
+ "drift_table_lines": 0,
+ "drift_tokens_lost": 0,
+ "edits_sha256": "fe3218f5f5493aa18bcfa1221b690947fb0f6a4587ca31544c22a65c5614eafc",
+ "h_independent": true,
+ "not_applicable": [],
+ "outcome": "CLEAN",
+ "prediction_or_status_rows": [],
+ "read": {
+  "added": [
+   "D402",
+   "D403",
+   "D410",
+   "D411",
+   "D412",
+   "D413",
+   "D414",
+   "D415",
+   "D416",
+   "D417",
+   "D418",
+   "D419",
+   "D420",
+   "D421",
+   "D422",
+   "D423",
+   "D424",
+   "D425",
+   "D426",
+   "D427",
+   "D428",
+   "D429",
+   "D430",
+   "D431",
+   "D432",
+   "D433",
+   "D434",
+   "D435",
+   "D436",
+   "D437",
+   "D438",
+   "D439",
+   "D440",
+   "D441",
+   "D442",
+   "D443",
+   "D444",
+   "D445",
+   "D446",
+   "D447",
+   "D448",
+   "D449",
+   "D450",
+   "D451",
+   "D452",
+   "D453",
+   "D454",
+   "D455",
+   "D456",
+   "D457",
+   "D458",
+   "D459",
+   "D460",
+   "D461",
+   "D462",
+   "D463",
+   "D464",
+   "D465",
+   "D466",
+   "D467",
+   "D468",
+   "D469",
+   "D470",
+   "D471",
+   "D472",
+   "D473",
+   "D474",
+   "D475",
+   "D476",
+   "D477",
+   "D478",
+   "D479",
+   "D480",
+   "D481",
+   "D482",
+   "D483",
+   "D484",
+   "D485",
+   "D486",
+   "D487"
+  ],
+  "changed": {
+   "D070": [
+    "new",
+    "revised"
+   ],
+   "D202": [
+    "new",
+    "revised"
+   ],
+   "D203": [
+    "new",
+    "revised"
+   ],
+   "D243": [
+    "new",
+    "revised"
+   ],
+   "D251": [
+    "new",
+    "revised"
+   ],
+   "D252": [
+    "new",
+    "revised"
+   ],
+   "D366": [
+    "old",
+    "revised"
+   ],
+   "D369": [
+    "old",
+    "revised"
+   ],
+   "D375": [
+    "new",
+    "old",
+    "revised"
+   ],
+   "D376": [
+    "new",
+    "old",
+    "revised"
+   ],
+   "D385": [
+    "new",
+    "old",
+    "revised"
+   ],
+   "D386": [
+    "new",
+    "old",
+    "revised"
+   ]
+  },
+  "number_or_table_edits_among_them": [
+   "D402",
+   "D410",
+   "D412",
+   "D414",
+   "D415"
+  ],
+  "reason_only": [],
+  "removed": [
+   "D184",
+   "D185",
+   "D255",
+   "D256"
+  ]
+ },
+ "rev": "feca0cd4368d8845ea9570f77844df19098b81d8",
+ "schema": "a1exit-regression-recheck/2",
+ "site_edits": [],
+ "token_loss_as_baseline": true,
+ "token_loss_difference": {},
+ "why": "only the listed edits are read and classified (PLAN \u00a73)"
+}

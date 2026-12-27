@@ -1,0 +1,205 @@
+{
+  "challenges": {
+    "histories": 21,
+    "localRows": 6552,
+    "predictionCurrentMisses": {
+      "delay": [],
+      "front": [
+        [
+          1,
+          1,
+          7
+        ],
+        [
+          1,
+          1,
+          9
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          1,
+          -1,
+          7
+        ],
+        [
+          1,
+          -1,
+          9
+        ],
+        [
+          1,
+          -1,
+          11
+        ],
+        [
+          1,
+          -1,
+          13
+        ],
+        [
+          -1,
+          1,
+          7
+        ],
+        [
+          -1,
+          1,
+          9
+        ],
+        [
+          -1,
+          1,
+          11
+        ],
+        [
+          -1,
+          1,
+          13
+        ],
+        [
+          -1,
+          -1,
+          7
+        ],
+        [
+          -1,
+          -1,
+          9
+        ],
+        [
+          -1,
+          -1,
+          11
+        ]
+      ]
+    },
+    "relayPositiveAt11From10": {
+      "geometric": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        3
+      ],
+      "wired": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        0
+      ]
+    },
+    "relayStarts": 0,
+    "relayWideChanges": 42
+  },
+  "controls": {
+    "physicalRule": 22,
+    "synthetic": 7
+  },
+  "inverted": 169,
+  "primary": {
+    "clockFree": [
+      [
+        1,
+        -1,
+        0,
+        -1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        -1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        -1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        -1
+      ]
+    ],
+    "firstFailures": {
+      "freeField": 2,
+      "jointMissing": 10,
+      "noHFront": 12
+    },
+    "histories": 126,
+    "localRows": 39312,
+    "matches": 0,
+    "phasePairs": 60,
+    "qualifiedForEdits": 0,
+    "selected": [
+      2,
+      -1,
+      0,
+      1
+    ],
+    "vacancyByShiftAndProduct": {
+      "0,-1": [
+        8,
+        2,
+        12,
+        13
+      ],
+      "0,1": [
+        2,
+        2,
+        6,
+        7
+      ],
+      "2,-1": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "2,1": [
+        6,
+        2,
+        10,
+        11
+      ],
+      "4,-1": [
+        4,
+        2,
+        8,
+        9
+      ],
+      "4,1": [
+        0,
+        4,
+        2,
+        3
+      ]
+    }
+  },
+  "traceCount": 176,
+  "traceListSha256": "89095fac2d27ac52a08ae46e80c6d9769b8ab11db069250a0f74d562c075fde1",
+  "verdict": "No qualifying triplet in the 24 designs"
+}

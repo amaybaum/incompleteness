@@ -8,11 +8,15 @@ layers:
   and `papers/GR.md`, with **numerical probes** (Python 3) that instantiate every hypothesis and
   conclusion on the concrete operators, exactly in integer or rational arithmetic wherever the
   statements are integer identities.
-- **`lean-mathlib/`** — `OIBridge`, the Mathlib-based formal verification programme: 145 modules and,
-  at this commit, 3,135 named results, each printing its axiom dependencies (`propext`, `Classical.choice`,
-  `Quot.sound` and nothing else; no `sorry`, no `axiom`, no `native_decide`). It carries the
-  reconstruction theorems of `papers/GR.md` §3.3 and the OI → finite-QM completion classification,
-  and it is the project's main theorem-verification layer.
+- **`lean-mathlib/`** — `OIBridge`, the Mathlib-based formal verification programme. Its
+  [module index](lean-mathlib/OIBridge.lean) lists the imported proofs. They include the
+  reconstruction theorems of `papers/GR.md` §3.3 and the classification of finite operational
+  theories that realize the OI core. The proof files report axiom dependencies with
+  `#print axioms`. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+  The proofs exclude `sorry`, added axioms and `native_decide`.
+  At [checkpoint c437bbb](https://github.com/amaybaum/incompleteness/commit/c437bbb2af0a9e2cbe0deb1fabfd5591c9672d27),
+  the project reported 145 modules and 3,135 named results. Both counts refer only to that checkpoint.
+  The module index and the proof files are the current source.
 - **`coverage/LEDGER.json`** — the proof-coverage ledger: every canonical manuscript statement,
   the kernel theorem or probe that certifies it, its level (K3 exact / K2 / K1 / P probe / GAP),
   and the recorded delta between manuscript and formal statement. `tools/coverage_check.py`
@@ -32,6 +36,7 @@ mistaken for a verdict on the other.
 | The mapping the migration was planned from | [`MIGRATION-MANIFEST.md`](MIGRATION-MANIFEST.md) |
 | Where a **new** artifact goes | the programme/audit hierarchy — see [Where new artifacts go](#where-new-artifacts-go) below |
 | A specific round's freeze and its outcome | the round's own directory once migrated; until then, the root artifact named in the manifest |
+| The conditional proofs of December 2026 on measurement, access and composition | [Supplementary conditional proofs](#supplementary-conditional-proofs-december-2026) |
 | How to run the checks | [Running the checks](#running-the-checks), at the end of this file |
 
 **The research backlog and this file answer different questions, and the split is deliberate.**
@@ -61,7 +66,17 @@ location.
 
 ## The flagship result
 
-`OIBridge/GeneralCarrier.lean`, `main_result` — for every nonempty finite observable system:
+Two formal results answer different questions.
+
+The [representation theorem](lean-mathlib/OIBridge/Equivalence.lean)
+(`finite_horizon_equivalence`, `papers/Main.md` §3.4) states that, for a finite visible alphabet and
+every finite horizon, the stochastic laws, the visible marginals of finite reversible deterministic
+systems and the laws of finite-dimensional unitary systems with fixed-basis Born readout are one
+class. It holds for every such law and therefore selects none.
+
+The [classification theorem](lean-mathlib/OIBridge/GeneralCarrier.lean) (`main_result`)
+assumes complex matrix kinematics, tensor-product composites included. It characterizes the
+available operations on a nonempty finite system and its composites with finite ancillas.
 
     exact finite operational quantum mechanics
       ⟺  valid probabilities
@@ -72,15 +87,18 @@ location.
 
 Exactness means the available outcome families on the system and on every ancilla level are
 exactly the normalized finite Kraus instruments (`exactAll_iff_physical_general`). Both directions
-are kernel-internal with no external premise. Two of the five conditions are well-formedness
+are proved in Lean within that setting. Two of the five conditions are well-formedness
 requirements and three are substantive selection principles (`exactAll_iff_substantive`); each
 condition is independent of the other four and of the observation process, exhibited by a qubit
 theory realizing the sealed OI core that satisfies the other four and fails that one
-(`RankGapTheory.five_way_minimality`, witnesses `everywhereAvailable`, `countermodel`,
+([`five_way_minimality`](lean-mathlib/OIBridge/RankGapTheory.lean), witnesses `everywhereAvailable`, `countermodel`,
 `diagTheory`, `gapTheory`, `systemLoose`). Bare finite OI therefore does not select quantum
-mechanics (`oi_alone_not_qm`); the theorem classifies the OI-compatible completions and does not
-derive quantum mechanics from observation (`oi_compatible_classification`). The manuscript
-statement is `papers/GR.md` §3.3, *Theorem (operational-completion characterization)*.
+mechanics ([`oi_alone_not_qm`](lean-mathlib/OIBridge/GeneralCarrier.lean)). The theorem classifies
+the OI-compatible completions (`oi_compatible_classification`) and does not derive quantum mechanics
+from observation. Whether the full physical proposal supplies the kinematics and the required
+operations is open.
+See [Main §3.4](../papers/Main.md#34-the-characterization-theorem-necessity-of-the-conditions)
+and [GR §3.3](../papers/GR.md#33-gauge-fixing-and-the-dimensional-obstruction), *Theorem (operational-completion characterization)*.
 
 The three substantive principles are independent axes, not merely pairwise independent: every
 one of the eight patterns of holding and failing is realized by a well-formed theory carrying
@@ -169,8 +187,9 @@ of implementations or the observer architecture, none Lie-algebraic.
   discrete wave equation, stated over an arbitrary additive commutative group of field values
   with the spatial stencil abstract, so both the displayed nearest-neighbour form and the
   d-dimensional reading are instances.
-- `*_probe.py` — twenty-nine probe files, all run by CI. `gauge_certificates`, `structural_core`,
-  `staggered_relations`, `structural_chain`, `representation_bridge` and `time_reversal` are the
+- `*_probe.py` — the probe files; the CI workflow `.github/workflows/verify.yml` names those it
+  runs. `gauge_certificates`, `structural_core`, `staggered_relations`, `structural_chain`,
+  `representation_bridge` and `time_reversal` are the
   companions of the proof files above: every integer the Lean files submit to `decide` is
   recomputed by an independent construction. The rest instantiate the `OIBridge` theorems on
   explicit finite data — `bohr_frequency_probe.py` carries the F-series (F1–F81, one per
@@ -238,6 +257,64 @@ modules, in the order the development grew:
 `verification/audits/operational/milestone-finite-quantum-instruments.md` records an earlier checkpoint of this
 programme as a status artifact.
 
+## Supplementary conditional proofs (December 2026)
+
+Seventeen records under `programmes/oi-qm/reconstruction/` hold 92 standalone Lean files with 2,068 theorem declarations, supporting lemmas included. They study single steps of an operational reconstruction: preparation, access to records, measurement and disturbance, steering, composition, and what a later record can reveal.
+
+They are a separate research layer:
+
+- **Conditional.** The operational inputs are hypotheses of the theorems or part of the definitions in each file. In many files they already contain part of the quantum formalism: a unit disk or ball of conditional means, complex amplitudes with squared weights, or finite Kraus rows. No record derives these inputs from the OI core or from a microscopic law, and none selects quantum mechanics.
+- **Not manuscript coverage.** They change no row of `coverage/LEDGER.json` and no count, premise or status.
+- **Mathematics, not interpretation.** Lean checks the formal statements. The physical reading in a record is prose. Many statements concern finite tables; extensions to general measures or continuous families are separate where a record says so.
+- **Checked by replay.** Each file imports only `Std`. Continuous integration does not build these files. A replay of all 92 with the pinned toolchain succeeded, and every printed axiom report stays within `propext`, `Classical.choice` and `Quot.sound`.
+
+Each record lists its files one by one with their scope and limits. Most declarations are supporting lemmas, and some elementary ones recur: more than 30 files prove again that a square is nonnegative. The number measures the size of the work, not its physical significance.
+
+| Record | Files | Declarations | Inputs left open, for example |
+| --- | --- | ---: | --- |
+| [Contact relations for spectra, spreading of a free packet, entropy capacity, visibility for three directions, momentum exchange](programmes/oi-qm/reconstruction/action-1973-20261221/PRESERVATION.md) | L1–L5 | 64 | availability and cost of the contacts, the noise law, the geometry |
+| [Sum laws for a shared action scale, doubling tests, completion of covariances, repeated evidence](programmes/oi-qm/reconstruction/composition-1973-20261221/PRESERVATION.md) | L6–L10 | 92 | the contact equations, joint delivery, independent replenishment |
+| [Energy budget and coefficient tests along a chain of doubled frequencies, transfer and moment bounds for one common stock, records formed before a later choice](programmes/oi-qm/reconstruction/sequential-1973-20261221/PRESERVATION.md) | L11–L15 | 115 | the energy budget and the contact equations, calibration, one common causal law |
+| [Bounds on preparation information, leakage and replenishment, joint records of two possible questions](programmes/oi-qm/reconstruction/access-1973-20261221/PRESERVATION.md) | L16–L20 | 137 | the cover and instrument premises, a common calibrated service |
+| [Joint readers, stored pairs, discrimination and visibility, eraser tables, exclusive outcomes](programmes/oi-qm/reconstruction/readout-1973-20261221/PRESERVATION.md) | L21–L25 | 121 | common calibration, the response law, the restricted tests, the coherent amplitudes (L24) |
+| [Detector calibration, attenuation, first effects, returned branches, counts under one common law](programmes/oi-qm/reconstruction/update-1973-20261221/PRESERVATION.md) | L26–L30 | 124 | the complex linear model with finite Kraus rows (L28, L29), the matched-mixture tests, one common assignment of responses |
+| [Quadratic response, two-mode geometry, the cost of changing a joint law](programmes/oi-qm/reconstruction/closure-1973-20261221/PRESERVATION.md) | L31–L35 | 141 | conservation in a balanced mixer for every pair of inputs, common phase symmetry, the unit ball, accessibility of every later record |
+| [Path knowledge and return: support inequalities, comparison costs, inspection bounds](programmes/oi-qm/reconstruction/boundary-1973-20261221/PRESERVATION.md) | L36–L40 | 151 | positivity, isolation, conditional independence where used |
+| [Retained information, steering and conditional Bell comparisons](programmes/oi-qm/reconstruction/steering-1973-20261222/PRESERVATION.md) | L41–L45 | 162 | a unit disk for the conditional means (L44, L45), affinity and transfer conditions, the source of the pairs |
+| [Reciprocal preparations and readers, return calibration](programmes/oi-qm/reconstruction/reciprocal-1973-20261222/PRESERVATION.md) | L46–L50 | 182 | equality with the polar in a common pairing and the upper bound on that pairing, the restricted menu |
+| [Two readings on one returned system, planar recognition](programmes/oi-qm/reconstruction/two-read-1973-20261222/PRESERVATION.md) | L51–L55 | 183 | the returned system, a transverse witness, the coverage condition, reciprocity of the reader |
+| [Least disturbance by a measurement, compatible records, a marked path and its return](programmes/oi-qm/reconstruction/disturbance-1973-20261222/PRESERVATION.md) | L56–L60 | 147 | calibration, bounded conditional variation, the amplitude rule |
+| [When two directional optima certify a sharp return](programmes/oi-qm/reconstruction/optimality-1973-20261222/PRESERVATION.md) | L61–L65 | 119 | rates calibrated on a given disk, the finite input sets |
+| [How much one delivery can reveal, guessing and trial work](programmes/oi-qm/reconstruction/capacity-1973-20261222/PRESERVATION.md) | L66–L70 | 66 | compatible flags, the work law, a guessing limit |
+| [Which questions one record can answer when the choice comes later](programmes/oi-qm/reconstruction/late-choice-1973-20261222/PRESERVATION.md) | L71–L77 | 87 | a record fixed before the choice, projection moments |
+| [Which distinctions survive a measurement, simulation from split records](programmes/oi-qm/reconstruction/embedded-choice-1973-20261223/PRESERVATION.md) | L78–L85 | 98 | the information restriction, measurable recoding, affine responses on a disk (L79) |
+| [What a later record can reveal, propagation of records, reference tests](programmes/oi-qm/reconstruction/historical-access-1973-20261223/PRESERVATION.md) | L86–L92 | 79 | the clock law, joint availability of the inputs, propagation by one edge per tick (L89) |
+
+The results that bear most directly on quantum reconstruction, with their hypotheses:
+
+- **Shape of the state space in a plane** ([L53](programmes/oi-qm/reconstruction/two-read-1973-20261222/lean/L53.lean), `oneReference`). The settings are a reference direction (1, 0) and all points (s, F(s)) with −1 < s < 1, for a positive function F. Every setting has a linear reader that gives it the value 1, and readings of allowed states stay between −1 and 1. The reader of the reference is the reference direction itself, the reference and every other setting read each other reciprocally, and the segment between each setting and its opposite is allowed. Then the allowed states form exactly an ellipse. Smoothness is not assumed. `axisExample` shows that a restricted set of settings does not suffice. The result is planar and gives no complex structure and no composite systems; the reciprocity is an assumption.
+- **The quantum Bell bound from a disk** ([L44](programmes/oi-qm/reconstruction/steering-1973-20261222/lean/L44.lean), `tsirelson`, `canonical`, `outside`). For each setting and outcome of the first wing, let the pair of conditional means of the second wing lie in a unit disk. Then the CHSH value is at most 2√2. If the average means of the second wing also do not depend on the first wing's setting, the value 2√2 fixes the table uniquely. Without the disk, the value 4 occurs with the same independence. The disk carries the quantum restriction and is an assumption.
+- **Setting dependence under a disk condition** ([L45](programmes/oi-qm/reconstruction/steering-1973-20261222/lean/L45.lean), `characterization`, `chsh`, `operationalCost`). In a finite mixture of product responses, let each wing's mean in every term depend on both settings, and in every term and for each fixed remote setting let the pair of means at the wing's own two settings lie in a unit disk. Then the CHSH value is still at most 2. The class excludes deterministic responses at both settings (`constantControl`), so it does not cover the general completions of Main §3.3.
+- **Information against return** ([L34](programmes/oi-qm/reconstruction/closure-1973-20261221/lean/L34.lean), `both`, `guessLimit`, `average`). On a three-dimensional unit ball of states, take a two-outcome reading whose branches are affine and positive and whose outcome probabilities sum to 1. If its first outcome has probabilities A and B at two opposite poles, the return fidelity, averaged over inputs with isotropic first and second moments, is at most (2 + √(1 − (A − B)²))/3. The more the reading distinguishes the poles, the worse the mean return can be at best. The ball is an assumption.
+- **A quadratic response** ([L31](programmes/oi-qm/reconstruction/closure-1973-20261221/lean/L31.lean), `characterized`, `saturated`). A response that is conserved by a linear balanced mixer for all pairs of inputs, does not depend on a common phase and is least at zero input is a constant plus a nonnegative quadratic form. A bounded response on the same unbounded domain is constant. The result therefore concerns intensities and is not a derivation of the Born rule.
+
+These results are not claimed to be new; a comparison with the literature is outstanding.
+
+To replay all files, put the `bin` directory of the Lean version named in [`lean-mathlib/lean-toolchain`](lean-mathlib/lean-toolchain) first on `PATH` and run, from the repository root or from the unpacked release archive:
+
+```sh
+unset LEAN_PATH; bad=0
+for f in verification/programmes/oi-qm/reconstruction/*-1973-2026122[1-3]/lean/L*.lean
+do out=$(lean -j1 "$f" 2>&1) || { echo "failed: $f"; bad=1; }
+  if printf '%s\n' "$out" | grep -q "sorry"; then echo "incomplete proof: $f"; bad=1; fi
+  if printf '%s\n' "$out" | tr -d '\n' | grep -o 'depends on axioms: \[[^]]*\]' |
+    sed 's/.*\[//; s/\]//' | tr ',' '\n' | tr -d ' ' |
+    grep -qvxE 'propext|Classical\.choice|Quot\.sound'; then echo "other axiom: $f"; bad=1; fi
+done; echo "problems: $bad"
+```
+
+The run takes about ten minutes on one core. Running a single file prints the axioms of each of its theorems.
+
 ## The external boundary
 
 Each `OIBridge` theorem states its own hypotheses; the standard finite-dimensional facts the
@@ -286,44 +363,41 @@ that structure — and its first entry collapses the three primitive-source prin
 object: a theory generated by a context-, label-, and dagger-stable, elementary-driving
 implementation architecture is exactly finite operational QM
 (`SubstratumSource.genTheory_qm_of_quantumArchitecture`), with elementary drivability the decisive
-property the abstract stabilities do not entail (`diagGen_not_quantumArchitectureGenerated`). Its
-second entry fixes the interface between substratum interventions and implementation operators and
-proves a baseline no-go: the observable operators of bijective and phase interventions are monomial,
-and a theory whose available conjugations are all monomial has no control and is not QM, because a
-genuine two-state rotation is not monomial (`SubstratumInterface.monomialSource_not_qm`,
-`rot_not_monomial`) — finite bijective dynamics alone does not supply the decisive operator. Its third entry audits the
-decisive escape route, read-write coupling, and returns the no-go for the current axioms: a
-read-write family (a selectable local coupling, bijective at every parameter value) induces only
-permutation operators, which are monomial
-(`ReadWriteControl.readWriteOperator_monomial`); a strict interpolation toward the swap is not a
-bijection (`offDiagonal_interp_not_monomial`), so the tunable coupling produces no off-diagonal
-generator, and the memory-swap countercontrol shows bidirectional read-write is not off-diagonal
-controllability (`readWriteControl_independent`). Under the current axioms a continuously tunable
-off-diagonal coupling is an irreducible empirical addition; no control law is introduced to force
-it. Its fourth entry closes the structural audit: the class the substratum supplies — the monomials
-of the second entry, nothing added — is an architecture, context-stable, label-invariant and
-dagger-stable (`StructuralClosure.substratumClass_structurallyClosed`, through the elementwise form
-`monomial_iff_submonomial`), so for the substratum the quantum-architecture question is exactly
-elementary drivability (`quantumArchitecture_iff_drives_of_closed`); the substratum class does not
-drive the elementary transitions and its generated theory is not QM (`substratum_residual`), while
-any structurally closed extension that does drive them generates finite operational QM on every
-nonempty carrier (`substratum_plus_control_qm`) and QM is generated by such an extension
-(`qm_generated_by_substratum_extension`): current OI substratum plus continuous off-diagonal
-controllability is finite operational QM, the controllability being a hypothesis on the extension
-and not a property of the current substratum. The
-canonical OI⁺ statements are frozen and this audit does not modify them. The substratum-source form of
-the conclusion is propagated to the manuscripts (GR §3.3, with cross-references in Main §3.4, the
-Explainer, and book chapters 1 and 19) under its scope guards: not bare OI ⇒ QM, the controllability
-resource not derived from A1–A6, finite and endomorphic, nonempty finite carriers, the control
-resource an empirical extension of the current substratum, and no claim that the elementary control
-repertoire is minimal. The programme is publication-frozen at the substratum-source state, and the
-OI→QM derivation programme is closed at this commit: OI alone admits many theories; the concrete OI
-substratum supplies all of the structural requirements for quantum mechanics but not continuous
-state-mixing controllability; quantum mechanics is obtained exactly when that one remaining physical
-resource is added. The compact-semigroup redundancy of the inverse clause is proved
-(`INVERSE-CLAUSE-AUDIT.md`), and the control repertoire is cut to one continuously driven pair
-and the exchanges (`MINIMAL-REPERTOIRE-AUDIT.md`): the one physical resource beyond the substratum
-is a single continuously driven transition.
+property the abstract stabilities do not entail (`diagGen_not_quantumArchitectureGenerated`).
+
+The second entry gives the monomial operator shapes for the stated bijective and phase
+interventions. On `Fin 2`, `MonomialSource` requires every matrix representative of each
+available composite conjugation to be monomial at every extension level. Composite unitary
+control would make the nonmonomial rotation `rot` available (`rot_not_monomial`). The hypothesis rules out
+composite unitary control and `ExactAllFiniteEndomorphicQuantumOps`
+(`monomialSource_not_control`, `monomialSource_not_qm`). The mathematical instance
+`permTheory (Fin 2)` satisfies the hypothesis at every level
+(`ReadWriteNonvacuity.permTheory_fin2_monomialSource`).
+
+The third entry shows that the specified reversible read-write family induces permutation
+operators (`ReadWriteControl.readWriteOperator_monomial`). The chosen strict interpolation
+toward the swap is nonmonomial (`offDiagonal_interp_not_monomial`). The memory-swap example
+exchanges the selected states while its operators remain monomial
+(`readWriteControl_independent`).
+
+The fourth entry proves architecture closure, context stability, label invariance and dagger
+stability for the specified monomial implementation class
+(`StructuralClosure.substratumClass_structurallyClosed`). In this class a matrix has at most
+one nonzero entry per row and column (`monomial_iff_submonomial`). Its generated theory on `Fin 2` lacks
+composite unitary control and fails exact finite endomorphic completeness. The class fails
+elementary drivability (`substratum_residual`). A structurally closed class is a quantum
+architecture exactly when it drives the elementary transitions
+(`quantumArchitecture_iff_drives_of_closed`). A structurally closed extension that drives the
+elementary transitions generates exact finite endomorphic QM on every nonempty finite carrier
+(`substratum_plus_control_qm`). Every theory satisfying that completeness property admits such
+a generating extension (`qm_generated_by_substratum_extension`). Native physical sourcing
+of the required control remains open.
+
+The Level I publication freeze recorded the substratum-source form, presented in GR §3.3,
+Main §3.4 and book chapters 1 and 19. The compact-semigroup argument establishes redundancy
+of the inverse clause (`INVERSE-CLAUSE-AUDIT.md`). The minimal-repertoire result establishes
+the sufficiency of one continuously driven pair and the exchanges in that package
+(`MINIMAL-REPERTOIRE-AUDIT.md`).
 
 **Level II (OI_Q): the typed completion.** A new thread, with bare OI and the frozen Level I
 statements untouched, asks whether "endomorphic" in the Level I conclusion is a physical limitation or
@@ -917,23 +991,23 @@ carrier the closure with the core does not entail phase-free richness
 under the closure quantum mechanics is exactly phase-free richness (`derivedOI_qm_iff_phaseFree`).
 Thirty-one named results, each printing only `propext`, `Classical.choice`, `Quot.sound`. Not
 claimed: that the drive is independent of observation incompleteness in the manuscripts' sense,
-whose A1–A6 are not `DerivedOI`; that `DerivedOI` exhausts what bare OI entails; that the
+whose substratum conditions are not `DerivedOI`; that `DerivedOI` exhausts what bare OI entails; that the
 substratum theory is a physical theory beyond the finite operational formalism; that any
 manuscript statement changes, which is a propagation round of its own. Guards `R7-RB0` and
 `R7-RB1`.
 
 `MANUSCRIPT-AXIOM-AUDIT.md` and `OIBridge/ManuscriptAxioms.lean` test the Route B witness against
-the manuscripts' own structural assumptions A1–A6 of the Substratum paper, each quoted verbatim
-and given a representability verdict before any proof, with a scope repair recorded at review.
+the conditions on a substratum that the Substratum paper stated at the audit's base, finiteness of the configuration space (the scope
+of the reconstruction theorem) and A2–A6, each given a representability verdict before any proof, with a scope repair recorded at review.
 Every one of the six is a condition on a substratum `(S, φ)`, and a finite operational theory has
 no distinguished underlying substratum: what it carries is the realized sealed core, which
 nothing in the interface identifies with the manuscripts' `S` and `φ`. So no manuscript-level
-A1–A6 conjunct is presently a faithful predicate of the bare theory. A1 and A2 have exact
+conjunct of these conditions is presently a faithful predicate of the bare theory. Finiteness and A2 have exact
 realized-core images (`A1Realized`: the core has eight states and every level is finite;
 `A2Realized`: the core's dynamics and its inverse are one-outcome transported permutation
 channels), and both images hold for the witness (`substratumTheory_A1`, `substratumTheory_A2`)
 and for quantum mechanics (`a1_every_theory`, `a2_of_control`), so neither image separates the
-two; at the substratum level A1 and A2 are formalization gaps, absent a sourcing or
+two; at the substratum level finiteness and A2 are formalization gaps, absent a sourcing or
 identification map. A3–A6, bounded coupling degree, center independence, linearity of the wave
 equation and background independence, additionally require the spatial and algebraic form of
 the substratum; each is recorded as a formalization gap with the missing interface named, a
@@ -951,7 +1025,7 @@ to be the only one, and what such a sourcing must make executable is a continuou
 mixing family at the relevant levels, as phase-free richness asks, not a single non-monomial
 gate. Eleven named results, each printing only `propext`, `Classical.choice`,
 `Quot.sound`. Not claimed: the pass asserts nothing about whether the witness satisfies any of
-A1–A6 in the manuscript sense, nothing about the strongest OI ⇒ QM claim in either direction,
+these conditions in the manuscript sense, nothing about the strongest OI ⇒ QM claim in either direction,
 nothing about whether the lift is derivable or unique; no manuscript changes. Guard `R7-MAX`.
 
 `LIFT-AUDIT.md` and `OIBridge/LiftAudit.lean` test the first candidate for a derived
@@ -1003,11 +1077,11 @@ facts are not operational availability; `substratumTheory` is the current kernel
 automatically the faithful image; `SubstratumAvail` is audited primitive by primitive, the
 diagonal phases in particular; and no executability question is asked, the module naming neither
 `LayerFlowExecutable` nor any intermediate-time unitary. Q1: `Substratum` is built from the
-second-order rule, its phase-space map and lattice translations; A1, A2 and A5 are stated
+second-order rule, its phase-space map and lattice translations; the finiteness predicate `A1`, A2 and A5 are stated
 outright, A3 with the degree as a parameter and in family form, A4 with the gauge as a parameter;
 A6 is a gap and has no predicate, the alphabet carrying no internal index and the manuscript
 statement admitting two readings the round does not adjudicate; the manuscripts' discrete wave
-rule on a finite cubic torus is an instance and satisfies A1–A5 as stated (`waveSubstratum_A1`
+rule on a finite cubic torus is an instance and satisfies the finiteness predicate `A1` for a finite alphabet and A2–A5 as stated (`waveSubstratum_A1`
 to `waveSubstratum_A5`). Q2: the observer's write access, the read-write families at every level,
 generates the least architecture containing the exchanges, identified as `permClass`, the scaled
 partial permutation matrices, canonical in both directions (`permClass_arch`,
@@ -1261,7 +1335,7 @@ availability off the CT2 path. The kernel module `OIBridge/ExecSource.lean` deci
 stated access, negatively: a theory generated by an architecture that executes such a flow has a
 non-monomial admissible operator at level one, so the architecture is not configuration-level
 (`exists_nonMonomial_of_layerFlowExecutable`, `not_configurationLevel_of_layerFlowExecutable`);
-the observer theory of every substratum executes no such flow, its own shear and swap layers
+the observer theory of every substratum with finitely many sites and a finite alphabet executes no such flow, its own shear and swap layers
 included, and the wave substratum's swap layer moves a configuration for every nontrivial
 alphabet, so its observer theory does not execute its own swap-layer flow
 (`obs_not_layerFlowExecutable`, `obs_not_layerFlowExecutable_shear`,
@@ -1311,7 +1385,7 @@ projected observer operator on visible distributions: a scaled matrix unit is mo
 Kraus form of a classical stochastic map has monomial Kraus operators and the channel preserves diagonal
 states, and a theory generated by a class of such operators over the stated access executes no layer flow (`single_isMonomial`,
 `stochasticChannel_kraus_monomial`, `stochasticChannel_preservesDiag`, `stochastic_not_layerFlowExecutable`).
-The generator reading: the substratum theory, and the observer theory of every substratum at its own
+The generator reading: the substratum theory, and the observer theory of every substratum with finitely many sites and a finite alphabet at its own
 swap layer, has the gate at time one available at every level and executes the flow at no level
 (`avail_one_not_layerFlowExecutable`, `obs_swap_avail_one_not_layerFlowExecutable`). The countercontrol:
 the lift-extended class contains the lifts it is named for (`coherentLiftClass_contains_lift`). Verdict:
@@ -1639,7 +1713,7 @@ added or reported as sourced. The round works with one predicate of a theory's a
 `NonnegBounded`, every available composite one-outcome operation preserving nonnegative entries,
 reached through the implementation class and the realization theorem
 (`nonnegBounded_of_bijectionLevel`) and carried by the sourced theory and by the observer theory of
-every substratum (`permTheory_nonnegBounded`, `obsTheory_nonnegBounded`). The census puts the
+every substratum with finitely many sites and a finite alphabet (`permTheory_nonnegBounded`, `obsTheory_nonnegBounded`). The census puts the
 configuration bijections, the read-write operators and the substrate's own update inside the class
 (`permMatrix_preservesNonneg`, `readWrite_preservesNonneg`, `obs_dynamics_preservesNonneg`) and the
 phase operator outside it, represented and not sourced (`phaseOperator_outside_ceiling`). The phase
@@ -1672,8 +1746,8 @@ carried to `Substratum.Conf`. Determination is tested by one predicate of the dy
 `EnsembleDetermined φ`, exactly one invariant probability law, invariance being the only ensemble
 constraint the architecture states. The positive route the round's scope amendment admits is stated
 first: a transitive dynamics determines its ensemble, the orbit-uniform law, by the kernel's
-single-orbit uniqueness (`ensembleDetermined_of_transitive`). It is then closed by the
-architecture's own axiom. A5, additivity, gives `F 0 = 0`, so the phase-space step fixes the
+single-orbit uniqueness (`ensembleDetermined_of_transitive`). It is then closed under
+additivity, the kernel predicate `A5`, which gives `F 0 = 0`, so the phase-space step fixes the
 all-zero configuration (`phi_fixes_zero`, `waveSubstratum_phi_fixes_zero`); the singleton `{0}` and
 the orbit of any other configuration are disjoint nonempty invariant sets, which is exactly the
 hypothesis of `invariance_does_not_select`; so invariance leaves the law undetermined
@@ -1689,7 +1763,7 @@ configurations; and `vis` lives on the census core. Verdict: outcome A, the inte
 legs, the ensemble leg by theorem; stage 2 is not entered, so the induced process is not defined and
 no divisibility predicate exists in the kernel. No claim of refutation, of a limit on what an
 extension could supply, of anything about divisibility or Markovianity, or of a predicate for A6;
-the ensemble result is conditional on A5 and on a configuration space carrying more than the zero
+the ensemble result is conditional on additivity (`A5`) and on a configuration space carrying more than the zero
 configuration, and both hypotheses are stated. Twelve named results, each printing only `propext`,
 `Classical.choice`, `Quot.sound`. Guard `R7-SOI`.
 
@@ -2289,7 +2363,7 @@ executes one frozen candidate at evidence level 2 in `OIBridge/HexLatticeGas.lea
 streaming-and-collision lattice gas on `Fin 2 → ZMod L` with alphabet `Fin 6 → ZMod 2` — six
 directions `hexDir`, the chiral on-site collision `hexCollide` moving the five head-on and
 three-body states, streaming `hexStream`, the gas `hexGas`, and the kernel's `Substratum`
-consumed unmodified as `hexSubstratum L` with rule `F c = Φ c + Φ⁻¹ c`. `HB0`: A1, A2, A3 with
+consumed unmodified as `hexSubstratum L` with rule `F c = Φ c + Φ⁻¹ c`. `HB0`: the finiteness predicate `A1`, A2, A3 with
 degree 6 and `A4Exact` hold (`hexSubstratum_A1` … `hexSubstratum_A4Exact`) and A5 fails on the
 recorded witness (`hexSubstratum_A5_witness`, `hexSubstratum_not_A5`); the graph sector
 `prevOf x = Φ⁻¹ (curOf x)` is invariant and carries the gas (`hexSubstratum_sector`) and mass is
@@ -2313,7 +2387,7 @@ consuming it, otherwise HO, and no claim about higher orders. `HB3`: the block-c
 state at `L = 4`, `b = 2` does not close (`hb3a_block_state_not_closed`, `hb3a_no_closure`) and
 the charge sectors are invariant (`hexGas_bijOn_sector`) — H3 HO, no timescale asserted. **Round
 H-B is not reported closed**: the execution establishes a reversible fluid witness in the
-A1–A4, ¬A5 class, and whether that class is admissible as OI physics is recorded as open.
+class of substrata with a finite configuration space satisfying A2–A4 with a non-additive rule; whether it meets the remaining conditions is open.
 Seventy-one named results, no `sorry`, no `axiom`, no `native_decide`, every axiom line within
 `propext`, `Classical.choice`, `Quot.sound`; all eight definition slots fired; no manuscript
 edit. Guard `R7-HYB` pins the preregistration blob by content, certifies the strengthened
@@ -2465,7 +2539,7 @@ survived. `OIBridge/A6Instantiation.lean` packages the manuscripts' six-fold lin
 `Substratum` of the kernel's own structure with **no field added** — the cubic torus, the
 six-component alphabet over `ℤ/qℤ`, the axis neighbourhood, the link-valued coupling as a parameter
 and the second-order term carried by the leap — and proves the bridge equation identifying the
-packaged carrier's update map with the interface's link-coupled map, `A1`–`A5` on that carrier
+packaged carrier's update map with the interface's link-coupled map, the finiteness predicate `A1` and `A2`–`A5` on that carrier
 (`A4Exact` **under the translation-invariance hypothesis on the link coupling**, which is part of
 the statement and travels with it), a non-scalar additive automorphism of the six-component
 alphabet removing the singleton-index degeneracy for this carrier, and the separate stronger
@@ -2476,7 +2550,7 @@ in two, and the split is the load-bearing result: the **covariance statement** c
 `A6Cov` at `V = Fin 6 → ℂ` with no new definition and no structure added, with the manuscripts'
 site-dependent transformation proved to be an instance of the interface's transformation class both
 in `ℂ`-linear and in matrix-unitary form — while the **carrier** does not, the complex carrier being
-proved **not** to be a `Substratum` satisfying `A1`, since `A1` is finiteness. `A1` is not weakened,
+proved **not** to be a `Substratum` satisfying the finiteness predicate `A1`, and the finiteness predicate `A1` is not weakened,
 no second substratum structure is introduced, and no unitary group, inner product, condensate, state
 or cubic action enters the interface. The covariant form reaches the second-order dynamics at both
 alphabets. Twenty-five named results, no `sorry`, no `axiom`, no `native_decide`, every axiom line

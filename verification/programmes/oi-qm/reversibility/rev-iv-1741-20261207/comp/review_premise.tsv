@@ -1,0 +1,37 @@
+# Premise review of REV-IV (plan section 4; ruling 3), verdicts transcribed by the writer.
+# Source: the independent premise review of the record at 728e5eba956875320ed2a86bcc53c7ae507777d6,
+# which checked each REV-DEP derivation used as a premise from main (REV-DEP at 6555041d, text base 3bc7a926).
+# The review text is not part of this record; this file carries its verdict column and the scope it states.
+# Columns: premise (REV-DEP row), verdict (VALIDATED | VALIDATED-NARROWER | NOT-VALIDATED), scope supported.
+H1	VALIDATED	observational incompleteness is definitional; no property of phi used
+H5	VALIDATED	readback bound for every visible process with the stated gap; no condition on any realization
+H6	VALIDATED	unavoidable hidden predictive memory (a)-(c) for every deterministic completion (proof uses the forward step only)
+H8	VALIDATED	W5 sufficient by definition; G neither necessary nor sufficient; no corpus statement
+H9	VALIDATED	W1 sufficient and strictly weaker than G; fails with no condition; W1 not necessary
+H10	VALIDATED	on a finite carrier the statement entails G
+H11	VALIDATED	return of every state of a finite carrier entails G
+H11p	VALIDATED	finite carrier: sufficient at W1 and W2s; fails with no condition
+H11pp	VALIDATED	every state of E returns, for every finite map
+H12-2	VALIDATED	readback plus recurrence as stated
+H12-4	VALIDATED	(NR) sufficient on any measurable carrier with any measurable map; (REV) alone insufficient (C-1)
+H12-6m	VALIDATED	FI-inf (pointwise in h) with measurable coincidence sets and (NR) after a non-permutation Gamma_s suffice; dropping FI-inf not shown
+H13p	VALIDATED	U_phi unitary iff phi is a permutation
+H13p-at	VALIDATED	W2 (finite carrier: W2s) sufficient at law level through an extension of phi restricted to E; fails with no condition
+R14	VALIDATED	(i) maximal retention sufficient at W1, fails with no condition, W1 not sharp; (ii) retention required for memory-bearing laws needs nothing (H6(b)); not a W5 statement
+R16b	VALIDATED	counting measure invariant iff bijective (finite carrier)
+R19a	VALIDATED	the observer-selection theorem's proof consumes no condition on the update (sketch-level rigor)
+R19b	VALIDATED-NARROWER	no dissipative gap and no exponential mixing on the eventual image, under every invariant law and for t >= n; fails on the whole carrier of a non-injective map
+R20a	VALIDATED	W5-type record preservation gives injectivity on pairs carrying distinct records (W6), not G
+R21	VALIDATED	Stage 1 construction needs nothing; C2-structural clause as R14; recurrence clause as H12/(NR)
+R22	VALIDATED	cone, local-rule cone and Bell corollary use no inverse
+R23	VALIDATED	definitional membership checks
+R24-RIGID	VALIDATED-NARROWER	sufficiency of G only (kernel); need = G not supported
+R24-HIST	VALIDATED	bound (2) under invariance (W3) plus the stated read/write operation
+R24-GLUE	VALIDATED	existence construction; bijection in the conclusion
+R25	VALIDATED-NARROWER	G used by the proof route and W1/W2/W2s collapse to G under its counting; the stated A.8/A.9 hold for every deterministic map
+R26	VALIDATED	the characterization and (iv) need no condition on the update; the no-supply clause is a separate B row
+R28	VALIDATED	non-permutation witness lemma as stated
+R29	VALIDATED	G follows from the row's own (xiii) update, not from item (iii)
+R30	VALIDATED	physical-memory theorem and mixing form use no bijection
+R31	VALIDATED	predictive quotient needs only determinism; ledger extension constructed
+R32	VALIDATED	exact count over the set of bijections
