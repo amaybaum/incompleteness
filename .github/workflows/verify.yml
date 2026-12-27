@@ -43,7 +43,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.head_ref == 'ci/qm-r1-metered-verification' && github.base_ref == 'main' &&
       github.actor == 'amaybaum' && github.run_attempt == '1' &&
-      github.event.before == 'b06d38c33507b003a350c3bb0d86217748565e5f' && github.event.after == github.event.pull_request.head.sha
+      github.event.before == '223fb000b09a22468a4960a9d2f90f27f51498cd' && github.event.after == github.event.pull_request.head.sha
     permissions:
       contents: read
       actions: read
@@ -52,12 +52,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 9
     steps:
-      - name: Restricted WP3 gate checkpoint
+      - name: Restricted WP3 primary checkpoint
         shell: bash
         env:
           WP_READ: ${{ github.token }}
         run: |
-          ulimit -t 2
+          ulimit -t 16
           exec /usr/bin/python3 -I -B -S - <<'WP3_PY'
           """WP-3 proof-free gate or approved fixture. Rendered inline, no PR checkout."""
           import base64
@@ -76,7 +76,7 @@ jobs:
 
           # A qualification caller is separately inspected by the sole off-run issuer.
           # No data from an investigator selects the controller, limits or entry point.
-          CONFIG = {'ticket': {'phase': 'gate', 'pins': 'cd4b26e3cca61e54de73f72837e229b49aef09a592ccbc5ad2a812a82239c1ed', 'lean': 0, 'worker': 8, 'other': 11, 'expires': 1798377720, 'prior': 'd458a3e8339048341dd915793a80fe61129135a436976f2f04a9b202577149ad', 'issuer': 'QM-WP3-QUAL-20261227-01', 'parent': 'b06d38c33507b003a350c3bb0d86217748565e5f', 'caller': 'e507065c1637ad01b3c3fead7b86c72824b6ef7571f951cbf44772d96266c34c'}, 'pins': {'guard.py': ['f98e630562edaf81dec7a99050af98ed6d7b5e32', 'verification/infrastructure/r1/guard.py', '523f52071f2cc550ead6e9ed5a6ec15c28bb3e206c2dd920ff618f8f4687b8c9'], 'control.py': ['f98e630562edaf81dec7a99050af98ed6d7b5e32', 'verification/infrastructure/r1/control.py', '1e84b1713af4359e9a1a966c3aafea558538f1b4eb8e9646b6ecec6b8d4ff143']}, 'parent': 'b06d38c33507b003a350c3bb0d86217748565e5f', 'parent_cpu': 2}
+          CONFIG = {'ticket': {'phase': 'primary', 'pins': 'e3e382d4e2333abc980b2e8422a1114f13749bb68de709d6c0950b2e50a54e18', 'lean': 43, 'worker': 0, 'other': 17, 'expires': 1798379927, 'prior': 'a47847f849db88b1bbbf6ade06a529c68a0ceb53cee7226d02e793a2b5e4332c', 'issuer': 'QM-WP3-QUAL-20261227-01', 'parent': '223fb000b09a22468a4960a9d2f90f27f51498cd', 'caller': 'ca14d737af73692df985c32c55309875df4888260f55bb59aef7076ad7d4702d'}, 'pins': {'guard.py': ['f98e630562edaf81dec7a99050af98ed6d7b5e32', 'verification/infrastructure/r1/guard.py', '523f52071f2cc550ead6e9ed5a6ec15c28bb3e206c2dd920ff618f8f4687b8c9'], 'qualify.py': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/qualify.py', '44dbf2cf71477012fb234f9aeb97418f3e6ba18ce6700e65f1af1df1e79df137'], 'distribution.py': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/distribution.py', '213044c4800b911298af323736e2cd6de62cc61ac3796ba76d28a5237719e32e'], 'Five.json': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/Five.json', '9e7b84ff79184f7f478ad1afca7210a66062c65150d09f0582d1a3fc0791a5fb'], 'Initial.json': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/Initial.json', '7ccb2c5c58b7b42595ecadc1e769189b4cfd5ee2721b1fc58582726befeaf61f'], 'Toolchain.sha256': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/Toolchain.sha256', '93b9d53d27d1d1d8f3588fd7c8619356821fddd63615da1937c9af5409629f54'], 'FiveInventory.lean': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/FiveInventory.lean', '8b6adb21c99b2488d54b9e972de8ca9a0bb6f3c55f04d68ad51186ea30083ee7'], 'R1Debit.lean': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/R1Debit.lean', 'eb38e22a301ac70d50d9a18e24c71698ac7fd6b67c534c5adf6fd5e90e9af39f'], 'R1Pair.lean': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/R1Pair.lean', 'd31ef19b0b7ac313f60c3a5a01680f4015664e7b33b09847025b8492cae1e2d7'], 'BudgetParallel.lean': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/BudgetParallel.lean', '327bb7c8ef771c69c794d03351374582ee704072a3228d48f724fe60919cfc2e'], 'BudgetSerial.lean': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/BudgetSerial.lean', '74266d41d1882b956985fe590376bf77e4c31a9b7db1777c3be8e5e4855f28c4'], 'BudgetJoin.lean': ['ADMITTED_HEAD', 'verification/infrastructure/wp3-qual/BudgetJoin.lean', '28a1887326d04207a8f8b148e31336d77625ba0015501954c2dd61272a5c677f']}, 'parent': '223fb000b09a22468a4960a9d2f90f27f51498cd', 'parent_cpu': 16}
           REPO = "amaybaum/incompleteness"
           BRANCH = "ci/qm-r1-metered-verification"
           API = "https://api.github.com/repos/" + REPO + "/"
@@ -205,7 +205,10 @@ jobs:
                   tools = Path(tmp)
                   for name, pin in CONFIG["pins"].items():
                       need(re.fullmatch(r"[A-Za-z0-9_.-]+", name) and not name.startswith("."), "path")
-                      fetch(pin, tools / name)
+                      selected = key['head'] if pin[0] == 'ADMITTED_HEAD' else pin[0]
+                      need(re.fullmatch(r'[a-f0-9]{40}', selected), 'input revision')
+                      fetch([selected, pin[1], pin[2]], tools / name)
+                  record['fetched'] = {n: sha((tools / n).read_bytes()) for n in CONFIG['pins']}
                   sys.path.insert(0, str(tools))
                   import guard
                   meter = guard.Meter(dict(other=key["worker"], lean=key["lean"]), isolated=True)
@@ -216,6 +219,7 @@ jobs:
                       gate_controls(meter, scratch)
                       record["worker_policy"] = "fork and network denial, shared thread CPU stop, cancellation"
                   else:
+                      need(key['phase'] in ('primary','clean'), 'unapproved phase')
                       import qualify
                       qualify.run(record, tools, meter)
                   need(all(v == 0 for v in meter.left.values()), "incomplete ticket set")

@@ -144,7 +144,10 @@ def main():
         tools = Path(tmp)
         for name, pin in CONFIG["pins"].items():
             need(re.fullmatch(r"[A-Za-z0-9_.-]+", name) and not name.startswith("."), "path")
-            fetch(pin, tools / name)
+            selected = key['head'] if pin[0] == 'ADMITTED_HEAD' else pin[0]
+            need(re.fullmatch(r'[a-f0-9]{40}', selected), 'input revision')
+            fetch([selected, pin[1], pin[2]], tools / name)
+        record['fetched'] = {n: sha((tools / n).read_bytes()) for n in CONFIG['pins']}
         sys.path.insert(0, str(tools))
         import guard
         meter = guard.Meter(dict(other=key["worker"], lean=key["lean"]), isolated=True)
@@ -155,6 +158,7 @@ def main():
             gate_controls(meter, scratch)
             record["worker_policy"] = "fork and network denial, shared thread CPU stop, cancellation"
         else:
+            need(key['phase'] in ('primary','clean'), 'unapproved phase')
             import qualify
             qualify.run(record, tools, meter)
         need(all(v == 0 for v in meter.left.values()), "incomplete ticket set")
