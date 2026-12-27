@@ -35,6 +35,263 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  wpbind:
+    name: QM2061 restricted verification
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'synchronize' &&
+      github.repository == 'amaybaum/incompleteness' && github.event.pull_request.head.repo.full_name == github.repository &&
+      github.base_ref == 'main' && github.actor == 'amaybaum' && github.run_attempt == '1' &&
+      github.event.after == github.event.pull_request.head.sha &&
+      ((github.event.number == 2071 && github.head_ref == 'ci/qm-2061-restricted-binding' && github.event.before == '6020956d82eedad4964a8d22fdd2d97d517e5a71') ||
+      (github.head_ref == 'research/qm-integrated-reconstruction-2061' && contains(github.event.pull_request.body, '[QM2061:armed]')))
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: One reviewed group under external release
+        shell: bash
+        env:
+          WP_READ: ${{ github.token }}
+        run: |
+          ulimit -t 18
+          exec /usr/bin/python3 -I -B -S - <<'WP3_PY'
+          """Single authenticated #2061 job. Read-only. No checkout or shell input."""
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import resource
+          import signal
+          import sys
+          import tempfile
+          import time
+          import urllib.request
+          import zlib
+
+          PARENT = '6020956d82eedad4964a8d22fdd2d97d517e5a71'
+          DEMO = 'ci/qm-2061-restricted-binding'
+          SCI = 'research/qm-integrated-reconstruction-2061'
+          ROOT = 'verification/infrastructure/qm2061/'
+          RESEARCH = 'verification/programmes/oi-qm/reconstruction/integrated-2061/lean/QM2061/'
+          FIXTURE = '04ba3991c70093cf3d6b960f113af69601ef302e82a787d01baa0ee9fa9b9b95'
+          ENGINE = '7745fd5d4fc1c705e6f80152be88a3b70f31ab9d802f986786798a950a08f0e2'
+          AUTH = '9231afd0516c362dfaae4f480a53edffddb98123017a53f3a3208cc510161a5d'
+          PINS = {'guard.py': ['f98e630562edaf81dec7a99050af98ed6d7b5e32', 'verification/infrastructure/r1/guard.py', '523f52071f2cc550ead6e9ed5a6ec15c28bb3e206c2dd920ff618f8f4687b8c9'], 'distribution.py': ['4d1418d0251f16fcf935f8acd7dbeb69e8b9991a', 'verification/infrastructure/wp3-qual/distribution.py', '213044c4800b911298af323736e2cd6de62cc61ac3796ba76d28a5237719e32e'], 'Toolchain.sha256': ['4d1418d0251f16fcf935f8acd7dbeb69e8b9991a', 'verification/infrastructure/wp3-qual/Toolchain.sha256', '93b9d53d27d1d1d8f3588fd7c8619356821fddd63615da1937c9af5409629f54']}
+          REPO = "amaybaum/incompleteness"
+          API = "https://api.github.com/repos/" + REPO + "/"
+          TOKEN = os.environ.pop("WP_READ")
+          TEMP = Path(os.environ["RUNNER_TEMP"])
+          record = {"schema": "bind-v1", "started": time.time(), "result": "deny", "jobs": []}
+
+
+          def need(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+
+          def sha(raw):
+              return hashlib.sha256(raw).hexdigest()
+
+
+          def get(path, size=300000):
+              request = urllib.request.Request(API + path, headers={
+                  "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",
+                  "User-Agent": "WP3-limited-read", "Cache-Control": "no-cache"})
+              with urllib.request.urlopen(request, timeout=12) as response:
+                  need(response.url == API + path, "unexpected redirect")
+                  result = response.read(size + 1)
+                  need(len(result) <= size, "response too large")
+                  return json.loads(result)
+
+
+          def take(item, expected, directory):
+              need(item == expected, "wrong activation")
+              need(int(time.time()) + 60 < expected["expires"], "expired")
+              # First attempt, one hosted job id and its host-issued unique runner identity.
+              # Another invocation on the same runner cannot reuse this immutable spend.
+              marker = directory / ("wp3." + str(expected["run"]) + ".spent")
+              with marker.open("xb") as f:
+                  f.write(json.dumps(expected, sort_keys=True).encode())
+                  f.flush()
+                  os.fsync(f.fileno())
+
+
+          def hexhash(value, length=64):
+              return isinstance(value, str) and re.fullmatch('[a-f0-9]{' + str(length) + '}', value)
+
+
+          def check_job():
+              e = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+              pr = e["pull_request"]
+              branch = pr["head"]["ref"]
+              pull = e["number"]
+              neutral = branch == DEMO and pull == 2071 and e["before"] == PARENT
+              need(neutral or (branch == SCI and pull != 2071 and '[QM2061:armed]' in (pr["body"] or '')),
+                   "disabled")
+              need(e["action"] == "synchronize" and e["sender"]["id"] == pr["user"]["id"] == 7273571
+                   and os.environ["GITHUB_ACTOR"] == "amaybaum", "actor")
+              need(pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"] == REPO
+                   and pr["base"]["ref"] == "main" and e["after"] == pr["head"]["sha"], "ancestry")
+              need(os.environ["GITHUB_JOB"] == "wpbind" and os.environ["GITHUB_RUN_ATTEMPT"] == "1"
+                   and os.environ["GITHUB_REF"] == f"refs/pull/{pull}/merge", "attempt or ref")
+              runner = os.environ["RUNNER_NAME"]
+              run = int(os.environ["GITHUB_RUN_ID"])
+              job = [j for j in get(f"actions/runs/{run}/attempts/1/jobs?per_page=100", 2500000)["jobs"]
+                     if j["name"] == "QM2061 restricted verification" and j["status"] == "in_progress"]
+              need(len(job) == 1 and runner == job[0]["runner_name"] == "GitHub Actions " + str(job[0]["runner_id"]),
+                   "ambiguous hosted identity")
+              merge = os.environ["GITHUB_SHA"]
+              commit = get("git/commits/" + merge)
+              parents = [p["sha"] for p in commit["parents"]]
+              need(commit["sha"] == merge and len(parents) == 2 and parents[1] == e["after"], "parent pair")
+              return dict(run=run, attempt=1, job=job[0]["id"], runner=runner, parent=e["before"],
+                          base=parents[0], event_base=pr["base"]["sha"], head=e["after"], merge=merge,
+                          pull=pull, branch=branch, mode="neutral" if neutral else "balanced")
+
+
+          def bind(key, live):
+              need(set(key) == set(live) | set("group count expires ledger grant review owner authority protocol "
+                  "workflow phase prior primary lean other session".split()), "schema")
+              need(all(key[k] == v for k, v in live.items()), "job binding")
+              need(all(hexhash(key[k]) for k in ('group', 'ledger', 'grant', 'review', 'authority',
+                                                 'protocol', 'workflow', 'prior')), "digests")
+              n = key["count"]
+              need(type(n) is int and 1 <= n <= 5 and key['lean'] == 7+6*n and key['other'] == 19,
+                   "envelope")
+              need(type(key["expires"]) is int and key["expires"] <= time.time()+900
+                   and type(key['owner']) is int and hexhash(key["primary"], 40), "window")
+              neutral = key["mode"] == "neutral"
+              if neutral:
+                  need(key['group'] == FIXTURE and n == 2 and key['owner'] == 8123073480
+                       and key['authority'] == AUTH and key['primary'] == key['head']
+                       and key['phase'] == 'neutral' and key['session'] == 'QM-WP3-BIND-20261227-01'
+                       and key['prior'] == '0'*64, "neutral scope")
+              else:
+                  need(key['owner'] > 8123073480 and key['authority'] != AUTH and key['phase'] in ('early','fix','clean')
+                       and re.fullmatch('QM-2061-[A-Z0-9-]{3,60}', key['session']), "science scope")
+                  clean = key['phase'] == 'clean'
+                  need((key['primary'] != key['head']) == clean and (key['prior'] != '0'*64) == clean, "provenance")
+
+
+          def verify_authority(key):
+              c = get("issues/comments/" + str(key["owner"]))
+              need(c['issue_url'] == API+'issues/2061' and c['user']['id'] == 7273571
+                   and c['created_at'] == c['updated_at'] and sha(c['body'].encode()) == key['authority'], "owner record")
+              if key['mode'] == 'balanced':
+                  # Separate exact post-disclosure coordinating record under future owner authority.
+                  label = 'QM2061 released after seven verified freezes' + '\n'
+                  lines = [key[k] for k in ('session', 'protocol', 'workflow', 'grant')]
+                  need(c['body'].startswith(label + '\n'.join(lines) + '\n') and len(c['body'].splitlines()) >= 6,
+                       'no disclosure receipt')
+              for ref in {key['merge'], key['head']} | ({key['base']} if key['mode']=='balanced' else set()):
+                  entry = get("contents/.github/workflows/verify.yml?ref=" + ref, 1000000)
+                  need(sha(base64.b64decode(entry['content'])) == key['workflow'], 'workflow identity')
+              pr = get('pulls/'+str(key['pull']))
+              need(pr['draft'] and pr['state']=='open' and pr['head']['sha'] == key['head']
+                   and pr['merge_commit_sha'] == key['merge'], 'live draft')
+
+
+          def admit(live):
+              record["live"] = live
+              prefix = "QM2061 activation " + str(live["run"]) + "\n\n```json\n"
+              for _ in range(46):
+                  comments = get("issues/" + str(live["pull"]) + "/comments?per_page=100", 2500000)
+                  need(len(comments) < 100, "comment pagination")
+                  matches = [c for c in comments if c["user"]["id"] == 7273571 and c["body"].startswith(prefix)]
+                  if matches:
+                      need(len(matches) == 1, "duplicate approval")
+                      c = matches[0]
+                      key = json.loads(c["body"].splitlines()[3])
+                      need(c["created_at"] == c["updated_at"] and c["user"]["login"] == "amaybaum"
+                           and c["body"] == prefix + json.dumps(key, sort_keys=True) + "\n```", "approval fields")
+                      bind(key, live)
+                      verify_authority(key)
+                      take(key, key, TEMP)
+                      record["approval"] = [c["id"], sha(c["body"].encode())]
+                      try:
+                          take(key, key, TEMP)
+                      except FileExistsError:
+                          record["replay"] = "denied"
+                      else:
+                          raise ValueError("reused")
+                      record["key"] = key
+                      return key
+                  time.sleep(5)
+              raise ValueError("no live activation")
+
+
+          def fetch(pin, target):
+              ref, path, expected = pin
+              item = get("contents/" + path + "?ref=" + ref)
+              need(item["type"] == "file" and item["path"] == path and item["encoding"] == "base64", "file")
+              raw = base64.b64decode(item["content"])
+              need(sha(raw) == expected, "source pin")
+              target.write_bytes(raw)
+
+
+          def main():
+              need(resource.getrlimit(resource.RLIMIT_CPU) == (18,18), "no outer limit")
+              os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+              signal.alarm(420)
+              key = admit(check_job())
+              signal.alarm(min(360, max(1, key["expires"] - int(time.time()) - 5)))
+              neutral = key["mode"] == "neutral"
+              path = ROOT+"fixture/" if neutral else RESEARCH
+              control = key["head"] if neutral else key["base"]
+              with tempfile.TemporaryDirectory(dir=TEMP) as tmp:
+                  tools = Path(tmp)
+                  fixed = dict(PINS)
+                  fixed["engine.py"] = [control, ROOT+"engine.py", ENGINE]
+                  for name, pin in fixed.items():
+                      fetch(pin, tools/name)
+                  sys.path.insert(0, str(tools))
+                  import guard
+                  import engine
+                  fetch([key['head'], path+'Group.json', key['group']], tools/'Group.json')
+                  plan = engine.parse((tools/'Group.json').read_bytes(), key)
+                  for mod, expected in plan['source'].items():
+                      fetch([key['head'], path+mod+'.lean', expected], tools/(mod+'.lean'))
+                  if key["phase"] == "clean":
+                      for file in list(plan['source']) + ['Group.json']:
+                          name = file if file == 'Group.json' else file + '.lean'
+                          fetch([key['primary'], path+name, sha((tools/name).read_bytes())], tools/('prior-'+name))
+                  record['fetched'] = {p.name: sha(p.read_bytes()) for p in tools.iterdir() if p.is_file()}
+                  meter = guard.Meter(dict(other=0, lean=key["lean"]), isolated=True)
+                  record.update(jobs=meter.rows, remaining=meter.left)
+                  engine.run(record, tools, meter)
+                  need(all(v == 0 for v in meter.left.values()), "incomplete ticket set")
+              need(time.time() < key['expires'], 'expired at close')
+              record["result"] = "pass"
+
+
+          def publish():
+              own = resource.getrusage(resource.RUSAGE_SELF)
+              kids = resource.getrusage(resource.RUSAGE_CHILDREN)
+              record.update(ended=time.time(), own=[own.ru_utime, own.ru_stime],
+                            children=[kids.ru_utime, kids.ru_stime])
+              raw = json.dumps(record, sort_keys=True).encode()
+              data = base64.b64encode(zlib.compress(raw, 6)).decode()
+              parts = [data[i:i+3600] for i in range(0, len(data), 3600)]
+              need(0 < len(parts) <= 8, "receipt overflow")
+              for i, part in enumerate(parts):
+                  print(f"::notice title=QM2061::BINDv1.{sha(raw)}.{i}.{len(parts)}.{part}", flush=True)
+
+
+          try:
+              main()
+          except BaseException as exc:
+              record.update(result="deny", error=(type(exc).__name__ + " " + str(exc))[:360])
+          finally:
+              publish()
+          sys.exit(0 if record["result"] == "pass" else 1)
+          WP3_PY
+
   kernel:
     name: Lean kernel check
     runs-on: ubuntu-latest
