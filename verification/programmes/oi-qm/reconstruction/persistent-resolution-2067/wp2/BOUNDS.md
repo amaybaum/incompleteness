@@ -7,10 +7,10 @@ the actual sample. With $\delta=\mathbb E N_a-2$ at just one anchor,
 
 $$
  \sup_{0\le d\le1} f(d)\le\delta/2,\qquad
- \eta\le (4-2\sqrt3)\delta < 0.536\,\delta .
+ \eta\le (4-2\sqrt3)\delta .
 $$
 
-Each bound is also capped by the probability ceiling. If the shifts
+The coefficient $4-2\sqrt3$ is strictly below 0.536. Each bound is also capped by the probability ceiling. If the shifts
 transport the actual sample then $\eta\le\delta/2$. The coefficient
 $1/2$ in both places is sharp by the marked halves construction.
 For arbitrary joint processing the optimal simulator coefficient here

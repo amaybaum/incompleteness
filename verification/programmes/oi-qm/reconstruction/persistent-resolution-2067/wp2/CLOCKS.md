@@ -159,7 +159,8 @@ clock investigation. The single-flag result is unaffected.
   laws. A second reading of the initial phase can undo that protection.
 * Coarsening replaces the rows by their images and cannot increase
   any shell jump. For conditionally independent repeated readings
-  replace rows by products. If two rows differ on an event, the
+  replace rows by products. For conditionally iid repeats
+  of a fixed channel whose rows differ on an event, the
   empirical frequencies separate their products with TV tending to
   one by the law of large numbers. For an adaptive policy using only
   the prior reports, independent coins and the depth-dependent device,
@@ -173,7 +174,7 @@ clock investigation. The single-flag result is unaffected.
   give upper bounds on gaps after a common channel. They need not
   be equalities. Suppressing the sample leaves a constant clock law.
   If noise keys are retained, even a fair displayed bit can be decoded
-  by XOR with the key. Conversely $B$ XOR the leading threshold bit
+  by XOR with the key. Conversely for $m=1$, $B$ XOR the leading threshold bit
   reveals the leading setting bit up to complementation, even though
   this displayed bit is fair conditional on each flag when averaged
   over a fair leading setting bit. Marginals averaged over labels
@@ -208,6 +209,17 @@ $p_j=1-1/M$ this recovers the exact noiseless flag error. With
 positive mass only in an interior cell, telescope in both directions
 from that cell to obtain at least $p_j/(M-1)$ for some test jump.
 
+**One anchor also gives a dyadic obstruction.** A positive event
+mass somewhere gives a fixed test jump $g>0$ on an edge as above.
+Choose two dyadic inputs in a replay anchor's depth-$k$ cell,
+closer together than the width of a target bin. A single dyadic
+shift $h_k$ can place them on opposite sides of the target edge.
+Their source TV is at most the replay tail $q_k$. Thus
+$2\epsilon(h_k)\ge g-q_k$. If that tail tends to zero, the supremal
+dyadic command error is at least $g/2$. This requires neither
+fixed report rows nor continuity at any other setting. It need
+not bound one fixed dyadic command.
+
 **A numerical time bound alone fails.** Let $r$ be circular distance
 between $t$ and $u$ and output $C=\lceil\log_2(1/r)\rceil$ off ties.
 Then $C\ge N$ almost surely, its mean is three since $r$ has density
@@ -225,3 +237,56 @@ every intermediate clock reading are simulable from $Z$. Reusing an
 old delay on a shifted sample requires a separate check. See
 [the physical models](PHYSICS.md) for what can supply an acceptance
 event without a preparation epoch.
+
+## 6. Optional projected-clock classification
+
+When **only** $(t,C)$ survives, there are further exact commands.
+For $h$ of least dyadic depth $d\ge2$, let
+$\mu=\sum_{n\ge1}2^{-n}R_n$ and $r_n=dR_n/d\mu$.
+Zero projected error is equivalent to the following conditions
+simultaneously almost everywhere.
+$$
+ r_1=\cdots=r_{d-1},\qquad
+ r_n=r_1\ \text{for all }n>d\text{ wherever }r_d\ne r_1.
+$$
+
+For necessity use both TV and Hellinger distance, with
+$H^2(P,Q)=\frac12\int(\sqrt p-\sqrt q)^2$.
+The projected squared Hellinger distance has the same shell formula
+as $J_k$ with TV replaced by squared Hellinger distance. Both **metrics**
+contract under common channels and $H\le\sqrt{\mathrm{TV}}$.
+Pairs on opposite sides of a boundary of least depth $k<d$ move
+to depth $d$. Pairs straddling the preimage of that boundary move
+from depth $d$ to $k$. The same forward command applied to these
+different pairs therefore forces equality of all shell values through
+$d$ for each metric if the infimum error is zero.
+
+For $k<d$, $J_k-J_{k+1}$ is twice the sum over $n>k+1$ weighted
+by $2^{-n}$ of
+$$
+ \mathrm{TV}(R_{k+1},R_k)+\mathrm{TV}(R_k,R_n)
+ -\mathrm{TV}(R_{k+1},R_n).
+$$
+Equality forces $r_k$ to be between $r_{k+1}$ and $r_n$ pointwise
+almost everywhere. For the same differences of squared Hellinger
+values the integrand is
+$(\sqrt{r_k}-\sqrt{r_{k+1}})(\sqrt{r_k}-\sqrt{r_n})$, hence
+nonpositive by betweenness. Equality forces an endpoint. Wherever
+$r_k\ne r_{k+1}$ all $r_n$ for $n>k+1$ equal $r_k$. For $k\le d-2$
+applying the same assertion at $k+1$ makes $r_{k+3}$ equal to both
+different values. This proves necessity. All exclusions are countable.
+
+For sufficiency keep $C$. Where $r_d=r_1$ rotate $t$ by $h$.
+Where they differ, toggle bit $d$ of $t$, rotate by $h$, and toggle
+bit $d$ again. In this case only the sibling depth-$d$ cell differs
+in density from $r_1$. The conjugated rotation carries precisely this
+cell to the new sibling. Both transformations preserve Lebesgue
+measure in the threshold coordinate for each report, and hence carry
+the joint density to its target.
+
+For instance $R_1$ fair, $R_2$ constantly zero and all deeper reports
+constantly one give $J_1=J_2=1/2$. The corresponding squared Hellinger
+values are $1-1/\sqrt2$ and $1/2$. A quarter shift is impossible even
+on the projection. Pairwise TV equality by itself would miss this
+obstruction. The bit-toggle example in section 3 is the converse case
+of exact projected simulation with a nonzero full error.

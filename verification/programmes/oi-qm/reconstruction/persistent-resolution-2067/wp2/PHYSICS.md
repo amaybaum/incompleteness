@@ -125,10 +125,38 @@ prefix bound at fixed observed time this argument can fail. In
 particular a time origin defined by a preparation-dependent stopping
 event need not satisfy it.
 
+**Random access depth at a date.** A fresh reader obtained a stronger
+restriction. Let $p(x)$ be the probability of one dated event exactly
+simulable from the sample. Suppose at each anchor $a$ the event
+has already been decided from the first $m$ bits except on a set of
+probability $q_m(a)$, with replay on the settled part throughout
+the anchor cell. This is a bound on the information needed for that
+event by that date, including a possible absence of response.
+Its oscillation on the closed cell is at most $q_m(a)$ by replay
+and continuity. Sum this bound on consecutive cells between two
+settings. For $v=|p(y)-p(x)|$,
+
+$$
+ v\le\sum_{A}\inf_{a\in A}q_m(a)
+ \le (2^m|x-y|+2)\sup_a q_m(a),
+$$
+
+where the sum uses the intersected prefix cells, with anchors in the
+label domain. Dyadic inputs suffice by continuous extension. Thus
+even a subsequence with $2^m\sup_a q_m(a)\to0$ forces constancy.
+For real labels this can be localized. At a point of differentiability
+the slope across the containing cell tends to $p'(a)$ as its width
+shrinks, so $|p'(a)|\le\liminf_m 2^m q_m(a)$. Lipschitz functions are
+absolutely continuous on bounded intervals. A zero lower limit almost
+everywhere therefore suffices. The scale is sharp for replay alone.
+On $[0,1]$ the comparison sampler has tail $2^{-m}$ and event
+$Z\ge1/2$ of probability $x$. This last example makes no claim that
+an unbounded comparison is available at a fixed physical time.
+
 An unobserved independent launch offset can still leave timing
 information. A proper delay law cannot be invariant under a nonzero
-translation. In the comparison protocol a retained flag for the
-second digit is enough to recover the first setting bit with the
+translation. In the comparison protocol a flag that a second digit was read
+($N\ge2$) is enough to recover the first setting bit with the
 sample. It may be read from a latch long after the clock is lost.
 A detector built later can access a store at distance $D$ after
 the construction and travel time if the store has not been cleared.
