@@ -61,14 +61,18 @@ def total(rows, science):
     paid = [r for r in rows if r['op'] == 'reserve']
     lean = sum(r['lean'] for r in paid)
     other = sum(r['other'] for r in paid)
+    # Charge trusted issuer startup and all control batches up front.
+    # Eighteen plus nine single-use, process-limited two-second slots.
+    if science:
+        other += 54
     ceiling = (960, 300) if science else (90, 150)
     check(lean <= ceiling[0] and other <= ceiling[1], 'package CPU')
     if science:
-        for phase, l, o in [('early', 625, 210), ('fix', 85, 90), ('clean', 250, 90)]:
+        for phase, l, o in [('early', 625, 174), ('fix', 85, 90), ('clean', 250, 90)]:
             subset = [v for v in paid if v['phase'] == phase]
             check(sum(x['lean'] for x in subset) <= l and
                   sum(x['other'] for x in subset) <= o, phase + ' reserve')
-        check(sum(r['other'] for r in paid if r['phase'] != 'early') <= 90, 'close reserve')
+        check(sum(r['other'] for r in paid if r['phase'] != 'early') <= 72, 'close reserve')
     ci = [x for x in paid if x['ci']]
     check(sum(bool(v['diagnosis']) for v in ci) <= 1, 'contingency used')
     check(sum(not v['diagnosis'] for v in ci) <= (7 if science else 3), 'ordinary starts')
@@ -88,7 +92,18 @@ def advance(grant, old, request, now):
     check(all(x['status'] != 'stop' for x in closed.values()), 'stopped')
     held = set(tickets) - set(closed)
     freezes = [x for x in old if x['op'] == 'disclose']
-    if op == 'disclose':
+    if op == 'control':
+        check(science and r['phase'] in ('early','close') and pin(r['task']), 'control')
+        early = r['phase'] == 'early'
+        check(not early or now + 2 < grant['start'] + 9900, 'control deadline')
+        check(early == (not any(x['op']=='finish' for x in old)), 'close window')
+        check(sum(x['op']=='control' and x['phase']==r['phase'] for x in old) <
+              (18 if early else 9), 'issuer exhausted')
+        check(not any(x['op']=='control' and x['id']==r['id'] for x in old), 'issuer repeat')
+    elif op == 'finish':
+        check(science and not held and not any(x['op']=='finish' for x in old)
+              and pin(r['receipt']) and elapsed <= 9900, 'final boundary')
+    elif op == 'disclose':
         check(science and not freezes and not held, 'disclosure order')
         seals = r['receipts']
         check(len(seals) == 7 and all(pin(v) for v in seals) and len(set(seals)) == 7,
@@ -101,6 +116,7 @@ def advance(grant, old, request, now):
             check(any(x['op'] == 'activate' and x['id'] == r['id'] for x in old), 'no activation')
     elif op == 'activate':
         check(r['id'] in held and tickets[r['id']]['kind'] == 'host', 'not funded')
+        check(not any(x['op']=='activate' and x['id']==r['id'] for x in old), 'repeat')
         t = tickets[r['id']]
         check(r['head'] == t['head'] and r['group'] == t['group'] and
               now < r['expires'] <= t['until'] and pin(r['key']), 'activation binding')
@@ -118,14 +134,18 @@ def advance(grant, old, request, now):
         check(r['phase'] in (('early', 'fix', 'clean') if science else ('neutral',)), 'phase')
         check(r['other'] >= (19 if kind == 'host' else 0 if kind == 'ordinary' else 2), 'overhead')
         check(now < r['until'] <= grant['start'] + (13200 if science else 5400), 'end')
-        if science and r['phase'] == 'early':
-            check(r['until'] <= grant['start'] + 9900, 'protect 55 minutes')
+        if science:
+            check((r['phase'] != 'early') == any(x['op']=='finish' for x in old), 'phase order')
+            if r['phase'] == 'early':
+                check(r['until'] <= grant['start'] + 9900, 'protect 55 minutes')
+            if not freezes:
+                check(kind in ('admin', 'ordinary'), 'blind')
         if r['ci']:
             check(not any(tickets[k]['ci'] for k in held), 'overlap')
             check(re.fullmatch('[0-9a-f]{40}', r['head']) and
                   not any(x['head'] == r['head'] for x in tickets.values() if x['ci']), 'head')
         if kind == 'host':
-            check(not held and pin(r['group']) and type(r['count']) is int and
+            check(not held and pin(r['review']) and pin(r['group']) and type(r['count']) is int and
                   1 <= r['count'] <= 5 and r['lean'] == 7 + 6*r['count'], 'group budget')
             check(r['until'] - now >= 540, 'host window')
             check(not science or freezes, 'blind')
