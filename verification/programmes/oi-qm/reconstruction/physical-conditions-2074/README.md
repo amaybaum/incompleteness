@@ -8,7 +8,7 @@
 
 Limits: 90 minutes from 20:17 UTC, 600 seconds of processor time, nine participants.
 
-`first-returns/` holds the five first reports with proofs, programs and Lean files, unchanged since they were fixed by checksum (`plan/SEAL.txt`). They were written in separate contexts, before any exchange. **They haven't been checked by anybody else yet.**
+`first-returns/` holds the five first reports with proofs, programs and Lean files, unchanged since they were fixed by checksum (`plan/SEAL.txt`). They were written in separate contexts, before any exchange. They stay unchanged, errors included; `criticism/` says what has to be corrected.
 
 | Folder | Question |
 |---|---|
@@ -17,3 +17,7 @@ Limits: 90 minutes from 20:17 UTC, 600 seconds of processor time, nine participa
 | C | Links that depend on the preparation |
 | D | Which conditions are needed |
 | H | Histories and the probability law |
+
+`second-returns/` holds the deeper reports (A2, C2, D2, H2). `criticism/` holds the critics' own derivations and verdicts. `replay/` holds an exact replay of the headline examples written from the bare statements, and a Lean file that proves the pair rule for responses in any commutative ring.
+
+**Known correction so far.** In first return C the entropy inequality holds given all earlier outcomes *and settings*. Given the outcomes alone it's false (criticism K2, statement 2.2).
