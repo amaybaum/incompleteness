@@ -12,6 +12,23 @@ and detection of large separations? Determine which resources are supplied
 by an external controller and which could be produced inside the model.
 No adoption of a premise or change to the manuscripts is proposed.
 
+## What can be built
+
+| Physical supply of a reference | Result |
+|---|---|
+| Continuing access to digits of a setting | All real shifts in one restricted measurement interface. Each call finishes almost surely. The actuator is supplied. |
+| Finite signed dyadic command | Exact reversible updates of the complete stored variables. The command length has no common bound. |
+| Fresh independent record per call, each made by finitely many changes to one common background | The full real group is impossible in this model of programming. Distinct exact shifts require mutually singular program laws. |
+| Fixed additive pulses after a common update on a finite-exponent field | Even two distinct shifts cannot both yield the full preparation laws for every real label. |
+
+[The model and counterexamples](MODEL.md) specify the operations, cost,
+dense subgroup, approximate affine bound and irreversible clipping.
+[The reference obstruction](REFERENCES.md) gives the quantitative proof
+and tests the fixed-pulse mechanism on the lattice. The source of
+continuously variable controls and the physical isolation of the
+readout remain open. The examples supply signal coordinates and do
+not reconstruct them from OI or establish quantum mechanics.
+
 ## First construction
 
 A cell is an integer k and a depth m. It stands for uniform measure on
@@ -40,14 +57,41 @@ checks.
 
 ## Verification scope
 
-Run `lean -DwarningAsError=true Cells.lean` with Lean 4.33.0 and its
-standard library. The file checks the disjoint integer refinement,
-the covered-cell count and the reflection of microcell indices.
-The probability law and the physical interpretation are written arguments.
+Run these checks in this directory with the Lean 4.33.0 standard library
+and a modern JavaScript runtime. No additional packages are needed.
 
-The finite checks will compare the actual cell mixture to independently
-computed interval overlaps, test reversal at both levels, and deliberately
-expose metadata. Reject exact operational agreement on any unequal
-rational probability. Check resource bounds against both saturating and
-failing controls. A failed control invalidates any computational verdict.
-This is exploratory work, with no special CI launch or acceptance decision.
+~~~sh
+lean -DwarningAsError=true -j1 -M2000 Cells.lean
+lean -DwarningAsError=true -j1 -M2000 Counts.lean
+lean -DwarningAsError=true -j1 -M2000 Pulses.lean
+node verify.mjs
+~~~
+
+The eight expected axiom reports use only subsets of propext,
+Classical.choice and Quot.sound. Cells checks the disjoint integer
+refinement, the covered-cell count and the reflection of microcell indices.
+Counts concerns the two-count identity, moment and rational score
+inequality. Pulses concerns the periodic obstruction and binary offset.
+The probability laws, embedding assumptions, continuous limits and
+interpretation are written arguments.
+
+**Replay status.** The opening Cells file passed a local kernel check.
+The Counts and Pulses proofs passed during development, but the executor
+disconnected before publication. Those two sources were recovered from
+the session. Treat them as awaiting replay at the published revision.
+The repository's routine CI does not run these files directly.
+
+The script rejects any failed control before printing the result. Its
+expected counts are 3,136 truncated refinements, 1,216 three-operation
+compositions, 943 oriented shift cases, 20 ordered program comparisons
+and 336 rounding cases. It checks all density jumps for each composition,
+including the infinite aligned tail as a single interval. It tests the
+stored depth separately without that collapse. It enumerates ordered
+erasure observations before comparing to the count formula. Both equal
+and disjoint program laws are controls. All comparisons use small
+integers, exactly representable dyadic numbers or BigInt.
+The finite examples cannot establish the unbounded statements.
+
+These are author checks. Independent review, physical sourcing and
+empirical confirmation are outstanding. This is exploratory work with
+no special CI launch or acceptance decision.
