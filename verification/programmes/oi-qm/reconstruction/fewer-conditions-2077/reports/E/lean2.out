@@ -1,0 +1,8 @@
+'project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'order01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'only_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'laws_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fourth4' depends on axioms: [propext, Quot.sound]
+'fourth_fails3' depends on axioms: [propext, Quot.sound]
+[cpu 6.682s rc=0]

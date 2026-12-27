@@ -1,0 +1,5 @@
+d=5, turn in x-plane kept by J (allowed): -0.0
+d=5, one quarter turn mixing z and x1:    -0.2271
+d=5, one turn mixing x1,x3 (not with J):  -0.3369
+d=3, all turns (control):                 -0.0
+[cpu 1.2s rc=0]

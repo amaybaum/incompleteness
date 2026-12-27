@@ -20,3 +20,15 @@
 | 17 | E, T-E4 | unstated | products depend affinely on each factor; turns available; conclusion only d=3, not the complex pair | K1 |
 | 18 | E, T-E5 | unstated | the system's own laws stay available beside the switch; the reading is fixed up to a constant; "every motion can be switched" is a strong premise | K1 |
 | 19 | E, summary of energy | -- | "found from JOINT LOCAL readings" does the job of C*; given the rest, the energy premise is equivalent to local tomography. A saving in number, not in strength | K1 |
+| 20 | D/PROOFS.md D4(b) | "exactly n quantum bits" with composition as stated | false as worded: a three-cell world with exact pairs and extra states (rho, nu). True if pair readings combine linearly with readings elsewhere on every state, or if all states come from products | K2 |
+| 21 | D/PROOFS.md D2 | "n cells" | needs n >= 2; for one cell a counterexample exists | K2 |
+| 22 | D/PROOFS2.md E1 | "only non-negative readings, so it is a pair state" | must be a premise: given a result on cell 3 the pair is in an allowed state (true for the pairs of Theorem J) | K2 |
+| 23 | C, R3: constants d+2 | weak | d^(-D) holds: total loss at most 15 ln 3 = 16.5 for d=3 | K2 |
+| 24 | K1's NC0, one clause | one clause isn't enough | two clauses: (1) a law that changes no joint local reading of any state does nothing; (2) a turn of one cell changes no further number (this is C*) | K2 |
+| 25 | R5/PROOF.md P4 | time left open | "at every time" belongs in the text; all interactions are contacts of two cells; no other contact touches the pair between the steps counted in P3; trace rule for the available readings; n >= 3 | K2 |
+| 26 | R5/PROOF.md, list of consequences | sounds like extra results | it's ordinary n-qubit theory | K2 |
+| 27 | R4/PROOF.md | unstated | the inverse gates are allowed too; one-bit turns continuous; local tomography for all n bits | K1 |
+| 28 | R4/PROOF.md (b) | open for a gate on three or more bits | also suffices for three-parameter bits (K1's argument, no second critic) | K1 |
+| 29 | coordinator's message of 21:38 UTC, "left as a conjecture" | too short | the conjecture is settled for qubits only, as a corollary of published theorems; systems of higher dimension stay open | K1 |
+| 30 | round 1, result 19 | selection of the complex pair by readable energy | not needed if pairs are fixed by joint local readings; its core is contained in Barnum, Müller, Ududec, Lemma 34 | L |
+| 31 | round 1, section 6.7 and result 21 | "no earlier version found" | the quantum case follows in one line from Cheng and Hall (1610.09302); hidden pair numbers with ball cells were studied by Dakić and Brukner (1307.3984) | L |
