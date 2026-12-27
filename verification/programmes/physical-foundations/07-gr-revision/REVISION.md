@@ -28,7 +28,7 @@
 | 11 | The lists name H-count, H-slope on identified transitions and the symmetric rate ratio. H-frame, H-Hawking and local boosts are named as grounds for H-slope | simplification of the premise structure | done |
 | 12 | The class in §8.5 doesn't ask for C4 any more; parts (a) and (b) don't use it | simplification of the premise structure | done |
 
-**46 changes in all:** 35 in *GR*, 11 in the book. Two of the first 43 go slightly beyond the wording of the proposals, because the authorized changes would otherwise contradict their surroundings: the chain "H-spectrum ⇒ H-balance ⇒ H-slope" is now limited to identified transitions and to a window that reaches zero frequency (line 102), and line 88 speaks of the *free* dispersion relation.
+**52 changes in all:** 39 in *GR*, 13 in the book. Two of the first 43 go slightly beyond the wording of the proposals, because the authorized changes would otherwise contradict their surroundings: the chain "H-spectrum ⇒ H-balance ⇒ H-slope" is now limited to identified transitions and to a window that reaches zero frequency (line 102), and line 88 speaks of the *free* dispersion relation.
 
 Every change with its text before and after: [CHANGES.md](CHANGES.md).
 
@@ -143,3 +143,19 @@ The sixth, the chain of implications, is dealt with above. Three are incomplete 
 **Review of the wording.** Reader A reviewed the draft ([REVIEW-H-ENERGY.md](R/REVIEW-H-ENERGY.md)): the calibration is unchanged, no new premise, no stronger claim. One correction was required and is made: the conditions on the transitions were called necessary, but they are only sufficient on the route from H-balance. The same slip was in A's own proposal and in the author's draft. Of four optional suggestions three are made. A sentence at line 98 was left out, because line 90 already says that only the slope is needed. A then saw the final wording: accept, nothing further required.
 
 **§8.5 and the book.** H-energy and the agreement of generators occur only in *GR* lines 76, 86, 94 and 102. §8.5 and the book speak of slopes and identified transitions. They need no change for this point.
+
+# 10. The KMS period and the nontrivial spectrum
+
+Two small corrections requested by the owner on 27 December 2026.
+
+**Units and symbols.** κ is an acceleration in the manuscript (κ = cH on de Sitter). So τ_K = 2πc/κ is a **time**, on de Sitter 2π/H. *GR* lines 94 and 98 called it an inverse time. β_E is an inverse energy, and τ_K/β_E is energy × time, an action. The formulas and values were right; only the words change.
+
+The same check found one wrong symbol: appendix C wrote the KMS period as β_E, the symbol of the inverse energy. *GR* line 160 and appendix B wrote it as β, a letter that appendix B also uses for a pure number. All three now write τ_K. Chapter 7 was already right.
+
+**Nontrivial spectrum.** Line 94 infers τ_K = β_E a_* from two exponentials that agree up to normalization. If the generator is a multiple of the identity, the normalization absorbs any value of a_*. With two distinct eigenvalues the ratio of their weights fixes it: (τ_K − β_E a_*)(ω_i − ω_j) = 0. The existing assumptions already supply this, because an identified transition of nonzero frequency joins two different eigenvalues. **No premise is added.** The rate argument uses ratios from the start and never had this gap.
+
+**Assessment and review.** The author's assessment was fixed first ([AUTHOR-KMS.md](R/AUTHOR-KMS.md), SHA-256 `89caf60e127c899e1090f3bd816a8cd4e82469aa612c05645d51a87ab36eb27a`). A fresh reader (C) got the original passages and a [neutral brief](R/BRIEF-KMS.md) that named no fault ([ASSESSMENT-KMS.md](R/ASSESSMENT-KMS.md), SHA-256 `ce9fe7d740181a8349c4902c085ddba8cb6b6bae0d4d5b75d52393bef6a1ec38`). Both reached the same result on both points and named the same three wrong symbols. C then reviewed the draft ([REVIEW-KMS.md](R/REVIEW-KMS.md)): every changed sentence is right, no new premise, no changed formula or number, nothing required; accept. C's one optional wording is made ("between levels of Ω_eff"). An earlier optional remark of C is left open: appendix B (line 220) and appendix C (line 234) say that a period is matched to a temperature, while the equations match two temperatures.
+
+**One stored check result was regenerated** with its own tool: `sc42-integration-result.json` in the Bell audit quotes the beginning of every changed book line. Its verdict stays "PASS".
+
+No number, prediction or premise changes.
