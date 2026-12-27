@@ -214,6 +214,28 @@ jobs:
   # Probe shards run independently so the required Numerical probes check is bounded by
   # the slowest shard rather than by their sum. The final `probes` job below keeps the
   # historical required-check name and fails unless every shard succeeded.
+      # WP-3 R1. Only the same-repository pilot. No new trigger, token, or setup.
+      - name: R1 synthetic standalone verification
+        id: r1_pilot
+        if: >-
+          success() && github.event_name == 'pull_request' &&
+          github.head_ref == 'ci/qm-r1-metered-verification' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.user.login == 'amaybaum' && github.run_attempt == '1'
+        timeout-minutes: 2
+        run: python3 -I -B verification/infrastructure/r1/probe.py
+
+      - name: R1 structured receipt
+        if: >-
+          always() && (steps.r1_pilot.outcome == 'success' || steps.r1_pilot.outcome == 'failure')
+        timeout-minutes: 1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: r1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r1-receipt.json
+          if-no-files-found: error
+          retention-days: 1
+
   # The core probes are split into two shards of about equal measured wall time; every core
   # probe is listed exactly once across the two, and their union is the former single list.
   probes_core_a:
