@@ -4,15 +4,15 @@
 
 # 1. Summary
 
-**The calibration of ħ isn't circular. It is a sound conditional derivation.** All three readers found that, one of them blind. ħ isn't put in anywhere: the counting side contains no ħ, and the thermal side is stated in frequency only.
+**The calibration of ħ isn't circular. It is a sound conditional derivation.** All three readers found that, one of them blind. The value of ħ isn't put in anywhere: the counting side contains no ħ, and the thermal side is stated in frequency only.
 
-**The weak place isn't the algebra but the bridge between two descriptions.** *GR* counts transitions on an energy shell, where the hidden states depend on the visible one. The emergent description uses one fixed weight on the hidden states. With a uniform fixed weight and the same symmetry, the ratio of the two rates is 1, not thermal. So "the same transitions" is a substantial physical premise. *GR* names it, but passes over it in several places.
+**The weak place isn't the algebra but the bridge between two descriptions.** *GR* describes the same jump twice: once by counting hidden states, once as a quantum transition. The two descriptions average over the hidden states differently. The count uses only the hidden states that the visible energy leaves over. The quantum description uses one fixed weight for all of them. If that fixed weight is uniform, jumps up and down are equally likely, as at infinite temperature. So "the same transitions" is a substantial physical premise. *GR* names it, but passes over it in several places.
 
 **The premise lists are both too long and too short.**
-- **Too long:** H-frame, H-Hawking and local boosts are listed beside H-slope, although they only support it. History readback (C4) stands in the class of the universality claim, although *GR* says elsewhere that the calibration doesn't use it.
-- **Too short:** three things that are used are missing from the lists: the same weights on both sides, one scale for horizon probe and laboratory, and an exactly linear entropy for the exact line E = ħω.
+- **Too long:** H-frame, H-Hawking and local boosts are listed beside H-slope, although they only support it. The universality claim also asks that the past can be read back from the hidden part (C4), although *GR* says elsewhere that the calibration doesn't use it.
+- **Too short:** three things that are used are missing from the lists: hidden weights that make both descriptions agree; one ratio of energy to frequency for the horizon probe and the laboratory; and, where *GR* claims E = ħω exactly, an entropy that grows exactly in proportion to the energy.
 
-**How much is explained?** ħ, the cell size and the 1/4 are one relation. Given the first law and the thermal slope, the 1/4 follows without any count of modes. So agreement with 1/4 isn't evidence for the count.
+**How much is explained?** ħ, the cell size and the 1/4 are one relation. If entropy is defined by heat divided by temperature, the first law and the horizon temperature (with the measured ħ) give the 1/4 without any count of modes. That this entropy is the counted one is a further premise. So agreement with 1/4 isn't evidence for the count.
 
 # 2. How independent were the readings?
 
@@ -62,13 +62,13 @@ Names were matched by the coordinator (`NAMES.csv`). Six of the nine values lie 
 
 # 4. Discoveries, in order of weight
 
-**A. One transition can't carry both weights** *(proved, Lean)*. Equal counts in both directions give ratio 1 with a fixed uniform weight, and N_j/N_i on the shell. A transition that really happens can't obey both unless the temperature is infinite. This isn't a contradiction in *GR*: a fixed weight with the right odds repairs it, and line 104 allows other weights. **Smallest condition:** *the identified transitions, computed with the hidden weights that define the emergent description, have the energy slope β_E.* The weights are passed over in silence at 94, 648, 694 and 698; 86 to 90 say half of it; 102 states the difference. *(Found by all three. For P and Q the topic was prepared by the letter, for V it wasn't.)*
+**A. One transition can't carry both weights** *(proved, Lean)*. Equal counts in both directions give ratio 1 with a fixed uniform weight, and N_j/N_i on the shell. A transition that really happens can't obey both unless both visible states have equally many hidden partners (infinite temperature). This isn't a contradiction in *GR*: a fixed weight with the right odds repairs it, and line 104 allows other weights. **Smallest condition:** *the identified transitions, computed with the hidden weights that define the emergent description, have the energy slope β_E.* The weights are passed over in silence at 94, 648, 694 and 698; 86 to 90 say half of it; 102 states the difference. Section 3.3 names a consistency condition for shell representations (206) and an identification of transitions (218). Line 241 repeats that the calibration uses "the identified operational transitions", but no line ties these two named conditions to the lists for ħ. *(Found by all three. For P and Q the topic was prepared by the letter, for V it wasn't.)*
 
 **B. The step from the horizon to the laboratory** *(argued)*. H-slope fixes the ħ of a probe at a horizon. The Planck length contains the ħ measured in laboratories. Setting them equal needs one ratio of energy to frequency for all matter. *GR* writes this into line 94 ("some universal a_*") and leaves it out of its lists. *(V, blind; the counterpart of record 05, D2.)*
 
 **C. The exact line needs more than H-balance** *(proved in record 05; found again here)*. It also needs a hidden entropy that is exactly linear in the exchanged energy. *GR*'s own second-order clause excludes that. Only exactness is lost; the size is negligible.
 
-**D. The theorem in §8.5 omits a premise** *(textual, certain)*. (U1) uses the first law and an entropy per mode. S1 to S4 contain neither, and line 684 calls the results unconditional. Lines 636 and 640 do name the inputs. Part (b) isn't affected.
+**D. The theorem in §8.5 omits a premise** *(textual, certain)*. (U1) uses the first law and an entropy per mode. S1 to S4 contain neither, and line 684 calls the results unconditional. Lines 636 and 640 do name the inputs. Part (b) isn't affected, because H-count refers to the first law (58).
 
 **E. An average isn't a response** *(argued)*. ε² = A/N defines the average area per mode. The calibration needs the entropy *gained* when the area grows. *GR* says so at 120, but 172 says the density follows from the definition.
 
@@ -94,19 +94,21 @@ From `X/graph.py`. They say what the recorded arguments need, not what nature ne
 
 **Nowhere needed for ħ or the 1/4:** the lattice count, a finite total system, readback.
 
+**The thermodynamic route to the 1/4** (dS = dE/T) isn't in this table.
+
 **The 1/4 with errors allowed** *(Lean, `X/One.lean`)*: if the thermal slope is off by a factor f and the energy bookkeeping by j, the 1/4 survives exactly when f = j. So even a confirmed 1/4 wouldn't confirm each one separately.
 
 # 6. The questions for the comparison
 
 | Question | Answer |
 |---|---|
-| Conditions and reasons kept apart? | **Not consistently.** 90, 102 and "support" in 662 do; 104, 336, 338, 648, 694 and 698 put them in one list |
+| Conditions and reasons kept apart? | **Not consistently.** 90, 102 and "support" in 662 do; 104, 336, 338, 636, 648, 694 and 698 put them in one list |
 | Roles of the named conditions | H-slope: required. H-balance: for the exact line. H-spectrum, H-Hawking, H-frame, boosts: reasons |
 | Assumed twice under two names? | T_cl and β_E are one relation (58, 642). H-frame may repeat H-Hawking (i); the text doesn't settle it |
 | Does weakening J1 change later conclusions? | No. It only allows more mechanisms |
 | Is ħ brought in before it is calibrated? | Its **value**: no. Its **universality**: yes, at 94, openly but outside the lists |
 | Existence, universality and value kept apart? | Partly. 94 joins the first two; 124 and 326 are clear on the value |
-| Comparisons between horizons | 42 and 158 name the common constants; 56 doesn't. Comparison within one Λ and between different Λ is kept apart at 74 |
+| Comparisons between horizons | 42 and 156 name the common constants; 56 doesn't. Comparison within one Λ and between different Λ is kept apart at 74 |
 | Does one horizon become all horizons? | At 56, by leaving out "with the same ε²/σ, c and G" |
 | Which conclusions share the calibration? | ε, the 1/4, the sizes in §6.3 and the Type II reading (174, stated) |
 | Are the routes to ħ independent? | Weakly. Rate route and state route share the counted slope, the period and the matching |
@@ -150,7 +152,7 @@ P examined Q's findings and Q examined P's and the coordinator's table (`C/`). B
 - Q showed five mistakes in the first table: equal η was missing for "one ħ for all"; constancy was demanded where the local value is enough; H-spectrum was used too generously; reversal symmetry was missing for several levels; the universal scale was missing. All are corrected.
 - Q limited D to part (a). P limited B: among probes that meet the conditions at one horizon, a common scale is *derived*; it is assumed only beyond them.
 
-FINALREVIEW
+**Final review.** Reader V, who hadn't written the report, checked it against the text (`K/FINAL.md`) and asked for seven corrections. All are made. The most important: the summary had claimed the 1/4 without naming the premise that thermodynamic and counted entropy are the same, and proposal 9 had been called a clarification although it adds a premise. V had seen the report by then, so this isn't a second blind check. V didn't run the programs or Lean.
 
 # 10. Consequences for *GR*
 
@@ -158,7 +160,7 @@ FINALREVIEW
 - **Explained:** how the three quantities hang together, why κ cancels, and that no lattice detail enters.
 - **Conditional:** everything in physical units.
 - **Not explained:** the first law, the thermal slope, the change of entropy with energy, and why both descriptions use the same weights.
-- **Could be simplified without loss:** six named conditions become H-count, H-slope with its identification, and one scale for all matter. The others move to the reasons.
+- **Could be simplified:** the lists reduce to H-count, H-slope, one scale for all matter, and the condition in A. That condition replaces the symmetric rate ratio. H-frame, H-Hawking and local boosts move to the reasons.
 
 # 11. Proposed changes of the text
 
@@ -167,23 +169,23 @@ FINALREVIEW
 | # | Place | Proposal | Kind |
 |---|---|---|---|
 | 1 | 684, 698 | (U1) needs S1 to S4 *plus the first law and an entropy per mode*; drop "unconditional" | necessary mathematical correction |
-| 2 | 86, 90 | limit E = ħω + const to first order, or add an exactly linear hidden entropy (R1, no. 3) | necessary mathematical correction |
+| 2 | 86, 90 | limit E = ħω + const to first order; the exact line would need an exactly linear hidden entropy, which the second-order clause (69) excludes (R1, no. 3) | necessary mathematical correction |
 | 3 | 102 | say that the rate route uses the shell weights; H-shell can be dropped only with another bridge | correction of explanatory scope |
 | 4 | 102 | "H-energy needs no separate name once H-slope includes the identification of the transitions" | correction of explanatory scope |
 | 5 | 172 | the definition fixes the average density; the response is part of H-count | correction of explanatory scope |
-| 6 | 90, 674 | exact slope only if H-slope is assumed exactly; through H-Hawking, up to a relative error of at most about (ε_lat κ/c²)²/9 | correction of explanatory scope |
+| 6 | 90, 674 | exact slope only if H-slope is assumed exactly; through H-Hawking, up to a relative error of at most about (ε_lat κ/c²)²/9; whether the error vanishes at zero frequency is open | correction of explanatory scope |
 | 7 | 338, 704 | a measured 1/4 would test the temperature and the first law, not the mode count | correction of explanatory scope |
 | 8 | 104, 336, 648 | list "one scale for horizon probe and laboratory" | clarification of an existing assumption |
-| 9 | 90, 94, 648, 694, 698 | say that both descriptions of a transition use the same hidden weights | clarification of an existing assumption |
+| 9 | 90, 94, 648, 694, 698 | state as a condition: the identified transitions, computed with the hidden weights that define the emergent description, have the energy slope β_E; whether this holds is open | **substantive scientific change, needs investigation:** a new explicit premise, used by the rate route, not shown |
 | 10 | 56 | add "for horizons with the same ε²/σ, c and G" | clarification of an existing assumption |
-| 11 | 104, 336, 338, 648, 694, 698 | H-frame, H-Hawking and local boosts as reasons for H-slope, not beside it (R1, no. 2) | simplification of the premises |
+| 11 | 104, 336, 338, 636, 648, 694, 698 | H-frame, H-Hawking and local boosts as reasons for H-slope, not beside it (R1, no. 2) | simplification of the premises |
 | 12 | 638 | take readback (C4) out of the class, as 662 and 698 do | simplification of the premises |
 | 13 | 58, 104 | finiteness, shell, uniform weight, reversal symmetry as *one sufficient route* (R1, no. 1) | simplification of the premises |
 | 14 | 66, 104 | J1 is sufficient; name the weaker requirement (R1, no. 4) | simplification of the premises, after review of record 05 |
 | 15 | 336 | H-frame is defined in §7.2 (488), not in §2.3 | optional improvement |
 | 16 | 674 | condition (v): use a bound on ε that doesn't come from the calibration, or list it as assumed | optional improvement |
 | 17 | 326 | the free parameter is ε/√σ, not ε | optional improvement |
-| 18 | Prerequisites (ii) | whether the unique emergent description also covers the shell weight (R1, no. 5) | **scientific change, needs investigation first** |
+| 18 | Prerequisites (ii) | whether the unique emergent description also covers the shell weight (R1, no. 5) | **substantive scientific change, needs investigation** |
 
 # 12. Open questions and what to do next
 
@@ -194,10 +196,21 @@ FINALREVIEW
 | 3 | Is the zero-frequency slope exact on the lattice? A bounded calculation could decide it. | V23 |
 | 4 | What changes the count when the cut stays fixed? | V16, V20 |
 
-**Recommendation:** decide first on proposals 1 to 12 as one small, reviewed change of *GR*. They need no new physics. Then question 1.
+**Recommendation:** decide first on proposals 1 to 8 and 10 to 12 as one small, reviewed change of *GR*. They need no new calculation. Proposals 9 and 18 belong with question 1, because they add or change a premise.
 
 **For the owner's coordination:** question 1 concerns the weight that *Main* uses. No material of the other programme was opened. The overlap is recorded here as an open boundary only.
 
 # 13. Resources and exposure
 
-RESOURCES
+| | Limit | Used |
+|---|---|---|
+| Elapsed time | 45 min | about 19 min, from 05:18:57 UTC to the finished record |
+| Participants | 5, coordinator included | 5: coordinator, P, Q, V, and one reader stopped after half a minute |
+| At the same time | 5 | 3 |
+| Computing | 120 s | about 97 s of processor time, 88 of them in the Lean run that was stopped |
+
+P and Q served as critics, V as final reviewer. The workers wrote about 100,000 tokens; most of what they read came from cache. The system estimates US$2.13 for V, reading and review together. For P and Q no amount is shown; they used similar amounts, so about US$2 to 4 each. The coordinator's share is not included. These are estimates, not bills.
+
+**The full replay of all records wasn't repeated,** because it would have exceeded the computing limit. The files of record 06 were replayed; those of 01 to 05 are unchanged since the last full replay.
+
+**Exposure:** see section 2. No masked line, no neutrino value and no material of the other programme was opened. The separation is procedural, not technical.

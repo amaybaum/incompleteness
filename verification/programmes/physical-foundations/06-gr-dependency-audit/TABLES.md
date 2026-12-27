@@ -18,7 +18,7 @@ Text: *GR* at commit `2afe2847117b14de1fc50aabc7d11ae19235641e`, sections 2 to 5
 | `KMSstate` | the emergent state is thermal in frequency with period τ, exactly | physical; for a lattice theory H-Hawking gives it only up to a bound | 94, 160 |
 | `bridgeState` | that same state has the counted inverse temperature in energy | physical identification, silent | 94 |
 | `universalScale` | one ratio of energy to frequency for the horizon probe and for laboratory matter | physical, stated only at 94 | 94, 124 |
-| `etaAcross` | the same η, c, G at every horizon compared | physical | 42, 158 |
+| `etaAcross` | the same η, c, G at every horizon compared | physical | 42, 156 |
 | `entropyAbsolute` | η constant as the area grows, no added constant | physical | 58, 644 |
 | `HBalance`, `zeroCurvature` | thermal ratio over a whole connected spectrum; hidden entropy exactly linear in the exchanged energy | physical; the second isn't listed in *GR* | 86, 90 |
 
@@ -38,7 +38,7 @@ Text: *GR* at commit `2afe2847117b14de1fc50aabc7d11ae19235641e`, sections 2 to 5
 
 **Support, not derivation:** H-spectrum, H-Hawking, H-frame and local boosts for `slopeValue` (102, 662); scale separation for H-Hawking (674); the link count for the average of η (120).
 
-**Text only:** the list of names repeated at 104, 336, 338, 648, 694 and 698. H-frame is defined in section 7.2 (488), while 336 refers to section 2.3 for it.
+**Text only:** the list of names repeated at 104, 336, 338, 636, 648, 694 and 698. H-frame is defined in section 7.2 (488), while 336 refers to section 2.3 for it.
 
 ## 3. What each group is needed for
 
