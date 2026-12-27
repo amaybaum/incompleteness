@@ -23,6 +23,8 @@
 
 [07](07-gr-revision/REVISION.md) is not an investigation. It is the inventory and review of the changes made to *GR* and the book after record 06.
 
+[08](08-gr-corrections/CORRECTIONS.md) is the inventory and review of six further corrections in *GR* and the book.
+
 [J1 at first order, second order and exactly](04-horizon-calibration/J1-ORDERS.md) was added after record 04. It separates what the three strengths of J1 give.
 
 ## What the conclusions rest on

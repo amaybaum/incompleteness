@@ -439,10 +439,10 @@ input. For a laboratory timescale \(\tau_S\sim10^{-15}\) s the ratio is
 of order \(10^{-32}\) under that assumption.
 
 \textbf{(C3)} With one mode per area \(\epsilon^2\), the boundary at
-\(A\sim10^{52}\) m\(^2\) has order \(10^{122}\) modes at the one-nat
-calibration. This gives a large capacity relative to a chosen laboratory
-demand. The estimate uses the mode count and the laboratory register
-under comparison.
+\(A=4\pi(c/H)^2\approx2\times10^{53}\) m\(^2\) has order \(10^{122}\)
+modes at the one-nat calibration. This gives a large capacity relative
+to a chosen laboratory demand. The estimate uses the mode count and the
+laboratory register under comparison.
 
 \textbf{(C4)} Cosmological history readback would require a
 visible-history record written to the hidden sector to be routed back
@@ -1165,29 +1165,32 @@ background has a bifurcate Killing horizon with surface gravity
 \(\kappa\), and regularity of the Wick-rotated metric requires Euclidean
 period \(\beta = 2\pi c/\kappa\), giving a KMS state at
 \(T_Q = \hbar\kappa/(2\pi c k_B)\) with \(\hbar\) unknown. Two scope
-limits apply and are load-bearing. First, periodicity is not inherited
-by every QFT on this background: a preferred-frame dispersive lattice
-theory satisfies it only under the H-Hawking conditions of §8.5, and the
-dispersive-Hawking literature supplies counterexamples where they fail,
-so periodicity does not hold for every QFT on this background. Second,
-the KMS temperature parameter is fixed kinematically by \(\kappa\);
-whether the emergent state belongs to that KMS class is state-dependent,
-and which class it occupies is H-spectrum, which §2 records as
-underivable from S1--S4. The equality below is therefore a conditional
-infrared calibration, not a theorem within the derived QFT. The two
-temperatures are computed independently --- \(T_{\text{cl}}\) from the
-classical substratum alone (no QM), \(T_Q\) from the emergent QFT alone
-(no classical substratum details) --- but they refer to the \textbf{same
-physical degrees of freedom}: the boundary modes \(V \times B\) across
-which \(H_{\text{int}}\) couples the visible and hidden sectors. Under
-H-BD and (FVB), Step 2's boundary-only dependence shows that the visible
-transition data from which the emergent QFT is reconstructed are fixed,
-up to \(\mathcal{O}(t/\tau_{BD})\), by these same \(V \times B\)
-dynamics; the matching does not use it, the identification of the two
-descriptions' transitions being part of H-slope (§2.3). H-slope fixes
-the frequency slope for the same operational transitions as those
-counted under H-count. The slopes satisfy \(\beta_E\hbar=\tau_K\). In
-temperature units, this is \(T_{\text{cl}}=T_Q\) for the calibration:
+limits apply. They concern the grounds for H-slope and the reading of
+\(T_Q\) as a temperature. On the frequency side, the calibration itself
+requires H-slope and not the KMS property (§2.3). First, periodicity is
+not inherited by every QFT on this background: a preferred-frame
+dispersive lattice theory is argued to satisfy it, approximately, under
+the H-Hawking conditions of §8.5, and the dispersive-Hawking literature
+supplies counterexamples where they fail, so periodicity does not hold
+for every QFT on this background. Second, the KMS temperature parameter
+is fixed kinematically by \(\kappa\); whether the emergent state belongs
+to that KMS class is state-dependent, and which class it occupies is
+H-spectrum, which §2 records as underivable from S1--S4. The equality
+below is therefore a conditional infrared calibration, not a theorem
+within the derived QFT. The two temperatures are computed independently
+--- \(T_{\text{cl}}\) from the classical substratum alone (no QM),
+\(T_Q\) from the emergent QFT alone (no classical substratum details)
+--- but they refer to the \textbf{same physical degrees of freedom}: the
+boundary modes \(V \times B\) across which \(H_{\text{int}}\) couples
+the visible and hidden sectors. Under H-BD and (FVB), Step 2's
+boundary-only dependence shows that the visible transition data from
+which the emergent QFT is reconstructed are fixed, up to
+\(\mathcal{O}(t/\tau_{BD})\), by these same \(V \times B\) dynamics; the
+matching does not use it, the identification of the two descriptions'
+transitions being part of H-slope (§2.3). H-slope fixes the frequency
+slope for the same operational transitions as those counted under
+H-count. The slopes satisfy \(\beta_E\hbar=\tau_K\). In temperature
+units, this is \(T_{\text{cl}}=T_Q\) for the calibration:
 
 \[\frac{c^2 \epsilon^2 \kappa}{8\pi G\sigma} = \frac{\hbar \kappa}{2\pi c}\]
 
@@ -2381,21 +2384,24 @@ Rearranging \(\hbar = c^3 \epsilon^2 / (4G\sigma)\):
 
 The framework yields \(\epsilon = 2\sqrt{\sigma}\,l_p\) exactly, which
 is \(\epsilon = 2\,l_p\) at \(\sigma = 1\) (§3.1). This is algebraically
-equivalent to the formula for \(\hbar\): the framework contains one free
-geometric parameter (\(\epsilon\)), and thermal self-consistency
-establishes its relationship to \(\hbar\). The result is a
-self-consistency condition, not an independent determination, and with
-\(\sigma\) undetermined it fixes only the ratio
-\(\epsilon/\sqrt{\sigma} = 2\,l_p\). A Planck-scale \(\epsilon\)
-additionally requires \(\sigma\) of order one. The bound
-\(\sigma \leq \ln q\) limits \(\sigma\) from above for a \(q\)-state
-mode, while the count bounds it from below only by \(\sigma > 0\):
-\(\sigma = 10^{-12}\) gives \(\epsilon = 2 \times 10^{-6}\,l_p\). The
-gap equation does not exclude discreteness scales far from \(l_p\);
-whether they are excluded on independent grounds is open. The
-framework's predictive content comes from the relationship
-\(\hbar = c^3 \epsilon^2/(4G\sigma)\), the Bekenstein-Hawking formula,
-and the consequences that follow.
+equivalent to the formula for \(\hbar\). Two quantities are
+undetermined, the area \(\epsilon^2\) per boundary mode and the entropy
+\(\sigma\) per mode; the calibration contains only their combination
+\(\epsilon^2/\sigma\) and relates it to \(\hbar\). The result is a
+self-consistency condition, not an independent determination: with the
+measured \(\hbar\) it fixes the ratio
+\(\epsilon/\sqrt{\sigma} = 2\,l_p\), and neither \(\epsilon\) nor
+\(\sigma\) alone. A Planck-scale \(\epsilon\) additionally requires
+\(\sigma\) of order one. The bound \(\sigma \leq \ln q\) limits
+\(\sigma\) from above for a \(q\)-state mode, while the count bounds it
+from below only by \(\sigma > 0\): \(\sigma = 10^{-12}\) gives
+\(\epsilon = 2 \times 10^{-6}\,l_p\). The gap equation does not exclude
+discreteness scales far from \(l_p\); whether they are excluded on
+independent grounds is open. The relationship
+\(\hbar = c^3 \epsilon^2/(4G\sigma)\) is a calibration and predicts no
+number unless \(\epsilon\) or \(\sigma\) is known independently. The
+Bekenstein-Hawking coefficient of §5 follows from the same calibration
+for every \(\epsilon\) and \(\sigma\).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -3037,15 +3043,24 @@ structured component. The displacement calculation uses the additional
 horizon and matter inputs below.
 
 \textbf{Inherited conditions.} The chain below rests on the de Sitter
-temperature of §3.2, which is conditional: \(T_{\rm dS}\) requires
-H-count (the hidden sector's energy-dependent entropy is its boundary
-count), H-slope (the infrared detailed-balance slope), H-frame (the
-preferred foliation is the comoving one), the H-Hawking conditions,
-local boost structure at the horizon and the symmetric detailed-balance
-rate ratio (§8.5), and the action-scale calibration is stated on an
-exact de Sitter horizon. The chain is applied to the actual background,
-with \(T_{\rm dS}\) evaluated at the measured \(H\) (\(H_0\) in Step 2,
-\(H(z)\) in the redshift extension below), off exact de Sitter; that
+temperature of §3.2, which is conditional: \(T_{\rm dS}\) is the
+temperature of the emergent description, \(k_BT_{\rm dS}=\hbar/\tau_K\)
+with the measured \(\hbar\). It requires H-slope (the infrared
+detailed-balance slope) and the universal \(a_*\) of §2.3. H-frame (the
+preferred foliation is the comoving one), the H-Hawking conditions and
+local boost structure at the horizon (§8.5) support H-slope. Thermal
+behaviour at finite frequencies requires H-balance. The identification
+of \(T_{\rm dS}\) with the classical temperature of the boundary count
+requires in addition H-count (the hidden sector's energy-dependent
+entropy is its boundary count) and the symmetric detailed-balance rate
+ratio with the shell weights to first order (§2.3); the reading of the
+displaced entropy as boundary-count entropy requires H-count. Step 1
+also takes the boundary to be a thermal reservoir at \(T_{\rm dS}\) for
+the heat it exchanges; H-slope alone does not give this. The
+action-scale calibration is stated on an exact de Sitter horizon. The
+chain is applied to the actual background, with \(T_{\rm dS}\) evaluated
+at the measured \(H_0\) in Step 1, and with the rate \(H_0\) in Step 2
+and \(H(z)\) in the redshift extension below, off exact de Sitter; that
 evaluation is an assumption of the chain, and on the flat-FLRW apparent
 horizon §2.3 gives \(T_A\approx0.775\,\hbar H/(2\pi k_B)\) today. The
 entropy-displacement chain of §7.3 therefore carries those conditions;
@@ -3821,14 +3836,20 @@ and the source attribution of the Type II reading have separate
 requirements (§§6.2, 7.1).
 
 \textbf{The universality claim, in three parts.} Let \(\mathcal{S}\) be
-any finite deterministic substratum (not necessarily OI's cubic lattice)
-admitting a partition into a visible sector \(V\) and hidden sector
-\(H\) at a cosmological-horizon-like causal boundary, satisfying
-{[}Main{]}'s structural conditions C1 (non-trivial coupling), C2 (record
-persistence --- slow bath \(\tau_S \ll \tau_B\) the realization) and C3
-(sufficient memory capacity --- \(N_H \gg N_V\) the comfortable regime).
-History readback C4 is a condition of the memory-bearing application
-(§2.2), and parts (a) and (b) do not use it.
+any substratum satisfying S1--S4 below, deterministic or not (and not
+necessarily OI's cubic lattice), admitting a partition into a visible
+sector \(V\) and hidden sector \(H\) at a cosmological-horizon-like
+causal boundary, satisfying {[}Main{]}'s structural conditions C1
+(non-trivial coupling), C2 (record persistence --- slow bath
+\(\tau_S \ll \tau_B\) the realization) and C3 (sufficient memory
+capacity --- \(N_H \gg N_V\) the comfortable regime). History readback
+C4 is a condition of the memory-bearing application (§2.2), and parts
+(a) and (b) do not use it. Part (a) uses the finite mode count of S3 and
+neither determinism nor a finite total system. Part (b) requires a
+finite total system and a conserved energy shell, through H-count. In
+the finite deterministic class of OI, time-reversal invariance with
+time-reversal-even coarse states gives the symmetric rate ratio of (b);
+determinism or bijectivity alone does not.
 
 \emph{(a) Classical normalization and descriptive distinction.} On the
 stated first-law and boundary-count inputs:
@@ -3856,8 +3877,9 @@ identified transitions for which the counts \(N_i\) of §2.3 are, to
 first order, the shell weights, and the symmetric detailed-balance rate
 ratio holds (obtained on the OI branch from microreversibility under the
 time-reversal-even coarse-state condition of §2.3; an additional
-condition for general non-bijective dynamics), then with the same
-numerical content as for OI's substratum:
+condition for any dynamics, bijective or not, to which that derivation
+does not apply), then with the same numerical content as for OI's
+substratum:
 
 (C1\('\)) \emph{Emergent action scale.}
 \(\hbar = c^3 \epsilon^2 / (4G\sigma)\), where \(\epsilon\) is the
@@ -4070,18 +4092,21 @@ required for the SM gauge-group derivation but not for the
 partition-geometry results; A2--A4 (determinism, bounded coupling,
 center independence), and linearity where the representative takes it,
 are required for OI's specific universality-class representative but not
-for the universality-class-level claims. A substratum satisfying S1-S4
-but violating some of A2--A4, or with nonlinear evolution (e.g., a
-substratum with stochastic dynamics) would still produce (U1)--(U3) with
-the same inputs. The calibration \(\hbar = c^3 \epsilon^2/(4G\sigma)\),
+for the universality-class-level claims. A substratum satisfying S1--S4
+but violating some of A2--A4 (e.g., one with stochastic dynamics, which
+violates determinism), or with nonlinear evolution, would still produce
+(U1)--(U3) with the same inputs. The calibration
+\(\hbar = c^3 \epsilon^2/(4G\sigma)\),
 \(\epsilon = 2\sqrt{\sigma}\,l_p\) and the area law with its \(1/4\)
-coefficient use in addition, on the classical side, the symmetric
-detailed-balance rate ratio used above --- obtained on the OI branch
-from microreversibility under the stated time-reversal-even coarse-state
-condition; for general non-bijective dynamics that ratio is an
-additional condition, supplied neither by S1--S4 nor by H-slope, and the
-calibration holds for such a substratum only where it is established,
-with the partial-trace machinery and thermal self-consistency.
+coefficient use in addition H-count, H-slope on identified transitions
+with the shell weights to first order and, on the classical side, the
+symmetric detailed-balance rate ratio used above --- obtained on the OI
+branch from microreversibility under the stated time-reversal-even
+coarse-state condition; for any dynamics, bijective or not, to which
+that derivation does not apply, the ratio is an additional condition,
+supplied neither by S1--S4 nor by H-slope, and the calibration holds for
+such a substratum only where it is established, with the partial-trace
+machinery and thermal self-consistency.
 
 \textbf{Theorem-level statement.} The universality claim can be stated
 at the level of the framework's hierarchical structure (per {[}Structure
@@ -4098,8 +4123,8 @@ transitions for which the counts \(N_i\) of §2.3 are, to first order,
 the shell weights, together with the symmetric detailed-balance rate
 ratio used above --- obtained on the OI branch under the stated
 time-reversal-even coarse-state condition, and an additional condition
-for general non-bijective dynamics --- so do (C1\('\))--(C3\('\)) with
-the same numerical content.
+for any dynamics, bijective or not, to which that derivation does not
+apply --- so do (C1\('\))--(C3\('\)) with the same numerical content.
 
 The proof is the §3--§6 derivations themselves, with the observation
 that each step a part uses depends only on S1--S4, the supplied inputs
@@ -4122,15 +4147,22 @@ rotation-curve crossover (§7.3) concern the specified branch, with the
 source map and heat input open and the factor imported (§§7.2--7.3).
 
 The stratification clarifies what would falsify what: a measured
-violation of the area theorem would challenge the classical horizon
-dynamics the framework presupposes; a direct empirical test of the
-\(1/4\) coefficient, if one becomes available, would test the horizon
-temperature normalization and the first law on which the calibration
-rests, not the mode count (§5); a measured deviation from the
-dark-sector phenomenology would falsify the conditional dark-sector
-account of §§7.2--7.3 without necessarily refuting the universality
-class. The framework's empirical content thus operates at multiple
-hierarchy levels, with falsifiability stratified accordingly.
+decrease of the total horizon area in a process where the hypotheses of
+the area theorem hold and Hawking emission is negligible, such as the
+mergers of §5, would challenge the classical horizon dynamics the
+framework presupposes; the area loss of an evaporating black hole would
+not, since Hawking emission violates the energy condition of the
+theorem, nor would the area loss of the cosmological horizon when heat
+is taken from it (§7.3); a direct empirical test of the \(1/4\)
+coefficient, if one becomes available, would test the horizon
+temperature normalization together with the first law on which the
+calibration rests, and a measurement of the radiation alone the
+normalization with the first law assumed; neither tests the mode count
+(§5); a measured deviation from the dark-sector phenomenology would
+falsify the conditional dark-sector account of §§7.2--7.3 without
+necessarily refuting the universality class. The framework's empirical
+content thus operates at multiple hierarchy levels, with falsifiability
+stratified accordingly.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -5447,4 +5479,4 @@ entanglement,'' \emph{Commun. Math. Phys.} \textbf{265}, 95--117 (2006);
 arXiv:quant-ph/0407049.
 
 \end{document}
-% source-sha256: 13b344e5ed31fe212c75f46cd77b30039d6acc859f98450b2f941a02ef3a91a7
+% source-sha256: e92c3040a2d16cf49cc179f77af3431cb932798f6e8813b8a11b737904f680ab

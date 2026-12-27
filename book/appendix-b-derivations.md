@@ -215,7 +215,7 @@ For transition rates satisfying detailed balance, $p_m W_{m\to n}=p_n W_{n\to m}
 The surface gravity $\kappa$ cancels — a non-trivial cross-check on Step 3, which excluded $\kappa$ from $\hbar$ on observer-universality grounds. Solving:
 $$\boxed{\hbar = \frac{c^3 \epsilon^2}{4G\sigma}}$$
 
-The derivation is a gap equation: $\epsilon$ is the free geometric input, $\hbar$ is the output. The gap equation calibrates the action scale conditional on identifying the two transition slopes. Fixed-basis data alone leave the energy scale and the physical QFT reconstruction open.
+The derivation is a gap equation: the ratio $\epsilon^2/\sigma$ is the free input, $\hbar$ is the output. The gap equation calibrates the action scale conditional on identifying the two transition slopes. Fixed-basis data alone leave the energy scale and the physical QFT reconstruction open.
 
 The KMS periodicity is a *geometric* condition (Euclidean smoothness at the horizon), not a quantum condition; it does not assume $\hbar$. The $\hbar$ enters only through the emergent QFT's *interpretation* of this periodicity as a temperature. The matching is therefore between a geometric quantity (periodicity) and an emergent quantity (temperature), not between two quantities that both assume $\hbar$.
 
