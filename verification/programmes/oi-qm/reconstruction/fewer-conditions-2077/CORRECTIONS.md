@@ -39,3 +39,6 @@
 | 36 | D/REPORT3 Theorem R | group | SO(2^n) only, never O(2^n), for n>=3: pair laws have determinant +1 there | K2 |
 | 37 | D/REPORT3, three questions "with tolerance" | too strong | the questions must be sharp: in a disc, questions with visibility 0.9 imitate a third direction. It tests for a third number, it doesn't explain it | K2, K1 |
 | 38 | D/REPORT3 "fewer" | wording | real or complex for all n without local tomography is already a result of Hoehn and Wever from other premises; only the route can be new | K1 |
+| 39 | R7/PROOF | side remark | "(Q) makes the body smooth" isn't proved and isn't used (strictly convex and centrally symmetric follow) | K1, K2 |
+| 40 | R7/PROOF | entries | fresh partner cells available and in contact; reading the partner doesn't change the cell; "no continuous law is assumed" in place of "no continuity": the continuum of questions sits in (Q). Finitely many generic questions are enough (both critics, same idea) | K1, K2 |
+| 41 | R7/PROOF, consequence | scope | recording contacts don't select three: irreversible worlds exist in every dimension, even without entanglement; three comes from reversibility. "Nothing covert" must also cover procedures with a fresh partner | K1, K2 |
