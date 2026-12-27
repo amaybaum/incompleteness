@@ -1,0 +1,7 @@
+PASS T4 dropped: square maps into itself, x_t stays sharp, but x and x_t are certain together
+PASS ... semigroup law
+PASS T2 dropped (discrete time): diamond with quarter turns satisfies T3 and T4
+PASS diamond isn't kept by an in-between turn, the disc is
+PASS T3 dropped: damping keeps the disc inside but sharpness is lost
+5 of 5
+[cpu 0.023s rc=0]

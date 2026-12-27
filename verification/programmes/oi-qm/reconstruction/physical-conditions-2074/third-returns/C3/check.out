@@ -1,0 +1,8 @@
+circle: surviving harmonics k=1..300: [1]
+regular triple: surviving harmonics k<=15: [1, 2, 4, 5, 7, 8, 10, 11, 13, 14]  pair+regular triple: [1, 5, 7, 11, 13]
+sphere, triple 3/8,5/16,5/16: surviving degrees<=40 [1]
+sphere, regular triple: [1]
+sphere, antipodal pair: [1, 3, 5, 7, 9, 11] ...
+sphere, orthogonal axes (Gleason frame): [2]
+hexagon world: silent True S= 4
+[cpu 0.031s rc=0]

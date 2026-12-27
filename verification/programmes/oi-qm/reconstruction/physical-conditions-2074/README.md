@@ -20,4 +20,6 @@ Limits: 90 minutes from 20:17 UTC, 600 seconds of processor time, nine participa
 
 `second-returns/` holds the deeper reports (A2, C2, D2, H2). `criticism/` holds the critics' own derivations and verdicts. `replay/` holds an exact replay of the headline examples written from the bare statements, and a Lean file that proves the pair rule for responses in any commutative ring.
 
-**Known correction so far.** In first return C the entropy inequality holds given all earlier outcomes *and settings*. Given the outcomes alone it's false (criticism K2, statement 2.2).
+`third-returns/` holds the last stage (A3, H3, C3; more to follow). `coordinator-R1/` holds an argument by the coordinator that hasn't been checked yet.
+
+**Corrections:** `CORRECTIONS.md` lists every point where a fixed report is wrong or too strong. Where a report and that list differ, the list counts.

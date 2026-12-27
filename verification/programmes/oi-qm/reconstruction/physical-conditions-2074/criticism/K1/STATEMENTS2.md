@@ -1,0 +1,7 @@
+# Second sheet for K1 (author's folder: A2). Same procedure: own work first, into OWN2.md, then compare; add rows to VERDICT.md.
+K1.14 Continuous cells, commutator form O on 2n coordinates. K = all probability distributions with covariance V obeying V + iO/2 >= 0. An ARBITRARY map f of the cells (no continuity, injectivity or area preservation assumed) that keeps K, also when the cells are correlated with untouched further cells, is affine and symplectic. Conversely all these maps are allowed.
+K1.15 A law x -> Tx + independent noise of covariance N keeps K (with untouched partners) iff N + (i/2)(O - T O T^t) >= 0. One cell: sqrt(det N) >= |1 - det T|/2.
+K1.16 A bound on density or entropy instead is kept by every volume-preserving law; Gaussian starts sent once through p -> p+G'(x) never break the covariance bound.
+K1.17 Four-state cells, no swap, flips or reversible law assumed. Enough for "every allowed deterministic law is one-to-one and affine": x or p of each cell readable, jointly for different cells; for two cells it is readable and preparable whether their hidden relations agree; each single relation is hidden.
+K1.18 Interaction alone isn't enough: the law (x1 AND x2,0,0,0) keeps the relation hidden at every size, when agreement of two relations isn't readable.
+K1.19 If every record depends only on an accessible part of the world state, and C is absent from that part, then a+b <= 1. So symmetry, superselection or inaccessible regions can't be the source of hiding when a+b>1.

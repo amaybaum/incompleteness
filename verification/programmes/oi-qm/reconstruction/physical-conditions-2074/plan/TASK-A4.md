@@ -1,0 +1,7 @@
+# A4 (third stage). Can waiting and lasting sharpness replace the two strongest inputs of A3?
+Read QF/R1/PROOF.md (coordinator): a cell fixed by two numbers, one unchanging law in continuous time, a reading that stays sharp for ever and at some time is an alternative to itself => disc, reversible rotation, all in-between readings. This would supply your hypothesis 1 without assuming reversibility. It isn't checked yet; report any error at once.
+1. Pair law. Replace "there is a REVERSIBLE non-local pair law" by a condition on an autonomous contact of two cells (one unchanging law in continuous time, possibly random and irreversible), such as: every local reading, and every reading that is a certainty before, stays sharp for ever after waiting under the contact; or: nothing that was once certain becomes uncertain for ever. Is accessible reversibility then forced on all of the pair body, on a smaller invariant body, or not at all? Counterexamples welcome (e.g. contacts that only erase Y or correlations).
+2. "Exactly one further number". Classify, as far as possible, disc cells with k further pair numbers that admit a non-local reversible law; is there a physical reason for the minimum (e.g. every further number must be readable by local devices acting one after the other through a contact)?
+3. Three cells: do real qubits follow for three cells, or is there an extra freedom?
+4. Attack.
+Same rules and return format, into QF/A4 (meter letter A4; 25 s Lean, 30 s other). 15 minutes at most. Final message at most 250 words.

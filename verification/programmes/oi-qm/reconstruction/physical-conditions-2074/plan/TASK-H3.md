@@ -1,0 +1,8 @@
+# H3 (third stage). Join the interference theorem to "one run, one click"
+A critic's main objection: your amplitude theorem (C6a) uses unlimited sources; T9 then forbids nonconstant click probabilities; the Bell step needs exactly one click per run. No theorem joins them. Close this gap or show that it can't be closed.
+1. Field form, limited: fields in a ball or in |a|^2+|b|^2<=1, probabilities in [0,1], total exactly 1 when everything arrives and a known total when some paths are blocked. Third differences then vanish only for small enough sources. Prove P=|psi|^2 on the whole region with the weakest regularity (does boundedness of probabilities replace continuity?).
+2. Source form, limited: configurations form only a local (partial) set; T6 locally; then the additive psi. State exactly what "known total" means without circularity (the total must not already be the square).
+3. Then the complete statement: one laboratory, one click per run, limited sources => sharp quadratic law with total 1; plus silence of the needed product readings => quantum correlations. List every premise once.
+4. Which discrete worlds slip through in the limited version (e.g. integer fields with all |a|,|b|<=N)? How fast does the largest third-order term shrink with N, relative to the total?
+5. Two critics' corrections to adopt: "no Hilbert space was put in" goes too far (a lossless total is a generalised parallelogram law); T8c needs unlimited copies of each source.
+You may also read QF/C2/PROOFS.md and QF/K2/VERDICT2.md. Lean if cheap: the local version of the pair rule. Same rules and return format, into QF/H3 (meter letter H3; 25 s Lean, 25 s other). 15 minutes at most. Final message at most 250 words.
