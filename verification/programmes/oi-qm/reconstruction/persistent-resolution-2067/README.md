@@ -12,6 +12,12 @@ and detection of large separations? Determine which resources are supplied
 by an external controller and which could be produced inside the model.
 No adoption of a premise or change to the manuscripts is proposed.
 
+## WP-2 continuation
+
+[Records available to an embedded observer](wp2/README.md) tests
+statistical sufficiency, noisy timing, physical transmission and
+renewal under the separate continuation of this non-blind draft.
+
 ## What can be built
 
 | Physical supply of a reference | Result |
