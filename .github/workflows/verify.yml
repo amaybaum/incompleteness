@@ -43,7 +43,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.head_ref == 'ci/qm-r1-metered-verification' && github.base_ref == 'main' &&
       github.actor == 'amaybaum' && github.run_attempt == '1' &&
-      github.event.before == '2264b6b488a562b67c99fbd9fd588ed0f531a855' && github.event.after == github.event.pull_request.head.sha
+      github.event.before == 'b06d38c33507b003a350c3bb0d86217748565e5f' && github.event.after == github.event.pull_request.head.sha
     permissions:
       contents: read
       actions: read
@@ -57,7 +57,7 @@ jobs:
         env:
           WP_READ: ${{ github.token }}
         run: |
-          ulimit -t 4
+          ulimit -t 2
           exec /usr/bin/python3 -I -B -S - <<'WP3_PY'
           """WP-3 proof-free gate or approved fixture. Rendered inline, no PR checkout."""
           import base64
@@ -76,7 +76,7 @@ jobs:
 
           # A qualification caller is separately inspected by the sole off-run issuer.
           # No data from an investigator selects the controller, limits or entry point.
-          CONFIG = {'ticket': {'phase': 'gate', 'pins': 'cd4b26e3cca61e54de73f72837e229b49aef09a592ccbc5ad2a812a82239c1ed', 'lean': 0, 'worker': 8, 'other': 13, 'expires': 1798375717, 'prior': '996b500075fca712d3968c94094f4a0caeefc121d7cf77393915af83f9e8d063', 'issuer': 'QM-WP3-QUAL-20261227-01', 'parent': '2264b6b488a562b67c99fbd9fd588ed0f531a855', 'caller': '3342ec8e5a41765bf3cb9aacfce93245a92dc6932ee70bd4d21538f5f11383b1'}, 'pins': {'guard.py': ['f98e630562edaf81dec7a99050af98ed6d7b5e32', 'verification/infrastructure/r1/guard.py', '523f52071f2cc550ead6e9ed5a6ec15c28bb3e206c2dd920ff618f8f4687b8c9'], 'control.py': ['f98e630562edaf81dec7a99050af98ed6d7b5e32', 'verification/infrastructure/r1/control.py', '1e84b1713af4359e9a1a966c3aafea558538f1b4eb8e9646b6ecec6b8d4ff143']}, 'parent': '2264b6b488a562b67c99fbd9fd588ed0f531a855', 'parent_cpu': 4}
+          CONFIG = {'ticket': {'phase': 'gate', 'pins': 'cd4b26e3cca61e54de73f72837e229b49aef09a592ccbc5ad2a812a82239c1ed', 'lean': 0, 'worker': 8, 'other': 11, 'expires': 1798377720, 'prior': 'd458a3e8339048341dd915793a80fe61129135a436976f2f04a9b202577149ad', 'issuer': 'QM-WP3-QUAL-20261227-01', 'parent': 'b06d38c33507b003a350c3bb0d86217748565e5f', 'caller': 'e507065c1637ad01b3c3fead7b86c72824b6ef7571f951cbf44772d96266c34c'}, 'pins': {'guard.py': ['f98e630562edaf81dec7a99050af98ed6d7b5e32', 'verification/infrastructure/r1/guard.py', '523f52071f2cc550ead6e9ed5a6ec15c28bb3e206c2dd920ff618f8f4687b8c9'], 'control.py': ['f98e630562edaf81dec7a99050af98ed6d7b5e32', 'verification/infrastructure/r1/control.py', '1e84b1713af4359e9a1a966c3aafea558538f1b4eb8e9646b6ecec6b8d4ff143']}, 'parent': 'b06d38c33507b003a350c3bb0d86217748565e5f', 'parent_cpu': 2}
           REPO = "amaybaum/incompleteness"
           BRANCH = "ci/qm-r1-metered-verification"
           API = "https://api.github.com/repos/" + REPO + "/"
@@ -178,6 +178,21 @@ jobs:
               target.write_bytes(raw)
 
 
+          def gate_controls(meter, scratch):
+              import control
+              # One extra synthetic job exercises the kernel hard limit itself.
+              src = ("import signal,resource\n"
+                     "assert resource.getrlimit(resource.RLIMIT_CPU)==(1,1)\n"
+                     "signal.signal(signal.SIGPROF, signal.SIG_IGN)\n"
+                     "print('hard-limit',flush=True)\nwhile True: pass")
+              row, msg = meter.run("hard", "other", 1, [sys.executable, "-I", "-S", "-c", src],
+                                   scratch, {}, ["/usr", "/lib", "/lib64", "/etc/ld.so.cache"])
+              need(msg.strip() == "hard-limit" and row["exit"] == -signal.SIGKILL
+                   and not row["reason"] and 0.9 <= row["cpu_s"] < 2, "hard CPU enforcement")
+              need(meter.left["other"] == 6, "control budget")
+              control.controls(meter, scratch)
+
+
           def main():
               cap = CONFIG["parent_cpu"]
               need(resource.getrlimit(resource.RLIMIT_CPU) == (cap, cap), "no outer limit")
@@ -198,17 +213,7 @@ jobs:
                   scratch = tools / "scratch"
                   scratch.mkdir()
                   if key["phase"] == "gate":
-                      import control
-                      control.controls(meter, scratch)
-                      # One extra synthetic job exercises the kernel hard limit itself.
-                      src = ("import signal,resource\n"
-                             "assert resource.getrlimit(resource.RLIMIT_CPU)==(1,1)\n"
-                             "signal.signal(signal.SIGPROF, signal.SIG_IGN)\n"
-                             "print('hard-limit',flush=True)\nwhile True: pass")
-                      row, msg = meter.run("hard", "other", 1, [sys.executable, "-I", "-S", "-c", src],
-                                           scratch, {}, ["/usr", "/lib", "/lib64", "/etc/ld.so.cache"])
-                      need(msg.strip() == "hard-limit" and row["exit"] == -signal.SIGKILL
-                           and not row["reason"] and 0.9 <= row["cpu_s"] < 2, "hard CPU enforcement")
+                      gate_controls(meter, scratch)
                       record["worker_policy"] = "fork and network denial, shared thread CPU stop, cancellation"
                   else:
                       import qualify

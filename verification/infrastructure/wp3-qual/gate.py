@@ -117,6 +117,21 @@ def fetch(pin, target):
     target.write_bytes(raw)
 
 
+def gate_controls(meter, scratch):
+    import control
+    # One extra synthetic job exercises the kernel hard limit itself.
+    src = ("import signal,resource\n"
+           "assert resource.getrlimit(resource.RLIMIT_CPU)==(1,1)\n"
+           "signal.signal(signal.SIGPROF, signal.SIG_IGN)\n"
+           "print('hard-limit',flush=True)\nwhile True: pass")
+    row, msg = meter.run("hard", "other", 1, [sys.executable, "-I", "-S", "-c", src],
+                         scratch, {}, ["/usr", "/lib", "/lib64", "/etc/ld.so.cache"])
+    need(msg.strip() == "hard-limit" and row["exit"] == -signal.SIGKILL
+         and not row["reason"] and 0.9 <= row["cpu_s"] < 2, "hard CPU enforcement")
+    need(meter.left["other"] == 6, "control budget")
+    control.controls(meter, scratch)
+
+
 def main():
     cap = CONFIG["parent_cpu"]
     need(resource.getrlimit(resource.RLIMIT_CPU) == (cap, cap), "no outer limit")
@@ -137,17 +152,7 @@ def main():
         scratch = tools / "scratch"
         scratch.mkdir()
         if key["phase"] == "gate":
-            import control
-            control.controls(meter, scratch)
-            # One extra synthetic job exercises the kernel hard limit itself.
-            src = ("import signal,resource\n"
-                   "assert resource.getrlimit(resource.RLIMIT_CPU)==(1,1)\n"
-                   "signal.signal(signal.SIGPROF, signal.SIG_IGN)\n"
-                   "print('hard-limit',flush=True)\nwhile True: pass")
-            row, msg = meter.run("hard", "other", 1, [sys.executable, "-I", "-S", "-c", src],
-                                 scratch, {}, ["/usr", "/lib", "/lib64", "/etc/ld.so.cache"])
-            need(msg.strip() == "hard-limit" and row["exit"] == -signal.SIGKILL
-                 and not row["reason"] and 0.9 <= row["cpu_s"] < 2, "hard CPU enforcement")
+            gate_controls(meter, scratch)
             record["worker_policy"] = "fork and network denial, shared thread CPU stop, cancellation"
         else:
             import qualify
