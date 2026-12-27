@@ -29,6 +29,28 @@ continuously variable controls and the physical isolation of the
 readout remain open. The examples supply signal coordinates and do
 not reconstruct them from OI or establish quantum mechanics.
 
+## Follow-up on terminating preparation
+
+The [prefix proof and clock obstruction](PREFIX.md) give a sharp
+alternative to supplying real shift commands. With exact repeatable
+dyadic shifts, the stopping tail at one anchor bounds every test on
+every sufficiently close pair. For the unit-interval calibration the
+minimum mean number of fractional setting digits is two. A publicly
+visible preparation deadline can invalidate the shift assumption.
+With just one comparison deadline, the [optimal shift error](PREFIX.md#exact-price-of-exposing-just-one-deadline)
+is zero for grid-aligned shifts. For every other dyadic shift, the
+worst-case error equals the grid spacing in units of the sample width.
+
+The [controller construction](CONTROLLER.md) enumerates and renews
+finite commands using internal counters. It distinguishes a clean
+handoff from the retention of a past comparison. One retained timing
+bit enables a reversible nonlinear transformation. The
+[completion proof](COMPLETION.md) gives the hypotheses under which
+the exact dyadic controls instead extend to affine isometries of a
+common real inner product in finite dimension. The processor, its
+preparation interface and isolation from the preparation clock remain
+physical inputs. None is derived from a specific OI update here.
+
 ## First construction
 
 A cell consists of an integer $k$ and a nonnegative depth $m$. It stands for uniform measure on
@@ -63,23 +85,26 @@ and a modern JavaScript runtime. No additional packages are needed.
 lean -DwarningAsError=true -j1 -M2000 Cells.lean
 lean -DwarningAsError=true -j1 -M2000 Counts.lean
 lean -DwarningAsError=true -j1 -M2000 Pulses.lean
+lean -DwarningAsError=true -j1 -M2000 Prefix.lean
 node verify.mjs
+node prefix.mjs
 ~~~
 
-The eight expected axiom reports use only subsets of propext,
+The thirteen expected axiom reports use only subsets of propext,
 Classical.choice and Quot.sound. Cells checks the disjoint integer
 refinement, the covered-cell count and the reflection of microcell indices.
 Counts concerns the two-count identity, moment and rational score
 inequality. Pulses concerns the periodic obstruction and binary offset.
+Prefix proves replay, coupling and a count bound on finite tape
+ensembles, an integer placement lemma, the finite cost sum and the
+step-function lemma for visible deadlines. It takes the refined
+continuity bound as input to that last lemma.
 The probability laws, embedding assumptions, continuous limits and
 interpretation are written arguments.
 
-**Author replay.** All three files passed Lean 4.33.0 with warnings
-treated as errors after fetching the published sources. All eight
-reports met the axiom restriction above. The script also passed with
-Node 24.22.3. The repository's routine CI does not run these files
-directly. Independent verification remains open.
-
+**Original author replay.** The first three modules and verify.mjs
+passed with Lean 4.33.0 and Node 24.22.3 after fetching the published
+sources. The eight reports met the axiom restriction above.
 The script rejects any failed control before printing the result. Its
 expected counts are 3,136 truncated refinements, 1,216 three-operation
 compositions, 943 oriented shift cases, 20 ordered program comparisons
@@ -91,6 +116,19 @@ and disjoint program laws are controls. All comparisons use small
 integers, exactly representable dyadic numbers or BigInt.
 The finite examples cannot establish the unbounded statements.
 
+**Follow-up checks.** Prefix passed Lean 4.33.0 with five axiom reports.
+The prefix.mjs controls passed under Node 24.22.3. They throw before
+reporting on any mismatch. On grids of depths zero
+through seven they compare 21,845 setting and threshold pairs and
+1,793 tail counts for each reader. A separate grid tests 2,176 TV
+comparisons, 2,048 flag decodings and nonlinear inverses, and 32
+incorrect decodings out of 64 after the quarter turn with the old flag.
+Tests of the one-flag bound use 124 aligned and 516 unaligned cases.
+There are 5,280 checks of a forward word, a threshold and exact renewal
+on the stored triple. These examples check the data operations. They
+do not simulate the autonomous head or clock dynamics.
+
 These are author checks. Independent review, physical sourcing and
-empirical confirmation are outstanding. This is exploratory work with
+empirical confirmation are outstanding. Routine repository CI does
+not run these files directly. This is exploratory work with
 no special CI launch or acceptance decision.
