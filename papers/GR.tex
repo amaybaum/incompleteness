@@ -474,11 +474,10 @@ therefore stated as a calibration on an exact de Sitter horizon, where
 comoving frame is freely falling. Because \(\kappa\) cancels between
 \(c^2\epsilon^2\kappa/(8\pi G\sigma)\) and \(\hbar\kappa/(2\pi c)\), the
 resulting \(\hbar=c^3\epsilon^2/(4G\sigma)\) does not depend on which de
-Sitter \(H\) calibrates it, for horizons with the same
-\(\epsilon^2/\sigma\), \(c\) and \(G\). Extending the argument to a
-genuinely dynamical FLRW horizon would require a Kodama--Hayward
-treatment showing the same factor enters both the classical and emergent
-thermal descriptions and cancels; that is not established here.
+Sitter \(H\) calibrates it. Extending the argument to a genuinely
+dynamical FLRW horizon would require a Kodama--Hayward treatment showing
+the same factor enters both the classical and emergent thermal
+descriptions and cancels; that is not established here.
 
 \textbf{The classical horizon temperature as a counting derivative,
 under H-count.} For a finite total system, restrict it to a conserved
@@ -635,11 +634,11 @@ touches the coherent operational completion, which §3.3 characterizes,
 within complex matrix kinematics taken as given, by completion
 conditions whose physical sourcing is open.
 
-\textbf{The infrared limit does not remove state dependence.} Dispersive
-corrections vanish as \(k\to0\), but de Sitter admits non-Bunch-Davies
-\(\alpha\)-vacua that are de Sitter invariant while failing detector
-detailed balance. With \(r=e^\alpha\), the excitation-to-de-excitation
-ratio
+\textbf{The infrared limit does not remove state dependence.}
+Corrections to the free dispersion relation vanish as \(k\to0\), but de
+Sitter admits non-Bunch-Davies \(\alpha\)-vacua that are de Sitter
+invariant while failing detector detailed balance. With \(r=e^\alpha\),
+the excitation-to-de-excitation ratio
 \(R_\alpha(\omega)=e^{-2\pi\omega/H}\big((1+re^{\pi\omega/H})/(1+re^{-\pi\omega/H})\big)^2\)
 has zero-frequency slope
 \(-d\ln R_\alpha/d\omega|_0=(2\pi/H)(1-r)/(1+r)\), which returns
@@ -662,16 +661,18 @@ first order exactly: with H-slope taken as exact, the finite-bath and
 lattice-dispersion corrections alter \(d\) and higher coefficients, not
 the linear IR action scale. The support that the H-Hawking conditions
 give to H-slope is approximate: §8.5 estimates a relative departure of
-the horizon temperature of at most
+the horizon temperature of order at most
 \(\tfrac19(\epsilon_{\rm lat}\kappa/c^2)^2\), and whether the departure
 vanishes at zero frequency is open. Statements at finite frequency
 across a connected spectrum require full H-balance. With energies
 measured from the lowest state, it gives
 \(s_H(E)-s_H(E-e_n)=\tau_K\omega_n\). Under the second-order energy
-clause this is \(e_n+e_n^2/E_{\rm dS}+O(e_n^3)=\hbar\omega_n\). The
-relation \(E_n=\hbar\omega_n+E_0\) therefore holds to first order, with
-a relative correction of order \(\hbar\omega_n/E_{\rm dS}\), and would
-be exact only for an entropy exactly linear in the exchanged energies.
+clause, division by \(\beta_E\) gives
+\(e_n+e_n^2/E_{\rm dS}+O(e_n^3)=\hbar\omega_n\), a relative correction
+of order \(\hbar\omega_n/E_{\rm dS}\); the first-order clause does not
+fix its size. The relation \(E_n=\hbar\omega_n+E_0\) therefore holds to
+first order, and would be exact only for an entropy exactly linear in
+the exchanged energies.
 
 \textbf{H-balance is a selection condition, not a representation
 theorem.} {[}Main{]}'s intervention-dilation theorem realizes any finite
@@ -748,8 +749,8 @@ Gibbs marginal. The rate argument above needs more. Its ratio has the
 slope \(\beta_E\) because the counts are the shell weights,
 \(N_i=\Omega_H(E-e_i)\), so that
 \(\ln N_i=\text{const}-\beta_Ee_i+O(e_i^2)\). H-shell is used there, to
-first order and in this form only. This difference carries content,
-since the shell conditional
+first order and in this form only. The difference between shell weights
+and a fixed prior carries content, since the shell conditional
 \(\mu_H(h\mid i)\propto\mathbf 1[E_H(h)=E-e_i]\) depends on \(i\),
 whereas {[}Main{]}'s channel uses a fixed hidden prior \(\mu_H(h)\);
 substituting one for the other would replace a product preparation by a
@@ -770,9 +771,10 @@ up to one universal action scale and an additive constant. For the
 identified transitions, H-slope with \(\beta_E\) already gives this
 relation in the infrared, so H-energy needs no separate condition. Its
 content lies in the identification of the transitions, which is open.
-\textbf{H-slope is the one load-bearing state condition: H-spectrum
-\(\Rightarrow\) H-balance \(\Rightarrow\) H-slope, and only the last is
-needed for the calibration.}
+\textbf{H-slope is the one load-bearing state condition. On identified
+transitions, and for a frequency window that reaches \(\omega\to0\),
+H-spectrum \(\Rightarrow\) H-balance \(\Rightarrow\) H-slope, and only
+the last is needed for the calibration.}
 
 \textbf{Status of \(\hbar\) and the \(1/4\).} The exact de Sitter
 calibration requires H-count, including finiteness of the total system,
@@ -2428,15 +2430,15 @@ untestable: the coefficient is equivalent to the Hawking-temperature
 normalization (\(T = \hbar\kappa/2\pi c k_B\) plus the first law fixes
 it), so any measurement of a horizon's radiation would, with the first
 law, fix the thermodynamic coefficient. It would test the temperature
-normalization and the first law. It would not test the mode count, since
-the calibrated count gives \(1/4\) for every \(\epsilon\) and
-\(\sigma\), and the identification of the counted entropy with the
-thermodynamic one belongs to H-count. No known astrophysical source is
-accessible --- a solar-mass black hole radiates at \(\sim 60\) nK
-against the 2.7 K CMB --- but one physically contingent channel exists:
-the final evaporation burst of a primordial black hole
-(\(M_i \sim 5 \times 10^{14}\) g expiring today), whose burst light
-curve would measure \(T(M)\) and hence the coefficient. Dedicated
+normalization; the first law is assumed in the inference. It would not
+test the mode count, since the calibrated count gives \(1/4\) for every
+\(\epsilon\) and \(\sigma\), and the identification of the counted
+entropy with the thermodynamic one belongs to H-count. No known
+astrophysical source is accessible --- a solar-mass black hole radiates
+at \(\sim 60\) nK against the 2.7 K CMB --- but one physically
+contingent channel exists: the final evaporation burst of a primordial
+black hole (\(M_i \sim 5 \times 10^{14}\) g expiring today), whose burst
+light curve would measure \(T(M)\) and hence the coefficient. Dedicated
 searches --- for individual nearby black holes by Fermi-LAT {[}45{]},
 and for bursts by HAWC {[}46{]} and LHAASO {[}47{]} --- have set only
 rate-density limits so far, with next-generation sensitivity projected
@@ -3828,9 +3830,10 @@ the stated scale comparison (§6.3). Its interpretation as a
 gravitational cancellation question requires the source law.
 
 \emph{(b) Conditional universality.} If, in addition, H-count holds for
-the hidden sector of \(\mathcal{S}\), H-slope holds on identified
-transitions at its horizon and the symmetric detailed-balance rate ratio
-holds (obtained on the OI branch from microreversibility under the
+the hidden sector of \(\mathcal{S}\), H-slope holds at its horizon on
+identified transitions for which the counts \(N_i\) of §2.3 are, to
+first order, the shell weights, and the symmetric detailed-balance rate
+ratio holds (obtained on the OI branch from microreversibility under the
 time-reversal-even coarse-state condition of §2.3; an additional
 condition for general non-bijective dynamics), then with the same
 numerical content as for OI's substratum:
@@ -3876,16 +3879,17 @@ is Tier 2: it inherits the conditions of §3.2 and the factor imported in
 \item
   The \emph{\(\hbar\) derivation} (§3) uses the classical shell slope
   under H-count and the emergent frequency slope on the same operational
-  transitions under H-slope. The symmetric detailed-balance ratio gives
-  the classical shell slope. On exact de Sitter, the H-Hawking and frame
-  conditions and local boost structure support H-slope, and with it the
-  calibration \(\beta_E\hbar=\tau_K\). The boost prerequisite is tied to
-  the symmetric-point matching under H-blind and the hop-matrix
-  hypotheses ({[}SM §4.4{]}) and the conditional custodial running,
-  which rests on a reported one-loop calculation {[}SM §3.1{]}. The
-  ultraviolet dispersion corrections are a separate issue. The spherical
-  single-link count supplies the lattice density used here (§3.1).
-  Section 2.2 describes C1--C4 as conditions for the separate physical
+  transitions under H-slope. The symmetric detailed-balance ratio, with
+  the shell weights to first order and H-count, gives the classical
+  shell slope. On exact de Sitter, the H-Hawking and frame conditions
+  and local boost structure support H-slope, and with it the calibration
+  \(\beta_E\hbar=\tau_K\). The boost prerequisite is tied to the
+  symmetric-point matching under H-blind and the hop-matrix hypotheses
+  ({[}SM §4.4{]}) and the conditional custodial running, which rests on
+  a reported one-loop calculation {[}SM §3.1{]}. The ultraviolet
+  dispersion corrections are a separate issue. The spherical single-link
+  count supplies the lattice density used here (§3.1). Section 2.2
+  describes C1--C4 as conditions for the separate physical
   memory-bearing application. C4 is not a hypothesis of the calibration.
 \end{itemize}
 
@@ -4009,8 +4013,9 @@ complete native interacting law is not specified.
 \end{itemize}
 
 \textbf{Sufficient structural conditions.} The results (U1)--(U3) take
-supplied inputs: the horizon first law for (U1), a constant entropy
-\(\sigma\) per counted mode for (U1) and (U2), and the two energy scales
+supplied inputs: the horizon first law for (U1), an entropy \(\sigma\)
+per counted mode for (U1) and (U2), with \(\epsilon^2\) and \(\sigma\)
+unchanged as the area changes for (U1), and the two energy scales
 compared in (U3). They require the following structural conditions on
 the substratum:
 
@@ -4063,12 +4068,14 @@ at the level of the framework's hierarchical structure (per {[}Structure
 
 \emph{Theorem (universality of the partition-geometry results).} For any
 substratum \(\mathcal{S}\) satisfying S1--S4, with the horizon first
-law, a constant entropy \(\sigma\) per counted mode and the two energy
-scales of (U3) supplied, (U1)--(U3) follow with the same content as
-derived in this paper for OI's specific substratum; if in addition
-H-count holds for its hidden sector and H-slope holds on identified
-transitions at its horizon, together with the symmetric detailed-balance
-rate ratio used above --- obtained on the OI branch under the stated
+law, an entropy \(\sigma\) per counted mode, with \(\epsilon^2\) and
+\(\sigma\) unchanged as the area changes, and the two energy scales of
+(U3) supplied, (U1)--(U3) follow with the same content as derived in
+this paper for OI's specific substratum; if in addition H-count holds
+for its hidden sector and H-slope holds at its horizon on identified
+transitions for which the counts \(N_i\) of §2.3 are, to first order,
+the shell weights, together with the symmetric detailed-balance rate
+ratio used above --- obtained on the OI branch under the stated
 time-reversal-even coarse-state condition, and an additional condition
 for general non-bijective dynamics --- so do (C1\('\))--(C3\('\)) with
 the same numerical content.
@@ -5419,4 +5426,4 @@ entanglement,'' \emph{Commun. Math. Phys.} \textbf{265}, 95--117 (2006);
 arXiv:quant-ph/0407049.
 
 \end{document}
-% source-sha256: adaf2d172859db4f4cf815fb147832f7e5adfe077ef3a791e62d6a87ca10516b
+% source-sha256: 4dd8d5032b895423d31d3986b59b0670ff92284ece94b2cd74b8f392dd72cd2e
