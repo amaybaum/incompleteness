@@ -1,6 +1,6 @@
 """Separate exact finite witnesses and floating evaluations of both instruments."""
 from itertools import product
-from math import isqrt, sqrt
+from math import gcd, isqrt, sqrt
 
 
 def mixtures():
@@ -65,6 +65,25 @@ def exact_roots(z, n):
     return True
 
 
+def independent_count(n):
+    # Group rank-one integer tables by their primitive common row direction.
+    # A sorted main diagonal a<=d contributes d-a+1 tables on one side
+    # of determinant zero. Double that total by column exchange, then
+    # subtract all rank-one tables. For each a!=d the reversed pair also
+    # occurs, leaving |a-d| per ordered table, or one for a=d.
+    total = 0
+    for m in range(1, n+1):
+        if n % m:
+            continue
+        for b in range(m+1):
+            if gcd(m-b, b) != 1:
+                continue
+            for k in range(n//m+1):
+                gap = abs(k*(m-b) - (n//m-k)*b)
+                total += max(1, gap)
+    return total
+
+
 def channels():
     n = 24
     count = exact = floating = 0
@@ -110,6 +129,7 @@ def channels():
                 assert all(abs(x-i/n) < tol for x, i in zip(table, z))
                 assert abs(score-sign*target) < tol
                 floating += 1
+    assert exact == independent_count(n)
     print("tables", count, "exact rational splits", exact,
           "floating signed outputs", floating)
 

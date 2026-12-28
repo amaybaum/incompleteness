@@ -42,6 +42,13 @@ def check():
             p = {axis(0, n)} if j else set()
             for t in range(n-1 if n else 16):
                 assert {v for v in u if v[1:] == (0, 0)} == formula(t, j, h, n)
+                if not n and t in (3, 5):
+                    assert ((1, 1, 0) in u) == bool(h and t == 5)
+                if n == 5:
+                    before, now, outer = [(0, h, 0), (h, 0, h), (0, j, h), (j, h, j)][t]
+                    assert p & pair == (pair if before else set())
+                    assert u & pair == (pair if now else set())
+                    assert u & posts == (posts if outer else set())
                 if t == 2:
                     assert not pair & p and pair & u == (pair if j else set())
                     assert posts & p == (posts if h else set())

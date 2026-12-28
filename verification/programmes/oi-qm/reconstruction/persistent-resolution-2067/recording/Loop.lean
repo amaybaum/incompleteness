@@ -43,10 +43,13 @@ theorem inside (h j : Bool) (x y z : Int)
 set_option maxHeartbeats 1000000 in
 theorem cycle (h j : Bool) :
     pair (seed h j) = both false h ∧
+    (seed h j (2,0,0)).2 = false ∧ (seed h j (-2,0,0)).2 = false ∧
     pair (tick (seed h j)) = both h false ∧
+    (tick (seed h j) (2,0,0)).2 = h ∧ (tick (seed h j) (-2,0,0)).2 = h ∧
     pair (second h j) = both false j ∧
     (second h j (2,0,0)).2 = h ∧ (second h j (-2,0,0)).2 = h ∧
-    pair (tick (second h j)) = both j h := by
+    pair (tick (second h j)) = both j h ∧
+    (tick (second h j) (2,0,0)).2 = j ∧ (tick (second h j) (-2,0,0)).2 = j := by
   cases h <;> cases j <;> decide
 
 set_option maxHeartbeats 1000000 in

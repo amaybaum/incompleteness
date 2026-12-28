@@ -6,6 +6,8 @@
 
 ## Read first
 
+[Consolidated assessment](ASSESSMENT.md) · [Independent checks and corrections](REVIEW.md)
+
 [The returning bit](LOOP.md) is a three-tick experiment. Both recording sites lose an earlier bit and display a new common answer. At the next tick the earlier bit is readable on either site. It can be redirected by changing two exterior cells. All of this occurs classically. [A shorter control](RETURN.md) starts the hidden bit outside the pair and gives a finite preparation on a random background.
 
 | Question | Argument |
@@ -42,7 +44,7 @@ Expected Python output in filename order follows.
 ~~~text
 exact disk mixtures 62208
 tables 2925 exact rational splits 1491 floating signed outputs 11500
-classical trials 16 tag cells 64
+meter trials 8 joint tag trials 4 two-question cells 32
 real product basis checks 18 shared reference cells 8
 complementary cells 520 meter branches 4
 pivot trials 64
@@ -53,6 +55,6 @@ native layout 65536 accepted 1024 per (j,h) 256
 replacement and erasure 289
 ~~~
 
-[bounds_check.py](bounds_check.py) uses integer disk points, then denominator-24 tables with exact discriminant checks. Its 11,500 channel outputs are floating evaluations at tolerance $10^{-10}$ on nonzero row masses. The other programs use integer or rational arithmetic. [controls.py](controls.py) checks selected truth tables, product bases and meter probabilities. [formation_check.py](formation_check.py) uses finite linear forms, binary grids and marker histories. [loop_check.py](loop_check.py) simulates sparse cubic updates. [return_check.py](return_check.py) includes the rejected assignments and the erasure flag. The counts refer to the indicated finite inputs, without statistical generalization.
+[bounds_check.py](bounds_check.py) uses integer disk points, then denominator-24 tables with exact discriminant checks. A second count groups integer rank-one tables by primitive row direction without taking any square roots. Its 11,500 channel outputs are floating evaluations at tolerance $10^{-10}$ on nonzero row masses. The other programs use integer or rational arithmetic. [controls.py](controls.py) checks selected truth tables, product bases and meter probabilities. [formation_check.py](formation_check.py) uses finite linear forms, binary grids and marker histories. [loop_check.py](loop_check.py) simulates sparse cubic updates. [return_check.py](return_check.py) includes the rejected assignments and the erasure flag. The counts refer to the indicated finite inputs, without statistical generalization.
 
 The evidence is a draft. Automatic repository CI is a separate check and does not establish these claims. Scientific acceptance remains with the owner.

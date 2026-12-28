@@ -1,6 +1,6 @@
 # What one recovered distinction proves
 
-Consider the two systems **at a specified cut**, before a test that may itself destroy information. Fix two preparations, a deadline, allowed operations, physical access, and one policy common to the hypotheses. Let $D$ be the supremum of absolute probability differences over allowed final events. This equals total variation (TV) on a classical transcript only when all its events can be used, or approximated in probability for both laws. With equal priors and relabeling it gives optimal success $(1+D)/2$. A single nonzero gap suffices for the exclusion below.
+Consider the two systems **at a specified cut**, before a test that may itself destroy information. Fix two preparations, a deadline, allowed operations, physical access, and one policy common to the hypotheses. Let $D$ be the supremum of absolute probability differences over allowed final events. On a classical transcript, access to all events suffices for equality with total variation (TV). Approaching a maximizing event in probability for both laws also suffices. For instance probabilities $(1/2,1/4,1/4)$ versus $(1/4,3/8,3/8)$ give TV $1/4$ by testing the first atom alone. With equal priors and relabeling the supremal success is $(1+D)/2$. A single nonzero gap suffices for the exclusion below.
 
 ## Three different questions
 
@@ -12,7 +12,7 @@ Distinguish a binary question from a record of an input. Check known inputs, cor
 
 ## Exact statement
 
-Assume a single decomposition of a separable preparation as a probability mixture of product preparations. Mixture weights and components work for **all** tests in question, with all event probabilities averaging accordingly. A product gives independent outcomes for each pair of local tests. For statements about full states use the specified class of actual product preparations. For statistical tests one can instead use a joint table admitting such a common model of local responses. The distinction matters.
+Assume a single decomposition of a separable preparation as a probability mixture of product preparations. Mixture weights and components work for **all** tests in question, with all event probabilities averaging accordingly. A product gives independent outcomes for each pair of local tests. For statements about full states use the specified class of actual product preparations. For statistical tests one can instead use a joint table admitting such a common model of local responses. To infer entanglement from exclusion of a statistical model, that model must include the tables of every physically separable preparation.
 
 Let $A,B$ be fixed binary readings. For each product let $a,b$ be its probabilities of answer one. Its error is
 $$

@@ -21,8 +21,8 @@ def add(a, b, scale=1):
 
 
 def controls():
-    trials = tag_tests = 0
-    for h, k in product((0, 1), repeat=2):
+    trials = mimic_cells = tag_trials = 0
+    for h in range(2):
         z = Counter()
         with_old = Counter()
         with_new = Counter()
@@ -34,6 +34,15 @@ def controls():
             trials += 1
         assert z == Counter({(0, 0): 2, (1, 1): 2})
         assert len(with_new) == 4 and len(with_old) == 2
+        # A distinct model with a tag XOR available only to joint tests.
+        tags = Counter()
+        for answer in range(2):
+            left, right = (answer, h), (answer, 0)
+            tags[left[0], right[0]] += 1
+            assert left[1] ^ right[1] == h
+            tag_trials += 1
+        assert tags == Counter({(0, 0): 1, (1, 1): 1})
+    for k in range(2):
         for u, v in product(range(2), repeat=2):
             mimic = Counter()
             for a, b in product(range(2), repeat=2):
@@ -41,8 +50,8 @@ def controls():
             for i, j in product(range(2), repeat=2):
                 predicted = 1 if u != v else 2*int(i ^ j == u*k)
                 assert mimic[i, j] == predicted
-                tag_tests += 1
-    print("classical trials", trials, "tag cells", tag_tests)
+                mimic_cells += 1
+    print("meter trials", trials, "joint tag trials", tag_trials, "two-question cells", mimic_cells)
 
 
 def real():
