@@ -82,7 +82,7 @@ first full draw leaves no chance of a second fresh full draw of that
 setting. Unlimited later randomness from the same world is compatible
 with this statement.
 
-This is a single **edited bit**, not a single-bit statistical
+A single **edited bit** need not be a single-bit statistical
 bottleneck. Conditional on the written bit the remaining world
 depends on the setting. For example, given $J=1$ the fraction
 is uniform on $[0,x)$ when $x>0$. Identifying the edited register

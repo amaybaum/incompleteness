@@ -181,8 +181,12 @@ terminal marker, where $R$ has the geometric law of section 1.
 This initial mask is an additional prepared resource, independent
 of $X$ and the wave background. A single synchronous local rule
 copies $D_j$ to the command register at marked sites only, retains
-the terminator, and blanks the $D$ track **everywhere**. The
-input track can thereafter remain at zero. Distinguish this first
+the terminator in the command and blanks the $D$ track
+**everywhere**. Clear the independent mask and its end marker
+at this tick. The loader then clears the entire command including
+its copied terminator and every work marker before release.
+Retaining the original mask would give precisely the length
+leak in section 4. The input track can thereafter remain at zero. Distinguish this first
 tick by a local, initially set flag that resets and stays reset.
 Apply the previous loader to the resulting command.
 

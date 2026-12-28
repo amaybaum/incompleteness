@@ -69,8 +69,8 @@ $$
 
 Thus **a completely diffuse decoder cannot work from a finite-length
 input curve even on an uncountable state space**. If all its atoms have mass at most $\beta$, necessarily
-$L\beta\ge1$. This conclusion is weighted by the variation measure,
-not by an arbitrarily selected preparation. Each fixed $V_r$ is
+$L\beta\ge1$. The weighting by the variation measure
+is essential here. Each fixed $V_r$ is
 dominated by a sum of countably many grid laws, so a property true
 almost surely at all those laws holds for $V$ as well. The
 atom bound is attained at $\beta=1/k$ for each positive integer
@@ -139,8 +139,8 @@ labels needs at least $M+1$ states. For a countable code a finite
 set of $M$ states of joint mass at least $1-\tau$ at every setting
 would permit redirection of its tail to one retained state at cost
 at most $\tau$. Hence $\tau\ge1/(2M)$ whenever the original code
-is exact. This is a memory bound on the full intermediate alphabet,
-not on the number of symbols in one register.
+is exact. This is a memory bound on the full intermediate alphabet.
+One register may have far fewer symbols.
 
 **If the input must be unit Lipschitz.** An independent critic found
 a sharp additional cost. For $n$ distinct settings of span $a\le1$
@@ -244,6 +244,17 @@ the left of the gap and on the second otherwise. The law is $U_x$
 up to a null set. Between $x$ and $y$ only intervening gaps change,
 with total length $|x-y|$. In particular countably many dense
 settings fail whereas the usual middle-thirds Cantor set works.
+
+A stronger local consequence from the independent countability
+analysis is that on $[0,1]$ the **upper right TV slope of every
+exact countable encoding is infinite almost everywhere**.
+For integer $n$, take the points $x$ where all admissible right
+increments $0<d<1/n$ give input TV at most $nd$. On each interval
+of a finite subdivision of mesh less than $1/n$, the restriction
+to such points is Lipschitz by comparing at the smaller point.
+Its closure has measure zero by the criterion. Taking the
+countable union over $n$ covers all points of finite upper right
+slope. The null cover needs no measurability of the input weights.
 
 This proof has a simpler grid specialization. At $n$ equal steps each
 exiting strip needs mass $1/n$, each label pays to at most one strip

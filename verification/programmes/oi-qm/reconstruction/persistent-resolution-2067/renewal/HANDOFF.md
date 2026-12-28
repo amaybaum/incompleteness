@@ -90,6 +90,16 @@ on complete states. It does not transfer to their projections.
 ## 3. A finite readout sufficient to defeat resolution
 
 A full inverse on the whole infinite world is not always needed.
+A critic observed that for two singular laws on a countable
+finite-alphabet field, unrestricted finite simultaneous snapshots
+and arbitrary joint tests already give gap supremum one.
+Approximate a separating event in the sum of the two laws by
+a finite cylinder event to error below $\epsilon$, using that
+the cylinder algebra generates the product sigma field. The
+resulting lookup test has gap at least $1-\epsilon$. This
+requires no local formula for the internal parameter, but the
+required radius, table and physical implementation are unspecified.
+The following more quantitative version uses an inverse list.
 Suppose a receiver can recover an initial binary setting prefix of
 any requested length for each candidate time $j=0,\ldots,m$ and
 can test membership of a proposed prefix in that list. For example

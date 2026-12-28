@@ -32,8 +32,8 @@ larger initial instrument or its sensing footprint in $R$.
 
 Here is a reason that this bound can protect an unknown quantity
 even with reciprocal interactions. For any binary string $b$ on
-the integers, adding the following solution by XOR changes an
-entire physical trajectory:
+the integers, a second trajectory is obtained by adding a wave
+profile by XOR. The profile at time $t$ and site $v$ is
 $$
                       M_t(v)=b_{v_1-t}.
 $$
@@ -47,7 +47,7 @@ seeds give the same edits inside. Outside, there is no edit. The
 difference of the updated worlds is the next pair of the solution.
 It does not matter how an intervention affects later incoming
 waves. The identity uses the specified linear binary
-update outside, not just its propagation speed.
+update outside. Finite propagation speed alone is insufficient.
 
 [Lean](Cone.lean) checks this deterministic statement for the larger
 half-space $v_1\le R+t$, with the intervention premise that equal
@@ -144,14 +144,15 @@ Indeed the prefix partitions $[x,x+1)$ into $2^L$ labeled intervals
 of width $2^{-L}$. Only intersections of like labels contribute to
 common mass. Each has length $(2^{-L}-d)_+$. The density relative
 to the original $W$ law is two on each corresponding cell.
-At $R=r_L$ for $L\ge1$ the bound is sharp for the granted readout.
-Simply read the initial current bits at the first $L$ sites and
-the subsequent origin stream. This gives $Z$ and the prefix,
+The bound is sharp for **every** $R$ with the granted readout.
+Read the initial currents at the first $L$ sites from the previous
+slots at tick one, when the radius is $R+1$. Use passive operation
+and the full origin stream. This gives $Z$ and the prefix,
 which attain the stated value. For unrestricted real endpoints,
 finite prefix tests approach the supremum by refining the partition.
 Each fixed finite initial reach therefore allows persistent
 resolution, including indefinitely growing apparatus **after**
-initialization. The optimal Lipschitz constants at the indicated
+initialization. The optimal Lipschitz constants at these
 radii are $2^L$, even though acquiring these bits does not in
 itself furnish that many independent samples.
 
@@ -176,6 +177,25 @@ at least $h^2/6$, by adding the three possible errors. This
 separates the number of guaranteed fresh draws from the slope
 bound. A pairwise TV comparison alone misses the obstruction.
 
+The [stronger comparison](COPIES.md) excludes even occasional
+second delivery in two precise models and gives a sharper
+quantitative lower bound. In particular a fresh delivery decision
+using more of the short-interval record does not help if the
+first draw is guaranteed.
+
+**One passive tick suffices for the worst pair.** A physical
+critic supplied a shorter experiment at $0,d$. From the two
+slots in the radius $R+1$ ball at tick one compute the passive
+origin values through tick $r_L$ when $L>0$. The largest
+backward radius required from tick one is $r_L-1$. The first
+$L$ fractional bits of $Z$ and $V$ are now known as $2L-1<r_L$,
+as well as the integer tag. Test whether
+$\lfloor2^L Z\rfloor>\lfloor2^L V\rfloor$. It never holds at
+zero and has probability $\min(1,2^L d)$ at $d$ since $V$ is
+uniform there and $Z=V+d$. At $L=0$ just read $J$. This prices
+the date of data collection, allowing later time for gathering
+messages and computation from those distributed records.
+
 ## 4. A one-site attack with a finite deadline
 
 Let the starting region be chosen anew without a common bound.
@@ -196,6 +216,17 @@ and a comparison. The gap is **one**, at separation $2^{-j}$.
 Each test has finite resources. Its initial reach and observation
 time grow with $j$. Even a passive pre-positioned recorder of the
 one exterior bit suffices if it can convey its reading later.
+Even preloading the receiver with the single bit $X_0(r_j e_1)$
+enables the comparison using the two passive origin readings.
+The entire tape of these current bits is iid fair at every
+setting. Indeed the selected even $Y_{r_j}$ are iid fair independent
+of $(Z,V)$ under the original law, by the triangular argument
+and the outgoing masks. In the conditional law the $W$ tilt only
+uses $Z$, and these currents are $Y_{r_j}\oplus V_j$.
+A marginally setting-independent helper can therefore break
+protection. The requirement is independence jointly with the
+state or a justified common simulation of the combined data.
+
 The obstruction to that attack for fixed $R$ is the exact
 outgoing solution and the initial position of the apparatus.
 An observer established earlier can change the applicable $R$.
@@ -254,7 +285,9 @@ the underlying field requires a new joint analysis.
 
 ## 7. Physical scope
 
-The setting, spatial code and initialization date matter. On a
+The setting, spatial code and initialization date matter.
+[The linear target obstruction](VISIBILITY.md) explains why
+ordinary subtraction in section 2 plays a substantive role. On a
 finite periodic lattice a pure outgoing profile can return. For
 instance a solitary plane initially at coordinate $D$ on a torus
 of side $s>D$ reaches the origin at time $s-D$. The finite-cone
