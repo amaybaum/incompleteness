@@ -57,7 +57,7 @@ def fresh():
         for f in F:
             assert flat((mul(letter(p, u), f) for u in U), 16, 1)
             assert flat((mul(f, letter(q, v+p)) for q in P for v in P), 4, 4)
-    # Lose one of the two independent bits in the input slopes.
+    # Equal slopes defeat an arbitrary multiplier test. See reachable.py for actual cones.
     assert not flat((mul(F[1], letter((k, k), u)) for k in B for u in U), 4, 8)
     # Only use tables to decide formation and component count.
     outcomes = Counter()

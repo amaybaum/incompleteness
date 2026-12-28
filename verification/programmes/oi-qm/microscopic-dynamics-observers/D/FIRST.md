@@ -174,7 +174,7 @@ Projection to aligned triples occurs autonomously in one tick from *any* data. U
 | Route | Finite isolated moving state | Interaction and conservation | Observation and limits |
 |---|---|---|---|
 | Scalar affine, d ≥ 2 | Excluded, all cyclic coefficients | Exact superposition. No count-controlling conserved cost on active unit components | Prepared binary pair copied to many holders. Sharp resource cost, no sourced readiness |
-| All binary forces, d ≥ 2 | Excluded on the quiet reference | Singleton-active expands. Singleton-silent confines. Some nonlinear operations remain possible | A body obstruction gives no record obstruction |
+| All isotropic binary forces, d ≥ 2 | Excluded on the quiet reference | Singleton-active expands. Singleton-silent confines. Some nonlinear operations remain possible | A body obstruction gives no record obstruction |
 | Saturating binary OR, d = 1 | Exact doublets | Elastic delay and two positive local charges | Collision computes two copies for a prepared window |
 | Nonlinear ternary, d ≥ 2 | Exact cross, also generated from one impulse | Active disruption. The impulse produces unbounded count | Indefinite pre-wrap family of records. Zero-measure infinite quiet preparation |
 | Conservative cubic channels | Rigid single streams | Unique active choice under stated carrier and symmetries. Finite last encounter | Duplicate conjunction in transit. No persistent isolated reader |

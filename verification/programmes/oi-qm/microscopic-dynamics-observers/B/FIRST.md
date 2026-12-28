@@ -98,7 +98,7 @@ The physical design assumptions are finite packets, two-way exchange with a tran
 
 ### One update, at every site
 
-On the cubic lattice each current symbol contains (a,b,p,m,q,w). The first two are finite token slots. p and m are finite packets. q consists of three raw bits. w is either blank or a full triple of a token and two packets. Code all values into one finite binary vector space, padding unused codes by inert symbols as needed. Let C be a site permutation and T a transport permutation. T exchanges a_i with b_{i+e_x}, shifts p toward +y and m toward −y, and moves the whole (q,w) toward +z. No channel stays at its site. Set P=TC. The *actual* second-order rule at every microscopic tick is
+On the cubic lattice each current symbol contains (a,b,p,m,q,w). The first two are finite token slots. p and m are finite packets. q consists of three raw bits. w is either blank or a full triple of a **nonempty** token and two packets. Unused waste codes are inert, including a triple whose saved token is empty. Code all values into one finite binary vector space, padding unused codes by inert symbols as needed. Let C be a site permutation and T a transport permutation. T exchanges a_i with b_{i+e_x}, shifts p toward +y and m toward −y, and moves the whole (q,w) toward +z. No channel stays at its site. Set P=TC. The *actual* second-order rule at every microscopic tick is
 
     X(t+1) = P(X(t)) XOR P⁻¹(X(t)) XOR X(t−1).
 

@@ -196,7 +196,7 @@ def collision(x):
         d=a,p,m
         if not w:
             (a,p,m),w=safe_step(d,q),d
-        elif safe_step(w,q)==d:
+        elif w[0] and safe_step(w,q)==d:
             (a,p,m),w=w,O
     return a,b,p,m,q,w
 
@@ -319,6 +319,9 @@ def nonlinear():
     return [len(x) for x in ok+bad]
 
 def main():
+    # An empty saved token cannot be an image of a forward transposition.
+    malformed = (('off',), O, O, O, 0, (O, O, O))
+    assert collision(malformed) == malformed
     a,d=twin()
     b=[directwave(1,25),directwave(3,20)]
     e=[flanks(m) for m in range(1,7)]

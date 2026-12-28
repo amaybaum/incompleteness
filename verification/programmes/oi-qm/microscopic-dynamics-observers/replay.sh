@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 unset PYTHONOPTIMIZE PYTHONPATH
 python3 --version
 lean --version
-for script in A/checks.py B/check.py C/check.py D/check.py D/ternary.py D/records.py D/controls.py E/CHECK.py aperture_check.py beams_check.py binding_check.py controls.py modules.py wave_controls.py joint_check.py meter_controls.py
+for script in A/checks.py B/check.py C/check.py C/reachable.py C/support.py D/check.py D/ternary.py D/records.py D/controls.py E/CHECK.py aperture_check.py beams_check.py binding_check.py controls.py modules.py wave_controls.py joint_check.py joint_independent.py joint_padded.py joint_pair.py meter_controls.py
 do
   echo "Running $script"
   (cd "$(dirname "$script")"; python3 -B "$(basename "$script")")

@@ -6,7 +6,7 @@
 
 Use n consecutive slots, input and output dimension D, a projective question $\{P_b\}$ with nonzero outcomes, a classical label released with each system, and a private memory. The same fixed causal device acts each time it is tested from the stipulated initial condition. At the start its whole private state is in product with the entire tester, including references and future inputs. The slots may differ and communicate forward through memory. Released outputs are beyond its control unless deliberately reintroduced as new inputs. In this model three tests suffice to force the Lüders update in the stated case.
 
-1. On the stream of independent maximally mixed inputs, the joint released systems (ignoring labels) are maximally mixed and all labels agree with a sharp reread of the respective outputs. One sufficient physical basis is closed entropy accounting and full private return **on this one stream** as in E §2. Alternatively test these joint output properties directly.
+1. On the stream of independent maximally mixed inputs, the joint released systems (ignoring labels) are maximally mixed and all labels agree with a sharp reread of the respective outputs. One sufficient physical basis is label agreement **plus** closed entropy accounting and full private return **on this one stream** as in E §2. Private return alone does not test the labels. A device can pass the system through and always emit the same label. Alternatively test these joint output properties directly.
 2. For each dimensionless Hermitian charge $A_j$ use a fresh stream of n independent $\gamma_j=e^{A_j}/\operatorname{Tr}e^{A_j}$ inputs. Require only that the expectation of the corresponding total system charge does not decrease from input to output. With exact total conservation this means no net apparatus gain on the corresponding stream, including all auxiliary flux. No entropy test, exact private reset, or output calibration is required on these other streams for this implication.
 3. Check the algebra of the independently specified physical charges. In the feasible case they all commute with each sector projector. The exact forcing condition is
 $$
@@ -63,3 +63,31 @@ $$\min(1,D^{n-1}\sqrt{2NU}).$$
 Feed its first input normally and the remaining slots halves of independent maximally entangled pairs. Simulate the tester in sequence on the released systems and flags. Project each of the last $n-1$ intended inputs jointly with the spare half of its corresponding pair onto the same maximally entangled vector. Contracting the pair gives the identity link divided by D in amplitude. With purified memories and records, the successful branch is the true closed experiment scaled by $D^{-(n-1)}$ on either process. The linking map is a contraction. The difference of normalized vectors therefore costs at most the displayed factor, which bounds half trace distance after discarding registers. This is a mathematical norm comparison. Physical availability of those Bell projections is unnecessary for the inequality.
 
 For fixed charges, dimension and n the bound has fixed square-root dependence on the trace errors, or fourth-root dependence on small entropy budgets up to the label term. With only the one uniform entropy estimate and the indirect estimate via $\beta_0$ a further square root can enter. There is no useful assurance for unbounded n at fixed tolerance. The conditioned prefix example from #2089 still distinguishes an average test from an adversarially chosen sequence.
+
+## 3. Tighter estimates suggested by criticism
+
+**Status.** Supplementary paper bounds proposed by the independent reader of §2 and checked by the coordinator by the following derivation. These are later than that reader's acceptance of the §2 bound. Neither is needed for the exact theorem.
+
+**Use actual charge loss.** Set $H_j=d_j+N(u_j^n-\ell_j^n)\beta_0$ with the same conventions as §2. The scalar bracket at the full length gives nonnegativity of $H_j$ and mean squared total commutator at most $2H_j/(N\ell_j^n)$. Use uniform inputs y in the product eigenbasis of the charge and measure x in the same basis at output. The squared commutator mean of a prefix is just the expectation of $\Delta_k^2$, where $\Delta_k$ is input minus output charge through that slot. Conditional on this prefix of x and y, the unused input string is still uniform by causality. If $\Delta_k\ge0$, choose a suffix of maximal-charge inputs. If negative choose minimal. The selected event costs probability $D^{-(n-k)}$ and implies $\Delta_n^2\ge\Delta_k^2$. Hence one may take
+$$
+B_{jk}'=\frac{2H_j}{D^k\ell_j^n}\quad(1\le k\le n)
+$$
+or the minimum with §2. This improves the power of small errors if only total loss and the uniform test are available. The suffix cost by itself is attainable for a nonunital causal binary process. At k send 1 to 0. If this occurred, raise the first subsequent 0 to 1. Only an all-ones suffix then keeps the discrepancy. This is a stress test of the inequality alone.
+
+**Use the real order of the device.** For $D\ge2$ the unconditional adaptive bound improves to
+$$
+\min(1,\sqrt{3NU}).
+$$
+Here is why projecting a *whole* channel also controls the corresponding intermediate errors. Purify the private start to a unit vector $m_\varnothing$ and all steps to branch maps $V_{tb}$ with complete private outputs and permanent hidden orthogonal label copies. Carry unused environments forward without acting on them. Set
+$$
+L_{tb}=\frac{1}{d_b}\sum_{i\in b}\langle i|V_{tb}|i\rangle,\qquad
+W_{tb}=P_b\otimes L_{tb},\qquad m_{hb}=L_{tb}m_h,
+$$
+where $d_b$ is sector dimension and $|h|=t-1$. Each L is a contraction. Use W as a comparison without normalizing. Local input-output contraction with the sector identity gives exactly these averages in chronological order. Thus the projected coefficient vector on each complete word h is $m_h$. With $d_h$ the product of sector dimensions along a word and $d_\varnothing=1$, define
+$$
+e_t(h)=D\|m_h\|^2-\sum_b d_b\|m_{hb}\|^2,\qquad
+E_t=D^{n-t}\sum_{|h|=t-1}d_h e_t(h).
+$$
+The first is a squared Hilbert–Schmidt error by orthogonal projection of the branches with private input $m_h$ onto $P_b$ times an arbitrary vector. Trace preservation supplies the first term. Summing the second over t telescopes to $E=N-\sum_{|h|=n}d_h\|m_h\|^2$, the original unnormalized projection error, at most $NU$.
+
+Replace slots from the start one by one. Before t each history has private vector $m_h$ times the ideal tester and input vector for that prefix, of squared norm $p_h$. Copied flags make the histories orthogonal. The squared change in this step is at most $\sum_h p_h e_t(h)\le E_t/D^{n-t}$ by operator norm bounded by Hilbert–Schmidt norm and isometric later steps. Cauchy–Schwarz bounds the squared distance from the true state vector to the fully replaced vector by $E\sum_{i=0}^{n-1}D^{-i}$. The latter vector gives the ideal subnormalized tester branches weighted by $\|m_h\|^2$. Their missing positive mass is at most $\sum_{|h|=n}d_h(1-\|m_h\|^2)=E$. Add a purification of the missing operator in an orthogonal environment sector. This costs at most E **in squared distance**, supplies an ideal normalized purification, and proves the bound by contractivity. No intermediate division by a rare probability is valid. Even the improved estimate can be exponentially weak at large n.

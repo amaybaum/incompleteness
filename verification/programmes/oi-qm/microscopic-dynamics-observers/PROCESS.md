@@ -1,6 +1,6 @@
 # Evidence map and comparison checkpoint
 
-**MD-WP2-20261228-01 · #2096 · WIP / unverified.** Scientific proposals remain conditional. No statement here replaces the manuscript.
+**MD-WP2-20261228-01 · #2096 · Historical checkpoints.** See [REVIEW](REVIEW.md) for subsequent verification. Scientific proposals remain conditional. No statement here replaces the manuscript.
 
 Five screened, separate first returns were fixed before comparison, including unsuccessful attempts. Verification of all entries and the briefs completed at 20:23:01 UTC on 28 December 2026. The full private first-return manifest has SHA-256 `526a6f999cdd22b7431db378259ac636ee7204e86ce33972c5b0f78be8cc6577`. Individual first-report SHA-256 values follow in A through E order.
 
