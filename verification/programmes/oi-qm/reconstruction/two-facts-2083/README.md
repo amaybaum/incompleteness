@@ -18,7 +18,7 @@ Start with `ACCOUNT.md`. It can be read without the earlier rounds.
 | `CORRECTIONS.md` | Statements changed by the reviews; this wording counts |
 | `plan/` | Approved plan, common brief, tasks. `SEAL.txt` holds their checksums |
 | `reports/` | Working reports as written, before the corrections |
-| `criticism/K/` | The critic's five reports |
+| `criticism/K/` | The critic's reports and small test files |
 | `final-reading/` | Review by a reader who took no part |
 
 Abbreviations in the reports: K, L1, L2, L3, R, W are the participants. T is a rival world, or the space spanned by products (in the proof about pairs). H is the hidden part of a pair, or a rival world. NUR = no recorder works from every fully known start.
