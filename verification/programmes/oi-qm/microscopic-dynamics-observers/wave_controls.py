@@ -114,7 +114,32 @@ def remote_scale():
         print("REMOTE tensor weight n",n,"n^4 relative squared defect",format(float(scaled),'.8f'))
 
 
+def geometry():
+    # Separate coordinate and oblique cuts. Z^3, two initial slots.
+    # A half-space with sum(x)>1 cannot contain profile index zero here.
+    for t in (0,-1):
+        for v in product(range(-4,5),repeat=3):
+            if sum(v)>1:
+                assert t+sum(v)>0
+        for a in range(3):
+            for r in (-41,41):
+                v=[0,0,0]
+                v[a]=r
+                v[(a+1)%3]=-r-t
+                assert t+sum(v)==0
+    # Complete even planes alone do not determine an exact slice in d=2.
+    def Y(t,x,y):
+        return (0,1,0,-1)[x%4]*(1,0,-1,0)[(t+y)%4]
+    for t,x,y in product(range(4),repeat=3):
+        assert 2*(Y(t+1,x,y)+Y(t-1,x,y)) == (
+            Y(t,x+1,y)+Y(t,x-1,y)+Y(t,x,y+1)+Y(t,x,y-1))
+        assert x%2 or not Y(t,x,y)
+    assert Y(0,1,0)==1
+    print("Geometry controls: axial versus oblique cuts and 64 periodic stencil values")
+
+
 if __name__ == '__main__':
+    geometry()
     wrap_boundary()
     integer_window()
     first_improvement()

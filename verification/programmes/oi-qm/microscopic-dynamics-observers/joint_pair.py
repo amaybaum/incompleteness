@@ -103,7 +103,13 @@ def check(t,c,prev,X):
 def main():
     lag0,X0 = init(0)
     lag1,X1 = init(1)
-    assert sum(a!=b for a,b in zip(X0,X1)) == size//L
+    changed_now = {j for j in range(size) if X0[j]!=X1[j]}
+    changed_lag = {j for j in range(size) if lag0[j]!=lag1[j]}
+    for indices, residue in [(changed_now,18), (changed_lag,19)]:
+        assert indices == {j for j,(x,y,z) in enumerate(sites) if (-x+y-z)%L == residue}
+    assert len(changed_lag)==len(changed_now)==size//L==1800
+    assert not changed_now & changed_lag
+    assert len(changed_now | changed_lag)==3600
     units = [at(x,y,0) for x in (0,1) for y in (0,2,4)]
     for t in range(37):
         if t==1:
@@ -121,7 +127,8 @@ def main():
             lag0,X0 = X0,scatter(X0)
             lag1,X1 = X1,scatter(X1)
     print("torus dimensions",L,L,Z,"updates per path",36*size)
-    print("initial altered sites, differing role assignments",size//L,L)
+    print("altered sites on current, lag, union and differing roles",
+          len(changed_now),len(changed_lag),len(changed_now|changed_lag),L)
     print("paired spacetime sites in tick-13 R cone",sum(map(len,strict)))
     print("L first gas fixed 0. R at tick 14 differs only by c.")
     print("Verified both alpha and beta commands, satellite writes, guard lag at L and restart.")

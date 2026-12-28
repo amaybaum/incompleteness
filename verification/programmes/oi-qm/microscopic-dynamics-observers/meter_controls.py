@@ -292,4 +292,13 @@ for beta in (1e-10,1e-20):
             prior = now
         direct = min(1,2**(n-1)*sqrt(2*cost))
         print("Spin beta n E_ladder E_direct",beta,n,"%.7g" % old,"%.7g" % direct)
+# The two even Bell states give different parity diagnostics.
+# Within the even sector, X product exchanges the basis states.
+for sign in [1,-1]:
+    rho = ((F(1,2), F(sign,2)),(F(sign,2), F(1,2)))
+    p = [sum(rho[i][j]*(1 if i==j else retain)
+             for i,j in product(range(2),repeat=2))/2
+         for retain in [1,0,-1]]
+    require(p==([1,F(1,2),0] if sign==1 else [0,F(1,2),1]),"Bell sign")
+    print("Even Bell relative sign", sign, "XX positive", *p)
 print("All independent checks passed.")
