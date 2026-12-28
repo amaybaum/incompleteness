@@ -12,6 +12,12 @@ and detection of large separations? Determine which resources are supplied
 by an external controller and which could be produced inside the model.
 No adoption of a premise or change to the manuscripts is proposed.
 
+## WP-2 recording and recovery
+
+[Where a recorded distinction can return](recording/README.md) compares
+a snapshot, its continued physical evolution and a receiver formed
+earlier. It includes calibrated separability tests and their limitations.
+
 ## WP-2 microscopic continuation
 
 [Renewing hardware and access to a setting](renewal/README.md) studies
