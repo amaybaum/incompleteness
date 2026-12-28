@@ -29,7 +29,7 @@ $$
 M\log_2 q\ \big[(2a+1-h)_+ + (2b+1-h)_+\big],\qquad r_+=\max(0,r).
 $$
 
-For an infinite section these counts describe common letters per transverse column of the complete records. A restricted patch can have less access. Independence holds precisely at $h>2\max(a,b)$ for $q>1$. A single plane alone is iid. If the physical state at t includes time $t-1$, start the future's current history one tick earlier. A width-three slab has an overlap even two ticks later. Width two has none after one tick.
+For an infinite section these counts describe common letters per transverse column of the complete records. A restricted patch can have less access. Independence holds precisely at $h>2\max(a,b)$ for $q>1$. A single plane alone is iid. If the physical state at t includes time $t-1$, start the future's current history one tick earlier. A width-three slab has an overlap even two ticks later. Width two has none from tick one for current-only records. The full two-slot states still share time zero.
 
 [Slab.lean](Slab.lean) proves extension, uniqueness, both information directions as equalities of records and the exact joining criterion, for abstract row equations. The coding of the microscopic stencil into the hypotheses and the probability statements are paper arguments.
 
@@ -65,7 +65,7 @@ Indeed put $l=R+S$. At $\|z\|_1>t+l$ the initial dependency regions are disjoint
 
 **Location and renewal.** Suppose preparations differ only by tilting the earlier block and a physical output will announce an answer at an unknown later site. Each potential announcement, including its local eligibility, is a function of its later block alone. If such events are mutually exclusive under both preparations then every countable union of them has equal probability, by addition. This covers even random locations and times satisfying the bound, including no report. It does not cover a choice made by an older tracker, nor joint processing of several reports without a bounded final output. A later assembly that finishes inside one bounded physical output is covered, under unchanged autonomous dynamics. Any number of parts can enter its past. If the device or its output address tag grows, its support must be counted.
 
-**Why the boundary matters.** Under the linear rule a finite perturbation of both slices is exactly recoverable by a joint measurement of a sufficiently large later region, by the local inverse. This does not imply any individual site can report it. A return path can transport causal dependence without providing a decoder. For a prepared bit and otherwise uniform background the results are statements about actual joint probabilities.
+**Why the boundary matters.** Under the linear rule the earlier values on a finite patch of both slices are exactly recoverable by a joint measurement of a sufficiently large later region, by the local inverse. Recovering an edit also needs its baseline. Translating a uniform pair by a fixed perturbation leaves its law unchanged. This does not imply any individual site can report it. A return path can transport causal dependence without providing a decoder. For a prepared bit and otherwise uniform background the results are statements about actual joint probabilities.
 
 ## 4. Sharp moving-block theorem for the selected linear class
 

@@ -1,0 +1,25 @@
+# Evidence map and comparison checkpoint
+
+**MD-WP2-20261228-01 · #2096 · WIP / unverified.** Scientific proposals remain conditional. No statement here replaces the manuscript.
+
+Five screened, separate first returns were fixed before comparison, including unsuccessful attempts. Verification of all entries and the briefs completed at 20:23:01 UTC on 28 December 2026. The full private first-return manifest has SHA-256 `526a6f999cdd22b7431db378259ac636ee7204e86ce33972c5b0f78be8cc6577`. Individual first-report SHA-256 values follow in A through E order.
+
+~~~
+4abe3afafd2244ad759d7ad402b1314ce68e044848b058b9b8470ac75d16c590
+ccdb4e024dd39fb74ea09e4ad1c8b4140596cf55fe0ae28b5f1ffe6520191b3c
+eb37fed06a1a5b098f62fc36441d8d03af2cfabaf63f03609d793fd9c9c77ea0
+0a3d28042287b815ee49da8b1bf5d3b8e7a290bc76f77358a6bb01a7116f88a2
+5ca6da2c79eaf3deded9c4cd02d01b459033a6bd50159ddbede45fdf3b5154ed
+~~~
+
+The first reports speak as exploratory investigators. Timing logs, immutable originals, private briefs, prior input extracts, alternative scripts and run diagnostics cited in them are in the private evidence set. Only scoped research records and selected executable checks belong on the draft. Administrative context and any checkout identification are separate from the scientific inputs. The scientific source pins are given in README. A, B and D disclose encountering a checkout indicator differing from the release during orientation. They report no reliance on alternate scientific results. A used the pinned release for technical material, B verified identity of inspected files and D used the release for its scientific sources. Independence refers to separate inputs and first attempts. Reviewers here use the same model family. This does not constitute replication by outside scientists.
+
+## Concentration after comparison
+
+The largest changes to the decision arise from combining restrictions on propagation with the costs of a functioning local reader. Redirect depth toward these overlapping questions. The relative targets for the next work are about 32% wave mechanisms, 21% apparatus, 16% preparation, 16% selection and 15% measurement, with proof and criticism crossing boundaries. Spend no extra effort on the separate measurement-strength result.
+
+1. A and the writer independently found the same cyclotomic exceptions. Use the investigator's stronger eight-plane and residual statements with the writer's profile decomposition. The velocity argument suggested the stronger half-space theorem in REMOTE. The full claim must face singular stationary laws and changing precision. The two-slot slab proof and the quantitative defect tests address ambiguity with the existing release separation theorem.
+2. B and C independently revise a rank-three boundary. Require a test under the original information supply, then a physical explanation of any departure. Test the role of earlier access in actual collision dynamics. D's carrier comparison and a separate preselected set of scattering controls target the need for structured material.
+3. In E prioritize the finite-cycle test, its causal assumptions and examples with genuine charge flow. Seek a separate derivation directly from the hypotheses. Keep preservation of the state, reach of operations and reconstruction of quantum subsystems distinct.
+
+**Early corrections.** The first aperture review of 769920888 prompted explicit qualifications on the lag, recovery of a perturbation versus recovery of values, coefficient one in the one-dimensional example and the possible shorter period of an isolated clock. No change to the positive-dimensional unit-coupling cutoff.
