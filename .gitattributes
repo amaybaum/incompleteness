@@ -16,6 +16,7 @@ verification/programmes/oi-qm/bell/* export-ignore
 verification/programmes/oi-qm/born/* export-ignore
 verification/programmes/oi-qm/reconstruction/* export-ignore
 verification/programmes/oi-qm/reversibility/* export-ignore
+verification/programmes/physical-foundations/* export-ignore
 
 # ... except the folders that hold an included record ...
 verification/audits/foundations -export-ignore
@@ -28,6 +29,7 @@ verification/programmes/oi-qm/bell -export-ignore
 verification/programmes/oi-qm/born -export-ignore
 verification/programmes/oi-qm/reconstruction -export-ignore
 verification/programmes/oi-qm/reversibility -export-ignore
+verification/programmes/physical-foundations -export-ignore
 
 # ... and the records themselves, one line each: cited by the papers or the book
 verification/audits/foundations/bounds-20261225 -export-ignore
@@ -47,9 +49,11 @@ verification/programmes/oi-qm/reconstruction/compose-868-20261206 -export-ignore
 verification/programmes/oi-qm/reconstruction/native-two-use-868-20261208 -export-ignore
 verification/programmes/oi-qm/reconstruction/observer-foundations-1794-20261206 -export-ignore
 verification/programmes/oi-qm/reconstruction/readiness-budget-1794-20261206 -export-ignore
+verification/programmes/oi-qm/reconstruction/two-facts-2083 -export-ignore
 verification/programmes/oi-qm/reconstruction/two-operation-k2-868-20261209 -export-ignore
 verification/programmes/oi-qm/reversibility/rev-fr-1741-20261206 -export-ignore
 verification/programmes/oi-qm/reversibility/rev-iv-1741-20261207 -export-ignore
 verification/programmes/oi-qm/reversibility/rev-iv-c-1741-20261207 -export-ignore
 # supplementary records
 verification/programmes/oi-qm/reconstruction/*-1973-2026122[1-3] -export-ignore
+verification/programmes/physical-foundations/10-calibration-questions -export-ignore
