@@ -2,6 +2,8 @@
 
 Research record for issue #2083. It continues `../single-readings-2081/` (issue #2081, draft pull request #2082). Nothing here is an adopted premise or manuscript text.
 
+Also assumed, besides the facts and the rules: exact questions, unlinked sharp cells, and for every sharp question a perfect record that can be undone.
+
 Start with `ACCOUNT.md`. It can be read without the earlier rounds.
 
 | File or folder | Content |

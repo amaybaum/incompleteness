@@ -14,3 +14,4 @@
 | Fact 1 is weaker than a Bell violation | Logically weaker. For a perfect contact on sharp cells in quantum theory the two coincide |
 | The paper proof that hidden numbers stay hidden (Round 4: groups of laws, irreducible parts, a lemma on signs) | Not wrong, but replaced by a shorter proof with one scalar product. That is the one checked by computer |
 | The recorder's symmetry alone makes a helper cell return | Also needed: some sharp start is reversed by the contact |
+| Limit of 3,500 new Lean lines in the plan | Exceeded: 3,780 lines after shortening. Time, processor time and the number of files stayed within the plan |

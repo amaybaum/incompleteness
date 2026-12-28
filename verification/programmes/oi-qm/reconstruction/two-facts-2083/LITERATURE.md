@@ -36,9 +36,9 @@
 2. A blank start of a recorder derived from a strong link.
 3. "At most three numbers" from two blank directions of one recorder, without LT. Höhn has "two or three" without LT, by another argument.
 4. The proof that undoable laws of two cells never show what single-cell readings miss.
-5. World T.
+5. World T (see the account).
 6. A quantitative version (small errors) of any reconstruction.
 
-"Not found" doesn't mean "doesn't exist". Items 3 and 4 use standard tools.
+"Not found" doesn't mean "doesn't exist". 
 
-**In short:** LT is exchanged for a strong assumption about records: perfect, undoable, for every question, also on linked cells.
+**In short:** LT is exchanged for strong assumptions about records (perfect, undoable, for every question, also on linked cells), links and hidden differences.

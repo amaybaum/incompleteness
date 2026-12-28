@@ -1814,6 +1814,20 @@
       "status": "kernel-only",
       "manuscript": [],
       "note": "Research on issue #2081, no publication claim and no premise adopted. In a world whose systems are all groups of cells that can be regrouped, the six principles of CellsStates and the three conditions of CellsFew are equivalent (CellsLists, lists_agree; sep_all for every bracketing). Principles 4 and 6 can be replaced by two facts: two different extreme states of a group differ in single-cell readings (PureSeen), and no sequence of half turns turns every state of a cell into its opposite (NoReversal). With principles 1, 2 (blank start included), 3 and 5 they give principle 4 (CellsFacts, covert_of_pure), that single-cell readings fix every state (notes_of_facts) and n quantum bits (two_facts); in such worlds this list and the three conditions are equivalent (facts_iff). Control: quantum bits satisfy the hypotheses (CellsFactsModel, facts_hold). The two facts are hypotheses, not consequences of the OI premises."
+    },
+    {
+      "name": "TWO-FACTS-2083 two observable facts and two rules leave exactly n quantum bits (research, no manuscript claim)",
+      "modules": [
+        "CellsLinks",
+        "CellsDim",
+        "CellsLinksModel",
+        "CellsCounting",
+        "CellsWords",
+        "CellsTwo"
+      ],
+      "status": "kernel-only",
+      "manuscript": [],
+      "note": "Research on issue #2083, no publication claim and no premise adopted. In a world whose systems are the groups of like cells, exact questions, no hidden links of a sharp cell and, for every sharp question, a perfect record that can be undone (also when linked) are the common ground (Common). With one strong link (StrongLink), three balanced questions with an error below 1/4 (ThreeEven) and the two general rules (CountAlike), the states of n cells are exactly the density matrices of n quantum bits and single-cell readings follow the trace rule (two_facts_rules); single-cell readings fix the state of every group (notes_of_two_facts). The same holds with principle 4 (NoCovert) in place of the two rules (two_facts_covert). Control: quantum bits satisfy all hypotheses in one world (CellsLinksModel, links_hold). Laws and joint readings not made cell by cell are not covered. The facts, the rules and the records are hypotheses, not consequences of the OI premises."
     }
   ]
 }

@@ -1,2 +1,0 @@
-'OIBridge.Cells.World.blank_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 5.763s rc=0]

@@ -338,4 +338,5 @@ theorem links_hold : ∃ (W : World) (Z : W.Labels) (C : Common W Z),
   ⟨QW, labels, common, strong, three_even, no_covert, count_alike⟩
 
 end OIBridge.Cells.Qu
+
 #print axioms OIBridge.Cells.Qu.links_hold

@@ -1,9 +1,0 @@
-import OIBridge.CellsHelper
-namespace OIBridge.Cells
-namespace World
-open Filter Topology
-variable {W : World}
-set_option allowUnsafeReducibility true in
-attribute [local reducible] Tree.sys
-namespace Law
-variable {Z : W.Labels}
