@@ -308,7 +308,7 @@ The epigenetic clock (Horvath 2013) quantifies progressive accumulation of methy
 
 ### 9.4 The substratum-emergent operator distinction at chromatin
 
-The companion paper's treatment of the Standard Model identifies a *substratum-emergent operator distinction* [SM §8.7]: operators that look identical at the emergent level can have distinct conservation properties depending on whether they act at the substratum (substrate) level or at the emergent (coarse-grained, observable) level. The canonical example: baryon number is exactly conserved at the OI substratum level (a property of the bilinear, block-diagonal lattice dynamics) but is violated at the emergent level through sphaleron processes that have no substratum analog.
+The companion paper's treatment of the Standard Model identifies a *substratum-emergent operator distinction* [SM §8.7]: operators that look identical at the emergent level can have distinct conservation properties depending on whether they act at the substratum (substrate) level or at the emergent (coarse-grained, observable) level. The canonical example: baryon number is exactly conserved in the gauge and kinetic sector at the OI substratum level, under the carrier and hop-matrix hypotheses of [SM §8.7] (a property of the bilinear, block-diagonal lattice dynamics) but is violated at the emergent level through sphaleron processes that have no substratum analog.
 
 Chromatin provides a proposed biological analogy to the operator distinction. The measurable molecular marks and the downstream expression readouts can vary separately in particular systems.
 

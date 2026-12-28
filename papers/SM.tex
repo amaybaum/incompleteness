@@ -317,14 +317,14 @@ unification, supersymmetry, string compactifications, or other
 extensions. This paper presents a conditional reconstruction of the
 Standard Model that obtains the gauge algebra, the discrete symmetries
 and, given the observed family pattern and the chiral structure, the
-hypercharges from a single structural input --- a finite bijection on a
-\(d = 3\) cubic lattice --- conditionally on the named bridges of §4,
-with the primary chain a stated sequence of theorems --- the named open
-inputs (H-χ', §4.8; H-spin', §4.7; the carrier, §4.7) flagged where they
-enter --- matches the gauge couplings at \(M_Z\) with three threshold
-parameters (§6.3), and presents quantitative predictions with no
-parameters fit to the predicted quantities, compared with observation
-entry by entry (§7).
+hypercharges from the lattice assumptions of §2.3 --- a finite bijection
+on a \(d = 3\) cubic lattice with a linear nearest-neighbor update ---
+conditionally on the named bridges of §4, with the primary chain a
+stated sequence of theorems --- the named open inputs (H-χ', §4.8;
+H-spin', §4.7; the carrier, §4.7) flagged where they enter --- matches
+the gauge couplings at \(M_Z\) with three threshold parameters (§6.3),
+and presents quantitative predictions with no parameters fit to the
+predicted quantities, compared with observation entry by entry (§7).
 
 \textbf{Prerequisites.} This paper treats as established the following
 result from a companion work {[}Main{]}: an observer embedded in a
@@ -349,8 +349,9 @@ at the ancilla-marginal level, whose trivial-ancilla form is
 \(T_{ij}(t) = |U_{ij}(t)|^2\) (used in §5's detailed-balance chain), or
 the C2-necessity argument (used in §8.2's genericity theorem) --- the
 invocation is stated as a known result and the reader is directed to
-{[}Main{]} for the proof. The SM-derivation chain developed here depends
-on these inputs but is otherwise self-contained.
+{[}Main{]} for the proof. The SM-derivation chain developed here takes
+these results from {[}Main{]}; its own assumptions are listed in §2.3
+and, for each step, where they enter.
 
 This paper develops a cubic-lattice route toward the Standard Model, but
 the derivation is now explicitly layered. The exact finite-observer
@@ -671,16 +672,16 @@ not a name for a thing.
 
 The most common objection to discrete models of spacetime is the
 container problem: if space is a lattice, what does the lattice sit in?
-On the structural reading, the container problem does not arise. The
-coupling graph is defined by the bijection φ, not by embedding in a
-manifold. Two sites are neighbors because φ couples them --- because the
-state at one affects the future of the other. This is a dynamical fact,
-not a spatial margin. Locality is defined by the dynamics, and space
-emerges from locality. At no point does anything need to be ``inside''
-anything else. The relationship is analogous to a social network: two
-people are ``connected'' not because they occupy adjacent points in
-physical space, but because they interact. The topology is defined by
-the interactions, not by geography.
+On the structural reading, the container problem does not arise. Given
+the site factorization (§2.4), the coupling graph is defined by the
+bijection φ, not by embedding in a manifold. Two sites are neighbors
+because φ couples them --- because the state at one affects the future
+of the other. This is a dynamical fact, not a spatial margin. Locality
+is defined by the dynamics, and space emerges from locality. At no point
+does anything need to be ``inside'' anything else. The relationship is
+analogous to a social network: two people are ``connected'' not because
+they occupy adjacent points in physical space, but because they
+interact. The topology is defined by the interactions, not by geography.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -1868,10 +1869,11 @@ dimensions and selection bias: many \(d\) exist; we observe \(d = 3\)
 because only there can observers exist. The present argument is
 different: the framework's definition requires an observer as a
 constitutive element (the partition is defined relative to an observer).
-The requirement that such an observer exist, combined with the
-boundary-entropy concordance calculation, conditional on its source
-identification, constrains \(d\). The observer is not selecting from a
-pre-existing landscape but is a structural prerequisite for the
+Under A4, the requirement that such an observer exist, with stable bound
+states assumed as its carriers, constrains \(d\) together with
+propagating gravity and the boundary-entropy concordance calculation,
+conditional on its source identification. The observer is not selecting
+from a pre-existing landscape but is a structural prerequisite for the
 definition to have content.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -1900,17 +1902,17 @@ The OI substratum is represented here by a \(d\)-dimensional hypercubic
 coupling graph \(\Lambda=\mathbb Z^d\) with microscopic spacing
 \(\epsilon_{\rm lat}=\sqrt{6\sigma}\,l_p\), \(\sqrt{3/2}\) times the
 boundary counting length \(\epsilon=2\sqrt{\sigma}\,l_p\) of {[}GR §3.1,
-§4{]}. The substratum bijection is fundamental (under A4 {[}Substratum
-§3.1{]} it acts on configurations over \(\Lambda\) or, as a qualified
-case, over a finite periodic quotient \(\Lambda/P\); the staggered and
-cubic results below are stated on \(\Lambda\) and hold on such a
-quotient when \(P\) admits them: the staggered phases, and the identity
-of Theorem 2 with the two-step stencil, require every vector of \(P\) to
-be even off one and the same axis; the checkerboard requires even
-coordinate sums; the blocked lattice, the eight Brillouin-zone corners
-and the staggered blocking require \(P \subset 2\mathbb Z^d\); and the
-cubic group acts when it maps \(P\) to itself); a real/complex wave
-operator is an observer-level lift whose derivation must be stated
+§4{]}. The bijection is the basic object of the selected model (under A4
+{[}Substratum §3.1{]} it acts on configurations over \(\Lambda\) or, as
+a qualified case, over a finite periodic quotient \(\Lambda/P\); the
+staggered and cubic results below are stated on \(\Lambda\) and hold on
+such a quotient when \(P\) admits them: the staggered phases, and the
+identity of Theorem 2 with the two-step stencil, require every vector of
+\(P\) to be even off one and the same axis; the checkerboard requires
+even coordinate sums; the blocked lattice, the eight Brillouin-zone
+corners and the staggered blocking require \(P \subset 2\mathbb Z^d\);
+and the cubic group acts when it maps \(P\) to itself); a real/complex
+wave operator is an observer-level lift whose derivation must be stated
 separately. The following selection statement therefore classifies the
 \emph{form} of a nearest-neighbor center-free linear rule, while Theorem
 1a and its corollaries determine what finite equivariant observation
@@ -4086,10 +4088,10 @@ evasive.
 
 NN4 presupposes that the \textbf{fundamental} degrees of freedom are
 Grassmann fields \(\psi(x)\) entering the action bilinearly, with
-chirality \(\gamma_5\) defined ab initio on those fields. In OI the
-fundamental object is a \emph{real scalar bijection}
-\(\varphi: S \to S\), in the selected model the lattice wave equation.
-There are no fermions at the bijection level, no Grassmann variables, no
+chirality \(\gamma_5\) defined ab initio on those fields. In the
+selected lattice model the basic object is a \emph{real scalar
+bijection} \(\varphi: S \to S\), the lattice wave equation. There are no
+fermions at the bijection level, no Grassmann variables, no
 \(\gamma_5\), and consequently no \(U(1)_\chi\) on which an obstruction
 could be formulated. Dirac structure is \emph{derived}: Theorem 2
 (Susskind) shows \(D_{\text{st}}^2 = -\tfrac14\Box_{\text{lat}}\), so
@@ -8054,21 +8056,21 @@ quoted.} A joint null probability of the natural form --- each observed
 value treated as an independent uniform draw against a fixed formula ---
 answers the wrong question for this package. The observed values were
 fixed and known before the framework existed --- the Cabibbo angle since
-1963, the Koide relation since 1981 (a celebrated pre-existing empirical
-regularity that the framework explains rather than discovers) --- and
-the structural expressions were identified against them. The correct
-null must therefore account for the multiplicity of candidate structural
-expressions available to any such search, a multiplicity this paper
-itself documents: the normalization analysis of §7.2 enumerates ten
-candidate rational structures of comparable naturalness, the \(K\)
-coefficient of §7.5 is selected within \(\{1/4, 1/2, 1, 2\}\), and the
-\(1/d\)-versus-\(1/(2d)\) and \(d=3\)-versus-\(d=4\) forks each expanded
-the candidate set during the framework's development. With tens of
-natural closed-form candidates per observable, per-mille agreement of
-\emph{some} candidate is not a per-mille-probability event, and
-multiplying per-observable probabilities is not licensed. No honest
-closed-form null is available without an explicit model of the
-expression-search space, which is not attempted here.
+1963, the Koide relation since 1981 (a pre-existing empirical
+regularity) --- and the structural expressions were identified against
+them. The correct null must therefore account for the multiplicity of
+candidate structural expressions available to any such search, a
+multiplicity this paper itself documents: the normalization analysis of
+§7.2 enumerates ten candidate rational structures of comparable
+naturalness, the \(K\) coefficient of §7.5 is selected within
+\(\{1/4, 1/2, 1, 2\}\), and the \(1/d\)-versus-\(1/(2d)\) and
+\(d=3\)-versus-\(d=4\) forks each expanded the candidate set during the
+framework's development. With tens of natural closed-form candidates per
+observable, per-mille agreement of \emph{some} candidate is not a
+per-mille-probability event, and multiplying per-observable
+probabilities is not licensed. No honest closed-form null is available
+without an explicit model of the expression-search space, which is not
+attempted here.
 
 \textbf{What the retrodictive package supports.} Three statements carry
 the section's content. First, the matches are \emph{concentrated}: two
@@ -8594,27 +8596,27 @@ follow, by representation theory of the cubic group on the link
 directions together with the trace-out, once the substratum is fixed and
 the hypotheses named in §4 are assumed. Tiers 2--3 are the constitution
 itself --- the spatial dimension, the Bravais type, the rotational
-isotropy, the periodicity, the definition of a site. The rule is that
-the framework derives the consequences of a constitution but not the
-constitution, with one qualification on tractability grounds: a
-consequence the framework cannot yet compute is also booked as input
-(the threshold \(\delta_0\) of §6.2 is a consequence of the
-coupling-running held as input only because it is not yet derived, not a
-constitutional feature). So the inputs comprise the constitution
-together with any not-yet-tractable consequences, and the derived
-results are the tractable consequences. The structural reason an
-embedded observer can derive consequences but not constitution --- and
-the reason the boost sector of §3.1 is more tractable than the
-rotational sector --- is developed in the book's open-problems chapter
-(Ch. 19 §19.3.7): the observation map is realized at a horizon that
-selects a rest frame, so it makes contact with the time-distinguishing
-(boost) structure but not with any spatial-direction-distinguishing
-(rotational) structure, the latter being pure constitution. This is an
-organizing observation about the derivability boundary, not a formal
-theorem; notably, the representation-theoretic Tier-1 results would
-follow for any analyst of the fixed lattice without reference to an
-observer, so derivability is not claimed to coincide with any single
-relational property.
+isotropy, the periodicity, the linear nearest-neighbor update, the
+definition of a site. The rule is that the framework derives the
+consequences of a constitution but not the constitution, with one
+qualification on tractability grounds: a consequence the framework
+cannot yet compute is also booked as input (the threshold \(\delta_0\)
+of §6.2 is a consequence of the coupling-running held as input only
+because it is not yet derived, not a constitutional feature). So the
+inputs comprise the constitution together with any not-yet-tractable
+consequences, and the derived results are the tractable consequences.
+The structural reason an embedded observer can derive consequences but
+not constitution --- and the reason the boost sector of §3.1 is more
+tractable than the rotational sector --- is developed in the book's
+open-problems chapter (Ch. 19 §19.3.7): the observation map is realized
+at a horizon that selects a rest frame, so it makes contact with the
+time-distinguishing (boost) structure but not with any
+spatial-direction-distinguishing (rotational) structure, the latter
+being pure constitution. This is an organizing observation about the
+derivability boundary, not a formal theorem; notably, the
+representation-theoretic Tier-1 results would follow for any analyst of
+the fixed lattice without reference to an observer, so derivability is
+not claimed to coincide with any single relational property.
 
 \emph{Formal statement of the determination (Proposition).} The
 contentful half of the organizing principle can be stated precisely.
@@ -8733,9 +8735,9 @@ Higgs cutoff protection and the origin of \(v\ll f\) remain open
 (§§4.11, 8.8).
 
 \textbf{Remaining open problems.} (i) \emph{Lattice-continuum
-comparison} --- the structural predictions are exact theorems at the
-lattice level and do not require a continuum limit. The lattice is the
-fundamental description (the spacing
+comparison} --- the structural predictions are statements at the lattice
+level, under the hypotheses named with each, and do not require a
+continuum limit. The lattice is the fundamental description (the spacing
 \(\epsilon_{\rm lat} = \sqrt{6\sigma}\,l_p\) {[}GR §3.1, §4{]} is
 physical, not a regulator), so there is no \(\epsilon_{\rm lat} \to 0\)
 limit to take. The comparison to experiment --- which is interpreted
@@ -8869,14 +8871,16 @@ gravity calculation in which it scales as
 of a classical lattice model, establishing the logical possibility of
 QM-from-classical at the cost of an exponentially long extra spatial
 dimension and explicit stochasticity. In the present framework the
-observer-essentiality content is derived from a finite
-\emph{deterministic} substratum --- no extra spatial dimension, no
-fundamental stochasticity --- and the derivation chain is carried to the
-twenty-two classified observables of §7. The convergence positions the
-framework's foundational stance within mainstream observer-emergent
-physics; the SM derivation chain provides the specific empirical content
-that distinguishes it. The full positioning relative to this body of
-work is developed in {[}Main, §4.4{]}.
+observer-essentiality content is obtained on a finite
+\emph{deterministic} substratum with a supplied hidden prior --- no
+extra spatial dimension, no fundamental stochasticity --- and the
+derivation chain is carried, under the assumptions of §2.3 and the
+hypotheses of §4, to the twenty-two classified observables of §7. The
+convergence positions the framework's foundational stance within
+mainstream observer-emergent physics; the SM derivation chain provides
+the specific empirical content that distinguishes it. The full
+positioning relative to this body of work is developed in {[}Main,
+§4.4{]}.
 
 \hypertarget{pattern-vs.-output-what-transports-across-sm-reproducing-classes}{%
 \subsubsection{8.6 Pattern vs.~output: what transports across
@@ -9362,12 +9366,12 @@ The cosmological application of the same framework --- including the
 horizon calibration \(\hbar = c^3\epsilon^2/(4G\sigma)\) and the
 Bekenstein-Hawking area law with its \(1/4\) coefficient (consistency
 relations, both conditional on H-count and the horizon conditions
-recorded there), the dissolution of the cosmological constant problem at
-the descriptive level, and dark energy in running-vacuum form (the
-functional form the local expansion shared by every smooth model; the
-content the Type II channel, with magnitude not derived at theorem level
-but consistent with the Bertini et al.~2025 direct DESI-DR2-era fit at
-\(2\sigma\)) --- is developed in {[}GR{]}. The substratum-level
+recorded there), the conditional dissolution of the cosmological
+constant problem ({[}GR §6.2{]}), and dark energy in running-vacuum form
+(the functional form the local expansion shared by every smooth model;
+the content the Type II channel, with magnitude not derived at theorem
+level but consistent with the Bertini et al.~2025 direct DESI-DR2-era
+fit at \(2\sigma\)) --- is developed in {[}GR{]}. The substratum-level
 reconstruction theorem, the substratum gauge group, and the proposed
 common \((S,\varphi)\) for the quantum and gravitational projections,
 with a third projection bearing on the arrow of time, are developed in
@@ -9801,4 +9805,4 @@ double-\(\beta\) decay in \(\mathrm{SU}(2)\times\mathrm{U}(1)\)
 theories,'' \emph{Phys. Rev.~D} \textbf{25}, 2951 (1982).
 
 \end{document}
-% source-sha256: 4d77bd6e820d2ee43d79eaf12fd0f1947bd2fcf5e1457ca90716217ec0276ae7
+% source-sha256: 351074b29699b6e11e01d6ad81b79e48f231555cbce3582d7f24db0d46505688
