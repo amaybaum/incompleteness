@@ -1,0 +1,57 @@
+import OIBridge.CellsLinks
+
+/-! # Two or three numbers, and three
+
+A cell whose questions all have a record with a blank start is described by two or three numbers
+(`dim_two_or_three`): no assumption about joint readings, hidden numbers or principle 4 is used. With
+three balanced questions there are exactly three (`dim_three`). With principle 4 the cells are then
+quantum bits (`bits_of_even`). -/
+namespace OIBridge.Cells
+namespace World
+open Module Matrix
+open scoped ComplexOrder
+variable {W : World}
+
+namespace Dim
+section
+variable {X : W.Exact} (Gs : ∀ {a}, W.Sharp a → Record X a) (hU : W.Unlinked)
+
+/-- the half turn of the first cell of a pair, as an invertible law; the second cell may be linked to it -/
+noncomputable def turnP {a : W.V} (ha : W.Sharp a) : W.P ≃ₗ[ℝ] W.P :=
+  LinearEquiv.ofLinearMap ((Gs ha).turnR W.cell) (sy_turnR (Gs ha) ha hU W.cell).choose
+    (sy_turnR (Gs ha) ha hU W.cell).choose_spec.1 (sy_turnR (Gs ha) ha hU W.cell).choose_spec.2.1
+
+theorem turnP_mem {a : W.V} (ha : W.Sharp a) (x) : turnP Gs hU ha x ∈ W.Ω _ ↔ x ∈ W.Ω _ := by
+  have h := (sy_turnR (Gs ha) ha hU W.cell).choose_spec
+  refine ⟨fun hx => ?_, h.2.2.1 x⟩
+  have := h.2.2.2 _ hx
+  have e := LinearMap.congr_fun h.2.1 x
+  rw [Module.End.mul_apply] at e
+  exact e ▸ this
+
+theorem turnP_cond {a : W.V} (ha : W.Sharp a) (r : W.Read W.cell) (x) :
+    W.condR r (turnP Gs hU ha x) = (Gs ha).turn (W.condR r x) := (Gs ha).turnR_cond _ (.cell r)
+
+theorem turnP_prod {a : W.V} (ha : W.Sharp a) (x y : W.V) :
+    turnP Gs hU ha (W.prod x y) = W.prod ((Gs ha).turn x) y := by
+  -- a sharp second cell stays unlinked; the rest follows by linearity
+  have hs : ∀ y, W.Sharp y → ∀ x ∈ W.K, turnP Gs hU ha (W.prod x y) = W.prod ((Gs ha).turn x) y := by
+    intro y hy x hx
+    have hm := (turnP_mem Gs hU ha _).2 (W.prod_mem hx hy.1)
+    have h1 : margR (turnP Gs hU ha (W.prod x y)) = y := by
+      refine X.yes_only hy _ (W.condL_one_mem hm) ?_
+      have h2 := W.val_joint' (W.one W.cell) (X.e y) (turnP Gs hU ha (W.prod x y))
+      change W.val (X.e y) (W.condL (W.one _) _) = 1
+      rw [h2, turnP_cond, W.condR_prod, map_smul, map_smul, W.val_one, X.yes hy, one_smul,
+        W.Ω_unit ((Gs ha).turn_mem ha hU hx)]
+    obtain ⟨p, hp, h3⟩ := hU.right hm hy h1
+    have h4 := turnP_cond Gs hU ha (W.one _) (W.prod x y)
+    rw [h3, W.condR_prod, W.condR_prod, W.val_one, W.Ω_unit hy.1, one_smul, one_smul] at h4
+    rw [h3, h4]
+  have h5 : ∀ y, W.Sharp y → (turnP Gs hU ha).toLinearMap ∘ₗ (W.prod (s := W.cell) (t := W.cell)).flip y =
+      (W.prod (s := W.cell) (t := W.cell)).flip y ∘ₗ (Gs ha).turn := fun y hy =>
+    ext_states fun x hx => hs y hy x hx
+  have h6 : (turnP Gs hU ha).toLinearMap ∘ₗ W.prod x = W.prod ((Gs ha).turn x) :=
+    ext_sharp X fun y hy => LinearMap.congr_fun (h5 y hy) x
+  exact LinearMap.congr_fun h6 y
+
