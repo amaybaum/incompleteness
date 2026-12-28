@@ -25,3 +25,7 @@ Use mutually independent uniform input bits and questions, independent of a fini
 ## Review boundary
 
 Five separate first attempts, sealed before comparison. Priorities start at 30%, 25%, 20%, 15%, 10% for A through E. After screening, concentrate on results spanning questions or exposing a decisive failure. Seek independent derivations of the strongest results, two non-author criticisms, separate formal review and a fresh final reading with a focused correction pass. Preserve objections and dispositions. Stop at a supported answer or an explicit boundary for each claim, at a governance stop or when resources end. At most 180 minutes, 2700 local processor seconds, 12 participants, six concurrent and eight ordinary CI starts. Preserve 45 minutes and 600 processor seconds for verification and reporting.
+
+## Research records
+
+* [From the cell assumptions to available operations](FROM-CELLS.md) gives the source audit, gate construction, resource obstruction and reproducible numerical checks.

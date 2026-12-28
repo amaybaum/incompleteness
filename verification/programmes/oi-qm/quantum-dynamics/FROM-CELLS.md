@@ -1,0 +1,88 @@
+# How much dynamics is already in the cell assumptions?
+
+**WP-2 · #2088 · analytical extension, pending review.** Goal link to #1973 M1–M5. Separate what the verified conditional representation implies for the named operations from the further claim that an observer can prepare and run them. All systems here have finitely many cells. There is no bound on the world.
+
+## 1. Exact input and scope
+
+Use #2084 at `a3ef9385454155b22aff9a96205168ffdec4f84d`, in particular the following sources under `verification/lean-mathlib/OIBridge/`. The Lean theorem is an input. This extension is on paper.
+
+| Source | Use |
+|---|---|
+| CellsBasic.lean | `World` with real linear spaces spanned by the normalized compact convex state sets, bilinear product, linear readings with complements, two conditioning maps and joint readings. `Sharp` uses the relative boundary. `Contact` includes bijections also on extensions, with a conditional locality equation. |
+| CellsNotes.lean, CellsLinks.lean | `Plain`, `Rec`, `Common`, `Labels`, `Change`, `Coherent`, `Doing`, `CountAlike`, `NoCovert`. Systems correspond bijectively to bracketed trees. |
+| CellsTwo.lean | `two_facts_rules` or `two_facts_covert` gives `AreBits`. `notes_of_two_facts` or `notes_covert` gives `Notes`. |
+
+Both routes use exact questions, unlinked sharp cells, undoable coherent records for every sharp question, a strong link and three balanced questions. They differ in the final separation or no-covert-action hypothesis. `CountAlike` quantifies over `Doing` to separate states. Its type has no variable for a laboratory's actual menu. `NoCovert` is a condition on products of turns. Neither theorem quantifies over an arbitrary subsequent experiment. The scope warning in the Round 5 account (`reconstruction/two-facts-2083/ACCOUNT.md`) is essential here.
+
+**Claim 1.** With either set of hypotheses, choose the *same* witnesses of `AreBits` for all rows. Then
+
+1. Independent preparations are tensor products and relabellings permute factors. Every existing reading on any group is a quantum effect. Conditioning the other part is precisely the unnormalized Born conditional.
+2. On the reconstructed coordinates, `Change` gives exactly the one-qubit channels, `Contact` exactly the two-qubit unitary conjugations, and each extension is unique. All these contacts satisfy `Coherent`. Every `Doing` map is a channel. The equal-size class omits channels on two or more wires.
+3. Even using just one perfect recorder per sharp direction as gates, one obtains exact universality on logical wires under the operational conditions of §3.
+
+### Tensor identification
+
+On a chain of \(n+1\) cells, the injective real linear map has image exactly the Hermitian matrices. The states span on one side and their images exhaust the densities, whose real span is the Hermitians by spectral decomposition. The unit functional becomes trace. A single cell's sharp states are exactly the pure qubits by preservation of relative boundary. Their exact questions have matrices equal to those rank-one projectors. These projectors span the Hermitians and tensor lists of them span in every size (use a Pauli basis). Joint one-cell probabilities therefore separate all matrices, including signed ones.
+
+Transport any tree to a row with `Labels.rel`. The reading law and `rel_val` make a change of ordering exactly the corresponding tensor permutation, as seen by pairing against every product projector. `val_joint` and `condR_prod` factor the probabilities on independent states, so the same spanning argument gives the tensor product. In particular products linearly span. There is no independent choice of partial transpose at a later cut.
+
+For any existing reading, trace duality gives a unique Hermitian \(E\). Applying it and its complement to every pure state proves \(0\le E\le I\). On an independent input the conditioning axiom gives \(X\,\mathrm{tr}(EY)\). Extend by linearity to get
+\[
+  \operatorname{cond}_R(E,Z)=\mathrm{Tr}_R[(I\otimes E)Z].
+\]
+Similarly on the left. This is the state of the **other** system. No state of the read system is specified. An arbitrary menu of group readings need not contain a primitive for each effect. A list of outcomes needs a normalization or coarse-graining law to form a POVM.
+
+### Why the named operations are channels
+
+A real linear Hermitian map has a unique complex linear continuation by separating Hermitian and skew-Hermitian parts. Normalized-state preservation gives positivity and trace preservation. On a spectator \(R\), `natural` says every conditional obtained with a product reading on \(R\) is transformed just as in isolation. The difference between the given extension and \(\Phi\otimes{\rm id}_R\) thus pairs to zero with all product tests. So it vanishes. This is a substantive restriction on operation in the presence of a linked system.
+
+Choose a spectator of input dimension and apply the extension to the normalized maximally entangled state. The resulting positive operator times input dimension is the Choi matrix (up to order of factors). Factoring it as a sum of rank-one positives and reshaping each vector gives Kraus operators, by comparison of matrix-unit blocks. Hence complete positivity (CP). An inverse contact satisfies the same equation by substitution and carries states to states. If \(B_j,A_i\) are inverse and forward Kraus operators, all \(B_j A_i\) are scalar identities because the identity channel has Choi rank one. Some product is nonzero, hence invertible in equal dimension. Fix that \(j\), so all \(A_i\) are proportional. Trace preservation gives a unitary. This excludes a transpose even though it permutes isolated densities.
+
+Conversely every one-qubit channel or two-qubit unitary has the required extensions by tensoring with identity. Transport them back for every spectator using `Labels.groups`. The equations including `move` and `part` follow from permutation and conditioning just proved. Thus all such gates satisfy the respective **definitions**, even in a world without controls to select them. Composition, relabelling and fresh product cells preserve the channel property. `Doing` has no deletion constructor. On a single cell it includes every channel by `cell`, but with several wires and equal input and output size it supplies no fresh workspace on those wires. Ancilla-assisted universality below concerns the retained subsystem.
+
+## 2. A strict gap without extra wires
+
+**Claim 2.** On \(n\ge2\) cells, \(d=2^n\), every `Doing` map from that size to itself has nonnegative real determinant on the Hermitians. Indeed, the number of cells never decreases, so there is no fresh cell. Conjugations, including permutations, have determinant \(+1\) by connectedness and orthogonality. A single-cell change contributes its determinant to the even power \(4^{n-1}\). Multiply along the word. Use common wire order, or include the final permutation.
+
+Yet the channel
+\[
+  L(X)=(d\,{\rm tr}(X)I-X)/(d^2-1)
+\]
+has negative determinant. It is the uniform mixture of the \(d^2-1\) nonidentity Pauli strings acting by conjugation (the full Pauli average depolarizes, as seen on each Pauli). It fixes identity and multiplies the odd-dimensional traceless space by \(-1/(d^2-1)\). Even approximation in this menu has a gap. For a trace-preserving competitor of nonnegative determinant the straight segment to \(L\) crosses determinant zero. The kernel there contains a nonzero traceless Hermitian \(X\). Thus the induced trace norm of the difference, already on traceless inputs, is at least \(1/(d^2-1)\). Writing \(X\) as a multiple of a difference of states gives worst single-state trace **distance** at least \(1/[2(d^2-1)]\).
+
+This obstruction concerns one fixed deterministic word. Allowing a shared classical choice of whole words eliminates **this witness** without extra quantum wires, exactly by the Pauli recipe. It does not by itself prove universality of mixtures.
+
+## 3. From recorders alone to exact control
+
+**Claim 3.** Supply operational access to just one calibrated perfect `Rec` per sharp direction, usable coherently on chosen wires and undoable there, plus fresh sharp cells in the indicated states, and finite sequential use with no unmodelled dependence on previous calls. Then every unitary can be implemented exactly on logical cells, leaving extra cells in fixed product states. The proof uses the *original* perfect start property. It needs neither access to limit contacts nor a preinstalled continuous group of single-qubit gates.
+
+**A recorder's normal form.** Work in its question basis, with \(P_j=|j\rangle\langle j|\). By Claim 1 the interaction is conjugation by \(G\). Preservation of the question on every input gives \(G^\dagger(P_0\otimes I)G=P_0\otimes I\), hence
+\[
+  G=P_0\otimes U_0+P_1\otimes U_1.
+\]
+The perfect outputs \(U_0r,U_1r\) lie in the 1 and 0 eigenspaces of a single effect. Consequently \(\langle r|V|r\rangle=0\) for \(V=U_0^\dagger U_1\). A convex combination of two unit complex eigenvalues is zero only for opposite values with equal weights. Write \(Vv_\pm=\pm\lambda v_\pm\), \(|\lambda|=1\). Either eigenstate is a blank start in the record sense. The original perfect start followed by the pointer test gives the rank-one branch \(P_j X P_j\) on the control, also with an external reference, by taking the partial trace. This does not decide a degenerate update on several control cells.
+
+**An exact half turn.** Run \(G\) on the control and \(v_+\), then \(G^\dagger\) on that control and a different target \(U_0v_-\). On input 0 the auxiliary outputs are \(U_0v_+,v_-\). On input 1 the same outputs carry factors \(\lambda,-\bar\lambda\). Thus the gate on the control is \(P_0-P_1\), also inside any entangled input. The unknown phase cancels. There is no postselection, measurement or reset within this circuit. This gives the cell half turns used in Round 5 (`Record.turn` in CellsBasic.lean uses the two calls in reverse order), now as finite gate operations on retained wires.
+
+**Arbitrary gates.** Products of two such turns are
+\[
+ (\mathbf n\cdot\sigma)(\mathbf m\cdot\sigma)
+ =(\mathbf n\cdot\mathbf m)I+i(\mathbf n\times\mathbf m)\cdot\sigma .
+\]
+Choose two unit axes in the plane normal to the desired rotation axis with the required oriented angle. This exhausts \(SU(2)\), hence single-qubit conjugations. Remove \(U_0\) on the target of one recorder, diagonalize \(V\) by target basis changes, cancel \(\lambda\) on control 1. This yields controlled Z and by a Hadamard on the target CNOT. Single-qubit gates and CNOT suffice exactly by finite circuit decomposition [Barenco et al., 1995](https://doi.org/10.1103/PhysRevA.52.3457). One may eliminate a unitary to diagonal by two-level rotations, move each pair of basis strings to adjacent corners by controlled flips along a Gray path, use a multi-controlled single-qubit operation there and undo the path. Controls on zero are conjugated by bit flips. Extra clean bits can compute and uncompute the conjunction of controls. Toffoli uses a square root of X controlled by the second bit, a CNOT first to second, the controlled inverse root, the CNOT again, then the root controlled by the first bit, since \(b-(a\oplus b)+a=2ab\). A singly controlled unitary is two CNOTs with single-qubit rotations and a control phase (the cited decomposition).
+
+**Finite versus continuous.** For approximate universality even the axes can be restricted. Use a fixed axis and two more making irrational multiples of \(\pi\) with it in perpendicular planes. Powers of each pair product are dense among rotations about the respective normal, giving both Euler axes in closure. One recorder supplies the entangler up to local corrections, now approximated. Inverse calls can also be approximated by positive powers of each fixed unitary by compactness (arbitrarily close distinct powers give a positive power close to identity). Keep the specified sharp starts. A finite alphabet of completely specified deterministic circuits yields at most countably many exact gates. Density gives no finite-cost accuracy guarantee.
+
+## 4. What still has to be physically possible
+
+Add fresh clean space of the required size, a terminal sharp readout, grouping outcomes and ignoring unused wires. For finite Kraus families \(A_{bi}\) with \(\sum A_{bi}^\dagger A_{bi}=I\), the map
+\[
+ |\psi\rangle\longmapsto\sum_{bi}A_{bi}|\psi\rangle\otimes|b,i\rangle
+\]
+is an isometry. Pad input and output to common power-of-two size and complete orthonormal bases to obtain a unitary. Measure the label in a product basis and forget \(i\). Section 1 gives exactly the requested unnormalized branches. This realizes all finite instruments on cell registers, and on smaller subspaces given the ability to encode and retain those subspaces. It also realizes POVMs and preparations. Trace-decreasing operations are individual outcomes with a failure completion. A sequence with classical feedback requires conditional control or the corresponding coherent circuit with a final record. To hand off an intermediate state, remote conditioning must describe what the next experiment actually receives.
+
+So formal existence is stronger than state geometry alone. Even `Doing` permits the dilation **before** terminal readout. A laboratory claim additionally needs realizable calibrated gates and starts, wiring, workspace, repeatable use of the same maps on all reachable contexts, and operational readout or disposal. Physical availability of every real setting, reset or indefinite renewal has not been shown. No additional premise about OI is adopted.
+
+## Reproduction
+
+Run `OPENBLAS_NUM_THREADS=1 python3 -I -B cells_check.py` here (author run CPython 3.12.14, NumPy 2.3.5). Seed 2088 gave 512 complex recorder choices, both input columns, both branches, auxiliary output factors, wrong-eigenvalue control and controlled Z. Also checked the complete 16-dimensional Pauli basis for the equal-size example with 15 nonidentity Paulis, a local extension sign and the Bell partial transpose. Exit 0, maximum allowed absolute error \(2\cdot10^{-12}\) per check. This is sampled floating-point corroboration, with the finite matrix examples evaluated directly. The arguments above establish the general statements.
