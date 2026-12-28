@@ -96,7 +96,7 @@ g++ -std=c++17 -O3 -pipe -Wall -Wextra -pedantic enumerate.cpp -o enumerate
 sha256sum -c REPLAY.sha256
 ```
 
-This writes cases.csv, witnesses.csv and examples.txt as well. The source and all four deterministic outputs matched the checksums in a separate build. In the witness table advance the listed state A by offset ticks to obtain B. The incoming edge columns give a predecessor and cycle entry or −1 if absent. Case flags indicate existence anywhere in that label and size. The paper conclusions about observation and infinite time depend on their respective hypotheses. None of the B results is Lean-certified.
+This writes cases.csv, witnesses.csv and examples.txt as well. The source and all four deterministic outputs matched the checksums in a separate build. In the witness table advance the listed state A by offset ticks to obtain B. The incoming edge columns give a predecessor and cycle entry or −1 if absent. Case flags indicate existence anywhere in that label and size. The paper conclusions about observation and infinite time depend on their respective hypotheses. The relay enumeration and single-square results have no Lean certificate. See below for the deterministic two-square theorems.
 
 ## C · positive probe calculations
 
@@ -123,3 +123,15 @@ With CPython 3.12.14 and SymPy 1.14.0, run `python3 -I -B cells_exact.py` and `p
 ## B · late writes in a square
 
 With the same Python use `python3 -I -B square_check.py`. It checks the exact prefix-phase claim and resulting tail through t=9 and delays L=4 through 40 in the [formation study](FORMATION.md). Source `9635c55667dafa815e6c3adcf4cd76caf0b8afd98c5ad1f19fb89f23390c5acb`, console `06493f85c5f320d23ef2918417c0ba9a10ddbffa396b46978a0d011915d46add`. The all-time argument and conditional information identity are paper proofs.
+
+## B × A · two disjoint squares
+
+Use the same standalone Lean 4.33.0 settings with `f=Twin` for [Twin.lean](Twin.lean). Source `48fe49d27b8c387454cfa37040bcbfbeb030e1ae33bf766ed2f0d6007582e13d`, console `c3c5a4a858c8aa8fe64ca9380ee81c08eb7a37b51f53e60ce57706af6b370c3f`. All 23 printed inventories empty or subsets of the three standard axioms. Checked by author and writer.
+
+In namespace Twin, `homIff` and `uniqueCode` characterize graph maps, `formedIff` and `uniqueCollapse` characterize single-edge images. `keepsEdge`, `inheritsEdge` and `lockedFromCone` give permanence and formation from a formed ancestor. `formationWithoutSeed` demonstrates another route. `siteUpdate` and `transportsR` check local and diagonal transmission. `excludeIndices` proves all-time pointwise exclusion of upstream within-side distinctions at an already formed boundary when the whole right starts matched and the left has the same projected component and side maps. `unformedPassage` demonstrates failure without formation. The [cone theorem](CONE.md) about joint laws, formation probabilities, repeated use and attacks are separate paper arguments.
+
+Run `python3 -I -B twin_check.py`. Source `8cd381731dbe6f241fc6e3735781bb53838e931e810fde95af80e3c9166801d3`, console `b1763c6e56863f69726ced4beb62ce11f7cf33d64e697a1664e3075b2bac1a88`. It reconstructs the full 4,096-symbol table alphabet, checks 550,912 boundary products and 200,704 pairs in the rank-three ensemble. Separately the seeded trajectory control observes 2,973 sender phase differences and 735 isolated enabled uses. These are sampled frequencies. The original assertion of permanent phase matching failed and the paired recurrence replaces it.
+
+Run `python3 -I -B flank_check.py` to check the [second paired preparation and observation experiment](TWO-SIDED.md). Source `bed31150cec5736b48f4966b028dbce840ee2b4f700c698428d1b69f143143fb`, console `7b23d5820fbb58d5d913f2719460235e323a44987942272c94b88865f347c139`. Exact finite laws for both known values of the left component through six updates, omitting the independent last unused phase pair. No formal probability theorem is claimed.
+
+Run `python3 -I -B survival_check.py` under the same CPython. Source `165d6a0292ac27460976d7dd34cb492548a23e23a78ade94959aba4f1126eebd`, console `eb00e89da6e953c7a9e495b1522c4073a86cb342476b99c24a66246ba0d007ce`. Checks all rank-three letter pairs, type independence, word adjacency sets and the independent acceptance-set sum through twelve ticks. The exact tail for all t uses the separate proof in [CONE](CONE.md).

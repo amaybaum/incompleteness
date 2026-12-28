@@ -2,6 +2,8 @@
 
 **WP-2 · research draft · #2092 · PS-WP2-20261228-01.** Goal link to #1973 M1–M5. Fix the retained physical variables first. Compare the future experiments of observers given identical retained descriptions. Look for a realizable distinction or a law preventing one, including experiments that build more apparatus. Examine how continued observation changes this question. This investigation grants no premise or adoption.
 
+Begin with [the assessment](SYNTHESIS.md), then [the review and corrections](REVIEW.md) and [the reproducible checks](VERIFY.md). [The measurement-strength assessment](STRENGTH.md) can be read separately.
+
 ## Scope and sources
 
 * Main snapshot `5816b4ac7edfe2da09942c997129b73c4499636f`. The authorization on [#1973](https://github.com/amaybaum/incompleteness/issues/1973#issuecomment-8149958814) applies to this investigation alone. No shared build changes, previous research edits, release or integration.
