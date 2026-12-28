@@ -339,6 +339,16 @@ import OIBridge.CellsLinksModel
 import OIBridge.CellsCounting
 import OIBridge.CellsWords
 import OIBridge.CellsTwo
+import OIBridge.CellsWhole
+import OIBridge.CellsCompany
+import OIBridge.CellsGradual
+import OIBridge.CellsGradualModel
+import OIBridge.CellsNotLocal
+import OIBridge.Balance
+import OIBridge.LinearGate
+import OIBridge.CellsBallWorld
+import OIBridge.CellsUndoNeeded
+import OIBridge.Decide
 
 namespace OIBridge
 

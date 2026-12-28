@@ -1841,6 +1841,24 @@
         }
       ],
       "note": "Main §3.2, theorem on qubit state spaces from reversible records; conditional, no premise adopted (research record: issue #2083). In a world whose systems are the groups of like cells, exact questions, no hidden links of a sharp cell and, for every sharp question, a perfect record that can be undone (also when linked) are the common ground (Common). With one strong link (StrongLink), three balanced questions with an error below 1/4 (ThreeEven) and the two general rules (CountAlike), the states of n cells are exactly the density matrices of n quantum bits and single-cell readings follow the trace rule (two_facts_rules); single-cell readings fix the state of every group (notes_of_two_facts). The same holds with principle 4 (NoCovert) in place of the two rules (two_facts_covert). Control: quantum bits satisfy all hypotheses in one world (CellsLinksModel, links_hold). Laws and joint readings not made cell by cell are not covered. The facts, the rules and the records are hypotheses, not consequences of the OI premises."
+    },
+    {
+      "name": "combined origin programme: premises of the qubit reconstruction examined",
+      "modules": [
+        "CellsWhole",
+        "CellsCompany",
+        "CellsGradual",
+        "CellsGradualModel",
+        "CellsNotLocal",
+        "Balance",
+        "LinearGate",
+        "CellsBallWorld",
+        "CellsUndoNeeded",
+        "Decide"
+      ],
+      "status": "kernel-only",
+      "manuscript": [],
+      "note": "Research on issue #2086, no publication claim and no premise adopted. CellsWhole: a one-to-one law of a whole acts undoably on states that evolve by themselves. CellsCompany: 'alike alone, alike in company' is equivalent to single-cell readings being enough; with exact questions and driven perfect records it leaves n quantum bits. CellsGradual, CellsGradualModel: a record that arises gradually and has a quiet start replaces the strong link and the balanced questions; quantum bits satisfy the hypotheses. CellsNotLocal: worlds meeting either list of hypotheses have a pair whose answers no common hidden state gives. Balance: a conserved form and a balanced start protect a restriction on certain knowledge; Bell limits; additive laws from a balanced start miss the quantum value. LinearGate: additive laws give no decision. CellsBallWorld, CellsUndoNeeded: without undoing, cells with four or more numbers meet the other conditions. Decide: core of the theorem that an undoable decision about a record rules out a finite list of complete states."
     }
   ]
 }

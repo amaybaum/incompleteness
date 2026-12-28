@@ -1,4 +1,4 @@
-# Exact checks (fractions) for strand E; float only for the constant bookkeeping, marked.
+# Exact checks (fractions) for strand E.
 from fractions import Fraction as F
 from itertools import combinations
 import math
@@ -44,23 +44,3 @@ R={i:[1 if k==i else -1 for k in range(3)] for i in range(3)}
 pr=[(0,1),(1,2),(2,0)]
 print("sums p,q,M:",[sum(R[i][k] for i,j in pr) for k in range(3)],[sum(R[j][k] for i,j in pr) for k in range(3)],[sum(R[i][k]*R[j][k] for i,j in pr) for k in range(3)])
 print("R_i = R_j R_k:",all([R[(i+1)%3][k]*R[(i+2)%3][k] for k in range(3)]==R[i] for i in range(3)))
-# 5. bookkeeping of the leak constant (float), worst case over D, in the regime where the bound is below 1
-def leak(Dm,eps,dl):
-    rho=math.sqrt((Dm+1)*(Dm+2)/2); n=Dm+2
-    th=lambda x:(1-x)**(-n)-1
-    e=2.01*eps; sg=8*dl+108*eps; rg=3*dl; k=1.001
-    th4=th(4*e)+8.2*rho*sg; ka=(th(3*e)+6.1*rho*sg)/2; z=rho**2*(2*th4+th(e)+2*rg)
-    E1=rho**2*(th(e)+2*ka+3*th4)+4*z
-    E2=rho**2*(th(e)+k*e+1.5*th4+1.5*ka)+2*z
-    E3=rho**2*(2*th4+3*ka)+2*z+(7.3+6.1)*rho**3*sg
-    eta=math.sqrt((E1+3*E2+3*E3)/2)
-    lin=rho**2*(2.83*th4+5.66*ka+2.02*e+2*th(e))+4*z
-    return (2*rho*eta+lin)/4
-w=0
-for Dm in (16,17,20,25,40,100,1000):
-    b=(Dm+1)**2.5
-    for f in (1,1e-1,1e-3,1e-6):
-        dl=f/(100*b*b)      # bound 10 b sqrt(dl) = sqrt(f)
-        eps=dl*dl/16        # largest eps a round cell allows
-        w=max(w,leak(Dm,eps,dl)/(b*math.sqrt(dl)))
-print("float: leak/( (D+1)^2.5 sqrt(delta) ) at most",round(w,3))
