@@ -17,7 +17,7 @@ It isn't obvious: a pair could have a property that no comparison of single read
 ### The frame
 *Plain:* finitely many numbers fix a state; chance may mix states; cells can be prepared separately and read together; reading one part doesn't disturb the other; all cells are alike.
 
-*Precise:* the states of each group of cells form a compact convex set in a finite-dimensional real space; readings are linear with values in [0,1]; separate preparation is a bilinear product x⊗y; after a result on one part, the rest is in one of its possible states; the marginal of one part doesn't depend on what is read on the other. Relabelling the cells is linear, keeps states and fits products and readings.
+*Precise:* the states of each group of cells form a compact convex set in a finite-dimensional real space; readings are linear with values in [0,1]; separate preparation is a bilinear product x⊗y; joint readings don't depend on the order of the parts; after a result on one part, the rest is in one of its possible states, and for a product in the state in which it was prepared; the marginal of one part doesn't depend on what is read on the other. Relabelling the cells is linear, keeps states and fits products and readings.
 
 Easily overlooked: the product depends only on the states, so preparations that look alike for one cell are alike beside any other cell.
 
@@ -57,7 +57,7 @@ A *blank* start of the recorder is one that records nothing. Quantum bits have i
 ### Two rules about hidden differences
 *Plain, rule 1:* everything done to a group is made of undoable contacts, changes of single cells and fresh cells. *Plain, rule 2:* two states that single-cell readings never tell apart, whatever is done first, count as the same.
 
-*Precise:* let F run through all finite sequences of relabelling, undoable contacts, changes of one cell and adding fresh cells. If F(x) and F(y) agree in all joint single-cell readings for every F, then x = y. So rule 1 is part of rule 2.
+*Precise:* let F run through all finite sequences of relabelling, undoable contacts, changes of one cell and adding fresh cells. A change of one cell is a linear map that carries states to states, also when the cell is linked, and acts on the cell alone. If F(x) and F(y) agree in all joint single-cell readings for every F, then x = y. So rule 1 is part of rule 2.
 
 **An alternative to the two rules: nothing covert.** *Plain:* a sequence of half turns (step 6) that does nothing to a free cell does nothing to a linked one. *Precise:* if their product is the identity on V, so is its extension to every larger system.
 
