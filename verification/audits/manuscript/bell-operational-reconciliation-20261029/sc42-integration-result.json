@@ -3028,6 +3028,10 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **The boundary-thermodynamic projection: gravity.** A second..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: Applied to the cosmological horizon as a causal partition, t..."
     },
     {
@@ -3052,7 +3056,11 @@
     },
     {
       "ok": true,
-      "predicate": "chapter line mirrored in FULL: The relationship between quantum mechanics and general relat..."
+      "predicate": "chapter line mirrored in FULL: The framework's claim is that quantum mechanics and general ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: On the proposed reading, the relationship between quantum me..."
     },
     {
       "ok": true,
@@ -5309,6 +5317,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The framework's relationship to Beck's program is non-compet..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Other foundational programs.** Adler's trace dynamics (Adl..."
     },
     {
       "ok": true,
