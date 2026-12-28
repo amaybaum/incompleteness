@@ -12,6 +12,12 @@ and detection of large separations? Determine which resources are supplied
 by an external controller and which could be produced inside the model.
 No adoption of a premise or change to the manuscripts is proposed.
 
+## WP-2 microscopic continuation
+
+[Renewing hardware and access to a setting](renewal/README.md) studies
+initial preparation laws, repeated sampling and physical limits on
+replacing an apparatus in the same non-blind workstream.
+
 ## WP-2 continuation
 
 [Records available to an embedded observer](wp2/README.md) tests
