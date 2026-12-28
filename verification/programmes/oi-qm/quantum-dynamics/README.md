@@ -29,3 +29,5 @@ Five separate first attempts, sealed before comparison. Priorities start at 30%,
 ## Research records
 
 * [From the cell assumptions to available operations](FROM-CELLS.md) gives the source audit, gate construction, resource obstruction and reproducible numerical checks.
+
+* [Two readers](READERS.md) and [the verification boundary](VERIFY.md) separate the three-score theorem, the actual instrument laws, equality cases and numerical controls.
