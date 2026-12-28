@@ -1,6 +1,6 @@
 # How much dynamics is already in the cell assumptions?
 
-**WP-2 · #2088 · analytical extension, pending review.** Goal link to #1973 M1–M5. Separate what the verified conditional representation implies for the named operations from the further claim that an observer can prepare and run them. All systems here have finitely many cells. There is no bound on the world.
+**WP-2 · #2088 · analytical extension, [reviewed within this programme](REVIEW.md).** Goal link to #1973 M1–M5. Separate what the verified conditional representation implies for the named operations from the further claim that an observer can prepare and run them. All systems here have finitely many cells. There is no bound on the world.
 
 ## 1. Exact input and scope
 
@@ -59,7 +59,7 @@ This obstruction concerns one fixed deterministic word. Allowing a shared classi
 
 ## 3. From recorders alone to exact control
 
-**Claim 3.** Supply operational access to just one calibrated perfect `Rec` per sharp direction, usable coherently on chosen wires and undoable there, plus fresh sharp cells in the indicated states, and finite sequential use with no unmodelled dependence on previous calls. Then every unitary can be implemented exactly on logical cells, leaving extra cells in fixed product states. The proof uses the *original* perfect start property. It needs neither access to limit contacts nor a preinstalled continuous group of single-qubit gates.
+**Claim 3.** Supply operational access to just one calibrated perfect `Rec` per sharp direction, usable coherently on chosen wires and undoable there, plus fresh sharp cells in the indicated states, and finite sequential use with no unmodelled dependence on previous calls. Then every unitary channel can be implemented exactly on logical cells, leaving extra cells in fixed product states. Here and below an overall phase is immaterial. The relative phases of coherently controlled alternatives require a specified implementation. The proof uses the *original* perfect start property. It needs neither access to limit contacts nor a preinstalled continuous group of single-qubit gates.
 
 **A recorder's normal form.** Work in its question basis, with $P_j=|j\rangle\langle j|$. By Claim 1 the interaction is conjugation by $G$. Preservation of the question on every input gives $G^\dagger(P_0\otimes I)G=P_0\otimes I$, hence
 

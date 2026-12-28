@@ -43,6 +43,10 @@ $$
 
 Every point is possible even with **one common length** $\sqrt{Q/2}$ at every seed and question. Consequently, when lengths vary the exact inference concerns the mean square. Neither a smallest nor largest individual strength is being measured by that quantity. The [Lean proof](Strength.lean) bounds the region for the finite matrix experiment. The following attainment proof is analytical.
 
+**Which randomness is being conditioned on?** Fix the designated common seed before computing the lengths. For example randomly invert the sign of a sharp first measurement using a fair bit. If the bit is conditioned on as part of the seed, each length is one. If it is a private local coin, both answer maps are half the same dephasing channel and the signed lengths vanish. Ignoring that bit can give the same full answer table in both experiments. $Q$ indexes compatible implementations.
+
+**Some triples genuinely require shared randomness.** At $Q=2$ mix the aligned sharp optimum and its first-label reversal with weights $3/4,1/4$. Then $S=\sqrt2$, $X=0$, $B=1/\sqrt2$. For a single fixed strategy maximal $S$ forces square bit contrasts $e_y/\sqrt2$ with unit matched transfer on each by the equality argument in [READERS §4](READERS.md). The transverse bound below forces $c_y$ parallel to $e_y$. Both lengths are one, so $B$ can only be $-\sqrt2,0,\sqrt2$. This differs from the two-score projection in §3.
+
 ### Upper proof
 
 Any pair of jointly readable signed observables with Bloch vectors $c,d$ comes from four effects $(p_{st},t_{st})$ with $\|t_{st}\|\le p_{st}$ and $\sum p_{st}=1$. Use the pullback for B and the second answer. For a unit vector $e$, put $w=c-(c\cdot e)e,\ z=d\cdot e$. Then
@@ -97,3 +101,52 @@ Orthogonal first axes at every seed suffice. Here is a proof for arbitrary outpu
 The two largest singular values of $ND_y$ have squared sum at most $q^2+\eta^2\|Nn_y\|^2$ and product at most $q/2$. The latter follows by submultiplicativity on the second exterior power, since the top pair of $N$ has product at most $1/2$, that of $D_y$ at most $q$. Thus $\sum_y\|ND_y\|_*^2\le2q^2+\eta^2+2q=(1+q)^2$ by orthogonality. Cauchy–Schwarz gives $C\le(1+q)/\sqrt2$, attainable with the aligned square. The equal-length assumption in the cited noisy inference does not impose this geometry.
 
 These comparisons concern the indicated primary versions. See [READERS §6](READERS.md) for PDF identifiers and [VERIFY](VERIFY.md) for numerical and formal scope. No historical priority or experimental refutation is claimed.
+
+## 4. How much alignment information is needed?
+
+There is an exact interpolation between the two second-score ceilings. Suppose the absolute inner product of the first axes is at most $h\in[0,1]$ at each seed. Write $c_y=\eta_y n_y$ with $\eta_y=\|c_y\|$ and choose any compatible unit direction at length zero. For $x=Q/2$ the sharp bound **without prescribing B** is
+
+$$
+ 2 C^2\le 2-x+\sqrt{4(1-x)+x^2h^2}.
+$$
+
+This permits unequal lengths. At $h=0$ the bound reduces to (B4) for equal sharpness. At $h=1$ it gives the strength-only ceiling of §3. For any positive common length, every relaxation to $h>0$ admits a strategy above (B4). This is a claim about the best possible universal bound over the specified devices. One device can still obey (B4) by a large margin with nonorthogonal axes.
+
+**Proof.** Use a single seed, initially writing $x=(\eta_0^2+\eta_1^2)/2$. Put $a=(\eta_0^2-\eta_1^2)/2$, $q_y=\sqrt{1-\eta_y^2}$, and take $N$ as in §3. For the two largest eigenvalues $\mu_1,\mu_2$ of $M=N^T N$ write $t=\mu_1+\mu_2\le1$, $\delta=\mu_1-\mu_2\ge0$. The top two eigenvalues of $\sum_y c_y c_y^T$ are $x\pm R$ with $R^2=a^2+\eta_0^2\eta_1^2(n_0\cdot n_1)^2$ by its two-by-two Gram matrix. Thus its trace pairing with $M$ is at most $xt+\delta R$ by ordering the eigenvalues. Equivalently split $M$ into $\mu_2$ times its top plane projection and $\delta$ times its leading ray.
+
+Use the product bound $q_y\sqrt{\mu_1\mu_2}$ on the two largest singular values of $ND_y$. Since $D_y^2=q_y^2 I+c_y c_y^T$, their squared sum is $q_y^2 t+\|Nc_y\|^2$. Thus
+
+$$
+ 2C^2\le\sum_y\|ND_y\|_*^2
+ \le(2-x)t+\delta R+(q_0+q_1)\sqrt{t^2-\delta^2}
+ \le2-x+\sqrt{R^2+(q_0+q_1)^2}.
+$$
+
+Now $a^2\le(q_0-q_1)^2$ since $2a=q_1^2-q_0^2$, and $(q_0+q_1)^2=4(1-x)-(q_0-q_1)^2$. Also $\eta_0^2\eta_1^2\le x^2$. This proves the single-seed inequality. The radical in the claim is concave in $x$ by differentiation (second derivative has the sign of $h^2-1$), with endpoints by continuity. Jensen on both sides gives the same inequality at mean $x$.
+
+**Equality.** Use equal lengths $\sqrt x$, $q=\sqrt{1-x}$, and orthonormal $u,v$ with
+
+$$
+ n_y=\sqrt{(1+h)/2}\,u+(-1)^y\sqrt{(1-h)/2}\,v,
+ \qquad
+ \delta=xh/\sqrt{x^2h^2+4q^2}.
+$$
+
+Use $\delta=0$ for a zero denominator. Choose $m_0=\sqrt{(1+\delta)/2}\,u,\ m_1=\sqrt{(1-\delta)/2}\,v$. Their signed sums give the four source vectors. The final meter axes are $u,v$. Now $M$ has the ordered eigenaxes of the preceding trace comparison. After each square-root instrument choose an output rotation maximizing its nuclear norm pairing, using a null direction in a singular-value decomposition to select determinant $+1$. The plane contains both axes, so both product bounds are equalities. Reflection through $u$ exchanges the two directions in this plane and commutes with $N$, so the two nuclear norms agree. The chosen $\delta$ saturates the last Cauchy–Schwarz bound, including the degenerate zero case. Thus a single strategy with no shared seed attains the ceiling.
+
+### With the first score specified as well
+
+At fixed $x$ and an **upper limit** $h$ on absolute overlap at each seed, intersect the pair region of §3 (at $\eta=\sqrt x$) with the ceiling of §4. This is exact. Even this pair needs no shared seed. Here is a simultaneous construction.
+
+Choose actual overlap $t\le h$ and write $A(t)=\sqrt{(2-x+\sqrt{4(1-x)+x^2t^2})/2}$. Take the §4 axes with $h$ replaced by $t$, components $l=\sqrt{(1+t)/2},\ r=\sqrt{(1-t)/2}$. In the $u,v$ plane, the positive square-root instruments' matrices have diagonal $a=q+(1-q)l^2,\ d=q+(1-q)r^2$ and opposite off-diagonals $\pm b$ with $b=(1-q)lr$. Follow them by planar rotations $-\alpha,+\alpha$ respectively. Their mean $M$ in this plane is diagonal with entries $a\cos\alpha+b\sin\alpha,\ d\cos\alpha-b\sin\alpha$. Its squared Frobenius norm is the quadratic form on $(\cos\alpha,\sin\alpha)$ of
+
+$$
+ \begin{pmatrix}
+ a^2+d^2 & b(a-d)\\
+ b(a-d)& 2b^2
+ \end{pmatrix}.
+$$
+
+Trace $2-x$ and determinant $(a+d)^2 b^2=x^2(1-t^2)/4$ give largest eigenvalue $A(t)^2$. Use a corresponding unit eigenvector. For any orthonormal pair $e_z$ in the plane let $m_z=\|Me_z\| e_z/A(t)$, use their signed sums as preparations and measure along $Me_z$ whenever nonzero. The preparation norms are one and $C=A(t)$. At $e_0=(u+v)/\sqrt2,\ e_1=(u-v)/\sqrt2$ the two lengths are equal and $B=\sqrt x(l+r)$. Rotate this pair continuously through a half turn to cover the interval between this value and its negative. Scale the two final observables together for every smaller signed second score.
+
+Hence at this $t$ the whole rectangle $B^2\le x(1+\sqrt{1-t^2})$, $|C|\le A(t)$ is attainable. For $x>0$ and $B^2\le2x$ choose $t=\min\{h,\sqrt{1-[(B^2/x-1)_+]^2}\}$. The first inequality then holds, and substitution gives the smaller of the two upper bounds. At $x=0$ only $B=0$ is possible and either construction applies. This proves the intersection claim. It uses a per-seed angle constraint, independent of any calibration of the reported scores.

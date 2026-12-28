@@ -6,6 +6,8 @@
 
 The starting checkout is main at `311ba2c90d6b4cfdfda280d21f73b2a1f1cb3396`. Treat the [Round 5 theorem](https://github.com/amaybaum/incompleteness/pull/2084) at `a3ef9385454155b22aff9a96205168ffdec4f84d` as a conditional source outside this checkout. Check its hypotheses, operations and conclusions directly, including both formulations, before attributing any extension to it. Use the guide #1958, the milestone plan #1973 and the [dependency index](../OBLIGATIONS.md) to distinguish this question from the prior physical-origin and comparison work. Keep the work separate from reserved investigations and concurrent programmes.
 
+**Start with the [assessment and dependency map](SYNTHESIS.md).** [Review and corrections](REVIEW.md) · [Literature](LITERATURE.md) · [Reproduction](VERIFY.md).
+
 ## Tests decided before execution
 
 | Question | What would decide it | Required control |

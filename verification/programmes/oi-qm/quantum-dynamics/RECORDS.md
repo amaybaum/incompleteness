@@ -18,7 +18,7 @@ by causality, with input dimension $d_i$, reference $R_i$, output $B_i$ and labe
 
 These are uniqueness claims, with exact probabilities. A single successful trial never determines an unknown probability with certainty.
 
-### Proof
+### Why support and full marginal tests differ
 
 In the real space of Hermitian, label-block-diagonal matrices supported in $J_i$, tracing over output and label is injective exactly at extreme instruments. A kernel element allows small opposite perturbations of $J_i$ since it is positive definite on its support. Conversely a convex splitting has both positive terms on the same support and their difference is in the kernel. This is the usual supported-perturbation criterion. The affine constraint uses $I/d_i$, including all labels.
 
@@ -52,7 +52,7 @@ $$
  \min(1,\sqrt{L\epsilon}+L\epsilon/2).
 $$
 
-### Proof
+### Propagating the calibration residuals
 
 Purify the process with isometries $V_i$ and keep an inaccessible orthogonal copy of each classical label. Condition the following **amplitudes** on the ordered label history, omitting the copy index. Start with a unit memory ket $m_\varnothing$. For each prefix $h$ define
 
@@ -105,7 +105,7 @@ $$
  \max_{t:\ B(t)\le\epsilon}\sin\big(\sum_i t_i\big).
 $$
 
-The same holds with failure fixed at exactly $\epsilon$. A single nontrivial measurement with minimum rank one has maximum distance $\min(1,\sqrt{d\epsilon})$.
+The same holds with total failure fixed at exactly $\epsilon$. This optimization does not prescribe all individual prefix losses. A single nontrivial measurement with minimum rank one has maximum distance $\min(1,\sqrt{d\epsilon})$.
 
 ### Upper bound for every schedule
 
@@ -156,9 +156,9 @@ $$
  T=\sum_{i\le k} S_i+\tfrac12\sum_{i>k} S_i.
 $$
 
-The sharp leading squared coefficient is $T$. The maximum is $\sqrt{T\epsilon}+O(L\epsilon)$ as $\epsilon\to0$. The finite-error formula of §3 remains an upper bound. Its attainability for general trailing gates is open here.
+The sharp leading squared coefficient is $T$. The maximum is $\sqrt{T\epsilon}+O(L\epsilon)$ as $\epsilon\to0$. The finite-error formula of §3 remains an upper bound. **Correction to the preceding checkpoint.** That optimization is strictly loose for every nonempty identity tail at sufficiently small positive error. Indeed its feasible angles $t_i=S_i\sqrt{\epsilon/L}$ have total $\sqrt{L\epsilon}$ with cost at most $\sum t_i^2/S_i=\epsilon$ by $2(1-\cos t_i)\le t_i^2$. Its leading squared coefficient is therefore $L$, whereas $T<L$ in this case. On a single identity qubit with $F=0.81$, §3 permits $0.6$ since $(1+\cos t)/2=0.9$. The actual maximum is $\sqrt{0.19}$ by [the one-channel result](STABILITY.md). The exact finite-error optimum for general schedules with trailing identity gates remains open.
 
-Split after $k$ and sum first failures on the prefix and tail as $\epsilon_p,\epsilon_t$. Compare to the normalized ideal-memory prefix evolved through the actual tail. The purified angle proof costs $\sqrt{(\sum_{i\le k}S_i)\epsilon_p}$. With the ideal prefix each private direction $\mu_h$ is conditionally independent of the lab. The copies remove interference between distinct histories. Conditional tail failures $\epsilon_h$ in calibration from $\mu_h$ obey
+Split after $k$ and sum first failures on the prefix and tail as $\epsilon_p,\epsilon_t$. Compare to the normalized ideal-memory prefix evolved through the actual tail. The purified angle proof gives a trace-distance cost at most $\sqrt{(\sum_{i\le k}S_i)\epsilon_p}$. With the ideal prefix each private direction $\mu_h$ is conditionally independent of the lab. The copies remove interference between distinct histories. Conditional tail failures $\epsilon_h$ in calibration from $\mu_h$ obey
 
 $$
  \epsilon_t=\sum_{|h|=k}w_h\alpha_h^2\epsilon_h,\qquad
@@ -173,4 +173,4 @@ Conversely release the private qubit at $k$ and thereafter rotate just the visib
 
 * Support tests for extreme instruments need a conditioning parameter for uniform accuracy outside the Lüders case. For effects $(I\pm sZ)/2$, $0<s<1$, the two positive square roots have independent effects. Identity always labeled plus passes the corresponding conditional support test with probability $(1+\sqrt{1-s^2})/2\to1$, yet the label distribution differs by $1/2$ on a maximally mixed input.
 * A coherent label wire changes the test. The isometry $\sum_b|b\rangle P_b$ passes all the diagonal checks but preserves coherence between sectors. A joint output measurement can detect this. The stated label is genuinely classical.
-* Full access to the **coherent premeasurement** instead permits a different calibration. If a desired whole-register unitary including the meter can actually be targeted, tested and used on the same wires, the polynomial bound in [STABILITY](STABILITY.md) applies before reading or discarding. This requires control of the extra inputs, outputs and timing. Closing those physical interfaces remains a separate question.
+* Full access to the **coherent premeasurement** instead permits a different calibration. If a desired whole-register unitary including the meter can actually be targeted, tested and used on the same wires, the polynomial bound in [STABILITY](STABILITY.md) applies before reading or discarding. Its scale is the sum of whole-register dimensions, which may itself grow rapidly with length. This requires control of the extra inputs, outputs and timing. Closing those physical interfaces remains a separate question.

@@ -127,9 +127,55 @@ def random_case():
     run(ops, fs, vs*rng.random((4, 1)))
 
 
+def overlap():
+    # Validate Gram alignment and the trace optimum on the active plane.
+    count = rectangles = 0
+    for x, h in itertools.product(np.linspace(0, 1, 33), repeat=2):
+        q = np.sqrt(1-x)
+        radius = np.hypot(x*h, 2*q)
+        delta = x*h/radius if radius else 0.
+        N = np.diag(np.sqrt(np.array([1+delta, 1-delta])/2))
+        values = []
+        n = np.sqrt(np.array([1+h, 1-h])/2)
+        for axis in (n, n*[1, -1]):
+            D = q*I+(1-q)*np.outer(axis, axis)
+            # A planar orthogonal maximizer extends to a proper 3D rotation.
+            u, s, v = np.linalg.svd(N @ D)
+            turn = u @ v
+            check(turn @ turn.T, I)
+            values.append(np.trace(N.T @ turn @ D))
+            check(values[-1], np.sum(s))
+        check(values[0], values[1])
+        check(2*np.mean(values)**2, 2-x+radius)
+        # Real apparatus with a pair of opposite rotations. At the two
+        # rectangle corners the same meters read both first settings.
+        a, b, d = q+(1-q)*n[0]**2, (1-q)*n[0]*n[1], q+(1-q)*n[1]**2
+        mat = np.array([[a*a+d*d, b*(a-d)], [b*(a-d), 2*b*b]])
+        eigs, axes = np.linalg.eigh(mat)
+        check(eigs[-1], (2-x+radius)/2)
+        if int(round(32*x)) % 4 == 0 and int(round(32*h)) % 4 == 0:
+            cs, sn = axes[:, -1]
+            angle = np.arctan2(sn, cs)
+            rotations = [np.cos(angle/2)*I + s*1j*np.sin(angle/2)*Y for s in (1, -1)]
+            ops = [[[r @ op] for op in roots(axis, np.sqrt(x))]
+                   for r, axis in zip(rotations, (n, n*[1, -1]))]
+            M = np.diag([a*cs+b*sn, d*cs-b*sn])
+            basis = (Z+X)/np.sqrt(2)
+            for sign in (1, -1):
+                source = [sign*basis @ r for r in square]
+                fs = [observable(np.sqrt(2)*M @ (sign*u)/values[0]) for u in basis]
+                B, S, D, Q = run(ops, fs, source)
+                check([B, (S+D)/2, Q], [sign*np.sqrt(x)*n.sum(), values[0], 2*x])
+                rectangles += 1
+        count += 1
+    return count, rectangles
+
+
 if __name__ == '__main__':
     cases = examples()
     for _ in range(256):
         random_case()
+    planes, rectangles = overlap()
     print(json.dumps(dict(seed=2089, tolerance=tol, counterexamples=cases,
-                          corners=corners(), random=256, passed=True), sort_keys=True))
+                          corners=corners(), overlap=planes, rectangles=rectangles,
+                          random=256, passed=True), sort_keys=True))
