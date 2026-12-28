@@ -330,6 +330,9 @@ import OIBridge.CellsCleanBits
 import OIBridge.CellsNotes
 import OIBridge.CellsRepeat
 import OIBridge.CellsUndo
+import OIBridge.CellsFacts
+import OIBridge.CellsFactsModel
+import OIBridge.CellsLists
 
 namespace OIBridge
 

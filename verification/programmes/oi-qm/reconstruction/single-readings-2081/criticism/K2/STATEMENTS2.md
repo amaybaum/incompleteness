@@ -1,0 +1,6 @@
+# K2, second assignment (at most 10 minutes; end before 06:34 UTC): investigator D (and A's worlds)
+2.1 World T with 2 numbers per cell and proper turns only, and with 4 numbers and left multiplication by unit quaternions, meets 1, 3, 5, contacts with b, c, e, f for every question, P and "nothing covert", but not LT and not d. (D/PROOFS.md section 2, 8; A/PROOFS.md, counterexamples.) So K2's earlier sentence "T violates NC" holds only for other choices.
+2.2 1, 3, 5, NC, m odd and "for every sharp question a contact g = k k, where k is a one-to-one contact that keeps the statistics" => the six principles => LT. False in T-type worlds (g isn't a square), and real bits fail "m odd". (Section 7.)
+2.3 Strong links: if a universal recorder, applied to two fresh sharp cells, gives single-cell statistics that no mixture of products gives, then every question has a contact with d. T's Bell value is at most 2. (Sections 1, 4.)
+2.4 Real quantum bits with independent sources can't give the perfect three-lab statistics of complex quantum bits; with a shared linked reference they can. (Section 5.) Known in the literature?
+Own attempt first for 2.1 and 2.2 (OWN2.md). Then the files. K2/VERDICT2.md with labels by the six tests; at most 150 words back.

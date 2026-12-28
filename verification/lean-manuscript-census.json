@@ -1803,6 +1803,17 @@
       "status": "kernel-only",
       "manuscript": [],
       "note": "Research on issue #2079, no publication claim and no premise adopted. If joint readings of single cells fix the state (CellsNotes, Notes), a contact that records one sharp question perfectly from one sharp start and can be undone has another sharp start from which it records nothing (CellsBlank, blank_of_local); principles 3 and 4 follow (CellsFlat, unlinked_of_exact and covert_of_LT); no law reverses a cell in every direction (CellsFew, no_full_reversal), so a cell has three numbers; and three conditions (exact questions, Notes, and for every sharp question a record that can be undone) give exactly the density matrices of n quantum bits with the trace rule (CellsFew, three_conditions). Control: quantum bits satisfy the three conditions (CellsFewModel, three_hold). In the third condition undoing can be replaced by \"adds no uncertainty\": a one-way contact that carries fully known states of the pair, also beside one further cell and in limits of repetitions, to fully known states has an inverse law (CellsUndo and CellsCleanBits, clean_conditions; general facts in CellsRepeat, helper lemmas in CellsClean), and given the other conditions the two are equivalent (CellsCleanBits, clean_iff_plain; consistency clean_hold). The conditions are hypotheses, not consequences of the OI premises, and Notes is an assumption that the six principles of CellsStates don't contain."
+    },
+    {
+      "name": "SINGLE-READINGS-2081 two facts in place of the assumption that single-cell readings are enough (research, no manuscript claim)",
+      "modules": [
+        "CellsFacts",
+        "CellsFactsModel",
+        "CellsLists"
+      ],
+      "status": "kernel-only",
+      "manuscript": [],
+      "note": "Research on issue #2081, no publication claim and no premise adopted. In a world whose systems are all groups of cells that can be regrouped, the six principles of CellsStates and the three conditions of CellsFew are equivalent (CellsLists, lists_agree; sep_all for every bracketing). Principles 4 and 6 can be replaced by two facts: two different extreme states of a group differ in single-cell readings (PureSeen), and no sequence of half turns turns every state of a cell into its opposite (NoReversal). With principles 1, 2 (blank start included), 3 and 5 they give principle 4 (CellsFacts, covert_of_pure), that single-cell readings fix every state (notes_of_facts) and n quantum bits (two_facts); in such worlds this list and the three conditions are equivalent (facts_iff). Control: quantum bits satisfy the hypotheses (CellsFactsModel, facts_hold). The two facts are hypotheses, not consequences of the OI premises."
     }
   ]
 }
