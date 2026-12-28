@@ -6,35 +6,67 @@ Words. A *cell* is the smallest thing that is recorded. A *record* is a contact 
 
 ## 1. One question, one record
 
-**Statement.** Cells are alike and can be listed in any order; chances behave as in the frame (`MAP.md`). Suppose:
-1. **No half-known cell is linked.** A cell in a state on the boundary of its body of states is linked to nothing.
-2. **One question** has two certain answers, each given by one state only, and a cell isn't a classical bit.
-3. **Complete states can be reached from one another**: laws of one cell that can be undone take the state of one answer, with its question, to every extreme state.
-4. **One contact records this question.** It can be undone, arises gradually through contacts that can be undone and keep the chances, and has a quiet start.
-5. **Two general rules**: what can be done to cells, and that states no such procedure ever tells apart count as the same.
+**Theorem.** Cells are alike and can be listed in any order; chances behave as in the frame (`MAP.md`). Suppose:
+1. **Unlinked.** A cell in a state on the boundary of its body of states is linked to nothing, not even by a number that no single reading shows.
+2. **One question** is certainly "yes" in some state a and certainly "no" in some state a′.
+3. **One contact records it.** It keeps the chances of the question, records it perfectly from some complete start of the recorder, acts on linked cells as on free ones, and **can be undone**.
+4. **Gradual.** A continuous path of such contacts joins it to "nothing happens".
+5. **Quiet start.** From some complete start other than a and a′ the recorder ends the same for both answers: it records nothing.
 
-Then every boundary state has its exact question and its record, readings of single cells fix the state of every group, and n cells are exactly n quantum bits. **Lean** (`bits_of_one`). Quantum bits satisfy all hypotheses in one world (**Lean**, `one_question_holds`). Two authors derived the statement on paper independently.
+**Then n cells have exactly the states of n quantum bits, for every n, with the trace rule for cell-by-cell readings.** (paper, 2 for every part; a complete proof in one piece is in `PROOF.md`.)
 
-**What became a conclusion.** Compared with the theorem of Round 5: exact questions for all other sharp states; records for all of them; one strong link; three balanced questions. The last two were taken from experiment.
+**Lean** has two versions with one more hypothesis, *connection*: laws of one cell that can be undone take a, with its question, to every extreme state, and each answer is given by one state only.
+- **`bits_of_record`**: without the two general rules and without anything about readings of groups.
+- **`notes_of_records`**: local tomography is a conclusion, from exact questions, unlinked sharp cells, records with quiet starts and three numbers.
+- `bits_of_two_facts'`: the theorem of Round 5 without its two general rules.
+- `one_record_holds`: quantum bits satisfy the hypotheses.
 
-**Why links must appear.** After a quiet start the recorder carries nothing away. On the way from "records nothing" to "records all" the recorder must be turned without a jump, which two numbers don't allow and three do, and the turn shows as a link. The step from four conditions to these two is `bits_of_gradual` (**Lean**).
+So connection is the one step of the headline that only stands on paper.
 
-**What the hypotheses hide.**
-- Hypothesis 1 has two parts. *Extreme states are unlinked* follows from single-cell readings being enough. *Every boundary state is extreme* says that a cell carries one bit: it can't be half known. Three-level quantum systems meet all the rest and fail only here.
-- Real quantum bits, with two numbers, meet everything except "gradually together with a quiet start".
-- Without undoing, cells with any number of numbers survive (result 5).
+**What became a conclusion** compared with Round 5: exact questions for all other states; records for all of them; one strong link; three balanced questions; the two general rules; that single-cell readings fix the state of a group (local tomography). The strong link and the balanced questions were taken from experiment before.
 
-### Hypothesis 3 can mostly be dropped
+### Why, in words
 
-(paper, 2: derived independently by the critic.) **If a cell has at most three numbers, the gradual record itself moves complete states:** use the contact at one moment and undo it at another, with a helper cell as the recorded cell. These turns take the state of one answer to every sharp state, unless the quiet start is itself one of the two recorded states. So:
+- **Links must appear.** After a quiet start the recorder carries nothing away. On the way from "records nothing" to "records all" it must be turned without a jump. Two numbers don't allow that, three do, and the turn shows as a link.
+- **Complete states are connected.** Use the contact at one moment and undo it at another, with a helper as the recorded cell. That turns the recorder by laws that can be undone. These turns force exactly three numbers and reach every complete state.
+- **Nothing stays hidden in company.** Half turns about three perpendicular axes in a row do nothing to a free cell. Let a second cell decide whether they are done. To the outside the deciding cell only turns by itself, by a quarter, and ends in a complete state. By condition 1 it is then linked to nothing, so nothing can have happened to the first cell's links either. But the three half turns would reverse every number that single-cell readings don't show. So there are none.
 
-> *No cell in a boundary state is linked; a cell has at most three numbers; one question has two certain answers; one record of it can be undone, arises gradually and has a quiet start other than these two answers; the two general rules. Then n cells are n quantum bits.*
+A general form of the last point: *what a cell can decide about, and what does nothing to a free cell, does nothing to a linked one.*
 
+### Is each condition needed?
 
+| Without | A world that survives |
+|---|---|
+| Unlinked, for all boundary states | three-level quantum systems (only complete states unlinked) |
+| Unlinked, hidden part | cells with a hidden hand (meets conditions 2 to 5 and both general rules) |
+| Question | cells without any exact question |
+| Can be undone | cells with 4 or more numbers (**Lean**, for the older list of conditions) |
+| Gradual, or quiet start | real quantum bits, with two numbers |
+| Quiet start *other than a, a′* | 5, 7, 9, … numbers per cell: many quantum bits that share one axis. They have exact questions for all states, strong links, balanced questions and local tomography, but only one question has a record. Their cells needn't be balls |
 
-**With errors.** If all conditions hold up to ε, exactly round cells with two numbers are impossible for ε below about 0.8 % (`ROBUSTNESS.md`).
+### Condition 1 in plain words: a fully known cell has no memory
 
-**Not explained.** Why the premises hold. None follows from OI. Hypothesis 1 needs a reason, and so do undoing and the rules.
+(paper, 2.) Condition 1 speaks of numbers nobody may ever see. It can be replaced by a statement about outcomes only:
+
+> *A cell that is in a boundary state can be exchanged for a fresh one in that state, and no later procedure ever shows it.*
+
+Then everything that contacts, laws of one cell, fresh cells and single-cell readings can show about n cells is exactly what n quantum bits show. (States of a cell that no reading of it tells apart count as one.) Joint devices of another kind aren't covered. It is enough to ask this for states that observers can prepare. Each instance can be tested; no finite number of tests confirms it for all procedures.
+
+**It can't be had for less, as far as was tried.** The following don't give it: every boundary state is extreme, together with the two general rules; a question whose answer is certain can be asked without changing anything. One world meets all of that and conditions 2 to 5, and fails only here: cells carry a hidden hand, left or right, which a single cell never shows, and separately prepared cells are an even mixture of both. There a fully known cell still remembers its hand relative to others.
+
+**OI doesn't give it.** In a one-to-one whole a hidden state may well remember. This is where the reconstruction and OI touch most directly: *the whole forgets nothing, and yet a fully known cell must not show that it remembers.*
+
+### What the conditions hide
+
+- Condition 1 contains *one bit per cell*: a cell can't be half known. It isn't local tomography in disguise, since real quantum bits meet it and lack local tomography. But its hidden part carries that result.
+- Conditions 3 to 5 are exact and speak about the visible cells. OI gives neither.
+- A quiet start other than a, a′ gives the recorder a second preferred question.
+
+**With errors.** If all conditions hold up to ε, exactly round cells with two numbers are impossible for ε below about 0.8 % (`ROBUSTNESS.md`). For the whole theorem no error version was proved.
+
+**Not explained.** Why the conditions hold. None follows from OI.
+
+**Known relatives.** A full turn becomes visible once something decides whether it happens (Aharonov and Susskind); phase kick-back and its general form (Lee and Selby). Local tomography is assumed in most reconstructions: Müller's lecture notes (arXiv 2011.01286), Krumm and Müller on circuits whose bits are balls (arXiv 1804.05736); Niestegge (arXiv 2001.11421) discusses a weaker form. A short search found no derivation of this kind. Novelty isn't claimed.
 
 ## 2. What an embedded observer can't come to know
 
@@ -112,11 +144,11 @@ Results 4 and 6 fit together. Worlds of bits can't have full protection and deci
 
 ## 7. "Alike alone, alike in company"
 
-Local tomography, that readings of single cells fix the state of a group, is equivalent to a statement about procedures: two random mixtures of procedures that agree for a free cell agree for a cell in any company. **Lean** (`alike_iff`). With exact questions and records seen of a whole that reaches all its states, it leaves n quantum bits (**Lean**, `bits_of_company`). This is a rewording, not a derivation: that condition on records is equivalent to undoing. It shows what has to be explained: why can't two cells share a tag that single cells never show?
+Local tomography, that readings of single cells fix the state of a group, is equivalent to a statement about procedures: two random mixtures of procedures that agree for a free cell agree for a cell in any company. **Lean** (`alike_iff`). With exact questions and records seen of a whole that reaches all its states, it leaves n quantum bits (**Lean**, `bits_of_company`). By itself this is a rewording. Result 1 gives the reason: two cells can't share a tag that single cells never show, because a third cell could decide about steps that only the tag would feel.
 
 ### Can hidden tags fade?
 
-A *hidden tag* is a difference between two states of a group that no reading of single cells shows. (paper, 2.) Under exact questions, records, unlinked sharp cells and one strong link, **a hidden tag can fade without a visible trace exactly when a cell has three numbers**. With two, the tag carries the link: any process that can't be seen on single cells leaves a fully linked state exactly as it is. With three, one coin that decides between "nothing" and "a half turn about each of three axes in a row" removes every tag. This is a reason for three numbers, not for local tomography: nothing says why the surroundings should remove exactly what single cells don't show.
+A *hidden tag* is a difference between two states of a group that no reading of single cells shows. (paper, 2.) Under exact questions, records, unlinked sharp cells and one strong link, **a hidden tag can fade without a visible trace exactly when a cell has three numbers**. With two, the tag carries the link: any process that can't be seen on single cells leaves a fully linked state exactly as it is. With three, one coin that decides between "nothing" and "a half turn about each of three axes in a row" removes every tag. This is a second reason for three numbers. With records that have quiet starts, result 1 says more: there are no hidden tags to begin with.
 
 ## 8. Signals and complementary knowledge: related, not the same
 

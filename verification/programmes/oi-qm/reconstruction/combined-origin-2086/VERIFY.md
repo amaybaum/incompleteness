@@ -13,8 +13,12 @@ No outside specialist took part. All authors, critics and readers are independen
 | Result | First author | Independent derivation | Line-by-line check | Lean |
 |---|---|---|---|---|
 | One question, one gradual record | K1 | A | A | full |
-| Connection follows, three numbers | A | K1 | K1 | no |
-| What single cells show is quantum | K1 | E | see `RESULTS.md` | see `LEAN.md` |
+| Connection follows from the record | A (three numbers), F1 (any) | K1, A | A, K1 | see `LEAN.md` |
+| Single-cell readings are enough (no rules) | E | K1 | K1 | full |
+| Replaceability instead of "unlinked"; the hidden-hand world | E | K1 | K1 | no |
+| Five conditions, complete proof | B, from all | – | K2 | all but connection |
+| Shared-axis worlds | F1 | K2 | K2 | no |
+| What the whole must contain | C | D | D | no |
 | Gradual record with a quiet start | B | F1 in part | E, K1 | full |
 | Decision without a trace | A | F2 (other road) | K1 | core; not the disc |
 | One question, one decision (Theorem T) | A | K1 | K1 | no |

@@ -24,15 +24,17 @@ OI's premise: a whole with a one-to-one law on its states, seen by an observer i
 |---|---|---|
 | Common frame | yes | yes |
 | Exact questions | **one**; the others *follow* | **one**; the others *follow* |
-| Extreme states reached from one another by laws that can be undone | yes (with at most three numbers per cell, see `RESULTS.md` 1) | yes |
+| Extreme states reached from one another by laws that can be undone | *follows* (paper; assumed in Lean) | yes |
 | A cell carries one bit | contained in the next row | yes: the even mixture of the two answers stays as it is under these laws |
 | Unlinked cells | every *boundary* state | *follows* (extreme states) |
-| Records | one; can be undone, gradual, quiet start | one contact, and one decision about it that can be undone |
+| Records | one; can be undone, gradual, with a quiet start other than the two answers | one contact, and one decision about it that can be undone |
 | Strong link, balanced questions | *follow* | *follow* |
-| Single-cell readings find everything | *follows* from the two rules | **assumed** |
-| Two general rules | yes | – |
-| Conclusion: n quantum bits | **Lean** `bits_of_one` | paper (2) |
-| Quantum bits satisfy the premises | **Lean** `one_question_holds` | paper |
+| Single-cell readings find everything | *follows* | **assumed** |
+| Two general rules | – | – |
+| Conclusion: n quantum bits | paper (2); **Lean** with connection | paper (2) |
+| Quantum bits satisfy the premises | **Lean** `one_record_holds` | paper |
+
+**Road 4 is the shortest.** Its five conditions are listed in `RESULTS.md` 1.
 
 ## B. From OI to each premise
 
@@ -43,7 +45,8 @@ OI's premise: a whole with a one-to-one law on its states, seen by an observer i
 | Mixtures, linear chances | yes, if chance is ignorance of the hidden state | – |
 | After a result, an ordinary state | yes, with the same reading of chance | – |
 | Nothing done at a distance changes the chances here | extra; holds for local laws | no usable influence between separated parts (H-Bell, clause ii) |
-| Equal mixtures stay equal beside other cells | extra; hidden tags break it | why can't two cells share a tag that single cells never show? |
+| Equal mixtures stay equal beside other cells | *follows* on road 4 | – |
+| A cell in a boundary state is linked to nothing; or: *a fully known cell has no memory* | extra | why is a cell never half known, and why can't it show that it remembers? |
 | Exact questions | extra | idealisation. With finitely many hidden states only approximate for infinitely many questions |
 | Perfect record | model: a copy onto a ready recorder | ready recorders |
 | Undoing of the visible pair | extra. OI gives undoing of the whole | nothing leaks into the rest: a wear-free finite apparatus, or a rest that ends in one fixed state |
@@ -74,7 +77,7 @@ OI's premise: a whole with a one-to-one law on its states, seen by an observer i
 ## E. In words
 
 The chain from OI breaks at its first link: OI, with chance as ignorance, gives mixtures and ordinary states after a result, and nothing that singles out quantum bits. The premises that are missing form four groups:
-1. **Nothing hidden in company**: what looks alike alone is alike beside others.
+1. **Complete means complete**: a cell with a certain answer has no further links, seen or hidden. (On road 4 this replaces "what looks alike alone is alike beside others".)
 2. **No trace**: a contact can be undone, and a contact that didn't happen has left nothing behind.
 3. **Ready and quiet apparatus**: exact questions, recorders that can be set to record or not, contacts that arise gradually.
 4. **Influence without signals.**

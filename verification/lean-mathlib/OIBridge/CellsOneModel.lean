@@ -155,6 +155,8 @@ noncomputable def oneQuestion : OneQuestion QW labels :=
     path_keeps := γ.keeps
     rules := count_alike }
 
+/-- without the two general rules -/
+theorem one_record_holds : ∃ (W : World) (Z : W.Labels), Nonempty (OneRecord W Z) := ⟨QW, labels, ⟨oneQuestion.toOneRecord⟩⟩
 theorem one_question_holds : ∃ (W : World) (Z : W.Labels), Nonempty (OneQuestion W Z) := ⟨QW, labels, ⟨oneQuestion⟩⟩
 end Qu
 end OIBridge.Cells

@@ -2,7 +2,7 @@ import OIBridge.CellsGradual
 
 /-! # One exact question is enough
 
-`OneQuestion` speaks of ONE reading `e` of a cell and of one contact that records it. Nothing is said about
+`OneRecord` speaks of ONE reading `e` of a cell and of one contact that records it. Nothing is said about
 other sharp states, about a centre, or about opposites, except that laws of one cell that can be undone take
 the state `a` of the answer "yes" to every extreme state, and the question with it.
 
@@ -10,14 +10,14 @@ the state `a` of the answer "yes" to every extreme state, and the question with 
 * `centre`: the body has a centre that all its symmetries keep, and the opposite of a boundary state is a state.
 * `exact_of_one`: the principle "exact questions" (`Exact`) is a conclusion; `e` is its question for `a`.
 * `rec_of_one`: every sharp question has a record that can be undone, also when linked.
-* `bits_of_one`: `n` cells are `n` quantum bits. -/
+* `OneQuestion.bits_of_one`: with the two general rules, `n` cells are `n` quantum bits. -/
 namespace OIBridge.Cells
 namespace World
 open Module Set
 variable {W : World}
 
-/-- **One question, one record.** -/
-structure OneQuestion (W : World) (Z : W.Labels) where
+/-- **One question, one record.** No general rule is part of this. -/
+structure OneRecord (W : World) (Z : W.Labels) where
   /-- one reading of a cell, with two certain answers, each given by one state only -/
   e : W.Read W.cell
   a : W.V
@@ -57,6 +57,9 @@ structure OneQuestion (W : World) (Z : W.Labels) where
   finish : ∀ x, (path 1).g x = G.g x
   path_keeps : ∀ t, ∀ x ∈ W.Ω (W.comp W.cell W.cell),
     W.val e (W.condR (W.one _) ((path t).g x)) = W.val e (W.condR (W.one _) x)
+
+/-- One question, one record and the two general rules. -/
+structure OneQuestion (W : World) (Z : W.Labels) extends OneRecord W Z where
   /-- the two general rules -/
   rules : CountAlike W Z
 
@@ -207,9 +210,9 @@ theorem centre {a : W.V} (turn : ∀ b, W.Sharp b → ∃ L : W.V ≃ₗ[ℝ] W.
 section
 set_option allowUnsafeReducibility true in
 attribute [local reducible] Tree.sys
-variable {Z : W.Labels} (O : OneQuestion W Z)
+variable {Z : W.Labels} (O : OneRecord W Z)
 
-namespace OneQuestion
+namespace OneRecord
 
 /-- a certain answer, moved by a symmetry, lies in the boundary -/
 theorem stop (L : W.V ≃ₗ[ℝ] W.V) (hL : ∀ x, L x ∈ W.K ↔ x ∈ W.K) : W.Sharp (L O.a) ∧ W.Sharp (L O.a') := by
@@ -320,12 +323,9 @@ theorem rec_of_one {X : W.Exact} {b : W.V} {M : Law Z .leaf} (h1 : (M.L0 : W.V �
     refine Eq.trans (congrArg (fun v => W.val O.f (W.condL (W.one _) (O.G.g (J.symm (W.prod v O.r))))) h3.symm) ?_
     rw [m3]; exact O.rec_no
 
-/-- **One exact question is enough.** Every boundary state of a cell is linked to nothing; one question has
-two certain answers; laws that can be undone take one of its states, with the question, to every extreme
-state; the question has one record that can be undone, has a quiet start and arises gradually; and the two
-general rules. Then questions are exact, single-cell readings are enough for every group, and `n` cells are
-exactly `n` quantum bits. -/
-theorem bits_of_one : ∃ X : W.Exact, X.e O.a = O.e ∧ W.Notes ∧ AreBits X := by
+/-- One question and its record give the common ground, a quiet record and its gradual path. -/
+theorem ground_of_one : ∃ (H : Common W Z) (g : Record H.X O.a), H.X.e O.a = O.e ∧ Coherent Z g.toContact ∧
+    Nonempty (Gradual H.X O.a g.toContact) := by
   obtain ⟨X, he, ho, hM⟩ := O.exact_of_one
   have R : ∀ {b}, W.Sharp b → Nonempty (Rec Z X b) := fun {b} hb => by
     obtain ⟨M, h1, h2, h3⟩ := hM b hb
@@ -344,14 +344,24 @@ theorem bits_of_one : ∃ X : W.Exact, X.e O.a = O.e ∧ W.Notes ∧ AreBits X :
     { path := O.path, cont := O.cont, start := O.start, finish := O.finish
       keeps := fun t x hx => by
         change W.val (X.e O.a) _ = W.val (X.e O.a) _; rw [he]; exact O.path_keeps t x hx }
-  exact ⟨X, he, bits_of_gradual H O.a_sharp g O.coh γ O.rules⟩
+  exact ⟨H, g, he, O.coh, ⟨γ⟩⟩
 
-end OneQuestion
+end OneRecord
+
+/-- **One exact question is enough.** Every boundary state of a cell is linked to nothing; one question has
+two certain answers; laws that can be undone take one of its states, with the question, to every extreme
+state; the question has one record that can be undone, has a quiet start and arises gradually; and the two
+general rules. Then questions are exact, single-cell readings are enough for every group, and `n` cells are
+exactly `n` quantum bits. -/
+theorem OneQuestion.bits_of_one (Q : OneQuestion W Z) : ∃ X : W.Exact, X.e Q.a = Q.e ∧ W.Notes ∧ AreBits X := by
+  obtain ⟨H, g, he, hg, ⟨γ⟩⟩ := Q.ground_of_one
+  exact ⟨H.X, he, bits_of_gradual H Q.a_sharp g hg γ Q.rules⟩
+
 end
 end World
 end OIBridge.Cells
 
 #print axioms OIBridge.Cells.World.extreme_of_unlinked
 #print axioms OIBridge.Cells.World.centre
-#print axioms OIBridge.Cells.World.OneQuestion.exact_of_one
+#print axioms OIBridge.Cells.World.OneRecord.exact_of_one
 #print axioms OIBridge.Cells.World.OneQuestion.bits_of_one

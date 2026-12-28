@@ -19,6 +19,12 @@ Every headline claim was read by someone who didn't write it. These claims were 
 | No waiting memory in the additive rule | false: a flipped origin stays flipped at every even tick | "no self-contained resting or gliding pattern" |
 | Two-number worlds with contacts of any size agree with quantum bits | false as worded | restricted to the contacts computed |
 | One exact question, "no one-bit condition" | the condition is contained in "no half-known cell is linked" | said openly |
+| The two general rules are needed for single-cell readings to be enough | they aren't: with three numbers and undoable, quiet records they follow | local tomography is a conclusion |
+| A gradual record connects the states (first proof: at most three numbers) | true for any number of numbers; the first proof of this assumed a quiet *path*, which had to be shown | repaired; see `RESULTS.md` 1 |
+| A numerical control of the shared-axis worlds "fails" | it is meant to: a forbidden law breaks the limits | worded so |
+| Refining a cell until it can't be half known explains the first condition | right for some sub-cell, not for the recorded one | not used |
+| A candidate whole keeps records while others are undone | false: another record's actual value changes for half of all cases | stated as a defect |
+| Unforeseeable answers need as many bits from outside | only if they can't be foreseen jointly from the start, and records are kept | restricted |
 | Finite lists of *sharp states* follow from finitely many hidden states | not in general | the bound is stated for hidden states directly |
 | A percentage in one table of noise for three questions | wrong formula in one column | (1+2V)/3 |
 

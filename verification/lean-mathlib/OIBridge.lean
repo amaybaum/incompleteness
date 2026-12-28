@@ -345,6 +345,8 @@ import OIBridge.CellsGradual
 import OIBridge.CellsGradualModel
 import OIBridge.CellsOne
 import OIBridge.CellsOneModel
+import OIBridge.CellsSeen
+import OIBridge.CellsNoRules
 import OIBridge.CellsNotLocal
 import OIBridge.Balance
 import OIBridge.LinearGate
