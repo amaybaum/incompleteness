@@ -25,7 +25,6 @@ structure Escape (s : Nat → Rat) (k : Nat) (D : Rat) (H : Nat → Rat) : Prop 
   late : ∀ i, D ≤ H i + s i
   cost : ∀ i, size k * (H (i+1) - H i) ≤ s i
   pay : ∀ i, s i - H i ≤ size k * (H (i+1) - H i)
-  complete : ∀ b : Rat, (∀ i, H i ≤ b) → D ≤ b
 
 theorem amounts {s} (p : Tail s) (n : Nat) :
     (n : Rat) * s n ≤ bill s n ∧ bill s n ≤ (n : Rat) := by
@@ -123,17 +122,27 @@ theorem lipschitz (e : ∀ a k, Escape (s a) k (D a k) (H a k)) (L : Rat) :
     grind
   · intro cap a k
     have good : 0 < size k := by unfold size; grind
-    have h : D a k ≤ L / size k := by
-      apply (e a k).complete
-      intro i
-      have cost := (price (e a k) i).1
-      have bound := cap a i
-      apply Rat.le_of_mul_le_mul_left _ good
-      have he := Rat.div_mul_cancel (a := L) (b := size k) (by grind)
+    apply Classical.byContradiction
+    intro bad
+    obtain ⟨i,t⟩ := large (size k * L) (size k * D a k - L) (by grind)
+    have too := t i (by omega)
+    have positive (j : Nat) : size k * D a k - L ≤ size k * s a j := by
+      have cost := (price (e a k) j).1
+      have bound := cap a j
+      have late := Rat.mul_le_mul_of_nonneg_left ((e a k).late j) (Rat.le_of_lt good)
       grind
-    have f := Rat.mul_le_mul_of_nonneg_left h (Rat.le_of_lt good)
-    have he := Rat.div_mul_cancel (a := L) (b := size k) (by grind)
-    grind
+    have charge (n : Nat) : (n : Rat) * (size k * D a k - L) ≤ size k * bill (s a) n := by
+      induction n with
+      | zero => rw [bill]; grind
+      | succ n ih =>
+        have h := positive n
+        rw [bill]
+        grind
+    have h := charge (i+1)
+    have g := Rat.mul_le_mul_of_nonneg_left (cap a (i+1)) (Rat.le_of_lt good)
+    have eq : ((i+1 : Nat) : Rat) = size i := by unfold size; grind
+    rw [eq] at h
+    exact (Rat.not_lt.mpr (Rat.le_trans h g)) too
 
 #print axioms price
 #print axioms tight

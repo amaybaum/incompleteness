@@ -67,13 +67,19 @@ $$
                  1\le\int b(s)\,dV(s)\le L .
 $$
 
-Thus **a completely diffuse decoder cannot work even on an uncountable
-state space**. If all its atoms have mass at most $\beta$, necessarily
+Thus **a completely diffuse decoder cannot work from a finite-length
+input curve even on an uncountable state space**. If all its atoms have mass at most $\beta$, necessarily
 $L\beta\ge1$. This conclusion is weighted by the variation measure,
 not by an arbitrarily selected preparation. Each fixed $V_r$ is
 dominated by a sum of countably many grid laws, so a property true
-almost surely at all those laws holds for $V$ as well. The countable
-argument also excludes any factorization as a countable mixture of
+almost surely at all those laws holds for $V$ as well. The
+atom bound is attained at $\beta=1/k$ for each positive integer
+$k$. Take an input uniform on $[x,x+1/k)$, of TV Lipschitz constant
+$k$, and add an independent uniformly chosen multiple of $1/k$ from
+zero through $(k-1)/k$. In contrast, without finite length take the
+input point mass at $x$ and the diffuse kernel $Q_s=U_s$.
+
+The argument also excludes any factorization as a countable mixture of
 common output laws with a finite-length curve of mixing weights.
 
 **At the minimal constant one.** On the unit parameter interval
@@ -87,9 +93,11 @@ Using entering strips $[1+x_i,1+x_{i+1})$ and increasing differences
 gives the same conclusion for $P_1$. Therefore the actual sample is
 a deterministic measurable function of the full input almost surely
 at every setting. One can use a median of $Q_s$ as that function.
-The full input and sample also have equal pair TVs. On standard Borel
-spaces the [earlier overlap argument](../wp2/STATISTICS.md#2-one-anchor-two-complementary-expansions)
-then gives a common conditional law of the input given the sample.
+In fact $P_x$ is the restriction of $P_0+P_1$ to the inverse
+image of $[x,x+1)$ under that function, by domination and equality
+of masses. On standard Borel spaces one disintegration of the
+normalized sum gives a common conditional law of the input given
+the sample. See also the [earlier overlap argument](../wp2/STATISTICS.md#2-one-anchor-two-complementary-expansions).
 These are statistical conclusions. An embedded apparatus may have
 no method to evaluate the function or sample that conditional law.
 
@@ -133,6 +141,18 @@ would permit redirection of its tail to one retained state at cost
 at most $\tau$. Hence $\tau\ge1/(2M)$ whenever the original code
 is exact. This is a memory bound on the full intermediate alphabet,
 not on the number of symbols in one register.
+
+**If the input must be unit Lipschitz.** An independent critic found
+a sharp additional cost. For $n$ distinct settings of span $a\le1$
+the minimum alphabet for an exact unit-Lipschitz input is
+$2(n-1)+\mathbf1_{a<1}$. At each consecutive step the entire decrease
+in probability mass is needed to cover its exiting strip. Equality
+in contraction forces every decreasing label to decode exclusively
+into that strip. Similarly increasing labels must decode to the entering
+strip. These $2(n-1)$ strips are disjoint. A common core of positive
+length requires another label. Conversely keep the common core as one
+uniform label of fixed weight $1-a$ when present and give each gap
+between consecutive settings its two strip labels as in section 5.
 
 ## 4. Continuity comes arbitrarily close
 
@@ -232,7 +252,14 @@ arbitrarily many labels cannot leave envelope tail less than one
 on the full setting interval. [Encoding.lean](Encoding.lean) proves
 the contradiction for scaled rational strip arrays with the specified
 exclusive payments and tail hypotheses. The closure and measure
-arguments above are written proofs.
+arguments above are written proofs. To pass real arrays on all grids
+to the rational contradiction, enlarge envelope coordinate $j$ by
+less than $2^{-j-4}$ to a rational and round each scaled payment
+down to a nonnegative rational with error below that tolerance,
+preserving zeros. The enlarged envelope is summable. Each row loses
+at most $1/8$, so some common truncation past any cutoff still
+covers three quarters of each of finitely many rows. Use the closure
+argument first on dense menus.
 
 ## 6. Which translated profiles allow a Lipschitz countable code?
 
