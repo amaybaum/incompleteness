@@ -85,7 +85,7 @@ Use CPython 3.12.14 as above with `python3 -I -B FILE.py`. No third-party module
 | File | SHA-256 of source | SHA-256 of console |
 |---|---|---|
 | material_check.py | `2816b2cedc0dc11f31a09bb0811f0248b9e5923502c81fb387c3ae114c1cac1c` | `843a8e525bcb3c38628b91ee7cacc22add39c9f2017fa79e5aae5c37ec644698` |
-| cones_check.py | `4bc7733f5b6dd8501bc6ea6463fe754cc9e13cdfe05cfd7acfadf91de79e23e5` | `38ec82a30a744379d77deddb444b86526ca0f6fba1290bf7f73df4cdddf546f9` |
+| cones_check.py | `4bf2be0c3f48b5ec81071b1d3e28a0c3a3b9deb12a7ad73f2d583d61bb474dd2` | `38ec82a30a744379d77deddb444b86526ca0f6fba1290bf7f73df4cdddf546f9` |
 | observer_check.py | `caaa0f614791935c0b9c0add96de0858a804ef41115f09adbe1fbdaf5a5d0d4f` | `e2f7c5934fdc77bc338ca682494344865ef05dd9406c1438b83d5dfb0eff129b` |
 
 The observer control checks 1,024 pairs and 32,768 triples of endomorphisms, complete drive words through width 9 for Rule 60 and 7 for the reversible variant, and 10,153 conditional predictions against exact seven-type counts. These finite checks supplement the paper proofs. For [the relay study](RELAYS.md) in a **new empty directory** copy enumerate.cpp and REPLAY.sha256. Using GNU g++ 14.2.0 on Linux run
@@ -97,3 +97,15 @@ sha256sum -c REPLAY.sha256
 ```
 
 This writes cases.csv, witnesses.csv and examples.txt as well. The source and all four deterministic outputs matched the checksums in a separate build. In the witness table advance the listed state A by offset ticks to obtain B. The incoming edge columns give a predecessor and cycle entry or −1 if absent. Case flags indicate existence anywhere in that label and size. The paper conclusions about observation and infinite time depend on their respective hypotheses. None of the B results is Lean-certified.
+
+## C · positive probe calculations
+
+With SymPy 1.14.0 use `python3 -I -B probe_check.py`. [Exact elimination](probe_check.py) gives generated dimensions 4, 9, 16, 25 for the stated designs and 3, 6, 10, 15 with the imaginary coefficient made real. It checks the parity and one-bit memory controls too. Source `bc32d4360ff1b45e5bae4ca48e95131f7b972eff75cef4a6f528b3e6dc8d7d01`, console `2600132c449d4f118220b8aa9d48f7c120869e55b50b5468b3531bfb624d9092`. [Disturbance](DISTURBANCE.md) and [Probe stability](PROBES.md) are paper proofs, including the arbitrary-dimension claims.
+
+## E · score equality, projection and an independent violating trial
+
+Continue the E build above with [Equality.lean](Equality.lean), the same options and `LEAN_PATH=.`. Source `c8cb28d8158fca7d34d015e4fda2f66576a9f638c77d3895d52cae77a13b16d2`, console `73b2cecae17ef0aa19b4c976bde3b0806b4fe72a934dfa32cbf633908afe49eb`. Same three standard axioms in printed inventories. Independent writer replay succeeded.
+
+In `Sequential.Equality` write $\beta,\sigma,\xi,\gamma$ for four times excess over chance of the first, matched, crossed and averaged second scores B,S,X,C. `pairIff` checks the exact feasible interval at B,Q. Require $\beta^2\le Q\le2$ and $|2\gamma|\le u+v$. If $2\beta^2\le Q$ take $u=v=\sqrt{2-Q/2}$, otherwise $u=\sqrt{2-Q+\beta^2},v=\sqrt{2-\beta^2}$. `endpointIff` fixes the signed components $(\sigma,\xi)$ at the endpoints. `ceilingIff`, `plateauIff` and `bestSecond` treat the Q-only ceiling. `Present` follows positive-weight paths in a seed tree, including subtrees. `presentIff` characterizes the possible component scores there. `twoTrials` and `oneTrial` construct energy equality and simultaneous crossed equality respectively.
+
+`aboveB4` constructs strict violations for $0<\eta\le1$ at every $\beta^2\le\eta^2$ under $Q=2\eta^2$. `counterexample` constructs a single trial at $\eta^2=3/4$ with $\beta^2=5/4,\sigma^2=7/4,\xi^2=3/4$ and both B,C above 3/4. This trial differs from the two prior examples. Neither the interpretation of a published claim nor classification of arbitrary optimal operators is a Lean theorem here.

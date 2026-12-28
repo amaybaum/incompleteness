@@ -68,7 +68,13 @@ def verify():
     seed=tuple(2*int(i in (0,2)) for i in range(-7,8))
     for _ in range(4):
         seed=step(seed)
-    assert seed in orb
+    assert seed==a and seed in orb
+    swapped=tuple(int(i in (0,2)) for i in range(-7,8))
+    fresh=tuple(int(i in (-2,-1,1)) for i in range(-7,8))
+    for _ in range(4):
+        swapped,fresh=step(swapped),step(fresh)
+    assert swapped not in orb and fresh in orb
+    assert entry(4,orb,(0,1))==560
     counts=[entry(t,orb,range(4)) for t in range(4)]
     duplicate=[entry(t,orb,(0,3)) for t in range(4)]
     assert counts[0]==10 and counts[3]==614160 and not any(duplicate)
