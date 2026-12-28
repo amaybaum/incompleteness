@@ -321,6 +321,11 @@ import OIBridge.CellsStates
 import OIBridge.CellsTable
 import OIBridge.CellsThree
 import OIBridge.CellsTurn
+import OIBridge.CellsBlank
+import OIBridge.CellsFew
+import OIBridge.CellsFewModel
+import OIBridge.CellsFlat
+import OIBridge.CellsNotes
 
 namespace OIBridge
 
