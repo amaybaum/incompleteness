@@ -1,0 +1,2 @@
+# K3 sheet 4 (before running): carrying of order m, own program ko.py, d=3
+Prediction: undoing a step from the new state alone returns the old state exactly (integers and mod q). Kick power at angle w ~ (2-2cos w)^m: slope m within 0.25 for m=0..3. Mod q=64, cold start, wave q/8, wavelength 24: order 2 dies before order 0 (S3: 209 against > 6000); I test up to 1200 ticks. Control: m=0 slope 0. Stop 20 s.

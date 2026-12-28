@@ -1,0 +1,5 @@
+'AngleLaw.step_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngleLaw.step_preserves_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngleLaw.density_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngleLaw.gibbs_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.687s rc=0; L used 50.093 of 60]

@@ -1,0 +1,6 @@
+'BasicRuleIndependence.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BasicRuleIndependence.theorem1_any_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BasicRuleIndependence.corollary1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BasicRuleIndependence.proposition1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BasicRuleIndependence.even_count_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BasicRuleIndependence.even_count_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'SpreadsForever.mean_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpreadsForever.window_to_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 10.727s rc=0; L used 207.694 of 300]
