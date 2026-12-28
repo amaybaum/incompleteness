@@ -21,3 +21,8 @@
     Rec.blank_or_universal (hU) (ha) (G : Rec Z X a) (h1) : the same, from the record alone (Plain.Vb, Plain.g_no, Plain.Vb_r : V r = opp r)
 -/
 import OIBridge.CellsLimits
+/- PROVED in OIBridge.CellsLinksModel (same three axioms):
+Qu.links_hold : ∃ (W : World) (Z : W.Labels) (C : Common W Z), StrongLink Z C.X ∧ ThreeEven C.X ∧ NoCovert Z C.X ∧ CountAlike W Z
+parts: labels (all fields, also groups, rel_val, rel_mid), ctc_coh, recC, common, strong, three_even (exactly 1/2), no_covert, count_alike.
+strong uses two questions at right angles in place of three: agreement <= 3/2 for mixtures of products, 2 for the link.
+part_of_notes (any world): `Notes` gives the `part` half of Coherent for every contact. -/

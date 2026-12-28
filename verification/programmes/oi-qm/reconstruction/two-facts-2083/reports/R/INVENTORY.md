@@ -31,7 +31,7 @@ R, 28 December 2026. Read line by line from `CellsBasic.lean` (`World`, `Exact`,
 | `keeps` | the contact keeps the chances of the question, for linked pairs too | IDEAL | repeated reading; errors | no | no |
 | `rec_yes`, `rec_no` | perfect record from one start | IDEAL | real gates come close | no | partly: a one-to-one law can copy onto a ready recorder; readiness is extra |
 | "for every sharp `a`" | all questions can be recorded | IDEAL: from a sample to all | a question without a record | no | no |
-| `g` one-to-one, `g_mem` | a record of a free pair can be undone | **WHY** | a loss that no improvement reduces. "Exactly" can't be shown | from "adds no uncertainty" (Lean, Round 3), which is no plainer | the whole can be undone; **not** the visible part: E, H, R |
+| `g` one-to-one, `g_mem` | a record of a free pair can be undone | **WHY** | a loss that no improvement reduces. "Exactly" can't be shown | from "adds no uncertainty" (Lean, Round 3) | the whole can be undone; **not** the visible part: E, H, R |
 | `ext` one-to-one, for every company | the same when linked | **WHY**; stronger than the line above | gates on halves of linked pairs, for tested companies | from undoing, P5 and the conclusion (Round 3, paper) | no: F |
 | `natural` | given any result on the other cells, the contact acts as on a pair alone | **WHY**; close to "no influence at a distance", but it also says that the rest is in an ordinary pair state | a contact whose effect depends on a distant result | no | no: Y |
 | `Coherent.part` | the same with linked cells left unread | **WHY**; stronger than `natural` | only joint statistics could show it | yes, from `natural`, if single-cell readings are enough | no |
@@ -46,7 +46,7 @@ R, 28 December 2026. Read line by line from `CellsBasic.lean` (`World`, `Exact`,
 | Rule 2 (`CountAlike`) | what no single-cell reading ever shows doesn't exist | **WHY**: note 3 | a special joint reading | from the conclusion, trivially; not the reverse (T, real quantum bits) | no: hidden differences exist there; leaving them out is our choice |
 
 ## Notes
-1. **Tension.** If the hidden states are finitely many and every chance distribution over them can be prepared, the states of a cell form a body with finitely many corners. The theorem's cell is a ball. So such a world can meet the hypotheses only approximately or in a limit.
+1. **Tension.** If the hidden states are finitely many and every chance distribution over them can be prepared, the states of a cell form a body with finitely many corners. The theorem's cell is a ball. Such a world can meet the hypotheses only approximately.
 2. If a cell gives a certain answer, single-cell readings on both sides are independent of each other. `Unlinked` therefore adds only one thing: nothing *hidden* remains. This is the counting rule's subject too, and no known world separates the two.
 3. The plan calls rule 2 "partly convention". The convention (alike in every test means the same) is harmless. What is left is a claim about the world: **no joint reading shows what contacts and single cells miss.** So WHY is the main label.
 4. In Lean, rule 1 isn't a hypothesis but part of the definition used in rule 2 (critic K, Gate 1). If a world has contacts that can't be undone, rule 2 becomes stronger.
