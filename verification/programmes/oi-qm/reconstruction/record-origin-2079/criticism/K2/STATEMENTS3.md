@@ -1,0 +1,5 @@
+# K2, third assignment (12 minutes at most)
+4.1 (world T) D/REPORT2.md, D/PROOFS.md P7, D/tn.py claims a world for any number of cells and any m >= 2 numbers per cell that is a world of the frame (READ/CellsBasic.lean), meets principles 1, 3, 5 and, for EVERY sharp question, a, b, c, e, f; "joint readings of single cells fix the state" fails; and no law built from its contacts and turns, with any helper cells, has both c and d.
+Attack it: (i) are all conditional states (partial readings of some of the cells) inside the bodies, positive, compact, spanning? (ii) principle 3 for a sharp cell inside any larger system; (iii) contacts one-to-one on the body, also when linked, with principle 5; (iv) regrouping and exchange of cells; (v) the claim "no built law has c and d"; (vi) what a frame `Contact` (any symmetry of the pair body with linked versions) could do beyond the listed laws: could one of THOSE have d?
+4.2 Is the consequence worded correctly: "d is independent of principles 1, 3, 5 and a, b, c, e, f; every proof of d must use something that excludes hidden pair directions"?
+Verdict in K2/VERDICT3.md with corrected wording. Final message at most 200 words.
