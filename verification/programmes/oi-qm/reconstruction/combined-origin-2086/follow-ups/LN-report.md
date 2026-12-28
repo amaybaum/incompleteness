@@ -117,16 +117,18 @@ Four failed compiles; 169 s.
 `CellsExchange.lean` (`0e74eb6c401acd3e`). No `sorry`, standard axioms, not reviewed.
 
 **Proved.**
-- `unlinked_iff_exchange`: given `Labels`, `Unlinked` ⇔ `Exchange` (two cells of a group in the same boundary state can be exchanged without change, for the rest too). Both directions; no `Exact`. `unlinked_of_exchange` needs only exchange beside a rest.
+- `unlinked_iff_exchange`: given `Labels`, `Unlinked` ⇔ `Exchange` (two cells of a group in the same boundary state can be exchanged without change, for the rest too). No `Exact`.
 - `flat_bound`, for ε < ½: the bound 4ε/(1−2ε), for any two systems.
 
 **Strongest objection.** The first is condition 1 in other words, not a reason for it. The second assumes the ε-exchange; that x, y lie on a flat piece only motivates it.
 
-One failed compile; 12 s.
+12 s.
 
 # LN, ninth part: three hypotheses fewer
 `CellsFive.lean` (`e0b9857c8877e176`). No `sorry`, standard axioms, not reviewed.
 
 `Five` is `FiveRecord` without `yes_only`, `no_only` and `not_segment`. That they follow is the reviewer K2's proof (`K2/Extra.lean`). `Five.toRecord` adds them; `n_bits_of_five` has the conclusion of `bits_of_five`; `five_holds` is the control.
 
-**Left as it was:** `follow` still speaks of every law of one cell. The proof uses it only for laws made from the given contacts, but a narrower field would change `FiveRecord` itself.
+**Not narrowed:** `follow` speaks of every law of one cell. The proof uses it only for laws made from the given contacts.
+
+**Bell.** `five_not_local` (`CellsFiveNotLocal.lean`, `c888c09b07d9936e`): with `Five`, some pair has no finite list of common hidden states. No further reading is needed.

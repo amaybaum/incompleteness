@@ -22,6 +22,8 @@ No outside specialist took part. All authors, critics and readers are independen
 | What the whole must contain | C | D | D | no |
 | Records that can be undone, and facts | D | A | A | no |
 | Exchange of like cells; closed stock | A | K1 | K1 | exchange |
+| Closed stock: what it gives, hidden signs | B | – | K2 | no |
+| What can be made from known cells | K1, B (first step) | – | K2 | no |
 | One cell holds one bit | E | D | D | no |
 | A whole that works, with amplitudes put in | C | D | D | no |
 | The quiet hidden state | F2 | K1 | K1 | no |
@@ -36,9 +38,11 @@ No outside specialist took part. All authors, critics and readers are independen
 | Surroundings and threshold 1/2 | D | K2 | K2 | no |
 | Error bounds | E, B | K2 in part | A, K2 | no |
 
+**The final reader** had seen nothing before. They followed all eleven steps of the main proof without finding an error, and asked for 14 changes, mostly where the summary said more than the files. All were made (`CORRECTIONS.md`). They couldn't judge the Lean definitions, the proofs behind `WHOLE.md` and `REASONS.md`, or the literature.
+
 ## Rerun
 - **Lean:** in `verification/lean-mathlib/`, `lake build` builds all modules. The automatic check "Mathlib bridge" does this at every commit and prints the axioms.
-- **Programs:** `programs/<author>/<name>.py`, Python 3, no installation beyond NumPy where imported; each runs for under a minute.
+- **Programs:** `programs/<author>/<name>.py`, Python 3, no installation beyond NumPy where imported; each runs for under a minute. All 59 were run again from a clean copy; one had a wrong file path, now repaired.
 - **Seal:** `plan/SEAL.txt` lists checksums of the first attempts, computed before anyone saw another's work. In the published copies machine paths are shortened, so some published files differ from the sealed bytes; the content is the same.
 - **Checksums** of this folder: `SHA256SUMS`. Check with `sha256sum -c SHA256SUMS`.
 

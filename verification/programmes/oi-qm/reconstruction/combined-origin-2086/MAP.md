@@ -2,9 +2,11 @@
 
 OI's premise: a whole with a one-to-one law on its states, seen by an observer inside. Marks: **Lean**; **paper** (checked by a second author unless noted); **model** (holds in some worlds only); **extra** (needs a further premise); **open**.
 
+The common frame (like cells, chances, parts, laws, limits, laws that fit together) is written out in `PROOF.md`. "Exact question for a state": a question that this state answers with certainty.
+
 ## A. Five roads to quantum bits
 
-| | Road 1 (Round 5) | Road 2 (gradual records) | Road 3 (alike in company) |
+| | Road 1 (earlier theorem) | Road 2 (gradual records) | Road 3 (alike in company) |
 |---|---|---|---|
 | Common frame | yes | yes | yes |
 | Exact question for every sharp state | yes | yes | yes |
@@ -49,6 +51,7 @@ OI's premise: a whole with a one-to-one law on its states, seen by an observer i
 | A cell in a boundary state is linked to nothing; or: *a fully known cell has no memory* | extra | why is a cell never half known, and why can't it show that it remembers? |
 | Exact questions | extra | idealisation. With finitely many hidden states only approximate for infinitely many questions |
 | Perfect record | model: a copy onto a ready recorder | ready recorders |
+| Laws fit together in company | extra; holds for local laws | what a law does to its cells and their links mustn't depend on further cells |
 | Undoing of the visible pair | extra. OI gives undoing of the whole | nothing leaks into the rest: a wear-free finite apparatus, or a rest that ends in one fixed state |
 | Quiet start, gradual | extra | a recorder that can be set not to record; laws continuous in time. **Finite additive worlds have no gradual contacts** |
 | Decision without a trace | extra | additive laws can't decide; a law on bits that decides doesn't protect against every later use |
@@ -59,7 +62,7 @@ OI's premise: a whole with a one-to-one law on its states, seen by an observer i
 
 | Statement | Consequence |
 |---|---|
-| Hidden local parts with free choices can't meet roads 1, 2 or 4 (**Lean**) | a hidden whole must give up one of these: no influence at a distance (the manuscripts give this up, without usable signals); choices independent of the hidden state; counting every run; one answer in every run; the conditions holding exactly |
+| Hidden local parts with free choices can't meet roads 1, 2 or 4 (**Lean**, with finitely many hidden states; road 4 for cells with at most three numbers) | a hidden whole must give up one of these: no influence at a distance (the manuscripts give this up, without usable signals); choices independent of the hidden state; counting every run; one answer in every run; the conditions holding exactly |
 | Additive laws and a balanced start give Bell values ≤ 2 or ≥ 3 (**Lean**) | the XOR lattice with additive readings can't reach 2√2 |
 | Decisions without a trace need infinitely many sharp states (paper; core **Lean**) | a finite world can satisfy this only approximately |
 | Without undoing: cells with m ≥ 4 numbers survive (**Lean**) | undoing, or something close to it, can't be dropped |

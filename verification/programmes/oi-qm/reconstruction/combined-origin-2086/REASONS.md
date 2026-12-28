@@ -1,6 +1,6 @@
 # Why would a fully known cell have no memory?
 
-The first condition of the main theorem says: *a cell in a boundary state can be exchanged for a fresh one in that state, and nobody ever notices.* It is the only condition about the world and not about an apparatus. This file collects what is known about a reason for it. **No reason from OI was found.** Marks as in `RESULTS.md`.
+The first condition of the main theorem says: *a cell in a boundary state can be exchanged for a fresh one in that state, and nobody ever notices.* Of the five it is the only one about the world and not about an apparatus. This file collects what is known about a reason for it. **No reason from OI was found.** Marks as in `RESULTS.md`.
 
 ## The same thing in other words
 
@@ -36,3 +36,24 @@ This excludes three-level cells and the hidden hand. It is the nearest approach 
 - **Capacity counted with certainty isn't enough.** Counterexample: quantum bits with a hidden sign that can only be read with errors.
 - **OI doesn't give the limit.** Finitely many hidden states per cell give *some* finite capacity, log₂N bits. The premise says more: no code does better than asking the one question on every cell. A choice of units can't supply that.
 - **An obvious reason fails.** "Every preparation of n cells is spread evenly over at least the share 2⁻ⁿ of the hidden states" would give the limit in one line, and a one-to-one law keeps it. But quantum bits forbid it: questions at 45° contradict it. So the limit must concern what *insiders can reach*, not how the whole is made.
+
+## How far do closed stock and capacity carry?
+
+(paper, 2.) Call a state *made* if laws that can be undone produce it from separately prepared, fully known cells.
+
+- **A known cell beside a made rest is linked to nothing.** This follows from closed stock: undo the making of the rest; now all cells are known; so the group is a product; make the rest again.
+- **What closes the gap.** Closed stock together with two further statements gives condition 1, and with conditions 2 to 5 n quantum bits:
+  - *every state is a mixture of made states* (what can be prepared with helpers that are later read or ignored can also be prepared, as a mixture, without them);
+  - *a known cell doesn't hide what is missing about the others*: if a made group has a known cell, the rest is made.
+
+  Capacity can stand in for closed stock, if laws that can be undone take the state of certain "yes" to every boundary state. Then the conclusion holds up to what procedures show. None of this is local tomography in disguise: real quantum bits obey all three.
+- **A known cell adds no room.** States of n cells with one cell known hold at most n−1 bits. This doesn't close the gap: a larger body of states can have the same capacity.
+- **Counterexamples in the form of matrices fail.** Take worlds of bits whose contacts carry hidden signs. If the signs commute or anticommute in a fixed pattern, six cells are enough to bring them out and break closed stock. If the signs are arbitrary matrices, nine cells suffice: closed stock forces them to be plain numbers, so nothing stays hidden.
+
+- **Two authors reached the same gap independently.** The second also proved a version about what observers can *make* (paper, 2):
+
+> *Suppose known cells share no memory; if nothing is missing about a whole, nor about one of its cells, nothing is missing about the rest; and every boundary state of a cell can be reached from certain "yes" or certain "no" by laws that can be undone. Then, with conditions 2 to 5, from known cells, by such steps, one can make exactly the pure states of quantum bits, and by mixing them all their states.*
+
+  "Nothing is missing" means here: the state could have been made from known cells by laws that can be undone. Whether other states of groups exist that nobody can make stays open.
+
+So where there was one statement, there are now three with a plain meaning. The first, *known cells share no memory*, has the partial reason given above. The main gap is this one: *if nothing is missing about a whole, nor about one of its cells, nothing is missing about the rest.* Whether the first alone suffices with conditions 2 to 5 is open; for the worlds of matrices above it gives the second step of the main proof.

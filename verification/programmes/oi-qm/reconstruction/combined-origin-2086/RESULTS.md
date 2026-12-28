@@ -1,12 +1,12 @@
 # What was found
 
-Marks: **Lean** = proved in Lean, in the stated frame; **paper, 2** = proved on paper and checked by a second author; **paper, 1** = no second reader yet; **computed** = checked by programs. "The conditions" are those of the Round 5 theorem (`MAP.md`). None is adopted as a premise of the programme.
+Marks: **Lean** = proved in Lean, in the stated frame; **paper, 2** = proved on paper and checked by a second author; **paper, 1** = no second reader yet; **computed** = checked by programs. In sections 4 to 10 "the conditions" are those of the earlier theorem `two_facts_rules` (road 1 in `MAP.md`), unless said otherwise. None is adopted as a premise of the programme.
 
-Words. A *cell* is the smallest thing that is recorded. A *record* is a contact after which a second cell, the *recorder*, answers a question about the first with certainty, while the chances of that question stay the same. A state is *sharp* if it lies on the boundary of the body of states. A *quiet start* of a recorder is a sharp start from which it ends the same whatever the cell says, so nothing is recorded. "Can be undone" means: there is a law that takes every state back, also when the cells are linked to others.
+Words. A *cell* is the smallest thing that is recorded. A *record* is a contact after which a second cell, the *recorder*, answers a question about the first with certainty, while the chances of that question stay the same. A state is *sharp*, or *fully known*, if it lies on the boundary of the body of states. It is *complete* (extreme) if it isn't a mixture of others. For quantum bits the two agree; for three-level systems they don't. A *quiet start* of a recorder is a sharp start from which it ends the same whatever the cell says, so nothing is recorded. "Can be undone" means: there is a law that takes every state back, also when the cells are linked to others.
 
 ## 1. One question, one record
 
-**Theorem.** Cells are alike and can be listed in any order; chances behave as in the frame (`MAP.md`). The frame contains one real premise: *the actions of a law beside different groups fit together*. Reading or ignoring further cells, before or after, makes no difference to what a law does to its own cells and to the rest. Suppose:
+**Theorem.** Cells are alike and can be listed in any order; chances behave as in the frame (written out in `PROOF.md`). The frame contains one real premise: *the actions of a law beside different groups fit together*. Reading or ignoring further cells, before or after, makes no difference to what a law does to its own cells and to the rest. Suppose:
 
 1. **Unlinked.** A cell in a state on the boundary of its body of states is linked to nothing, not even by a number that no single reading shows.
 2. **One question** is certainly "yes" in some state a and certainly "no" in some state a′.
@@ -16,10 +16,10 @@ Words. A *cell* is the smallest thing that is recorded. A *record* is a contact 
 
 **Then n cells have exactly the states of n quantum bits, for every n, with the trace rule for cell-by-cell readings.** (paper, 2 for every part; a complete proof in one piece is in `PROOF.md`.)
 
-**Lean.** For cells with **at most three numbers** the whole theorem is proved: `n_bits_of_five` in `CellsFive`, with the control `five_holds` that quantum bits satisfy all hypotheses. There the quiet start is quiet along the whole path; on paper it is enough that it is quiet at the end. Further statements, for any number of numbers:
-- **`bits_of_record`**: the theorem with one more hypothesis, *connection*: laws of one cell that can be undone take a to every extreme state.
+**Lean.** For cells with **at most three numbers** the whole theorem is proved: `n_bits_of_five` in `CellsFive`, with the control `five_holds` that quantum bits satisfy all hypotheses. There the quiet start is quiet along the whole path; on paper it is enough that it is quiet at the end. Further statements:
+- **`bits_of_record`**, for any number of numbers: the theorem with one more hypothesis, *connection*: laws of one cell that can be undone take a to every extreme state.
 - **`notes_of_records`**: local tomography is a conclusion, from exact questions, unlinked sharp cells, records with quiet starts and three numbers.
-- `bits_of_two_facts'`: the theorem of Round 5 without its two general rules.
+- `bits_of_two_facts'`: the earlier theorem without its two general rules.
 
 **What may be said about the Lean proof** (wording by the reviewer of the statement):
 
@@ -27,7 +27,7 @@ Words. A *cell* is the smallest thing that is recorded. A *record* is a contact 
 
 Which joint readings and which laws of n cells exist isn't part of the theorem.
 
-**What became a conclusion** compared with Round 5: exact questions for all other states; records for all of them; one strong link; three balanced questions; the two general rules; that single-cell readings fix the state of a group (local tomography). The strong link and the balanced questions were taken from experiment before.
+**What became a conclusion** compared with the earlier theorem: exact questions for all other states; records for all of them; one strong link; three balanced questions; the two general rules; that single-cell readings fix the state of a group (local tomography). The strong link and the balanced questions were taken from experiment before.
 
 ### Why, in words
 
@@ -80,21 +80,21 @@ Take cells of two bits (q, p). Two questions of one cell are *complementary* whe
 
 **So the same physics yields both kinds of observer.** One uniform law, one experiment (computed exactly):
 - A recorder whose partner bit starts fair: learns one answer, and the other becomes a coin. All 14 readings of the machine agree with a quantum calculation.
-- A recorder that starts fully known: learns both complementary answers.
+- A recorder that starts with both bits known: learns both complementary answers.
 
-The difference is the start, not the size of the apparatus. The number of fully known cells can't grow under the law, so from a balanced start the forbidden observer never forms.
+The difference is the start, not the size of the apparatus. The number of cells with both bits known can't grow under the law, so from a balanced start the forbidden observer never forms.
 
 **Limits.** This is an exact statement about certain knowledge in worlds of bits. It protects a restriction that the start already contains. Why the start is balanced isn't explained; a one-to-one law keeps balance but can't create it.
 
 ## 3. Hidden local parts with free choices can't do it
 
-**Statement.** Suppose each run has a hidden state, chance is ignorance of it, each answer depends only on that state, the cell's own question and local chance, and the choice of question doesn't depend on that state. Then no world meets the conditions of result 1, nor the six conditions of Round 5. **Lean** (`gradual_not_local`, `facts_not_local`).
+**Statement.** Suppose each run has a hidden state, chance is ignorance of it, each answer depends only on that state, the cell's own question and local chance, and the choice of question doesn't depend on that state. Then no world meets the conditions of result 1, nor those of the earlier theorem. **Lean**, with finitely many hidden states: `five_not_local` for the five conditions (cells with at most three numbers), `gradual_not_local` and `facts_not_local` for the older lists.
 
 **Stronger form (paper, 2).** Three things can't stand together: exact questions for every boundary state; a perfect record; one visible link between complementary questions, however weak. Undoing isn't needed for this. Limits of ever larger wholes don't help.
 
 **With additive laws the gap is wide (Lean, `additive_gap`).** From a balanced start, additive laws and additive readings give correlations 0 or ±1 only, so a Bell value is at most 2 or at least 3. The quantum value 2√2 never occurs, whatever the wiring.
 
-**Consequence for the programme.** The manuscripts already give up one of these assumptions: the answers may depend on the distant choice, without a usable signal (Main §3.3, hypothesis H-Bell). Result 3 shows that this isn't only needed for Bell experiments. It is needed for the reconstruction conditions themselves.
+**Consequence for the programme.** The manuscripts already give up one of these assumptions: the answers may depend on the distant choice, without a usable signal (Main §3.3, hypothesis H-Bell there: a hidden influence at a distance without a usable signal). Result 3 shows that this isn't only needed for Bell experiments. It is needed for the reconstruction conditions themselves.
 
 **How much influence (paper, 2).** For a Bell value S the share of hidden states with a dependence on the distant choice is at least (S−2)/2, about 41 % for the quantum value; this bound is best possible.
 

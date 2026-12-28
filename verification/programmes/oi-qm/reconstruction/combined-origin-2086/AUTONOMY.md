@@ -35,7 +35,7 @@ A third machine joins the two. Its rule is uniform, local and one-to-one; its pu
 | Quantum calculation | the final readings agree, signs included, for all four inputs |
 | Controls | leaving out any pulse, a door always open or never, no act-back: wrong results |
 
-**The balance need not be put into the supplies.** If each supply first touches one fair, fresh cell of the surroundings that is never caught again, its state is balanced afterwards, even if it was fully known before. Three limits:
+**The balance need not be put into the supplies.** If each supply first touches one fair, fresh cell of the surroundings that is never caught again, its state is balanced afterwards, even if both its bits were known before. Three limits:
 - The rule brings balance in; it can't create it. With the used surroundings included, nothing has changed.
 - m cells of the surroundings can balance at most 2m supplies.
 - The surroundings needn't be perfectly fair: after k contacts with independent cells of bias δ, the bias left is δ^k.

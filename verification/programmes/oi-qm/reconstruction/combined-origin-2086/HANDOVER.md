@@ -19,7 +19,7 @@
 - **Lean** covers finite and algebraic steps. Probability and physical arguments are on paper.
 
 ## How it fits the reconstruction
-- The results concern signals and access to them, not the state space of a cell. They don't supply any of the six conditions of the reconstruction. On an unbounded range, persistent resolution even contradicts finitely many numbers per cell.
+- The results concern signals and access to them, not the state space of a cell. They don't supply any of the conditions of the reconstruction. On an unbounded range, persistent resolution even contradicts finitely many numbers per cell.
 - It supplies the picture of concealment and return under one law, and the bounds used to test links.
 
 ## Open obligations

@@ -1,6 +1,6 @@
 # Handedness world: each cell has a hidden hand s=+-1; only products s_i s_j matter. Exact, integers.
-import runpy,io,contextlib
-with contextlib.redirect_stdout(io.StringIO()): T=runpy.run_path('Q6/E/tables.py')
+import os,runpy,io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): T=runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tables.py'))
 contact,word=T['contact'],T['word']; nm='1xyz'
 # linked pair from separate sharp cells: question z, cell sharp in x, recorder start z, blank axis x
 def run(hand,start,a):

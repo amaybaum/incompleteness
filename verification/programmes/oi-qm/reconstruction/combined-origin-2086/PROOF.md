@@ -38,7 +38,7 @@ If m=1, continuity gives V=1, but Vr≠r. So m≥2.
 ## 3. One quiet axis — (1), (3), F1, F2
 **Claim.** If C in 𝒞 records e perfectly from a sharp r, the states fixed by X=X_C form at most a line.
 
-*Records.* Every start X^k r is perfect, with reading f∘X^{−k}. By (B) answer and record agree for all x. So given the record, the cell is in a or a′ (A). Hence the cell alone ends in **Dx=e(x)a+(1−e(x))a′**, and Dn=0 on N. The mean r̄ of all these starts (a limit) is fixed by X. It is inner, because the points X^k½(r+Xr) stay away from the boundary.
+*Records.* Every start X^k r is perfect, with reading f∘X^{−k}. By (B) answer and record agree for all x. So given the record, the cell is in a or a′ (A). Hence the cell alone ends in **Dx=e(x)a+(1−e(x))a′**, and Dn=0 on N. The mean r̄ of all these starts (a limit) is fixed by X. It is inner: ½(r+Xr) is inner by step 1; the powers of X lie in a compact group that keeps K, so the points X^k½(r+Xr) stay away from the boundary; and r̄ is also their mean.
 
 *Quiet sharp s:* C(x⊗s)=B_s x⊗s by (B), with B_s in G.
 

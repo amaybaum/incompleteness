@@ -35,4 +35,6 @@ Every headline claim was read by someone who didn't write it. These claims were 
 | Finite lists of *sharp states* follow from finitely many hidden states | not in general | the bound is stated for hidden states directly |
 | A percentage in one table of noise for three questions | wrong formula in one column | (1+2V)/3 |
 
+**Changes asked for by the final reader** (all made): "fully known" is now explained and means every boundary state; the quiet start is named as different from the two answer states; the rule for success in `NEXT.md` can now fail; the gap for condition 1 is stated with its further assumptions; Lean marks name the list of conditions and the bound of three numbers they need; the claim on quantum behaviour and the start is limited to worlds of bits; the bound on memory carries its conditions; the list of what was put into the consistent whole is complete; the frame is cited where it is written out. One gap found by the reader was closed instead of worded: that separate hidden parts can't meet the *five* conditions is now proved in Lean (`five_not_local`). A second look at the changed texts asked for seven small repairs, also made.
+
 Lean docstrings of `CellsCompany`, `CellsNotLocal`, `CellsUndoNeeded` and `Balance` were narrowed after the same check. No Lean statement had to be changed.
