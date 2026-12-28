@@ -169,7 +169,7 @@ In particular an \(o(h^2)\) defect relative to fluctuations requires sizes large
 
 ## 4. A finite certificate and a continuum construction for rounding
 
-Here the carrier is changed from the selected modular-linear rule to the **separate** three-dimensional rounded map of SM §4.2. Let \(q\) be even, \(c_*=q/2\). Write the observed deviation as the integer \(Y_t=c_t-c_*\) on the released representatives. While \(|Y_t|<q/2\) the corresponding unwrapped integer recurrence is
+Here the carrier is changed from the selected modular-linear rule to the **separate** three-dimensional rounded map of SM §4.2. Let \(q\) be even, \(c_*=q/2\). Write the observed deviation as the integer \(Y_t=c_t-c_*\) on the released representatives. Test the following unwrapped integer recurrence **before** taking any modular reduction. When its unrestricted iterates all remain strictly within \((-q/2,q/2)\), they agree with the observed deviations.
 \[
  Y_{t+1}=(A/3)Y_t-Y_{t-1}+\rho_t,\qquad |\rho_t|\le1/3.
 \]
