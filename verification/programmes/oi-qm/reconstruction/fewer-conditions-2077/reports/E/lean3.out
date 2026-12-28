@@ -1,0 +1,12 @@
+E3.lean:191:118: warning: This simp argument is unused:
+  Rat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chi, F2 a b h, Rat.one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'projectc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fg3' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.292s rc=0]

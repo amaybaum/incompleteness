@@ -1,0 +1,2 @@
+'no_hidden' depends on axioms: [propext, Quot.sound]
+[cpu 0.395s rc=0]

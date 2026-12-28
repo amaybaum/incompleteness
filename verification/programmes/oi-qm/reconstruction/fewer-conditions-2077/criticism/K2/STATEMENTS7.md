@@ -1,0 +1,7 @@
+# K2, sheet 7 (own work first in OWN7.md; then QG/B/REPORT3.md, PROOFS3.md, QG/R9/PROOF.md; then VERDICT7.md). At most 9 minutes; 3 s each. Try hard to break it.
+**2.23 (a selector)** Setting of 1.27 (sheet 6): (Q), (Rec) reversible, (CU), (N), a pair stays a pair, connected, n>=3. Add
+ (HALF) the half turn S_a of one cell is a one-cell procedure done twice: S_a = h∘h for some one-cell procedure h (any finite sequence of contacts with fresh partners, or limit).
+ => exactly n complex quantum bits; the real case is excluded. For balls HALF holds exactly when d is odd. No "three questions" needed. Does the real cell satisfy HALF in no way, also if h need not be reversible? If h may use a partner that is kept from the first to the second step?
+**2.24 (without CU)** (Q) + (Rec) for linked cells, reversible + (C1p) "both cells sharp => the pair is the product" + (N1) "a sequence of half turns that does nothing to a free cell does nothing to a linked one" => for d odd joint local readings fix the pair. So with (HALF) and "a pair stays a pair": n complex quantum bits, without (CU) and without the general (N).
+**2.25 (plainer records)** as in QG/K1/STATEMENTS8.md, statement 1.28 only (read that sheet, not K1's answers).
+**Judge**: is (HALF) more natural than, or equal to, "three questions" or "continuity of one-cell motion"? Known as an axiom (memory)? Which list would you recommend for the main summary? Exact wording, at most 10 lines.

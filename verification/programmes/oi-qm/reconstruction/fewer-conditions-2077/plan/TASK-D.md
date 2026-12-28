@@ -1,0 +1,8 @@
+# D. Three and more systems
+T18 describes pairs. Does it scale? Work with d=3 first (complex), then d=2.
+1. Three 3-balls; every pair, by itself, is the complex two-qubit pair with its interactions (each pair up to the orientation of one ball). Orientation signs s12,s23,s13: can they be "frustrated" (product -1)? Which body do the pair laws then generate; do negative probabilities appear? Exact example or proof.
+2. Local tomography for three: numbers of the triple that no triple of local readings shows. State C* for triples; does T18's argument (symmetry types + positivity on products) give "no further number" for n cells of d=3? Then is the n-cell theory exactly n quantum bits (proof, or name the literature theorem from memory with premises)?
+3. Hidden information accessible only through a contact of three. Independent composition: are products of pair states with a third cell allowed, and which positivity does this demand? Worlds that satisfy every pair condition and violate global quantum consistency: search (e.g. all three-cell bodies between the smallest and largest one compatible with quantum pairs). Which single further condition removes them?
+4. Two simultaneous Bell violations: round 1's world gives S_AB=S_AE=2.165 for a ball alone. Do T18's pair conditions on ALL pairs, with or without a joint state body of the triple, forbid it (S_AB^2+S_AE^2<=8 for a qubit)? Find what exactly is needed.
+5. d=2: three real bits (64 sign choices, 63 excluded, premises in ASSESSMENT row 16): which premises can be dropped now?
+Lean: the final inequality of T21 (S^2+4D^2<=8 from the disc bounds) or the orientation argument.

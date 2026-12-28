@@ -1,0 +1,6 @@
+# D, third stage (up to 13 minutes; 10 s Lean, 20 s other; REPORT3.md at most 50 lines; earlier files unchanged)
+Read QG/K2/VERDICT2.md, QG/K2/VERDICT3.md, QG/R5/PROOF.md, QG/R0/Four.lean.
+P4 = "at every time, whatever is read elsewhere, a pair is in an ordinary pair state, and a pair law acts on it in the ordinary way and does nothing elsewhere". NC0 for pairs leaves the real pair (d=2) or the complex pair (d=3), without local tomography and without connectedness.
+**Question.** Real pairs: do P4 + "all laws are one-cell and pair laws" + "all states come from products by laws and mixing" (contacts on a connected graph) give exactly n real bits for every n>=3, WITHOUT your premise CU? Then P1+NC0+P3+P4 leave exactly two theories, n real or n complex quantum bits, and local tomography does nothing but choose. Decide: proof, or a world. Start with n=3: does P4 imply CU for states reached by pair laws? Treat the sign choices. Then n>3.
+If it fails, find the smallest extra premise.
+Second, if time remains: which single physical statement, weaker than local tomography for pairs, then chooses complex over real for n cells (e.g. "one cell has three mutually exclusive sharp questions", "a turn of a cell beside a linked pair", "a random turn cuts every link")? One line each: is it testable from inside?

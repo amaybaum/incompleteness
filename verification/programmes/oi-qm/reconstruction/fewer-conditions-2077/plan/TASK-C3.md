@@ -1,0 +1,6 @@
+# C, third stage (up to 12 minutes; 5 s Lean, 20 s other; REPORT3.md at most 50 lines; earlier files unchanged)
+Read QG/R6/PROOF.md (world T_m: round cells with d=3,5,7,.. numbers, all sharp outcomes, pairs fixed by joint local readings, a reversible gate, but only turns U(m) about one axis: everything holds and the number three isn't selected; one quarter turn off the axis already gives negative probabilities).
+**Question.** How much turning freedom is really needed? Setting: balls, all sharp readings, pairs fixed by joint local readings, one reversible gate g not made of one-cell symmetries/exchange, one-cell laws a closed group H (perhaps small or finite).
+1. Which weakest condition on H (or on g) gives d=3? Candidates: H irreducible; H moves some one direction ("the axis the contact reads") to a perpendicular one; H contains a continuous turn and is irreducible; two contacts that read different axes. Proof or counterexample for each; first test T_m plus one extra turn.
+2. Is the continuity of turns needed at all? Finite H (e.g. the 24 turns of the cube with CZ in d=3: the stabiliser world): is there a finite-H world with d>3 or one with d=3 that isn't a set of quantum bits but meets the rest?
+3. What do these conditions leave when d=2?

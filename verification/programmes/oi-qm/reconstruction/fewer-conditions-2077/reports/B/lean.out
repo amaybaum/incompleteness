@@ -1,0 +1,6 @@
+'laws' depends on axioms: [propext]
+'hidden' depends on axioms: [propext]
+'moved' depends on axioms: [propext]
+'back' depends on axioms: [propext]
+'label' depends on axioms: [propext, Quot.sound]
+[cpu 2.043s rc=0]

@@ -1,0 +1,6 @@
+quaternionic pair: (1+S_a)(1+S_b)=0 on all 12: True
+ S_a=-1 on all (CU)? False  S_xS_yS_z=-1 on all: True
+discs: (1+S_a)(1+S_b)=0: True  CU: False
+d=5: survives both natural records: True
+real record contact: det -1  beside a third real bit 1
+[cpu 0.121s rc=0]

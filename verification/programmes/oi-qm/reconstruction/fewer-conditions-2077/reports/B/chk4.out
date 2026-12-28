@@ -1,0 +1,5 @@
+P(chi_+ | label) {1: np.float64(1.0), -1: np.float64(0.0)}  so label after the result is certain, P(result)= 0.5
+second contact, chi_+ : label certain 1.0  genuine fresh product 0.5
+Choi of transpose, <x|C|x>/<x|x> = -1.0
+i commutes with j: False
+[cpu 0.074s rc=0]

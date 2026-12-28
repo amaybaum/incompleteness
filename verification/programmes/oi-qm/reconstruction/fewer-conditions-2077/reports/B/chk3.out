@@ -1,0 +1,4 @@
+d=3: N symmetric True unmoved by all turns of cell 2 True moved by cell 1 True unseen True
+d=2: N symmetric True unmoved by turn of cell 1 True moved by cell 2 True unseen True
+real: y x y symmetric True fixed by both turns True unseen True
+[cpu 0.073s rc=0]

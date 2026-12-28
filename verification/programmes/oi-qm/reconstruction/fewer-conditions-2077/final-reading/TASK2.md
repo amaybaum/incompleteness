@@ -1,0 +1,2 @@
+# Second pass (at most 5 minutes; READING2.md, at most 15 lines)
+Your points are applied. Check in OUT/THEOREM.md steps 6 to 8 and the section "Principle 4 can be dropped", and in OUT/ASSESSMENT.md sections 1, 3, 8, 9 and rows 45, 47 to 49: is each change right and nothing broken? Any remaining sentence that claims more than its evidence (evidence for 47, 48: D/VERDICT-E.md; for 49: K2/VERDICT9.md, K1/VERDICT10.md if there)? "Must" points only, exact replacements.
