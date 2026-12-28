@@ -1,0 +1,8 @@
+# E, second task: literature (10 minutes at most; web allowed). Start 05:13 UTC
+Search phrases must be general physics terms. Never mention this project, its owner, or unpublished statements in a request. Open the originals where you can (arXiv abstract or HTML), and give paper, number of the theorem and what it assumes.
+1. Symmetry of control and target / phase kickback in general theories: Lee and Selby (1510.04699 and neighbours, "Generalised phase kick-back"), Barnum, Lee, Scandolo, Selby. Is "a contact of two like cells looks the same from both sides" known as a principle? Is it known that every two-qubit gate is, up to one-qubit gates, symmetric under exchange (canonical decomposition, Kraus and Cirac 2001; Zhang and others 2003)?
+2. Blank or "ready" states of the apparatus, off switch: in general theories (Chiribella, D'Ariano, Perinotti; "atomicity", "purification"; "coherent measurement / pre-measurement").
+3. Undoing a measurement; "no information without disturbance" in general theories, with the exception for direct sums; reversible records ("Wigner's friend" as an undoing test).
+4. Limit projection of repeated maps, what survives, applied to physical reversibility.
+5. Your own result 1 (round shape from recordable questions with only "yes" questions given): anything close? (Alfsen and Shultz; Niestegge; Wilce; Barnum and Hilgert; "pure sharp measurement with minimal disturbance", Chiribella and Yuan; Kleinmann "sequences of projective measurements in generalized probabilistic models".)
+Write LIT.md: a table (our statement | nearest published | what is left), honest about "not found" and the number of searches. Final message at most 200 words.

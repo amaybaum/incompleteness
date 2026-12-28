@@ -1,0 +1,6 @@
+# D, second task (end before 06:29 UTC): attack "no recorder works from every start"
+A's result (read A/PROOFS.md, Theorems 1 and 2, now allowed): 1, 3, 5; b, c, e, f for every sharp question; NUR (for every contact there is a sharp start of the recorder from which the record isn't perfect); principle 4 => LT, so quantum bits.
+1. For each hypothesis (1, 3, 5, "for every question", c, e, f, NUR, 4): a world that violates ONLY it and isn't quantum bits; or a reason why there is none. Known candidates: classical bits, real bits, T, T2, Y, H, R, F, quantum bits with idle hidden numbers. Exact and short.
+2. Is NUR a fact of nature that can be tested? It speaks of ALL contacts. What is the simplest finite statement with numbers (for example: averaged over all starts a recorder is right in at most ... of the cases)? Exact bound for quantum bits, value in both rivals. An inequality that real bits and T violate and quantum bits meet would be the best result.
+3. Is there an independent reason for NUR: does it follow from something plain about records (a recorder has to be made ready; readiness is used up; an unknown start hides the result)? One honest attempt, tested on real bits and T, which must violate the reason.
+Write PROOFS2.md, REPORT2.md (at most 1 page). Hand back at most 150 words. Share: 5 s Lean, 25 s other.

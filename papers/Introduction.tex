@@ -618,14 +618,14 @@ failed attempts included in the comparison.
 Take as given that states are described by matrices of complex numbers,
 operations by linear maps on them, and two systems together by the
 tensor product of their descriptions. That setting is assumed, not
-derived from OI, and a derivation of it is open {[}GR §3.3{]}. Suppose
-also a few basic rules: the experimenter can leave the system alone,
-lump outcomes together, combine operations, prepare a helper, read the
-helper without disturbing the system, each reading leaving the helper in
-the state it reports, and discard it. Within that setting, the
-operations available on a finite system, with any finite helper
-attached, are exactly those of quantum theory if and only if five
-conditions hold {[}GR §3.3, Theorem (operational-completion
+derived from OI. Part of it follows from other assumptions, described
+later in this section. Suppose also a few basic rules: the experimenter
+can leave the system alone, lump outcomes together, combine operations,
+prepare a helper, read the helper without disturbing the system, each
+reading leaving the helper in the state it reports, and discard it.
+Within that setting, the operations available on a finite system, with
+any finite helper attached, are exactly those of quantum theory if and
+only if five conditions hold {[}GR §3.3, Theorem (operational-completion
 characterization){]}:
 
 \begin{enumerate}
@@ -677,6 +677,44 @@ complete its repertoire, in particular a continuously driven transition
 between two states, together in some formulations with a selectable
 relative phase {[}GR §3.3{]}, and why its operations should be complex
 matrices in the first place, are open.
+
+For states, though not for operations, a theorem checked by computer
+shows how complex matrices follow from further assumptions {[}Main
+§3.2{]}. It concerns groups of identical smallest systems, called
+\emph{cells}. Its assumptions do not mention complex numbers. They are:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  every fully known state of a cell has an exact yes/no question with
+  one opposite state, and a cell is not a classical bit;
+\item
+  a fully known cell is linked to nothing;
+\item
+  each such question can be recorded perfectly by a second cell, through
+  an interaction that can be undone without loss and acts on these two
+  cells alone, also when they are linked to others;
+\item
+  one such interaction produces links that no mixture of separately
+  prepared cells imitates;
+\item
+  a cell has three questions such that a certain answer to one leaves
+  the other two near even chances;
+\item
+  states that single-cell readings never tell apart, whatever is done
+  first with undoable interactions of two cells, changes of single cells
+  and fresh cells, count as the same.
+\end{enumerate}
+
+Then a cell has exactly the states of a qubit, a group of cells has
+exactly the states of a group of qubits, readings made cell by cell have
+the quantum probabilities, and these readings are enough to fix the
+state of the group. The assumptions are strong, and OI does not supply
+them. In particular, a hidden world that can be run backwards as a whole
+does not make a record inside it reversible for the observer. The
+theorem does not say which operations an observer can perform; the five
+conditions above still concern that.
 
 Probability representation and physical readout pose a separate test. In
 six examined nonclassical examples, complex amplitudes describe the
@@ -1259,4 +1297,4 @@ arXiv:gr-qc/0604062v4.
 \endgroup
 
 \end{document}
-% source-sha256: b99a6a7793845dfe751034564bf0101b835e509b3a185cd6d53805b0ee7a8344
+% source-sha256: dab2004b018fcf6193db0d465771e75c3126677869bea7292887438a31b82112

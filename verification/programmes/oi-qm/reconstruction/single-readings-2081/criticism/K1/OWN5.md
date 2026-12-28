@@ -1,0 +1,6 @@
+# K1 own work, before opening D (not edited later)
+5.1 For m>=3 plausible: turns act trivially on H; for odd m my OWN4 A plus the published classification of the visible part give 3. For m even >=4 there is no s (all words that are trivial on the cell have an even number of half turns, +1 on H), so coupling of visible and hidden numbers must be excluded in another way. To press. m=2: real bits.
+5.2 F2 gives m>=3 (three perpendicular directions). F1 false in T: (a,b,c) looks like the mixture of c=+-z, i.e. of products. F1 true in real bits, also with the universal recorder (XX and ZZ both 1). So F1 has to kill V=-1 for m>=3 together with NC. For V=-1, B's steps give: x-D(x) with recorder y leaves v (x) A_v y, A_v U^-1 skew; F1 asks A_v not 0. To press: does that give d?
+5.3 Depends on the rule. Rule R1 (after the contact ask the question of the start y: "yes" for a, "no" for a'): quantum: 1 for a, at most 2/3 for a' (universal NOT on six states), mean 5/6. T: 1. Rule R2 (start announced, then best question): a half turn about (1,1,1) gives (1+sqrt(2/3))/2 = 0.908 > 5/6. So 5/6 holds only for R1.
+Real bits against all quantum bits: real states and laws are a part of the complex ones, so no upper bound for quantum bits is broken by them: TRUE.
+5.4 Expect: Undo+Count replace NC only once m is odd and d holds (4.1). d must then come from F1 without NC.

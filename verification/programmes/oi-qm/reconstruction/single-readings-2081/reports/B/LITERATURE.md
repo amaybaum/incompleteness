@@ -1,0 +1,39 @@
+# Literature check (web, standard searches, 28 December 2026; 17 searches, not a systematic review)
+"Read" = the relevant passage read in the arXiv text; not the whole paper. "Not found" doesn't mean "doesn't exist".
+
+## 1. LT weakened to pure states: PUBLISHED, by name
+- **Chiribella, D'Ariano, Perinotti, "Probabilistic theories with purification", Phys. Rev. A 81, 062348 (2010)**, https://arxiv.org/abs/0908.1583. Read. Definition 33 "local discriminability on pure states": two different states of AB, **one of them pure**, are told apart by a pair of single effects. Lemma 17: real quantum theory has it. Lemma 18: then products of pure states are pure. They use it to extend results to real quantum theory. *Same:* the condition and its truth in real quantum theory. *Different:* it isn't used to single out complex quantum theory, and couldn't be: real quantum theory satisfies it.
+- Chiribella, "Process tomography in general physical theories" (2021), https://arxiv.org/abs/2109.12067. Read: calls it "Local Tomography on Pure States ... a weakening".
+- Barnum, Graydon, Wilce, "Locally Tomographic Shadows" (2023), https://arxiv.org/abs/2308.16494. Read: repeats Lemma 17 (a pure state is the only state with its local statistics).
+- Carmeli, Heinosaari, Schultz, Toigo, "Expanding the principle of local distinguishability" (2015), https://arxiv.org/abs/1411.0828. Read (introduction): complex quantum theory, fewer local measurements for pure states. Another question.
+- Other weakening: Hardy, Wootters, "Limited holism and real-vector-space quantum theory" (2012), https://arxiv.org/abs/1005.4870. Read (parts): readings of pairs suffice; real quantum theory satisfies this.
+- *Not found:* pure-state LT plus another condition as a reconstruction of complex quantum theory.
+
+## 2. No universal NOT
+- **Source of 2/3:** Buzek, Hillery, Werner, "Optimal manipulations with qubits: Universal-NOT gate", Phys. Rev. A 60, R2626 (1999), https://arxiv.org/abs/quant-ph/9901053. Abstract and introduction read: fidelity (N+1)/(N+2), so 2/3 for one copy. The perfect NOT is inversion of the sphere, determinant -1, not completely positive. Journal data from a citing paper. Related: Gisin, Popescu, "Spin flips ..." (1999), https://arxiv.org/abs/quant-ph/9901072, only abstract seen.
+- **Great circle:** Chattopadhyay and others, "No-flipping as a consequence of no-signalling and non-increase of entanglement under LOCC" (2005/06), https://arxiv.org/abs/quant-ph/0506154. Read (parts): the largest set one device can flip is a great circle; three states outside one circle can't be flipped without signalling. So "a real quantum bit can be flipped, a complex one can't" is in substance known. Quantum theory is assumed.
+- **Nearest to "NOT and local tomography":** Das Bhowmik, Parashar, Kar, Banik, "From no causal loop to absoluteness of cause: discarding the quantum NOT logic" (2021), https://arxiv.org/abs/2109.09953. Read (parts): a principle about the order of distant events; weak violation makes a theory not locally tomographic, excluding intermediate violation rules out the NOT; offered as "justification" of tomographic locality. *Different:* NOT is a conclusion there, not the premise.
+- Vedral (2023), https://arxiv.org/abs/2308.05473. Read (parts): in the real representation of quantum theory the NOT becomes an allowed matrix and must be forbidden by a rule.
+- *Not found:* "no universal NOT" as an axiom or as the reason for LT, three numbers or complex numbers. Item 3 is close: it uses the same fact inside a proof.
+
+## 3. Odd number of parameters: PUBLISHED, but with LT assumed
+- **Dakic, Brukner, "Quantum theory and beyond: is entanglement special?" (2009)**, https://arxiv.org/abs/0911.0695. Section "Ruling out the d even case" read: if inversion of one cell were allowed, no linked states could exist; linked states must exist; "d cannot be even since E would have unit determinant and would belong to SO(d)". *Same:* the parity and determinant argument, which excludes d = 2 at once. *Different:* LT is an axiom and enters the step (a pair = two vectors and a correlation matrix, positivity).
+- **Masanes, Müller, "A derivation of quantum theory from physical requirements" (2011)**, https://arxiv.org/abs/1004.1483. Read (part): d = 2^r - 1, so odd, by counting; uses LT. Then d = 3 by continuous reversible contacts.
+- **Consequence:** in real quantum theory inversion is allowed and linked states exist. The step fails there exactly through the hidden pair number. An argument "odd, therefore no hidden numbers", without LT, isn't in the passages read and wasn't found elsewhere.
+
+## 4. Real quantum theory and networks
+- **Theory:** Renou and others, "Quantum theory based on real numbers can be experimentally falsified", Nature 600, 625 (2021), https://arxiv.org/abs/2101.10873. Read (parts): bound about 7.66 against 6 sqrt 2 = 8.49. Assumptions: Hilbert-space rules with real numbers of any dimension; tensor product for composites; **independent preparations are product states**; separated measurements; free choices. Shared randomness doesn't rescue the real theory. Ordinary Bell tests with one source can't exclude it.
+- **Experiments (abstracts):** Chen and others, superconducting qubits, 43 standard deviations, https://arxiv.org/abs/2103.08123; Li and others, two photon sources, over 4.5, https://arxiv.org/abs/2111.15128; Wu and others, two independent sources with space-like separation, 5.30, https://arxiv.org/abs/2201.04177 (all 2022).
+- **DISPUTED since 2026:** Hoffreumon, Woods, "Quantum theory based on real numbers cannot be experimentally falsified", https://arxiv.org/abs/2603.19208, and "Clarifications ..." (October 2026), https://arxiv.org/abs/2610.03644. Abstracts and introduction read; preprints. If independence means only "no visible correlations between sources", real quantum theory reproduces every finite network; "product state" can't be tested in it. So write: **"excluded if independent sources are described by product states"**, not "excluded by experiment". The gap is again LT: states that look like products but aren't.
+
+## 5. Bell-local worlds without LT: PUBLISHED
+- **Centeno and others, "Symmetry-induced failures of tomographic locality" (2024/25)**, https://arxiv.org/abs/2407.21688. Read (part): two classical bits, only collective flips visible, "failure of tomographic locality even though ontological reductionism holds" (hidden state space of a pair = product). Also a world of pointers in space. **This is the main point of my B1.** *Different:* their bit shows nothing alone and parity is read jointly; mine has one free reading and a one-to-one contact.
+- **D'Ariano, Erba, Perinotti, "Classicality without local discriminability" (2020)**, https://arxiv.org/abs/2008.04011 (abstract): every system classical, linked pure states, no LT. **Soltani, Erba, Schmid, Selby (2025/26, Quantum)**, https://arxiv.org/abs/2511.19266. Read (part): this whole theory has a hidden-variable model, so it never violates a Bell inequality in any causal arrangement. *Same as my B4 in kind.* *Different:* classical cells; world T has cells with infinitely many questions and contacts that can be undone.
+- Baldijao and others, "Tomographically-nonlocal entanglement" (2026), https://arxiv.org/abs/2602.16280 (abstract): links visible only jointly are useless for Bell violation.
+- *Not found:* world T itself, or its model T*.
+
+## Corrections to our own texts
+1. REPORT.md, B1: only the small example with a contact may be new; the statement is published (Centeno and others).
+2. "Pure-state LT" must be credited to Chiribella, D'Ariano, Perinotti (Definition 33, Lemma 17).
+3. The parity argument must be credited to Dakic and Brukner; ours is new at most where LT isn't assumed.
+4. Every sentence on network experiments needs the product-state condition and the 2026 dispute.

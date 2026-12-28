@@ -1786,6 +1786,61 @@
       "status": "kernel-only",
       "manuscript": [],
       "note": "Research on draft pull request #2078 (issue #2077), no publication claim and no premise adopted. The modules state six principles about like cells, contacts and records (CellsBasic, structure Principles) together with a frame (World, and Regroup for three and more cells), and prove from them that the states of n cells in a row are exactly the density matrices of n quantum bits, with the trace rule for one-cell readings (CellsStates, six_principles). On the way: the cell is a ball (cell_ball) of odd dimension (odd_of_halving), one-cell readings fix the state of any number of cells (local_fixed), the dimension is three (dim_eq_three), and the two-cell law has one table up to a sign (exists_table) that three cells fix (exists_final). Control: quantum bits with density matrices, partial traces and controlled flips satisfy all hypotheses (CellsModel, hypotheses_hold). The frame and the principles are hypotheses, not consequences of the OI premises."
+    },
+    {
+      "name": "RECORD-ORIGIN-2079 blank recorders, undoing and three conditions for n quantum bits (research, no manuscript claim)",
+      "modules": [
+        "CellsBlank",
+        "CellsClean",
+        "CellsFew",
+        "CellsFewModel",
+        "CellsFlat",
+        "CellsCleanBits",
+        "CellsNotes",
+        "CellsRepeat",
+        "CellsUndo"
+      ],
+      "status": "kernel-only",
+      "manuscript": [],
+      "note": "Research on issue #2079, no publication claim and no premise adopted. If joint readings of single cells fix the state (CellsNotes, Notes), a contact that records one sharp question perfectly from one sharp start and can be undone has another sharp start from which it records nothing (CellsBlank, blank_of_local); principles 3 and 4 follow (CellsFlat, unlinked_of_exact and covert_of_LT); no law reverses a cell in every direction (CellsFew, no_full_reversal), so a cell has three numbers; and three conditions (exact questions, Notes, and for every sharp question a record that can be undone) give exactly the density matrices of n quantum bits with the trace rule (CellsFew, three_conditions). Control: quantum bits satisfy the three conditions (CellsFewModel, three_hold). In the third condition undoing can be replaced by \"adds no uncertainty\": a one-way contact that carries fully known states of the pair, also beside one further cell and in limits of repetitions, to fully known states has an inverse law (CellsUndo and CellsCleanBits, clean_conditions; general facts in CellsRepeat, helper lemmas in CellsClean), and given the other conditions the two are equivalent (CellsCleanBits, clean_iff_plain; consistency clean_hold). The conditions are hypotheses, not consequences of the OI premises, and Notes is an assumption that the six principles of CellsStates don't contain."
+    },
+    {
+      "name": "SINGLE-READINGS-2081 two facts in place of the assumption that single-cell readings are enough (research, no manuscript claim)",
+      "modules": [
+        "CellsFacts",
+        "CellsFactsModel",
+        "CellsLists"
+      ],
+      "status": "kernel-only",
+      "manuscript": [],
+      "note": "Research on issue #2081, no publication claim and no premise adopted. In a world whose systems are all groups of cells that can be regrouped, the six principles of CellsStates and the three conditions of CellsFew are equivalent (CellsLists, lists_agree; sep_all for every bracketing). Principles 4 and 6 can be replaced by two facts: two different extreme states of a group differ in single-cell readings (PureSeen), and no sequence of half turns turns every state of a cell into its opposite (NoReversal). With principles 1, 2 (blank start included), 3 and 5 they give principle 4 (CellsFacts, covert_of_pure), that single-cell readings fix every state (notes_of_facts) and n quantum bits (two_facts); in such worlds this list and the three conditions are equivalent (facts_iff). Control: quantum bits satisfy the hypotheses (CellsFactsModel, facts_hold). The two facts are hypotheses, not consequences of the OI premises."
+    },
+    {
+      "name": "qubit state spaces of groups of like cells from reversible records",
+      "modules": [
+        "CellsLinks",
+        "CellsDim",
+        "CellsLinksModel",
+        "CellsCounting",
+        "CellsWords",
+        "CellsTwo"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "`two_facts_rules` for (d) and `notes_of_two_facts` for (c) in `OIBridge/CellsTwo.lean`"
+        },
+        {
+          "file": "papers/Main.md",
+          "anchor": "`links_hold` in `OIBridge/CellsLinksModel.lean`"
+        },
+        {
+          "file": "papers/GR.md",
+          "anchor": "are derived in [Main §3.2] from six such hypotheses"
+        }
+      ],
+      "note": "Main §3.2, theorem on qubit state spaces from reversible records; conditional, no premise adopted (research record: issue #2083). In a world whose systems are the groups of like cells, exact questions, no hidden links of a sharp cell and, for every sharp question, a perfect record that can be undone (also when linked) are the common ground (Common). With one strong link (StrongLink), three balanced questions with an error below 1/4 (ThreeEven) and the two general rules (CountAlike), the states of n cells are exactly the density matrices of n quantum bits and single-cell readings follow the trace rule (two_facts_rules); single-cell readings fix the state of every group (notes_of_two_facts). The same holds with principle 4 (NoCovert) in place of the two rules (two_facts_covert). Control: quantum bits satisfy all hypotheses in one world (CellsLinksModel, links_hold). Laws and joint readings not made cell by cell are not covered. The facts, the rules and the records are hypotheses, not consequences of the OI premises."
     }
   ]
 }
