@@ -46,3 +46,16 @@ In the clean Lean sequence above also copy `Disturbance.lean` into the same dire
 * `Disturbance.lean` SHA-256 `0ac31984ce29425b699d40273b0d0cbe6f8022caf2c6c7938c5ecdab88e410de`, console `69342e705c8bd27a5ecc4e81fee0fa810d847751a843f0454b9ff57e7e92d3c0`. `ray`, `zeroLeak`, `tangent`, `summed` and `sharp` printed the same three standard axioms. The finite scalar reduction and its boundary are given in [UPDATE §4](UPDATE.md). No operator spectral theorem is checked here.
 * CPython 3.12.14 and NumPy 2.3.5, seed 2003. The script tests the 2,601 smaller sharp examples on a 51 by 51 error grid and 512 random matrix examples with potentially incorrect first probabilities. It checks both eraser branches on 512 random complex recorders, 65 parity coherence factors, four tetrahedral preparations, transpose and mixed-link controls and 168 Schmidt overlap cases through dimension eight. Tolerance \(4\cdot10^{-10}\), exit 0. These samples cannot establish the general bounds.
 * Independent replay on `1167abcea0c0a45f0684070d27e38db425769751` passed the four then-current Lean files and Python tests. Review caught an overstatement in a sampling comment. The complex QR isometries were valid. Their phases were not corrected for Haar sampling. The new script drops that descriptor and explicitly rejects six deliberate errors (positivity, trace, Hermiticity, completeness, observable and probability formula). Rerun passed including all six. See [READERS §6](READERS.md) for the two new scope controls.
+
+## History and stability checks
+
+Copy `Envelope.lean` too, and add `Envelope` after `Joint` in the clean replay. This file's SHA-256 is `e7f0acd24fb3c63e309b8280a2a0e9f352d610371a4382d2e97a5df78b737a75`, its console `b1b4080746d851bafeccb0538e00ce651f17356e8f188ee2c870450de1099d5a`. `Envelope.low`, `middle`, `high` and `branches` reported only the three standard axioms above. The conclusion is \(a+y\le H\) from `Feasible` and root equations encoding each piece. The channel reduction, attainment, process proof and sharp asymptotics in [STABILITY](STABILITY.md) remain paper proofs.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I -B history_check.py
+OPENBLAS_NUM_THREADS=1 python3 -I -B stability_check.py
+```
+
+* History run (seed 1995, tolerance \(2\cdot10^{-11}\)) checks 561 phase/marking settings, including complex channel matrices for both devices and 4,488 echo words. It checks 4,318 strings through seven port detections at the quadrature phase, the two mask values with rational arithmetic and 256 transfer/feedback examples. The latter start from balanced transfer frames and algebraic pointer coordinates, not arbitrary laboratory preparations.
+* Stability run (seed 1216, tolerance \(5\cdot10^{-10}\), leading-ratio tolerance \(10^{-6}\)) checks 1,608 attaining channel instances against analytic probes, 320 random channels with a sampled extended input each, 35 Schmidt-rank examples, 400 memory circuits through five uses with independently calculated common Bell probes and coherent testers, and four small-rotation limiting examples. Neither sampled tester values nor these finite witness evaluations constitute an optimization over all testers.
+* Both exited 0 on the software above. They calculate model probabilities. No experimental data were collected.

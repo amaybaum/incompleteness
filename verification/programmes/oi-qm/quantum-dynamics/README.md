@@ -33,3 +33,5 @@ Five separate first attempts, sealed before comparison. Priorities start at 30%,
 * [Two readers](READERS.md) and [the verification boundary](VERIFY.md) separate the three-score theorem, the actual instrument laws, equality cases and numerical controls.
 
 * [Measurement update](UPDATE.md) gives sharp error and certification tests. [Extension consistency](EXTENSIONS.md) gives the operational content, limits and witnesses for affinity and complete positivity.
+
+* [Histories](HISTORIES.md) compares single-use, interval and controlled experiments. [Stability](STABILITY.md) gives an exact one-use envelope and bounds for adaptive experiments with retained memory.
