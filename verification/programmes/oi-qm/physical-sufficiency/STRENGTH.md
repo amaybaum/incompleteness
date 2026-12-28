@@ -76,7 +76,7 @@ $$
 \eta_y^2(|v|^2-(n_y\cdot v)^2)}\le 2|D_y v|.
 $$
 
-The last step is concavity in $1+i a_y$, strict when the subtracted constant is positive. For each seed let $u=\sum_i(c_i\cdot e_i)^2$. Cauchy–Schwarz bounds $\beta^2\le u\le Q$ and $\sigma^2\le2-Q+u$. Orthogonality gives $\xi^2\le2-u$. Eliminate u and average using convexity.
+The last step is concavity in $1+i a_y$, strict when the subtracted constant is positive. For each seed let $u=\sum_i(c_i\cdot e_i)^2$ and $Q_s=\sum_i\eta_i^2$ at that seed. For the seed's scores Cauchy–Schwarz bounds $\beta^2\le u\le Q_s$ and $\sigma^2\le2-Q_s+u$. Orthogonality gives $\xi^2\le2-u$. Eliminate u and average using convexity, with Q the mean of $Q_s$.
 
 ### Simultaneous attainment
 

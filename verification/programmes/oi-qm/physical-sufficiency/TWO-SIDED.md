@@ -36,7 +36,7 @@ G_{t+2}\oplus G_t\oplus a_t\oplus A R_{t+1}
 =h(R_{t+1}\oplus R_t).
 $$
 
-Each selector change reveals h. For $m\ge1$ the exact distance is
+A selector change from t to $t+1$ reveals h once the response at $t+2$ arrives. Only the m selectors used in the observed updates count. For $m\ge1$ the exact distance is
 
 $$
 \boxed{\operatorname{TV}(\text{two flank histories for } h=0,1)=1-2^{-(m-1)}}.
@@ -50,4 +50,4 @@ The middle endpoint indices $s_0,s_1$ never enter these equations or change a fo
 
 ## Time of access matters
 
-Return to the **first**, four-letter experiment. An observer of site −1 from tick zero can inspect the distinguishing preparation itself. Start both flanks at tick two instead. The first two target selectors are fixed zero, then selectors are iid fair. The left component is zero from tick one, even if its two indices have yet to coalesce. The elimination equation therefore holds with A zero. Before the first opening, the paired exteriors agree, including the initial transient. At the first observed selector change the histories separate. For m updates starting at tick two the resulting TV is $1-2^{-\max(m-2,0)}$. Right alone still gives zero by triangular inversion of the fresh phase beginning at tick three, since the first increment is fixed and independent of h. Independent review checked finite prefixes of both experiments. Pre-positioning, a later simultaneous read and an observer born entirely downstream have genuinely different resources.
+Return to the **first**, four-letter experiment. An observer of site −1 from tick zero can inspect the distinguishing preparation itself. Start both flanks at tick two instead. The first two target selectors are fixed zero, then selectors are iid fair. The left component is zero from tick one, even if its two indices have yet to coalesce. The elimination equation therefore holds with A zero. The paired exteriors agree during the post-write transient until the first enabled update changes the response. The histories separate when the response following the first selector change is observed. For m updates starting at tick two the resulting TV is $1-2^{-\max(m-2,0)}$. Right alone still gives zero by triangular inversion of the fresh phase beginning at tick three, since the first increment is fixed and independent of h. Independent review checked finite prefixes of both experiments. Pre-positioning, a later simultaneous read and an observer born entirely downstream have genuinely different resources.
