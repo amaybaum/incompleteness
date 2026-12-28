@@ -5013,11 +5013,13 @@ product law, nor does it derive the standard quantum tensor-product
 composite. Those are composite operational statements: the
 operational-completion characterization ({[}GR §3.3{]}) takes the
 tensor-product composite as part of the complex matrix kinematics it
-assumes, and deriving that composite is open. Therefore PBR constrains
-any OI completion that satisfies its preparation-independence premise;
-it does not automatically constrain every bare OI realization, and the
-framework's final classification relative to PBR follows only after the
-composite operational lift is fixed.
+assumes, and deriving that composite from OI is open; its joint states
+follow, for groups of like cells, from further hypotheses on reversible
+records that OI does not supply ({[}Main §3.2{]}). Therefore PBR
+constrains any OI completion that satisfies its preparation-independence
+premise; it does not automatically constrain every bare OI realization,
+and the framework's final classification relative to PBR follows only
+after the composite operational lift is fixed.
 
 \textbf{EPR, read correctly.} The EPR argument (Einstein, Podolsky, and
 Rosen 1935) is routinely misremembered as an appeal to determinism. It
@@ -20826,12 +20828,22 @@ carries no information, all five conditions can hold without exact
 quantum mechanics ({[}Main §3.4{]}). The characterization takes complex
 matrix kinematics as given --- operations act on the complex matrices
 indexed by the configurations of the system and of its composites ---
-and deriving that kinematics is a further open question. Whether OI
-supplies the structure that makes the tensor product the composite of OI
-wings is open as well: in the coordinate model of joint systems, local
-data fix the joint system when one factor is classical and do not when
-both are Euclidean balls of dimension at least two ({[}GR §3.3{]}). Its
-layered form, quantum-complete OI (OI⁺) --- the unchanged OI core with
+and deriving that kinematics is a further question, answered only in
+part. A theorem checked in Lean ({[}Main §3.2{]}) concerns groups of
+like cells. Its six hypotheses mention no complex numbers: exact yes/no
+questions, no links of a fully known cell, perfect records that can be
+undone, one interaction whose links no mixture of separate cells
+imitates, three roughly balanced questions, and no differences that
+single-cell readings can never detect. They imply that the states of
+\(n\) cells are the density matrices of \(n\) qubits, that cell-by-cell
+readings have the quantum probabilities, and that these readings fix the
+state of a group. OI does not supply the hypotheses, and the theorem
+does not determine the available operations. Whether OI supplies the
+structure that makes the tensor product the composite of OI wings is
+open as well: in the coordinate model of joint systems, local data fix
+the joint system when one factor is classical and do not when both are
+Euclidean balls of dimension at least two ({[}GR §3.3{]}). Its layered
+form, quantum-complete OI (OI⁺) --- the unchanged OI core with
 well-formedness, observational independence, reversible richness, and
 observer recursion --- is equivalent on every nonempty finite carrier to
 exact finite endomorphic operational quantum mechanics, with no claim
@@ -26172,11 +26184,12 @@ operational-completion characterization ({[}GR §3.3{]}) hold; the
 substratum's stated interventions do not supply one of them, full
 reversible control; whether an extended OI mechanism can supply it,
 which of the others the substratum supplies, and a derivation of that
-kinematics are open. The read-write-cycle equilibrium account in Chapter
-18 §18.2 is an additional physical mechanism proposal and is not needed
-for the finite representation equivalence. The exponent of the readout
-is the subject of a separate conditional theorem: see \emph{Born
-exponent}.
+kinematics are open. A conditional theorem covers a part of it, the
+states and cell-by-cell readings of groups of like cells ({[}Main
+§3.2{]}). The read-write-cycle equilibrium account in Chapter 18 §18.2
+is an additional physical mechanism proposal and is not needed for the
+finite representation equivalence. The exponent of the readout is the
+subject of a separate conditional theorem: see \emph{Born exponent}.
 
 \textbf{BQP (Bounded-error Quantum Polynomial time).} Decision problems
 solvable by uniform polynomial-size quantum circuits with error
@@ -27723,4 +27736,4 @@ convergence in proteins. In: V. Bryson \& H. J. Vogel (eds.),
 {[}Origin of the molecular clock hypothesis.{]}
 
 \end{document}
-% source-sha256: 96740bc144c18cd23e2743580386e69374e179d20f4cfdb70be2aa21785583dc
+% source-sha256: 7e030038223dcb2addea7b946f7db5a84f4c511195c2862338cc215e28dad7a9

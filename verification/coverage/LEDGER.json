@@ -914,6 +914,84 @@
       "note": ""
     },
     {
+      "id": "MAIN:T-qubit-state-spaces-from-reversible",
+      "paper": "papers/Main.md",
+      "line": 391,
+      "kind": "Theorem",
+      "label": "(qubit state spaces from reversible records)",
+      "fingerprint": "412409b3eb3a1e3a",
+      "area": "oi-foundations",
+      "assumptions": "groups of like cells as the only systems, in the setting printed before the statement; hypotheses (R1) to (R6) as printed; none adopted by the framework",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/CellsTwo.lean",
+          "basis": "named",
+          "evidence": "two_facts_rules",
+          "names": [
+            "two_facts_rules"
+          ]
+        },
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/CellsTwo.lean",
+          "basis": "named",
+          "evidence": "notes_of_two_facts",
+          "names": [
+            "notes_of_two_facts"
+          ]
+        },
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/CellsTwo.lean",
+          "basis": "named",
+          "evidence": "blank_everywhere",
+          "names": [
+            "blank_everywhere"
+          ]
+        },
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/CellsTwo.lean",
+          "basis": "named",
+          "evidence": "three_numbers",
+          "names": [
+            "three_numbers"
+          ]
+        },
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/CellsTwo.lean",
+          "basis": "named",
+          "evidence": "two_or_three",
+          "names": [
+            "two_or_three"
+          ]
+        },
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/CellsTwo.lean",
+          "basis": "named",
+          "evidence": "two_facts_covert",
+          "names": [
+            "two_facts_covert"
+          ]
+        },
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/CellsLinksModel.lean",
+          "basis": "named",
+          "evidence": "links_hold",
+          "names": [
+            "links_hold"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "The setting is World with Labels (CellsBasic.lean, CellsLinks.lean); (R1) is Exact, (R2) Unlinked, (R3) the record Rec with a Coherent contact, all three bundled in Common; (R4) is StrongLink, (R5) ThreeEven, (R6) CountAlike. Conclusion (a) is blank_everywhere, (b) three_numbers, (c) notes_of_two_facts and (d) two_facts_rules with AreBits. Notes speaks of composites; (c) for one cell follows by adjoining a fresh cell. links_hold gives one model of all hypotheses. The remark after the statement is not part of this row: the two worlds that show (R4) and (R5) to be needed are analytical arguments of the research record."
+    },
+    {
       "id": "MAIN:C-bell-lattice-obstruction-state-dependent",
       "paper": "papers/Main.md",
       "line": 440,
