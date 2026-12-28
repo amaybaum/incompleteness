@@ -30,3 +30,12 @@ Two non-authors read the pushed checkpoint `657f6a5188f61673dd7c736097654b3ab03a
 5. The first meter and two-question loops repeated cases. The former label of 64 tag cells counted two-question imitation iterations. The current counts are eight meter trials and 32 two-question cells, with four distinct joint-tag trials added. A separate primitive-row count confirms 1,491 rational splits. Rational roots do not imply rational instrument amplitudes.
 
 The [replay table](README.md) records exactly which components the Lean checks cover. In particular, event calibration is an input to the formal mixture identity. A rational disk inequality does not establish quantum kinematics, physical realizability of a decoder or the source of the disk law. A deterministic trajectory does not certify the law of its initial data. The fixed-head review and CI history belong on the guiding draft. This is research evidence for review only.
+
+## Fresh final reading and last revisions
+
+A fresh non-author reviewed the revised head `a1d6b58c06e16e1f50dc56edad4aae390285a766` by hand, reading the assessment, six supporting notes and the five Lean and five Python sources before the review record. The reader found the principal results supported under the stated assumptions and requested two changes.
+
+* In [BOUNDS](BOUNDS.md) a general concave envelope gives a supremum. The reader supplied a noncompact strip and disk where there is no maximizing product or mixture. The text now gives that counterexample. The compact case and the two attainable envelopes stand.
+* A tick-three deadline misses the later return. The proposed experiment now compares the unperturbed systems to a common tick-five deadline with intermediate observations and separate intervention and bypass arms. The sparse simulation includes a matched frame check on both cube sizes from tick two through five. The extra two ticks per side-five preparation increase the overall number of checked axis frames from 344 to 352. The 32 matched frames are a subset of those cases.
+
+The review was independent of the first critics' memos. Execution and clean extraction were checked separately by the writer. No reviewer certified a microscopic loader, apparatus renewal, general quantum dynamics or a fully formalized route to the physical claims.

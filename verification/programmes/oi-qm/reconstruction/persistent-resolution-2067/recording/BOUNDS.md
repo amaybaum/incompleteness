@@ -76,11 +76,15 @@ For a signed score with apparatus bias bounded by $b_i$ on preparation $i$, add 
 
 ## 4. Which assumptions determine the optimum?
 
-**Different shapes.** In a symmetric local model with signed recorded response $z$ and maximal complementary magnitude $f(z)$, suppose the boundary is attainable with either sign. Use $g$ on the other side. At fixed mean signed product $c=1-2e$, the exact separable maximum under free mixing and just this constraint is the upper concave envelope at $c$ of
+**Different shapes.** In a symmetric local model with signed recorded response $z$ and maximal complementary magnitude $f(z)$, suppose the boundary is attainable with either sign. Use $g$ on the other side. At fixed mean signed product $c=1-2e$, the exact separable supremum under free mixing and just this constraint is the upper concave envelope at $c$ of
 $$
  k(t)=\sup_{zw=t} f(z)g(w).
 $$
-Each component supplies a point below that graph. Conversely mixtures of points approaching the upper boundary approach the envelope. For compact continuous shapes it takes at most two support points, by the top boundary of the planar convex hull. If the two shapes are even, flipping both recorded signs randomly preserves the product and makes both answers balanced. For a full table, optimize mixtures subject also to $\mathbb E z,\mathbb E w$. The same argument with three moments and normalization permits at most four support points at a maximum. This assumes the chosen tests and preparations exist.
+Each component supplies a point below that graph. Conversely mixtures of points approaching the upper boundary approach the envelope. For compact continuous shapes it takes at most two support points, by the top boundary of the planar convex hull. If the two shapes are even, flipping both recorded signs randomly preserves the product and makes both answers balanced.
+
+Attainment needs care. Take $f(z)=1$ in the open interval $(-1,1)$ and zero at the two endpoints, and $g(w)=\sqrt{1-w^2}$ on $[-1,1]$. At $0<c<1$ the value $\sqrt{1-c^2}$ is approached by $z\uparrow1$ and $w=c/z$. Every individual product at that $c$ falls short. Strict concavity of $\sqrt{1-t^2}$ rules out equality via a mixture of different $t$. A supremum need not be a physical optimum.
+
+For a full table and compact continuous shapes, optimize mixtures subject also to $\mathbb E z,\mathbb E w$. The same argument with three moments and normalization permits at most four support points at a maximum. This assumes the chosen tests and preparations exist.
 
 For identical local unit balls $|z|^k+|x|^k\le1$ with $k\ge2$, the answer at fixed $c$ is $(1-|c|^{k/2})^{2/k}$. For each product use $(1-|z|^k)(1-|w|^k)\le(1-|zw|^{k/2})^2$. Equality holds at equal magnitudes. The resulting function is concave as the upper boundary of a unit ball with exponent $k/2$. For $1\le k\le2$ the answer is $1-|c|$, by disk containment and mixing matching or opposite poles with the transverse pair. These are operational examples. Symmetry of the local state set and access to those preparations are extra inputs.
 

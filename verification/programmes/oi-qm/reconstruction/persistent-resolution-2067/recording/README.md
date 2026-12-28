@@ -50,7 +50,8 @@ complementary cells 520 meter branches 4
 pivot trials 64
 matched age comparisons 18434 marker depths 10
 prefix histograms 1032
-loop frames 344 two-post interventions 8
+loop frames 352 two-post interventions 8
+deadline 5, matched frames 32
 native layout 65536 accepted 1024 per (j,h) 256
 replacement and erasure 289
 ~~~
