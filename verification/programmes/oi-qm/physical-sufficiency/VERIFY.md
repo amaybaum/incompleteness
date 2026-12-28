@@ -35,3 +35,45 @@ For all microscopic probability measures, apply this to expectations and evaluat
 ## Computational controls
 
 Run `python3 -I -B search_check.py` with CPython 3.12.14. [The program](search_check.py) checks 21,035 schedules, 85 cyclic cases and 357 sets of triggers. It evaluates all 18,699 depth-three deterministic query trees for 2, 3 or 4 possible histories and binary healthy feedback with probability 2/3 of one. The 149,592 tape paths include new draws at each step. It also checks 756 exact rational amplitude states through five coherent iterations and a correlated record control. All assertions passed. These calculations illustrate specified cases and do not certify a physical oracle. Source `3c2ec9f6c0e0268af74547fa01ec14d3491ccc65644e24c40b985caac6ed27d1`, console `3fcbdc5518ea712b82c6a3032f6860e53bf260a1c9303cefcebc053c5f2d2982`.
+
+### Exact decision and budget controls
+
+Run `python3 -I -B access_check.py` under the same Python version. The [exact program](access_check.py) intersects the difference polygon with a tolerance strip, and independently minimizes the residual formula at its knots. It compares 1,875 specifications. It also checks 544 stopping walks and 544 deadline cases on the stated rational grid, solving the two hitting recurrences by shooting and checking the likelihood identity for every count. All assertions passed. Source `c12343454d7d5464768bd94d6473c6e65ea5af8c764f36f9e8d4f7b8e13cea7c`, console `09bae454c9bba247eef910d4c3bdacae2ecd043ade023b5709e2535917a1d0c3`.
+
+## E · full strength converse
+
+Use the previous [draft](https://github.com/amaybaum/incompleteness/pull/2089) **at its pinned SHA**. This is an explicit cross-revision standalone check. No modification of either repository build. In the research checkout with that object present, from this programme directory:
+
+```sh
+set -eu
+base=5f4f2856f33b39883ebae7c83616a6425119ca92
+src=verification/programmes/oi-qm/quantum-dynamics
+wd=$(mktemp -d)
+for f in Joint Attain Pullback Circuit Region Strength; do
+  git cat-file blob "$base:$src/$f.lean" > "$wd/$f.lean"
+done
+for f in StrengthBox Planar MatrixSignals Tilted SharpnessIff; do cp "$f.lean" "$wd/"; done
+(
+  cd "$wd"
+  export LEAN_PATH=.
+  for f in Joint Attain Pullback Circuit Region Strength StrengthBox Planar MatrixSignals Tilted SharpnessIff; do
+    lean -j1 -M3000 -DwarningAsError=true -o "$f.olean" "$f.lean" > "$f.log" 2>&1
+    cat "$f.log"
+    sha256sum "$f.lean" "$f.log"
+  done
+)
+```
+
+The earlier six digests are in that revision's VERIFY.md. Here are the additional records.
+
+| Source | SHA-256 of source | SHA-256 of console |
+|---|---|---|
+| [StrengthBox](StrengthBox.lean) | `4da15adedded2ed1215839df7473833375d635cd94be9a3d3b3681dfcfa06f78` | `2898e8ac41d84d33fe87bad51976ed77393b0ba945e9b477ee73617141c2a5de` |
+| [Planar](Planar.lean) | `8a15562875b7b9060ebcf380c155d776f90de9d429fb8e25d0b1dba4fe3df83a` | `923b226ae698a976092d6477e6e42d684cf580e00b596722fac85faa343be94c` |
+| [MatrixSignals](MatrixSignals.lean) | `419d7dd575ad7b42befce85e1c8bf8dab78c06b4a6326ab24d0fe2cf3d3f79f6` | `84d96b9a930315953c31f410c12178e33fde4a48e1c61d2c9d788dc602582229` |
+| [Tilted](Tilted.lean) | `566258c4154cf7ee83463becfa7a01ce8cd4cd11a6f8d41e3fb1b64ad5bba070` | `fafb9918ae73e9268eb49148bff94960813bb9062d684e2f091462470df92f2c` |
+| [SharpnessIff](SharpnessIff.lean) | `cc17495685fc51a759e8659172f38d2c02791fba8064162e02f432fca94965de` | `98cbb324856f1433fe1356deb2c05fcf8c288fde257072ae64e5715740bab030` |
+
+`Sequential.sharpnessIff` proves both directions for the prior `Measured` experiment. The variables B, S, X in Lean are **raw** first, matched second and crossed second success. `squared w` means the square of four times excess over chance. Q is the seed average of the sum of the squared first lengths. `Sequential.commonStrength` proves both directions with one square source and a binary mixture tree of depth three. At each leaf both first lengths have square Q/2 for every final meter. The construction uses one Kraus matrix or one row per answer, including endpoint limits with vanishing transferred contrast. The older upper theorem accepts arbitrary finite lists of Kraus matrices and measurement rows. The only scalar existence hypotheses are `Roots` and `Inverses` from Region.lean.
+
+The new proof uses a planar real instrument inside the complex model. A Hadamard exchanges input axes, and an output transformation interchanges the two chosen final directions. This realizes the corners needed by the interval proof. The auxiliary corner hypothesis in StrengthBox is discharged in SharpnessIff. These are explicit finite-matrix theorems. Introducing abstract operator representations, interpreting a shared seed physically and classifying all equality mechanisms require separate work. The previous benchmark, source articles and their claims are not imported as axioms.
