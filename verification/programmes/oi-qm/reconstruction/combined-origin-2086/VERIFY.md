@@ -1,0 +1,37 @@
+# Verification package
+
+## Marks
+- **Lean**: the statement is proved in Lean 4 with Mathlib, without `sorry`, with the three standard axioms only.
+- **paper, 2**: a proof on paper, confirmed by a second author. In most cases the second author first derived the claim from its bare wording.
+- **computed**: an exact program, confirmed by a program of another author where the text says so.
+- **paper**: one author only. No headline rests on this mark alone.
+
+No outside specialist took part. All authors, critics and readers are independent runs of an AI system that share training. Agreement between them is weaker evidence than agreement between people. The Lean kernel is the only check that doesn't depend on them, and it checks proofs, not whether a hypothesis fits nature.
+
+## Who checked what
+
+| Result | First author | Independent derivation | Line-by-line check | Lean |
+|---|---|---|---|---|
+| One question, one gradual record | K1 | A | A | full |
+| Connection follows, three numbers | A | K1 | K1 | no |
+| What single cells show is quantum | K1 | E | see `RESULTS.md` | see `LEAN.md` |
+| Gradual record with a quiet start | B | F1 in part | E, K1 | full |
+| Decision without a trace | A | F2 (other road) | K1 | core; not the disc |
+| One question, one decision (Theorem T) | A | K1 | K1 | no |
+| Undoing is needed | A | – | B | m ≥ 4 |
+| No separate hidden parts | F1 | B | B | finite form |
+| Decisions and protection | F2 | C | C | two-cell core |
+| Machine that decides, renews and restricts | C | F2, own program | F2 | no |
+| Surroundings and threshold 1/2 | D | K2 | K2 | no |
+| Error bounds | E, B | K2 in part | A, K2 | no |
+
+## Rerun
+- **Lean:** in `verification/lean-mathlib/`, `lake build` builds all modules. The automatic check "Mathlib bridge" does this at every commit and prints the axioms.
+- **Programs:** `programs/<author>/<name>.py`, Python 3, no installation beyond NumPy where imported; each runs for under a minute.
+- **Seal:** `plan/SEAL.txt` lists checksums of the first attempts, computed before anyone saw another's work. In the published copies machine paths are shortened, so some published files differ from the sealed bytes; the content is the same.
+- **Checksums** of this folder: `SHA256SUMS`. Check with `sha256sum -c SHA256SUMS`.
+
+## Not checked
+- Errors for many cells and many contacts.
+- Prior literature beyond a short search; claims of novelty are not made.
+- Whether nature's cells meet the conditions.

@@ -3,7 +3,7 @@ import OIBridge.CellsQWorld
 
 /-! # No whole of local parts with free choices supplies these cells
 
-`LocalPair x`: the answers of the two cells of a pair come from a common hidden state. Each cell's answer
+`LocalPair x`: the answers of the two cells of a pair come from a common hidden state, one of finitely many. Each cell's answer
 depends only on the hidden state, its own question and local chance, and the hidden state does not depend
 on the questions chosen.
 
@@ -18,7 +18,7 @@ open scoped ComplexOrder
 namespace World
 variable {W : World}
 
-/-- the answers of the two cells come from a common hidden state that is independent of the questions -/
+/-- the answers of the two cells come from a common hidden state, one of finitely many, that is independent of the questions -/
 def LocalPair (x : W.P) : Prop :=
   ∃ (Λ : Type) (_ : Fintype Λ) (p : Λ → ℝ) (f g : W.Read W.cell → Λ → ℝ),
     (∀ l, 0 ≤ p l) ∧ ∑ l, p l = 1 ∧ (∀ r l, 0 ≤ f r l ∧ f r l ≤ 1) ∧ (∀ r l, 0 ≤ g r l ∧ g r l ≤ 1) ∧
@@ -107,7 +107,7 @@ theorem link_val (A B : Matrix (Fin 2) (Fin 2) ℂ) : (link * ten ![A, B]).trace
 
 variable {X : W.Exact}
 
-/-- **Quantum bits are not local.** Some state of a pair has answers that no common hidden state gives. -/
+/-- **Quantum bits are not local.** Some state of a pair has answers that no finite list of common hidden states gives. -/
 theorem bits_not_local (h : AreBits X) : ∃ x ∈ W.Ω (W.comp W.cell W.cell), ¬ LocalPair x := by
   obtain ⟨ρ, eff, inj, im, born, bd, qu⟩ := h
   have b0 : ∀ (r : W.Read W.cell) (x : W.V), (W.val r x : ℂ) = (ρ 0 x * one1 (eff r)).trace := fun r x =>

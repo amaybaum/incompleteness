@@ -281,7 +281,8 @@ theorem signMean_mem (L : G →+ ZMod 2) (c : ZMod 2) :
     simp only [e', Finset.sum_neg_distrib] at e
     linarith
 
-/-- **Additive laws from a balanced start miss the quantum value, whatever is wired to what.** For every
+/-- **Additive laws from a balanced start miss the quantum value, whatever is wired to what.** "Balanced"
+here means uniform on a finite group. For every
 choice of settings the product of the two answers is an additive function of the start, plus a constant;
 it may depend on both settings in any way, so remote influence is allowed. Then the Bell value never lies
 strictly between `2` and `3`; in particular it is not `2 √2`. -/

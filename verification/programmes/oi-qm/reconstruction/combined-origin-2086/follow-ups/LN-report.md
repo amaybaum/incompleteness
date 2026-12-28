@@ -4,7 +4,6 @@ File `Q6/lib/OIBridge/CellsCompany.lean`, SHA-256 `d1d7aba9bb3dfb142983573bb1e34
 ## What is proved (all in Lean)
 **1. `Alike W` (AC).** A `Swap` reads a cell with e, forgets the answer, and puts in a fresh cell: s on "yes", t on "no". `Alike`: take a random mixture of swaps (weights sum to 1), and a mixture of "do nothing" and swaps (also 1). If they agree for every state of a free cell, they agree for every state of a cell beside any R.
 - This is weaker than the task's version, so the results are stronger. The task's version (any weights, no rule for "no") is `AlikeW`. `AlikeW.alike`: AlikeW ⇒ Alike.
-- "Do nothing" stands on one side only. Allowing it on both adds nothing: move terms.
 
 **2. `alike_iff`, `alikeW_iff`.** With `Labels` and `Exact`: Alike ⇔ Notes ⇔ AlikeW.
 - ⇒ (`Alike.notes`) needs, of `Exact`, only that the readings of a cell fix its state.
@@ -18,24 +17,21 @@ File `Q6/lib/OIBridge/CellsCompany.lean`, SHA-256 `d1d7aba9bb3dfb142983573bb1e34
 
 **4. `bits_of_company`.** Labels, Exact, Alike, and a `DrivenRecord` for every sharp a ⇒ Notes and `AreBits X`. So blank start, "sharp means unlinked", undoing and three numbers are conclusions.
 
-**5. `Plain.strong_iff` (B2, 1⇔2).** Exact, Unlinked, a sharp, a `Plain` record of a with start r. Some sharp x gives a strong link ⇔ two states of the cell with equal chance of a give pairs that joint single-cell readings tell apart. `strongLink_iff` says the same for `StrongLink`. On the way:
-- `off_aft`: the record agrees with the cell for every x (B1 i);
-- `looks_iff`: a pair "looks separate" exactly when it reads like P a⊗r₁ + (1−P) a′⊗r₁′ (B1 iii).
+**5. `Plain.strong_iff` (B2, 1⇔2).** Exact, Unlinked, a sharp, a `Plain` record of a with start r. Some sharp x gives a strong link ⇔ two states of the cell with equal chance of a give pairs that joint single-cell readings tell apart. `strongLink_iff` says the same for `StrongLink`. On the way: `off_aft` (B1 i), `looks_iff` (B1 iii).
 
 ## Controls
 - `company_holds`: quantum bits satisfy all hypotheses of 4 together.
-- `erase_not_driven`: "replace the cell by its centre" is not `Driven`.
+- `erase_not_driven`: erasing a cell is not `Driven`.
 - **Missing:** a world in Lean with Labels and Exact in which `Alike` fails. By `alike_iff` that is any such world without `Notes`. E's real quantum bits are the paper example.
 
 ## What is not covered
 - **`Alike` is local tomography in other words**, given Exact and Labels. The file proves this, so it is no derivation.
-- *How a swap acts in company is a definition*: prod s (condL e z) + prod t (condL (not e) z). That the fresh cell is unlinked, and that R gets the state belonging to the answer, is built in.
+- *How a swap acts in company is a definition*; that the fresh cell is unlinked is built in.
 - *In `DrivenContact` these are assumed, not derived:* T is linear, the next visible state depends only on the present one, and `natural` holds.
-- *`Driven` is asked beside every R*, each time perhaps with another whole. One common whole would be a stronger premise and is not needed. A prepared, "ready" rest breaks T(Ω) = Ω.
+- *`Driven` is asked beside every R*, each time perhaps with another whole.
 - B2 part 3 (treating the two cells apart), B1 (ii) and all bounds with errors are not in Lean.
 
-## Failed attempts
-Only one: a missing type in the proof of `looks_iff`, repaired in the second compile.
+One failed compile (a missing type).
 
 # LN, second part: `LinearGate` cleaned, and undoing is needed
 All files are in `Q6/lib/OIBridge/`, without `sorry`, standard axioms only. No critic has read them.
@@ -51,7 +47,6 @@ All files are in `Q6/lib/OIBridge/`, without `sorry`, standard axioms only. No c
 - `effect_independent`, `register_independent`, `no_choice`: what an input bit does to the register does not depend on the other inputs, so no choice is possible.
 - `perm_two_bits_affine`, `card_perm_two_bits`: all 24 one-to-one maps on two bits are affine. Control: `perm_three_bits_not_affine`.
 - `cross_reversible`, `cross_not_affine`.
-- Old names are gone; `C/REPORT.md` and `FIRST/C.md` still use them. The old file is `LN/LinearGate.before.lean`.
 
 **`undoing_is_needed`.** For every m ≥ 4 there is one world, with cells of m+1 numbers, where all this holds:
 - `Labels`, `Exact`, `Unlinked`, `Notes`, `Alike`, `ThreeEven`.
@@ -68,5 +63,38 @@ All files are in `Q6/lib/OIBridge/`, without `sorry`, standard axioms only. No c
 ## Strongest objection
 The world takes every state that product questions allow. It shows that the premises without undoing don't suffice. It doesn't show that a mechanism could produce such a world.
 
-## Failed attempts
-Two failed compiles for each of the two world files, all from types and small rewriting steps. No statement had to be changed.
+Two failed compiles for each world file (types, rewriting); no statement changed.
+
+# LN, third part: decisions leave no finite list
+`CellsDecide.lean` (`99a695ee3915467f`), control `CellsDecideModel.lean` (`308e353afcd5c8a8`). No `sorry`, standard axioms, not reviewed.
+
+**Proved, without `Exact` or tomography.**
+- `Decision.not_finite`: a `Decision` and a `Quiet` reading q ⇒ W.K is not the convex hull of finitely many states. No undoing, no unlinkedness. `Quiet`: q is certain after D(n⊗a⊗r), impossible after D(n′⊗a⊗r).
+- `quiet_of_undoing`, `not_finite_of_undoing`: `Undoable` gives q.
+- `decision_holds`: quantum bits with the doubly controlled flip satisfy everything.
+
+**Paper proof.** Steps 1–3 hold. One premise in step 1 is tacit: "undo, then read f" must itself be a reading of the control (`q_eq`). p ≥ ½ isn't needed, only p > 0. That g carries states to states follows from D.
+
+**Not in Lean.** Steps 4–5 (p = ½, the disc) and the ball. `apart` is assumed.
+
+**Strongest objection.** The common mixture n + n′ = a + a′ is already non-classical.
+
+**Failed compiles.** One and two (types).
+
+# LN, fourth part: one exact question is enough (Theorem T'')
+`CellsOne.lean` (`8bb3081d8afae273`), control `CellsOneModel.lean` (`a2d47653d5d86e8a`). No `sorry`, standard axioms, not reviewed.
+
+**Choice.** `OneQuestion` states everything for the bare reading e. `Exact` doesn't occur in it, so nothing is hidden there.
+
+**Proved.**
+- `extreme_of_unlinked`: step (i).
+- `centre`: step (ii), without the ball.
+- `exact_of_one`: `Exact` follows, with e as the question of a, and a′ = 2c − a.
+- `rec_of_one`, `bits_of_one`: records for every sharp question; then `Notes` and `AreBits X`.
+- `one_question_holds`: quantum bits satisfy every hypothesis.
+
+**Weaker than asked.** Readings needn't be closed under laws. For each extreme k one law M and one reading f with f∘M = e suffice.
+
+**Strongest objection.** `turn`, "every boundary state is unlinked" and `CountAlike` do most of the work and are assumed. No control shows that each is needed.
+
+**Failed compiles.** Two and one (types).

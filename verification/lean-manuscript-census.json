@@ -1849,16 +1849,20 @@
         "CellsCompany",
         "CellsGradual",
         "CellsGradualModel",
+        "CellsOne",
+        "CellsOneModel",
         "CellsNotLocal",
         "Balance",
         "LinearGate",
         "CellsBallWorld",
         "CellsUndoNeeded",
-        "Decide"
+        "Decide",
+        "CellsDecide",
+        "CellsDecideModel"
       ],
       "status": "kernel-only",
       "manuscript": [],
-      "note": "Research on issue #2086, no publication claim and no premise adopted. CellsWhole: a one-to-one law of a whole acts undoably on states that evolve by themselves. CellsCompany: 'alike alone, alike in company' is equivalent to single-cell readings being enough; with exact questions and driven perfect records it leaves n quantum bits. CellsGradual, CellsGradualModel: a record that arises gradually and has a quiet start replaces the strong link and the balanced questions; quantum bits satisfy the hypotheses. CellsNotLocal: worlds meeting either list of hypotheses have a pair whose answers no common hidden state gives. Balance: a conserved form and a balanced start protect a restriction on certain knowledge; Bell limits; additive laws from a balanced start miss the quantum value. LinearGate: additive laws give no decision. CellsBallWorld, CellsUndoNeeded: without undoing, cells with four or more numbers meet the other conditions. Decide: core of the theorem that an undoable decision about a record rules out a finite list of complete states."
+      "note": "Research on issue #2086, no publication claim and no premise adopted. CellsOne, CellsOneModel: one exact question with one record that can be undone, arises gradually and has a quiet start, extreme states that can be reached from one another, boundary states linked to nothing and the two general rules leave exactly n quantum bits (bits_of_one); quantum bits satisfy the hypotheses. CellsGradual, CellsGradualModel: such a record replaces the strong link and the balanced questions. CellsCompany: 'alike alone, alike in company' is equivalent to single-cell readings being enough. CellsWhole: a law that reaches every allowed state of a whole and is seen as a closed linear law can be undone. CellsNotLocal: worlds meeting these hypotheses have a pair whose answers no finite list of common hidden states gives. Balance: a conserved form and a balanced start protect a restriction on certain knowledge; Bell limits; additive laws from a uniform start miss the quantum value. LinearGate: additive laws give no decision. CellsBallWorld, CellsUndoNeeded: without undoing, cells with four or more numbers meet the other conditions. Decide, CellsDecide, CellsDecideModel: a decision about a record that leaves no trace when nothing is recorded rules out a finite list of complete states; quantum bits satisfy its hypotheses."
     }
   ]
 }

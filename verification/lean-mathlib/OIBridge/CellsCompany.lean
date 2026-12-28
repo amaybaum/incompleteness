@@ -12,8 +12,8 @@ import OIBridge.CellsWhole
 * `Driven`: a law of a system that is what one sees of a law of a whole that reaches every state of the
   whole. Such a law can be undone (`Driven.equiv`).
 * `bits_of_company`: exact questions, `Alike`, and for every sharp question a driven perfect record from
-  one start leave exactly `n` quantum bits. Undoing is a conclusion.
-* `strong_iff`: a recording contact gives a strong link for some sharp start exactly when two states with
+  one start leave exactly `n` quantum bits. `driven_iff` shows that "driven" is equivalent to undoing.
+* `strong_iff`: when sharp cells are linked to nothing and the contact can be undone, it gives a strong link for some sharp start exactly when two states with
   the same chance of `a` can be told apart afterwards by joint single-cell readings. -/
 namespace OIBridge.Cells
 namespace World

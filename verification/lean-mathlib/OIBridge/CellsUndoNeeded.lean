@@ -7,7 +7,8 @@ chances and records it perfectly from one start, links strongly, and lets a furt
 of the cell, linked or not (`GivesBack`, `gives_back`). Exact questions, "a sharp cell is linked to nothing",
 single-cell readings that find everything, procedures alike in company, and three balanced questions hold.
 For `m ≥ 4` the cells are nevertheless not quantum bits, so not every sharp question has a perfect record
-that can be undone (`undoing_is_needed`). -/
+that can be undone (`undoing_is_needed`). What fails is a way back from every state of the pair: from the
+known start `r` there is one. -/
 namespace OIBridge.Cells
 namespace World
 open Module
