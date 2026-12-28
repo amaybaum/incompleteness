@@ -45,7 +45,7 @@ The following release records sharpen the questions above. Their paths are relat
 
 No assumption is made about what generated the readings, their spacings, the observer's locality, or any probability law. Periodic fields are included by lifting. In particular, for a finite spatial carrier and a time-independent reading of a finite permutation the joint range is finite, even if every output is a freely chosen real label.
 
-### Proof
+### Proof of the spatial restriction
 
 **Dilation of the annihilator.** Put \(P=dC-A\). Express the finite set of values in a basis of its rational span and clear one common denominator. Each coordinate is now a bounded integer field \(b\) with \(Pb=0\). For a prime \(p>4d\|b\|_\infty\), \(P(X^p,T^p)b=0\) modulo \(p\), by the binomial theorem applied to \(P^p\). Its absolute value is less than \(p\) at each point, hence it vanishes over the integers. Repeat with any product of such primes, since the coefficient sum in absolute value stays \(4d\). Choose \(M\) divisible by every prime up to the largest bound over the coordinates, with \(M\ge2\) and no need for other prime factors. We have
 
@@ -102,7 +102,7 @@ The tests converge with all derivatives on a fixed compact neighbourhood, suffic
 
 This bound allows a decoder access to an infinite apparatus of exact outputs at all sites and times. It excludes extra side channels, including separate microscopic memory or records of the preparation.
 
-### Proof
+### Proof of the half-space prediction bound
 
 Let \(W_t=X_e^t T^t\), which moves the queried site forward by \(t\) lattice edges at time \(t\). First prove
 \[
