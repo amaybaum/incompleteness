@@ -18,7 +18,7 @@ For larger outputs let P project onto H, Q onto its complement. Retract via $R(Y
 
 ## 2. Sharp dimension order for the displayed minimum designs
 
-The constant just obtained may grow rapidly. For the specified designs a dimension-free A suffices in $A\sqrt{d\epsilon}$. Take L the maximum of 1 and the constants for dimensions 2 through 5. Put $H_0=\operatorname{span}(e_1,e_2,e_3)$, $V=H\ominus H_0$ and $J=\{4,\ldots,d\}$, assuming $d>3$. The list restricted to the core and any one or two extra coordinate axes contains the corresponding qualifying design. Thus for $\Delta=\Phi-\mathrm{inclusion}$ each Hermitian matrix on such a subspace has trace-norm error at most $L\sqrt\epsilon$ times its trace norm by spectral decomposition. In particular $\|\Delta(E_{jk})\|_1\le2L\sqrt\epsilon$ for $j,k\in J$, by taking Hermitian parts.
+The constant just obtained may grow rapidly. For the specified d-ray designs a dimension-free A suffices in $A\sqrt{d\epsilon}$. Take L the maximum of 1 and the constants for dimensions 2 through 5. Put $H_0=\operatorname{span}(e_1,e_2,e_3)$, $V=H\ominus H_0$ and $J=\{4,\ldots,d\}$, assuming $d>3$. The list restricted to the core and any one or two extra coordinate axes contains the corresponding qualifying design. Thus for $\Delta=\Phi-\mathrm{inclusion}$ each Hermitian matrix on such a subspace has trace-norm error at most $L\sqrt\epsilon$ times its trace norm by spectral decomposition. In particular $\|\Delta(E_{jk})\|_1\le2L\sqrt\epsilon$ for $j,k\in J$, by taking Hermitian parts.
 
 To avoid paying for every pair of axes separately use a random subset identity. For unit vectors x,y in V and z in the output, set
 
@@ -47,7 +47,7 @@ For **any** d unit probes in dimension d with invertible column matrix W, choose
 
 ## 3. Imperfect branch calibration
 
-Let m labels be tested by dedicated sector probes with joint label-and-survival loss $\epsilon_i$ and sector frame bounds $\mu_i$. Include failures as branches (extra zero-target labels can be handled by counting them among m). Assume positive branches with total mass preserved. Set $E_i=J_i^*(I)$, $\eta=\max_i\epsilon_i/\mu_i$ over nonempty targets. Then for any isolated input density $\sigma$ the sum of branch trace-norm errors is at most
+Let m labels be tested by dedicated sector probes with a qualifying list in each nonempty sector, joint label-and-survival loss bounded by $\epsilon_i$ on every probe, and sector frame bounds $\mu_i$. Include failures as branches (extra zero-target labels can be handled by counting them among m). Assume positive branches with total mass preserved. Set $E_i=J_i^*(I)$, $\eta=\max_i\epsilon_i/\mu_i$ over nonempty targets. Then for any isolated input density $\sigma$ the sum of branch trace-norm errors is at most
 
 $$
 \min\{2,\ \max_i C_i\sqrt{\epsilon_i}+m\eta+2\sqrt{(m-1)\eta}\}.
