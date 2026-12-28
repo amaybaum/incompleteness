@@ -1,0 +1,16 @@
+Cube: fixed dimensions [8, 1, 0, 6] fixed counts [390625, 5, 1, 15625] arm rank 6, three-frame success 17/20
+Rule 0 fixed counts (length 1-4) [4, 8, 13, 24]
+Rule 1 fixed counts (length 1-4) [5, 7, 11, 19]
+Uniform ring: 65536 starts per rule, identical one-site histories (3 updates), two-site TV (2 updates) 3/4
+4-ring with wraparound, observed sites 1 updates 4 TV 1/64
+4-ring with wraparound, observed sites 2 updates 3 TV 113/128
+p = 1/2 visible witness probability 1/16 memory contrast 1/2
+p = 1/3 visible witness probability 8/81 memory contrast 1/3
+p = 4/5 visible witness probability 4/625 memory contrast 4/5
+q: (all two-input sections, nonaffine sections)
+{2: (2, 0), 3: (12, 0), 4: (32, 16), 5: (20, 0), 6: (24, 0), 7: (28, 0), 8: (32, 0), 9: (36, 0), 10: (40, 0), 11: (44, 0), 12: (48, 0)}
+Four-symbol nonlinear control: 6144 six-input contexts
+Return test 2 one/two-site TV 1/4 3/4
+Return test 3 one/two-site TV 1/16 13/16
+Return test 4 one/two-site TV 1/64 113/128
+All checks passed

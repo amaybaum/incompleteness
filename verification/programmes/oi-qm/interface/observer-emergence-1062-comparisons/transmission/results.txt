@@ -1,0 +1,25 @@
+Bijective gate: all 256 cases
+Sensitivities (of 64 input-output pairs): [(Fraction(0, 1), 25), (Fraction(1, 4), 18), (Fraction(1, 2), 21)]
+All half-inputs exactly balanced on capture
+Two-site full tick: 65536 distinct images
+Freshness: 4096 equally likely 2-arrival words, 16 preimages each
+Visible triples, exact counts: [((0, 0, 0), 4096), ((0, 0, 1), 2048), ((0, 1, 1), 2048), ((1, 0, 0), 2048), ((1, 1, 0), 2048), ((1, 1, 1), 4096)]
+Cubic gate: all 15625 neighbourhoods, all 48 signed axis symmetries
+Single-neighbour replacements masked: 96
+Controlling 1 sites: winning shapes 0 of 6
+Controlling 2 sites: winning shapes 0 of 15
+Controlling 3 sites: winning shapes 0 of 20
+Controlling 4 sites: winning shapes 3 of 15
+Tube with autonomous faults: 120 steps, 606 healthy symbols each, inverse checked before overwrites
+Tube with overwritten faults: 120 steps, 606 healthy symbols each, inverse checked before overwrites
+Opposite controlled pair, counts out of 25: [(5, 5, 5, 5, 5), (2, 12, 3, 5, 3), (2, 5, 12, 3, 3), (2, 3, 3, 12, 5), (2, 3, 5, 3, 12)]
+Best one-shot success: 18/25
+Independent uniform neighbours, counts out of 15625: [(0, 1625), (1, 3500), (2, 3500), (3, 3500), (4, 3500)]
+Repeated opposite pair 1/4 1 success 18/25 0.72
+Repeated opposite pair 1/4 3 success 12894/15625 0.825216
+Repeated opposite pair 1/4 5 success 8633073/9765625 0.8840266752
+Repeated opposite pair 1/4 10 success 90917169840257/95367431640625 0.9533356228241733
+Repeated opposite pair 1/4 25 success 88456680257163219170111400101492148/88817841970012523233890533447265625 0.9959336806114785
+Four-symbol rule, unit increment response: [(0, 9984), (1, 768), (2, 9984), (3, 3840)]
+High-bit advancing coefficient present through tick 20
+All checks passed.

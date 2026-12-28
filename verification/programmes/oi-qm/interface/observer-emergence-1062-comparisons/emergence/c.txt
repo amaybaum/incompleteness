@@ -1,0 +1,4 @@
+Output history P(1|10),P(1|00): 1/2 1/4
+2x2x2 majority cube stable, 1 lost corner -> 4 missing
+single bit failure at p 1/100 : 1708349/5000000000000 3.416698e-07
+single bit failure at p 1/10 : 341/125000 0.002728
