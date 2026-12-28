@@ -68,7 +68,7 @@ Then everything that contacts, laws of one cell, fresh cells and single-cell rea
 
 **With errors.** If all conditions hold up to ε, exactly round cells with two numbers are impossible for ε below about 0.8 % (`ROBUSTNESS.md`). The whole theorem survives small errors in this sense: for every number of cells and every wanted accuracy there is a size of error below which only quantum tables remain (paper, 2; no numbers).
 
-**Not explained.** Why the conditions hold. None follows from OI.
+**Not explained.** Why the conditions hold. None is on the framework's list of assumptions (Main §4.5), and none has been derived from it.
 
 **Known relatives.** A full turn becomes visible once something decides whether it happens (Aharonov and Susskind); phase kick-back and its general form (Lee and Selby). Local tomography is assumed in most reconstructions: Müller's lecture notes (arXiv 2011.01286), Krumm and Müller on circuits whose bits are balls (arXiv 1804.05736); Niestegge (arXiv 2001.11421) discusses a weaker form. A short search found no derivation of this kind. Novelty isn't claimed.
 
@@ -174,6 +174,6 @@ See `FORMATION.md`. The reconstructed claim about the threshold 1/2 is not right
 
 ## What didn't work
 
-- No derivation of any of the five conditions from OI's premises.
+- No derivation of any of the five conditions from the framework's assumptions (Main §4.5).
 - No law was found that does everything at once without amplitudes put in. Decision, renewal and restricted knowledge were joined in a machine, but without Bell values above 2. A whole with all statistics exists, with the amplitudes and chances written in (`WHOLE.md`).
 - Persistent resolution, the earlier separate line of work, doesn't give any of the conditions. Its unbounded range even conflicts with "finitely many numbers per cell" (`MAP.md`, part C).

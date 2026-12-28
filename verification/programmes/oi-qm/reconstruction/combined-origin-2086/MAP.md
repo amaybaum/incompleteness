@@ -1,6 +1,6 @@
 # Dependency map: from OI to quantum bits
 
-OI's premise: a whole with a one-to-one law on its states, seen by an observer inside. Marks: **Lean**; **paper** (checked by a second author unless noted); **model** (holds in some worlds only); **extra** (needs a further premise); **open**.
+*OI* here means the core idea: a whole with a one-to-one law on its states, seen by an observer inside. The framework's full list of assumptions is longer (Main §4.5); part F says what it changes. Marks: **Lean**; **paper** (checked by a second author unless noted); **model** (holds in some worlds only); **extra** (needs a further premise); **open**.
 
 The common frame (like cells, chances, parts, laws, limits, laws that fit together) is written out in `PROOF.md`. "Exact question for a state": a question that this state answers with certainty.
 
@@ -86,3 +86,15 @@ The chain from OI breaks at its first link: OI, with chance as ignorance, gives 
 4. **Influence without signals.**
 
 Groups 2 and 3 are conditions on *apparatus*, close to what a lasting observer needs. Groups 1 and 4 are conditions on *what stays hidden*. No common origin of the four was found.
+
+## F. What the framework's full list changes
+
+The table in part B asks what follows from the core idea. The framework has thirteen listed assumptions (Main §4.5; the numbers below are those of that list). None of the five conditions is among them. Three changes were examined.
+
+| Item of the list | What it supplies here | What it costs here |
+|---|---|---|
+| separate sites, bounded coupling, nearest neighbours (viii to x) | a finite speed (`FORMATION.md`). If the neighbourhoods are the same in every state, also the premises marked "holds for local laws", as long as the parts are out of each other's reach | together with the next row: Bell values of parts out of each other's reach stay at 2 or below, if the neighbourhoods are the same in every state, each setting acts only on its own part and every run gives an answer on both sides (Main §3.3). Then the five conditions can't all hold for such cells |
+| choices independent of the hidden state (xiv) | for the settings of a Bell test, "choices tied to the past" is no way out (`FACTS.md`). The item says nothing about choices of preparation (`WHOLE.md`) | see above |
+| second-order form of the law (xiii) | the one-to-one law itself, which the core idea takes for granted here | – |
+
+So the full list doesn't close the gap to quantum bits. It sharpens it: the setting on one side would have to influence the answer on the distant side, without a usable signal. The manuscripts propose neighbourhoods that depend on how the cells were prepared; whether such a law meets the requirements is open (H-Bell). What the other items contribute wasn't examined.

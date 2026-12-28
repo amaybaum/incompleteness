@@ -38,5 +38,5 @@ In the paired-cell worlds of `RESULTS.md`, an observer whose recorder starts ful
 ## What rests on assumptions
 
 - Independent starting bits. They carry the direction of time in this model; the rule itself has none.
-- Finite speed, which OI does not supply.
+- Finite speed. The core idea doesn't supply it; the framework's full list does, by separate sites with bounded coupling (Main §3.3, §4.5).
 - One dimension. In two dimensions a flip can return (an exact example at three ticks).

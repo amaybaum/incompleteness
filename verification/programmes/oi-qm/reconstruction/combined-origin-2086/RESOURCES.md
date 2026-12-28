@@ -14,10 +14,12 @@ Start 09:38 UTC, end 12:38 UTC. Limits: 180 min; 2,700 s processor time; 12 part
 | Processor time, Lean included | 2,700 s | 1,160 s: 780 s Lean, 380 s programs, of these 185 s for running all published programs again. A margin of 10 s covers one small program run outside the counter |
 | Participants, coordinator included | 12 | 12: coordinator, 5 first investigators, 2 follow-up, 2 critics, 1 Lean, 1 final reader |
 | At once | 6 | 7 for about three minutes (deviation 1), otherwise at most 6 |
-| Ordinary automatic checks started | 8 | 7 with the final commit |
+| Ordinary automatic checks started | 8 | 8, with the correction described below |
 | Protected for verification | 45 min, 600 s | verification began at 11:04; more than both remained |
 | Web searches | not limited | 3, for earlier literature |
 
 New Lean: 21 files, 6,949 lines (`LEAN.md`). No line ceiling was set for this round.
 
 **Before this round.** The previous round (Round 5) wrote 3,780 lines of Lean, above its ceiling, and used critic verification files, one additional manuscript reader and two extra searches beyond its plan. The owner accepted this deviation on 28 December 2026 within the conditional scope of that round. The acceptance gives no general permission to exceed limits.
+
+**After the receipt.** One more checkpoint, with the last of the 8 automatic check starts, corrects how "OI" is used in these files (`CORRECTIONS.md`, last part). No further scientific work was done.

@@ -22,7 +22,7 @@ Then the Bell value is at most 2: a contradiction. With errors, the mismatch mus
 
 OI says that the whole has an actual state, and a record is part of it. So every record is a fact, even that of a single cell. Then one of these must hold:
 - **an influence at a distance that depends on erased facts.** Kept records may all stay as they are; only *new* answers are affected. H-Bell allows such an influence, but doesn't say so. Someone who still knew the erased value would get a signal; but then it wasn't erased;
-- choices aren't free;
+- choices aren't free. The framework's full list excludes this (Main §4.5, item xiv);
 - undoing fails for the records of real observers. Then the main theorem doesn't cover those observers.
 
 A rule of the first kind exists: draw each new answer with the quantum chance given all records that exist now; never change a kept record; drop undone ones. It gives all quantum chances (computed for three records made and undone in two orders). It needs one order of events, and it must be said what counts as a record.

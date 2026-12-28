@@ -1,6 +1,6 @@
 # Physical assumptions
 
-For each: what it says in the laboratory, whether OI supplies it, what happens without it, whether it is close to the result (circular), and what it could replace. Sources and marks are in `RESULTS.md` and `MAP.md`.
+For each: what it says in the laboratory, whether the core idea of OI supplies it (for the framework's full list see `MAP.md`, part F), what happens without it, whether it is close to the result (circular), and what it could replace. Sources and marks are in `RESULTS.md` and `MAP.md`.
 
 | Assumption | In the laboratory | From OI? | Without it | Circular? | Replaces |
 |---|---|---|---|---|---|
