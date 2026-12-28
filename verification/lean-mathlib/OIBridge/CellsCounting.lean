@@ -36,9 +36,10 @@ theorem gram4 : ∃ l0 l1 l2 l3 : ℝ, l3 = B (W.prod (dr C (EuclideanSpace.sing
       inner ℝ (C.vec x) (C.vec x') * (W.u _ y * W.u _ y' * l1 + inner ℝ (C.vec y) (C.vec y') * l3) := by
   let e : E3 := EuclideanSpace.single 0 1
   have he : ‖e‖ = 1 := by simp [e]
-  refine ⟨B (W.prod X.c X.c) (W.prod X.c X.c), B (W.prod (dr C e) X.c) (W.prod (dr C e) X.c), B (W.prod X.c (dr C e)) (W.prod X.c (dr C e)), _, rfl,
-    fun x x' y y' => ?_⟩
-  have h1 := iso_form C (B.compl₁₂ ((W.prod (s := W.cell) (t := W.cell)).flip y) ((W.prod (s := W.cell) (t := W.cell)).flip y'))
+  refine ⟨B (W.prod X.c X.c) (W.prod X.c X.c), B (W.prod (dr C e) X.c) (W.prod (dr C e) X.c),
+    B (W.prod X.c (dr C e)) (W.prod X.c (dr C e)), _, rfl, fun x x' y y' => ?_⟩
+  have h1 := iso_form C (B.compl₁₂ ((W.prod (s := W.cell) (t := W.cell)).flip y)
+    ((W.prod (s := W.cell) (t := W.cell)).flip y'))
     (fun α hα x x' => by
       obtain ⟨L, m, p, -⟩ := act1 C hU G hα
       have := inv L m (W.prod x y) (W.prod x' y')
@@ -77,12 +78,11 @@ theorem gram (pos : ∀ x, 0 ≤ B x x) : ∃ l0 l : ℝ, 0 ≤ l ∧ ∀ x x' y
     have h1 : K.g (W.prod X.c (K.r - X.c)) = (1/2 : ℝ) • W.prod a (Ta K.r - X.c) +
         (1/2 : ℝ) • W.prod (X.opp a) (Tb K.r - X.c) := by
       have sp : ∀ y : W.V, W.prod X.c y = (1/2 : ℝ) • W.prod a y + (1/2 : ℝ) • W.prod (X.opp a) y := fun y =>
-        (congrArg (fun q => W.prod q y) hc).trans (by simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply])
+        (congrArg (fun q => W.prod q y) hc).trans (by simp [map_add, map_smul])
       rw [sp, map_add, map_smul, map_smul, ha1, hb1, map_sub Ta, map_sub Tb, ca, cb]
     have h2 := inv K.g K.g_mem (W.prod X.c (K.r - X.c)) (W.prod X.c (K.r - X.c))
     have u1 := W.Ω_unit sa.1
     have u2 := W.Ω_unit sb.1
-    have u3 := W.Ω_unit K.r_sharp.1
     have n1 := inner_self_one (C.norm_sharp sa)
     have n2 := inner_self_one (C.norm_sharp sb)
     have n3 := inner_self_one (C.norm_sharp K.r_sharp)
@@ -90,19 +90,16 @@ theorem gram (pos : ∀ x, 0 ≤ B x x) : ∃ l0 l : ℝ, 0 ≤ l ∧ ∀ x x' y
       have := (inner_eq_one_iff_of_norm_eq_one (C.norm_sharp sa) (C.norm_sharp sb)).1 h
       rw [C.ext (u1.trans u2.symm) this, v2] at v1; norm_num at v1
     rw [h1] at h2
-    have w1 : W.u _ (Ta K.r - X.c) = 0 := by rw [map_sub, u1, X.u_c, sub_self]
-    have w2 : W.u _ (Tb K.r - X.c) = 0 := by rw [map_sub, u2, X.u_c, sub_self]
-    have w3 : W.u _ (K.r - X.c) = 0 := by rw [map_sub, u3, X.u_c, sub_self]
-    have q1 : C.vec (Ta K.r - X.c) = C.vec (Ta K.r) := by rw [map_sub, C.vec_c, sub_zero]
-    have q2 : C.vec (Tb K.r - X.c) = C.vec (Tb K.r) := by rw [map_sub, C.vec_c, sub_zero]
-    have q3 : C.vec (K.r - X.c) = C.vec K.r := by rw [map_sub, C.vec_c, sub_zero]
+    have dir : ∀ {y}, W.Sharp y → W.u _ (y - X.c) = 0 ∧ C.vec (y - X.c) = C.vec y := fun h =>
+      ⟨by rw [map_sub, W.Ω_unit h.1, X.u_c, sub_self], by rw [map_sub, C.vec_c, sub_zero]⟩
+    obtain ⟨⟨w1, q1⟩, ⟨w2, q2⟩, w3, q3⟩ := And.intro (dir sa) (And.intro (dir sb) (dir K.r_sharp))
     have q4 := C.vec_opp a
     generalize Ta K.r - X.c = y1 at *
     generalize Tb K.r - X.c = y2 at *
     generalize K.r - X.c = y3 at *
     generalize X.opp a = a' at *
-    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, gr, w1, w2, w3, q1, q2, q3, q4, X.u_c, C.vec_c,
-      ua, ua', inner_neg_left, inner_neg_right, na, n1, n2, n3, inner_zero_left, smul_eq_mul,
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, gr, w1, w2, w3, q1, q2, q3,
+      q4, X.u_c, C.vec_c, ua, ua', inner_neg_left, inner_neg_right, na, n1, n2, n3, inner_zero_left, smul_eq_mul,
       real_inner_comm (C.vec (Ta K.r)) (C.vec (Tb K.r))] at h2
     have h4 : (l2 - l3) * (inner ℝ (C.vec (Ta K.r)) (C.vec (Tb K.r)) - 1) = 0 := by linear_combination 2 * h2
     exact sub_eq_zero.1 ((mul_eq_zero.1 h4).resolve_right (sub_ne_zero.2 ne))
@@ -130,9 +127,9 @@ theorem gram (pos : ∀ x, 0 ≤ B x x) : ∃ l0 l : ℝ, 0 ≤ l ∧ ∀ x x' y
     have h2 := inv K.g K.g_mem (W.prod x X.c) (W.prod x X.c)
     rw [h1] at h2
     have uz' : W.u _ (X.opp K.z) = 1 := W.Ω_unit (X.opp_sharp sz).1
-    simp only [map_sub B, map_smul B, map_sub (B _), map_smul (B _), LinearMap.sub_apply, LinearMap.smul_apply, gr, u_dr, vec_dr, uz, uz',
-      X.u_c, C.vec_c, C.vec_opp, inner_neg_left, inner_neg_right, nz, inner_self_one hυ, ux, vx, inner_zero_left,
-      smul_eq_mul] at h2
+    simp only [map_sub B, map_smul B, map_sub (B _), map_smul (B _), LinearMap.sub_apply, LinearMap.smul_apply,
+      gr, u_dr, vec_dr, uz, uz', X.u_c, C.vec_c, C.vec_opp, inner_neg_left, inner_neg_right, nz,
+      inner_self_one hυ, ux, vx, inner_zero_left, smul_eq_mul] at h2
     linear_combination -h2
   exact ⟨l0, l3, h3 ▸ pos _, fun x x' y y' => by have := gr x x' y y'; rwa [e1, e2] at this⟩
 
@@ -245,7 +242,8 @@ theorem sharp_visible (sy : ∀ x y, B x y = B y x) (pos : ∀ x, 0 ≤ B x x) (
   rw [← eη] at hη
   have eP : P = Vis C m A0 A + η := by rw [eη]; abel
   have BV : ∀ A0 A A0' A', B (Vis C m A0 A) (Vis C m A0' A') = l0 * (W.u _ A0 * W.u _ A0') +
-      l * (inner ℝ (C.vec A0) (C.vec A0') + ∑ j, (W.u _ (A j) * W.u _ (A' j) + inner ℝ (C.vec (A j)) (C.vec (A' j)))) := by
+      l * (inner ℝ (C.vec A0) (C.vec A0') +
+        ∑ j, (W.u _ (A j) * W.u _ (A' j) + inner ℝ (C.vec (A j)) (C.vec (A' j)))) := by
     intro A0 A A0' A'
     simp only [Vis, map_add, map_sum, LinearMap.add_apply, LinearMap.sum_apply, gr, u_dr, vec_dr, X.u_c, C.vec_c,
       mm, Fin.sum_univ_three, inner_zero_left, inner_zero_right]
@@ -278,8 +276,8 @@ theorem sharp_visible (sy : ∀ x y, B x y = B y x) (pos : ∀ x, 0 ≤ B x x) (
     simp only [u_tu, vec_tu, map_smul, rho_rho, uA, smul_eq_mul, real_inner_smul_right] at h1
     refine h1.trans (le_of_eq ?_)
     simp only [Fin.sum_univ_three]; ring
-  have r1 : ∀ i j, inner ℝ (C.vec (A j)) (rho (n i) (C.vec (A j))) = t j * t j * (2 * (if j = i then 1 else 0) - 1) := by
-    intro i j
+  have r1 : ∀ i j, inner ℝ (C.vec (A j)) (rho (n i) (C.vec (A j))) =
+      t j * t j * (2 * (if j = i then 1 else 0) - 1) := fun i j => by
     simp only [hA, rho, inner_sub_right, real_inner_smul_left, real_inner_smul_right, nn]
     split_ifs with h <;> simp <;> ring
   have r2 : ∀ i, inner ℝ (C.vec A0) (rho (n i) (C.vec A0)) = 2 * (inner ℝ (C.vec A0) (n i) * inner ℝ (n i) (C.vec A0)) -
@@ -291,7 +289,8 @@ theorem sharp_visible (sy : ∀ x y, B x y = B y x) (pos : ∀ x, 0 ≤ B x x) (
   have k1 := key 0 1
   have k2 := key 1 2
   have k3 := key 2 0
-  have k0 : l0 + 3 * l = l0 + l * (inner ℝ (C.vec A0) (C.vec A0) + ∑ j, (W.u _ (A j) * W.u _ (A j) + t j * t j)) + B η η := by
+  have k0 : l0 + 3 * l = l0 + l * (inner ℝ (C.vec A0) (C.vec A0) +
+      ∑ j, (W.u _ (A j) * W.u _ (A j) + t j * t j)) + B η η := by
     rw [← self']
     conv_lhs => rw [eP]
     rw [map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, Bη, Bη', BV, uA]

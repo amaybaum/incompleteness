@@ -1,6 +1,6 @@
 import numpy as np, itertools
 I=np.eye(2);X=np.array([[0,1],[1,0]]);Y=np.array([[0,-1j],[1j,0]]);Z=np.diag([1,-1]);k=np.kron
-C=k((I+Z)/2,I)+k((I-Z)/2,X); g=lambda m:C @ m@C.conj().T
+C=k((I+Z)/2,I)+k((I-Z)/2,X); g=lambda m:C @ m @ C.conj().T
 L={'1':I,'X':X,'Y':Y,'Z':Z}
 for a,b in itertools.product('1XYZ',repeat=2):
   m=g(k(L[a],L[b]))
@@ -20,4 +20,4 @@ for _ in range(20000):
 print('min of (1-2tr rr+(p1-pj)^2) - q p1 =',w)
 A=rng.normal(size=(4,4))+1j*rng.normal(size=(4,4));r=A @ A.conj().T;r/=np.trace(r);d=rng.normal(size=4)+0j;d/=np.linalg.norm(d)
 U=np.eye(4)-2*np.outer(d,d.conj());e=lambda M:(d.conj()@M @ d).real
-print('variance formula',np.isclose(np.trace(r @ U@r @ U).real,np.trace(r @ r).real-4*(e(r @ r)-e(r)**2)))
+print('variance formula',np.isclose(np.trace(r @ U @ r @ U).real,np.trace(r @ r).real-4*(e(r @ r)-e(r)**2)))

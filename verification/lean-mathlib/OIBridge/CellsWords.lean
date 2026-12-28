@@ -226,7 +226,7 @@ theorem lim_apply {f : ℕ → W.E s →ₗ[ℝ] W.E s} {g : W.E s →ₗ[ℝ] W
     conv_lhs => rw [← B.sum_repr v, map_sum]
     exact Finset.sum_congr rfl fun i _ => map_smul _ _ _
   rw [show (fun k => f k (v k)) = fun k => ∑ i, B.repr (v k) i • f k (B i) from funext fun k => e _ _, e g w]
-  refine tendsto_finset_sum _ fun i _ => Tendsto.smul ?_ (h _)
+  refine tendsto_finsetSum _ fun i _ => Tendsto.smul ?_ (h _)
   have hc : Continuous fun v => B.repr v i := (B.coord i).continuous_of_finiteDimensional
   exact (hc.tendsto w).comp hv
 

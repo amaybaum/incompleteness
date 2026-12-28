@@ -104,7 +104,8 @@ end geometry
 
 /-- a scalar product on the vectors of a system, kept by every invertible law of the body of states -/
 theorem exists_form (s : W.Sys) : ∃ B : W.E s →ₗ[ℝ] W.E s →ₗ[ℝ] ℝ, (∀ x y, B x y = B y x) ∧ (∀ x, 0 ≤ B x x) ∧
-    (∀ x, B x x = 0 → x = 0) ∧ ∀ L : W.E s ≃ₗ[ℝ] W.E s, (∀ x, L x ∈ W.Ω s ↔ x ∈ W.Ω s) → ∀ x y, B (L x) (L y) = B x y := by
+    (∀ x, B x x = 0 → x = 0) ∧
+    ∀ L : W.E s ≃ₗ[ℝ] W.E s, (∀ x, L x ∈ W.Ω s ↔ x ∈ W.Ω s) → ∀ x y, B (L x) (L y) = B x y := by
   borelize (W.E s)
   obtain ⟨K, hK⟩ : ∃ K, K = closure (convexHull ℝ (W.Ω s ∪ -W.Ω s)) := ⟨_, rfl⟩
   have hKv : Convex ℝ K := hK ▸ (convex_convexHull ℝ _).closure
@@ -124,7 +125,8 @@ theorem exists_form (s : W.Sys) : ∃ B : W.E s →ₗ[ℝ] W.E s →ₗ[ℝ] �
   obtain ⟨Φ, hΦ⟩ := exists_coordinates hKc hi
   refine ⟨LinearMap.mk₂ ℝ (fun x y => inner ℝ (Φ x) (Φ y)) (fun x y z => by rw [map_add, inner_add_left])
     (fun c x y => by rw [map_smul, real_inner_smul_left]; rfl) (fun x y z => by rw [map_add, inner_add_right])
-    (fun c x y => by rw [map_smul, real_inner_smul_right]; rfl), fun x y => ?_, fun x => ?_, fun x h => ?_, fun L hL x y => ?_⟩
+    (fun c x y => by rw [map_smul, real_inner_smul_right]; rfl), fun x y => ?_,
+    fun x => ?_, fun x h => ?_, fun L hL x y => ?_⟩
   · simp only [LinearMap.mk₂_apply]; exact real_inner_comm _ _
   · simp only [LinearMap.mk₂_apply]; exact real_inner_self_nonneg
   · simp only [LinearMap.mk₂_apply] at h; simpa using h
@@ -237,8 +239,7 @@ theorem iso_form (f : W.V →ₗ[ℝ] W.V →ₗ[ℝ] ℝ)
     have h3 : rho (‖v + e‖⁻¹ • (v + e)) v = e := by
       rw [rho, real_inner_smul_right, smul_smul]
       have : 2 * (‖v + e‖⁻¹ * inner ℝ v (v + e)) * ‖v + e‖⁻¹ = 1 := by
-        have : 2 * (‖v + e‖⁻¹ * inner ℝ v (v + e)) * ‖v + e‖⁻¹ = (2 * inner ℝ v (v + e)) * (‖v + e‖⁻¹ * ‖v + e‖⁻¹) := by ring
-        rw [this, ← h2]; field_simp
+        field_simp; linarith
       rw [this]; module
     rw [tu_dr, h3] at h1; exact h1.symm
   have a4 : ∀ v v' : E3, f (dr C v) (dr C v') = inner ℝ v v' * f (dr C e) (dr C e) := fun v v' => by

@@ -26,3 +26,7 @@ Qu.links_hold : ∃ (W : World) (Z : W.Labels) (C : Common W Z), StrongLink Z C.
 parts: labels (all fields, also groups, rel_val, rel_mid), ctc_coh, recC, common, strong, three_even (exactly 1/2), no_covert, count_alike.
 strong uses two questions at right angles in place of three: agreement <= 3/2 for mixtures of products, 2 for the link.
 part_of_notes (any world): `Notes` gives the `part` half of Coherent for every contact. -/
+
+/- CellsRegroup.lean: `Labels.regroup (Z : W.Labels) : W.Regroup`, `Labels.onlyCells`.
+CellsTransfer.lean: `World.exists_even`, `Record.turn_state`, `World.blank_transfer` (statement as in CellsStub.lean).
+L2/draft_pack.lean is a superseded draft that does not compile. -/

@@ -20,9 +20,6 @@ def lf : (t : Tree) → I (t.sys QW) ≃ (t.L → Fin 2)
   | .leaf => (Equiv.funUnique Unit (Fin 2)).symm
   | .node s t => (Equiv.prodCongr (lf s) (lf t)).trans (Equiv.sumArrowEquivProdArrow _ _ _).symm
 
-theorem lf_node (s t : Tree) (i : I (s.sys QW)) (j : I (t.sys QW)) :
-    lf (.node s t) (i, j) = Sum.elim (lf s i) (lf t j) := rfl
-
 /-- the labels, when the cells are renamed -/
 def rl {s t : Tree} (σ : s.L ≃ t.L) : I (s.sys QW) ≃ I (t.sys QW) :=
   (lf s).trans ((Equiv.arrowCongr σ (Equiv.refl _)).trans (lf t).symm)
@@ -71,7 +68,6 @@ theorem ren_kr_assoc (x : H ι) (y : H κ) (z : H μ) :
     ren (Equiv.prodAssoc ι κ μ) (kr (kr x y) z) = kr x (kr y z) := by
   refine Subtype.ext ?_
   ext ⟨i, k, m⟩ ⟨j, l, n⟩; exact mul_assoc _ _ _
-theorem ren_ren (e : ι ≃ κ) (f : κ ≃ μ) (x : H ι) : ren f (ren e x) = ren (e.trans f) x := rfl
 
 /-- readings on the second part, both parts renamed -/
 theorem pR_ren (e : ι ≃ ι') (f : κ ≃ κ') (r : H κ') (r' : H κ)
@@ -85,8 +81,6 @@ theorem pR_ren (e : ι ≃ ι') (f : κ ≃ κ') (r : H κ') (r' : H κ)
   rw [← f.sum_comp]
   refine Finset.sum_congr rfl fun k _ => ?_
   simp
-
-theorem pR_comm (r : H ι) (z : H (ι × κ)) : pR r (ren (Equiv.prodComm ι κ) z) = pL r z := rfl
 
 theorem one_sub (f : κ ≃ κ') : ((oneH : H κ) : Matrix κ κ ℂ) = ((oneH : H κ') : Matrix κ' κ' ℂ).submatrix f f :=
   (submatrix_one_equiv f).symm
@@ -213,8 +207,10 @@ noncomputable def common : Common QW labels where
 /-- the first question, and one at right angles to it -/
 noncomputable def zq : QW.Read QW.cell := ask (st k0 k0_star)
 noncomputable def xq : QW.Read QW.cell := ask (st pl pl_star)
-theorem zq_val (p : QW.V) : QW.val zq p = pair (ι := Fin 2) k0 p := congrArg (fun m => pair (ι := Fin 2) m p) (ask_m k0_pj)
-theorem xq_val (p : QW.V) : QW.val xq p = pair (ι := Fin 2) pl p := congrArg (fun m => pair (ι := Fin 2) m p) (ask_m pl_pj)
+theorem zq_val (p : QW.V) : QW.val zq p = pair (ι := Fin 2) k0 p :=
+  congrArg (fun m => pair (ι := Fin 2) m p) (ask_m k0_pj)
+theorem xq_val (p : QW.V) : QW.val xq p = pair (ι := Fin 2) pl p :=
+  congrArg (fun m => pair (ι := Fin 2) m p) (ask_m pl_pj)
 
 /-- how often two questions, asked on both cells, give the same answers -/
 noncomputable def agree : QW.P →ₗ[ℝ] ℝ :=

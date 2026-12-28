@@ -46,7 +46,7 @@ Confirmed for a law L on ((cell 1, recorder, R), helper) if these are stated:
 3. **phi is used with "everything else" = (actual recorder, R),** and there it needs its own fresh recorder and its own fresh helper.
 
 Then q(phi X0) + q(phi' X0) = 0, both >= 0, so q(X) = 0. Right. In (i) of the lemma "the helper ends in z0 if cell 1 is in a or a'" is enough for an unlinked recorder: the chance depends only on the recorder's own state.
-T1 word checked: cell 1 in a': x*z -> B^-1x*w -> B^-1x*w' -> S_b x*z' -> S_b x*z. L1's `blank_transfer` (law `g.turn`) is the same. It needs C to do nothing at all for a, linked recorder included.
+T1 word checked: cell 1 in a': x*z -> B^-1x*w -> B^-1x*w' -> S_b x*z' -> S_b x*z. L1's `blank_transfer` (law `g.turn`) is the same. It needs C to do nothing for a only on an unlinked recorder: the helper is in the sharp state w, w', z or z' each time C acts on it. (Corrected 07:40; I had asked for more.)
 A limit of three-cell laws (L1's `word`) keeps all three conditions if J reverses a direction. Right.
 
 ## (iv) End of part A for one question

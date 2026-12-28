@@ -54,10 +54,10 @@ theorem halve (T : A) (n : ℕ) (hn : 1 ≤ n) (h : ‖T ^ n - 1‖ < 1) :
 
 omit [NormedAlgebra ℝ A] in
 /-- a bounded sequence has a limit -/
-theorem exists_late [ProperSpace A] {u : ℕ → A} {C : ℝ} (h : ∀ k, ‖u k‖ ≤ C) : ∃ L, Tendsto u late (𝓝 L) := by
+theorem exists_late (U : Ultrafilter ℕ) [ProperSpace A] {u : ℕ → A} {C : ℝ} (h : ∀ k, ‖u k‖ ≤ C) :
+    ∃ L, Tendsto u U (𝓝 L) := by
   obtain ⟨L, -, hL⟩ := (isCompact_closedBall (0 : A) C).ultrafilter_le_nhds'
-    ((Filter.hyperfilter ℕ : Ultrafilter ℕ).map u)
-    (Filter.mem_map.2 (Filter.univ_mem' fun k => by simpa using h k))
+    (U.map u) (Filter.mem_map.2 (Filter.univ_mem' fun k => by simpa using h k))
   exact ⟨L, hL⟩
 
 /-- **Halving lemma.** `T` can be undone, its repetitions and those of its inverse stay bounded. Then some
@@ -88,7 +88,7 @@ theorem halving_ring [ProperSpace A] {T S : A} (h' : T * S = 1) (hT : ∃ C, ∀
       · exact ⟨k, hk, h6, h7.trans_lt h3⟩
     choose k h1 h2 h3 using this
     obtain ⟨C, hC⟩ := hT
-    obtain ⟨J, hJ⟩ := exists_late (u := fun j => T ^ k j) fun j => hC _
+    obtain ⟨J, hJ⟩ := exists_late (hyperfilter ℕ) (u := fun j => T ^ k j) fun j => hC _
     refine .inl ⟨k, J, h1, hJ, tendsto_nhds_unique (hJ.mul hJ) (lim1 _ h3), fun h => ?_⟩
     have := ge_of_tendsto (hJ.sub_const 1).norm (Eventually.of_forall h2)
     rw [h, sub_self, norm_zero] at this; norm_num at this
@@ -130,19 +130,19 @@ theorem keep_symm {T : E ≃ₗ[ℝ] E} (hT : ∀ x, T x ∈ Ω ↔ x ∈ Ω) (x
   rw [← hT, T.apply_symm_apply]
 
 omit [FiniteDimensional ℝ E] in
-theorem apply_late {T : ℕ → E →L[ℝ] E} {L : E →L[ℝ] E} (h : Tendsto T late (𝓝 L)) (x : E) :
-    Tendsto (fun k => T k x) late (𝓝 (L x)) := ((ContinuousLinearMap.apply ℝ E x).continuous.tendsto L).comp h
+theorem apply_late {l : Filter ℕ} {T : ℕ → E →L[ℝ] E} {L : E →L[ℝ] E} (h : Tendsto T l (𝓝 L)) (x : E) :
+    Tendsto (fun k => T k x) l (𝓝 (L x)) := ((ContinuousLinearMap.apply ℝ E x).continuous.tendsto L).comp h
 
 /-- One-to-one laws of a body have a limit of the same kind, and the inverses tend to its inverse. -/
-theorem exists_equiv (hc : IsCompact Ω) (hs : Submodule.span ℝ Ω = ⊤) (T : ℕ → E ≃ₗ[ℝ] E)
+theorem exists_equiv (U : Ultrafilter ℕ) (hc : IsCompact Ω) (hs : Submodule.span ℝ Ω = ⊤) (T : ℕ → E ≃ₗ[ℝ] E)
     (hT : ∀ k x, T k x ∈ Ω ↔ x ∈ Ω) : ∃ L : E ≃ₗ[ℝ] E, (∀ x, L x ∈ Ω ↔ x ∈ Ω) ∧
-      (∀ x, Tendsto (fun k => T k x) late (𝓝 (L x))) ∧
-      ∀ x, Tendsto (fun k => (T k).symm x) late (𝓝 (L.symm x)) := by
+      (∀ x, Tendsto (fun k => T k x) U (𝓝 (L x))) ∧
+      ∀ x, Tendsto (fun k => (T k).symm x) U (𝓝 (L.symm x)) := by
   have : ProperSpace (E →L[ℝ] E) := FiniteDimensional.proper ℝ _
   obtain ⟨C, hC⟩ := bounded_all hc hs (T := fun k => cl (T k)) fun k x hx => (hT k x).2 hx
   obtain ⟨D, hD⟩ := bounded_all hc hs (T := fun k => cl (T k).symm) fun k x hx => (keep_symm (hT k) x).2 hx
-  obtain ⟨L, hL⟩ := exists_late hC
-  obtain ⟨M, hM⟩ := exists_late hD
+  obtain ⟨L, hL⟩ := exists_late U hC
+  obtain ⟨M, hM⟩ := exists_late U hD
   have h1 : L * M = 1 := tendsto_nhds_unique (hL.mul hM) (by simp only [cl_symm]; exact tendsto_const_nhds)
   have h2 : M * L = 1 := tendsto_nhds_unique (hM.mul hL) (by simp only [cl_symm']; exact tendsto_const_nhds)
   have k1 : ∀ x ∈ Ω, L x ∈ Ω := fun x hx =>
@@ -170,7 +170,7 @@ theorem halving (hc : IsCompact Ω) (hs : Submodule.span ℝ Ω = ⊤) (T : E �
   have : ProperSpace (E →L[ℝ] E) := FiniteDimensional.proper ℝ _
   rcases halving_ring (cl_symm T) (bounded hc hs fun x hx => (hT x).2 hx)
     (bounded hc hs fun x hx => (keep_symm hT x).2 hx) with ⟨k, J, h1, h2, h3, h4⟩ | ⟨q, h1, h2⟩
-  · obtain ⟨L, k1, k2, -⟩ := exists_equiv hc hs (fun j => T ^ k j) fun j => pow_keeps hT _
+  · obtain ⟨L, k1, k2, -⟩ := exists_equiv (hyperfilter ℕ) hc hs (fun j => T ^ k j) fun j => pow_keeps hT _
     have e : ∀ x, J x = L x := fun x =>
       tendsto_nhds_unique (by simpa only [cl_pow] using apply_late h2 x) (k2 x)
     refine .inl ⟨k, L, h1, k1, k2, fun x => ?_, ?_⟩
@@ -191,14 +191,6 @@ variable {W : World}
 theorem lin_late {s} {F : Type*} [AddCommGroup F] [Module ℝ F] [TopologicalSpace F]
     [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] (f : W.E s →ₗ[ℝ] F) {u : ℕ → W.E s} {x} (h : Tendsto u late (𝓝 x)) :
     Tendsto (fun k => f (u k)) late (𝓝 (f x)) := (f.continuous_of_finiteDimensional.tendsto x).comp h
-
-/-- nothing is done -/
-def Contact.nil (W : World) : W.Contact where
-  g := LinearEquiv.refl ℝ _
-  g_mem _ := Iff.rfl
-  ext _ := LinearEquiv.refl ℝ _
-  ext_mem _ _ := Iff.rfl
-  natural _ _ _ _ := rfl
 
 /-- first `C'`, then `C` -/
 def Contact.mul (C C' : W.Contact) : W.Contact where
@@ -224,7 +216,7 @@ theorem law_late {s} (T : ℕ → W.E s ≃ₗ[ℝ] W.E s) (hT : ∀ k x, T k x 
     ∃ L : W.E s ≃ₗ[ℝ] W.E s, (∀ x, L x ∈ W.Ω s ↔ x ∈ W.Ω s) ∧
       (∀ x, Tendsto (fun k => T k x) late (𝓝 (L x))) ∧
       ∀ x, Tendsto (fun k => (T k).symm x) late (𝓝 (L.symm x)) :=
-  Repeat.exists_equiv (W.Ω_compact s) (W.Ω_span s) T hT
+  Repeat.exists_equiv (hyperfilter ℕ) (W.Ω_compact s) (W.Ω_span s) T hT
 
 /-- the limit of a sequence of contacts, for the pair and for everything it may be linked to at once -/
 noncomputable def Contact.lim (C : ℕ → W.Contact) : W.Contact where
@@ -243,9 +235,6 @@ theorem Contact.lim_g (C : ℕ → W.Contact) (x) : Tendsto (fun k => (C k).g x)
 theorem Contact.lim_ext (C : ℕ → W.Contact) (R x) :
     Tendsto (fun k => (C k).ext R x) late (𝓝 ((Contact.lim C).ext R x)) :=
   (law_late (fun k => (C k).ext R) fun k => (C k).ext_mem R).choose_spec.2.1 x
-theorem Contact.lim_g_symm (C : ℕ → W.Contact) (x) :
-    Tendsto (fun k => (C k).g.symm x) late (𝓝 ((Contact.lim C).g.symm x)) :=
-  (law_late (fun k => (C k).g) fun k => (C k).g_mem).choose_spec.2.2 x
 theorem Contact.lim_ext_symm (C : ℕ → W.Contact) (R x) :
     Tendsto (fun k => ((C k).ext R).symm x) late (𝓝 (((Contact.lim C).ext R).symm x)) :=
   (law_late (fun k => (C k).ext R) fun k => (C k).ext_mem R).choose_spec.2.2 x
@@ -259,8 +248,6 @@ theorem Contact.often_g (x) : Tendsto (fun j => (G.g ^ n j) x) late (𝓝 ((G.of
   Contact.lim_g (fun j => G.pow (n j)) x
 theorem Contact.often_ext (R x) : Tendsto (fun j => (G.ext R ^ n j) x) late (𝓝 ((G.often n).ext R x)) :=
   Contact.lim_ext (fun j => G.pow (n j)) R x
-theorem Contact.often_g_symm (x) : Tendsto (fun j => (G.g ^ n j).symm x) late (𝓝 ((G.often n).g.symm x)) :=
-  Contact.lim_g_symm (fun j => G.pow (n j)) x
 theorem Contact.often_ext_symm (R x) :
     Tendsto (fun j => (G.ext R ^ n j).symm x) late (𝓝 (((G.often n).ext R).symm x)) :=
   Contact.lim_ext_symm (fun j => G.pow (n j)) R x
@@ -285,8 +272,6 @@ section coherent
 set_option allowUnsafeReducibility true in
 attribute [local reducible] Tree.sys
 variable {Z : W.Labels} {G G' : W.Contact}
-
-theorem Coherent.nil : Coherent Z (Contact.nil W) := ⟨fun _ _ _ _ => rfl, fun _ _ _ _ _ => rfl⟩
 
 theorem Coherent.mul (h : Coherent Z G) (h' : Coherent Z G') : Coherent Z (G.mul G') where
   move s t τ z := (congrArg (G.ext _) (h'.move s t τ z)).trans (h.move s t τ _)
@@ -442,16 +427,6 @@ theorem blank_of_half {v : W.V} (h0 : v ≠ 0) (hu : W.u _ v = 0) (hv : J v = v)
   exact (congrArg _ (yes _)).trans ((margR_prod ha.1 _).trans
     ((congrArg _ h1).trans (margR_prod (X.opp_sharp ha).1 _)).symm)
 
-/-- the same with a sharp state that is kept -/
-theorem blank_of_half' {b : W.V} (hb : W.Sharp b) (hv : J b = b) :
-    ∃ G' : Record X a, G'.toContact = G.often n ∧ Coherent Z G'.toContact ∧
-      (∀ y, G'.g (W.prod a y) = W.prod a y) ∧ (∀ y, G'.g (W.prod (X.opp a) y) = W.prod (X.opp a) (J y)) ∧
-      J G'.r = X.opp G'.r ∧ J G'.w = G'.w := by
-  refine blank_of_half ha hc hk h1 h2 hJm hJ hJJ hne (v := b - X.c) (fun e => sharp_ne_opp X hb ?_)
-    (by rw [map_sub, W.Ω_unit hb.1, W.Ω_unit (Exact.c_mem (X := X)), sub_self])
-    (by rw [map_sub, hv, Exact.sym_c J hJm])
-  rw [sub_eq_zero.1 e]; simp only [Exact.opp]; module
-
 /-- Otherwise every direction is reversed, or there is a blank start. -/
 theorem half_cases :
     (∃ G' : Record X a, G'.toContact = G.often n ∧ Coherent Z G'.toContact ∧
@@ -492,68 +467,8 @@ theorem blank_or_universal {Z : W.Labels} {X : W.Exact} {a : W.V} (ha : W.Sharp 
     · exact .inr H
   · exact (not_odd X hB hr h hq hl).elim
 
-namespace Plain
-variable {X : W.Exact} {a : W.V} (G : Plain X a)
-
-theorem keep_no (ha : W.Sharp a) (x) (hx : x ∈ W.Ω _) (h : margL x = X.opp a) : margL (G.g x) = X.opp a :=
-  X.no_only ha _ (W.condR_one_mem ((G.g_mem x).2 hx)) (by
-    rw [G.keeps x hx]; exact (congrArg _ h).trans (X.no ha))
-theorem keep_no' (ha : W.Sharp a) (x) (hx : x ∈ W.Ω _) (h : margL x = X.opp a) :
-    margL (G.g.symm x) = X.opp a :=
-  X.no_only ha _ (W.condR_one_mem ((G.inv.g_mem x).2 hx)) (by
-    have := G.keeps _ ((G.inv.g_mem x).2 hx)
-    simp only [Contact.inv, LinearEquiv.apply_symm_apply] at this
-    exact this.symm.trans ((congrArg _ h).trans (X.no ha)))
-
-/-- what the contact does to the recorder when the cell is in the opposite state -/
-noncomputable def Vb (ha : W.Sharp a) (hU : W.Unlinked) : W.V ≃ₗ[ℝ] W.V :=
-  LinearEquiv.ofLinearMap (U G.g (X.opp a)) (U G.g.symm (X.opp a))
-    (LinearMap.ext fun y => by
-      simpa using U_symm_U (g := G.g.symm) G.inv.g_mem hU (X.opp_sharp ha) (G.keep_no' ha) y)
-    (LinearMap.ext fun y => by simpa using U_symm_U G.g_mem hU (X.opp_sharp ha) (G.keep_no ha) y)
-
-theorem g_no (ha : W.Sharp a) (hU : W.Unlinked) (y : W.V) :
-    G.g (W.prod (X.opp a) y) = W.prod (X.opp a) (G.Vb ha hU y) :=
-  U_split G.g_mem hU (X.opp_sharp ha) (G.keep_no ha) y
-
-/-- If nothing happens when the cell is in `a`, the start that records is turned into its opposite when
-the cell is in the opposite state. -/
-theorem Vb_r (ha : W.Sharp a) (hU : W.Unlinked) (h : ∀ y, G.g (W.prod a y) = W.prod a y) :
-    G.Vb ha hU G.r = X.opp G.r := by
-  have h1 : W.val G.f G.r = 1 := by
-    have := G.rec_yes
-    rw [h] at this; exact (congrArg _ (margR_prod ha.1 _)).symm.trans this
-  have h2 : W.val G.f (G.Vb ha hU G.r) = 0 := G.rec_no
-  have hr := G.r_sharp.1
-  have hv := (slice_mem (X.opp_sharp ha).1 (G.g_no ha hU) _).2 hr
-  have p1 := W.val_nonneg G.f (Exact.opp_mem (X := X) hr)
-  have p2 := val_le_one G.f (Exact.opp_mem (X := X) hv)
-  have o : ∀ x, W.val G.f (X.opp x) = 2 * W.val G.f X.c - W.val G.f x := fun x => by simp [Exact.opp]
-  rw [o, h1] at p1
-  rw [o, h2] at p2
-  have hc : W.val G.f X.c = 1 / 2 := by linarith
-  have v0 : ∀ x ∈ W.K, W.val (W.compl G.f) x = 1 - W.val G.f x := fun x hx => by
-    rw [W.val_compl, LinearMap.sub_apply, W.Ω_unit hx]
-  have := Exact.zero_unique (X := X) (φ := W.val (W.compl G.f)) (fun x hx => W.val_nonneg _ hx)
-    (by rw [v0 _ (Exact.c_mem (X := X)), hc]; norm_num) hr (Exact.opp_mem (X := X) hv)
-    (by rw [v0 _ hr, h1, sub_self]) (by rw [v0 _ (Exact.opp_mem (X := X) hv), o, h2, hc]; norm_num)
-  have h3 := congrArg X.opp this
-  rw [Exact.opp_opp] at h3; exact h3.symm
-end Plain
-
-/-- **Blank or universal** for a record that does nothing if the cell is in `a`. -/
-theorem Rec.blank_or_universal {Z : W.Labels} {X : W.Exact} {a : W.V} (hU : W.Unlinked) (ha : W.Sharp a)
-    (G : Rec Z X a) (h : ∀ y, G.g (W.prod a y) = W.prod a y) :
-    ∃ n : ℕ → ℕ, (∀ j, 1 ≤ n j) ∧
-      ((∃ G' : Record X a, G'.toContact = G.toContact.often n ∧ Coherent Z G'.toContact ∧
-          ∀ y, G'.g (W.prod a y) = W.prod a y) ∨
-        ∃ G' : Rec Z X a, G'.toContact = G.toContact.often n ∧ (∀ y, G'.g (W.prod a y) = W.prod a y) ∧
-          ∀ y, G'.g (W.prod (X.opp a) y) = W.prod (X.opp a) ((2 * W.u _ y) • X.c - y)) :=
-  World.blank_or_universal ha G.coh G.keeps h (G.g_no ha hU) G.r_sharp (G.Vb_r ha hU h)
-
 end World
 end OIBridge.Cells
 #print axioms OIBridge.Cells.Repeat.halving
 #print axioms OIBridge.Cells.World.Coherent.often
 #print axioms OIBridge.Cells.World.blank_or_universal
-#print axioms OIBridge.Cells.World.Rec.blank_or_universal

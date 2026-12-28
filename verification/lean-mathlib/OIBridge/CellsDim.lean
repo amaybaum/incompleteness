@@ -105,16 +105,12 @@ theorem dim_le_three {n : ℕ} (C : Coord X n) : n ≤ 3 := by
   have he : ∀ j k, inner ℝ (e j) (e k) = if j = k then (1 : ℝ) else 0 := fun j k => by
     simp [e, EuclideanSpace.inner_single_left, hi]
   have hen : ∀ j, ‖e j‖ = 1 := fun j => by simp [e]
-  let s : ℝ := Real.sqrt 2 / 2
-  have hs : s * s = 1 / 2 := by
-    have := Real.mul_self_sqrt (show (0:ℝ) ≤ 2 by norm_num)
-    simp only [s]; nlinarith
-  let β := s • (e 0 + e 1)
+  let β := (3/5 : ℝ) • e 0 + (4/5 : ℝ) • e 1
   have hβ : ‖β‖ = 1 := by
     have : ‖β‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq]
       simp only [β, real_inner_smul_left, real_inner_smul_right, inner_add_left, inner_add_right, he]
-      simp; linarith
+      norm_num
     nlinarith [norm_nonneg β]
   have ha := C.sharp_pt (hen 0)
   have hb := C.sharp_pt hβ
@@ -127,23 +123,19 @@ theorem dim_le_three {n : ℕ} (C : Coord X n) : n ≤ 3 := by
     simp only [R]; rw [Coord.u_turn _ hb hU, Coord.u_turn _ ha hU, Coord.u_turn _ hb hU, Coord.u_turn _ ha hU]
   have vR : ∀ x, C.vec (R x) = _ := fun x => by
     simp only [R]; rw [C.vec_turn _ hb hU, C.vec_turn _ ha hU, C.vec_turn _ hb hU, C.vec_turn _ ha hU]
-  -- the two directions `e 2`, `e 3` are left alone, `e 0` is reversed
+  -- the two directions `e 2`, `e 3` are left alone, `e 0` isn't
   have R2 : ∀ t : ℝ, ∀ j, j = 2 ∨ j = 3 → R (C.pt 1 (t • e j)) = C.pt 1 (t • e j) := by
     intro t j hj
     refine C.ext (uR _) ?_
     rw [vR]
     rcases hj with rfl | rfl <;>
       simp [β, inner_add_right, real_inner_smul_left, real_inner_smul_right, he]
-  have R0 : C.vec (R (C.pt 1 (e 0))) = -e 0 := by
+  have R0 : inner ℝ (C.vec (R (C.pt 1 (e 0)))) (e 0) = (-527/625 : ℝ) := by
     rw [vR]
     simp only [C.vec_pt, β, inner_sub_left, inner_add_right, inner_add_left, real_inner_smul_left,
       real_inner_smul_right, he]
-    simp only [smul_smul, smul_add]
-    simp
-    have h1 : 2 * s * s = 1 := by linarith
-    match_scalars <;> nlinarith [hs]
+    norm_num
   have hc : X.c = (1/2 : ℝ) • w + (1/2 : ℝ) • X.opp w := by module
-  have hcK := Exact.c_mem (X := X)
   have Lc : ∀ x, L (W.prod x X.c) =
       (1/2 : ℝ) • W.prod x w + (1/2 : ℝ) • W.prod (R x) (X.opp w) := fun x => by
     conv_lhs => rw [hc]
@@ -160,130 +152,72 @@ theorem dim_le_three {n : ℕ} (C : Coord X n) : n ≤ 3 := by
       margL (L x) = v t j := fun t j ht hj =>
     keeps_of_center (X := X) hU hL (hv t j ht) (Lv t j hj)
   have hLs : ∀ x, L.symm x ∈ W.Ω _ ↔ x ∈ W.Ω _ := fun x => by rw [← hL]; simp
-  have k2 : ∀ t j (ht : t = 1 ∨ t = -1), j = 2 ∨ j = 3 → ∀ x ∈ W.Ω _, margL x = v t j →
-      margL (L.symm x) = v t j := fun t j ht hj =>
-    keeps_of_center (X := X) hU hLs (hv t j ht)
-      (by rw [LinearEquiv.symm_apply_eq]; exact (Lv t j hj).symm)
+  have k2 : ∀ x ∈ W.Ω _, margL x = v 1 2 → margL (L.symm x) = v 1 2 :=
+    keeps_of_center (X := X) hU hLs (hv 1 2 (.inl rfl))
+      (by rw [LinearEquiv.symm_apply_eq]; exact (Lv 1 2 (.inl rfl)).symm)
   have spl : ∀ t j (ht : t = 1 ∨ t = -1), j = 2 ∨ j = 3 → ∀ y,
       L (W.prod (v t j) y) = W.prod (v t j) (U L (v t j) y) := fun t j ht hj y =>
     U_split hL hU (hv t j ht) (k1 t j ht hj) y
-  have cv : ∀ j, X.c = (1/2 : ℝ) • v 1 j + (1/2 : ℝ) • v (-1) j := fun j =>
-    C.ext (by simp [v, X.u_c]; norm_num) (by simp [v])
-  -- hence the centre stays a product
+  -- the partner goes the same way for both ends of the direction `e 2`: compare with the ends of `e 3`
   let S := U L (v 1 2)
-  have ctr : ∀ y, L (W.prod X.c y) = W.prod X.c (S y) := by
-    intro y
-    have e1 : ∀ j, j = 2 ∨ j = 3 → L (W.prod X.c y) =
-        (1/2 : ℝ) • W.prod (v 1 j) (U L (v 1 j) y) + (1/2 : ℝ) • W.prod (v (-1) j) (U L (v (-1) j) y) :=
-      fun j hj => by
-        conv_lhs => rw [cv j]
-        rw [map_add, map_smul, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
-          LinearMap.smul_apply, map_add, map_smul, map_smul, spl 1 j (.inl rfl) hj,
-          spl (-1) j (.inr rfl) hj]
-    have h2 := e1 2 (.inl rfl)
-    have h3 := e1 3 (.inr rfl)
-    -- read the direction `e 2`
-    have q2 := C.sharp_pt (hen 2)
-    have rd : ∀ t j, W.val (X.e (C.pt 1 (e 2))) (v t j) = (1 + if j = 2 then t else 0) / 2 :=
-      fun t j => by
-        rw [C.val_e (Gs q2) q2 hU]
-        simp [v, real_inner_smul_left, he]
-    have h5 := h2.symm.trans h3
-    have h6 := congrArg (W.condL (X.e (C.pt 1 (e 2)))) h5
-    have h7 := congrArg (W.condL (W.one W.cell)) h5
-    simp only [map_add, map_smul, W.condL_prod, rd, W.val_one, W.Ω_unit (hv 1 _ (.inl rfl)).1,
-      W.Ω_unit (hv (-1) _ (.inr rfl)).1] at h6 h7
-    norm_num at h6 h7
-    have h8 : U L (v 1 2) y = U L (v (-1) 2) y := by
-      have a1 : U L (v 1 2) y = (1/2 : ℝ) • U L (v 1 3) y + (1/2 : ℝ) • U L (v (-1) 3) y := by
-        have := congrArg (fun q => (2 : ℝ) • q) h6
-        simpa [smul_smul, smul_add] using this
-      have a2 : U L (v 1 2) y + U L (v (-1) 2) y = U L (v 1 3) y + U L (v (-1) 3) y := by
-        have := congrArg (fun q => (2 : ℝ) • q) h7
-        simpa [smul_smul, smul_add] using this
-      have a3 : (2 : ℝ) • U L (v 1 2) y = U L (v 1 2) y + U L (v (-1) 2) y := by
-        rw [a2]; nth_rewrite 1 [a1]; module
-      rw [two_smul] at a3; exact add_left_cancel a3
-    rw [h2, ← h8]
-    conv_rhs => rw [cv 2]
-    rw [map_add, map_smul, map_smul]; rfl
-  -- choose an input whose output is at right angles to `w`
-  obtain ⟨p, hp, hpw⟩ : ∃ p, ‖p‖ = 1 ∧ inner ℝ p (C.vec w) = 0 := by
+  have same : ∀ y, U L (v (-1) 2) y = S y := fun y => by
+    have h5 : W.prod (v 1 2) (U L (v 1 2) y) + W.prod (v (-1) 2) (U L (v (-1) 2) y) =
+        W.prod (v 1 3) (U L (v 1 3) y) + W.prod (v (-1) 3) (U L (v (-1) 3) y) := by
+      rw [← spl 1 2 (.inl rfl) (.inl rfl), ← spl (-1) 2 (.inr rfl) (.inl rfl), ← spl 1 3 (.inl rfl) (.inr rfl),
+        ← spl (-1) 3 (.inr rfl) (.inr rfl), ← map_add, ← map_add, ← LinearMap.add_apply, ← LinearMap.add_apply,
+        ← map_add, ← map_add, show v 1 2 + v (-1) 2 = v 1 3 + v (-1) 3 from C.ext (by simp [v]) (by simp [v])]
+    have rd : ∀ s, (s = 1 ∨ s = -1) → ∀ t j, W.val (X.e (v s 2)) (v t j) = (1 + if j = 2 then s * t else 0) / 2 :=
+      fun s hs t j => by
+        rw [C.val_e (Gs (hv s 2 hs)) (hv s 2 hs) hU]
+        simp [v, real_inner_smul_left, real_inner_smul_right, he, mul_comm]
+    have h6 : ∀ s, (s = 1 ∨ s = -1) →
+        U L (v s 2) y = (1/2 : ℝ) • U L (v 1 3) y + (1/2 : ℝ) • U L (v (-1) 3) y := fun s hs => by
+      have h7 := congrArg (W.condL (X.e (v s 2))) h5
+      simp only [map_add, W.condL_prod, rd s hs, Fin.reduceEq, reduceIte] at h7
+      rcases hs with rfl | rfl <;> norm_num at h7 ⊢ <;> exact h7
+    rw [h6 _ (.inr rfl)]; exact (h6 _ (.inl rfl)).symm
+  -- choose an output at right angles to `w`; the partner leaves in it, whatever the cell
+  obtain ⟨p, hp0, hp⟩ : ∃ p, p ≠ 0 ∧ inner ℝ p (C.vec w) = 0 := by
     by_cases h0 : inner ℝ (e 0) (C.vec w) = 0
-    · exact ⟨e 0, hen 0, h0⟩
-    set α := inner ℝ (e 0) (C.vec w)
-    set γ := inner ℝ (e 1) (C.vec w)
-    let q := γ • e 0 - α • e 1
-    have hq : ‖q‖ ^ 2 = γ ^ 2 + α ^ 2 := by
-      rw [← real_inner_self_eq_norm_sq]
-      simp only [q, inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, he]
-      simp; ring
-    have hq0 : 0 < ‖q‖ := by
-      have : 0 < α ^ 2 := by positivity
-      have h2 : 0 < ‖q‖ ^ 2 := by rw [hq]; positivity
-      exact (norm_nonneg q).lt_of_ne' fun h => by rw [h] at h2; norm_num at h2
-    refine ⟨‖q‖⁻¹ • q, by rw [norm_smul]; simp [hq0.ne'], ?_⟩
-    rw [real_inner_smul_left]
-    simp only [q, inner_sub_left, real_inner_smul_left]
-    change ‖q‖⁻¹ * (γ * α - α * γ) = 0
-    ring
-  have hU1 : ∀ y, U L.symm (v 1 2) (S y) = y :=
-    U_symm_U hL hU (hv 1 2 (.inl rfl)) (k1 1 2 (.inl rfl) (.inl rfl))
-  have hU2 : ∀ y, S (U L.symm (v 1 2) y) = y := fun y => by
-    have := U_symm_U (g := L.symm) hLs hU (hv 1 2 (.inl rfl)) (k2 1 2 (.inl rfl) (.inl rfl)) y
-    simpa using this
-  have hs1 : W.Sharp (C.pt 1 p) := C.sharp_pt hp
-  let y := U L.symm (v 1 2) (C.pt 1 p)
-  have hy : y ∈ W.K := U_mem hLs (hv 1 2 (.inl rfl)).1 hs1.1
-  have hSy : S y = C.pt 1 p := hU2 _
-  -- then the partner leaves in that sharp state, whatever the cell
-  have out : ∀ (y : W.V) (_ : y ∈ W.K) (q : W.V) (_ : W.Sharp q) (_ : S y = q) (x : W.V) (_ : x ∈ W.K),
-      ∃ ζ, L (W.prod x y) = W.prod ζ q := by
-    intro y hy q hq hSy x hx
-    have h1 : margR (L (W.prod x y)) = q := by
-      refine X.yes_only hq _ (W.condL_one_mem ((hL _).2 (W.prod_mem hx hy))) ?_
-      refine Exact.eq_one_of_c (X := X) (φ := W.val (X.e q) ∘ₗ margR ∘ₗ L.toLinearMap ∘ₗ
-        (W.prod (s := W.cell) (t := W.cell)).flip y) (fun x hx => val_le_one _
-          (W.condL_one_mem ((hL _).2 (W.prod_mem hx hy)))) ?_ hx
-      change W.val (X.e q) (margR (L (W.prod X.c y))) = 1
-      rw [ctr, margR_prod hcK, hSy, X.yes hq]
-    obtain ⟨σ, -, h2⟩ := hU.right ((hL _).2 (W.prod_mem hx hy)) hq h1
-    exact ⟨σ, h2⟩
-  have Sc : S X.c = X.c := by
-    have h1 := ctr X.c
-    have h2 := congrArg margR h1
-    rw [margR_prod hcK, Lc] at h2
-    rw [← h2, map_add, map_smul, map_smul, margR_prod hcK,
-      margR_prod (C.mem_K.2 ⟨by rw [uR, X.u_c], by
-        rw [vR]; simp⟩)]
-    exact hc.symm
-  have hSy' : S (X.opp y) = X.opp (C.pt 1 p) := by
-    rw [map_sub, map_smul, Sc, hSy]
-  have hx0 := (C.sharp_pt (hen 0)).1
-  obtain ⟨ζ, h1⟩ := out y hy _ hs1 hSy _ hx0
-  obtain ⟨ζ', h2⟩ := out _ (Exact.opp_mem (X := X) hy) _ (X.opp_sharp hs1) hSy' _ hx0
-  have h3 : L (W.prod (C.pt 1 (e 0)) X.c) =
-      (1/2 : ℝ) • W.prod ζ (C.pt 1 p) + (1/2 : ℝ) • W.prod ζ' (X.opp (C.pt 1 p)) := by
-    have : X.c = (1/2 : ℝ) • y + (1/2 : ℝ) • X.opp y := by module
-    nth_rewrite 1 [this]
-    rw [map_add, map_smul, map_smul, map_add, map_smul, map_smul, h1, h2]
-  rw [Lc] at h3
+    · exact ⟨e 0, fun h => by simpa [h] using hen 0, h0⟩
+    refine ⟨inner ℝ (e 1) (C.vec w) • e 0 - inner ℝ (e 0) (C.vec w) • e 1, fun h => h0 ?_, by
+      rw [inner_sub_left, real_inner_smul_left, real_inner_smul_left]; ring⟩
+    have h1 := congrArg (inner ℝ · (e 1)) h
+    simp only [inner_sub_left, real_inner_smul_left, he, inner_zero_left] at h1
+    simpa using h1
+  have hq : W.Sharp (C.pt 1 (‖p‖⁻¹ • p)) :=
+    C.sharp_pt (by rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 hp0)])
+  set q := C.pt 1 (‖p‖⁻¹ • p) with hqe
+  let T := U L.symm (v 1 2)
+  have ST : ∀ y, S (T y) = y := fun y => by
+    simpa using U_symm_U (g := L.symm) hLs hU (hv 1 2 (.inl rfl)) k2 y
+  have Tc : T X.c = X.c := by
+    have h1 : S X.c = X.c := (congrArg margR (Lv 1 2 (.inl rfl))).trans (margR_prod (hv 1 2 (.inl rfl)).1 _)
+    have h2 : T (S X.c) = X.c := U_symm_U hL hU (hv 1 2 (.inl rfl)) (k1 1 2 (.inl rfl) (.inl rfl)) _
+    rwa [h1] at h2
+  have out : ∀ {q}, W.Sharp q → ∀ x, L (W.prod x (T q)) = W.prod (margL (L (W.prod x (T q)))) q := fun {q} hq =>
+    neutral (X := X) hL hU (hv 1 2 (.inl rfl)) (U_mem hLs (hv 1 2 (.inl rfl)).1 hq.1) hq (ST q)
+      (by rw [show X.opp (v 1 2) = v (-1) 2 from C.ext (by simp [v, X.u_c]; norm_num) (by simp [v])]
+          exact (same _).trans (ST q))
+  have cT : X.c = (1/2 : ℝ) • T q + (1/2 : ℝ) • T (X.opp q) := by
+    conv_lhs => rw [← Tc, show X.c = (1/2 : ℝ) • q + (1/2 : ℝ) • X.opp q by module]
+    rw [map_add, map_smul, map_smul]
+  have h3 : L (W.prod (C.pt 1 (e 0)) X.c) = (1/2 : ℝ) • L (W.prod (C.pt 1 (e 0)) (T q)) +
+      (1/2 : ℝ) • L (W.prod (C.pt 1 (e 0)) (T (X.opp q))) := by
+    conv_lhs => rw [cT]
+    rw [map_add, map_smul, map_smul, map_add, map_smul, map_smul]
+  rw [Lc, out hq, out (X.opp_sharp hq)] at h3
   -- compare the parts along `w`
-  have rw1 : ∀ x, W.val (X.e w) x = (W.u _ x + inner ℝ (C.vec x) (C.vec w)) / 2 :=
-    C.val_e (Gs hw) hw hU
+  have a3 : W.val (X.e w) q = 1 / 2 := by
+    rw [C.val_e (Gs hw) hw hU, hqe, C.u_pt, C.vec_pt, real_inner_smul_left, hp]; simp
+  have a4 : W.val (X.e w) (X.opp q) = 1 / 2 := by
+    rw [map_sub, map_smul, Exact.val_c (X := X) hw, a3]; norm_num
   have h4 := congrArg (fun t => (2 : ℝ) • W.condR (X.e w) t - W.condR (W.one _) t) h3
-  simp only [map_add, map_smul, W.condR_prod, W.val_one, rw1, C.opp_pt, C.u_pt, C.vec_pt, hpw,
-    inner_neg_left] at h4
-  have hww : inner ℝ (C.vec w) (C.vec w) = (1 : ℝ) := by
-    rw [real_inner_self_eq_norm_sq, C.norm_sharp hw]; norm_num
-  have uw := W.Ω_unit hw.1
-  have uw' := W.Ω_unit (X.opp_sharp hw).1
-  rw [uw', C.vec_opp, inner_neg_left, hww, uw] at h4
-  have h5 := congrArg C.vec h4
-  simp only [map_add, map_sub, map_smul, C.vec_pt, R0] at h5
-  have h6 := congrArg (fun t => inner ℝ t (e 0)) h5
-  simp only [inner_add_left, inner_sub_left, real_inner_smul_left, inner_neg_left, he] at h6
-  norm_num at h6
+  simp only [map_add, map_smul, W.condR_prod, W.val_one, X.yes hw, show W.val (X.e w) (X.opp w) = 0 from X.no hw,
+    a3, a4, W.Ω_unit hw.1, W.Ω_unit (X.opp_sharp hw).1, W.Ω_unit hq.1, W.Ω_unit (X.opp_sharp hq).1] at h4
+  have h6 := congrArg (fun t => inner ℝ (C.vec t) (e 0)) h4
+  simp only [map_add, map_sub, map_smul, inner_add_left, inner_sub_left, real_inner_smul_left, R0, C.vec_pt, he,
+    reduceIte] at h6
   linarith
 
 include Gs hU in
@@ -311,30 +245,14 @@ theorem dim_three (h3 : ThreeEven X) : finrank ℝ W.V0 = 3 := by
   have ind : LinearIndependent ℝ v := by
     rw [Fintype.linearIndependent_iff]
     intro c hc
-    obtain ⟨i, -, hi⟩ := Finset.exists_max_image Finset.univ (fun i => |c i|) ⟨0, Finset.mem_univ _⟩
-    have e1 : ∑ j, c j * inner ℝ (v j) (v i) = 0 := by
-      have := congrArg (fun x => inner ℝ x (v i)) hc
-      simpa [sum_inner, real_inner_smul_left] using this
-    have e2 := Finset.add_sum_erase Finset.univ (fun j => c j * inner ℝ (v j) (v i)) (Finset.mem_univ i)
-    simp only [hn, mul_one] at e2
-    have hz : |c i| = 0 := by
-      by_contra hne
-      have hpos : 0 < |c i| := lt_of_le_of_ne (abs_nonneg _) (Ne.symm hne)
-      have b : ∀ j ∈ Finset.univ.erase i, |c j * inner ℝ (v j) (v i)| ≤ |c i| * |inner ℝ (v j) (v i)| :=
-        fun j _ => by rw [abs_mul]; exact mul_le_mul_of_nonneg_right (hi j (Finset.mem_univ _)) (abs_nonneg _)
-      have b2 : ∑ j ∈ Finset.univ.erase i, |c j * inner ℝ (v j) (v i)| <
-          ∑ j ∈ Finset.univ.erase i, |c i| * (1 / 2) := by
-        refine Finset.sum_lt_sum_of_nonempty ?_ fun j hj => lt_of_le_of_lt (b j hj)
-          (mul_lt_mul_of_pos_left (hin i j (Finset.ne_of_mem_erase hj).symm) hpos)
-        exact Finset.card_pos.1 (by simp)
-      have b3 : |c i| ≤ ∑ j ∈ Finset.univ.erase i, |c j * inner ℝ (v j) (v i)| := by
-        have : c i = -∑ j ∈ Finset.univ.erase i, c j * inner ℝ (v j) (v i) := by linarith
-        rw [this, abs_neg]; exact Finset.abs_sum_le_sum_abs _ _
-      have b4 : ∑ j ∈ Finset.univ.erase i, |c i| * (1 / 2) = |c i| := by
-        rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ _)]; simp; ring
-      linarith
-    intro j
-    exact abs_eq_zero.1 (le_antisymm ((hi j (Finset.mem_univ _)).trans hz.le) (abs_nonneg _))
+    have hd : (Matrix.of fun i j => inner ℝ (v j) (v i) : Matrix (Fin 3) (Fin 3) ℝ).det ≠ 0 :=
+      det_ne_zero_of_sum_row_lt_diag fun i => by
+        simp only [Matrix.of_apply, hn, Real.norm_eq_abs, abs_one]
+        refine (Finset.sum_lt_sum_of_nonempty (Finset.card_pos.1 (by simp)) fun j hj =>
+          hin i j (Finset.ne_of_mem_erase hj).symm).trans_eq (by simp)
+    exact congrFun (Matrix.eq_zero_of_mulVec_eq_zero hd (funext fun i => by
+      simpa [Matrix.mulVec, dotProduct, sum_inner, real_inner_smul_left, mul_comm] using
+        congrArg (inner ℝ · (v i)) hc))
   have := ind.fintype_card_le_finrank
   simp at this
   omega
