@@ -77,3 +77,23 @@ The earlier six digests are in that revision's VERIFY.md. Here are the additiona
 `Sequential.sharpnessIff` proves both directions for the prior `Measured` experiment. The variables B, S, X in Lean are **raw** first, matched second and crossed second success. `squared w` means the square of four times excess over chance. Q is the seed average of the sum of the squared first lengths. `Sequential.commonStrength` proves both directions with one square source and a binary mixture tree of depth three. At each leaf both first lengths have square Q/2 for every final meter. The construction uses one Kraus matrix or one row per answer, including endpoint limits with vanishing transferred contrast. The older upper theorem accepts arbitrary finite lists of Kraus matrices and measurement rows. The only scalar existence hypotheses are `Roots` and `Inverses` from Region.lean.
 
 The new proof uses a planar real instrument inside the complex model. A Hadamard exchanges input axes, and an output transformation interchanges the two chosen final directions. This realizes the corners needed by the interval proof. The auxiliary corner hypothesis in StrengthBox is discharged in SharpnessIff. These are explicit finite-matrix theorems. Introducing abstract operator representations, interpreting a shared seed physically and classifying all equality mechanisms require separate work. The previous benchmark, source articles and their claims are not imported as axioms.
+
+## B · finite material and relay checks
+
+Use CPython 3.12.14 as above with `python3 -I -B FILE.py`. No third-party module needed.
+
+| File | SHA-256 of source | SHA-256 of console |
+|---|---|---|
+| material_check.py | `2816b2cedc0dc11f31a09bb0811f0248b9e5923502c81fb387c3ae114c1cac1c` | `843a8e525bcb3c38628b91ee7cacc22add39c9f2017fa79e5aae5c37ec644698` |
+| cones_check.py | `4bc7733f5b6dd8501bc6ea6463fe754cc9e13cdfe05cfd7acfadf91de79e23e5` | `38ec82a30a744379d77deddb444b86526ca0f6fba1290bf7f73df4cdddf546f9` |
+| observer_check.py | `caaa0f614791935c0b9c0add96de0858a804ef41115f09adbe1fbdaf5a5d0d4f` | `e2f7c5934fdc77bc338ca682494344865ef05dd9406c1438b83d5dfb0eff129b` |
+
+The observer control checks 1,024 pairs and 32,768 triples of endomorphisms, complete drive words through width 9 for Rule 60 and 7 for the reversible variant, and 10,153 conditional predictions against exact seven-type counts. These finite checks supplement the paper proofs. For [the relay study](RELAYS.md) in a **new empty directory** copy enumerate.cpp and REPLAY.sha256. Using GNU g++ 14.2.0 on Linux run
+
+```sh
+g++ -std=c++17 -O3 -pipe -Wall -Wextra -pedantic enumerate.cpp -o enumerate
+./enumerate > summary.txt
+sha256sum -c REPLAY.sha256
+```
+
+This writes cases.csv, witnesses.csv and examples.txt as well. The source and all four deterministic outputs matched the checksums in a separate build. In the witness table advance the listed state A by offset ticks to obtain B. The incoming edge columns give a predecessor and cycle entry or −1 if absent. Case flags indicate existence anywhere in that label and size. The paper conclusions about observation and infinite time depend on their respective hypotheses. None of the B results is Lean-certified.
