@@ -127,11 +127,28 @@ def random_case():
         states.append(rho/rho.trace())
     ops, final = [], []
     for y in indices:
-        # Haar isometry into 2 answers x 3 Kraus x 2 output components.
+        # QR isometry into 2 answers x 3 Kraus x 2 output components.
         ops.append(np.linalg.qr(draw(12))[0].reshape(2, 3, 2, 2))
         v = np.linalg.qr(draw(2))[0]
         final.append(v @ np.diag(rng.uniform(-1, 1, 2)) @ v.conj().T)
     read(states, ops, final)
+
+
+def negative_controls():
+    ops = [[[I], [0*I]]] * 2
+    read(square, ops, axes)
+    tests = [(square, ops, [2*X, Z], None),
+             (square, [[[I], [I]]] * 2, axes, None),
+             (square, ops, axes, lambda *args: .25)]
+    for bad in [np.diag([2, -1]), I, np.array([[1, 1], [0, 0]])]:
+        tests.append(([bad, *square[1:]], ops, axes, None))
+    for args in tests:
+        try:
+            read(*args)
+        except AssertionError:
+            continue
+        raise AssertionError("missed a deliberate fault")
+    return len(tests)
 
 
 if __name__ == "__main__":
@@ -142,5 +159,5 @@ if __name__ == "__main__":
     for _ in range(512):
         random_case()
     print(json.dumps(dict(seed=1996, grid=1025, endpoints=59, random=512,
-                          entries_per_case=64, support_angles=101, tolerance=tol,
+                          entries_per_case=64, support_angles=101, faults=negative_controls(), tolerance=tol,
                           passed=True), sort_keys=True))

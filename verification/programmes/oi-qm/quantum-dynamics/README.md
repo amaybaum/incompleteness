@@ -31,3 +31,5 @@ Five separate first attempts, sealed before comparison. Priorities start at 30%,
 * [From the cell assumptions to available operations](FROM-CELLS.md) gives the source audit, gate construction, resource obstruction and reproducible numerical checks.
 
 * [Two readers](READERS.md) and [the verification boundary](VERIFY.md) separate the three-score theorem, the actual instrument laws, equality cases and numerical controls.
+
+* [Measurement update](UPDATE.md) gives sharp error and certification tests. [Extension consistency](EXTENSIONS.md) gives the operational content, limits and witnesses for affinity and complete positivity.
