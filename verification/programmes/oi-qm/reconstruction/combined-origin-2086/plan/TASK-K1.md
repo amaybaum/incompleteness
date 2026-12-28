@@ -1,0 +1,2 @@
+# K1: critic by independent derivation
+Read BRIEF.md, READ/ACCOUNT.md, READ/THEOREM.md, then K1/STATEMENTS.md. Do NOT read FIRST/, any report, READ/CENTRAL.md or other folders: your value is that you derive from the bare statements. Order: S1, S2, S3, S5, S6, S4, then S7 to S11. For each a verdict (right / wrong / right with a change / not decided), a short proof of your own or a counterexample, and where the statement hides an assumption. Report K1/REPORT.md, at most 1,200 words, by 10:35 UTC.

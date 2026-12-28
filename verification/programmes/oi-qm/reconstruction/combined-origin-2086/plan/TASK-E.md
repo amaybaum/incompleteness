@@ -1,0 +1,7 @@
+# Strand E: one map, and small errors
+Read: BRIEF.md, READ/THEOREM.md, READ/ACCOUNT.md, READ/INVENTORY.md, READ/ROBUSTNESS.md, and the earlier separate work in CX/ (start with CX/recording/ASSESSMENT.md, CX/renewal/ASSESSMENT.md, CX/wp2/ASSESSMENT.md, CX/COMPLETION.md, CX/recording/BOUNDS.md; it isn't assumed right). First attempt due 10:25 UTC in E/REPORT.md.
+Earlier key result there: *persistent resolution* (the best gap between settings x, y tends to 0 with |x-y|, uniformly over all allowed experiments), with reference shifts and coarse visibility, makes reversible controls of a *signal coordinate* affine isometries of one real inner product.
+1. A signal coordinate isn't a state space. **Is there a precise bridge** from persistent resolution to conditions R1 to R6 or to the frame (mixtures, finitely many numbers, linear laws, round cell, exact questions)? Prove one or show by example that none exists without a stated extra condition.
+2. Dependency map: from OI's premise (a whole with a one-to-one law, an observer inside) through each condition of the theorem to the result. For every arrow: proved / model / extra premise / open. Include every condition of READ/INVENTORY.md. Table plus short text, in E/MAP.md.
+3. Is there one condition that would give several of them at once? Try to break your best candidate with real quantum bits, world T, classical bits and leaking quantum bits.
+4. The explicit "small leak" bound of READ/ROBUSTNESS.md section 7: prove one, with any explicit constant, or find why the size must be different.

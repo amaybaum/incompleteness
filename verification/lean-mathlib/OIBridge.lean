@@ -339,6 +339,27 @@ import OIBridge.CellsLinksModel
 import OIBridge.CellsCounting
 import OIBridge.CellsWords
 import OIBridge.CellsTwo
+import OIBridge.CellsWhole
+import OIBridge.CellsCompany
+import OIBridge.CellsGradual
+import OIBridge.CellsGradualModel
+import OIBridge.CellsOne
+import OIBridge.CellsOneModel
+import OIBridge.CellsSeen
+import OIBridge.CellsNoRules
+import OIBridge.CellsConnect
+import OIBridge.CellsConnectModel
+import OIBridge.CellsFive
+import OIBridge.CellsExchange
+import OIBridge.CellsNotLocal
+import OIBridge.CellsFiveNotLocal
+import OIBridge.Balance
+import OIBridge.LinearGate
+import OIBridge.CellsBallWorld
+import OIBridge.CellsUndoNeeded
+import OIBridge.Decide
+import OIBridge.CellsDecide
+import OIBridge.CellsDecideModel
 
 namespace OIBridge
 

@@ -1,0 +1,6 @@
+# Strand B: when does recovery certify entanglement?
+Read: BRIEF.md, READ/THEOREM.md, READ/ACCOUNT.md sections 1 to 6. First attempt due 10:20 UTC in B/REPORT.md.
+1. A contact records question a of a cell on a recorder with perfect agreement. Two preparations x, y of the cell have the same chance of a, but differ in another question. **Exactly when does a later difference between them prove a strong link (R4)?** Treat: later readings of the two single cells with comparison; joint processing of the pair; help from outside the pair. State necessary and sufficient conditions. Avoid assuming quantum composition, local tomography or the Born rule.
+2. Can R4 be replaced by a weaker or more physical condition on recording and recovery? Can R4 and R5 be derived from other conditions of the theorem if one of them is strengthened? Say which.
+3. World T: describe exactly where the complementary information sits after a recording, and which physical condition would forbid it to hide there. Is there a reason for that condition that doesn't already assume the result?
+4. Imperfect agreement (error eps): how large must the later difference be to prove a strong link? Give the best bound you can, with a classical strategy that reaches it if possible.
