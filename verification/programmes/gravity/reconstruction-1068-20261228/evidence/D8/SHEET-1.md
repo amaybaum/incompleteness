@@ -1,0 +1,6 @@
+# Sheet D8-1: strict-shift carriers
+Common: chain, spacing 1, ticks. Each kind a: a right part and a left part (complex). Tick = on-site step, then R moves +1, L moves -1. **Nobody ever waits.** Reach 1. Norm kept, one-to-one, volume kept. No exact energy.
+**W6 (bound pair).** Two carriers (two-body wave), on-site turn exp(-i m sigma_x) for each, phase exp(-i chi) when both are in one cell. Kind = the bound pair. Target: c_in^2 = d(E^2)/d(K^2) at K=0. Paper formulas before the run: single carrier cos w = cos m cos k, c^2 = m cot m. Expectation for the pair: tends to 1 as m -> 0 for fixed chi (deviation of order m or smaller). Tested m=0.4,0.2,0.1; chi=1 and 2. Decision: |1-c_in^2| must at least halve at each halving of m.
+**W7 (noise).** As W5 of D2 (white start n=1, exactly stationary) but th=0: two kinds, turn exp(-i m sigma_y), density phases g=(0,0.1), no conversion. Equal masses. Same estimator. D2 found a split of 0.052(6) at m=0.2 for the split-step carrier with c=cos(pi/4). Paper statement: at m=0 the mean response is exp(-ikt) times a k-independent factor, so the speed is exactly 1 for every g. Expectation at m=0.2: split below one third of 0.052; smaller at m=0.1. Decision as stated, errors by jackknife.
+Supplied: two directions, whole-cell step, phase symmetry; masses and couplings by hand.
+Observer: mean waves; time in ticks, length in cells.

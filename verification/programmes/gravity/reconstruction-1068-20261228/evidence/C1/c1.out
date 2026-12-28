@@ -1,0 +1,8 @@
+11 bracket: along slice 1.194, normal part 3.0e-11; independent momentum conditions from all brackets: 11 of 11
+12 bracket: along slice 2.589, normal part 4.0e-11; independent momentum conditions from all brackets: 11 of 12
+alternating state after t=0.5: deviation 3.6e-11 (moved 0.71), max|h| 4.3e-12
+exp X=T+T: True canonical: True
+energy eigenvalues [-2.297 -2.297  4.297  4.297]
+two ticks, constant energy eigenvalues [-4.  0.]
+two ticks, corner energy eigenvalues [0. 4.]
+[cpu 0.222s rc=0; C1 used 0.31 of 40]

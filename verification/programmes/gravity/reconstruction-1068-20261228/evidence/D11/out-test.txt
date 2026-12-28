@@ -1,0 +1,12 @@
+var 1 one-to-one; additive on-site kept functions: 4
+E kept True P kept True N_A,N_B per cell start/end [2.099 2.098] [2.099 2.098]
+run back exactly: True
+(1, 0, 0) wavelength 64.0 ticks used 61 speed 0.5477 ratio to sqrt(2/7) 1.025 fading/tick 0.00563 fading/k^2 0.584 periods to 1/e 1.5
+(0, 2, 0) wavelength 32.0 ticks used 61 speed 0.5691 ratio to sqrt(2/7) 1.065 fading/tick 0.01057 fading/k^2 0.274 periods to 1/e 1.7
+(0, 0, 3) wavelength 21.3 ticks used 51 speed 0.5509 ratio to sqrt(2/7) 1.031 fading/tick 0.02136 fading/k^2 0.246 periods to 1/e 1.2
+(0, 0, 4) wavelength 16.0 ticks used 32 speed 0.5611 ratio to sqrt(2/7) 1.050 fading/tick 0.04405 fading/k^2 0.286 periods to 1/e 0.8
+(1, 1, 0) wavelength 45.3 ticks used 61 speed 0.5532 ratio to sqrt(2/7) 1.035 fading/tick 0.00332 fading/k^2 0.172 periods to 1/e 3.7
+(0, 2, 2) wavelength 22.6 ticks used 61 speed 0.5493 ratio to sqrt(2/7) 1.028 fading/tick 0.00471 fading/k^2 0.061 periods to 1/e 5.2
+(1, 1, 1) wavelength 37.0 ticks used 61 speed 0.5527 ratio to sqrt(2/7) 1.034 fading/tick 0.00079 fading/k^2 0.027 periods to 1/e 19.0
+(2, 2, 2) wavelength 18.5 ticks used 42 speed 0.5474 ratio to sqrt(2/7) 1.024 fading/tick 0.00089 fading/k^2 0.008 periods to 1/e 33.4
+[cpu 3.973s rc=0; D11 used 3.973 of 120]

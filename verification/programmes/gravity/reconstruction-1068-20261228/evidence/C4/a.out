@@ -1,0 +1,11 @@
+Weyl trace, Dirac relation, unitarity errors 1.1102230246251565e-16 2.220446049250313e-16 4.440892098500626e-16
+[1. 0. 0.] c^2 at k=.02,.01 [0.96982 0.96982] mu cot mu 0.96982
+[0.71 0.71 0.  ] c^2 at k=.02,.01 [0.96979 0.96981] mu cot mu 0.96982
+[0.58 0.58 0.58] c^2 at k=.02,.01 [0.97724 0.97354] mu cot mu 0.96982
+[ 0.58  0.58 -0.58] c^2 at k=.02,.01 [0.96231 0.96607] mu cot mu 0.96982
+paths meeting a line twice 0
+alpha 0.0 misfit,beta (np.float64(2.886858278481287e-11), np.float64(-5.006478684584925e-06))
+alpha 0.5 misfit,beta (np.float64(0.13625674740821572), np.float64(0.00013153089894203624))
+alpha 0.9 misfit,beta (np.float64(0.48667671265525897), np.float64(0.0010461564813253486))
+alpha 1.0 misfit,beta (np.float64(2.7229868265222564e-13), np.float64(1.0000000000001232))
+[cpu 2.117s rc=0; C4 used 2.117 of 40]

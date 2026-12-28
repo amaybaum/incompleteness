@@ -1,0 +1,17 @@
+A d 2 q 2 W 1 last tick inside 1 of 12 number inside at end 0 convex True
+A d 2 q 3 W 1 last tick inside 1 of 12 number inside at end 0 convex True
+A d 2 q 4 W 1 last tick inside 1 of 12 number inside at end 0 convex True
+A d 2 q 2 W 2 last tick inside 1 of 12 number inside at end 0 convex True
+A d 2 q 3 W 2 last tick inside 1 of 7 number inside at end 0 convex True
+A d 1 q 3 W 2 last tick inside 12 of 12 number inside at end 4 convex True
+A control L=2 q=2: real sum of all contents kept True
+B uniform [5, 29, 169, 985, 5741, 33461, 195025]
+B one cell (8, 33001)
+B lump 1 3 (7, 160897) cells 179
+B lump 10 3 (5, 42836) cells 1647
+B lump 10 1.5 (6, 115172) cells 203
+C q 65536 energy misfit False flow misfit False must fail True total 0
+C q 6 energy misfit False flow misfit False must fail True total 0
+C q 2 energy misfit False flow misfit False must fail True total 0
+D glider True
+[cpu 0.304s rc=0; D21 used 0.304 of 6]

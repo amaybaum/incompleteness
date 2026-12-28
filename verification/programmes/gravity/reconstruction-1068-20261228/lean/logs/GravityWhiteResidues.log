@@ -1,0 +1,5 @@
+'GravityWhiteResidues.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWhiteResidues.every_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWhiteResidues.white_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWhiteResidues.rounding_error' depends on axioms: [propext, Quot.sound]
+[cpu 9.001s rc=0; RERUN used 256.664 of 330]

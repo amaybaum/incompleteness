@@ -1,0 +1,4 @@
+Theorem1ModCore.lean:213:30: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+Theorem1ModCore.lean:235:18: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+Theorem1ModCore.lean:260:62: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+[cpu 40.26s rc=0; RERUN used 204.442 of 330]

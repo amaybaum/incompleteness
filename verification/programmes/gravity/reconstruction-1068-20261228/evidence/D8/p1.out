@@ -1,0 +1,4 @@
+R 2*Lambda
+Lambda 0 f(R)= 0 f'(R)= b [0, 0, 0]
+Lambda -b/(2*alpha) f(R)= 0 f'(R)= -b [0, 0, 0]
+[cpu 1.182s rc=0; D8 used 1.182 of 150]

@@ -1,0 +1,4 @@
+dE/dm - K kappa dA/dm, K=1/8pi: 0
+dE/dq:0 = K kappa dA/dq + Phi: 0
+theta at N=0 (outer minus inner; per 4pi): 4*kappa*rr(l)**2*v(l) ; compare d(rr^2)=2 rr^2 v
+[cpu 0.509s rc=0; D4 used 0.509 of 200]

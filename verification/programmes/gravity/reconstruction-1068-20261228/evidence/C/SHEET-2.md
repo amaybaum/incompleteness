@@ -1,0 +1,11 @@
+# Sheet 2: probes in hidden noise (world W2)
+- Cell states: hidden field f_n and probe fields g_n^(a), a=1,2, with rates. Line, spacing a=1.
+- Rule: f'' = c^2 Lap f - m^2 f (hidden, back-reaction of the weak probe dropped); g'' = c^2 Lap g - M_a^2 g - h_a f g. Same bare c for all kinds: so any difference of speed found is made by the interaction.
+- Reversible, linear in g, product coupling. Continuous time.
+- Starts: f is Gaussian, homogeneous, stationary, with wave action n(q) per mode: <f f> = int dq/2pi n(q)/w_q cos(qx-w_q t). Case B: n constant. Case T: equal energy, n = T/w_q (equilibrium).
+- Energy of f per mode: w_q n(q) (Hamilton energy).
+- Observer: sees the mean wave <g>; discards f.
+- Target: d(Omega^2)/d(K^2) at K->0 for each probe. Second order in h.
+- Predicted on paper before any program run: Omega^2 = M^2 + c^2K^2 - S(eta), S = convolution in rapidity of n with a positive kernel; case B: no change of speed except lattice terms ~ (m a)^2; case T: speed coefficient strictly above c^2, by an amount depending on M_a, h_a and not vanishing with the lattice spacing.
+- Test: (i) lattice quadrature as spacing decreases; (ii) direct ensemble simulation of the frequency of <g_K>. Decision: (i) B ->0 like a^2, T -> nonzero limit equal to the continuum integral; (ii) simulated frequency shifts agree with (i) within their statistical error. Otherwise formula void.
+- Supplied: Hamiltonian waves with common bare c (stated), Gaussian noise. No metric for the conclusion.

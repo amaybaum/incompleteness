@@ -1,0 +1,8 @@
+'GravityExactSource.T_symm' depends on axioms: [propext, Quot.sound]
+'GravityExactSource.T_diag' depends on axioms: [propext, Quot.sound]
+'GravityExactSource.first_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityExactSource.second_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityExactSource.exact_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityExactSource.exists_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityExactSource.OI_unrounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.807s rc=0; RERUN used 249.974 of 400]

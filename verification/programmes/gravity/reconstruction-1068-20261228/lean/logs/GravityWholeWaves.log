@@ -1,0 +1,6 @@
+'GravityWholeWaves.sum_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWholeWaves.only_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWholeWaves.one_third_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWholeWaves.growing_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityWholeWaves.nothing_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.693s rc=0; RERUN used 232.834 of 400]

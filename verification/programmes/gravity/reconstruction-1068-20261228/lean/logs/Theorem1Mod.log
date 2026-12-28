@@ -1,0 +1,9 @@
+Theorem1Mod.lean:41:28: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+Theorem1Mod.lean:57:47: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+'RoundedMod.no_conserved_general_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedMod.rounded_rule_mod_no_conserved_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedMod.rounded_rule_mod_no_eigenquantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedMod.window_three_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedMod.window_nineteen_16bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedMod.bijection_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.881s rc=0; RERUN used 263.545 of 330]

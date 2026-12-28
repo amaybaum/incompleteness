@@ -1,0 +1,3 @@
+'GravityDiscreteCommute.commute_of_commute_up_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityDiscreteCommute.commute_of_commute_up_to_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.745s rc=0; RERUN used 243.167 of 400]

@@ -1,15 +1,52 @@
-# Gravity programme of #1068: administrative record
+# Gravity programme of #1068: research record
 
-**Owner hold (§A.43 item 5).** The owner has placed a temporary hold on all scientific reports, findings, candidate mechanisms, proofs, computational evidence and scientific discussion of this programme. Affected ref: `research/gravity-reconstruction`, together with its draft pull request and the notes on the five issues. Reason: independence of parallel investigations. Release condition: an explicit decision by the owner. Until then this folder contains only scope, resources, progress and checksums.
+**Status.** Research record on a draft branch. Not merged, and not an established claim (§A.46). No human specialist has examined it. Authors, critics and second readers were AI agents under one coordinator.
 
-**Authorization.** Recorded on #1068, 28 December 2026. Plan: SHA-256 `1ab5efff280efe72e7668599b316d691776d23d39f191514f3330d4be3ecca56`.
+**Question (§A.47).** Which parts of gravity follow from OI, and which additional structure is needed?
 
-**Scope.** Six investigations under #1068 (two), #873, #2030, #1309 and #1993, starting from release 3.2.3 (`f6541a73076f614eb961ff7fe64ded64bddf98e0`). The questions are listed on #1068.
+**Answer.** OI doesn't derive gravity at release 3.2.3, and this programme found no derivation. Nothing here proves that it can't. Start with `REPORT.md`.
 
-**Goal link (§A.47).** Which parts of gravity follow from OI, and which additional structure is needed?
+## Contents
 
-**Limits.** 180 minutes; 2,700 processor-seconds; 12 participants, at most 6 at once; 8 ordinary check starts; 45 minutes and 675 seconds protected for verification.
+| Path | Content |
+|---|---|
+| `REPORT.md` | Consolidated assessment. It governs wherever an earlier file says something else |
+| `EVIDENCE.md` | For each claim: source, outside check, Lean file |
+| `lean/` | 23 Lean files; in `lean/logs/`, the output of one clean run |
+| `evidence/A` to `evidence/E`, `evidence/N` | First reports of the six streams, written independently |
+| `evidence/D1` to `evidence/D22` | Follow-up investigations |
+| `evidence/C1` to `evidence/C14` | Second checks |
+| `evidence/R1` to `evidence/R11` | Reviews of formal statements, and other readings |
+| `evidence/K1`, `evidence/K2` | The two critics |
+| `evidence/L1`, `evidence/L2` | Reports of the two Lean authors, and their reviews of each other |
+| `evidence/FR` | The two readings by the final reader |
+| `evidence/sealed/`, `SEALED.txt` in the folders | Checksums taken before results were shared or programs were run |
+| `evidence/ledger.txt` | Processor time of each metered run |
 
-**Not included.** Adopting or changing a premise, manuscript changes, merging, disclosure or release.
+The files in `evidence/` are working papers, kept as written. Many statements in them were later corrected. Section 6 of the report lists the main corrections.
 
-**Status.** Started on 28 December 2026. Nothing here is evidence for a scientific claim.
+**One naming error runs through the working papers.** Until the final reading, they call the one-third rule "OI's selected rule". The SM paper selects the basic rule, with factor 1 and counting modulo q. The report uses the correct names.
+
+## Verification
+
+| Layer | State |
+|---|---|
+| Lean | 23 files compiled without `sorry`, with the axioms `propext`, `Classical.choice` and `Quot.sound` only. Not built by CI. Non-authors compared the statements with the text |
+| Paper proofs | Read by at least one AI critic where the report says "checked proof". No human review |
+| Computations | Floating-point or exact, as stated in each report. Not rerun outside this programme |
+
+**To compile the Lean files,** use Lean 4.33.0 and the Mathlib version of `verification/lean-mathlib`. Files that import only Mathlib compile singly with `lake env lean <file>`. The others need their imports compiled first with `-o`, in this order: `Theorem1`, `Theorem1Time`, `Theorem1ModCore`, `Theorem1ModWraps`, `Theorem1Mod`, `Theorem1ModTorus`, `Theorem1AnyWindow`, `Theorem1Basic`.
+
+**Verification gaps and what would close them.** Human review of theorems 4.1, 4.3, 4.5, 4.12 and 4.13 with their Lean files. An independent rerun of the computations that the report uses. A Lean proof of the last step of 4.13. Accountable issue: #1068. This list authorizes no work.
+
+## Limits of this copy
+
+- **Left out:** task sheets, copies of published papers and literature, compiled files, and raw simulation data (`.raw`, `.bin`). Programs that read raw data need the data generated first.
+- **Changed:** in five files, a local folder path was replaced by a relative one: `evidence/C10/c.py`, `evidence/C10/c2.py`, `evidence/D2/w5test.out`, `evidence/D11/fit1.txt` and `evidence/K2/j.sh`.
+- References to `lib/` and `RERUN/` in the working papers mean the published papers at release 3.2.3 and the folder `lean/`.
+
+## Authority
+
+- The programme was authorized on [#1068](https://github.com/amaybaum/incompleteness/issues/1068#issuecomment-8155308859) on 28 December 2026. Plan: SHA-256 `1ab5efff280efe72e7668599b316d691776d23d39f191514f3330d4be3ecca56`. The round is complete.
+- The owner's publication hold was released on 28 December 2026. The decision is recorded on #2095.
+- Not authorized: merging, adopting or changing a premise, and changing the manuscripts.

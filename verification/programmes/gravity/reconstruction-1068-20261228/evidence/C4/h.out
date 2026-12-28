@@ -1,0 +1,5 @@
+A 20 periods 1 scatter 0.34719 paper 0.00825 0.14sqrt(n)/A 0.00698 mean -0.13645 +- 0.05011 mean heat itself 0.7977
+A 20 periods 4 scatter 1.09046 paper 0.02265 0.14sqrt(n)/A 0.01397 mean -0.35249 +- 0.15739 mean heat itself 3.2197
+A 60 periods 1 scatter 0.10101 paper 0.00238 0.14sqrt(n)/A 0.00233 mean -0.12497 +- 0.01458 mean heat itself 0.0886
+A 60 periods 4 scatter 0.23561 paper 0.00507 0.14sqrt(n)/A 0.00466 mean -0.11576 +- 0.03401 mean heat itself 0.3577
+[cpu 6.358s rc=0; C4 used 8.475 of 40]

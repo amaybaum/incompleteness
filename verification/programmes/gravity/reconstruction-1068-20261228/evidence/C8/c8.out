@@ -1,0 +1,44 @@
+T1
+   4
+   1
+   
+   (0.0, 15, 'radius>=', np.float64(0.8125), '<=', np.float64(0.814243), 'norm', np.float64(1.0), 'spec.radius', np.float64(0.790569))
+T1
+   5
+   1
+   
+   (0.0, 24, 'radius>=', np.float64(0.823482), '<=', np.float64(0.825249), 'norm', np.float64(1.0), 'spec.radius', np.float64(0.804341))
+T1
+   6
+   1
+   
+   (0.0, 35, 'radius>=', np.float64(0.830719), '<=', np.float64(0.832501), 'norm', np.float64(1.0), 'spec.radius', np.float64(0.813288))
+T1
+   8
+   1
+   
+   (0.0, 63, 'radius>=', np.float64(0.83536), '<=', np.float64(0.837153), 'norm', np.float64(1.0), 'spec.radius', np.float64(0.818975))
+T1
+   4
+   2
+   
+   (0.0, 240, 'radius>=', np.float64(1.0), '<=', np.float64(1.002146), 'norm', np.float64(1.0), 'spec.radius', np.float64(1.0))
+   (3.142, 240, 'radius>=', np.float64(1.0), '<=', np.float64(1.002146), 'norm', np.float64(1.0), 'spec.radius', np.float64(1.0))
+   (1.0, 240, 'radius>=', np.float64(0.942215), '<=', np.float64(0.944237), 'norm', np.float64(1.0), 'spec.radius', np.float64(0.916444))
+T1
+   5
+   2
+   
+   (0.0, 600, 'radius>=', np.float64(0.959362), '<=', np.float64(0.967641), 'norm', np.float64(1.0), 'spec.radius', np.float64(0.942319))
+   (3.142, 600, 'radius>=', np.float64(0.959362), '<=', np.float64(0.967641), 'norm', np.float64(1.0), 'spec.radius', np.float64(0.942319))
+   (1.0, 600, 'radius>=', np.float64(0.953184), '<=', np.float64(0.961409), 'norm', np.float64(1.0), 'spec.radius', np.float64(0.93321))
+swap law: overlap of y with itself after a tick 0
+T2 sign 1 axis error 1.810817450909586e-15 invariance error with b sign +/- [5.93339021e-01 3.16619232e-16]
+T2 sign -1 axis error 55.50933813652433 invariance error with b sign +/- [6.07304837e-01 1.94293907e-16]
+curl/(p.w) 1.9999999995936433
+curl/(p.w) 2.000000000354727
+curl/(p.w) 1.9999999991368596
+T3 handed 1 6 [((1, 1, -1), -1, ['120']), ((1, -1, 1), -1, ['012']), ((1, -1, -1), 1, ['102']), ((-1, 1, 1), -1, ['201']), ((-1, 1, -1), 1, ['210']), ((-1, -1, 1), 1, ['021'])]
+T3 handed -1 6 [((1, 1, -1), -1, ['021']), ((1, -1, 1), -1, ['210']), ((1, -1, -1), 1, ['201']), ((-1, 1, 1), -1, ['102']), ((-1, 1, -1), 1, ['012']), ((-1, -1, 1), 1, ['120'])]
+flat: trace 0.0 U^2+1 4.439471232203151e-18
+[cpu 8.904s rc=0; C8 used 8.904 of 15]

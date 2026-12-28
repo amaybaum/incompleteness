@@ -1,0 +1,6 @@
+'Rounded.no_conserved_general_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounded.rounded_rule_no_time_dependent_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounded.rounded_rule_no_time_dependent_quantity_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounded.rounded_rule_no_quantity_kept_by_k_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounded.rounded_rule_no_alternating_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 11.521s rc=0; RERUN used 119.295 of 330]

@@ -1,0 +1,7 @@
+axis c^2 l/3 B -(l - 3)/36 C6 (l - 3)*(4*l - 3)/3240 at l=1: B,C6,C6/B^2 1/18 -1/1620 -1/5 front h 1
+face c^2 l/3 B -(2*l - 3)/72 C6 (2*l - 3)*(8*l - 3)/12960 at l=1: B,C6,C6/B^2 1/72 -1/2592 -2 front h sqrt(2)/2
+body c^2 l/3 B -(l - 1)/36 C6 (l - 1)*(4*l - 1)/3240 at l=1: B,C6,C6/B^2 0 0 None front h sqrt(3)/3
+stable laws 12877 positive 11872 min(h-|group|) 0.00013990220109449947 min slack general B bound 0.0002798629132407804 max excess positive-law bound 0.0 signed laws breaking the positive-law bound 62
+walk 0 max group 1.0000000000023925
+walk 0.3 max group 0.9553363255708689
+[cpu 7.052s rc=0; E used 7.412 of 60]

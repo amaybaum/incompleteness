@@ -1,0 +1,10 @@
+states 24576 bijection True E kept True
+additive kept functions dim 12 of which trivial (sum of site constants) 11 => nontrivial 1
+shell 3 kind 1 weight per phase/ground {0.42857142857142855} counting 0.42857142857142855
+shell 3 kind 2 weight per phase/ground {0.42857142857142855} counting 0.42857142857142855
+shell 4 kind 1 weight per phase/ground {0.6666666666666666} counting 0.6666666666666666
+shell 4 kind 2 weight per phase/ground {0.6666666666666666} counting 0.6666666666666666
+shell 5 kind 1 weight per phase/ground {1.0} counting 1.0
+shell 5 kind 2 weight per phase/ground {1.0} counting 1.0
+orbits 112 longest 2057 fraction of states on orbits where kind1-only and kind2-only excitation both occur 0.9912109375
+[cpu 0.36s rc=0; E used 0.36 of 60]

@@ -1,0 +1,3 @@
+# Sheet 3: same law and limits as sheet 1; analysis changed after one 60-tick test run (seen: speeds 2.4 to 6.5% high, phase fit on a window with start-up transients)
+New fit: from tick 5 on, N_k(t) and P_k(t) each = a exp(-iWt-Gt) + b exp(+iWt-Gt), common W, G, least squares on a grid. Report undamped speed sqrt(W^2+G^2)/K (from W'^2 = c^2K^2 with loss 2G) and W/K. T=240. Limits unchanged: within 2% for wavelength >= 32; exponent 2 +- 0.4 per direction class (axis). New seeds 21 (both), 22 (A), 23 (B), 24 (variant 2, unequal filling), control seed 25.
+Unequal filling, variant 2, prediction c^2 = sum over kinds of var(moving share): with F_a=f_a(1-f_a): c^2 = (1/(2F_A+2F_B))*(sum_a (2F_a)^2/(7F_a)) = 2/7 again.

@@ -1,0 +1,5 @@
+# Sheet C4-1
+**W1 (rounded rule, checks K1's 0.14/A).** Cells: whole numbers x (now), y (before) on a periodic cube of side lam. x' = floor((S+1)/3) - y, S = sum of 6 neighbours. One-to-one, no wrap. Start: one plane wave A cos(kx - wt + phase) along an axis, k=2pi/lam, cos w=(2+cos k)/3, random phase, rounded to nearest. Energy E = sum(x^2+y^2 - x*Sy/3) (kept without rounding). Error identity: E'-E = sum eps(x'-y), eps = residue/3.
+Paper before the run: e_wave = A^2 sin^2 w per cell; <(x'-y)^2> = 2e; heating 2/27 per cell and tick; scatter after n periods T: relative to the wave's energy  r = sqrt(2 (2/27) (e_w t + (2/27) t^2/2) V)/(e_w V), t=nT; first part = 0.140 sqrt(n)/A in d=3.
+Test: lam=32, A=20 and 60, 48 runs, n=1 and 4: scatter of (E(t)-E(0) - 2/27 V t)/E(0) against r (agree within 25 %), and the mean of the same number (is the mean heating uniform?). Decision: mean within 3 errors of 0, else the subtraction isn't clean.
+**W2 (algebra only).** Eight-step two- and four-component walks: numerical check of the paper classification and of cos w = cos mu (ccc - sss) for exp(i mu tau1)(A + A^dagger). No free outcome.

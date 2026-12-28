@@ -1,0 +1,15 @@
+version a
+A 23.40 Q/A 1.146 kappa 0.17279 K_eff 1.99514 heat/dA^2 0.13976 0.13997
+A 10.90 Q/A 1.144 kappa 0.17489 K_eff 1.98977 heat/dA^2 0.29796 0.29891
+A 16.60 Q/A 0.566 kappa 0.42030 K_eff 1.99931 heat/dA^2 0.04798 0.04808
+A 34.14 Q/A 0.550 kappa 0.42448 K_eff 1.99969 heat/dA^2 0.02211 0.02214
+A 24.69 Q/A 0.130 kappa 0.49576 K_eff 1.99998 heat/dA^2 0.00171 0.00172
+A 31.62 Q/A 0.692 kappa 0.38053 K_eff 1.99940 heat/dA^2 0.03777 0.03782
+version b
+A 17.21 Q/A 0.967 kappa 0.50832 K_eff 1.05001 heat/dA^2 0.13486 0.13538
+A 16.31 Q/A 0.599 kappa 0.62545 K_eff 1.31296 heat/dA^2 0.05462 0.05479
+A 10.56 Q/A 0.543 kappa 0.64791 K_eff 1.31651 heat/dA^2 0.06923 0.06958
+A 12.92 Q/A 0.389 kappa 0.72018 K_eff 1.28411 heat/dA^2 0.02897 0.02909
+A 31.51 Q/A 0.408 kappa 0.71000 K_eff 1.29114 heat/dA^2 0.01319 0.01321
+A 22.50 Q/A 1.179 kappa 0.45897 K_eff 0.67097 heat/dA^2 0.15302 0.15371
+[cpu 0.236s rc=0; A used 1.025 of 210]

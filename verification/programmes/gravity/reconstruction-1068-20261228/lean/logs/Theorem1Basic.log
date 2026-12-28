@@ -1,0 +1,4 @@
+'RoundedMod.one_dimension_gliders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedMod.basic_rule_no_conserved_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedMod.torus_basic_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 16.429s rc=0; RERUN used 331.263 of 400]

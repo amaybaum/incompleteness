@@ -1,0 +1,2 @@
+# Sheet D8-2: W6b, pair with phase only between opposite movers
+W6 gave 1-c_in^2 = 0.371, 0.183, 0.090 at m=0.4, 0.2, 0.1 (chi=1): first order in m, not second. W6b: same world, but the phase acts only if the two carriers in one cell move in opposite directions (the term that keeps the boost weight in the continuum). Question: is the deviation then of order m^2? chi=1, m=0.4, 0.2, 0.1. Decision: factor above 3 per halving = second order; near 2 = first order. No size predicted.

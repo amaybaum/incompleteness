@@ -1,0 +1,21 @@
+h18_62.raw (1, 0, 0) wavelength 256.0 W/K 0.7623 c 0.7623 ratio 1.008 fading/k^2 0.205 periods to 1/e 24.1 resid/noise 0.15
+h18_62.raw (2, 0, 0) wavelength 128.0 W/K 0.7635 c 0.7636 ratio 1.010 fading/k^2 0.182 periods to 1/e 13.6 resid/noise 0.32
+h18_62.raw (4, 0, 0) wavelength 64.0 W/K 0.7625 c 0.7628 ratio 1.009 fading/k^2 0.198 periods to 1/e 6.2 resid/noise 0.63
+h18_62.raw (8, 0, 0) wavelength 32.0 W/K 0.7618 c 0.7627 ratio 1.009 fading/k^2 0.188 periods to 1/e 3.3 resid/noise 0.76
+  axis fading exponent 1.97
+h18_63.raw (1, 0, 0) wavelength 256.0 W/K 0.7618 c 0.7618 ratio 1.008 fading/k^2 0.221 periods to 1/e 22.3 resid/noise 0.17
+h18_63.raw (2, 0, 0) wavelength 128.0 W/K 0.7643 c 0.7643 ratio 1.011 fading/k^2 0.183 periods to 1/e 13.5 resid/noise 0.30
+h18_63.raw (4, 0, 0) wavelength 64.0 W/K 0.7618 c 0.7620 ratio 1.008 fading/k^2 0.193 periods to 1/e 6.4 resid/noise 0.56
+h18_63.raw (8, 0, 0) wavelength 32.0 W/K 0.7657 c 0.7666 ratio 1.014 fading/k^2 0.187 periods to 1/e 3.3 resid/noise 0.96
+  axis fading exponent 1.93
+[cpu 0.559s rc=0; D11 used 106.739 of 120]
+h18_64.raw (1, 0, 0) wavelength 64.0 W/K 0.7576 c 0.7578 ratio 1.003 fading/k^2 0.174 periods to 1/e 7.0 resid/noise 0.16
+h18_64.raw (0, 2, 0) wavelength 32.0 W/K 0.7618 c 0.7625 ratio 1.009 fading/k^2 0.169 periods to 1/e 3.7 resid/noise 0.52
+h18_64.raw (0, 0, 3) wavelength 21.3 W/K 0.7633 c 0.7652 ratio 1.012 fading/k^2 0.183 periods to 1/e 2.3 resid/noise 0.71
+h18_64.raw (0, 0, 4) wavelength 16.0 W/K 0.7712 c 0.7741 ratio 1.024 fading/k^2 0.173 periods to 1/e 1.8 resid/noise 0.93
+h18_64.raw (1, 1, 0) wavelength 45.3 W/K 0.7581 c 0.7585 ratio 1.003 fading/k^2 0.179 periods to 1/e 4.9 resid/noise 0.28
+h18_64.raw (0, 2, 2) wavelength 22.6 W/K 0.7549 c 0.7563 ratio 1.000 fading/k^2 0.162 periods to 1/e 2.7 resid/noise 0.53
+h18_64.raw (1, 1, 1) wavelength 37.0 W/K 0.7589 c 0.7594 ratio 1.005 fading/k^2 0.177 periods to 1/e 4.0 resid/noise 0.44
+h18_64.raw (2, 2, 2) wavelength 18.5 W/K 0.7608 c 0.7631 ratio 1.010 fading/k^2 0.173 periods to 1/e 2.1 resid/noise 0.82
+  axis fading exponent 2.01
+[cpu 0.393s rc=0; D11 used 107.132 of 120]

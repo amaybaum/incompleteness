@@ -1,0 +1,21 @@
+g1both.npy (1, 0, 0) wavelength 64.0 W/K 0.5503 c 0.5509 ratio 1.031 fading/k^2 0.265 periods to 1/e 3.4 resid/noise 0.88
+g1both.npy (0, 2, 0) wavelength 32.0 W/K 0.5623 c 0.5649 ratio 1.057 fading/k^2 0.276 periods to 1/e 1.7 resid/noise 0.80
+g1both.npy (0, 0, 3) wavelength 21.3 W/K 0.5516 c 0.5556 ratio 1.040 fading/k^2 0.229 periods to 1/e 1.3 resid/noise 1.11
+g1both.npy (0, 0, 4) wavelength 16.0 W/K 0.5803 c 0.5913 ratio 1.106 fading/k^2 0.290 periods to 1/e 0.8 resid/noise 1.25
+g1both.npy (1, 1, 0) wavelength 45.3 W/K 0.5484 c 0.5486 ratio 1.026 fading/k^2 0.090 periods to 1/e 7.0 resid/noise 0.79
+g1both.npy (0, 2, 2) wavelength 22.6 W/K 0.5493 c 0.5497 ratio 1.028 fading/k^2 0.077 periods to 1/e 4.1 resid/noise 0.92
+g1both.npy (1, 1, 1) wavelength 37.0 W/K 0.5451 c 0.5451 ratio 1.020 fading/k^2 0.011 periods to 1/e 46.6 resid/noise 0.51
+g1both.npy (2, 2, 2) wavelength 18.5 W/K 0.5458 c 0.5458 ratio 1.021 fading/k^2 0.010 periods to 1/e 26.8 resid/noise 0.83
+  axis fading exponent 2.00
+g0both.npy (1, 0, 0) wavelength 64.0 W/K 0.1785 c 0.1785 ratio 0.334 fading/k^2 0.000 periods to 1/e 2789291.4 resid/noise 8.03
+g0both.npy (0, 2, 0) wavelength 32.0 W/K 0.2231 c 0.2436 ratio 0.456 fading/k^2 0.499 periods to 1/e 0.4 resid/noise 14.02
+g0both.npy (0, 0, 3) wavelength 21.3 W/K 0.1785 c 0.2313 ratio 0.433 fading/k^2 0.499 periods to 1/e 0.2 resid/noise 13.60
+g0both.npy (0, 0, 4) wavelength 16.0 W/K 0.1785 c 0.2514 ratio 0.470 fading/k^2 0.451 periods to 1/e 0.2 resid/noise 14.10
+g0both.npy (1, 1, 0) wavelength 45.3 W/K 0.7118 c 0.7118 ratio 1.332 fading/k^2 0.000 periods to 1/e 15728633.8 resid/noise 7.34
+g0both.npy (0, 2, 2) wavelength 22.6 W/K 0.7083 c 0.7083 ratio 1.325 fading/k^2 0.002 periods to 1/e 183.4 resid/noise 7.98
+g0both.npy (1, 1, 1) wavelength 37.0 W/K 0.5782 c 0.5782 ratio 1.082 fading/k^2 0.000 periods to 1/e 15647231.0 resid/noise 2.60
+g0both.npy (2, 2, 2) wavelength 18.5 W/K 0.5776 c 0.5776 ratio 1.081 fading/k^2 0.001 periods to 1/e 519.0 resid/noise 2.69
+../D11/fit.py:19: RuntimeWarning: divide by zero encountered in log
+  a=np.array(out[:4]); print("  axis fading exponent %.2f"%np.polyfit(np.log(a[:,0]),np.log(a[:,2]),1)[0])
+  axis fading exponent nan
+[cpu 0.617s rc=0; D11 used 24.042 of 120]
