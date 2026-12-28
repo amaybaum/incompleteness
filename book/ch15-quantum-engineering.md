@@ -262,6 +262,6 @@ These comparisons apply the finite-horizon memory and divisibility diagnostics t
 
 **Forward pointers.** Chapters 16 and 17 develop candidate clinical and bioinformatics applications with their own empirical and modeling premises.
 
-The framework's empirical reach across Chapters 13-17 is concentrated at the application level — specific predictions for biology, computing, engineering, medicine, and bioinformatics. The framework's content here in quantum engineering is the bridge between the foundational chapters (1-9) and the applied chapters (13-17), demonstrating that the framework's structural commitments at the substratum level produce specific quantitative predictions across multiple engineering domains.
+The framework's empirical reach across Chapters 13-17 is concentrated at the application level — specific predictions for biology, computing, engineering, medicine, and bioinformatics. The framework's content here in quantum engineering is the bridge between the foundational chapters (1-9) and the applied chapters (13-17), with quantitative predictions across multiple engineering domains that rest on the mechanism proposal of §15.7.
 
 ***

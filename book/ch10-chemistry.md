@@ -19,7 +19,7 @@ Section 10.4 develops the scale hierarchy that makes chemistry possible: the fra
 
 Section 10.6 uses water as an observed example of a solvent with a hydrogen-bond network. Section 10.7 discusses molecule-specific parity violation and amplification mechanisms. The role of those mechanisms in the origin of biological homochirality remains open.
 
-The framework's content in chemistry is *not* a competitor to standard chemistry — the predictions of quantum chemistry, organic chemistry, and biochemistry are all reproduced by the framework's emergent description. What the framework adds is a structural derivation of why chemistry has the architecture it does: why three-dimensional space, why $sp^3$ and $sp^2$ hybridization, why the periodic table, why two independent gauge couplings (whose values separate the nuclear and atomic scales), which conditions a thermal window for liquid-phase chemistry requires, why molecular homochirality. The chapter's value is in providing structural foundations for chemistry that standard accounts treat as empirical input.
+The framework's content in chemistry is *not* a competitor to standard chemistry — the predictions of quantum chemistry, organic chemistry, and biochemistry are all reproduced by the framework's emergent description. What the framework adds is a derivation, conditional on the inputs of §10.2, of why chemistry has the architecture it does: why three-dimensional space, why $sp^3$ and $sp^2$ hybridization, why the periodic table, why two independent gauge couplings (whose values separate the nuclear and atomic scales), and which conditions a thermal window for liquid-phase chemistry requires. The chapter's value is in providing structural foundations for chemistry that standard accounts treat as empirical input.
 
 ## 10.2 The structural chain from substratum to orbital chemistry
 
@@ -53,7 +53,7 @@ The *possibility* of these hybridizations — and hence the possibility of three
 
 The framework's content here addresses a question that standard chemistry treats as empirical: why is carbon the basis of organic chemistry and biology rather than silicon (Si, four valence electrons in the third period) or germanium (Ge, four valence electrons in the fourth period)? The structural answer involves orbital size matching. In silicon, the 3$s$ and 3$p$ orbitals have different radial extents (the 3$s$ orbital is more compact than the 3$p$ due to penetration effects), making $sp^3$ hybridization less symmetric and silicon-silicon bonds substantially weaker than carbon-carbon bonds (Si-Si bond energy $\sim 226$ kJ/mol versus C-C bond energy $\sim 347$ kJ/mol). The framework's commitment to the standard atomic-orbital structure makes carbon's combinatorial chemistry possible at room temperature in ways silicon's chemistry cannot match.
 
-The framework's prediction is therefore: any chemistry-supporting universe with the framework's structural commitments will use carbon (or its precise analog at the same orbital-structure position) as its primary combinatorial element. The "carbon chauvinism" of biology is structurally predicted rather than empirically contingent.
+The framework's prediction is therefore: any chemistry-supporting universe on the selected three-dimensional branch, under the stated spin, statistics and atomic assumptions, will use carbon (or its precise analog at the same orbital-structure position) as its primary combinatorial element. The "carbon chauvinism" of biology is structurally predicted rather than empirically contingent.
 
 **The hybridizations as load-bearing for biology.** The three carbon hybridizations correspond to three structural classes of biological molecules.
 
@@ -123,7 +123,7 @@ This thermal window requires stable bonds, useful reaction rates on the relevant
 
 The window exists where these conditions overlap for the specified molecules, rates, solvent and temperature. The nuclear–atomic scale separation sets the context for the bond energy without fixing the overlap.
 
-Chemistry is *stable but dynamic* in any universe where those three conditions overlap. The framework derives the structural possibility of a chemistry-supporting thermal window; the specific window's location requires the full parameter content of the framework's specific bijection.
+Chemistry is *stable but dynamic* in any universe where those three conditions overlap. The framework states the conditions for a chemistry-supporting thermal window; the specific window's location requires the full parameter content of the framework's specific bijection.
 
 ## 10.6 Water as biological solvent
 
