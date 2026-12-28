@@ -11,12 +11,12 @@ set -eu
 work=$(mktemp -d)
 cp ../reconstruction/sequential-measurement-914/Response.lean \
    ../reconstruction/sequential-measurement-914/Support.lean Joint.lean Attain.lean \
-   Pullback.lean Circuit.lean Region.lean Born.lean Disturbance.lean Envelope.lean "$work/"
+   Pullback.lean Circuit.lean Region.lean Born.lean Strength.lean Disturbance.lean Envelope.lean "$work/"
 (
   cd "$work"
   export LEAN_PATH=.
   lean --version
-  for f in Response Support Joint Attain Pullback Circuit Region Born Disturbance Envelope; do
+  for f in Response Support Joint Attain Pullback Circuit Region Born Strength Disturbance Envelope; do
     lean -DwarningAsError=true -j1 -M3000 -o "$f.olean" "$f.lean" > "$f.log" 2>&1
     cat "$f.log"
     sha256sum "$f.lean" "$f.log"
@@ -76,8 +76,22 @@ The early effect-only stage has been extended. The final statement in `Sequentia
 
 * `CommRing` and order instances from Lean.Grind with nonnegative roots and positive reciprocals as explicit hypotheses. The real numbers have these properties. The arithmetic proof is generic and does not import Mathlib or construct the reals. The average statement takes $r^2=2$ and $t^2=2-(4W_B-2)^2$ with both roots nonnegative. The triple statement builds all constants from the scalar existence hypotheses.
 * A complex pair is the four real entries $(a,b,c,d)$ standing for $(a+ib,c+id)$. A `Matrix2` contains two such rows. `Device` has two arbitrary finite lists of Kraus matrices with the sum of squared output norms across both lists equal to the input squared norm on **all** complex kets. `Meter` has two arbitrary lists of measurement rows with the analogous condition. Empty lists allow zero outcomes. These are the usual completeness conditions written as quadratic forms. Factoring any binary POVM into such rows by a positive square root and passing from abstract CP maps to finite Kraus form are mathematical representation facts outside these files.
-* `Source` is four Bloch-ball vectors. `Born.density` in file terminology (declaration `Sequential.density`) uses Pauli order Z, X, Y. Bloch-ball parametrization of all density matrices is the elementary eigenvalue identity $(1\pm\|s\|)/2$. For each joint row $r$, `rowLaw` checks the complex expression $r\rho r^\dagger$ including vanishing imaginary part. `operatorTable` gives all four joint probabilities as sums over those rows after matrix composition. `bornLaw` checks positivity and normalization. These bridge lemmas check the definitions used for scoring, without adding a Born-law hypothesis to the inequalities.
+* `Source` is four Bloch-ball vectors. `Sequential.density` in Born.lean uses Pauli order Z, X, Y. Bloch-ball parametrization of all density matrices is the elementary eigenvalue identity $(1\pm\|s\|)/2$. For each joint row $r$, `rowLaw` checks the complex expression $r\rho r^\dagger$ including vanishing imaginary part. `operatorTable` gives all four joint probabilities as sums over those rows after matrix composition. `bornLaw` checks positivity and normalization. These bridge lemmas check the definitions used for scoring, without adding a Born-law hypothesis to the inequalities.
 * `pull`, `wiring`, `rankFormula`, `actual`, `tomography`, `jointComplete`, `independent` and `reduce` establish the reduction from the matrix experiment to the effective score model. A single seed fixes one source, two devices indexed only by $y$, two meters indexed only by $z$. All 16 inputs count for B, with eight for each of S and X. `mix` forms finite convex trees of complete strategies. This represents arbitrary finite shared randomness by grouping seed probabilities into binary splits.
 * `circuit` gives actual matrices in the model. In the measurement basis their diagonal entries are $l+o,l-o$ and the reversed pair, $2(l^2+o^2)=1$. Cross and first coefficients $2(l^2-o^2),4lo$ run over the circle, with the other sign by exchanging $l,o$. `reverseExperiment` relabels C. `chooseKnob`, `tune` and the two scalar interpolations supply all triples. Mixture is used for the interior. Boundary solutions include a single fixed instrument family.
 
 All printed theorems report exactly the three standard axioms already listed. The physical identification of instruments with the experimental apparatus, existence of ancilla dilations, ideal communication and independence assumptions, all equality **classification** results, error analysis for noisy apparatus, and claims about the original publications remain outside this kernel certificate. It is a complete score theorem for a specified mathematical model. It neither formalizes OI nor verifies a laboratory.
+
+## Sharpness and calibration of histories
+
+Use the same environment. Include `Strength.lean` after `Region.lean` in the clean run above.
+
+* `Strength.lean` SHA-256 `5c7d7672e816bfc9bf80c62929cc0f2e40f71ce5557051368c0b40c949a695f8`, console `e78d59897c4dc6645c466b13e60a8f5e554e612f49ca6d47d134449c7f6cd7c2`. The eleven printed statements use the same three standard axioms. `Measured` tracks the sum of the two squared first-observable Bloch lengths and averages it over one seed tree. `axisUnique` uses pointwise equality of probabilities. `forget` and `includeStrength` connect the earlier `Experiment` model both ways. `sharpness` proves all the upper inequalities including the two earlier ones. `secondCeiling` proves the replacement single-score bound in squared form for an average at either sign. `contrast` and `bothPairs` use the same scalar root and reciprocal hypotheses as `instrumentIff`. The **converse at specified sharpness**, pair projection, orthogonal-axis refinement and criticism of the literature in [STRENGTH](STRENGTH.md) are paper arguments.
+* `strength_check.py` tests both counterexamples by computing their 64 probabilities from matrices. It tests the eight strength-region corners at 169 parameter pairs including zero and singular axes, and 256 random complex devices with independently computed lengths and three Kraus terms per outcome. Seed 2089, tolerance $4\cdot10^{-11}$. These are numerical controls on the data region.
+* `records_check.py` builds the memory isometries, completes their columns, checks orthogonality, contracts all successful histories and compares live inputs with the predicted distance. 320 schedules of up to five slots, including 113 with identity tails, ten rare-word tests and 31 nearly dependent or separated two-effect checks. Seed 2090, tolerance $4\cdot10^{-11}$. See [RECORDS](RECORDS.md) for the paper proofs. No numerical optimization of the upper envelope is inferred from the constructive tests.
+* Both scripts exited zero. Commands from this directory follow.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I -B strength_check.py
+OPENBLAS_NUM_THREADS=1 python3 -I -B records_check.py
+```

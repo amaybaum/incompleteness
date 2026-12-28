@@ -35,3 +35,5 @@ Five separate first attempts, sealed before comparison. Priorities start at 30%,
 * [Measurement update](UPDATE.md) gives sharp error and certification tests. [Extension consistency](EXTENSIONS.md) gives the operational content, limits and witnesses for affinity and complete positivity.
 
 * [Histories](HISTORIES.md) compares single-use, interval and controlled experiments. [Stability](STABILITY.md) gives an exact one-use envelope and bounds for adaptive experiments with retained memory.
+
+* [Measurement strength](STRENGTH.md) corrects a separate published inference for suboptimal data. [Recorded histories](RECORDS.md) identifies which individual tests certify the whole process and shows why measurement sequences can be exponentially harder to calibrate than a chain of unitary gates.
