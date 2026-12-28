@@ -24,15 +24,15 @@ OI's premise: a whole with a one-to-one law on its states, seen by an observer i
 |---|---|---|
 | Common frame | yes | yes |
 | Exact questions | **one**; the others *follow* | **one**; the others *follow* |
-| Extreme states reached from one another by laws that can be undone | *follows* (paper; assumed in Lean) | yes |
+| Extreme states reached from one another by laws that can be undone | *follows* | yes |
 | A cell carries one bit | contained in the next row | yes: the even mixture of the two answers stays as it is under these laws |
 | Unlinked cells | every *boundary* state | *follows* (extreme states) |
 | Records | one; can be undone, gradual, with a quiet start other than the two answers | one contact, and one decision about it that can be undone |
 | Strong link, balanced questions | *follow* | *follow* |
 | Single-cell readings find everything | *follows* | **assumed** |
 | Two general rules | – | – |
-| Conclusion: n quantum bits | paper (2); **Lean** with connection | paper (2) |
-| Quantum bits satisfy the premises | **Lean** `one_record_holds` | paper |
+| Conclusion: n quantum bits | **Lean** `n_bits_of_five` (at most three numbers); paper (2) for any number | paper (2) |
+| Quantum bits satisfy the premises | **Lean** `five_holds` | paper |
 
 **Road 4 is the shortest.** Its five conditions are listed in `RESULTS.md` 1.
 

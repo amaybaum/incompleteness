@@ -60,9 +60,9 @@ An earlier version left the number untouched and read all values off the amplitu
 
 ## Must the whole contain the amplitudes?
 
-(paper; the theorem is known: Pusey, Barrett and Rudolph 2012, from memory.) **Yes, if separately prepared cells have independent hidden states.** Then the hidden state of a cell fixes its complete visible state, and the same holds for groups. Other variables may be used, but the amplitudes are a function of them, up to the common phase. With a test error ε, two states at an angle α may share hidden states with a weight of at most (4ε)^(1/2k), where 2k is the number of cells tested together: 2 for 90°, 6 for 60°, 182 for 10°.
+(paper, 2; the theorem is known: Pusey, Barrett and Rudolph 2012, from memory.) **Yes, if separately prepared cells have independent hidden states.** Then the hidden state of a cell fixes its complete visible state, and the same holds for groups. Other variables may be used, but they tell the amplitudes apart, up to the common phase (shown for any countable list of states). With a test error ε, two states at an angle α may share hidden states with a weight of at most (4ε)^(1/2k), where 2k is the number of cells tested together: 2 for 90°, 6 for 60°, 182 for 10°.
 
-So *a whole without amplitudes must give up that independence.* That cells have a common past isn't enough by itself. The ways out are stronger: choices tied to the past, an influence of a distant choice on a hidden state, or a joint hidden part that depends on both preparations. OI excludes none of them. Condition 1, as observers see it, doesn't give independence.
+So *a whole without amplitudes must give up that independence.* With exact tests, a common past isn't enough by itself. The ways out are stronger: choices tied to the past, an influence of a distant choice on a hidden state, a joint hidden part that depends on both preparations, or answers that depend on something outside the cells, such as the preparer's notebook. OI excludes none of them. Condition 1, as observers see it, doesn't give independence.
 
 ## Known before
 

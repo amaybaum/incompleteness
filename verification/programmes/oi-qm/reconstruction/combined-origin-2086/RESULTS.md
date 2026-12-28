@@ -16,13 +16,16 @@ Words. A *cell* is the smallest thing that is recorded. A *record* is a contact 
 
 **Then n cells have exactly the states of n quantum bits, for every n, with the trace rule for cell-by-cell readings.** (paper, 2 for every part; a complete proof in one piece is in `PROOF.md`.)
 
-**Lean** has two versions with one more hypothesis, *connection*: laws of one cell that can be undone take a, with its question, to every extreme state, and each answer is given by one state only.
-- **`bits_of_record`**: without the two general rules and without anything about readings of groups.
+**Lean.** For cells with **at most three numbers** the whole theorem is proved: `n_bits_of_five` in `CellsFive`, with the control `five_holds` that quantum bits satisfy all hypotheses. There the quiet start is quiet along the whole path; on paper it is enough that it is quiet at the end. Further statements, for any number of numbers:
+- **`bits_of_record`**: the theorem with one more hypothesis, *connection*: laws of one cell that can be undone take a to every extreme state.
 - **`notes_of_records`**: local tomography is a conclusion, from exact questions, unlinked sharp cells, records with quiet starts and three numbers.
 - `bits_of_two_facts'`: the theorem of Round 5 without its two general rules.
-- `one_record_holds`: quantum bits satisfy the hypotheses.
 
-So connection is the one step of the headline that only stands on paper.
+**What may be said about the Lean proof** (wording by the reviewer of the statement):
+
+> Machine-checked: suppose a cell has at most three numbers, and cells in boundary states are linked to nothing. Suppose one question with a certain yes and a certain no is recorded perfectly by a contact that can be undone, arises gradually and acts on its two cells only, and one further sharp start of the recorder stays quiet all the way. Then the states of n cells, with their cell-by-cell readings, are exactly those of n quantum bits, for every n. That a cell can't have more than three numbers is proved on paper, not in Lean.
+
+Which joint readings and which laws of n cells exist isn't part of the theorem.
 
 **What became a conclusion** compared with Round 5: exact questions for all other states; records for all of them; one strong link; three balanced questions; the two general rules; that single-cell readings fix the state of a group (local tomography). The strong link and the balanced questions were taken from experiment before.
 

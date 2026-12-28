@@ -12,13 +12,13 @@ Result of the combined programme on issue #2086, 28 December 2026. Research reco
 > 4. The record arises gradually.
 > 5. The recorder can also be set, by some other start, to record nothing.
 
-Nothing is assumed about entanglement, about the number of questions, about other states, or about how readings of parts determine a whole. All of that follows. The proof stands on paper and was checked by others; Lean covers it except for one step (that the record itself connects the states). It also survives small errors, though the proof gives no numbers.
+Nothing is assumed about entanglement, about the number of questions, about other states, or about how readings of parts determine a whole. All of that follows. Lean proves the whole theorem for cells with at most three numbers. For cells with any number of numbers it stands on paper, read twice by another author; Lean covers that case if complete states are assumed to be connected. It also survives small errors, though the proof gives no numbers.
 
 Behind the five stands a general frame: like cells with finitely many numbers, no usable influence at a distance, laws that fit together when further cells are present. Conditions 2 to 5 describe one controllable recording apparatus. Condition 1 is about the world. OI gives none of the five.
 
 ## What was found, in order of weight
 
-1. **One question and one gradual record are enough** (Lean, with connection between states assumed; that step is on paper). See `RESULTS.md` 1 and `PROOF.md`.
+1. **One question and one gradual record are enough** (Lean for at most three numbers; paper for any number). See `RESULTS.md` 1 and `PROOF.md`.
 2. **Readings of single cells determine every group: now a conclusion** (Lean). Most reconstructions assume it. The reason: a second cell can decide about a step that only a hidden link would feel, and it notices nothing.
 3. **Links and three numbers come from the way a record begins** (Lean). A recorder that can be set to record nothing, and that then learns bit by bit, can't do so without links or with only two numbers.
 4. **Deciding forces a continuum.** If a cell can decide whether a record is made, and no trace is left when nothing is recorded, a cell has endlessly many complete states (core in Lean). Finite worlds can only approximate it.
@@ -29,6 +29,7 @@ Behind the five stands a general frame: like cells with finitely many numbers, n
 9. **The threshold claim about surroundings isn't right as reconstructed.** A corrected criterion is in `FORMATION.md`.
 10. **Records that can be undone can't freely be facts.** If every record has one actual value, then undoing needs an influence at a distance that depends on erased facts, or choices aren't free, or real observers' records can't be undone. OI must choose (`FACTS.md`).
 11. **A consistent whole exists.** A one-to-one law was built in which kept records never change, records can be undone, and insiders see exactly quantum bits. Amplitudes, chances and the order of events are put in, so it shows consistency, not origin (`WHOLE.md`).
+12. **A step towards the reason for condition 1.** It is the same as saying that known cells have no identity beyond their state (Lean). For groups in which every cell is known, it follows from "n cells hold at most n bits" and "asking what is certain costs nothing" (`REASONS.md`).
 
 ## Seven answers
 
@@ -44,7 +45,7 @@ Behind the five stands a general frame: like cells with finitely many numbers, n
 
 **How close are we to a genuine physical derivation of quantum mechanics?** For the mathematical part, close: five short conditions leave only quantum bits. For the physical part, not close: a consistent whole that meets the list was built, but only by writing quantum amplitudes and chances into it. No reason is known why our world should meet the list. Dynamics, particles, fields and measurement as an event aren't addressed.
 
-**What is now the single most consequential investigation?** Why does a fully known cell have no memory? The whole forgets nothing and must even remember exponentially much. Yet a fully known cell must not show insiders that it remembers. Four of the five conditions describe an apparatus; this one describes the world. A one-to-one law can keep this property but not create it, so its reason must lie in the start or in the division between inside and outside. That is OI's own subject. See `NEXT.md`.
+**What is now the single most consequential investigation?** Why does a fully known cell have no memory? The whole forgets nothing and must even remember exponentially much. Yet a fully known cell must not show insiders that it remembers. Four of the five conditions describe an apparatus; this one describes the world. A one-to-one law can keep this property but not create it, so its reason must lie in the start or in the division between inside and outside. That is OI's own subject. The nearest approach so far: *a cell holds one bit, and asking what is certain costs nothing* gives the condition for groups in which every cell is known (`REASONS.md`). See `NEXT.md`.
 
 ## Where to read
 
@@ -53,6 +54,7 @@ Behind the five stands a general frame: like cells with finitely many numbers, n
 | Statements and their standing | `RESULTS.md` |
 | The main proof in one piece | `PROOF.md` |
 | What the whole must contain | `WHOLE.md` |
+| Why would a fully known cell have no memory? | `REASONS.md` |
 | Can undone records be facts? | `FACTS.md` |
 | What depends on what | `MAP.md` |
 | Physical meaning of each assumption | `ASSUMPTIONS.md` |

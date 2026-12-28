@@ -16,11 +16,13 @@ No outside specialist took part. All authors, critics and readers are independen
 | Connection follows from the record | A (three numbers), F1 (any) | K1, A | A, K1 | see `LEAN.md` |
 | Single-cell readings are enough (no rules) | E | K1 | K1 | full |
 | Replaceability instead of "unlinked"; the hidden-hand world | E | K1 | K1 | no |
-| Five conditions, complete proof | B, from all | – | K2, twice | all but connection |
+| Five conditions, complete proof | B, from all; LN in Lean | – | K2, twice; K2 also reviewed the meaning of the Lean statement | full for at most three numbers |
 | The theorem survives small errors | E | – | K1 | no |
 | Shared-axis worlds | F1 | K2 | K2 | no |
 | What the whole must contain | C | D | D | no |
 | Records that can be undone, and facts | D | A | A | no |
+| Exchange of like cells; closed stock | A | K1 | K1 | exchange |
+| One cell holds one bit | E | D | D | no |
 | A whole that works, with amplitudes put in | C | D | D | no |
 | The quiet hidden state | F2 | K1 | K1 | no |
 | Amplitudes in the whole (known theorem) | F1 | – | C | no |

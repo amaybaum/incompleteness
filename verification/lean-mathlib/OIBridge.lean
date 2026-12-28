@@ -347,6 +347,10 @@ import OIBridge.CellsOne
 import OIBridge.CellsOneModel
 import OIBridge.CellsSeen
 import OIBridge.CellsNoRules
+import OIBridge.CellsConnect
+import OIBridge.CellsConnectModel
+import OIBridge.CellsFive
+import OIBridge.CellsExchange
 import OIBridge.CellsNotLocal
 import OIBridge.Balance
 import OIBridge.LinearGate
