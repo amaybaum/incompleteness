@@ -1,6 +1,7 @@
 import OIBridge.CellsUndo
+import OIBridge.CellsFewModel
 
-/-! # No added uncertainty, so everything can be undone -/
+/-! # Contacts that add no uncertainty: the equivalence and the theorem for `n` cells -/
 open Filter Topology
 namespace OIBridge.Cells
 namespace World
@@ -251,10 +252,12 @@ noncomputable def plain (N : W.Notes) (Z : W.Regroup) (ha : W.Sharp a) : Plain X
 
 end Clean
 
-/-- **Three conditions, none of them about undoing, give `n` quantum bits.** Exact questions; notes on
-single cells find everything; for every sharp question a contact that keeps its statistics, records it
-perfectly from one sharp start and adds no uncertainty. That contacts can be undone is a conclusion. -/
-theorem no_dice (X : W.Exact) (N : W.Notes) (G : ∀ {a}, W.Sharp a → Nonempty (Clean X a)) (Z : W.Regroup) :
+/-- **The same theorem without mentioning undoing.** Exact questions; notes on single cells find
+everything; for every sharp question a contact that keeps its statistics, treats a linked pair as it
+treats the pair alone, records the question perfectly from one sharp start and adds no uncertainty.
+Undoing is not assumed. But given the other conditions it is equivalent to adding no uncertainty
+(`clean_iff_plain`), so this describes the same worlds as `three_conditions`. -/
+theorem clean_conditions (X : W.Exact) (N : W.Notes) (G : ∀ {a}, W.Sharp a → Nonempty (Clean X a)) (Z : W.Regroup) :
     ∃ (ρ : ∀ n, W.E (W.chain n) →ₗ[ℝ] Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) ℂ)
       (eff : W.Read W.cell → Matrix (Fin 2) (Fin 2) ℂ),
       (∀ n, Function.Injective (ρ n)) ∧
@@ -265,7 +268,7 @@ theorem no_dice (X : W.Exact) (N : W.Notes) (G : ∀ {a}, W.Sharp a → Nonempty
       ∀ a, W.Sharp a → (ten fun _ : Fin 1 => eff (X.e a)) = ρ 0 a :=
   three_conditions X N (fun ha => ⟨(G ha).some.plain N Z ha⟩) Z
 
-/-- **The converse.** A contact that can be undone adds no uncertainty. So the hypotheses of `no_dice`
+/-- **The converse.** A contact that can be undone adds no uncertainty. So the hypotheses of `clean_conditions`
 can be met whenever those of `three_conditions` can. -/
 noncomputable def Plain.clean {X : W.Exact} {a : W.V} (P : Plain X a) : Clean X a where
   g := P.g.toLinearMap
@@ -322,7 +325,20 @@ noncomputable def Plain.clean {X : W.Exact} {a : W.V} (P : Plain X a) : Clean X 
     exact known_equiv (s := W.comp W.cell W.cell) (t := W.comp W.cell W.cell) e
       (fun z => ⟨fun h => by rw [← hLM z]; exact hLm _ h, hMm z⟩) hx
 
+/-- Given the other conditions, a clean contact and one that can be undone are the same thing. -/
+theorem clean_iff_plain (X : W.Exact) (N : W.Notes) (Z : W.Regroup) {a : W.V} (ha : W.Sharp a) :
+    Nonempty (Clean X a) ↔ Nonempty (Plain X a) :=
+  ⟨fun ⟨G⟩ => ⟨G.plain N Z ha⟩, fun ⟨P⟩ => ⟨P.clean⟩⟩
+
+/-- Control: the hypotheses of `clean_conditions` can be met. -/
+theorem clean_hold : ∃ (W : World) (X : W.Exact), W.Notes ∧
+    (∀ {a}, W.Sharp a → Nonempty (Clean X a)) ∧ Nonempty W.Regroup := by
+  obtain ⟨W, X, N, G, Z⟩ := OIBridge.Cells.Qu.three_hold
+  exact ⟨W, X, N, fun ha => ⟨(G ha).some.clean⟩, Z⟩
+
 end World
 end OIBridge.Cells
-#print axioms OIBridge.Cells.World.no_dice
+#print axioms OIBridge.Cells.World.clean_conditions
 #print axioms OIBridge.Cells.World.Plain.clean
+#print axioms OIBridge.Cells.World.clean_iff_plain
+#print axioms OIBridge.Cells.World.clean_hold

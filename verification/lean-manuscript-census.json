@@ -1795,14 +1795,14 @@
         "CellsFew",
         "CellsFewModel",
         "CellsFlat",
-        "CellsNoDice",
+        "CellsCleanBits",
         "CellsNotes",
         "CellsRepeat",
         "CellsUndo"
       ],
       "status": "kernel-only",
       "manuscript": [],
-      "note": "Research on issue #2079, no publication claim and no premise adopted. If joint readings of single cells fix the state (CellsNotes, Notes), a contact that records one sharp question perfectly from one sharp start and can be undone has another sharp start from which it records nothing (CellsBlank, blank_of_local); principles 3 and 4 follow (CellsFlat, unlinked_of_exact and covert_of_LT); no law reverses a cell in every direction (CellsFew, no_full_reversal), so a cell has three numbers; and three conditions (exact questions, Notes, and for every sharp question a record that can be undone) give exactly the density matrices of n quantum bits with the trace rule (CellsFew, three_conditions). Control: quantum bits satisfy the three conditions (CellsFewModel, three_hold). In the third condition undoing can be replaced by \"adds no uncertainty\": a one-way contact that carries fully known states of the pair, also beside one further cell and in limits of repetitions, to fully known states has an inverse law (CellsUndo and CellsNoDice, no_dice; general facts in CellsRepeat, helper lemmas in CellsClean), and given the other conditions the two are equivalent (CellsNoDice, Plain.clean). The conditions are hypotheses, not consequences of the OI premises, and Notes is an assumption that the six principles of CellsStates don't contain."
+      "note": "Research on issue #2079, no publication claim and no premise adopted. If joint readings of single cells fix the state (CellsNotes, Notes), a contact that records one sharp question perfectly from one sharp start and can be undone has another sharp start from which it records nothing (CellsBlank, blank_of_local); principles 3 and 4 follow (CellsFlat, unlinked_of_exact and covert_of_LT); no law reverses a cell in every direction (CellsFew, no_full_reversal), so a cell has three numbers; and three conditions (exact questions, Notes, and for every sharp question a record that can be undone) give exactly the density matrices of n quantum bits with the trace rule (CellsFew, three_conditions). Control: quantum bits satisfy the three conditions (CellsFewModel, three_hold). In the third condition undoing can be replaced by \"adds no uncertainty\": a one-way contact that carries fully known states of the pair, also beside one further cell and in limits of repetitions, to fully known states has an inverse law (CellsUndo and CellsCleanBits, clean_conditions; general facts in CellsRepeat, helper lemmas in CellsClean), and given the other conditions the two are equivalent (CellsCleanBits, clean_iff_plain; consistency clean_hold). The conditions are hypotheses, not consequences of the OI premises, and Notes is an assumption that the six principles of CellsStates don't contain."
     }
   ]
 }
