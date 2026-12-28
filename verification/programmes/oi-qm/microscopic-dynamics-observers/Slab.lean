@@ -3,7 +3,7 @@ import Std
 /-!
 A thick slab of an infinite lattice. A row may be a whole transverse plane.
 A spatial coordinate consists of a side and a natural number, counted from
-the two middle planes. The rule can be nonlinear. The four equations say
+the two middle planes. The rule can be nonlinear. The three identities say
 that each of the temporal neighbours, and the outer spatial neighbour,
 is determined when the other arguments are fixed. No measure theory here.
 -/

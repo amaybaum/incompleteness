@@ -23,3 +23,11 @@ The largest changes to the decision arise from combining restrictions on propaga
 3. In E prioritize the finite-cycle test, its causal assumptions and examples with genuine charge flow. Seek a separate derivation directly from the hypotheses. Keep preservation of the state, reach of operations and reconstruction of quantum subsystems distinct.
 
 **Early corrections.** The first aperture review of 769920888 prompted explicit qualifications on the lag, recovery of a perturbation versus recovery of values, coefficient one in the one-dimensional example and the possible shorter period of an isolated clock. No change to the positive-dimensional unit-coupling cutoff.
+
+## Construction and selection checkpoint
+
+The first B, C and D reports, D's prospective choice record and their current code are supplied under the corresponding letters. In each directory FIRST retains the initial assessment, including its own expectations for review. For repository formatting trailing whitespace can differ from the sealed bytes. The private set preserves all logs and superseded implementations that the reports refer to. The first reports are not the consolidated verdicts.
+
+* BINDING is the writer's specialization after reading the independent reports. The family choice was recorded at 20:05 UTC before comparison. The two-way interaction assumptions are extra. The fresh-arrival check passed all 16,384 traffic patterns through tick three. Exchanging the lines instead of transmitting led to 1,520 rank failures with handedness fixed.
+* Kinetic.lean formalizes the cubic point-scattering bound of D. Acceleration, potential energy and extended collisions need a different argument. The code assumes explicitly a permutation or assembly of local number-, momentum- and quadratic-energy-preserving changes, then streaming. The terminal contact inequality takes the squared velocity separation as an input.
+* NONLINEAR is the aperture critic's subsequent proof, with independent modules.py and controls.py. COSTS now specifies that the paired terms cancel and the variance denominator must be nonzero. The Slab comment counts three identities. These changes leave the earlier theorems intact.

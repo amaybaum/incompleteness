@@ -2,6 +2,8 @@
 
 **#2096 · A × D.** These estimates use [moving-block independence](APERTURE.md#3-when-even-an-unknown-destination-cannot-help). The finite-range real charge exclusion for the selected linear rule is already reported in the [A5 audit, §2](../../substratum/a5-linear-affine-20261104/a5-feas-1049-20261130/A5-DEPENDENCY-AUDIT.md) under ENERGY-INV. The questions here concern nonlinear rules, longer tails, quantitative approximate conservation and stable propagation. Uniform independent slices are a physical hypothesis for a stochastic prediction. They are only a proof device in excluding an identity claimed on every configuration.
 
+**Strengthening during criticism.** The argument in [NONLINEAR](NONLINEAR.md) gives the sharper value $m=2R+1$ even for the two-axis nonlinear class, and the summable-oscillation extension without the stronger tail assumption. The separate weaker proof below remains useful as a control.
+
 ## 1. An exact cost of apparent conservation
 
 Use a homogeneous time-independent autonomous law on the cubic lattice with a finite alphabet, nearest neighbors, permutation dependence on the lag and on each neighbor along two axes as in the aperture theorem. Let R be a graph radius. Set
@@ -55,11 +57,11 @@ To recover the increment, average a single-site replacement against an independe
 
 This also detects conservation of the periodized density sum at all large periods. Repeat two backgrounds agreeing outside a finite patch by larger and larger period cells about it. Each finite collection of translated differences converges by continuity. The uncounted tails are uniformly bounded by the number of changed sites times the oscillation tail after lifting all periodic copies and summing over one cell. This holds for the evolved pairs too, since their changed sets grow by at most one layer. Conversely the theorem implies zero cost of every localized excitation. In particular a finite-support soliton cannot acquire a positive real energy from such a conserved density relative to a homogeneous vacuum.
 
-**Nonlinear extension under stronger decay.** For the two-axis law it suffices that $g=\sum_r g_r$ where each $g_r$ has radius r and $\sum_r(1+r)^d\|g_r\|_\infty<\infty$. Dyadic truncations work, for example, if the uniform error of a radius-r approximation is $O(r^{-d-\epsilon})$. Pair the conserved increment of the resampling with any bounded cylinder test on X using a fixed ball of radius S. In the evolved sum all terms with $t>3(r+S)+2$ vanish in expectation by independence, including the Y terms after averaging the replacement. In detail, conditional expectation of the test given Y averages its one altered site and is another radius-S test. The remaining r are at least of order t, and at most $O((t+r+1)^d)$ centers can see the altered site. Hence the remaining absolute bound tends to zero by summability. The conditional-mean argument above now finishes the proof without a linear rule.
+**Nonlinear extension under stronger decay.** For the two-axis law it suffices that $g=\sum_r g_r$ where each $g_r$ has radius r and $\sum_r(1+r)^d\|g_r\|_\infty<\infty$. Dyadic truncations work, for example, if the uniform error of a radius-r approximation is $O(r^{-d-\epsilon})$. Pair the conserved increment of the resampling with any bounded cylinder test on X using a fixed ball of radius S. In the evolved sum the paired difference at each center with $t>3(r+S)+2$ vanishes in expectation by independence after averaging the replacement. The separate product expectations need not vanish. In detail, conditional expectation of the test given Y averages its one altered site and is another radius-S test. The remaining r are at least of order t, and at most $O((t+r+1)^d)$ centers can see the altered site. Hence the remaining absolute bound tends to zero by summability. The conditional-mean argument above now finishes the proof without a linear rule.
 
 ## 3. A local defect can be small while the signal dies
 
-For a centered real observable f of a radius R patch of the two slices let U be time translation and $C$ the average of the $2d$ unit spatial shifts on $L^2$ of the uniform reference. The normalized one-tick wave defect is $D=U f+U^{-1} f-2C f$. With m as in §1,
+For a nonzero centered real observable f of a radius R patch of the two slices let U be time translation and $C$ the average of the $2d$ unit spatial shifts on $L^2$ of the uniform reference. The normalized one-tick wave defect is $D=U f+U^{-1} f-2C f$. With m as in §1,
 
 $$
 \boxed{\frac{\|D\|_2}{\|f\|_2}\ge\frac{2}{(m+1)(m+2)}.}
