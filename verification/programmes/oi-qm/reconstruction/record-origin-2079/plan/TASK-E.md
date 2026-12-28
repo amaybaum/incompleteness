@@ -1,0 +1,6 @@
+# E. What else in the framework is already quantum?
+E1. Go through every entry of `World` in CellsBasic.lean, `Contact`, `Exact`, `Unlinked`, `covert`, `halving`, and "regrouping" (READ/LEAN.md). For each: what it says in plain words; a world without it; what it excludes; is it satisfied by classical bits, by classical cells with three states, by quantum three-level cells, by round cells of other dimensions, by "box worlds" (square cells with all no-signalling pairs)? A table.
+E2. The richest non-quantum world that meets everything except principle 2. In particular: do round cells with d numbers, d other than 3, with products and some pair laws, meet all principles but 2? Are there non-round cells (centrally symmetric, strictly convex, smooth or not)?
+E3. If principle 2 were explained, would an equally large obstacle remain? Rank the remaining entries by how much they exclude. Is principle 1 (every boundary state has an exact question; exactly one opposite; same centre) already close to "a ball"? Does principle 1 contain part of d (exclusion of the classical bit)? Is `Contact.natural` (principle 5) already as strong as quantum composition?
+Label each entry: harmless / restrictive but classical worlds meet it / already quantum in substance.
+Your second task (literature) comes later in TASK2.md; no web before that.
