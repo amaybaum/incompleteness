@@ -12,9 +12,9 @@ Result of the combined programme on issue #2086, 28 December 2026. Research reco
 > 4. The record arises gradually.
 > 5. The recorder can also be set, by some other start, to record nothing.
 
-Nothing is assumed about entanglement, about the number of questions, about other states, or about how readings of parts determine a whole. All of that follows. The proof stands on paper and was checked by others; Lean covers it except for one step (that the record itself connects the states). PROOF-MARK
+Nothing is assumed about entanglement, about the number of questions, about other states, or about how readings of parts determine a whole. All of that follows. The proof stands on paper and was checked by others; Lean covers it except for one step (that the record itself connects the states). It also survives small errors, though the proof gives no numbers.
 
-Conditions 2 to 5 describe one controllable recording apparatus. Condition 1 is about the world. OI gives none of the five.
+Behind the five stands a general frame: like cells with finitely many numbers, no usable influence at a distance, laws that fit together when further cells are present. Conditions 2 to 5 describe one controllable recording apparatus. Condition 1 is about the world. OI gives none of the five.
 
 ## What was found, in order of weight
 
@@ -27,6 +27,8 @@ Conditions 2 to 5 describe one controllable recording apparatus. Condition 1 is 
 7. **Undoing can't be dropped.** Without it, cells with four, five or more numbers survive (Lean).
 8. **Protection comes from the start and from outside, not from the law.** A one-to-one law keeps restricted knowledge but can't create it. A machine was built in which one unchanging rule decides, renews its apparatus and restricts what anyone inside can know. It has no Bell value above 2.
 9. **The threshold claim about surroundings isn't right as reconstructed.** A corrected criterion is in `FORMATION.md`.
+10. **Records that can be undone can't freely be facts.** If every record has one actual value, then undoing needs an influence at a distance that depends on erased facts, or choices aren't free, or real observers' records can't be undone. OI must choose (`FACTS.md`).
+11. **A consistent whole exists.** A one-to-one law was built in which kept records never change, records can be undone, and insiders see exactly quantum bits. Amplitudes, chances and the order of events are put in, so it shows consistency, not origin (`WHOLE.md`).
 
 ## Seven answers
 
@@ -34,15 +36,15 @@ Conditions 2 to 5 describe one controllable recording apparatus. Condition 1 is 
 
 **Which reconstruction conditions follow from OI itself?** Almost none. If chance is ignorance of the hidden state, OI gives mixtures, linear chances and ordinary states after a result. It gives undoing for the *whole*, not for the part an observer sees.
 
-**Which require additional physical assumptions?** Like cells with finitely many numbers; no usable influence at a distance; one exact question; undoing of the visible part; a quiet start and gradual contacts; and that a fully known cell has no memory. `ASSUMPTIONS.md` lists what each means in a laboratory.
+**Which require additional physical assumptions?** Like cells with finitely many numbers; no usable influence at a distance; laws that fit together in company; one exact question; undoing of the visible part; a quiet start and gradual contacts; and that a fully known cell has no memory. `ASSUMPTIONS.md` lists what each means in a laboratory.
 
 **Can the same underlying physics produce both quantum-compatible and quantum-incompatible observations?** Yes. The same one-to-one law gives restricted knowledge from a balanced start and prohibited knowledge from another start. Quantum behaviour is then a property of the start and of what is supplied, not of the law alone.
 
 **What prevents an embedded observer from acquiring prohibited information through additional apparatus?** In the worlds studied: no apparatus inside starts with it, and the law keeps the total. Any number of additional cells changes nothing. The protection fails as soon as one supply with both complementary bits known comes in, or as a consulted record's partner returns. OI doesn't exclude this.
 
-**How close are we to a genuine physical derivation of quantum mechanics?** For the mathematical part, close: five short conditions leave only quantum bits. For the physical part, not close: no known world, except quantum theory itself, meets the list, and no reason is known why ours should. Dynamics, particles, fields and measurement as an event aren't addressed.
+**How close are we to a genuine physical derivation of quantum mechanics?** For the mathematical part, close: five short conditions leave only quantum bits. For the physical part, not close: a consistent whole that meets the list was built, but only by writing quantum amplitudes and chances into it. No reason is known why our world should meet the list. Dynamics, particles, fields and measurement as an event aren't addressed.
 
-**What is now the single most consequential investigation?** One world with everything: a one-to-one law on a whole with an influence at a distance that nobody can use, balanced from outside, whose observers have undoable, gradual records that can be set to record nothing. Either it exists without quantum amplitudes put in by hand, or their use is forced. See `NEXT.md`.
+**What is now the single most consequential investigation?** Why does a fully known cell have no memory? The whole forgets nothing and must even remember exponentially much. Yet a fully known cell must not show insiders that it remembers. Four of the five conditions describe an apparatus; this one describes the world. A one-to-one law can keep this property but not create it, so its reason must lie in the start or in the division between inside and outside. That is OI's own subject. See `NEXT.md`.
 
 ## Where to read
 
@@ -51,6 +53,7 @@ Conditions 2 to 5 describe one controllable recording apparatus. Condition 1 is 
 | Statements and their standing | `RESULTS.md` |
 | The main proof in one piece | `PROOF.md` |
 | What the whole must contain | `WHOLE.md` |
+| Can undone records be facts? | `FACTS.md` |
 | What depends on what | `MAP.md` |
 | Physical meaning of each assumption | `ASSUMPTIONS.md` |
 | Errors, larger apparatus | `ROBUSTNESS.md` |

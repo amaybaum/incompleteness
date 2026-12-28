@@ -2,9 +2,24 @@
 
 ε is the largest error in any one statistic. All rows marked "2" were checked by a second author.
 
+## The main theorem survives small errors
+
+(paper, 2.) *Fix a number n of cells, a bound M on the numbers per cell, and a wanted accuracy η. Then there is an ε > 0 such that every world that meets the five conditions up to ε shows tables of n cells within η of those of n quantum bits.* "Up to ε" is measured by what procedures of up to 1/ε steps can show. Two things have to be fixed beforehand:
+- a common rate at which "a fully known cell has no memory" becomes better as the cell is better known;
+- a smallest visible difference θ between the quiet start and the two recorded states.
+
+A chain of small steps, each of which can be undone, is enough for "gradual"; no true continuum is needed.
+
+**Not known:** how small ε must be, how it depends on the other numbers, and whether the bound M is needed. The proof uses a limit of worlds, so it gives no numbers.
+
+**Finite worlds.** For each number S there is an ε below which no world whose cells have at most S corners meets the conditions. Finite worlds with very many states aren't excluded at a given ε.
+
+## Single statements with numbers
+
 | Claim | With errors | Mark |
 |---|---|---|
 | Cells with two numbers are excluded by a gradual record with a quiet start | yes, for exactly round cells, if 10δ(ε)+12ε < 2; with the quantum value δ = 2√ε+ε that is **ε < 0.8 %**. No true continuum is needed, only small steps. The conditions are: exact disc, small steps from nothing, quiet start, every step undoable | paper, 2 |
+| A cell can't be half known | if exchanging a cell in a boundary state for a fresh one shows at most ε, and the question is certain up to ε, then on any flat piece of the cell's body all chances agree up to **4ε/(1−2ε)** | paper, 2 |
 | A visible difference at equal chances proves a strong link | yes, above **4ε** in one correlation; best possible | paper, 2 |
 | One start may be recovered without undoing | for every number of numbers except three, some error of at least **4.8 %** is unavoidable for four given inputs (4.6 % if the chances may drift by ε too), given single-cell readings that find everything, half turns and perfect inputs | paper, 2 |
 | Three choices on one cell, then one joint reading | mean success above **8/9** excludes every number except three; an ideal pair with visibility above **5/6** passes. If the second cell's state drifts by ρ, multiply 8/9 by 1+ρ | paper, 2 |

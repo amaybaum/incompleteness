@@ -16,9 +16,14 @@ No outside specialist took part. All authors, critics and readers are independen
 | Connection follows from the record | A (three numbers), F1 (any) | K1, A | A, K1 | see `LEAN.md` |
 | Single-cell readings are enough (no rules) | E | K1 | K1 | full |
 | Replaceability instead of "unlinked"; the hidden-hand world | E | K1 | K1 | no |
-| Five conditions, complete proof | B, from all | – | K2 | all but connection |
+| Five conditions, complete proof | B, from all | – | K2, twice | all but connection |
+| The theorem survives small errors | E | – | K1 | no |
 | Shared-axis worlds | F1 | K2 | K2 | no |
 | What the whole must contain | C | D | D | no |
+| Records that can be undone, and facts | D | A | A | no |
+| A whole that works, with amplitudes put in | C | D | D | no |
+| The quiet hidden state | F2 | K1 | K1 | no |
+| Amplitudes in the whole (known theorem) | F1 | – | C | no |
 | Gradual record with a quiet start | B | F1 in part | E, K1 | full |
 | Decision without a trace | A | F2 (other road) | K1 | core; not the disc |
 | One question, one decision (Theorem T) | A | K1 | K1 | no |

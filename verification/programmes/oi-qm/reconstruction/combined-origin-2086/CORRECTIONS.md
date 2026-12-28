@@ -25,6 +25,13 @@ Every headline claim was read by someone who didn't write it. These claims were 
 | Refining a cell until it can't be half known explains the first condition | right for some sub-cell, not for the recorded one | not used |
 | A candidate whole keeps records while others are undone | false: another record's actual value changes for half of all cases | stated as a defect |
 | Unforeseeable answers need as many bits from outside | only if they can't be foreseen jointly from the start, and records are kept | restricted |
+| The complete proof: "what a contact does to its cells doesn't depend on unread cells" | too weak for two steps | a stronger rule, *laws fit together*, is named as a premise |
+| The mirror-image case in the last step has to be allowed | it is impossible for like cells | one identification serves all cells |
+| Error theorem: exact conditions with many corners limit the size of the steps | the claim is empty: such cells don't exist | dropped |
+| Undoing without a trace in the whole: "at least 10.4 %" | about 10.4 %; and "no influence backwards in time" is a premise | worded so |
+| One principle ("the hidden state is quiet") gives memorylessness, balance and "no signal" together | it equals the first, gives the second, and not the third | worded so |
+| What is missing from a quiet hidden state never changes; an even outside of L bits removes at most L | false in two cases: a record is read openly; the outside isn't independent of the inside | both provisos added |
+| First whole with amplitudes: records stay | undoing one flips another | a new law that keeps them |
 | Finite lists of *sharp states* follow from finitely many hidden states | not in general | the bound is stated for hidden states directly |
 | A percentage in one table of noise for three questions | wrong formula in one column | (1+2V)/3 |
 

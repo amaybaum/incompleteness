@@ -6,7 +6,8 @@ Words. A *cell* is the smallest thing that is recorded. A *record* is a contact 
 
 ## 1. One question, one record
 
-**Theorem.** Cells are alike and can be listed in any order; chances behave as in the frame (`MAP.md`). Suppose:
+**Theorem.** Cells are alike and can be listed in any order; chances behave as in the frame (`MAP.md`). The frame contains one real premise: *the actions of a law beside different groups fit together*. Reading or ignoring further cells, before or after, makes no difference to what a law does to its own cells and to the rest. Suppose:
+
 1. **Unlinked.** A cell in a state on the boundary of its body of states is linked to nothing, not even by a number that no single reading shows.
 2. **One question** is certainly "yes" in some state a and certainly "no" in some state a′.
 3. **One contact records it.** It keeps the chances of the question, records it perfectly from some complete start of the recorder, acts on linked cells as on free ones, and **can be undone**.
@@ -62,7 +63,7 @@ Then everything that contacts, laws of one cell, fresh cells and single-cell rea
 - Conditions 3 to 5 are exact and speak about the visible cells. OI gives neither.
 - A quiet start other than a, a′ gives the recorder a second preferred question.
 
-**With errors.** If all conditions hold up to ε, exactly round cells with two numbers are impossible for ε below about 0.8 % (`ROBUSTNESS.md`). For the whole theorem no error version was proved.
+**With errors.** If all conditions hold up to ε, exactly round cells with two numbers are impossible for ε below about 0.8 % (`ROBUSTNESS.md`). The whole theorem survives small errors in this sense: for every number of cells and every wanted accuracy there is a size of error below which only quantum tables remain (paper, 2; no numbers).
 
 **Not explained.** Why the conditions hold. None follows from OI.
 
@@ -123,7 +124,7 @@ Then the states of the cell in the plane of these four points fill exactly an el
 
 Then n cells are n quantum bits. Exact questions for all other states, their records, unlinked cells, strong links and balanced questions are conclusions, and no continuity is assumed. Each hypothesis is needed: without the first, real quantum bits survive; without connection, a quantum bit with an extra idle state; without one bit, three-level quantum systems; without the decision or its undoing, toy cells with six states.
 
-Compared with result 1: a decision instead of a gradual record with a quiet start, and single-cell readings that find everything instead of the two rules.
+Compared with result 1: a decision instead of a gradual record with a quiet start, and single-cell readings that find everything instead of unlinked cells.
 
 **Known before.** The doubly controlled flip with one change of basis is universal for real quantum circuits (Shi; Aharonov); Theorem D is a version without Hilbert space. Controlled laws in general theories were studied by Lee and Selby ("Generalised phase kick-back", New J. Phys. 18, 033023, 2016). Reconstructions that assume continuous reversible laws: Masanes, Müller, Pérez-García and Augusiak (arXiv 1111.4060) and others. A short search found no source that derives the continuum from one controlled record; that isn't proof of novelty.
 
@@ -170,6 +171,6 @@ See `FORMATION.md`. The reconstructed claim about the threshold 1/2 is not right
 
 ## What didn't work
 
-- No derivation of undoing, exact questions, or the two rules from OI's premises.
-- No law found that does everything at once: decision, renewal and restricted knowledge were joined, but not with Bell values above 2, which need a hidden influence without signals.
+- No derivation of any of the five conditions from OI's premises.
+- No law was found that does everything at once without amplitudes put in. Decision, renewal and restricted knowledge were joined in a machine, but without Bell values above 2. A whole with all statistics exists, with the amplitudes and chances written in (`WHOLE.md`).
 - Persistent resolution, the earlier separate line of work, doesn't give any of the conditions. Its unbounded range even conflicts with "finitely many numbers per cell" (`MAP.md`, part C).

@@ -4,6 +4,7 @@ For each: what it says in the laboratory, whether OI supplies it, what happens w
 
 | Assumption | In the laboratory | From OI? | Without it | Circular? | Replaces |
 |---|---|---|---|---|---|
+| **Laws fit together** | what a contact does to its two cells, and to what they are linked with, doesn't depend on whether further cells are present or read | no, unless the law is local | nothing carries over from pairs to groups | no | – |
 | **Undoing** of a recording contact | a second contact brings the pair back to any earlier state, also when linked | no. OI gives it for the whole; for the pair it means that the rest has learnt nothing | other cells with 4 or more numbers survive (Lean) | no; it is false for most real apparatus and true for well shielded ones | – |
 | **Wear-free apparatus**: one finite apparatus, any number of uses, same visible effect | repeat the contact without renewal | the one-to-one law helps; finiteness and exact sameness are extra | undoing fails (exact example with an infinite supply) | no | undoing |
 | **The rest ends in one fixed state** | the apparatus is found in the same sharp state after every contact | no | undoing fails | no; can be checked on the apparatus | undoing |
