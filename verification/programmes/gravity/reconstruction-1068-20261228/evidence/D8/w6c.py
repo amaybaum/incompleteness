@@ -15,9 +15,9 @@ def it(m,K,Rm,E,sgn):
     rng=np.random.default_rng(0);r=np.arange(n)-Rm;v=np.exp(-m*abs(r))[:,None]*(1+.3*rng.normal(size=(1,4)));P=[0,2,1,3]
     v=(v+sgn*v[::-1][:,P]).ravel().astype(complex)
     for _ in range(60):
-        v=inv@v;v/=np.linalg.norm(v)
-    e=-np.angle(np.vdot(v,A@v));w=(abs(v)**2).reshape(n,4).sum(1)
-    return e,w[abs(r)<=Rm//4].sum(),np.linalg.norm(A@v-np.vdot(v,A@v)*v)
+        v=inv @ v;v/=np.linalg.norm(v)
+    e=-np.angle(np.vdot(v,A @ v));w=(abs(v)**2).reshape(n,4).sum(1)
+    return e,w[abs(r)<=Rm//4].sum(),np.linalg.norm(A @ v-np.vdot(v,A @ v)*v)
 for m,Rm,g in((.1,120,(.0096,.088)),(.05,200,(.0026,.0458)),(.025,300,(.0007,.0234))):
     for sgn,E in((1,g[0]),(-1,g[1])):
         try:

@@ -23,7 +23,7 @@
 | `evidence/sealed/`, `SEALED.txt` in the folders | Checksums taken before results were shared or programs were run |
 | `evidence/ledger.txt` | Processor time of each metered run |
 
-The files in `evidence/` are working papers, kept as written. Many statements in them were later corrected. Section 6 of the report lists the main corrections.
+The files in `evidence/` are working papers, kept as written, apart from the small changes listed below. Many statements in them were later corrected. Section 6 of the report lists the main corrections.
 
 **One naming error runs through the working papers.** Until the final reading, they call the one-third rule "OI's selected rule". The SM paper selects the basic rule, with factor 1 and counting modulo q. The report uses the correct names.
 
@@ -43,6 +43,7 @@ The files in `evidence/` are working papers, kept as written. Many statements in
 
 - **Left out:** task sheets, copies of published papers and literature, compiled files, and raw simulation data (`.raw`, `.bin`). Programs that read raw data need the data generated first.
 - **Changed:** in five files, a local folder path was replaced by a relative one: `evidence/C10/c.py`, `evidence/C10/c2.py`, `evidence/D2/w5test.out`, `evidence/D11/fit1.txt` and `evidence/K2/j.sh`.
+- **Spacing only:** in 13 programs, spaces were added around the matrix sign `@`, because an automatic scan reads it as part of an e-mail address. The parsed programs are identical. The originals are in commit `a08c1612a9c26b51dd6f9387f157540316d8f9da`. The checksum lists in `evidence/C1`, `C4`, `D8` and `D10` refer to them. The programs: `C1/c1.py`, `C4/a.py`, `C7/c7.py`, `D8/w6c.py`, `D10/lin.py`, `D11/diag.py`, `D11/prep18.py`, `K1/k2.py`, `K1/k16.py`, `K1/k18.py`, `K2/l1.py`, `K2/m1.py`, `K2/n1.py`.
 - References to `lib/` and `RERUN/` in the working papers mean the published papers at release 3.2.3 and the folder `lean/`.
 
 ## Authority

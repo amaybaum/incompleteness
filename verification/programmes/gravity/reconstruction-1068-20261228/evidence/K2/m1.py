@@ -59,18 +59,18 @@ A=tick(h,p,fl);B=tick(h,p+w,fl);print("same with rounding, p' differs from +w at
 # symbol
 def sym(k,a):
     kp=2*np.sin(np.array(k)/2);B=[np.outer(x,x) for x in np.eye(3)]+[(np.outer(np.eye(3)[i],np.eye(3)[j])+np.outer(np.eye(3)[j],np.eye(3)[i]))/2**.5 for i,j in((0,1),(1,2),(0,2))]
-    E=np.einsum('ikl,k->il',e,kp);inc_=lambda h:-E@h@(-E.T)*-1
+    E=np.einsum('ikl,k->il',e,kp);inc_=lambda h:-E @ h @ (-E.T)*-1
     co=lambda m:np.array([np.sum(b*m) for b in B]);Q=np.array([co(-np.einsum('ikl,jmq,k,m,lq->ij',e,e,kp,kp,b)) for b in B]).T
-    Kk=np.array([co(2*b-np.eye(3)*np.trace(b)) for b in B]).T;I6=np.eye(6);return np.block([[I6,Kk],[-a*Q,I6-a*Q@Kk]]),Q,Kk,kp,B
+    Kk=np.array([co(2*b-np.eye(3)*np.trace(b)) for b in B]).T;I6=np.eye(6);return np.block([[I6,Kk],[-a*Q,I6-a*Q @ Kk]]),Q,Kk,kp,B
 for k in((.7,1.1,2.3),(.2,.3,.1)):
     M,Q,Kk,kp,B=sym(k,1/6);print("k",k,"2cosw",2/3*np.cos(k).sum(),"eig",np.sort_complex(np.round(np.linalg.eigvals(M),3))[:12])
     P=np.eye(12)
-    q=M@M-2/3*np.cos(k).sum()*M+np.eye(12);print(" rank of q(M)(M-1)^j, j=0..5",[np.linalg.matrix_rank(q@np.linalg.matrix_power(M-np.eye(12),j),tol=1e-9) for j in range(6)])
+    q=M @ M-2/3*np.cos(k).sum()*M+np.eye(12);print(" rank of q(M)(M-1)^j, j=0..5",[np.linalg.matrix_rank(q @ np.linalg.matrix_power(M-np.eye(12),j),tol=1e-9) for j in range(6)])
     # allowed subspace
-    C=np.array([[ (kp@b)[j] for b in B] for j in range(3)]);c=np.array([kp@b@kp-kp@kp*np.trace(b) for b in B])
-    G=np.block([[c[None],np.zeros((1,6))],[np.zeros((3,6)),C]]);U=np.linalg.svd(G)[2][4:].T;Ma=U.T@M@U;qa=U.T@q@U
-    print(" allowed dim",U.shape[1],"leaves",abs(M@U-U@Ma).max(),"ranks",[np.linalg.matrix_rank(qa@np.linalg.matrix_power(Ma-np.eye(8),j),tol=1e-9) for j in range(4)])
+    C=np.array([[ (kp @ b)[j] for b in B] for j in range(3)]);c=np.array([kp @ b @ kp-kp @ kp*np.trace(b) for b in B])
+    G=np.block([[c[None],np.zeros((1,6))],[np.zeros((3,6)),C]]);U=np.linalg.svd(G)[2][4:].T;Ma=U.T @ M @ U;qa=U.T @ q @ U
+    print(" allowed dim",U.shape[1],"leaves",abs(M @ U-U @ Ma).max(),"ranks",[np.linalg.matrix_rank(qa @ np.linalg.matrix_power(Ma-np.eye(8),j),tol=1e-9) for j in range(4)])
     # kept energy form: Gm=[[aQ,aQK/2],[.,K/..]]: search via h_t,h_b form
-    a=1/6;Hm=np.block([[a*Q,a*Q@Kk/2],[a*Kk@Q/2,Kk]]);print(" kept form error",abs(M.T@Hm@M-Hm).max(),"eig free",np.round(np.linalg.eigvalsh(Hm)[[0,-1]],3),"eig allowed min",np.round(np.linalg.eigvalsh(U.T@Hm@U),4))
+    a=1/6;Hm=np.block([[a*Q,a*Q @ Kk/2],[a*Kk @ Q/2,Kk]]);print(" kept form error",abs(M.T @ Hm @ M-Hm).max(),"eig free",np.round(np.linalg.eigvalsh(Hm)[[0,-1]],3),"eig allowed min",np.round(np.linalg.eigvalsh(U.T @ Hm @ U),4))
     print(" a=1 max |eig|",abs(np.linalg.eigvals(sym(k,1)[0])).max())
 x=np.ones((3,3))*0

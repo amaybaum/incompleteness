@@ -2,13 +2,13 @@ import numpy as np, itertools
 rng=np.random.default_rng(0);s=[np.array([[0,1],[1,0]],complex),np.array([[0,-1j],[1j,0]]),np.diag([1,-1]).astype(complex)];I=np.eye(2)
 def A(k):
     U=I
-    for i in range(3):U=U@(np.cos(k[i])*I-1j*np.sin(k[i])*s[i])
+    for i in range(3):U=U @ (np.cos(k[i])*I-1j*np.sin(k[i])*s[i])
     return U
 e1=e2=e3=0
 for _ in range(300):
     k=rng.uniform(-3,3,3);a=np.prod(np.cos(k))-np.prod(np.sin(k));mu=rng.uniform(.1,1.4);X=np.zeros((4,4),complex);X[:2,:2]=A(k);X[2:,2:]=A(k).conj().T
-    t=np.kron(s[0],I);U=(np.cos(mu)*np.eye(4)+1j*np.sin(mu)*t)@X
-    e1=max(e1,abs(np.trace(A(k))/2-a));e2=max(e2,abs(U+U.conj().T-2*np.cos(mu)*a*np.eye(4)).max());e3=max(e3,abs(U@U.conj().T-np.eye(4)).max())
+    t=np.kron(s[0],I);U=(np.cos(mu)*np.eye(4)+1j*np.sin(mu)*t) @ X
+    e1=max(e1,abs(np.trace(A(k))/2-a));e2=max(e2,abs(U+U.conj().T-2*np.cos(mu)*a*np.eye(4)).max());e3=max(e3,abs(U @ U.conj().T-np.eye(4)).max())
 print('Weyl trace, Dirac relation, unitarity errors',e1,e2,e3)
 mu=.3
 for n in([1,0,0],[1,1,0],[1,1,1],[1,1,-1]):
@@ -33,7 +33,7 @@ def misfit(al,tries=40):
     for _ in range(tries):
         z=rng.normal(size=(8,3));be=rng.uniform(-1,1);v=np.append(z.ravel(),be)
         def F(v):
-            q=np.zeros((8,4));q[:,1:]=v[:24].reshape(8,3);q[0,0]=al;q[7,0]=v[24];G=q@q.T;r=[]
+            q=np.zeros((8,4));q[:,1:]=v[:24].reshape(8,3);q[0,0]=al;q[7,0]=v[24];G=q @ q.T;r=[]
             for d in itertools.product((0,1,2),repeat=3): # 0:cc 1:ss 2:cs in each slot
                 S=0
                 for i,e in enumerate(E):
@@ -45,11 +45,11 @@ def misfit(al,tries=40):
         lam=1e-2;f=F(v)
         for _ in range(40):
             J=np.array([(F(v+1e-6*h)-f)/1e-6 for h in np.eye(25)]).T
-            st=np.linalg.solve(J.T@J+lam*np.eye(25),-J.T@f);n=F(v+st)
-            if n@n<f@f:v,f,lam=v+st,n,lam/4
+            st=np.linalg.solve(J.T @ J+lam*np.eye(25),-J.T @ f);n=F(v+st)
+            if n @ n<f @ f:v,f,lam=v+st,n,lam/4
             else:lam*=5
-            if f@f<1e-20:break
-        if np.sqrt(f@f)<best:best,bb=np.sqrt(f@f),v[24]
+            if f @ f<1e-20:break
+        if np.sqrt(f @ f)<best:best,bb=np.sqrt(f @ f),v[24]
         if best<1e-9:break
     return best,bb
 for al in(0.,.5,.9,1.):print('alpha',al,'misfit,beta',misfit(al,4),flush=True)

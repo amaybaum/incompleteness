@@ -46,4 +46,4 @@ def vec(s):
     if s[1]>=0:v[5+s[1]]=1
     v[12:]=s[2]; return v
 A=np.unique(np.array([vec(t)-vec(s) for s,t in zip(S,T)]),axis=0)
-print('normalised additive kept functions: dim',21-np.linalg.matrix_rank(A), 'energy kept',not (A@np.ones(21,int)).any())
+print('normalised additive kept functions: dim',21-np.linalg.matrix_rank(A), 'energy kept',not (A @ np.ones(21,int)).any())
