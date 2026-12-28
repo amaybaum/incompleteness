@@ -322,10 +322,14 @@ import OIBridge.CellsTable
 import OIBridge.CellsThree
 import OIBridge.CellsTurn
 import OIBridge.CellsBlank
+import OIBridge.CellsClean
 import OIBridge.CellsFew
 import OIBridge.CellsFewModel
 import OIBridge.CellsFlat
+import OIBridge.CellsNoDice
 import OIBridge.CellsNotes
+import OIBridge.CellsRepeat
+import OIBridge.CellsUndo
 
 namespace OIBridge
 
