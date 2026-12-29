@@ -10,3 +10,8 @@
 'Screen.recover' depends on axioms: [propext, Quot.sound]
 'Screen.cover_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Screen.iff_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrice.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrice.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrice.transfer' depends on axioms: [propext, Quot.sound]
+'FinitePrice.moment' depends on axioms: [propext, Quot.sound]
+'FinitePrice.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
