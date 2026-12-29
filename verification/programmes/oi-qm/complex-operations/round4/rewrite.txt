@@ -1,0 +1,5 @@
+stocked {'compared_slices': 7104, 'full_reversals': 4, 'histories': 64, 'replies': 128, 'restorations': 128, 'substitutions': 256}
+supplies omitted {'histories': 8, 'replies': 16, 'restorations': 16, 'substitutions': 32}
+extended wait {'compared_slices': 572, 'histories': 4, 'replies': 8, 'restorations': 8, 'substitutions': 16}
+source-only challenges 24 slices 600
+PASS
