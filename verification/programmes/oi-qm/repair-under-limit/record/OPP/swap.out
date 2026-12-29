@@ -1,0 +1,8 @@
+q 2 distinct shifts 15 codewords 64 | foreign cell put into a known codeword: cases 1280 content not found 0
+   three rounds on an unknown codeword, no unknown kick: histories 64 most protected pairs left open by one history 1
+q 3 distinct shifts 40 codewords 729 | foreign cell put into a known codeword: cases 32805 content not found 0
+   three rounds on an unknown codeword, no unknown kick: histories 729 most protected pairs left open by one history 1
+unknown kicks: one cycle, all codewords, all places and shifts: 32805 wrong 0
+200 blocks x 200 cycles, each with a random shift, then a late question: wrong 0
+control, two cells shifted in one cycle: record wrong in 1923 of 2000
+[cpu 0.604s rc=0; OPP used 0.604 of 200]

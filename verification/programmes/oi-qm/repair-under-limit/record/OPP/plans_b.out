@@ -1,0 +1,7 @@
+q 2 2 records, no helper, unknown refills: ([1, 2, 2, 2], 'situations', 4425)
+q 2    one refill known: ([1, 2, 3, 3], 'situations', 1380)
+q 2    two refills known: ([1, 2, 3, 3, 3], 'situations', 1440)
+q 3 2 records, no helper, unknown refills: ([1, 2, 2, 2], 'situations', 70960)
+q 3    one refill known: ([1, 2, 3, 3], 'situations', 10880)
+q 3    two refills known: ([1, 2, 3, 3], 'situations', 1600)
+[cpu 25.155s rc=0; OPP used 35.46 of 200]
