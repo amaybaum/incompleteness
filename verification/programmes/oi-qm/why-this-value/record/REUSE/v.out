@@ -1,0 +1,7 @@
+one-to-one True
+settings read off cells: S = 4 B alone: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+settings chosen outside, added to the same even cells: S = 1
+results and settings all kept in cells at the end: largest correlation 0
+even largest S 2 S>2: 0 breaks of (S-2)/8: 0 smallest ratio None
+uneven largest S 18/5 S>2: 1424 breaks of (S-2)/8: 0 smallest ratio 2
+[cpu 0.197s rc=0; REUSE used 1.636 of 60]

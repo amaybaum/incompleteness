@@ -1,0 +1,2 @@
+P5 found no world with S>2 at all: starts there were even over ALL states. Paper reason found: S <= 2+2(P0(eq)-P1(eq)), eq = "B's two answers equal", Pa = after A's act a; an act that is one-to-one keeps a completely even start, so S<=2.
+P7 repeat P5 with starts even on a SUBSET (rest = not blank). Expected: S>2 occurs; 0 exceptions to k(S-2)/8; control (factor 1) has exceptions; S-formula 0 exceptions.
