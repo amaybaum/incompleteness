@@ -44,7 +44,7 @@
     {
       "id": "GR:L-boundary-only-dependence",
       "paper": "papers/GR.md",
-      "line": 112,
+      "line": 128,
       "kind": "Lemma",
       "label": "(Boundary-only dependence)",
       "fingerprint": "430a895836b4a0ab",
@@ -58,7 +58,7 @@
     {
       "id": "GR:C-deep-sector-cardinality-gauge",
       "paper": "papers/GR.md",
-      "line": 132,
+      "line": 148,
       "kind": "Corollary",
       "label": "(deep-sector cardinality is gauge)",
       "fingerprint": "dd1ed6359a7e09e8",
@@ -72,7 +72,7 @@
     {
       "id": "GR:T-unnamed-b09a495a",
       "paper": "papers/GR.md",
-      "line": 680,
+      "line": 696,
       "kind": "Theorem",
       "label": "-level statement",
       "fingerprint": "b09a495aaaa74234",
@@ -86,7 +86,7 @@
     {
       "id": "GR:T-a.1",
       "paper": "papers/GR.md",
-      "line": 734,
+      "line": 750,
       "kind": "Theorem",
       "label": "A.1",
       "fingerprint": "6194ab9e0237ac5d",
@@ -100,7 +100,7 @@
     {
       "id": "GR:T-a.2",
       "paper": "papers/GR.md",
-      "line": 748,
+      "line": 764,
       "kind": "Theorem",
       "label": "A.2",
       "fingerprint": "9038fb0a71ad5428",
@@ -114,7 +114,7 @@
     {
       "id": "GR:C-a.3",
       "paper": "papers/GR.md",
-      "line": 754,
+      "line": 770,
       "kind": "Corollary",
       "label": "A.3",
       "fingerprint": "1de0ec7c16af7c08",
@@ -141,7 +141,7 @@
     {
       "id": "GR:C-a.4",
       "paper": "papers/GR.md",
-      "line": 758,
+      "line": 774,
       "kind": "Corollary",
       "label": "A.4",
       "fingerprint": "1de6d1709cded627",
@@ -155,7 +155,7 @@
     {
       "id": "GR:T-a.5",
       "paper": "papers/GR.md",
-      "line": 764,
+      "line": 780,
       "kind": "Theorem",
       "label": "A.5",
       "fingerprint": "22ff06f35cc31646",
@@ -169,7 +169,7 @@
     {
       "id": "GR:T-a.6",
       "paper": "papers/GR.md",
-      "line": 784,
+      "line": 800,
       "kind": "Theorem",
       "label": "A.6",
       "fingerprint": "fd35b8eacfa217f3",
@@ -183,7 +183,7 @@
     {
       "id": "GR:T-a.7",
       "paper": "papers/GR.md",
-      "line": 798,
+      "line": 814,
       "kind": "Theorem",
       "label": "A.7",
       "fingerprint": "9adc694ac24ef448",
@@ -197,7 +197,7 @@
     {
       "id": "GR:T-a.8",
       "paper": "papers/GR.md",
-      "line": 806,
+      "line": 822,
       "kind": "Theorem",
       "label": "A.8",
       "fingerprint": "1d9d4d7fb1ebda62",
@@ -211,7 +211,7 @@
     {
       "id": "GR:T-a.9",
       "paper": "papers/GR.md",
-      "line": 842,
+      "line": 858,
       "kind": "Theorem",
       "label": "A.9",
       "fingerprint": "e3222fa75753de02",
@@ -225,7 +225,7 @@
     {
       "id": "GR:L-b.1",
       "paper": "papers/GR.md",
-      "line": 896,
+      "line": 912,
       "kind": "Lemma",
       "label": "B.1",
       "fingerprint": "9823c9c7d9b1f85a",
@@ -239,7 +239,7 @@
     {
       "id": "GR:L-b.2",
       "paper": "papers/GR.md",
-      "line": 900,
+      "line": 916,
       "kind": "Lemma",
       "label": "B.2",
       "fingerprint": "12edf51115fb4eaa",
@@ -253,7 +253,7 @@
     {
       "id": "GR:L-b.3",
       "paper": "papers/GR.md",
-      "line": 904,
+      "line": 920,
       "kind": "Lemma",
       "label": "B.3",
       "fingerprint": "6359275cd006092a",
@@ -994,7 +994,7 @@
     {
       "id": "MAIN:C-bell-lattice-obstruction-state-dependent",
       "paper": "papers/Main.md",
-      "line": 440,
+      "line": 453,
       "kind": "Corollary",
       "label": "(Bell–lattice obstruction and state-dependent escape)",
       "fingerprint": "abb09878cda3c205",
@@ -1008,7 +1008,7 @@
     {
       "id": "MAIN:L-non-permutation-witness",
       "paper": "papers/Main.md",
-      "line": 473,
+      "line": 486,
       "kind": "Lemma",
       "label": "(non-permutation witness)",
       "fingerprint": "03fb0792a2de9627",
@@ -1035,7 +1035,7 @@
     {
       "id": "MAIN:T-c2-necessity-quantitative-mixing-form",
       "paper": "papers/Main.md",
-      "line": 491,
+      "line": 504,
       "kind": "Theorem",
       "label": "(C2 necessity, quantitative mixing form)",
       "fingerprint": "1f167567abfe42c2",
@@ -1056,7 +1056,7 @@
     {
       "id": "MAIN:T-physical-memory-c2-process-form",
       "paper": "papers/Main.md",
-      "line": 505,
+      "line": 518,
       "kind": "Theorem",
       "label": "(physical memory: C2, process form)",
       "fingerprint": "093c9c6326a32f83",
@@ -1077,7 +1077,7 @@
     {
       "id": "MAIN:T-intervention-dilation-finite-classical-action",
       "paper": "papers/Main.md",
-      "line": 519,
+      "line": 532,
       "kind": "Theorem",
       "label": "(intervention dilation: the finite classical action-labelled comb)",
       "fingerprint": "e639740e89f576ed",
@@ -1116,7 +1116,7 @@
     {
       "id": "MAIN:P-no-horizon-independent-intervened-representation",
       "paper": "papers/Main.md",
-      "line": 531,
+      "line": 544,
       "kind": "Proposition",
       "label": "(no horizon-independent intervened representation)",
       "fingerprint": "546efbc4c09ea030",
@@ -1137,7 +1137,7 @@
     {
       "id": "MAIN:T-c3-necessity",
       "paper": "papers/Main.md",
-      "line": 543,
+      "line": 556,
       "kind": "Theorem",
       "label": "(C3 necessity)",
       "fingerprint": "851d788fb738c428",
@@ -1170,7 +1170,7 @@
     {
       "id": "MAIN:C-per-process-capacity-bound",
       "paper": "papers/Main.md",
-      "line": 551,
+      "line": 564,
       "kind": "Corollary",
       "label": "(per-process capacity bound)",
       "fingerprint": "cd4ddb4be1e0ed60",
@@ -1197,7 +1197,7 @@
     {
       "id": "MAIN:T-finite-horizon-process-dilation",
       "paper": "papers/Main.md",
-      "line": 555,
+      "line": 568,
       "kind": "Theorem",
       "label": "(finite-horizon process dilation)",
       "fingerprint": "14ba7415d84378ee",
@@ -1218,7 +1218,7 @@
     {
       "id": "MAIN:D-unitarily-evolving-qm",
       "paper": "papers/Main.md",
-      "line": 563,
+      "line": 576,
       "kind": "Definition",
       "label": "(unitarily evolving QM)",
       "fingerprint": "af4bd6ab0aee86ab",
@@ -1232,7 +1232,7 @@
     {
       "id": "MAIN:L-fixed-hat-h-form-realized",
       "paper": "papers/Main.md",
-      "line": 569,
+      "line": 582,
       "kind": "Lemma",
       "label": "(fixed-$\\hat{H}$ form for realized processes)",
       "fingerprint": "073a270ea5497b99",
@@ -1253,7 +1253,7 @@
     {
       "id": "MAIN:T-finite-horizon-stochastic-reversible-unitary",
       "paper": "papers/Main.md",
-      "line": 585,
+      "line": 598,
       "kind": "Theorem",
       "label": "(finite-horizon stochastic–reversible–unitary equivalence)",
       "fingerprint": "eb7422303f7624ea",
@@ -1292,7 +1292,7 @@
     {
       "id": "MAIN:T-finite-operational-realization-gluing-form",
       "paper": "papers/Main.md",
-      "line": 607,
+      "line": 620,
       "kind": "Theorem",
       "label": "(finite operational realization and gluing — ε-form)",
       "fingerprint": "63d633237a5ff991",
@@ -1313,7 +1313,7 @@
     {
       "id": "MAIN:T-uniform-continuum-realization-mutual-density",
       "paper": "papers/Main.md",
-      "line": 639,
+      "line": 652,
       "kind": "Theorem",
       "label": "(uniform continuum realization — mutual ε-density)",
       "fingerprint": "05c2ed3556fe962c",
@@ -1334,7 +1334,7 @@
     {
       "id": "MAIN:T-unavoidable-hidden-predictive-memory",
       "paper": "papers/Main.md",
-      "line": 647,
+      "line": 660,
       "kind": "Theorem",
       "label": "(unavoidable hidden predictive memory)",
       "fingerprint": "699b41247cfb4d89",
@@ -1382,7 +1382,7 @@
     {
       "id": "MAIN:T-canonical-predictive-quotient-purification-ingredient",
       "paper": "papers/Main.md",
-      "line": 665,
+      "line": 678,
       "kind": "Theorem",
       "label": "(canonical predictive quotient — a purification ingredient, substratum form)",
       "fingerprint": "9f4f8626d7c3bc87",
@@ -1403,7 +1403,7 @@
     {
       "id": "MAIN:L-rest-frame-selection",
       "paper": "papers/Main.md",
-      "line": 709,
+      "line": 722,
       "kind": "Lemma",
       "label": "(rest-frame selection)",
       "fingerprint": "990927d001224c55",
@@ -1417,7 +1417,7 @@
     {
       "id": "MAIN:C-boost-rotation-inequivalence",
       "paper": "papers/Main.md",
-      "line": 713,
+      "line": 726,
       "kind": "Corollary",
       "label": "(boost/rotation inequivalence)",
       "fingerprint": "c43feff7d5263a97",
@@ -1431,7 +1431,7 @@
     {
       "id": "MAIN:T-structural-observer-selection-conditional-em",
       "paper": "papers/Main.md",
-      "line": 802,
+      "line": 815,
       "kind": "Theorem",
       "label": "(structural observer selection — conditional on (EM))",
       "fingerprint": "2e71bd02c3215d6d",
@@ -1445,7 +1445,7 @@
     {
       "id": "MAIN:C-anti-boltzmann-brain",
       "paper": "papers/Main.md",
-      "line": 812,
+      "line": 825,
       "kind": "Corollary",
       "label": "(anti-Boltzmann-brain)",
       "fingerprint": "b1f23d78754ddaf2",
@@ -1459,7 +1459,7 @@
     {
       "id": "MAIN:C-observer-selection-rule-rate-condition",
       "paper": "papers/Main.md",
-      "line": 814,
+      "line": 827,
       "kind": "Corollary",
       "label": "(observer-selection rule, with its rate condition)",
       "fingerprint": "b735ef39a31f6de4",
@@ -1647,7 +1647,7 @@
     {
       "id": "SM:T-2",
       "paper": "papers/SM.md",
-      "line": 342,
+      "line": 350,
       "kind": "Theorem",
       "label": "2",
       "fingerprint": "a5e534dbd5ef0356",
@@ -1697,7 +1697,7 @@
     {
       "id": "SM:T-3",
       "paper": "papers/SM.md",
-      "line": 358,
+      "line": 372,
       "kind": "Theorem",
       "label": "3",
       "fingerprint": "cc625c5a5b0a4456",
@@ -1744,7 +1744,7 @@
     {
       "id": "SM:T-4-conditional-observer-level-mass-spectrum",
       "paper": "papers/SM.md",
-      "line": 374,
+      "line": 388,
       "kind": "Theorem",
       "label": "4 (conditional observer-level mass spectrum)",
       "fingerprint": "376001be12130aaa",
@@ -1758,7 +1758,7 @@
     {
       "id": "SM:L-4a-one-cone-branch",
       "paper": "papers/SM.md",
-      "line": 384,
+      "line": 398,
       "kind": "Lemma",
       "label": "4a (one cone on the branch)",
       "fingerprint": "a416aa077ae5560b",
@@ -1772,7 +1772,7 @@
     {
       "id": "SM:P-4b-symmetric-point-custodial-scalarity-component",
       "paper": "papers/SM.md",
-      "line": 392,
+      "line": 406,
       "kind": "Proposition",
       "label": "4b (symmetric-point custodial scalarity for a component-complete site observer)",
       "fingerprint": "86bc8969e23c26fd",
@@ -1786,7 +1786,7 @@
     {
       "id": "SM:T-5-condensate-stabilizer-conditional-physical-reading",
       "paper": "papers/SM.md",
-      "line": 398,
+      "line": 412,
       "kind": "Theorem",
       "label": "5 (condensate stabilizer, conditional physical reading)",
       "fingerprint": "835f521e9e456bc2",
@@ -1813,7 +1813,7 @@
     {
       "id": "SM:L-6a-operator-substitution-control",
       "paper": "papers/SM.md",
-      "line": 414,
+      "line": 428,
       "kind": "Lemma",
       "label": "6a (operator-substitution control)",
       "fingerprint": "5ab3090c6e07b225",
@@ -1827,7 +1827,7 @@
     {
       "id": "SM:T-6-conditional-link-carrier-count",
       "paper": "papers/SM.md",
-      "line": 426,
+      "line": 440,
       "kind": "Theorem",
       "label": "6 (conditional link-carrier count)",
       "fingerprint": "e72c821fb1b8238a",
@@ -1841,7 +1841,7 @@
     {
       "id": "SM:T-7-exact-link-representation-physical-reading",
       "paper": "papers/SM.md",
-      "line": 434,
+      "line": 448,
       "kind": "Theorem",
       "label": "7 (exact link representation; physical reading conditional)",
       "fingerprint": "397ea637d6fc9c71",
@@ -1932,7 +1932,7 @@
     {
       "id": "SM:T-7b",
       "paper": "papers/SM.md",
-      "line": 450,
+      "line": 464,
       "kind": "Theorem",
       "label": "7b",
       "fingerprint": "65e3fc77740e5557",
@@ -1946,7 +1946,7 @@
     {
       "id": "SM:T-8",
       "paper": "papers/SM.md",
-      "line": 494,
+      "line": 508,
       "kind": "Theorem",
       "label": "8",
       "fingerprint": "1afd57b3d1a51247",
@@ -1981,7 +1981,7 @@
     {
       "id": "SM:T-8b",
       "paper": "papers/SM.md",
-      "line": 500,
+      "line": 514,
       "kind": "Theorem",
       "label": "8b",
       "fingerprint": "9666e97d071006fe",
@@ -1995,7 +1995,7 @@
     {
       "id": "SM:T-9",
       "paper": "papers/SM.md",
-      "line": 510,
+      "line": 524,
       "kind": "Theorem",
       "label": "9",
       "fingerprint": "5fc2a05ca9c46eb8",
@@ -2034,7 +2034,7 @@
     {
       "id": "SM:C-unnamed-39abc017",
       "paper": "papers/SM.md",
-      "line": 516,
+      "line": 530,
       "kind": "Corollary",
       "label": "",
       "fingerprint": "39abc0175a95fdda",
@@ -2048,7 +2048,7 @@
     {
       "id": "SM:T-10",
       "paper": "papers/SM.md",
-      "line": 520,
+      "line": 534,
       "kind": "Theorem",
       "label": "10",
       "fingerprint": "eb567e8f9ccad00d",
@@ -2062,7 +2062,7 @@
     {
       "id": "SM:T-11",
       "paper": "papers/SM.md",
-      "line": 530,
+      "line": 544,
       "kind": "Theorem",
       "label": "11",
       "fingerprint": "f47488bb1b7cb179",
@@ -2076,7 +2076,7 @@
     {
       "id": "SM:T-12",
       "paper": "papers/SM.md",
-      "line": 601,
+      "line": 615,
       "kind": "Theorem",
       "label": "12",
       "fingerprint": "94fb79de985592e2",
@@ -2097,7 +2097,7 @@
     {
       "id": "SM:T-13",
       "paper": "papers/SM.md",
-      "line": 609,
+      "line": 623,
       "kind": "Theorem",
       "label": "13",
       "fingerprint": "23e91a0f911eabb8",
@@ -2130,7 +2130,7 @@
     {
       "id": "SM:T-14",
       "paper": "papers/SM.md",
-      "line": 641,
+      "line": 655,
       "kind": "Theorem",
       "label": "14",
       "fingerprint": "959d3efbfb7341d9",
@@ -2144,7 +2144,7 @@
     {
       "id": "SM:P-14a",
       "paper": "papers/SM.md",
-      "line": 645,
+      "line": 659,
       "kind": "Proposition",
       "label": "14a",
       "fingerprint": "2288ba1f9977caa4",
@@ -2158,7 +2158,7 @@
     {
       "id": "SM:T-15",
       "paper": "papers/SM.md",
-      "line": 655,
+      "line": 669,
       "kind": "Theorem",
       "label": "15",
       "fingerprint": "2ae4229f337e2d0f",
@@ -2172,7 +2172,7 @@
     {
       "id": "SM:P-15a",
       "paper": "papers/SM.md",
-      "line": 659,
+      "line": 673,
       "kind": "Proposition",
       "label": "15a",
       "fingerprint": "bc386f3bb7a326b0",
@@ -2186,7 +2186,7 @@
     {
       "id": "SM:C-15b",
       "paper": "papers/SM.md",
-      "line": 665,
+      "line": 679,
       "kind": "Corollary",
       "label": "15b",
       "fingerprint": "755d83a4dab284a1",
@@ -2200,7 +2200,7 @@
     {
       "id": "SM:T-16",
       "paper": "papers/SM.md",
-      "line": 669,
+      "line": 683,
       "kind": "Theorem",
       "label": "16",
       "fingerprint": "49edbac40239ee5e",
@@ -2227,7 +2227,7 @@
     {
       "id": "SM:T-17",
       "paper": "papers/SM.md",
-      "line": 691,
+      "line": 705,
       "kind": "Theorem",
       "label": "17",
       "fingerprint": "d4ff945f3de05b59",
@@ -2258,7 +2258,7 @@
     {
       "id": "SM:T-18",
       "paper": "papers/SM.md",
-      "line": 699,
+      "line": 713,
       "kind": "Theorem",
       "label": "18",
       "fingerprint": "f16e5a756dd9aee2",
@@ -2272,7 +2272,7 @@
     {
       "id": "SM:T-19",
       "paper": "papers/SM.md",
-      "line": 707,
+      "line": 721,
       "kind": "Theorem",
       "label": "19",
       "fingerprint": "b499516c259fa512",
@@ -2299,7 +2299,7 @@
     {
       "id": "SM:P-20",
       "paper": "papers/SM.md",
-      "line": 713,
+      "line": 727,
       "kind": "Proposition",
       "label": "20",
       "fingerprint": "0ecbb951f7fb33b7",
@@ -2313,7 +2313,7 @@
     {
       "id": "SM:T-21",
       "paper": "papers/SM.md",
-      "line": 717,
+      "line": 731,
       "kind": "Theorem",
       "label": "21",
       "fingerprint": "f2236da0bec98ef3",
@@ -2327,7 +2327,7 @@
     {
       "id": "SM:T-22",
       "paper": "papers/SM.md",
-      "line": 1456,
+      "line": 1470,
       "kind": "Theorem",
       "label": "22",
       "fingerprint": "9dad101275291ad4",
@@ -2341,7 +2341,7 @@
     {
       "id": "SM:C-unnamed-235f5cba",
       "paper": "papers/SM.md",
-      "line": 1468,
+      "line": 1482,
       "kind": "Corollary",
       "label": "",
       "fingerprint": "235f5cba7fc10e49",
@@ -2666,7 +2666,7 @@
     {
       "id": "GR:T-bohr-frequency-completeness",
       "paper": "papers/GR.md",
-      "line": 168,
+      "line": 184,
       "kind": "Theorem",
       "label": "(Bohr-frequency completeness)",
       "fingerprint": "0f77516e175ca030",
@@ -2693,7 +2693,7 @@
     {
       "id": "GR:T-d-gauge-completeness-two-branch",
       "paper": "papers/GR.md",
-      "line": 174,
+      "line": 190,
       "kind": "Theorem",
       "label": "(D-gauge completeness, two-branch form)",
       "fingerprint": "67978921c7dfda22",
@@ -2759,7 +2759,7 @@
     {
       "id": "GR:C-operational-antiunitary-invariance",
       "paper": "papers/GR.md",
-      "line": 180,
+      "line": 196,
       "kind": "Corollary",
       "label": "(operational antiunitary invariance)",
       "fingerprint": "9c0bfd3fdfdff863",
@@ -2792,7 +2792,7 @@
     {
       "id": "GR:C-thermodynamic-orientation",
       "paper": "papers/GR.md",
-      "line": 184,
+      "line": 200,
       "kind": "Corollary",
       "label": "(thermodynamic orientation)",
       "fingerprint": "5dbea06c7b4712a7",
@@ -2831,7 +2831,7 @@
     {
       "id": "GR:T-coherent-completion-classification",
       "paper": "papers/GR.md",
-      "line": 194,
+      "line": 210,
       "kind": "Theorem",
       "label": "(coherent-completion classification)",
       "fingerprint": "d17a4353d86a8d99",
@@ -2879,7 +2879,7 @@
     {
       "id": "GR:T-operational-orientation-no-go",
       "paper": "papers/GR.md",
-      "line": 200,
+      "line": 216,
       "kind": "Theorem",
       "label": "(operational orientation no-go)",
       "fingerprint": "1bf40892d303a6c7",
@@ -2954,7 +2954,7 @@
     {
       "id": "GR:T-operational-completion-characterization",
       "paper": "papers/GR.md",
-      "line": 215,
+      "line": 231,
       "kind": "Theorem",
       "label": "(operational-completion characterization)",
       "fingerprint": "c3a2c4753a552fc8",
@@ -3125,7 +3125,7 @@
     {
       "id": "SM:T-readiness-budget",
       "paper": "papers/SM.md",
-      "line": 332,
+      "line": 340,
       "kind": "Theorem",
       "label": "(readiness budget)",
       "fingerprint": "9df2e18b3112e6a9",
@@ -3139,7 +3139,7 @@
     {
       "id": "GR:P-entropy-bound-configuration-bijections",
       "paper": "papers/GR.md",
-      "line": 834,
+      "line": 850,
       "kind": "Proposition",
       "label": "(entropy bound for configuration bijections)",
       "fingerprint": "16786cd0029bf2a1",
@@ -3191,6 +3191,63 @@
       "kernel": "GAP",
       "delta": "proved in Lean, but in a standalone core-only file outside the OIBridge library (verification/audits/foundations/bounds-20261225/lean/NoReturn.lean: no_return_Zq), which this ledger's levels do not count; the convex hull is expressed there by averages of finite lists of points",
       "note": "No kernel level is assigned: the file is not built by the release gate. Interventions acting outside V or depending on data other than its record are not covered."
+    },
+    {
+      "id": "SM:T-independence-two-regions-at-two",
+      "paper": "papers/SM.md",
+      "line": 328,
+      "kind": "Theorem",
+      "label": "(independence of two regions at two moments)",
+      "fingerprint": "0fee4fdad0b6307c",
+      "area": "sm",
+      "assumptions": "d >= 2; selected rule on Z^d; all initial values independent and uniform",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/BasicRuleFronts.lean",
+          "names": [
+            "fronts"
+          ]
+        },
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/LocalIndependence.lean",
+          "names": [
+            "independence",
+            "cubes_independent",
+            "independence_any_start"
+          ]
+        }
+      ],
+      "kernel": "K2",
+      "delta": "The failure for concentric cubes at T = R+S+1 is a paper proof, with an exact check for q = 2, d = 2 and half-widths up to 3 (verification/programmes/gravity/local-obstructions/bound.py).",
+      "note": ""
+    },
+    {
+      "id": "SM:T-no-local-energy-real-values",
+      "paper": "papers/SM.md",
+      "line": 362,
+      "kind": "Theorem",
+      "label": "(no local energy with real values)",
+      "fingerprint": "a9f4e85e9c045a8c",
+      "area": "sm",
+      "assumptions": "d >= 2; densities with one finite window for all sites; selected rule for every q >= 2, rounded rule for q >= 5; torus of side at least 2w+3",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/LocalEnergy.lean",
+          "names": [
+            "basic_rule_no_conserved_quantity",
+            "torus_basic_rule",
+            "rounded_rule_no_local_energy",
+            "any_window_no_conserved_quantity",
+            "torus_any_window"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": ""
     }
   ],
   "unattached": [
