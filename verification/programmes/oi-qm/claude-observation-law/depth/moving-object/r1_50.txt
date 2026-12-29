@@ -1,0 +1,1 @@
+E=5 class 0 mode 3 random 0 part 0/1: starts 31176 branches 31176 | hits 0 standing 30838 too wide 0 undecided at 60: 338

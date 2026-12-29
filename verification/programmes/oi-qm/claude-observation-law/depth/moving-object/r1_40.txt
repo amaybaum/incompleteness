@@ -1,0 +1,1 @@
+E=4 class 0 mode 3 random 0 part 0/1: starts 4963 branches 4963 | hits 0 standing 4963 too wide 0 undecided at 60: 0

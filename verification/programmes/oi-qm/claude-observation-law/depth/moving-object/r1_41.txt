@@ -1,0 +1,1 @@
+E=4 class 1 mode 3 random 0 part 0/1: starts 1920 branches 1920 | hits 0 standing 1920 too wide 0 undecided at 60: 0

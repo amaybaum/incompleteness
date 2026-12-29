@@ -1,0 +1,1 @@
+E=3 class 1 mode 3 random 0 part 0/1: starts 296 branches 296 | hits 0 standing 296 too wide 0 undecided at 60: 0

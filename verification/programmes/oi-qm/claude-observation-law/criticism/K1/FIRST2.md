@@ -1,0 +1,11 @@
+# FIRST2 (before opening returns2/)
+E1 TRUE as a statement on group differences (Phi(s+d)-Phi(s)=Phi(d)). FALSE for effects seen by a nonlinear response (threshold). "Whether an object is present" same.
+E2 TRUE. Flux: uniform is stationary, P(O) constant, so gain=loss (expected, not per history). Bound: D >= KL(P||u) >= P log(1/u) - h(P) >= P log(1/u) - 1. Hidden: O a fixed set of world states; u for "somewhere in a large world" is near 1 and then the bound is empty;
+ D counts all order in the world, in an infinite world generally infinite; "present" at time t only. Data-processing, known. 20000 random checks, 0 violations.
+E3 TRUE ONLY IF the source never interacts again with the apparatus/waste, world closed, reversible, unbiased independent sources, error-free. Proof: departed S_1..S_n fixed, the rest evolves bijectively, I(S^n;rest) is conserved, so n <= I <= D; and I <= min(sizes) <= half capacity.
+ COUNTEREXAMPLE without it: copy S_i into a blank bit, check, un-copy with the same source, next: any number of checkable records at D=1. In a finite world sources can come back. "ends" is then not true. Moved records free: true (swap).
+E4 Cannot be judged without the table. It is a SWAP: value leaves the source, so by E3 it is the free kind, not a record beside a source. N3 requires a value that does not show to its neighbour, so changed entries must include one of F(0,v). "Unlimited" needs an algebraic cycle proof (state after a carrier = same family up to shift),
+ body drift, reflected/outgoing waste never meeting the next carrier, and infinite blank inflow (order per carrier!). "At least 14": all gaps >= 14, both parities, both cue values?
+E5 Ambiguous: 4096=4^6 is three cells with two slices (or six cells with one slice only), not "all states of six cells" (4^12). Needs window, horizon, definition of "such a body". No probability of formation: blank surroundings.
+E6 1000/1000 gives failure rate >99.7% (95%) for that preparation, duration and density only. "No repair" is a sample statement.
+E7 "only under a changed law": follows for the released rule from E1 only for difference-type service; "only in blank surroundings" is tested at one density, not proved. Rest fair.

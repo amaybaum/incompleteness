@@ -1,0 +1,4 @@
+HIT E=7 T=3 shift 1,0 seed (1,1:2,1,1,1) rule
+HIT E=7 T=3 shift -1,0 seed (0,0:1,2,1,1) rule
+HIT E=7 T=3 shift 1,0 seed (0,0:2,1,1,1) rule
+E=7 class 0 mode 3 random 0 part 0/1: starts 639894 branches 639894 | hits 3 standing 410171 too wide 0 undecided at 60: 229720

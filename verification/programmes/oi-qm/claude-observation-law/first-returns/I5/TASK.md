@@ -1,0 +1,3 @@
+# I5 (10 % of the effort, 130 processor seconds)
+**Question.** Which purported necessities fail, and which assumptions actually do the work?
+**Minimum useful return.** From the released papers, list the statements of the form "observers / memory / quantum behaviour / waves need X" (locality, reversibility, finiteness, linearity, hidden sector, coupling, slow memory, equal counting, three dimensions, ...). Remove one assumption at a time. Seek classical or non-quantum counterexamples that preserve every other service. For a no-go result, specify the class, exhibit a boundary case and identify the weakest known escape. Rank the assumptions by how much actually depends on them.
