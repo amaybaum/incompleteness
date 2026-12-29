@@ -22,3 +22,23 @@ The order of limits matters. Hold all physical budgets fixed before increasing a
 Baseline release 3.2.3 at `f6541a73076f614eb961ff7fe64ded64bddf98e0`. The [obligations index](../OBLIGATIONS.md), [method guide](https://github.com/amaybaum/incompleteness/issues/1958) and [historical index](https://github.com/amaybaum/incompleteness/issues/914) distinguish conditional results from physical sourcing. The new comparisons vary budgets and available operations together. Planning references give questions, without importing answers from parallel work. No frozen programme or observation data is used.
 
 Preserve separate first attempts before comparison. Record failed tests. Compare original sources after sealing. Publish corrections forward. Independent reviews address the hypotheses on pushed checkpoints. Stop at a conditional proof, explicit obstruction, stated dependency or budget limit for each route. The complete evidence serves owner review only.
+
+## A delayed experimental choice
+
+The writer's independent derivations, before comparing the screened returns or searching the literature, are in [CUT](CUT.md), [ACCESS](ACCESS.md) and [PROGRAM](PROGRAM.md). The question is related to the established Hidden Matching problem. The graph and information calculations are research proposals. No priority claim. Sources, review and disposition follow separately.
+
+One sector has a direct kernel proof. [Screen.exact_limit](Screen.lean) takes a full set of distinct binary rows on a vertex list, at most $2^a$ possible messages, and distinct queries labeled by a symmetric function of two different vertices. A message and a query determine some valid pair and its correct binary parity for every input in that message. Then twice the query count is at most $a(a+1)$. The proof counts representative columns in each class. Every determined pair uses a dependent column. Each such column contributes at most one edge to the representatives plus its pairs with other dependent columns. The theorem is deterministic and exact. Fixing independent coins on finite input support for a zero-error protocol is a separate mathematical step. The sharp difference-basis formula, information bounds and quantum instrument statements are outside this module.
+
+With Python 3.12 and Lean 4.33.0 on PATH, in this directory run the following.
+
+~~~bash
+python3 -IB resource.py
+python3 -IB cheap.py
+python3 -IB access.py
+python3 -IB note.py
+lean -j1 -DwarningAsError=true Screen.lean
+~~~
+
+Expect exact message lengths 1, 2, 4, 5 and 9 for dimensions 2 through 32 in powers of two. The 1,048,560 posterior checks include the uniform law in addition to denominator-four laws. They use floating logs with tolerance $10^{-12}$. The table of information bounds is illustrative, rounded in bits. The finite-field label checks are exact through degree three on 256 indices, with higher degrees on smaller examples. The sign and memory test includes all 1,792 sign-query pairs at dimension eight for each memory size. The single-note calculation tests 156 Gram factors and two menus with exact fractions. The formal file prints five dependency reports.
+
+Three implementation changes matter. The first posterior grid omitted uniform thirds. The unshifted cubic contributes on individual basis vectors even though it cancels on the target pair. A fixed input without the additional sign randomization need not give the advertised bias. Corrected controls handle each case. Earlier scripts and diagnostics are preserved privately.
