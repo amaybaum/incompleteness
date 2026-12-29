@@ -1,0 +1,7 @@
+local 0 hit 0 M ticks 0..16 00000000000000000
+local 0 hit 1 M ticks 0..16 00001010001010001
+local 1 hit 0 M ticks 0..16 10100010100010100
+local 1 hit 1 M ticks 0..16 10100000000000000
+old channel, one supplied packet, two positive requests [[1, 0], [1, 0], [1, 0], [1, 0]]
+32 histories, 64 toggles or holds, 64 local replies, 64 recoveries, 32 box reversals
+PASS
