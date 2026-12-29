@@ -1,0 +1,36 @@
+MAIN/Need.lean:24:0: warning: automatically included section variable(s) unused in theorem `Need.best_spec`:
+  [Fintype S]
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MAIN/Need.lean:34:0: warning: automatically included section variable(s) unused in theorem `Need.forecast_uses_past`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MAIN/Need.lean:41:0: warning: automatically included section variable(s) unused in theorem `Need.poss_succ`:
+  [DecidableEq S]
+  [Fintype A]
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] [Fintype A] [Nonempty A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MAIN/Need.lean:88:0: warning: automatically included section variable(s) unused in theorem `Need.diary_fits`:
+  [DecidableEq S]
+  [Fintype A]
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] [Fintype A] [Nonempty A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Need.halving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Need.few_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Need.few_wrong_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Need.diary_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Need.forecast_uses_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Need.control_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.365s rc=0; MAIN used 25.37 of 140]

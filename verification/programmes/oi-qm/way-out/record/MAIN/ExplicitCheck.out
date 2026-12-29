@@ -1,0 +1,22 @@
+MAIN/ExplicitCheck.lean:101:0: warning: automatically included section variable(s) unused in theorem `Frame.fresh_diff`:
+  [DecidableEq W]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq W] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MAIN/ExplicitCheck.lean:1172:0: warning: automatically included section variable(s) unused in theorem `Explicit.step_fresh`:
+  [Field E]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field E] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Hash.hash_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hash.one_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hash.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit.explicit_store' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit.whole_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit.whole_explicit_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit.exists_for_all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 12.928s rc=0; MAIN used 38.298 of 140]

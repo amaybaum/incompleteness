@@ -1,0 +1,4 @@
+Q1 wrap: tick T+1 equals tick 1 (held bit) in 1.0 of keys; T = 64
+Q2 clock steps back once at tick 40 : held last digit right in 1.0 | control no fault, same guess: 0.5
+Q3 largest pair bias, no fault 0.0092, one a_1 bit flipped at block 4: 0.0080 (noise level about 0.0067)
+[cpu 2.681s rc=0; OPP used 21.46 of 130]

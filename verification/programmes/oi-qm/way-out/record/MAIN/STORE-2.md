@@ -15,3 +15,8 @@ Tick t: the window v (b bits) becomes v + (next b bits of g_0 g_1 g_2 ...). One-
 **Size.** s=41 (40 bits outside, 1-bit window), e=7, 10^6 ticks: k=12, m=347, N=8,675 hidden bits (random tables: 119). For k much smaller than s life is about 2^(N/(14 s)); it never exceeds about 2^sqrt(N/6). So: longer than any power, but not exponential in N.
 **What it costs physically.** Per tick up to k multiplications and additions in E inside the store, by reversible local steps with a few clean work digits that come back clean. So contacts must be that rare. The clock has about log2(T) digits, everybody may read it, nobody may set it.
 **What isn't new:** generator and method (Nisan 1992, from memory; proof written out here). New at most: its use as a physical store.
+
+## After the checks
+- Adversary (`OPP/REPORT-4.md`) and Lean investigator (`LEAN/REPORT-3.md`): the proof is right for the class stated. Small missing condition: *b* must divide *m*.
+- `LEAN/Explicit.lean` proves the store in full by a shorter route: |E| >= 2^(2m'+2k+2e) for 2^k ticks, with m' the bits of everything outside the key. In the example about 3,540 hidden bits instead of 8,675.
+- When the clock runs through or steps back, protection ends or a digit is given away. Faults in the key or in the inner calculation aren't covered.
