@@ -23,7 +23,7 @@ def learned(w,t=None):
     return 2-(rank(K+XP)-rank(K))
 one=lambda B:(lambda: rg.integers(0,3,B).astype(np.int8))
 SH1=[(1,0),(0,1),(2,1),(1,1),(2,2),(0,2),(1,2),(2,0)]
-w=sys.argv[1]
+w=sys.argv[1] if sys.argv[0].endswith("tn.py") else ""
 if w=='4':
     for M in (4,):
         bf=[];af=[]

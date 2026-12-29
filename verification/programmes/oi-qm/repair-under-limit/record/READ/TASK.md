@@ -1,0 +1,2 @@
+# Card READ (reader, from 15:30 UTC)
+You are an intelligent reader who took no part in this. Read ../COMMON.md, then only ../out/REPORT.md. No programs needed. Which sentences are unclear, contradict each other or promise more than they show? Is each technical word explained at first use? Could a reader say afterwards what was found, what it costs, what is still open? Write REPORT.md in your folder: at most 15 points, worst first, each with the exact sentence and a better one. 8 minutes.
