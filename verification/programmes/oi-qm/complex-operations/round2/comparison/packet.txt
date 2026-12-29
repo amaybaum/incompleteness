@@ -1,0 +1,3 @@
+Pointer reuse and return: 64 coordinates restored. Untwisted triangle event: 0.
+Three X readings after two records: all 72 joint probabilities through N = 8.
+Controlled flip involutions on basis vectors: 384

@@ -1,0 +1,3 @@
+Infinite-line reduction: 1024 paired five-slot starts, 101 slices each, 5120 raw AND outputs
+3D 151 x 3 x 5: 16 two-slot starts, 40 full updates and inverse per start
+Counts (data,command,output): [((0, 0, 0), 8), ((0, 1, 0), 8), ((1, 0, 0), 8), ((1, 1, 1), 8)]
