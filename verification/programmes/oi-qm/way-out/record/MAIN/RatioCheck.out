@@ -1,0 +1,17 @@
+RatioCheck.lean:98:0: warning: automatically included section variable(s) unused in theorem `Frame.fresh_diff`:
+  [DecidableEq W]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq W] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Ratio.few_bad_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.never_lumpy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.next_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.good_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.protection_ratio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.ideal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.whole_in_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.control_no_stirring' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 9.286s rc=0; MAIN used 20.54 of 140]

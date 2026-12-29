@@ -6,8 +6,11 @@ WIP / UNVERIFIED. Research draft, not for merging. Investigators are AI particip
 
 | Folder | Point |
 |---|---|
-| `REUSE` | way out for used cells, constructor; then masked return |
-| `OPP` | way out, adversary; then attack on the coordinator's store |
-| `BUILD` | one local law in three dimensions |
-| `CRIT` | least ratio of hidden to accessible memory (as investigator) |
-| `LEAN` | existence of good stirring |
+| `REUSE` | way out for used cells, constructor; masked return; everything joined in a finite world |
+| `OPP` | way out, adversary; attack on the coordinator's stores; what can be proved about simple stores |
+| `BUILD` | one local law in three dimensions; check of ratio 1; answer to the critic |
+| `CRIT` | least ratio of hidden to accessible memory (as investigator); then critic of the others |
+| `LEAN` | existence of good stirring; ratio 1 in full (`Ratio.lean`) |
+| `MAIN` | coordinator: sealed note, stores, necessity of ratio 1 (`NEED.md`, `STORE-2.md`: under check), re-runs of Lean |
+
+`STORE.md` states the gain "*N* hidden against *N*²/25 accessible". `CRIT/REPORT-2.md` shows that this holds only with an endless inflow of unpredictable digits.

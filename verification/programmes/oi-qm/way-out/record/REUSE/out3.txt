@@ -1,0 +1,9 @@
+E1 honest cycle, all 256 starts, 1536 readings: faults 0
+E2 stirred window, everything kept : both digits in 0, one digit in 3000 of 3000 plans
+E3a CONTROL shown against an outside cell : both digits in 2768, one digit in 2990 of 3000 plans
+E3b CONTROL window not stirred : both digits in 2530, one digit in 3000 of 3000 plans
+E4 key 1 bits: chance to name p after x, by readings kept m: 1:0.775 2:0.825 4:0.975 6:0.950 8:1.000 10:1.000 13:1.000 16:1.000
+E4 key 4 bits: chance to name p after x, by readings kept m: 1:0.588 2:0.666 4:0.753 6:0.897 8:0.975 10:0.994 13:1.000 16:1.000
+E4 key 8 bits: chance to name p after x, by readings kept m: 1:0.534 2:0.534 4:0.571 6:0.644 8:0.765 10:0.901 13:0.984 16:0.998
+E4 key 11 bits: chance to name p after x, by readings kept m: 1:0.508 2:0.511 4:0.524 6:0.548 8:0.600 10:0.696 13:0.904 16:0.985
+[cpu 0.952s rc=0; REUSE used 14.04 of 110]
