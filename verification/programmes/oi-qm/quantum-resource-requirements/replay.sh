@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 unset PYTHONPATH PYTHONOPTIMIZE
 python3 --version
 lean --version
-for f in A/check.py A/five.py A/product.py A/stronger.py B/checks.py B/extras.py B/predictive.py C/checks.py C/algebra.py D/checks.py D/contacts.py E/check.py E/audit.py resource.py cheap.py access.py note.py frontier.py
+for f in A/check.py A/five.py A/product.py A/stronger.py B/checks.py B/extras.py B/predictive.py C/checks.py C/algebra.py D/checks.py D/contacts.py E/check.py E/audit.py resource.py cheap.py access.py note.py frontier.py threshold.py
 do
   echo "Checking $f"
   (cd "$(dirname "$f")"; python3 -B "$(basename "$f")")

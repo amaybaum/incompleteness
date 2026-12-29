@@ -20,7 +20,7 @@ $$
 $$
 Divide by m and average notes. The finite statement also covers arbitrary classical labels by integrating finite-dimensional completely positive map densities against the instrument's trace measure, using its positive Choi matrix square root to choose Kraus columns. Null notes do not contribute.
 
-**Consequence.** Suppose a hidden cut supplies score at least $1-2\epsilon$. Suppose an early physical readout and subsequent permitted processing could reproduce the cut strategy's answers within mean TV α. If this particular extended experiment also admits a quantum implementation of the stated timing and memory within TV β, then
+**Consequence.** Compare joint laws including X, s and the complete answer, with common input priors. Failures count. Averaging X out first allows a uniform guess to match the answer law. Suppose a hidden cut supplies score at least $1-2\epsilon$. Suppose an early physical readout and subsequent permitted processing could reproduce the cut strategy's answers within mean TV α. If this particular extended experiment also admits a quantum implementation of the stated timing and memory within TV β, then
 $$
 \epsilon+\alpha+\beta\ge (1-\sqrt{2k/d})/2 .
 $$
@@ -36,7 +36,7 @@ where the maximum ranges over the graphs just specified. For clarity the letter 
 
 ## 3. A residual-memory construction within a constant factor
 
-Write the group as $H\times Q$, $|H|=k$ a power of two, $q=|Q|=d/k$. Take a difference basis B in Q of size b (for q = 1 take its singleton). Keep H. On Q use bras
+Write the group as $H\times Q$, $|H|=k$ a power of two, $q=|Q|=d/k$. Choose B of size b as the union of complementary coordinate subspaces splitting the binary dimension of Q as evenly as possible. This is a difference basis, including for q = 1. Keep H. On Q use bras
 $$
 \langle v_{rz}|=(qb)^{-1/2}\sum_{a\in B}(-1)^{a\cdot z}\langle a+r|,\qquad r,z\in Q .
 $$
@@ -77,7 +77,7 @@ On each coset of U the first term averaged over s weights a character component 
 $$
 \|\Pi r\|_2^2=\sum_C (\sum_{i\in C}r_i)^2/h\le(\operatorname{tr}R)^2/h\le k/h .
 $$
-This proves the dimension bound. For uniform full menu, first project onto a uniformly translated subset of k coordinates (effects scaled by $1/k$). Answer perfectly on complete surviving pairs and with random sign on crossing pairs. Use a uniformly random k-subset instead of a fixed translate to equalize all choices. The average score is $(k-1)/(d-1)$ since the partner of a random retained coordinate survives with this probability. The order of the near-perfect deficit is consequently sharp. For a subgroup, keeping the coset label classically and the h amplitudes coherently suffices for exactness. A uniform mask over n−1 kept qubits, replacing the last with a classical Z measurement, gives score $1-1/n$ on uniform coordinate queries with $k=d/2$. Thus the menu dependence matters.
+This proves the dimension bound. For uniform full menu, first project onto a uniformly translated subset of k coordinates (effects scaled by $1/k$). Answer perfectly on complete surviving pairs and with random sign on crossing pairs. Use a uniformly random k-subset instrument (each subset projector divided by the number of subsets containing one given point) in place of the translate instrument to equalize all choices. The average score is $(k-1)/(d-1)$ since the partner of a random retained coordinate survives with this probability. The order of the near-perfect deficit is consequently sharp. For a subgroup, keeping the coset label classically and the h amplitudes coherently suffices for exactness. A uniform mask over n−1 kept qubits, replacing the last with a classical Z measurement, gives score $1-1/n$ on uniform coordinate queries with $k=d/2$. Thus the menu dependence matters.
 
 **Readable information without a memory cap.** For full span, write $\bar p(t)=\tau/d$. Even if the receiver keeps all quantum systems, the early classical outcome obeys
 $$
