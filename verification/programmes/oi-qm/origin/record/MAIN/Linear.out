@@ -1,0 +1,10 @@
+MAIN/Linear.lean:20:0: warning: automatically included section variable(s) unused in theorem `Linear.store_sub`:
+  [FiniteDimensional F V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Linear.one_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linear.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linear.store_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.201s rc=0; MAIN used 3.201 of 140]

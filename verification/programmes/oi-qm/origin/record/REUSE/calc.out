@@ -1,0 +1,12 @@
+C1 pairing kept: ring8 q3,q5 True True ; torus 3^3 q3,q5 True True
+C1 CONTROL one-way link: False
+C1 SM 3.1 ring rule: states with symmetric coupling 1 of 64
+C2 ring 12, 2 cells seen: (digits known of 24, cells whose present pair is known) per tick [(2, 0), (4, 2), (6, 2), (8, 2), (10, 2), (12, 2), (14, 2), (16, 2), (18, 2), (20, 2), (22, 2), (24, 12), (24, 12), (24, 12)]
+C2 CONTROL link cut: (4, 2)
+C2 torus 5^3, 8 of 125 cells seen, q=7, digits known of 250: [8, 40, 71, 99, 118, 124, 124, 124] end (124, 9)
+   two more seen cells off the symmetry axes: [10, 50, 89, 125, 147, 148, 148, 148] end (148, 11)
+C3 key 6 bits: information of full history of m readings about the next: 0:0.000 2:0.036 4:0.207 6:0.654 8:0.874 10:0.956 12:0.992 14:0.983 18:0.986
+C3 key 10 bits: information of full history of m readings about the next: 0:0.000 2:0.002 4:0.010 6:0.046 8:0.217 10:0.618 12:0.888 14:0.967 18:0.997
+C3 CONTROL fresh digit: 0.0
+C3 record written with f, shown later: P(1|f=0),P(1|f=1)= 0.0 1.0 ; digit handed out by the store: 0.5 0.5
+[cpu 5.855s rc=0; REUSE used 6.482 of 110]
