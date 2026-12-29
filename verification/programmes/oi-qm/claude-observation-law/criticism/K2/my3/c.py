@@ -20,7 +20,7 @@ def feats(a,rs,quad=False):
     od=a%2;F=np.concatenate([a*od,a*(1-od)]+([] if quad else [od,1-od])).reshape(-1,a.shape[1]*a.shape[2]);out=[]
     G=F.reshape(-1,*a.shape[1:])
     for r in rs:
-        M=F@np.roll(G,(-r[0],-r[1]),(1,2)).reshape(F.shape).T
+        M=F @ np.roll(G,(-r[0],-r[1]),(1,2)).reshape(F.shape).T
         out.append(M[np.triu_indices(len(M))] if r==(0,0) else M.ravel())
     return np.concatenate(out)
 for name,rs,L in(('offset 0,+-e',[(0,0),(1,0),(0,1)],5),('offsets <=1',[(0,0),(1,0),(0,1),(1,1),(1,-1)],5)):

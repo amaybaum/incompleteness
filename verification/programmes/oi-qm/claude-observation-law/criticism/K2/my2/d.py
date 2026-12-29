@@ -49,7 +49,7 @@ for c in C:
             r=np.zeros(2*L*L);r[idx(i,j)]-=1;r[L*L+idx(i-c[0],j-c[1])]+=1;rows.append(r)
 M=np.array(rows);Q,_=np.linalg.qr(np.c_[M,]) if False else (None,None)
 U,s,_=np.linalg.svd(M,full_matrices=False);U=U[:,s>1e-9]
-res=lambda a:float(np.abs(a.ravel()-U@(U.T@a.ravel())).max())
+res=lambda a:float(np.abs(a.ravel()-U@(U.T @ a.ravel())).max())
 u,v=rng.integers(-5,6,(2,L,L));a=lk(u,v);print('gradient defect: start %.1e, after 1 tick reflect %.1e, pass(node rule) %.2f'%(res(a),res(node(a,'reflect')),res(node(a,'pass'))),'| dimension of link space',4*L*L,'gradient part',U.shape[1])
 a=rng.integers(-4,5,(4,L,L));P=lambda a:np.array([sum(a[0][x,(n-x)%L]+a[2][x,(n-x)%L] for x in range(L)) for n in range(L)]);ln=lambda a:(a[0]-a[1]).sum(0)
 for tie in('pass','reflect'):
