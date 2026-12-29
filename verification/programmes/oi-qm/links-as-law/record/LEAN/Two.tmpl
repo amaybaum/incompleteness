@@ -1,0 +1,249 @@
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.FinCases
+set_option linter.unusedSectionVars false
+
+/-! # Two-valued cells: the contact rule leaves exactly two product laws.
+A question of a cell is `(x, p)` in `Z2 x Z2`: (1,0) = x, (0,1) = p, (1,1) = y. A law gives for jointly askable questions `u, v`
+a sign: result(u) * result(v) = (-1)^(b u v) * result(u+v). -/
+namespace Two
+open Finset
+abbrev K := ZMod 2
+abbrev C1 := K × K
+/-! ## Laws on any set of questions with a joint-askability form -/
+section
+variable {Q R : Type*} [AddCommGroup Q] [AddCommGroup R] (ω : Q → Q → K) (ω' : R → R → K)
+structure Law (b : Q → Q → K) : Prop where
+  comm : ∀ u v, ω u v = 0 → b u v = b v u
+  /-- result(u) * result(u) = 1 -/
+  again : ∀ u v, ω u v = 0 → b u (u + v) = b u v
+  zero : ∀ v, b 0 v = 0
+/-- equal up to renaming "yes" and "no" of single questions -/
+def Same (b c : Q → Q → K) : Prop := ∃ f : Q → K, ∀ u v, ω u v = 0 → b u v = c u v + (f u + f v + f (u + v))
+/-- the contact `T` obeys the contact rule: products are kept, up to renaming -/
+def Sym (b : Q → Q → K) (T : Q → Q) : Prop := Same ω (fun u v => b (T u) (T v)) b
+/-- all questions have definite results that multiply correctly -/
+def Definite (b : Q → Q → K) : Prop := ∃ r : Q → K, ∀ u v, ω u v = 0 → r u + r v = b u v + r (u + v)
+
+theorem two : (2 : K) = 0 := by decide
+theorem self (a : K) : a + a = 0 := by revert a; decide
+variable {ω ω'}
+theorem definite_iff (b : Q → Q → K) : Definite ω b ↔ Same ω b fun _ _ => 0 := by
+  constructor
+  · rintro ⟨r, h⟩; exact ⟨r, fun u v a => by linear_combination -h u v a - (r (u + v)) * two⟩
+  · rintro ⟨r, h⟩; exact ⟨r, fun u v a => by linear_combination -h u v a - (r (u + v)) * two + (r (u + v)) * two - (r (u + v)) * two⟩
+theorem Same.symm {b c : Q → Q → K} (h : Same ω b c) : Same ω c b := by
+  obtain ⟨f, h⟩ := h; exact ⟨f, fun u v a => by linear_combination -h u v a - (f u + f v + f (u + v)) * two⟩
+theorem Same.trans {b c d : Q → Q → K} (h : Same ω b c) (k : Same ω c d) : Same ω b d := by
+  obtain ⟨f, h⟩ := h; obtain ⟨g, k⟩ := k
+  exact ⟨fun u => f u + g u, fun u v a => by linear_combination h u v a + k u v a⟩
+theorem Same.pull {b c : R → R → K} (h : Same ω' b c) (T : Q → R) (add : ∀ u v, T (u + v) = T u + T v)
+    (ask : ∀ u v, ω u v = 0 → ω' (T u) (T v) = 0) : Same ω (fun u v => b (T u) (T v)) fun u v => c (T u) (T v) := by
+  obtain ⟨f, h⟩ := h; exact ⟨fun u => f (T u), fun u v a => by simp only [add]; exact h _ _ (ask u v a)⟩
+theorem Law.pull {b : R → R → K} (h : Law ω' b) (T : Q → R) (add : ∀ u v, T (u + v) = T u + T v)
+    (ask : ∀ u v, ω u v = 0 → ω' (T u) (T v) = 0) (z : T 0 = 0) : Law ω fun u v => b (T u) (T v) where
+  comm := fun u v a => h.comm _ _ (ask u v a)
+  again := fun u v a => by simp only [add]; exact h.again _ _ (ask u v a)
+  zero := fun v => by simp only [z]; exact h.zero _
+end
+
+/-! ## Two cells -/
+abbrev Q2 := C1 × C1
+def om (u v : Q2) : K := u.1.1 * v.1.2 + u.1.2 * v.1.1 + (u.2.1 * v.2.2 + u.2.2 * v.2.1)
+def turn1 (u : Q2) : Q2 := ((u.1.2, u.1.1), u.2)
+def turn2 (u : Q2) : Q2 := (u.1, (u.2.2, u.2.1))
+/-- pairing contact: x2 += x1, p1 += p2 -/
+def contact (u : Q2) : Q2 := ((u.1.1, u.1.2 + u.2.2), (u.2.1 + u.1.1, u.2.2))
+/-- quantum signs: result(x,p) = i^(xp) X^x Z^p on each cell -/
+def quantum (u v : Q2) : K :=
+  let e := fun a b : C1 => a.1.val * a.2.val + b.1.val * b.2.val + 2 * a.2.val * b.1.val + 3 * ((a.1 + b.1).val * (a.2 + b.2).val)
+  if (e u.1 v.1 + e u.2 v.2) % 4 = 2 then 1 else 0
+
+def bit (l : List ℕ) (i j : ℕ) : K := if (l.getD i 0).testBit j then 1 else 0
+def pt (n : ℕ) : Q2 := ((bit [n] 0 0, bit [n] 0 1), (bit [n] 0 2, bit [n] 0 3))
+def num (q : Q2) : ℕ := q.1.1.val + 2 * q.1.2.val + 4 * q.2.1.val + 8 * q.2.2.val
+/-- the 15 triples of jointly askable questions: two members, the third is their sum -/
+def la (i : Fin 15) : Q2 := pt (List.getD @LA@ i 0)
+def lb (i : Fin 15) : Q2 := pt (List.getD @LB@ i 0)
+/-- the 10 squares of nine questions, each six triples (bit pattern) -/
+def sq (g : Fin 10) (l : Fin 15) : K := bit @SQ@ g l
+def NN (q : Q2) (l : Fin 15) : K := bit @NTAB@ (num q) l
+def CC (l : Fin 15) (g : Fin 10) : K := bit @CTAB@ l g
+def inc (l : Fin 15) (q : Q2) : K := (if la l = q then 1 else 0) + (if lb l = q then 1 else 0) + (if la l + lb l = q then 1 else 0)
+def sg (b : Q2 → Q2 → K) (l : Fin 15) : K := b (la l) (lb l)
+/-- sign of a square; 1 = reversal. Square 0 is the usual one: x1,x2,xx; p2,p1,pp; xp,px,yy -/
+def rev (b : Q2 → Q2 → K) (g : Fin 10) : K := ∑ l, sq g l * sg b l
+def ords (l : Fin 15) : List (Q2 × Q2) :=
+  [(la l, lb l), (lb l, la l), (la l, la l + lb l), (lb l, lb l + la l), (la l + lb l, la l), (lb l + la l, lb l)]
+
+theorem ask_line : ∀ l, om (la l) (lb l) = 0 := by decide +kernel
+theorem table_complete : ∀ u v : Q2, om u v = 0 → u = 0 ∨ v = 0 ∨ u = v ∨ ∃ l, (u, v) ∈ ords l := by decide +kernel
+theorem square_points : ∀ g q, ∑ l, sq g l * inc l q = 0 := by decide +kernel
+theorem solve_table : ∀ i j : Fin 15, (if i = j then 1 else 0) + ∑ q, inc i q * NN q j = ∑ g, CC i g * sq g j := by decide +kernel
+theorem ask_sum : ∀ u v : Q2, om u v = 0 → om v u = 0 ∧ om u (u + v) = 0 := by decide +kernel
+
+theorem on_line {b : Q2 → Q2 → K} (L : Law om b) (l : Fin 15) (u v : Q2) (h : (u, v) ∈ ords l) : b u v = sg b l := by
+  have a := ask_line l
+  have a' := (ask_sum _ _ a).1
+  simp only [ords, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at h
+  unfold sg
+  rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · rfl
+  · exact L.comm _ _ a'
+  · exact L.again _ _ a
+  · exact (L.again _ _ a').trans (L.comm _ _ a')
+  · exact (L.comm _ _ (ask_sum _ _ a).2).symm.trans (L.again _ _ a)
+  · exact (L.comm _ _ (ask_sum _ _ a').2).symm.trans ((L.again _ _ a').trans (L.comm _ _ a'))
+
+theorem inc_sum (f : Q2 → K) (l : Fin 15) : ∑ q, inc l q * f q = f (la l) + f (lb l) + f (la l + lb l) := by
+  simp only [inc, add_mul, sum_add_distrib, ite_mul, one_mul, zero_mul, sum_ite_eq, mem_univ, if_true]
+
+/-- the sign of a square doesn't depend on names -/
+theorem rev_same {b c : Q2 → Q2 → K} (h : Same om b c) (g : Fin 10) : rev b g = rev c g := by
+  obtain ⟨f, h⟩ := h
+  have e : ∀ l, sq g l * sg b l = sq g l * sg c l + ∑ q, (sq g l * inc l q) * f q := fun l => by
+    simp only [mul_assoc]; rw [← mul_sum, inc_sum, ← mul_add]; congr 1; exact h _ _ (ask_line l)
+  simp only [rev, e, sum_add_distrib]
+  rw [sum_comm]; simp only [← sum_mul, square_points, zero_mul, sum_const_zero, add_zero]
+
+/-- a law without reversal in any square is ordinary -/
+theorem solve {b : Q2 → Q2 → K} (L : Law om b) (h : ∀ g, rev b g = 0) : Same om b fun _ _ => 0 := by
+  have line : ∀ i, sg b i = ∑ q, inc i q * ∑ j, NN q j * sg b j := fun i => by
+    have e : ∑ j, ((if i = j then 1 else 0) + ∑ q, inc i q * NN q j) * sg b j = 0 := by
+      simp only [solve_table, sum_mul, mul_assoc]; rw [sum_comm]
+      simp only [← mul_sum]; exact sum_eq_zero fun g _ => by rw [show ∑ l, sq g l * sg b l = 0 from h g, mul_zero]
+    simp only [add_mul, sum_add_distrib, ite_mul, one_mul, zero_mul, sum_ite_eq, mem_univ, if_true] at e
+    have e2 : ∑ j, (∑ q, inc i q * NN q j) * sg b j = ∑ q, inc i q * ∑ j, NN q j * sg b j := by
+      simp only [sum_mul, mul_sum, mul_assoc]; rw [sum_comm]
+    rw [e2] at e; linear_combination e - (∑ q, inc i q * ∑ j, NN q j * sg b j) * two
+  let f : Q2 → K := fun q => ∑ j, NN q j * sg b j
+  have f0 : f 0 = 0 := sum_eq_zero fun j _ => by rw [show NN 0 j = 0 by revert j; decide +kernel, zero_mul]
+  have cc : ∀ c : Q2, c + c = 0 := by decide +kernel
+  refine ⟨f, fun u v a => ?_⟩
+  rw [zero_add]
+  rcases table_complete u v a with rfl | rfl | rfl | ⟨l, hl⟩
+  · rw [L.zero, f0, zero_add, zero_add, self]
+  · rw [L.comm _ _ a, L.zero, f0, add_zero, add_zero, self]
+  · have : b u u = 0 := by
+      have k := L.again u 0 (by revert u; decide +kernel)
+      rw [add_zero] at k; rw [k, L.comm u 0 (by revert u; decide +kernel), L.zero]
+    rw [this, cc, f0, self, add_zero]
+  · rw [on_line L l u v hl, line, inc_sum]
+    have key : f u + f v + f (u + v) = f (la l) + f (lb l) + f (la l + lb l) := by
+      have k1 : la l + (la l + lb l) = lb l := by rw [← add_assoc, cc, zero_add]
+      have k2 : lb l + (lb l + la l) = la l := by rw [← add_assoc, cc, zero_add]
+      simp only [ords, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hl
+      rcases hl with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · rfl
+      · rw [add_comm (lb l) (la l)]; ring
+      · rw [k1]; ring
+      · rw [k2, add_comm (lb l) (la l)]; ring
+      · rw [add_comm (la l + lb l) (la l), k1]; ring
+      · rw [add_comm (lb l + la l) (lb l), k2, add_comm (lb l) (la l)]; ring
+    exact key.symm
+
+theorem quantum_law : Law om quantum := ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
+theorem quantum_rev : ∀ g, rev quantum g = 1 := by decide +kernel
+theorem same_of_rev {b c : Q2 → Q2 → K} (L : Law om b) (M : Law om c) (h : ∀ g, rev b g = rev c g) : Same om b c := by
+  have := solve (b := fun u v => b u v + c u v) ⟨fun u v a => by rw [L.comm u v a, M.comm u v a],
+    fun u v a => by rw [L.again u v a, M.again u v a], fun v => by rw [L.zero, M.zero, zero_add]⟩ fun g => by
+      have : rev (fun u v => b u v + c u v) g = rev b g + rev c g := by simp only [rev, sg, mul_add, sum_add_distrib]
+      rw [this, h, self]
+  obtain ⟨f, k⟩ := this
+  exact ⟨f, fun u v a => by linear_combination k u v a - (c u v) * two⟩
+
+/-- where a contact sends triples and squares -/
+theorem move {b : Q2 → Q2 → K} (L : Law om b) (T : Q2 → Q2) (tl : Fin 15 ≃ Fin 15) (tg : Fin 10 → Fin 10)
+    (h1 : ∀ l, (T (la l), T (lb l)) ∈ ords (tl l)) (h2 : ∀ g l, sq (tg g) (tl l) = sq g l) (g : Fin 10) :
+    rev (fun u v => b (T u) (T v)) g = rev b (tg g) := by
+  unfold rev; rw [← Equiv.sum_comp tl fun l => sq (tg g) l * sg b l]
+  exact sum_congr rfl fun l _ => by rw [h2, ← on_line L _ _ _ (h1 l)]; rfl
+
+def lk (l : List ℕ) (n : ℕ) [NeZero n] (i : Fin n) : Fin n := Fin.ofNat n (l.getD i 0)
+def l1 : Fin 15 ≃ Fin 15 := ⟨lk @TL1@ 15, lk @TI1@ 15, by decide +kernel, by decide +kernel⟩
+def l2 : Fin 15 ≃ Fin 15 := ⟨lk @TL2@ 15, lk @TI2@ 15, by decide +kernel, by decide +kernel⟩
+def l3 : Fin 15 ≃ Fin 15 := ⟨lk @TL3@ 15, lk @TI3@ 15, by decide +kernel, by decide +kernel⟩
+def g1 : Fin 10 → Fin 10 := lk @TG1@ 10
+def g2 : Fin 10 → Fin 10 := lk @TG2@ 10
+def g3 : Fin 10 → Fin 10 := lk @TG3@ 10
+theorem move1 {b : Q2 → Q2 → K} (L : Law om b) (g : Fin 10) : rev (fun u v => b (turn1 u) (turn1 v)) g = rev b (g1 g) :=
+  move L turn1 l1 g1 (by decide +kernel) (by decide +kernel) g
+theorem move2 {b : Q2 → Q2 → K} (L : Law om b) (g : Fin 10) : rev (fun u v => b (turn2 u) (turn2 v)) g = rev b (g2 g) :=
+  move L turn2 l2 g2 (by decide +kernel) (by decide +kernel) g
+theorem move3 {b : Q2 → Q2 → K} (L : Law om b) (g : Fin 10) : rev (fun u v => b (contact u) (contact v)) g = rev b (g3 g) :=
+  move L contact l3 g3 (by decide +kernel) (by decide +kernel) g
+
+/-- the squares aren't independent -/
+theorem relation (b : Q2 → Q2 → K) : rev b @R0@ + rev b @R1@ + rev b @R2@ + rev b @R3@ = 0 := by
+  simp only [rev, ← sum_add_distrib, ← add_mul]
+  exact sum_eq_zero fun l _ => by
+    rw [show sq @R0@ l + sq @R1@ l + sq @R2@ l + sq @R3@ l = 0 by revert l; decide +kernel, zero_mul]
+
+/-- **All ten squares have the same sign** if both turns and the contact obey the contact rule -/
+theorem one_sign {b : Q2 → Q2 → K} (L : Law om b) (h1 : Sym om b turn1) (h2 : Sym om b turn2) (h3 : Sym om b contact) :
+    ∀ g, rev b g = rev b 0 := by
+  have a1 : ∀ g, rev b (g1 g) = rev b g := fun g => (move1 L g).symm.trans (rev_same h1 g)
+  have a2 : ∀ g, rev b (g2 g) = rev b g := fun g => (move2 L g).symm.trans (rev_same h2 g)
+  have a3 : ∀ g, rev b (g3 g) = rev b g := fun g => (move3 L g).symm.trans (rev_same h3 g)
+  have e2 : rev b 6 = rev b 2 := a1 2
+  have e3 : rev b 3 = rev b 2 := a3 2
+  have e7 : rev b 7 = rev b 2 := (a1 3).trans e3
+  have e5 : rev b 5 = rev b 2 := (a2 3).trans e3
+  have e8 : rev b 8 = rev b 2 := (a1 5).trans e5
+  have e4 : rev b 4 = rev b 2 := (a3 8).trans e8
+  have e1 : rev b 1 = rev b 2 := (a2 4).trans e4
+  have e9 : rev b 9 = rev b 2 := (a3 5).trans e5
+  have r := relation b
+  have e0 : rev b 0 = rev b 2 := by
+    simp only [e9, e1, e4, e8, e5, e7, e3, e2] at r
+    linear_combination r - 2 * rev b 2 * two
+  intro g; rw [e0]; fin_cases g
+  exacts [e0, e1, rfl, e3, e4, e5, e2, e7, e8, e9]
+
+/-- **Exactly two laws, 1.** Every law that obeys the contact rule is the ordinary or the quantum one, up to names. -/
+theorem two_classes {b : Q2 → Q2 → K} (L : Law om b) (h1 : Sym om b turn1) (h2 : Sym om b turn2) (h3 : Sym om b contact) :
+    (rev b 0 = 0 ∧ Same om b fun _ _ => 0) ∨ (rev b 0 = 1 ∧ Same om b quantum) := by
+  have o := one_sign L h1 h2 h3
+  rcases (by decide : ∀ a : K, a = 0 ∨ a = 1) (rev b 0) with h | h
+  · exact Or.inl ⟨h, solve L fun g => (o g).trans h⟩
+  · exact Or.inr ⟨h, same_of_rev L quantum_law fun g => (o g).trans (h.trans (quantum_rev g).symm)⟩
+theorem rev_zero (g : Fin 10) : rev (fun _ _ => 0) g = 0 := by simp [rev, sg]
+/-- **2.** Both obey it, and they are different. -/
+theorem both_occur : (Sym om quantum turn1 ∧ Sym om quantum turn2 ∧ Sym om quantum contact) ∧
+    (∀ T, Sym om (fun _ _ => 0) T) ∧ ¬ Same om quantum fun _ _ => 0 := by
+  have s : ∀ T : Q2 → Q2, (∀ u v, T (u + v) = T u + T v) → (∀ u v, om u v = 0 → om (T u) (T v) = 0) → T 0 = 0 →
+      (∃ tg : Fin 10 → Fin 10, ∀ g, rev (fun u v => quantum (T u) (T v)) g = rev quantum (tg g)) → Sym om quantum T := by
+    rintro T a b c ⟨tg, h⟩
+    exact same_of_rev (quantum_law.pull T a b c) quantum_law fun g => by rw [h, quantum_rev, quantum_rev]
+  refine ⟨⟨s _ (by decide +kernel) (by decide +kernel) (by decide +kernel) ⟨_, move1 quantum_law⟩,
+    s _ (by decide +kernel) (by decide +kernel) (by decide +kernel) ⟨_, move2 quantum_law⟩,
+    s _ (by decide +kernel) (by decide +kernel) (by decide +kernel) ⟨_, move3 quantum_law⟩⟩, fun T => ⟨fun _ => 0, fun _ _ _ => by simp⟩, fun h => ?_⟩
+  have := rev_same h 0
+  rw [quantum_rev, rev_zero] at this; exact absurd this (by decide)
+/-- definite results for all questions exist exactly in the ordinary law -/
+theorem definite_iff_no_reversal {b : Q2 → Q2 → K} (L : Law om b) (h1 : Sym om b turn1) (h2 : Sym om b turn2) (h3 : Sym om b contact) :
+    Definite om b ↔ rev b 0 = 0 := by
+  rw [definite_iff]; constructor
+  · intro h; rw [rev_same h, rev_zero]
+  · intro h; rcases two_classes L h1 h2 h3 with k | k
+    · exact k.2
+    · rw [k.1] at h; exact absurd h (by decide)
+
+/-- control: without the contact rule there are more laws. Here only the triple x1, x2, xx has the sign. -/
+def third (u v : Q2) : K := if (u, v) ∈ ords 0 then 1 else 0
+theorem control_third : Law om third ∧ ¬ Same om third (fun _ _ => 0) ∧ ¬ Same om third quantum := by
+  refine ⟨⟨by decide +kernel, by decide +kernel, by decide +kernel⟩, fun h => ?_, fun h => ?_⟩
+  · have := rev_same h 0; revert this; decide +kernel
+  · have := rev_same h 9; revert this; decide +kernel
+--NCELLS
+end Two
+#print axioms Two.table_complete
+#print axioms Two.one_sign
+#print axioms Two.two_classes
+#print axioms Two.both_occur
+#print axioms Two.definite_iff_no_reversal
+#print axioms Two.control_third

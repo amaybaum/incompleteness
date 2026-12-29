@@ -1,0 +1,6 @@
+# LEAN, N14: expectations, written before any calculation
+C1. Class: finite hidden state, every act one-to-one, results may be remembered outside at no cost. Expected: no signals for all plans => every Bell-type score is at most the classical one (S <= 2, game 8/9), because B can repeat an act until it is undone and so read all answers. Consequence: a condition "relabelling + one-to-one + finite" can't have an example with S > 2 unless results cost something or fresh hidden digits never run out.
+C2. With fresh hidden digits per act: condition (secret digits stay even; what A changes on B's side is absorbed by a relabelling of the secret digits at B's next act) => no signals for every adaptive plan. Example: small world with S = 4 in both orders. Control: same world without spoiling, signal.
+A. Two cells: 15 questions, 15 joint triples; without a contact rule more than two classes (I expect 32); with contacts and turns as symmetries up to renaming exactly two: ordinary, quantum. n cells: reversal unchanged by renaming, same for all pairs if cells can be exchanged.
+B. For any ring with 1/2 (all odd d): Heisenberg phase of jointly askable questions is renamed away by x.p/2. Control d = 2: reversal = 1.
+Risk: A for n >= 3 as a full classification is not attempted.

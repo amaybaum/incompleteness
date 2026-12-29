@@ -1,0 +1,7 @@
+'Reversible.all_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversible.classical_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversible.bell_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversible.nine_questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversible.control_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reversible.control_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 10.147s rc=0; LEAN used 13.365 of 270]
