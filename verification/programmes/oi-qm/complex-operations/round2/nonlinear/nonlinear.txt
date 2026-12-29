@@ -1,0 +1,6 @@
+Local mixer inputs with inverse and range checks 182250
+Axis preparations x all words through length 5 2184
+Direct detector paths for AB, all axes and coins 3750
+Five-block cases 160, P(+|0) = 1, P(+|1) = 49/625
+Repeated half-turn pair 32 times, all three readouts exact
+Alternating words attain the coin denominator bound at lengths 1 to 128

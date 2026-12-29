@@ -1,0 +1,5 @@
+periods 24 x 3 x 5, q=2, 64 preparations, 48 steps each
+rounded: 3072 detector ticks, 640 data slots, 64 reverse runs passed
+rounded: 32 open runs repeat exactly, 32 closed runs keep the gap blank
+selected: 552960 mixed differences vanish modulo 2
+selected: first bit 1 at t=2 gives 1 closed, 1 open

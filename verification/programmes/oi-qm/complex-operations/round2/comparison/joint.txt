@@ -1,0 +1,7 @@
+N = 0 denominator = 8 counts per outcome = [1]
+N = 1 denominator = 200 counts per outcome = [1, 49]
+N = 2 denominator = 5000 counts per outcome = [289, 961]
+N = 3 denominator = 125000 counts per outcome = [5329, 25921]
+N = 8 denominator = 1220703125000 counts per outcome = [35838654721, 269337126529]
+All 264 joint probabilities checked through N = 32.
+Primitive ordered positive tilts with h <= 100: 32 powers each: 16
