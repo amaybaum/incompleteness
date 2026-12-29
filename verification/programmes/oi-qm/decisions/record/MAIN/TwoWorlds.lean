@@ -50,8 +50,10 @@ variable {R : Type*} [Field R]
 /-- the linear law on the endless line -/
 def line (a : R) (i : ℤ) (u : ℤ → R) : R := a * (u (i - 1) + u (i + 1))
 
-/-- **A fact that lasts for ever.** Two starts that agree in one world except for the record's digit `now 0`: at every time
-`t`, cells `t` and `-t` both show the difference, multiplied by `a ^ t`. So both cells fix the record's digit. -/
+/-- **A digit carried for ever by a moving pair of cells.** Linear law on an ENDLESS line. Two starts that agree in one
+world except for the record's digit `now 0`: at every time `t`, cells `t` and `-t` both show the difference, multiplied
+by `a ^ t`. So both cells fix the record's digit if `a` is invertible, for a reader who knows all other digits of that
+world at the start. (For `a = 0` the statement is empty. Nothing is said about finite rings or cells at rest.) -/
 theorem fact_lasts (a : R) (s s' : (ℤ → R) × (ℤ → R)) (h1 : ∀ i, i ≠ 0 → i % 2 = 0 → s.1 i = s'.1 i)
     (h2 : ∀ i, i % 2 ≠ 0 → s.2 i = s'.2 i) (t : ℕ) :
     ((step (line a))^[t] s).1 t - ((step (line a))^[t] s').1 t = a ^ t * (s.1 0 - s'.1 0) ∧

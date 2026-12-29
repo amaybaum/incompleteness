@@ -18,3 +18,11 @@
 18:12:59 REUSE 0.877 rc=0 check.py
 18:13:09 REUSE 0.584 rc=0 odd.py
 18:13:23 MAIN 7.632 rc=0 ExcludeCheck.lean
+18:14:38 LEAN 2.435 rc=1 Four.lean
+18:14:52 LEAN 9.501 rc=0 Four.lean
+18:15:07 BUILD 0.09 rc=0 v.py
+18:15:24 LEAN 9.51 rc=0 Four.lean
+18:15:32 BUILD 0.079 rc=0 v2.py
+18:15:48 OPP 0.608 rc=0 ver.py
+18:16:19 MAIN 9.26 rc=0 FourCheck.lean
+18:16:38 MAIN 1.928 rc=0 TwoWorlds.lean

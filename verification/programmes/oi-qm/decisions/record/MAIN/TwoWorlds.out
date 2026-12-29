@@ -1,4 +1,4 @@
 'TwoWorlds.two_worlds' depends on axioms: [propext, Quot.sound]
 'TwoWorlds.fact_lasts' depends on axioms: [propext, Quot.sound]
 'TwoWorlds.control_self_term' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 3.614s rc=0; MAIN used 3.614 of 140]
+[cpu 1.928s rc=0; MAIN used 22.434 of 140]
