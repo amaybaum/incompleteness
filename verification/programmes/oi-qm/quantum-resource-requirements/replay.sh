@@ -38,7 +38,11 @@ for name in 'Screen Finite Return Groups Precision Trials'.split():
 assert rows==Path('INVENTORY.tsv').read_text().splitlines()
 reports=Path('AXIOMS.txt').read_text().splitlines()
 assert sorted(theorems)==sorted(row.split("'")[1] for row in reports)
-assert all(set(row.split('[')[-1].strip(']').split(', '))<={'propext','Quot.sound','Classical.choice'} for row in reports)
+for row in reports:
+    m=re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])",row)
+    assert m, row
+    if m[2] is not None:
+        assert set(m[2].split(', '))<={'propext','Quot.sound','Classical.choice'},row
 print(len(rows)-1,'explicit declarations,',len(theorems),'theorem reports, inventories agree')
 PY
 echo 'Scoped replay and Lean inventories complete.'

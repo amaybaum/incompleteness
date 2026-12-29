@@ -32,3 +32,7 @@ The author of C examined A's later Walsh synthesis. The author of A examined C a
 ## Verification boundary
 
 Run `bash replay.sh` in this directory with Python 3.12 and Lean 4.33.0 available. The combined command checks selected independent controls as well as the initial and synthesis calculations, checks declaration inventory against source lines and recomputes all printed dependencies. Numerical examples, analytic inequalities and the exact finite subproblems have different scopes. The comprehensive private evidence includes ancillary tools, trial logs and exact reproduction notes. Ordinary automatic CI covers the repository's configured checks. It does not substitute for the standalone replay or certify a scientific conclusion.
+
+### Local extraction correction
+
+At unpushed checkpoint `efc401317ee6468e30938d4d25a9fbd85ea62506`, the six Lean runs succeeded and their reports matched AXIOMS.txt. Line 19 of the final Python check failed. It treated Lean's two explicit axiom-free reports (Screen.eqv and Screen.fixed) as unknown axiom names. The forward correction matches both allowed output forms, keeps the whitelist and preserves the original failed log in the private package. No theorem or inventory changed.
