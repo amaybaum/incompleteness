@@ -1,0 +1,9 @@
+# SHEET F1 (follow-up): wide census for exact movers, one colour, background far from the ends
+(1) census2.c: random one-colour starts in blocks a x b x c (each 1..6), fill 0.1-1, |u|<=1..4 (values weighted to small), 1/4 with mirror symmetry; also pairs: known mover against a random resting or moving piece. Run in the empty lattice until > 150 non-zero cells (hot) or 40 ticks. At the end non-zero cells are split into pieces (cells of both slices with distance |dx|+|dy|+|dz| <= 2 belong together); every piece that has <= 60 cells is run ALONE up to 60 ticks and tested for exact repetition with any displacement, either sign (so turned glides show up with their full period). Hot clouds: pieces that have left the cloud are tested too.
+  Distinct = not equal under the 48 cube symmetries, sign and phase. Known movers must come back (control): diag, h0_1 or h0_2, the critic's.
+(2) solver, one colour: T=10 d=2 along the axis (critic's class) in boxes 3-5 wide, then T=6..14 with other d, both signs, small boxes.
+(3) M2 score (hit.c rule, own colour, box plus one layer, 60 ticks or next full period) for every distinct mover: exactly intact, and strict.
+(4) Ignition: n=1..8 random non-zero own-colour cells in a 3x3x3 (two slices) block, |u|=1, and |u|<=2; and one lone cell of value v=1..6: share that is hot after 60 ticks (energy > 10 x start), else cold.
+Controls: diag undisturbed scores 1; a lone +-1 never ignites (proved).
+Predictions: many (>10) distinct movers; all with 0.2 cells per axis and tick, perhaps a slower one; no score >= 90 %, best stays diag's 65 % or a similar tiny one; score falls with number of cells and energy; ignition rises from 0 (one cell) to >60 % at 6-8 cells.
+Reading: speed other than 0.2 -> the "only speed" sentence is void. Score >= 90 % -> M2 reached for that body.

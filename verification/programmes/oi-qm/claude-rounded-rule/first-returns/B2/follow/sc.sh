@@ -1,0 +1,1 @@
+for i in 1 0 4 6 8 14 15 23 13 16 56 5 27 2 12 3 26 35 $(sort -k7 -n -r split.txt | grep '^[2-9]' | awk '{split($8,a,"-");print a[1],$2}' | sort -n -r | head -5 | awk '{print $2}'); do ../hit m2 mv$i.txt 60 4 own; done
