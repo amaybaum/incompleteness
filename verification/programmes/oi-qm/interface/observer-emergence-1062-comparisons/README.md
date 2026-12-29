@@ -6,6 +6,8 @@ Can a site in a random world become a reusable recorder, and what must the updat
 
 ## Reading order
 
+**29 December supplement.** [Finite-width transport](channel/REPORT.md) adds a separate tetrahedral comparison. Its [standalone checks](channel/README.md) require a C++17 compiler. Run `sh channel/replay.sh` and `python3 channel/three.py` here in addition to the original seven controls. A continuing stream does not by itself supply a working physical receiver.
+
 | Study and source | Main comparison | Primary verification target |
 | --- | --- | --- |
 | [Law selection](law-study/REPORT.md) | Four inequivalent cubic laws, an indistinguishable pair on a line, and the effect of additional access | Check the first-return distributions, the one-site intervention boundary and the exceptional four-symbol alphabet. |
