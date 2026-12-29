@@ -1,0 +1,9 @@
+delay 12 {'answers': 32, 'restorations': 32, 'reversals': 16, 'slices': 1008, 'substitutions': 64}
+delay 26 {'answers': 32, 'restorations': 32, 'reversals': 16, 'slices': 1232, 'substitutions': 64}
+delay 48 {'answers': 32, 'restorations': 32, 'reversals': 16, 'slices': 1584, 'substitutions': 64}
+lower arrival None answer, memory, next answer [1, 0, 0]
+lower arrival 45 answer, memory, next answer [1, 0, 0]
+lower arrival 44 answer, memory, next answer [1, 1, 1]
+head-on, even direction 1 memory 0, reply 0
+head-on, even direction -1 memory 0, reply 1
+PASS
