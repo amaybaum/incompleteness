@@ -1,0 +1,6 @@
+'Linear.linear_store_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linear.known_part' depends on axioms: [propext, Quot.sound]
+'Linear.steady_store' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linear.reached' depends on axioms: [propext, Quot.sound]
+'Linear.probe_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.275s rc=0; LEAN used 84.563 of 240]

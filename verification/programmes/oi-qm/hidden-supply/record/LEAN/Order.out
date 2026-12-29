@@ -1,0 +1,8 @@
+'Order.nothing_forgotten' depends on axioms: [propext, Quot.sound]
+'Order.repairs_run_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.store_does_not_help' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.reached' depends on axioms: [propext, Quot.sound]
+'Order.control_late' depends on axioms: [propext, Quot.sound]
+'Order.disorder_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.no_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.733s rc=0; LEAN used 89.873 of 240]

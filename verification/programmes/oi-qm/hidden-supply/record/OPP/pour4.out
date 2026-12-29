@@ -1,0 +1,2 @@
+pour N 14 [('NLF', 'g', (None, None), 'r', ((1512, np.float64(5.05)), None)), ('CA2', 'g', (None, None), 'r', ((2420, np.float64(3.99)), None)), ('RAND', 'g', (None, None), 'r', ((1735, np.float64(3.86)), None))]
+[cpu 2.714s rc=0; OPP used 47.436 of 150]

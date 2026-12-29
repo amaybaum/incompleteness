@@ -1,0 +1,8 @@
+# OPP sheet 5 (card 3), before plan.cpp, weak.py
+Classes: G1 = outside is 1 clean bit, ANY one-to-one map of (bit, window) per tick; G2 = 2 clean bits. K = KICK's own contact: outside c (fact), x known, p unknown; between contacts any c-decided pair-keeping map and shift; contact c+=x, p<->window, or no contact.
+Life = first tick T with best advantage >= 1/4, >= 1/2. Exact: all plans (N=4,6). Beyond: improve one tick at a time exactly, many random starts: only lower bounds on the best advantage, so upper bounds on nothing: true life may be SHORTER than what I print.
+P14 LIN: advantage 1 at about N+1. P15 CA2 life at 1/2 grows faster than linear, but shorter than RAND for equal N. P16 K no better than G2.
+P17 echo of the inserted digit in CA2 is strong only at the first few ticks. P18 re-check of my card-2 sentence "always clean removes one digit, for every store": only LIN was looked at step by step; I expect it false for CA2, TOF, RAND.
+After weak.out: CA2 left alone runs in SHORT cycles (mean about 2^(N/2), a random map: about 2^(N-1)). New plan "wait": copy the window digit, touch nothing, look again after T ticks. P19: beats 1/4 for CA2 at T well below 2^N, never for RAND before about 2^N.
+The step-by-step search missed the "wait" plan at N=8, 10 (its flat values are its own weakness). Next: start it FROM the wait plan at the ticks where waiting is good. P20: lives shrink for both stores, CA2 stays shorter-lived than RAND.
+P21 CA2's first outputs are exactly fresh for a stretch that grows in step with N (new information comes in from the left neighbour until the two light fronts meet round the ring). Proof idea gives at least about N/4 ticks for ANY memory and plan; measured 5,7,7,9 outputs for N=8..14.

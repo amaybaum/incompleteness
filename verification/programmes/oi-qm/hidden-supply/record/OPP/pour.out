@@ -1,0 +1,5 @@
+pour N 6 [('LIN', (None, None)), ('NLF', (None, None)), ('TOF', (None, None)), ('CA2', (None, None)), ('RAND', (None, None))]
+pour N 8 [('LIN', (None, None)), ('NLF', (None, None)), ('TOF', (None, None)), ('CA2', (None, None)), ('RAND', (None, None))]
+pour N 10 [('LIN', (None, None)), ('NLF', (None, None)), ('TOF', (None, None)), ('CA2', (None, None)), ('RAND', (None, None))]
+pour N 12 [('LIN', (None, None)), ('NLF', (None, None)), ('TOF', (None, None)), ('CA2', (None, None)), ('RAND', ((144, np.float64(1.9)), 185))]
+[cpu 0.877s rc=0; OPP used 18.611 of 150]

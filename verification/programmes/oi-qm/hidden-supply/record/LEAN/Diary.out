@@ -1,0 +1,5 @@
+'Diary.diary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diary.diary_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diary.readings_until_broken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diary.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.818s rc=0; LEAN used 68.957 of 240]

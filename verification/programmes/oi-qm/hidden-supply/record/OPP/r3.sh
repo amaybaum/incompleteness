@@ -1,0 +1,1 @@
+./plan G1 CA2 10 0 12 5; ./plan G1 RAND 10 1 12 4; ./plan G2 CA2 6 0 8 1; ./plan G2 RAND 6 1 8 1; ./plan G2 CA2 8 0 8 3; ./plan G2 RAND 8 1 8 3; ./plan K LIN 6 0 6 1.5;./plan K CA2 6 0 6 2; ./plan K RAND 6 1 6 2
