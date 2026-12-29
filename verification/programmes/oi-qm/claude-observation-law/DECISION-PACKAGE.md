@@ -137,7 +137,7 @@ What this round changes:
 **Branches and heads**
 
 - Manuscript draft #2102, branch `manuscript/claude-local-obstructions`: head `d38d5680cb7fffd09b63a9cb9eec49d84c0f1680`
-- Research record, draft pull request RPR, branch `research/claude-observation-law`: head named there
+- Research record, draft pull request #2103, branch `research/claude-observation-law`: head named there
 - Gravity record #2095, branch `research/gravity-reconstruction`: head `0a5d772f83a8a7c6b52bd660c6660105112c02e8`
 
 **First returns.** Frozen before any comparison. The full digests are in the record's README. They begin: I1 `0b6d3758`, I2 `988b8ae3`, I3 `495aa9a1`, I4 `58877c8c`, I5 `02c17809`.
@@ -160,7 +160,7 @@ All use only the three standard axioms. Paper only: the supply loss for half-kno
 
 **Unresolved objections.** The link between giving up current or mass and losing long waves is a conjecture. The moving bodies of the turn-back law, "divide or hold" and the swap law aren't held together by energy. The rounded rule was searched for bodies only briefly: in three dimensions 159 of 160 small starts heated up and spread, one stayed compact, none was seen to travel. Whether anything here is new to specialists is unknown. Some items were checked by nobody else: the quantum table for conditions other than exact questions, and a search of 77 million starts of the node rule for moving bodies, which the theorem in section 1 now makes unnecessary.
 
-**Resources.** **1,942 of 2,700** processor seconds when this text was fixed, with 675 reserved and untouched. 12 participants. 1.7 seconds of one rerun were not metered, by oversight. One investigator each covered the five questions; some of them later got directed follow-up work, which isn't blind.
+**Resources.** **1,942 of 2,700** processor seconds when this text was fixed, with 675 reserved and untouched. 12 participants, at most six at once. Five of eight automatic check starts. Work began at 06:07 UTC; this version was fixed at 07:20 UTC, within the 180 minutes. 1.7 seconds of one rerun were not metered, by oversight. One investigator each covered the five questions; some of them later got directed follow-up work, which isn't blind.
 
 ## 9. Decisions
 
