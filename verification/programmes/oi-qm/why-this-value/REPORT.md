@@ -82,7 +82,7 @@ The last two rows hold for equal, independent pairs.
 - **Decisions need ever finer chances.** So a finite world with exact chances can only be built for a number of steps fixed beforehand.
 - **It isn't a world in space.** Its cells have no places that matter, contacts are applied from outside, and one hidden table covers all cells at once.
 
-**One encouraging case.** If pairs are made by simple contacts alone, no number is written in, though the quantum contact rule still is. Bell's experiment then gives only 2. But two such pairs always win a known quantum game with nine questions, which no world without influence at a distance can win more than 8 times out of 9 on average. (Exact tables; not checked by a second participant.)
+**One encouraging case.** If pairs are made by simple contacts alone, no number is written in, though the quantum contact rule still is. Bell's experiment then gives only 2, as long as no result decides the next question (with such decisions two pairs reach 2.5; found in #2119). But two such pairs always win a known quantum game with nine questions, which no world without influence at a distance can win more than 8 times out of 9 on average. (Exact tables; not checked by a second participant.)
 
 ## 4. Secrecy and signals
 
@@ -152,7 +152,7 @@ The coordinator's forecasts were sealed before the first returns.
 There is a concrete candidate. A known way of calculating with simple quantum contacts needs no table, only a [network of links between cells](https://arxiv.org/abs/quant-ph/0504117); each contact changes a few links nearby. That is close to the links OI already allows. There is also a known warning: [messages between linked neighbours alone](https://arxiv.org/abs/quant-ph/0603032) don't reproduce all quantum results.
 
 1. **Build it.** A self-running, reversible, finite law in which pairs are made, moved apart, joined and asked by simple contacts. The only links allowed are those laid by an earlier contact. A table over all cells counts as "written in".
-2. **Test it.** Does the reversal come out? Are there signals in any plan? Does it win the game of nine questions? Success would explain the link and the reversal, *not* the value 2.83, because simple contacts give at most 2 in Bell's experiment.
+2. **Test it.** Does the reversal come out? Are there signals in any plan? Does it win the game of nine questions? Success would explain the link and the reversal, *not* the value 2.83, because simple contacts give at most 2 in Bell's experiment as long as no result decides the next question.
 3. **Price for OI.** Does such a law keep A5, or which results in OI's papers rest on A5 and would be lost? Laws with mutual contacts between nearest neighbours alone are linear (Lean, if the number of values per cell is prime) and stay at 2, so links beyond neighbours are needed.
 4. **An opponent** looks for hidden quantum rules in the construction. Lean checks what holds.
 
