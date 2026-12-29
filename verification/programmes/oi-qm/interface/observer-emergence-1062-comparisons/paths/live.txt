@@ -1,0 +1,4 @@
+Within-frame starts [-4, -7, -6, -9, -8, -11, -10, -13, -12]
+PASS geometry and guard transitions
+Two-packet single-lane fault histories 31680 rejected by tick 17 16936
+PASS
