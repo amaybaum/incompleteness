@@ -20,3 +20,8 @@
 18:32:29 MAIN 5.422 rc=0 LimitCheck.lean
 18:32:56 CRIT 0.243 rc=0 chk.py
 18:33:04 OPP 0.017 rc=0 bud.py
+18:34:44 LEAN 6.63 rc=1 CopyUndo.lean
+18:34:51 LEAN 6.395 rc=0 CopyUndo.lean
+18:35:19 BUILD 0.483 rc=0 undo.py
+18:35:59 MAIN 6.936 rc=0 CopyCheck.lean
+18:39:03 BUILD 0.594 rc=0 undo.py

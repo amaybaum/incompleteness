@@ -1,0 +1,162 @@
+
+/-! # PART 2: undoing after copying
+`X`: everything on which a question of the right side may act (its half of the pair, the hidden part, links, whatever);
+`R`: the result cell; `N`: the note. Idea: N12/REUSE/REPORT.md, section 3. -/
+namespace CopyUndo
+open Finset LimitFromSignals
+
+section General
+variable {X R N Q : Type*}
+
+/-- the plan "ask `b`, copy, undo `b`, ask `b'`". `ask b`: a reversible step on world and result cell. `copy`: any step on
+world, result cell and note. `n0`: the blank note. The outcome: (world and result cell, note) -/
+def askCopyUndoAsk (ask : Q → (X × R) ≃ (X × R)) (copy : (X × R) × N → (X × R) × N) (n0 : N) (b b' : Q) (s : X × R) :
+    (X × R) × N :=
+  let u := copy (ask b s, n0)
+  (ask b' ((ask b).symm u.1), u.2)
+
+/-- **Gentle copies give both answers.** If the copy leaves world and result cell as they are after question `b`, then after
+"ask `b`, copy, undo" everything but the note is exactly as before, and asking `b'` gives what it would have given alone.
+Any world, finite or not. -/
+theorem undone (ask : Q → (X × R) ≃ (X × R)) (copy : (X × R) × N → (X × R) × N) (n0 : N) (b b' : Q) (s : X × R)
+    (gentle : (copy (ask b s, n0)).1 = ask b s) :
+    (ask b).symm (copy (ask b s, n0)).1 = s ∧
+    askCopyUndoAsk ask copy n0 b b' s = (ask b' s, (copy (ask b s, n0)).2) := by
+  constructor
+  · rw [gentle, Equiv.symm_apply_apply]
+  · simp only [askCopyUndoAsk, gentle, Equiv.symm_apply_apply]
+
+/-- both answers held at the end: (note, result cell); `see` reads the result cell, `look` the note -/
+def held (see : R → Bool) (look : N → Bool) (e : (X × R) × N) : Bool × Bool := (look e.2, see e.1.2)
+
+theorem holds_both (ask : Q → (X × R) ≃ (X × R)) (copy : (X × R) × N → (X × R) × N) (n0 : N) (see : R → Bool)
+    (look : N → Bool) (b b' : Q) (s : X × R) (gentle : (copy (ask b s, n0)).1 = ask b s)
+    (right : look (copy (ask b s, n0)).2 = see (ask b s).2) :
+    held see look (askCopyUndoAsk ask copy n0 b b' s) = (see (ask b s).2, see (ask b' s).2) := by
+  rw [(undone ask copy n0 b b' s gentle).2, held, right]
+end General
+
+/-! ## With the Bell test -/
+section Bell
+variable {X R N : Type*} [Fintype X] [Fintype R]
+
+/-- chances of (left result, what the right side reads by `f`), when `J a (A, s)` are the chances that the left side, asking
+`a`, got `A` and the right side finds the state `s`. No determinism of source or left side: `J a` is any law. -/
+def law {C : Type*} [DecidableEq C] (J : Bool → Bool × (X × R) → ℝ) (f : X × R → C) (a : Bool) (v : Bool × C) : ℝ :=
+  ∑ s, if f s = v.2 then J a (v.1, s) else 0
+
+/-- the normal test: the right side asks `b` once -/
+def normal (J : Bool → Bool × (X × R) → ℝ) (ask : Bool → (X × R) ≃ (X × R)) (see : R → Bool) (a b : Bool) :
+    Bool × Bool → ℝ := law J (fun s => see (ask b s).2) a
+
+/-- the plan "ask 0, copy, undo, ask 1" and what the right side holds at its end -/
+def plan (J : Bool → Bool × (X × R) → ℝ) (ask : Bool → (X × R) ≃ (X × R)) (copy : (X × R) × N → (X × R) × N) (n0 : N)
+    (see : R → Bool) (look : N → Bool) : Bool → Bool × (Bool × Bool) → ℝ :=
+  law J fun s => held see look (askCopyUndoAsk ask copy n0 false true s)
+
+/-- **No gentle copies beside `|S| > 2`.** Reversible questions, exact undoing, a copy that is right; no signal from the left
+to what the right side holds after "ask 0, copy, undo, ask 1". If the copy is gentle, the normal test gives `|S| ≤ 2`. -/
+theorem gentle_copies_local (J : Bool → Bool × (X × R) → ℝ) (lawJ : ∀ a, IsLaw (J a)) (ask : Bool → (X × R) ≃ (X × R))
+    (copy : (X × R) × N → (X × R) × N) (n0 : N) (see : R → Bool) (look : N → Bool)
+    (right : ∀ s, look (copy (ask false s, n0)).2 = see (ask false s).2)
+    (gentle : ∀ s, (copy (ask false s, n0)).1 = ask false s)
+    (ns : NoSignal (plan J ask copy n0 see look)) : |S (normal J ask see)| ≤ 2 := by
+  have both : ∀ s, held see look (askCopyUndoAsk ask copy n0 false true s) = (see (ask false s).2, see (ask true s).2) :=
+    fun s => holds_both ask copy n0 see look false true s (gentle s) (right s)
+  by_contra above
+  refine never_both (normal J ask see) (not_le.1 above) (plan J ask copy n0 see look) (fun a => ⟨fun v => ?_, ?_⟩) ns
+    fun a b => funext fun v => ?_
+  · exact sum_nonneg fun s _ => by split_ifs; exacts [(lawJ a).1 _, le_rfl]
+  · rw [← (lawJ a).2, Fintype.sum_prod_type, Fintype.sum_prod_type]
+    refine sum_congr rfl fun A _ => ?_
+    simp only [plan, law]
+    rw [sum_comm]
+    exact sum_congr rfl fun s _ => by simp
+  · cases b
+    · simp only [seen, plan, law, normal, both, Bool.false_eq_true, if_false]
+      rw [sum_comm]
+      refine sum_congr rfl fun s _ => ?_
+      by_cases h : see (ask false s).2 = v.2 <;> simp [Prod.ext_iff, h]
+    · simp only [seen, plan, law, normal, both, if_true]
+      rw [sum_comm]
+      refine sum_congr rfl fun s _ => ?_
+      by_cases h : see (ask true s).2 = v.2 <;> simp [Prod.ext_iff, h]
+
+/-- **Turned round: a right copy must act on something else than the note.** With `|S| > 2`, reversible questions, exact
+undoing and no signals for this plan there is a state in which copying changes the world or the result cell. -/
+theorem copying_must_act (J : Bool → Bool × (X × R) → ℝ) (lawJ : ∀ a, IsLaw (J a)) (ask : Bool → (X × R) ≃ (X × R))
+    (copy : (X × R) × N → (X × R) × N) (n0 : N) (see : R → Bool) (look : N → Bool)
+    (right : ∀ s, look (copy (ask false s, n0)).2 = see (ask false s).2)
+    (ns : NoSignal (plan J ask copy n0 see look)) (above : 2 < |S (normal J ask see)|) :
+    ∃ s, (copy (ask false s, n0)).1 ≠ ask false s := by
+  by_contra no
+  push Not at no
+  exact absurd (gentle_copies_local J lawJ ask copy n0 see look right no ns) (not_le.2 above)
+end Bell
+
+/-! ## Control 1: a copy with a kick spoils the other answer (cells `(x, p)` of bits, pairing contacts) -/
+abbrev Cell := Bool × Bool
+/-- question 0 copies the cell's `x` onto the result cell, question 1 its `p`; each kicks back with the result cell's `p` -/
+def askBit (b : Bool) (s : Cell × Cell) : Cell × Cell :=
+  if b then ((xor s.1.1 s.2.2, s.1.2), (xor s.2.1 s.1.2, s.2.2)) else ((s.1.1, xor s.1.2 s.2.2), (xor s.2.1 s.1.1, s.2.2))
+def askBitE (b : Bool) : (Cell × Cell) ≃ (Cell × Cell) := Function.Involutive.toPerm (askBit b) (by unfold Function.Involutive; cases b <;> decide)
+/-- copy with a kick: note's `x` += result, result cell's `p` -= note's `p` -/
+def kickCopy (u : (Cell × Cell) × Cell) : (Cell × Cell) × Cell := ((u.1.1, (u.1.2.1, xor u.1.2.2 u.2.2)), (xor u.2.1 u.1.2.1, u.2.2))
+/-- the same without the kick -/
+def gentleCopy (u : (Cell × Cell) × Cell) : (Cell × Cell) × Cell := (u.1, (xor u.2.1 u.1.2.1, u.2.2))
+
+/-- cell `(x, p)`, blank result cell `(0, k)`, blank note `(0, m)`, `k` and `m` unknown. With the kick the observer holds `x`
+and `p + m`: the second answer is right for exactly one of the two values of `m`. Without the kick he holds `x` and `p`. Asked
+alone, question 1 gives `p`. -/
+theorem control_kick : ∀ x p k m : Bool,
+    held Prod.fst Prod.fst (askCopyUndoAsk askBitE kickCopy (false, m) false true ((x, p), (false, k))) = (x, xor p m) ∧
+    held Prod.fst Prod.fst (askCopyUndoAsk askBitE gentleCopy (false, m) false true ((x, p), (false, k))) = (x, p) ∧
+    (askBitE true ((x, p), (false, k))).2.1 = p := by decide
+
+theorem control_not_gentle : ∃ s : Cell × Cell, (kickCopy (askBitE false s, (false, true))).1 ≠ askBitE false s := by decide
+
+/-! ## Control 2: the linked world with gentle copies: S = 4, the normal test shows no signal, but this plan signals -/
+/-- world: the hidden digit and the setting `a` that has come along the link; the result cell is a bit -/
+def askLink (b : Bool) (s : Cell × Bool) : Cell × Bool := (s.1, xor s.2 (xor s.1.1 (s.1.2 && b)))
+def askLinkE (b : Bool) : (Cell × Bool) ≃ (Cell × Bool) := Function.Involutive.toPerm (askLink b) (by unfold Function.Involutive; cases b <;> decide)
+/-- fair hidden digit = left result, setting `a` in the link, blank result cell -/
+noncomputable def linked (a : Bool) (v : Bool × (Cell × Bool)) : ℝ := if v.2 = ((v.1, a), false) then 1 / 2 else 0
+def plainCopy (u : (Cell × Bool) × Bool) : (Cell × Bool) × Bool := (u.1, xor u.2 u.1.2)
+
+theorem control_link : S (normal linked askLinkE id) = 4 ∧
+    (∀ b B, ∑ A, normal linked askLinkE id false b (A, B) = ∑ A, normal linked askLinkE id true b (A, B)) ∧
+    ¬ NoSignal (plan linked askLinkE plainCopy false id id) := by
+  have e : ∀ b s, askLinkE b s = askLink b s := fun _ _ => rfl
+  have lin : ∀ a A (g : Cell × Bool → Bool × Bool) (c : Bool × Bool), (∑ s, if g s = c then linked a (A, s) else 0)
+      = if g ((A, a), false) = c then 1 / 2 else 0 := by
+    intro a A g c
+    rw [sum_eq_single ((A, a), false)]
+    · simp [linked]
+    · intro s _ hs; simp [linked, hs]
+    · simp
+  have lin' : ∀ a A (g : Cell × Bool → Bool) (c : Bool), (∑ s, if g s = c then linked a (A, s) else 0)
+      = if g ((A, a), false) = c then 1 / 2 else 0 := by
+    intro a A g c
+    rw [sum_eq_single ((A, a), false)]
+    · simp [linked]
+    · intro s _ hs; simp [linked, hs]
+    · simp
+  refine ⟨?_, fun b B => ?_, fun h => ?_⟩
+  · simp only [S, corr, normal, law, lin', Fintype.sum_prod_type, Fintype.sum_bool, e]
+    norm_num [askLink, sgn]
+  · simp only [normal, law, lin', Fintype.sum_bool, e]
+    cases b <;> cases B <;> norm_num [askLink]
+  · have k := h (false, false)
+    simp only [plan, law, lin, Fintype.sum_bool] at k
+    have v : ∀ A a, held id id (askCopyUndoAsk askLinkE plainCopy false false true ((A, a), false)) = (A, xor A a) := by decide
+    simp only [v] at k
+    norm_num at k
+end CopyUndo
+
+#print axioms CopyUndo.undone
+#print axioms CopyUndo.holds_both
+#print axioms CopyUndo.gentle_copies_local
+#print axioms CopyUndo.copying_must_act
+#print axioms CopyUndo.control_kick
+#print axioms CopyUndo.control_not_gentle
+#print axioms CopyUndo.control_link
