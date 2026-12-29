@@ -1,0 +1,20 @@
+0 0 0 pulse 0 cube 0 reflection 10
+0 0 1 pulse 0 cube 1 reflection 10
+0 1 0 pulse 1 cube 1 reflection 10
+0 1 1 pulse 1 cube 0 reflection 10
+1 0 0 pulse 0 cube 0 reflection 9
+1 0 1 pulse 0 cube 0 reflection 9
+1 1 0 pulse 0 cube 0 reflection 9
+1 1 1 pulse 0 cube 0 reflection 9
+All 16 input prefixes, 16 slice interventions, 1792 post-record flips passed.
+PASS
+0 42 [6, 8, 0, 4, 6, 8, 10]
+1 42 [4, 6, 8, 0, 4, 6, 14]
+2 42 [0, 4, 6, 8, 0, 8, 16]
+3 52 [4, 0, 4, 6, 10, 12, 16]
+4 48 [0, 4, 0, 6, 6, 16, 16]
+5 64 [0, 0, 12, 14, 8, 14, 16]
+6 64 [0, 6, 0, 10, 16, 16, 16]
+7 84 [4, 12, 4, 16, 16, 16, 16]
+8 72 [0, 0, 8, 16, 16, 16, 16]
+PASS
