@@ -31,3 +31,12 @@ Approved by the owner on 29 December 2026, with amendments: at most 60 minutes, 
 **Stop rules.** A failed control voids its verdict. Failure of a construction is reported for that class only. At 900 processor seconds or 60 minutes everything stops.
 
 **Forecast (coordinator).** Lifetime of a closed finite store against observers who empty it on purpose: linear in N, 8 in 10. Honest operation without end from a fixed number of hidden digits: 7 in 10. Counters replaceable if waste leaves for good: 7 in 10. A supply without any preparation: 2 in 10.
+
+## Amendment, 29 December 2026, 15:40 UTC (before the first reports)
+The owner sent a literature assessment while the first reports were being written. It is added as follows, within the same limits; the investigators see it only after their first reports.
+1. Compare the half limit with Gonda, Fankhauser and De les Coves and say what is new: `LITERATURE.md`.
+2. Reused hidden digits: do outputs that are unpredictable one by one become correlated, and how fast?
+3. Can observers who work together use those correlations?
+4. Can an environment keep supplying order and ignorance?
+5. Lean and lifetime bounds, as planned.
+Bound matter stays a separate direction and isn't part of this round.
