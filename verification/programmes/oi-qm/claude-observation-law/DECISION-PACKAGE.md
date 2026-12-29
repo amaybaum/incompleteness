@@ -160,7 +160,7 @@ All use only the three standard axioms. Paper only: the supply loss for half-kno
 
 **Unresolved objections.** The link between giving up current or mass and losing long waves is a conjecture. The moving bodies of the turn-back law, "divide or hold" and the swap law aren't held together by energy. The rounded rule was searched for bodies only briefly: in three dimensions 159 of 160 small starts heated up and spread, one stayed compact, none was seen to travel. Whether anything here is new to specialists is unknown. Some items were checked by nobody else: the quantum table for conditions other than exact questions, and a search of 77 million starts of the node rule for moving bodies, which the theorem in section 1 now makes unnecessary.
 
-**Resources.** **1,942 of 2,700** processor seconds when this text was fixed, with 675 reserved and untouched. 12 participants, at most six at once. Five of eight automatic check starts. Work began at 06:07 UTC; this version was fixed at 07:20 UTC, within the 180 minutes. 1.7 seconds of one rerun were not metered, by oversight. One investigator each covered the five questions; some of them later got directed follow-up work, which isn't blind.
+**Resources.** **1,942 of 2,700** processor seconds when this text was fixed, with 675 reserved and untouched. 12 participants, at most six at once. Six of eight automatic check starts. Work began at 06:07 UTC; this version was fixed at 07:16 UTC, well within the 180 minutes. 1.7 seconds of one rerun were not metered, by oversight. One investigator each covered the five questions; some of them later got directed follow-up work, which isn't blind.
 
 ## 9. Decisions
 
