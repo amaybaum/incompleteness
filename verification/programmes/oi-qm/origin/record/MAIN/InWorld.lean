@@ -55,7 +55,7 @@ theorem learned_unpaired (BU : LinearMap.BilinForm F U) (BO : LinearMap.BilinFor
   simpa using h
 
 /-- **At most half, at any time, for all observers and all their notes together.** -/
-theorem at_most_half [FiniteDimensional F U] (BU : LinearMap.BilinForm F U) (nd : BU.Nondegenerate) (sy : BU.IsAlt)
+theorem at_most_half [FiniteDimensional F U] (BU : LinearMap.BilinForm F U) (nd : BU.Nondegenerate)
     (BO : LinearMap.BilinForm F O) (T : (U × O) ≃ₗ[F] (U × O))
     (keeps : ∀ v w, whole BU BO (T v) (T w) = whole BU BO v w)
     (K : Submodule F O) (hK : Unpaired (fun a b => BO a b) K)
@@ -86,7 +86,7 @@ theorem learned_cross (BU : LinearMap.BilinForm F U) (BO : LinearMap.BilinForm F
   rw [k, add_zero] at h
   simpa using h
 
-/-- **Facts are at most half.** Fact = fixed by the contents of place `R` alone and also by those of a separate place `R'`
+/-- **Facts of one split are at most half.** Fact = fixed by the contents of place `R` alone and also by those of a separate place `R'`
 (both digits of every cell there may be used). At any time, for places of any size, the facts about the records are at most
 half of their digits. Nothing is assumed about what observers can read. -/
 theorem facts_at_most_half [FiniteDimensional F U] (BU : LinearMap.BilinForm F U) (nd : BU.Nondegenerate)
@@ -113,6 +113,48 @@ theorem facts_at_most_half [FiniteDimensional F U] (BU : LinearMap.BilinForm F U
   have h1 := Submodule.finrank_mono le
   have h2 := LinearMap.BilinForm.finrank_orthogonal nd L
   have h3 := Submodule.finrank_le L
+  omega
+
+/-- **Facts = digits found in two different blocks of ONE fixed division of the world (for example: two different cells).**
+Together, all facts are at most half of the digits of the records. (If every fact may use its own division, this is false:
+`LEAN/grid.py`, four cells in a square, `x` along the rows, `p` along the columns.) -/
+theorem facts_in_cells [FiniteDimensional F U] (BU : LinearMap.BilinForm F U) (nd : BU.Nondegenerate)
+    (BO : LinearMap.BilinForm F O) (T : (U × O) ≃ₗ[F] (U × O))
+    (keeps : ∀ v w, whole BU BO (T v) (T w) = whole BU BO v w)
+    (K : Submodule F O) (hK : Unpaired (fun a b => BO a b) K)
+    {I : Type*} (R : I → Submodule F (U × O)) (sep : ∀ i j, i ≠ j → ∀ a ∈ R i, ∀ b ∈ R j, whole BU BO a b = 0) :
+    2 * finrank F (Submodule.span F {f : U | ∃ i j, i ≠ j ∧
+      f ∈ learned K ((R i).map (T.symm : (U × O) →ₗ[F] (U × O))) ∧
+      f ∈ learned K ((R j).map (T.symm : (U × O) →ₗ[F] (U × O)))}) ≤ finrank F U := by
+  have cross : ∀ i j, i ≠ j → ∀ x ∈ learned K ((R i).map (T.symm : (U × O) →ₗ[F] (U × O))),
+      ∀ y ∈ learned K ((R j).map (T.symm : (U × O) →ₗ[F] (U × O))), BU x y = 0 := by
+    intro i j ne
+    refine learned_cross BU BO K hK _ _ ?_
+    rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
+    have := keeps (T.symm a) (T.symm b)
+    simp only [T.apply_symm_apply] at this
+    simpa [← this] using sep i j ne a ha b hb
+  set S := {f : U | ∃ i j, i ≠ j ∧ f ∈ learned K ((R i).map (T.symm : (U × O) →ₗ[F] (U × O))) ∧
+      f ∈ learned K ((R j).map (T.symm : (U × O) →ₗ[F] (U × O)))}
+  have base : ∀ x ∈ S, ∀ y ∈ S, BU x y = 0 := by
+    rintro x ⟨i, i', ne, hi, hi'⟩ y ⟨j, _, _, hj, _⟩
+    by_cases h : i = j
+    · exact cross i' j (fun e => ne (h.trans e.symm)) x hi' y hj
+    · exact cross i j h x hi y hj
+  have le : Submodule.span F S ≤ BU.orthogonal (Submodule.span F S) := by
+    rw [Submodule.span_le]
+    intro x hx
+    rw [SetLike.mem_coe, LinearMap.BilinForm.mem_orthogonal_iff]
+    intro y hy
+    change BU y x = 0
+    induction hy using Submodule.span_induction with
+    | mem y hy => exact base y hy x hx
+    | zero => simp
+    | add a b _ _ ha hb => simp [ha, hb]
+    | smul c a _ ha => simp [ha]
+  have h1 := Submodule.finrank_mono le
+  have h2 := LinearMap.BilinForm.finrank_orthogonal nd (Submodule.span F S)
+  have h3 := Submodule.finrank_le (Submodule.span F S)
   omega
 
 section Wave
@@ -148,5 +190,6 @@ end InWorld
 #print axioms InWorld.no_decision
 #print axioms InWorld.control_known_helper
 #print axioms InWorld.facts_at_most_half
+#print axioms InWorld.facts_in_cells
 #print axioms InWorld.wave_keeps
 #print axioms InWorld.control_one_way

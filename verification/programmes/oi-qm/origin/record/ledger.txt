@@ -43,3 +43,8 @@
 17:02:30 CRIT 0.012 rc=0 -
 17:03:20 MAIN 1.642 rc=1 InWorld.lean
 17:03:58 MAIN 2.397 rc=0 InWorld.lean
+17:05:43 BUILD 0.052 rc=0 rec.py
+17:05:48 BUILD 2.809 rc=0 rec.py
+17:06:11 LEAN 0.015 rc=0 grid.py
+17:06:25 CRIT 0.017 rc=0 num.py
+17:07:18 MAIN 3.046 rc=0 InWorld.lean
