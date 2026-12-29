@@ -1,0 +1,396 @@
+
+/-! # The other side: every closed store with a known law falls
+KICK's world, unchanged (`real`, `tick`, `Move`, `Insiders`, `begin_`, `out`). The law of the store is ANY family of maps
+`mix t : K × R → K × R` (window digit, rest): it may depend on the time, be non-linear, and need not be one-to-one. -/
+
+/-! ## Counting (N9/MAIN/Need.lean, taken over) -/
+set_option linter.unusedSectionVars false
+namespace Need
+open Finset
+variable {S A : Type*} [Fintype S] [DecidableEq S] [Fintype A] [DecidableEq A] [Nonempty A]
+
+/-- starts that agree with `s` on everything seen before tick `t` -/
+def poss (w : ℕ → S → A) (t : ℕ) (s : S) : Finset S :=
+  univ.filter fun s' => ∀ u < t, w u s' = w u s
+
+/-- the most frequent next digit among the starts in `C` -/
+noncomputable def best (f : S → A) (C : Finset S) : A :=
+  (Finite.exists_max fun a => (C.filter fun s' => f s' = a).card).choose
+
+theorem best_spec (f : S → A) (C : Finset S) (a : A) :
+    (C.filter fun s' => f s' = a).card ≤ (C.filter fun s' => f s' = best f C).card :=
+  (Finite.exists_max fun a => (C.filter fun s' => f s' = a).card).choose_spec a
+
+noncomputable def forecast (w : ℕ → S → A) (t : ℕ) (s : S) : A := best (w t) (poss w t s)
+
+noncomputable def wrong (w : ℕ → S → A) (T : ℕ) (s : S) : ℕ :=
+  ((range T).filter fun t => forecast w t s ≠ w t s).card
+
+theorem forecast_uses_past (w : ℕ → S → A) (t : ℕ) (s s' : S) (h : ∀ u < t, w u s' = w u s) :
+    forecast w t s' = forecast w t s := by
+  have : poss w t s' = poss w t s := by
+    ext x; simp only [poss, mem_filter, mem_univ, true_and]
+    exact ⟨fun k u hu => (k u hu).trans (h u hu), fun k u hu => (k u hu).trans (h u hu).symm⟩
+  simp [forecast, this]
+
+theorem poss_succ (w : ℕ → S → A) (t : ℕ) (s : S) :
+    poss w (t+1) s = (poss w t s).filter fun s' => w t s' = w t s := by
+  ext x; simp only [poss, mem_filter, mem_univ, true_and]
+  constructor
+  · exact fun k => ⟨fun u hu => k u (by omega), k t (by omega)⟩
+  · rintro ⟨k, h⟩ u hu
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hu with h' | rfl
+    · exact k u h'
+    · exact h
+
+theorem halving (w : ℕ → S → A) (s : S) : ∀ T, 2 ^ wrong w T s * (poss w T s).card ≤ Fintype.card S
+  | 0 => by simpa [wrong] using card_le_univ (poss w 0 s)
+  | T+1 => by
+    have ih := halving w s T
+    rw [poss_succ]
+    set C := poss w T s with hC
+    by_cases h : forecast w T s = w T s
+    · have e : wrong w (T+1) s = wrong w T s := by
+        simp [wrong, range_add_one, filter_insert, h]
+      rw [e]
+      exact (Nat.mul_le_mul_left _ (card_filter_le _ _)).trans ih
+    · have e : wrong w (T+1) s = wrong w T s + 1 := by
+        simp [wrong, range_add_one, filter_insert, h]
+      have h1 := best_spec (w T) C (w T s)
+      have hd : Disjoint (C.filter fun s' => w T s' = w T s)
+          (C.filter fun s' => w T s' = best (w T) C) := by
+        rw [disjoint_filter]; intro x _ a b; exact h (b.symm.trans a)
+      have h2 : (C.filter fun s' => w T s' = w T s).card
+          + (C.filter fun s' => w T s' = best (w T) C).card ≤ C.card := by
+        rw [← card_union_of_disjoint hd]
+        exact card_le_card (union_subset (filter_subset _ _) (filter_subset _ _))
+      rw [e, pow_succ, mul_assoc]
+      exact (Nat.mul_le_mul_left _ (by omega)).trans ih
+
+/-- for every start and any length of time: `2 ^ wrong ≤` number of starts -/
+theorem few_wrong (w : ℕ → S → A) (T : ℕ) (s : S) : 2 ^ wrong w T s ≤ Fintype.card S := by
+  have h : 0 < (poss w T s).card := card_pos.mpr ⟨s, by simp [poss]⟩
+  exact (Nat.le_mul_of_pos_right _ h).trans (halving w s T)
+
+/-- **the best tick**: among `T` ticks there is one at which at most the share `log2 (card S) / T` of the starts is
+foretold wrongly -/
+theorem best_tick (w : ℕ → S → A) (T : ℕ) (hT : 0 < T) : ∃ i < T,
+    T * (univ.filter fun s => forecast w i s ≠ w i s).card ≤ Fintype.card S * Nat.log 2 (Fintype.card S) := by
+  have total : ∑ i ∈ range T, (univ.filter fun s => forecast w i s ≠ w i s).card
+      ≤ Fintype.card S * Nat.log 2 (Fintype.card S) := by
+    simp_rw [card_filter]
+    rw [sum_comm]
+    calc _ ≤ ∑ _s : S, Nat.log 2 (Fintype.card S) := by
+          refine sum_le_sum fun s _ => ?_
+          rw [← card_filter]
+          exact Nat.le_log_of_pow_le (by norm_num) (few_wrong w T s)
+      _ = _ := by simp
+  by_contra no
+  push Not at no
+  have h := sum_lt_sum_of_nonempty (s := range T) ⟨0, by simpa using hT⟩ (fun i hi => no i (by simpa using hi))
+  rw [sum_const, card_range, smul_eq_mul, ← mul_sum] at h
+  exact absurd (Nat.lt_of_mul_lt_mul_left h) (by omega)
+end Need
+
+namespace Falls
+open Finset Frame Ratio
+
+/-! ## 1. The plan, start by start -/
+section Attack
+variable {K J R F : Type*} [Field K] [DecidableEq J]
+
+/-- the store as long as 0 is fed at every tick -/
+def store (mix : ℕ → K × R → K × R) (s : K × R) : ℕ → K × R
+  | 0 => s
+  | t + 1 => (0, (mix t (store mix s t)).2)
+
+/-- the window digit that comes out at tick `t`, a function of the start alone -/
+def digit (mix : ℕ → K × R → K × R) (t : ℕ) (s : K × R) : K := (mix t (store mix s t)).1
+
+/-- a way to foretell: how the notes change with digit number `t`, and what they say about the next digit -/
+structure Teller (K F : Type*) where
+  note : ℕ → F → K → F
+  say : F → K
+
+/-- the notes after the digits number `0 … t-1` -/
+def notes (g : Teller K F) (f : F) (w : ℕ → K) : ℕ → F
+  | 0 => f
+  | t + 1 => g.note t (notes g f w t) (w t)
+
+/-- **The plan.** Record `r`, reader `c` whose `x0` is known. Memory: the notes and two digits.
+Ticks `0 … i`: turn the reader, shift its known half to 0, show it: this reads the last window digit and feeds 0.
+Tick `i+1`: do NOT read; clear the known half, gate reader and record, show the reader: the fact is the record's `x`.
+Tick `i+2`: turn the record and show it: the fact is the record's `p` minus the unread digit; add the forecast.
+Afterwards: rest. -/
+def plan (g : Teller K F) (r c : J) (h : c ≠ r) (x0 : K) (i : ℕ) : Insiders K J (F × K × K) where
+  act t m :=
+    if t ≤ i then ([.turn c, .shift c (0, if t = 0 then x0 else m.2.1)], c)
+    else if t = i + 1 then ([.shift c (-m.2.1, 0), .gate c r h 1 0], c)
+    else if t = i + 2 then ([.turn r], r)
+    else ([], c)
+  learn t m d :=
+    if t ≤ i then ((if t = 0 then m.1 else g.note (t - 1) m.1 d), d, m.2.2)
+    else if t = i + 1 then (m.1, d, m.2.2)
+    else if t = i + 2 then (m.1, m.2.1, d + g.say m.1)
+    else m
+
+/-- the unread half of the reader before tick `t` -/
+def unread (mix : ℕ → K × R → K × R) (s : K × R) (p : K) : ℕ → K
+  | 0 => p
+  | t + 1 => digit mix t s
+
+/-- the known half of the reader before tick `t` -/
+def known (mix : ℕ → K × R → K × R) (s : K × R) (x0 p : K) : ℕ → K
+  | 0 => x0
+  | t + 1 => unread mix s p t
+
+variable (mix : ℕ → K × R → K × R) (g : Teller K F) (r c : J) (h : c ≠ r) (x0 : K) (i : ℕ)
+
+/-- while waiting: store, cells and memory are what the plan says -/
+theorem waiting (z : J → K × K) (hz : (z c).1 = x0) (m0 : F × K × K) (s : K × R) : ∀ t ≤ i + 1,
+    real mix (tick (plan g r c h x0 i)) (z, m0) s t =
+      (store mix s t, (fun j => if j = c then (known mix s x0 (z c).2 t, unread mix s (z c).2 t) else z j,
+        (notes g m0.1 (fun u => digit mix u s) (t - 1), if t = 0 then m0.2.1 else known mix s x0 (z c).2 t, m0.2.2)))
+  | 0, _ => by
+    refine Prod.ext rfl (Prod.ext ?_ rfl)
+    funext j; by_cases e : j = c
+    · subst e; simp [← hz, real, known, unread]
+    · simp [e, real]
+  | t + 1, ht => by
+    have ht' : t ≤ i := by omega
+    rw [real]
+    simp only [waiting z hz m0 s t (by omega)]
+    rcases t with _ | t
+    · simp only [tick, plan, ht', if_true, acts, Move.act, Kick.turn, Kick.shift, store, known, unread, digit]
+      refine Prod.ext (Prod.ext ?_ rfl) (Prod.ext ?_ ?_)
+      · simp
+      · funext j; by_cases e : j = c <;> simp [e]
+      · simp
+    · simp only [tick, plan, ht', if_true, acts, Move.act, Kick.turn, Kick.shift, store, known, unread, digit]
+      refine Prod.ext (Prod.ext ?_ rfl) (Prod.ext ?_ ?_)
+      · simp
+      · funext j; by_cases e : j = c <;> simp [e]
+      · simp [notes]
+
+/-- **After tick `i+2`, for ever, the memory holds: the record's `x`; the record's `p` minus window digit `i` plus the
+forecast of it.** For every start of store, record, reader and memory. -/
+theorem holds (z : J → K × K) (hz : (z c).1 = x0) (m0 : F × K × K) (s : K × R) (T : ℕ) (hT : i + 3 ≤ T) :
+    (real mix (tick (plan g r c h x0 i)) (z, m0) s T).2.2.2 =
+      ((z r).1, (z r).2 - digit mix i s + g.say (notes g m0.1 (fun u => digit mix u s) i)) := by
+  induction T, hT using Nat.le_induction with
+  | base =>
+    have a1 : ¬ i + 1 ≤ i := by omega
+    have a2 : ¬ i + 2 ≤ i := by omega
+    rw [real, real]
+    simp only [waiting mix g r c h x0 i z hz m0 s (i + 1) le_rfl]
+    simp [tick, plan, acts, Move.act, Kick.turn, Kick.shift, Kick.gate, a1, a2, h.symm, unread]
+  | succ T hT ih =>
+    rw [real]
+    have a1 : ¬ T ≤ i := by omega
+    have a2 : ¬ T = i + 1 := by omega
+    have a3 : ¬ T = i + 2 := by omega
+    simp only [tick, plan, a1, a2, a3, if_false]
+    exact ih
+
+/-- **Both digits are named exactly when the unread window digit was foretold.** -/
+theorem named_iff (z : J → K × K) (hz : (z c).1 = x0) (m0 : F × K × K) (s : K × R) (T : ℕ) (hT : i + 3 ≤ T) :
+    (real mix (tick (plan g r c h x0 i)) (z, m0) s T).2.2.2 = z r ↔
+      g.say (notes g m0.1 (fun u => digit mix u s) i) = digit mix i s := by
+  rw [holds mix g r c h x0 i z hz m0 s T hT]
+  constructor
+  · intro e
+    have := congrArg Prod.snd e
+    simp only at this
+    linear_combination this
+  · intro e; rw [e]; ext <;> simp
+
+/-! ## 2. The memory -/
+
+/-- the same plan with another memory, if the old one fits in -/
+def moved {A B : Type*} (M : Insiders K J A) (put : A → B) (get : B → A) : Insiders K J B where
+  act t m := M.act t (get m)
+  learn t m d := put (M.learn t (get m) d)
+
+theorem moved_same {A B : Type*} (M : Insiders K J A) (put : A → B) (get : B → A) (fits : ∀ a, get (put a) = a)
+    (z : J → K × K) (m0 : B) (s : K × R) (t : ℕ) :
+    (real mix (tick M) (z, get m0) s t) = ((real mix (tick (moved M put get)) (z, m0) s t).1,
+      ((real mix (tick (moved M put get)) (z, m0) s t).2.1, get (real mix (tick (moved M put get)) (z, m0) s t).2.2)) := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [real, ih, real]; simp only [tick, moved, fits]; rfl
+
+/-- notes for any law: ONE start of the store that fits everything seen; so the notes have as many values as the store
+has states. New digit: go over to a start that fits this one too. -/
+noncomputable def anyLaw [Fintype K] [DecidableEq K] [Fintype R] [DecidableEq R] (i : ℕ) : Teller K (K × R) where
+  note t f d := by
+    classical
+    exact if e : ∃ s', (∀ u < t, digit mix u s' = digit mix u f) ∧ digit mix t s' = d then e.choose else f
+  say f := Need.forecast (digit mix) i f
+
+theorem anyLaw_fits [Fintype K] [DecidableEq K] [Fintype R] [DecidableEq R] (f s : K × R) (t : ℕ) :
+    ∀ u < t, digit mix u (notes (anyLaw mix i) f (fun u => digit mix u s) t) = digit mix u s := by
+  induction t with
+  | zero => intro u hu; omega
+  | succ t ih =>
+    intro u hu
+    have e : ∃ s', (∀ u < t, digit mix u s' = digit mix u (notes (anyLaw mix i) f (fun u => digit mix u s) t))
+        ∧ digit mix t s' = digit mix t s := ⟨s, fun u hu => (ih u hu).symm, rfl⟩
+    have e' : notes (anyLaw mix i) f (fun u => digit mix u s) (t + 1) = e.choose := by
+      rw [notes]; exact dif_pos e
+    rw [e']
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hu with a | rfl
+    · exact (e.choose_spec.1 u a).trans (ih u a)
+    · exact e.choose_spec.2
+
+end Attack
+
+/-! ## 3. The chance -/
+section Chance
+variable {K R N H Mem : Type*} [Field K] [Fintype K] [DecidableEq K] [Fintype R] [DecidableEq R] [Fintype N] [DecidableEq N]
+  [Fintype H] [DecidableEq H] [Fintype Mem] [DecidableEq Mem]
+
+/-- **Chance to name both digits of record `r` after `T` ticks**, guessing from the memory. Uniform and hidden: the start of
+the store, all records, the `p` of all other cells. Known: the memory's start `m0`, the `x` of all other cells. -/
+def chance (mix : ℕ → K × R → K × R) (M : Insiders K (N ⊕ H) Mem) (m0 : Mem) (x0 : H → K) (r : N) (guess : Mem → K × K)
+    (T : ℕ) : ℚ :=
+  (∑ u : (N → K × K) × (H → K),
+    ∑ a ∈ univ.filter fun a : ((N ⊕ H) → K × K) × Mem => guess a.2 = u.1 r, out mix (tick M) (begin_ m0 x0 u) T a)
+    / Fintype.card ((N → K × K) × (H → K))
+
+omit [DecidableEq R] in
+theorem out_sum (mix : ℕ → K × R → K × R) (P : ℕ → K × (((N ⊕ H) → K × K) × Mem) → K × (((N ⊕ H) → K × K) × Mem))
+    (a0 : ((N ⊕ H) → K × K) × Mem) (T : ℕ) (Q : ((N ⊕ H) → K × K) × Mem → Prop) [DecidablePred Q] :
+    ∑ a ∈ univ.filter Q, out mix P a0 T a
+      = (univ.filter fun s => Q (real mix P a0 s T).2).card / Fintype.card (K × R) := by
+  simp only [out]
+  rw [← sum_div, ← Nat.cast_sum]
+  congr 2
+  rw [card_eq_sum_card_fiberwise (f := fun s => (real mix P a0 s T).2) (t := univ.filter Q)
+    (fun s hs => by simpa using hs)]
+  refine sum_congr rfl fun a ha => congrArg card ?_
+  ext s
+  simp only [mem_filter, mem_univ, true_and] at ha ⊢
+  exact ⟨fun e => ⟨by rw [e]; exact ha, e⟩, fun e => e.2⟩
+
+/-- if for every start of the rest the record is named exactly for the store starts in `Q`, the chance is the share of `Q` -/
+theorem chance_eq [Nonempty R] (mix : ℕ → K × R → K × R) (M : Insiders K (N ⊕ H) Mem) (m0 : Mem) (x0 : H → K) (r : N)
+    (guess : Mem → K × K) (T : ℕ) (Q : K × R → Prop) [DecidablePred Q]
+    (all : ∀ u s, guess (real mix (tick M) (begin_ m0 x0 u) s T).2.2 = u.1 r ↔ Q s) :
+    chance mix M m0 x0 r guess T = (univ.filter Q).card / Fintype.card (K × R) := by
+  unfold chance
+  have h : ∀ u : (N → K × K) × (H → K), (∑ a ∈ univ.filter fun a : ((N ⊕ H) → K × K) × Mem => guess a.2 = u.1 r,
+      out mix (tick M) (begin_ m0 x0 u) T a) = (univ.filter Q).card / Fintype.card (K × R) := fun u => by
+    rw [out_sum]
+    simp only [all]
+  rw [sum_congr rfl fun u _ => h u, sum_const, card_univ, nsmul_eq_mul]
+  have : (Fintype.card ((N → K × K) × (H → K)) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
+  field_simp
+
+/-- **Every closed store with a known law falls.** Any maps `mix`. If the memory has room for one state of the store and two
+digits, then for every number `T` of waiting ticks there is a plan that from tick `T+2` on, for ever, names both digits of
+the chosen record with chance at least `1 - log2 (number of store states) / T`. -/
+theorem every_store_falls [Nonempty R] (room : Fintype.card (K × R) * Fintype.card K ^ 2 ≤ Fintype.card Mem)
+    (mix : ℕ → K × R → K × R) (r : N) (c : H) (x0 : H → K) (T : ℕ) (hT : 0 < T) :
+    ∃ (M : Insiders K (N ⊕ H) Mem) (guess : Mem → K × K), ∀ (m0 : Mem) (L : ℕ), T + 2 ≤ L →
+      1 - (Nat.log 2 (Fintype.card (K × R)) : ℚ) / T ≤ chance mix M m0 x0 r guess L := by
+  obtain ⟨i, hi, few⟩ := Need.best_tick (digit mix) T hT
+  obtain ⟨put⟩ : Nonempty ((K × R) × K × K ↪ Mem) := Function.Embedding.nonempty_of_card_le (by
+    rw [Fintype.card_prod (K × R), Fintype.card_prod K K, ← sq]; exact room)
+  have fits : ∀ a, Function.invFun put (put a) = a := Function.leftInverse_invFun put.injective
+  refine ⟨moved (plan (anyLaw mix i) (.inl r) (.inr c) (by simp) (x0 c) i) put (Function.invFun put),
+    fun m => (Function.invFun put m).2, fun m0 L hL => ?_⟩
+  rw [chance_eq _ _ _ _ _ _ _ (fun s => Need.forecast (digit mix) i s = digit mix i s) fun u s => ?_]
+  · have split := card_filter_add_card_filter_not (s := (univ : Finset (K × R)))
+      (fun s => Need.forecast (digit mix) i s = digit mix i s)
+    rw [card_univ] at split
+    have pos : (0 : ℚ) < Fintype.card (K × R) := Nat.cast_pos.2 Fintype.card_pos
+    have pT : (0 : ℚ) < T := Nat.cast_pos.2 hT
+    rw [le_div_iff₀ pos, sub_mul, one_mul, div_mul_eq_mul_div, sub_le_iff_le_add, ← sub_le_iff_le_add', le_div_iff₀ pT]
+    have few' : (T : ℚ) * (univ.filter fun s => ¬ Need.forecast (digit mix) i s = digit mix i s).card
+        ≤ Fintype.card (K × R) * Nat.log 2 (Fintype.card (K × R)) := by exact_mod_cast few
+    have split' : ((univ.filter fun s => Need.forecast (digit mix) i s = digit mix i s).card : ℚ)
+        + (univ.filter fun s => ¬ Need.forecast (digit mix) i s = digit mix i s).card = Fintype.card (K × R) := by
+      exact_mod_cast split
+    nlinarith
+  · have a := moved_same mix (plan (anyLaw mix i) (.inl r) (.inr c) (by simp) (x0 c) i) put (Function.invFun put) fits
+      (begin_ m0 x0 u).1 m0 s L
+    have b := named_iff mix (anyLaw mix i) (.inl r) (.inr c) (by simp) (x0 c) i (begin_ m0 x0 u).1 rfl
+      (Function.invFun put m0) s L (by omega)
+    rw [a] at b
+    refine b.trans ?_
+    have e : (anyLaw mix i).say (notes (anyLaw mix i) (Function.invFun put m0).1 (fun u => digit mix u s) i)
+        = Need.forecast (digit mix) i s :=
+      Need.forecast_uses_past _ _ _ _ (anyLaw_fits mix i _ s i)
+    rw [e]
+
+/-! ## 4. A linear law that stays the same: three digits of memory are enough, for any size of the store -/
+open Module in
+/-- **A linear closed store protects nothing.** The same linear map at every tick (one-to-one or not), store of `n` digits:
+the window digit number `n` is a fixed combination of the digits `0 … n-1` (Cayley-Hamilton), so ONE running digit foretells
+it. From tick `n+3` on, for ever, the chosen record is named with chance 1; the memory needs three digits. -/
+theorem linear_store_falls [AddCommGroup R] [Module K R] (mix : K × R →ₗ[K] K × R)
+    (room : Fintype.card K ^ 3 ≤ Fintype.card Mem) (r : N) (c : H) (x0 : H → K) :
+    ∃ (M : Insiders K (N ⊕ H) Mem) (guess : Mem → K × K), ∀ (m0 : Mem) (T : ℕ), finrank K (K × R) + 3 ≤ T →
+      chance (fun _ => mix) M m0 x0 r guess T = 1 := by
+  have : Module.Finite K R := inferInstance
+  set A : K × R →ₗ[K] K × R := LinearMap.inr K K R ∘ₗ LinearMap.snd K K R ∘ₗ mix with hA
+  have pos : 0 < finrank K (K × R) := finrank_pos
+  set n := finrank K (K × R) with hn
+  have st : ∀ (s : K × R) (t : ℕ), store (fun _ => mix) s t = (A ^ t) s := by
+    intro s t
+    induction t with
+    | zero => rfl
+    | succ t ih => rw [store, ih, pow_succ']; rfl
+  let a : ℕ → K := fun j => (Polynomial.X ^ n %ₘ A.charpoly).coeff j
+  have recur : ∀ s : K × R, digit (fun _ => mix) n s = ∑ j ∈ range n, a j * digit (fun _ => mix) j s := by
+    intro s
+    have deg : (Polynomial.X ^ n %ₘ A.charpoly).natDegree < n := by
+      rw [hn, ← A.charpoly_natDegree]
+      refine Polynomial.natDegree_modByMonic_lt _ A.charpoly_monic fun e => pos.ne' ?_
+      rw [hn, ← A.charpoly_natDegree, e, Polynomial.natDegree_one]
+    simp only [digit, st]
+    rw [LinearMap.pow_eq_aeval_mod_charpoly, Polynomial.aeval_eq_sum_range' deg, LinearMap.sum_apply, map_sum,
+      Prod.fst_sum]
+    refine sum_congr rfl fun j _ => ?_
+    simp [a]
+  let g : Teller K K := { note := fun t f d => (if t = 0 then 0 else f) + a t * d, say := fun f => f }
+  have run : ∀ (f : K) (w : ℕ → K) (t : ℕ), notes g f w (t + 1) = ∑ j ∈ range (t + 1), a j * w j := by
+    intro f w t
+    induction t with
+    | zero => simp [notes, g]
+    | succ t ih => rw [notes, ih, sum_range_succ _ (t + 1)]; simp [g]
+  obtain ⟨put⟩ : Nonempty (K × K × K ↪ Mem) := Function.Embedding.nonempty_of_card_le (by
+    rw [Fintype.card_prod K, Fintype.card_prod K K, ← sq, ← pow_succ']; exact room)
+  have fits : ∀ a, Function.invFun put (put a) = a := Function.leftInverse_invFun put.injective
+  refine ⟨moved (plan g (.inl r) (.inr c) (by simp) (x0 c) n) put (Function.invFun put),
+    fun m => (Function.invFun put m).2, fun m0 T hT => ?_⟩
+  rw [chance_eq _ _ _ _ _ _ _ (fun _ => True) fun u s => ?_]
+  · have : (Fintype.card (K × R) : ℚ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
+    simp
+  · have e := moved_same (fun _ => mix) (plan g (.inl r) (.inr c) (by simp) (x0 c) n) put (Function.invFun put) fits
+      (begin_ m0 x0 u).1 m0 s T
+    have b := named_iff (fun _ => mix) g (.inl r) (.inr c) (by simp) (x0 c) n (begin_ m0 x0 u).1 rfl
+      (Function.invFun put m0) s T hT
+    rw [e] at b
+    refine b.trans (iff_true_intro ?_)
+    obtain ⟨k, hk⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
+    show notes g _ _ n = _
+    rw [recur s, hk, run]
+
+end Chance
+
+/-! ## Controls (digits are bits; one record, one reader; the law changes window and rest: `(w, ρ) ↦ (ρ, w)`) -/
+/-- a teller that always says 0 -/
+def zero : Teller (ZMod 2) (Fin 1) := ⟨fun _ f _ => f, fun _ => 0⟩
+
+/-- **Control: not foretold, not opened.** Digit 0 of this law is a hidden fresh bit, so the same plan at `i = 0` has only
+chance 1/2: the premise "foretold" can't be dropped. -/
+theorem control_blind : chance (fun _ (x : ZMod 2 × ZMod 2) => (x.2, x.1))
+    (plan zero (.inl 0) (.inr 0) (by simp) 0 0 : Insiders (ZMod 2) (Fin 1 ⊕ Fin 1) _) (0, 0, 0) (fun _ => 0) 0
+    (fun m => m.2) 3 = 1 / 2 := by decide +kernel
+
+/-- the same law, teller and plan one digit further on (`i = 2`): the hidden bits are used up, digit 2 is 0, chance 1 -/
+theorem control_used_up : chance (fun _ (x : ZMod 2 × ZMod 2) => (x.2, x.1))
+    (plan zero (.inl 0) (.inr 0) (by simp) 0 2 : Insiders (ZMod 2) (Fin 1 ⊕ Fin 1) _) (0, 0, 0) (fun _ => 0) 0
+    (fun m => m.2) 5 = 1 := by decide +kernel
+end Falls

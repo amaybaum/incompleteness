@@ -1,0 +1,13 @@
+E1 mutual, all variants, ring 8: True
+E2 one contact every 1 ticks, N 12 largest parity bias: (1, 0, 0) 0.43 ; (1, 1, 0) 0.25 ; (0, 1, 0) 0.25 ; (1, 0, 1) 0.17 ; (1, 1, 1) 0.33
+E2 one contact every 1 ticks, N 14 largest parity bias: (1, 0, 0) 0.30 ; (1, 1, 0) 0.25 ; (0, 1, 0) 0.25 ; (1, 0, 1) 0.07 ; (1, 1, 1) 0.11
+E2 one contact every 1 ticks, N 16 largest parity bias: (1, 0, 0) 0.25 ; (1, 1, 0) 0.25 ; (0, 1, 0) 0.25 ; (1, 0, 1) 0.06 ; (1, 1, 1) 0.06
+E2 one contact every 1 ticks, N 18 largest parity bias: (1, 0, 0) 0.25 ; (1, 1, 0) 0.25 ; (0, 1, 0) 0.25 ; (1, 0, 1) 0.06 ; (1, 1, 1) 0.06
+E2 one contact every 5 ticks, N 12 largest parity bias: (1, 0, 0) 0.58 ; (1, 1, 0) 0.34 ; (0, 1, 0) 0.21 ; (1, 0, 1) 0.26 ; (1, 1, 1) 0.40
+E2 one contact every 5 ticks, N 14 largest parity bias: (1, 0, 0) 0.38 ; (1, 1, 0) 0.09 ; (0, 1, 0) 0.11 ; (1, 0, 1) 0.09 ; (1, 1, 1) 0.27
+E2 one contact every 5 ticks, N 16 largest parity bias: (1, 0, 0) 0.21 ; (1, 1, 0) 0.08 ; (0, 1, 0) 0.18 ; (1, 0, 1) 0.05 ; (1, 1, 1) 0.06
+E2 one contact every 5 ticks, N 18 largest parity bias: (1, 0, 0) 0.11 ; (1, 1, 0) 0.03 ; (0, 1, 0) 0.06 ; (1, 0, 1) 0.02 ; (1, 1, 1) 0.03
+E3 cubic plans T 7 helpers 2 1500 : max 0.500 above 1/2: 0
+E3 cubic plans T 6 helpers 3 1500 : max 0.750 above 1/2: 1
+E3 CONTROL three-cell gate without kick on the two readers: max 0.500 above 1/2: 0
+[cpu 3.323s rc=0; REUSE used 11.201 of 110]

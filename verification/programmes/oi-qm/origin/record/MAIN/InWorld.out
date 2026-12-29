@@ -1,0 +1,14 @@
+MAIN/InWorld.lean:58:101: warning: Variable name `sy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'InWorld.at_most_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InWorld.pull_back' depends on axioms: [propext, Quot.sound]
+'InWorld.no_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InWorld.control_known_helper' depends on axioms: [propext, Quot.sound]
+'InWorld.facts_at_most_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InWorld.wave_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InWorld.control_one_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.397s rc=0; MAIN used 32.899 of 140]

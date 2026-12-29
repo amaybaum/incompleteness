@@ -1,0 +1,15 @@
+D1 q 2 rules 16 mutual 4 of them not linear (affine) 0
+D1 q 3 rules 19683 mutual 9 of them not linear (affine) 0
+D2 mutual on ring 8: wave True ; three-cell law True ; CONTROL OI example False
+D2 store N 8 parity bias / first tick waiting gives 1/4: wave 1.00/4 ; OI 0.28/6 ; tri 0.56/6 ; tri0 1.00/6 ; random 0.19/195
+D2 store N 10 parity bias / first tick waiting gives 1/4: wave 1.00/10 ; OI 0.17/30 ; tri 0.25/2 ; tri0 0.58/2 ; random 0.10/448
+D2 store N 12 parity bias / first tick waiting gives 1/4: wave 1.00/6 ; OI 0.08/624 ; tri 0.43/2 ; tri0 0.53/2 ; random 0.06/None
+D2 store N 14 parity bias / first tick waiting gives 1/4: wave 1.00/14 ; OI 0.04/None ; tri 0.30/2 ; tri0 0.31/2 ; random 0.03/None
+D2 store N 16 parity bias / first tick waiting gives 1/4: wave 1.00/8 ; OI 0.02/None ; tri 0.25/2 ; tri0 0.35/2 ; random 0.02/None
+D3 lin plans 6000: best chance to name both digits: max 0.500 ; plans above 1/2: 0
+D3 cubic plans 6000: best chance to name both digits: max 0.500 ; plans above 1/2: 0
+D4 unknown digits fed per tick 0.00: next digit right 1.000 (readings used 18, chance .333)
+D4 unknown digits fed per tick 0.02: next digit right 0.988 (readings used 18, chance .333)
+D4 unknown digits fed per tick 0.10: next digit right 0.933 (readings used 18, chance .333)
+D4 unknown digits fed per tick 1.00: next digit right 0.340 (readings used 18, chance .333)
+[cpu 1.396s rc=0; REUSE used 7.878 of 110]

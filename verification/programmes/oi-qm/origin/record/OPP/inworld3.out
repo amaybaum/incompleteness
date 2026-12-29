@@ -1,0 +1,4 @@
+ring 6 T=2L: site digits known (of 12 ), known forms pair to zero?, law+gates keep pairing: external (8,) | in-world (1, '-', np.True_) | CONTROL clean diary (8, '-') | in-world, 3 sites seen (3, '-')
+ring 8 T=2L: site digits known (of 16 ), known forms pair to zero?, law+gates keep pairing: external (10,) | in-world (1, '-', np.True_) | CONTROL clean diary (10, '-') | in-world, 3 sites seen (3, '-')
+ring 12 T=2L: site digits known (of 24 ), known forms pair to zero?, law+gates keep pairing: external (14,) | in-world (1, '-', np.True_) | CONTROL clean diary (14, '-') | in-world, 3 sites seen (3, '-')
+[cpu 0.25s rc=0; OPP used 5.297 of 130]
