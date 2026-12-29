@@ -1,0 +1,6 @@
+# Card BUILD 2 (until 15:27 UTC; 150 of your seconds left)
+The first reports are open now: read ../OPP/REPORT.md and ../MAIN/NOTE.md. Both of you found the same law from two sides (your KICK, its RC+).
+**Wanted: ONE autonomous law, run as motion.** So far the programs choose who meets whom. Give a one-to-one step map on a lattice (one or two dimensions, neighbours only, at most two particles per contact in each sub-step; several sub-steps per tick allowed) in which places and speeds alone decide the meetings: a block (or its cells) stands or moves, streams of probes, tokens and fact carriers pass by, single shifts arrive at random times and places, and repair runs by itself over many cycles. Then a late question by a token stream whose direction is itself a digit fact (made earlier by the same law, if you can). Prefer KICK. If it doesn't fit, do RAIL and say so.
+Say how many rules, which are uniform, what is prepared at the start, and what order in the streams is needed. If a clock is hidden in the geometry, say so.
+Tests: one-to-one (run back exactly); every single shift, all contents or as many as time allows; 50+ cycles; late question exact; control: stop the supply; control: a returned token stream (closed ring): when does it fail, function first or protection first?
+Write REPORT-2.md, at most 60 lines, results first.

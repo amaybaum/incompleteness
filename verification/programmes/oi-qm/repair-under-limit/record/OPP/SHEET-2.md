@@ -1,0 +1,3 @@
+# OPP sheet 2 (before the programs)
+D1. Known supplies, no labels, any unread particle may be asked one digit: a contact that leaves a trace of an unknown pair in BOTH particles beats the limit (names both digits with chance > 1/q). q=2: all 43680 one-to-one ways 4 contents -> 16 states; expect: harmless exactly those with one output constant (2*4*24 = 192). q=3: samples, also with x,p as only questions (may fail there).
+D2. RAIL-S: RAIL, but the late question is asked by a rider of the whole block, once. Expect: repair right for all contents and shifts; all contents except U known, still at most 3 of 9 values separated for every order of riders. Control: cells don't count visits -> all 9.

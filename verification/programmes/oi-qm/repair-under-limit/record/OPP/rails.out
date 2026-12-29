@@ -1,0 +1,5 @@
+RAIL-S repair + late question: cases 65610 wrong 0
+different U 9
+everything known except U, all 625 boarding plans of 4 steps: U separated into at most 3 classes (limit 3)
+CONTROL cells don't count visits: U separated into at most 9 classes (limit 3)
+[cpu 0.573s rc=0; OPP used 101.094 of 200]

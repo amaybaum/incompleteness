@@ -1,0 +1,6 @@
+# Card LEAN 2 (until 15:27 UTC; about 160 of your seconds left)
+Read ../BUILD/REPORT.md (law KICK) and ../OPP/REPORT.md (Theorems 1-3). Your warning about the bare contact was right and matters.
+1. **KICK keeps the limit (the gap you named).** Model: unread pairs over a finite field; steps chosen by what was shown before: pairing-keeping gate on two pairs, turn, shift by facts, and "show": the digit x of a pair becomes a fact, its partner changes places with the digit of a fresh token, tokens are used once. Prove: for every plan (decision tree) the digits shown along a branch, pulled back to the start, are compatible with each other and with what is known at the start (x of helpers); hence your `after_history` applies: a guess of the message is right in at most a fraction q^-n. Smallest honest version first (e.g. tokens as extra pairs whose x is 0 / irrelevant and whose p is unknown).
+2. **The swap (OPP Theorem 1), any types:** if repair by facts fixes the difference between the cell put in and the known cell, the content is a fact. Short.
+3. **If time: the bound with known digits.** Known supply digits X not compatible: dim K_M <= n + (dim X - largest compatible part), or the sharpest version you can prove; and an example with n+1.
+Files Kick.lean, Swap.lean. REPORT-2.md, at most 30 lines in words: what the kernel checked, what is only modelled.
