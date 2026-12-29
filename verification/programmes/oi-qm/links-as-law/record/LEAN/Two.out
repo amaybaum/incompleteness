@@ -1,50 +1,8 @@
-Two.lean:84:101: error: failed to synthesize
-  Decidable (∀ (u v : Q2), om u v = 0 → u = 0 ∨ v = 0 ∨ u = v ∨ ∃ l, (u, v) ∈ ords l)
-
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
-Two.lean:133:58: error: Expected type must not contain free variables
-  ∀ (u : Q2), om u u = 0 → b u u = b u 0 → om u 0 = 0
-
-Hint: Use the `+revert` option to automatically clean up and revert free variables
-Two.lean:202:27: warning: This simp argument is unused:
-  e8
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [e9, e1, e4, e5, e7, e3, e2] at r
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Two.lean:202:31: warning: This simp argument is unused:
-  e5
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [e9, e1, e4, e8, e7, e3, e2] at r
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Two.lean:202:35: warning: This simp argument is unused:
-  e7
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [e9, e1, e4, e8, e5, e3, e2] at r
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Two.lean:202:39: warning: This simp argument is unused:
-  e3
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [e9, e1, e4, e8, e5, e7, e2] at r
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Two.lean:202:43: warning: This simp argument is unused:
-  e2
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [e9, e1, e4, e8, e5, e7, e3] at r
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-'Two.table_complete' depends on axioms: [propext, sorryAx, Quot.sound]
+'Two.table_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Two.one_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Two.two_classes' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-'Two.both_occur' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-'Two.definite_iff_no_reversal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Two.two_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.both_occur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.definite_iff_no_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Two.control_third' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 9.322s rc=1; LEAN used 64.654 of 270]
+'Two.all_pairs_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 10.716s rc=0; LEAN used 86.67 of 270]

@@ -1,0 +1,6 @@
+'Three.formula01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.three_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.ordinary_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.control_one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.control_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.785s rc=0; LEAN used 114.076 of 270]

@@ -81,7 +81,18 @@ def ords (l : Fin 15) : List (Q2 × Q2) :=
   [(la l, lb l), (lb l, la l), (la l, la l + lb l), (lb l, lb l + la l), (la l + lb l, la l), (lb l + la l, lb l)]
 
 theorem ask_line : ∀ l, om (la l) (lb l) = 0 := by decide +kernel
-theorem table_complete : ∀ u v : Q2, om u v = 0 → u = 0 ∨ v = 0 ∨ u = v ∨ ∃ l, (u, v) ∈ ords l := by decide +kernel
+def chk (u v : Q2) : Bool :=
+  !decide (om u v = 0) || (decide (u = 0) || (decide (v = 0) || (decide (u = v) || (List.finRange 15).any fun l => decide ((u, v) ∈ ords l))))
+theorem table_check : ∀ u v : Q2, chk u v = true := by decide +kernel
+theorem table_complete (u v : Q2) (h : om u v = 0) : u = 0 ∨ v = 0 ∨ u = v ∨ ∃ l, (u, v) ∈ ords l := by
+  have c := table_check u v
+  simp only [chk, h, decide_true, Bool.not_true, Bool.false_or, Bool.or_eq_true, decide_eq_true_eq, List.any_eq_true] at c
+  rcases c with c | c | c | ⟨l, _, c⟩
+  · exact Or.inl c
+  · exact Or.inr (Or.inl c)
+  · exact Or.inr (Or.inr (Or.inl c))
+  · exact Or.inr (Or.inr (Or.inr ⟨l, c⟩))
+theorem ask_zero : ∀ u : Q2, om u 0 = 0 := by decide +kernel
 theorem square_points : ∀ g q, ∑ l, sq g l * inc l q = 0 := by decide +kernel
 theorem solve_table : ∀ i j : Fin 15, (if i = j then 1 else 0) + ∑ q, inc i q * NN q j = ∑ g, CC i g * sq g j := by decide +kernel
 theorem ask_sum : ∀ u v : Q2, om u v = 0 → om v u = 0 ∧ om u (u + v) = 0 := by decide +kernel
@@ -129,8 +140,8 @@ theorem solve {b : Q2 → Q2 → K} (L : Law om b) (h : ∀ g, rev b g = 0) : Sa
   · rw [L.zero, f0, zero_add, zero_add, self]
   · rw [L.comm _ _ a, L.zero, f0, add_zero, add_zero, self]
   · have : b u u = 0 := by
-      have k := L.again u 0 (by revert u; decide +kernel)
-      rw [add_zero] at k; rw [k, L.comm u 0 (by revert u; decide +kernel), L.zero]
+      have k := L.again u 0 (ask_zero u)
+      rw [add_zero] at k; rw [k, L.comm u 0 (ask_zero u), L.zero]
     rw [this, cc, f0, self, add_zero]
   · rw [on_line L l u v hl, line, inc_sum]
     have key : f u + f v + f (u + v) = f (la l) + f (lb l) + f (la l + lb l) := by
@@ -199,7 +210,7 @@ theorem one_sign {b : Q2 → Q2 → K} (L : Law om b) (h1 : Sym om b turn1) (h2 
   have e9 : rev b 9 = rev b 2 := (a3 5).trans e5
   have r := relation b
   have e0 : rev b 0 = rev b 2 := by
-    simp only [e9, e1, e4, e8, e5, e7, e3, e2] at r
+    simp only [e9, e1, e4] at r
     linear_combination r - 2 * rev b 2 * two
   intro g; rw [e0]; fin_cases g
   exacts [e0, e1, rfl, e3, e4, e5, e2, e7, e8, e9]
@@ -239,7 +250,125 @@ theorem control_third : Law om third ∧ ¬ Same om third (fun _ _ => 0) ∧ ¬ 
   refine ⟨⟨by decide +kernel, by decide +kernel, by decide +kernel⟩, fun h => ?_, fun h => ?_⟩
   · have := rev_same h 0; revert this; decide +kernel
   · have := rev_same h 9; revert this; decide +kernel
---NCELLS
+
+/-! ## Any number of cells -/
+section
+variable {n : ℕ}
+abbrev Qn (n : ℕ) := Fin n → C1
+def omn (u v : Qn n) : K := ∑ i, ((u i).1 * (v i).2 + (u i).2 * (v i).1)
+def turnN (i : Fin n) (u : Qn n) : Qn n := fun k => if k = i then ((u k).2, (u k).1) else u k
+def contactN (i j : Fin n) (u : Qn n) : Qn n :=
+  fun k => if k = i then ((u i).1, (u i).2 + (u j).2) else if k = j then ((u j).1 + (u i).1, (u j).2) else u k
+/-- questions of cells `i`, `j` alone -/
+def emb (i j : Fin n) (u : Q2) : Qn n := fun k => if k = i then u.1 else if k = j then u.2 else 0
+
+theorem emb_add (i j : Fin n) (u v : Q2) : emb i j (u + v) = emb i j u + emb i j v := by
+  funext k; simp only [emb, Pi.add_apply]; split_ifs <;> simp
+theorem emb_zero (i j : Fin n) : emb i j 0 = 0 := by funext k; simp only [emb]; split_ifs <;> rfl
+theorem emb_ask {i j : Fin n} (h : i ≠ j) (u v : Q2) : omn (emb i j u) (emb i j v) = om u v := by
+  have e : ∀ k, ((emb i j u k).1 * (emb i j v k).2 + (emb i j u k).2 * (emb i j v k).1) =
+      (if k = i then u.1.1 * v.1.2 + u.1.2 * v.1.1 else 0) + if k = j then u.2.1 * v.2.2 + u.2.2 * v.2.1 else 0 := by
+    intro k; simp only [emb]
+    by_cases a : k = i
+    · subst a; simp [h]
+    · by_cases c : k = j
+      · subst c; simp [h.symm]
+      · simp [a, c]
+  simp only [omn, e, sum_add_distrib, sum_ite_eq', mem_univ, if_true, om]
+theorem contactN_add (i j : Fin n) (u v : Qn n) : contactN i j (u + v) = contactN i j u + contactN i j v := by
+  funext k; simp only [contactN, Pi.add_apply]; split_ifs <;> ext <;> simp <;> ring
+theorem contactN_ask {i j : Fin n} (h : i ≠ j) (u v : Qn n) : omn (contactN i j u) (contactN i j v) = omn u v := by
+  have e : ∀ k, ((contactN i j u k).1 * (contactN i j v k).2 + (contactN i j u k).2 * (contactN i j v k).1) =
+      ((u k).1 * (v k).2 + (u k).2 * (v k).1) + ((if k = i then (u i).1 * (v j).2 + (u j).2 * (v i).1 else 0) +
+        if k = j then (u i).1 * (v j).2 + (u j).2 * (v i).1 else 0) := by
+    intro k; simp only [contactN]
+    by_cases a : k = i
+    · subst a; simp [h]; ring
+    · by_cases c : k = j
+      · subst c; simp [a]; ring
+      · simp [a, c]
+  simp only [omn, e, sum_add_distrib, sum_ite_eq', mem_univ, if_true, self, add_zero]
+/-- three contacts exchange two cells -/
+theorem three_contacts {i j : Fin n} (h : i ≠ j) (u : Qn n) :
+    contactN i j (contactN j i (contactN i j u)) = fun k => u (Equiv.swap i j k) := by
+  have r : ∀ a b : K, a + (b + a) = b ∧ a + b + a = b ∧ b + (b + a) = a ∧ b + a + a = b ∧ a + (a + b) = b := by decide
+  funext k
+  by_cases a : k = i
+  · subst a; simp [contactN, h, h.symm, Equiv.swap_apply_left, r]
+  · by_cases c : k = j
+    · subst c; simp [contactN, h, h.symm, Equiv.swap_apply_right, r]
+    · simp [contactN, a, c, Equiv.swap_apply_of_ne_of_ne a c]
+
+variable {b : Qn n → Qn n → K}
+/-- the law seen by the cells `i`, `j` alone -/
+def pair (b : Qn n → Qn n → K) (i j : Fin n) (u v : Q2) : K := b (emb i j u) (emb i j v)
+theorem pair_law (L : Law omn b) {i j : Fin n} (h : i ≠ j) : Law om (pair b i j) :=
+  L.pull (emb i j) (emb_add i j) (fun u v a => (emb_ask h u v).trans a) (emb_zero i j)
+theorem pair_sym {T : Qn n → Qn n} {S : Q2 → Q2} (s : Sym omn b T) {i j : Fin n} (h : i ≠ j) (e : ∀ u, T (emb i j u) = emb i j (S u)) :
+    Sym om (pair b i j) S := by
+  have := Same.pull s (emb i j) (emb_add i j) fun u v a => (emb_ask h u v).trans a
+  simp only [e] at this; exact this
+theorem swap_sym (hc : ∀ i j, i ≠ j → Sym omn b (contactN i j)) {i j : Fin n} (h : i ≠ j) :
+    Sym omn b fun u k => u (Equiv.swap i j k) := by
+  have s1 := hc i j h
+  have s2 := Same.pull (hc j i h.symm) (contactN i j) (contactN_add i j) fun u v a => (contactN_ask h u v).trans a
+  have s3 := Same.pull (hc i j h) (fun u => contactN j i (contactN i j u)) (fun u v => by simp only [contactN_add])
+    fun u v a => ((contactN_ask h.symm _ _).trans (contactN_ask h u v)).trans a
+  have := (s3.trans s2).trans s1
+  simp only [three_contacts h] at this; exact this
+theorem rev_swap (hc : ∀ i j, i ≠ j → Sym omn b (contactN i j)) (a c : Fin n) {i j : Fin n} (h : i ≠ j) :
+    rev (pair b (Equiv.swap a c i) (Equiv.swap a c j)) 0 = rev (pair b i j) 0 := by
+  by_cases ac : a = c
+  · subst ac; simp
+  have := Same.pull (swap_sym hc ac) (emb i j) (emb_add i j) fun u v x => (emb_ask h u v).trans x
+  have e : ∀ u, (fun k => emb i j u (Equiv.swap a c k)) = emb (Equiv.swap a c i) (Equiv.swap a c j) u := by
+    intro u; funext k; simp only [emb]
+    have q : ∀ i, (Equiv.swap a c k = i) = (k = Equiv.swap a c i) := fun i => by
+      rw [Equiv.swap_apply_eq_iff]
+    simp only [q]
+  simp only [e] at this
+  exact rev_same this 0
+
+/-- **Any number of cells.** If all turns and all pairing contacts obey the contact rule, then either every pair of cells is
+ordinary or every pair is quantum. No mixture. -/
+theorem all_pairs_alike (L : Law omn b) (ht : ∀ i, Sym omn b (turnN i)) (hc : ∀ i j, i ≠ j → Sym omn b (contactN i j)) :
+    (∀ i j, i ≠ j → Same om (pair b i j) fun _ _ => 0) ∨ (∀ i j, i ≠ j → Same om (pair b i j) quantum) := by
+  have cl : ∀ i j, i ≠ j → _ := fun i j h => two_classes (pair_law L h)
+    (pair_sym (ht i) h fun u => by
+      funext k; by_cases a : k = i <;> simp [turnN, emb, turn1, a])
+    (pair_sym (ht j) h fun u => by
+      funext k; by_cases a : k = i
+      · subst a; simp [turnN, emb, turn2, h]
+      · by_cases c : k = j
+        · subst c; simp [turnN, emb, turn2, h.symm]
+        · simp [turnN, emb, a, c])
+    (pair_sym (hc i j h) h fun u => by
+      funext k; by_cases a : k = i
+      · subst a; simp [contactN, emb, contact, h.symm]
+      · by_cases c : k = j
+        · subst c; simp [contactN, emb, contact, a]
+        · simp [contactN, emb, a, c])
+  have const : ∀ i j k l : Fin n, i ≠ j → k ≠ l → rev (pair b k l) 0 = rev (pair b i j) 0 := by
+    intro i j k l h g
+    have s1 := rev_swap hc i k h
+    rw [Equiv.swap_apply_left] at s1
+    have ne : k ≠ Equiv.swap i k j := by
+      intro e; have := congrArg (Equiv.swap i k) e; simp at this; exact h this
+    have s2 := rev_swap hc (Equiv.swap i k j) l ne
+    rw [Equiv.swap_apply_left, Equiv.swap_apply_of_ne_of_ne ne g] at s2
+    exact s2.trans s1
+  by_cases q : ∃ i j, i ≠ j ∧ rev (pair b i j) 0 = 1
+  · obtain ⟨i, j, h, e⟩ := q
+    refine Or.inr fun k l g => ?_
+    rcases cl k l g with x | x
+    · rw [const i j k l h g, e] at x; exact absurd x.1 (by decide)
+    · exact x.2
+  · refine Or.inl fun k l g => ?_
+    rcases cl k l g with x | x
+    · exact x.2
+    · exact absurd ⟨k, l, g, x.1⟩ q
+end
+
 end Two
 #print axioms Two.table_complete
 #print axioms Two.one_sign
@@ -247,3 +376,4 @@ end Two
 #print axioms Two.both_occur
 #print axioms Two.definite_iff_no_reversal
 #print axioms Two.control_third
+#print axioms Two.all_pairs_alike
