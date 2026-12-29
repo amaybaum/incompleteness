@@ -339,6 +339,11 @@ import OIBridge.CellsLinksModel
 import OIBridge.CellsCounting
 import OIBridge.CellsWords
 import OIBridge.CellsTwo
+import OIBridge.BasicRuleFronts
+import OIBridge.LocalIndependence
+import OIBridge.EnergyCore
+import OIBridge.EnergyLattice
+import OIBridge.LocalEnergy
 
 namespace OIBridge
 

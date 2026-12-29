@@ -2001,7 +2001,13 @@ coefficient, the Lorentz-invariance argument and Theorem 6's mode count
 --- rest on an operator whose relation to \(\varphi\) is assumed rather
 than derived, and the \(q\)-independence of the dispersion relation
 (§2.7) applies to the observer-level operator rather than to a
-substratum coefficient. The normalized operator and H-weight (§3.1) are
+substratum coefficient. For the selected rule on \(\mathbb Z^d\),
+\(d\ge2\), with independent uniform initial values, the contents of two
+finite regions are independent as soon as twice their time difference
+exceeds the sum of their widths (§4.1.2, \emph{Theorem (independence of
+two regions at two moments)}), so correlations between fixed finite
+regions at two moments carry no long-time propagation from which that
+map could be read. The normalized operator and H-weight (§3.1) are
 alternative observer-level assumptions: on the infinite lattice the
 update of Theorem 1 does not reproduce the frequencies of a free
 finite-range weight (§3.1, Proposition).
@@ -2504,6 +2510,90 @@ laws and the rounded rule are not covered, and the representation
 theorem of {[}Main §3.4{]} applies to these processes as to every finite
 law.
 
+\textbf{Theorem (independence of two regions at two moments).} \emph{Let
+\(d\ge2\) and \(q\ge2\), let the selected rule, \(\alpha=1\), act on
+\(\mathbb Z^d\), and let the values of both initial slices at all sites
+be independent and uniform. Let \(B\) and \(B'\) be finite sets of
+sites, of any shape and at any distance. Suppose that along two axes any
+two sites of \(B\) differ by at most \(W-1\) and any two sites of \(B'\)
+by at most \(W'-1\). If \(2T>W+W'\), the pair of slices on \(B\) at one
+time and the pair of slices on \(B'\) after \(T\) further updates are
+independent. For cubes of half-widths \(R\) and \(S\) with arbitrary
+centres this holds for every \(T\ge R+S+2\); for concentric cubes it
+fails at \(T=R+S+1\).}
+
+\emph{Proof.} The joint content is a homomorphic image of finitely many
+independent uniform values, and each of the two contents alone is
+uniform. If they are not independent, some nontrivial character of the
+joint content is \(1\) on every run. By conservation of
+\(\langle v_t,x_{t+1}\rangle-\langle v_{t+1},x_t\rangle\) it gives a
+nonzero solution \(v\) of \(v_{t+1}=Av_t-v_{t-1}\) whose pair
+\(P_t=(v_{t-1},v_t)\) is supported in \(B\) at \(t=0\) and in \(B'\) at
+\(t=T\). For \(f=\pm x_i\), with \(i\) one of the two axes, let
+\(M_f(t)\) be the maximum of \(f\) on the support of \(P_t\). A site one
+step beyond the front along \(f\) has exactly one neighbour on the
+front, with coefficient \(1\). So if the newer slice attains \(M_f(t)\),
+then \(M_f\) grows by one at every later step; otherwise it grows by one
+at every step into the past. If both fronts \(\pm x_i\) grow into the
+past at \(t\ge0\), then \(2t\le W-1\); if both grow into the future at
+\(t\le T\), then \(2(T-t)\le W'-1\). As \(2T>W+W'\), there is a middle
+time at which exactly one front of each axis grows into the future. Call
+these directions \(f\) and \(g\). Let \(a\ge0\) be the first time at
+which \(f\) and \(g\) both grow into the future and \(b\le T\) the last
+time at which \(-f\) and \(-g\) both grow into the past, so \(a\le b\).
+One step changes \(f+g\) by at most \(1\). Since \(f\) grows into the
+future from \(a\) to \(b\), the newer slice \(v_b\) has a point with
+\(f=M_f(a)+b-a\), and there \(g\le M_g(a)\). Since \(-g\) grows into the
+past at \(b\), the slice \(v_b\) lies strictly behind that front, so
+\(-g\le M_{-g}(b)-1\) at the same point. Hence \(M_g(a)+M_{-g}(b)\ge1\),
+and likewise for \(f\). In the step in which a front changes from
+growing into the past to growing into the future, its maximum does not
+rise, and it falls by at most \(1\). By the choice of \(a\), the largest
+and the smallest coordinate of \(P_0\) along one of the axes thus differ
+by at least \(a+b\), so \(a+b\le W-1\). By the choice of \(b\), those of
+\(P_T\) along one of the axes differ by at least \(2T-a-b-1\), so
+\(2T-a-b\le W'\). The sum contradicts \(2T>W+W'\). For the last
+statement, the solution with \(v_0=0\), \(v_1=\delta_0\) is supported in
+the cube of half-width \(|t|-1\) for \(t\ne0\), so its pairs at \(t=-R\)
+and \(t=S+1\) lie in the two cubes. \(\square\)
+
+If \(g\) and \(g'\) are functions of the two contents with mean zero,
+their correlation at time difference \(T\) is therefore exactly zero for
+every displacement of the regions, and at every wave number. For the
+current values alone, on \(\mathbb Z^d\), independence holds for every
+\(T\ge1\), all finite regions and every \(d\ge1\). Take in Lemma 1c the
+law of independent uniform values on \(\mathbb Z^d\), which the rule
+leaves invariant, and the current values on a finite region as the
+visible variable. Then \(P_\mu U^TP_\mu=0\) on functions of mean zero
+for every \(T\ge1\), so \(P_\mu(\lambda-U)^{-1}P_\mu=\lambda^{-1}P_\mu\)
+there for \(|\lambda|>1\), and no wave operator appears. On a finite
+torus this fails at large \(T\), since the rule has finite order: for
+\(q=2\), \(L=4\), \(d=2\) one has \(x_{t+4}=x_t\). (kernel:
+\texttt{fronts} in \texttt{OIBridge/BasicRuleFronts.lean};
+\texttt{independence}, \texttt{cubes\_independent},
+\texttt{independence\_any\_start}, \texttt{mean\_of\_product} and
+\texttt{present\_values\_independent} in
+\texttt{OIBridge/LocalIndependence.lean}; the failure at \(T=R+S+1\)
+rests on the proof above, with an exact check of small cases in the
+research record
+\texttt{verification/programmes/gravity/local-obstructions/}.)
+
+\emph{Scope.} The theorem concerns two moments and one initial law. For
+one region at both moments, \(B=B'\) a box, independence is already
+given by the preceding theorem (for \(T\ge\ell+1\) in its Lean form);
+the case of different regions gives the correlations as a function of
+displacement. The state at one time still determines the state at every
+other time. Quantities at three moments need not be independent: for a
+prime \(p\mid q\) the relation
+\(x_{t+p}+x_{t-p}\equiv\sum_jx_t(\cdot\pm p\hat e_j)\pmod p\) holds at
+every site. For \(d=1\) the statement fails, since
+\(y_t(n)=x_t(n)-x_{t-1}(n-1)\) satisfies \(y_{t+1}(n)=y_t(n+1)\), so a
+region and its displaced copy stay dependent for every \(T\). Regions
+with \(W+W'\ge2T\), structured, correlated or small-amplitude initial
+laws, complete records of a region with interventions, and the rounded
+rule of §4.2 are not covered. The route from the selected rule to
+Theorem 1 needs one of these alternatives or further input.
+
 \hypertarget{the-readiness-budget-for-finite-bijections}{%
 \paragraph{4.1.3 The readiness budget for finite
 bijections}\label{the-readiness-budget-for-finite-bijections}}
@@ -2633,13 +2723,17 @@ whole shell, not for the existence of that invariant ensemble. The exact
 linear rule over \(\mathbb Z/q\mathbb Z\) conserves \(E\) below only
 modulo \(q\); its large modular-energy shells split into many cycles.
 The rounded rule has no nonconstant polynomial invariant of degree at
-most two in the computed instances. Neither fact supplies the required
-real positive-definite conserved energy. For the real lift of the linear
-rule, \(E\) is positive definite for \(|\alpha|<1/d\), positive
-semidefinite at \(\alpha=1/d\), with constant and, for even \(L\),
-staggered null modes, and indefinite at \(\alpha=1\) for \(d\ge2\). The
-null directions at the normalized branch and the indefinite directions
-have noncompact shells unless additional constraints are imposed.
+most two in the computed instances, and for \(d\ge2\) and \(q\ge5\) on
+\(\mathbb Z^d\) and on tori large compared with their range, no
+nonconstant conserved sum of finite-range real densities (\emph{Theorem
+(no local energy with real values)} below). Neither fact supplies the
+required real positive-definite conserved energy. For the real lift of
+the linear rule, \(E\) is positive definite for \(|\alpha|<1/d\),
+positive semidefinite at \(\alpha=1/d\), with constant and, for even
+\(L\), staggered null modes, and indefinite at \(\alpha=1\) for
+\(d\ge2\). The null directions at the normalized branch and the
+indefinite directions have noncompact shells unless additional
+constraints are imposed.
 
 The real linear comparison decomposes into independent Fourier modes.
 The mode data give invariants beyond total energy, so the linear model
@@ -2683,15 +2777,18 @@ integrability of the linear rule is necessary for full-shell sampling;
 chaos does not establish full-shell sampling: no theorem shows that the
 bijection acts as a single cycle on an energy shell (cycle ergodicity),
 and the measurements bear on that question only at the lattice sizes,
-preparation ensembles and fit protocols sampled. Nor is exact energy
-conservation shown. The rounded bijection at \(d=3\), \(L=2\) and its
-one-dimensional analog
-\(x(t+1)=\lfloor(\sum_{\rm nn}x(t)+1)/2\rfloor-x(t-1)\) at \(L=5\), both
-at \(q=3\), have no nonconstant polynomial invariant of degree at most
-\(2\) over \(\mathbb{F}_3\), where the corresponding computation for the
-exact linear rule finds invariant spaces of dimension \(25\) and \(10\);
-and from a smooth mode at \(L=20\), \(q=2^{16}\) its real energy drifts
-by up to \(3.6\times10^{-3}\) relative over 400 steps, against
+preparation ensembles and fit protocols sampled. Nor does the rounded
+rule supply an exactly conserved local energy: for \(d\ge2\) and
+\(q\ge5\) there is none with real values (\emph{Theorem (no local energy
+with real values)} below). At \(q=3\) and small \(L\), which that
+theorem does not cover, the rounded bijection at \(d=3\), \(L=2\) and
+its one-dimensional analog
+\(x(t+1)=\lfloor(\sum_{\rm nn}x(t)+1)/2\rfloor-x(t-1)\) at \(L=5\) have
+no nonconstant polynomial invariant of degree at most \(2\) over
+\(\mathbb{F}_3\), where the corresponding computation for the exact
+linear rule finds invariant spaces of dimension \(25\) and \(10\); and
+from a smooth mode at \(L=20\), \(q=2^{16}\) its real energy drifts by
+up to \(3.6\times10^{-3}\) relative over 400 steps, against
 \(3.7\times10^{-14}\) for the exact real linear map. In these instances
 its energy shells are therefore not invariant sets, and which
 approximately conserved energy its orbits sample, if any, is open. In
@@ -2764,6 +2861,62 @@ translation-invariant are outside it. Within that class the energy
 shells of the exact linear rule larger than its order, the largest among
 them, are not single cycles, so that rule does not supply the full-shell
 sampling the measure reduction above requires.
+
+\textbf{Theorem (no local energy with real values).} \emph{Let
+\(d\ge2\), and let \(F\) be either the selected rule
+\(x(t+1)=\sum_{\rm nn}x(t)-x(t-1)\bmod q\) with \(q\ge2\), or the
+rounded rule
+\(x(t+1)=\lfloor(\sum_{\rm nn}x(t)+1)/3\rfloor-x(t-1)\bmod q\) with
+\(q\ge5\), on \(\mathbb Z^d\). For every site \(n\) let \(h_n\) be a
+real or complex function of the two slices on \(n+R\), with one finite
+set \(R\) for all \(n\). For states \(c,c'\) that differ at finitely
+many sites put \(\Delta E(c,c')=\sum_n(h_n(c')-h_n(c))\). If
+\(\Delta E(Fc,Fc')=\Delta E(c,c')\) for all such pairs, then
+\(\Delta E=0\) for all such pairs. On a torus whose side along each axis
+is at least \(2w+3\), with \(w-1\) the largest difference of the
+coordinates of two sites of \(R\) along that axis, every conserved sum
+\(\sum_nh_n\) is constant.}
+
+\emph{Proof.} For the selected rule expand \(h_n\) in the characters of
+the contents of \(n+R\), and let \(\hat E(\chi)\) be the sum over \(n\)
+of the coefficients of a nontrivial character \(\chi\). The rule maps
+characters to characters, and conservation makes \(\hat E\) constant
+along each orbit. If \(\hat E(\chi)\ne0\), every member of the orbit
+lies in a translate of one box, which contradicts the bound on nonzero
+solutions \(v\) proved for \emph{Theorem (independence of two regions at
+two moments)} (§4.1.2), with \(W=W'\) the widths of that box and \(T\)
+large. So \(\hat E=0\). For the rounded rule the proof compares mixed
+differences of \(E\) under changes at two sites; it is given in the
+research record
+\texttt{verification/programmes/gravity/local-obstructions/PROOFS.md}.
+On a torus as in the statement, whether \(\sum_nh_n\) is conserved under
+a change at one site depends only on a box of at most \(2w+3\) sites
+along each axis, which does not overlap itself. The periodically
+repeated densities are therefore conserved on \(\mathbb Z^d\), where the
+first part applies. (kernel:
+\texttt{basic\_rule\_no\_conserved\_quantity} and
+\texttt{torus\_basic\_rule} for the selected rule;
+\texttt{rounded\_rule\_no\_local\_energy} (real values),
+\texttt{any\_window\_no\_conserved\_quantity} (complex values) and, on
+the torus, \texttt{torus\_any\_window} for the rounded rule; all in
+\texttt{OIBridge/LocalEnergy.lean}) \(\square\)
+
+\emph{Scope.} The theorem excludes exactly conserved sums of
+finite-range densities with real or complex values on all states. It
+does not exclude the invariants \(E\), \(Q_B\) and \(P_C\) of the
+selected rule modulo \(q\) (\emph{Remark (cycle structure of the exact
+linear rule)}), which for local \(B\) and \(C\) are sums of local
+densities in \(\mathbb Z/q\mathbb Z\) and have neither magnitude nor
+sign; quantities conserved on part of the states or only approximately;
+quantities that are not sums of local terms; windows larger than about
+half the torus; or the rounded rule at \(q\le4\). For \(d=1\) it fails
+for the selected rule, which conserves the number of sites with
+\(x_t(n)\ne x_{t-1}(n-1)\) (kernel: \texttt{one\_dimension\_gliders},
+same file). It says nothing about the normalized real wave rule of
+Theorem 1. The shell argument above needs a real energy. For these two
+rules, in the range of the theorem, it would have to be conserved only
+approximately or on part of the states, or not be a sum of finite-range
+terms.
 
 \emph{The two roles of the dynamics, stated explicitly.} The exact
 finite update \(f=\sum_{\mathrm{nn}}x-x(t-1)\) over
@@ -5271,9 +5424,10 @@ readings of ``uniform'' therefore define different candidate measures.
 That the realized bijection samples the on-shell measure is the
 stationary-law hypothesis of §4.2, which is open: the exact linear rule
 conserves its energy only modulo \(q\) and its large energy shells split
-into many cycles, and the rounded bijection conserves no quadratic
-energy exactly in the instances computed. Second, the canonical map from
-the \(\mathbb{Z}/q\mathbb{Z}\)-valued matter data to the group is the
+into many cycles, and the rounded bijection conserves, for \(d\ge2\) and
+\(q\ge5\), no nonconstant sum of real densities whose range is small
+compared with the lattice (§4.2). Second, the canonical map from the
+\(\mathbb{Z}/q\mathbb{Z}\)-valued matter data to the group is the
 exponential
 \(M(\mathbf{n}, \hat e_j) = \exp\!\big(\tfrac{2\pi i}{q}\,\mathrm{Lie}\,[\phi(\mathbf{n}+\hat e_j) - \phi(\mathbf{n})]\big)\)
 --- the composite of the canonical roots-of-unity homomorphism
@@ -8495,8 +8649,10 @@ dividing \(L\) (§4.2, \emph{Remark (cycle structure of the exact linear
 rule)}), so that rule does not satisfy linear dynamics and cycle
 ergodicity jointly, and whether the rounded bijection samples any energy
 shell remains open (§4.2, §7.5): its tested quadratic-energy level sets
-are not invariant. If Layer 2 coefficients (Cond 2 ratio at 2(b) status,
-D11 mechanism, D10 K-value, \(\delta_0\) threshold --- all at Layer
+are not invariant, and for \(d\ge2\) and \(q\ge5\) no nonconstant real
+energy with a range small compared with the lattice is exactly conserved
+(§4.2). If Layer 2 coefficients (Cond 2 ratio at 2(b) status, D11
+mechanism, D10 K-value, \(\delta_0\) threshold --- all at Layer
 2(a)-tractable or 2(b) status) are fixed by the discretization scheme,
 they are \emph{all} functions of the same underlying discretization
 choices --- they are not independent --- and the framework's empirical
@@ -9805,4 +9961,4 @@ double-\(\beta\) decay in \(\mathrm{SU}(2)\times\mathrm{U}(1)\)
 theories,'' \emph{Phys. Rev.~D} \textbf{25}, 2951 (1982).
 
 \end{document}
-% source-sha256: 351074b29699b6e11e01d6ad81b79e48f231555cbce3582d7f24db0d46505688
+% source-sha256: 6efc96f4de02aca55f6308bf4c7def04ff0bc582acd09ae8751575557dfe885e

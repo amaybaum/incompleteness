@@ -1841,6 +1841,45 @@
         }
       ],
       "note": "Main §3.2, theorem on qubit state spaces from reversible records; conditional, no premise adopted (research record: issue #2083). In a world whose systems are the groups of like cells, exact questions, no hidden links of a sharp cell and, for every sharp question, a perfect record that can be undone (also when linked) are the common ground (Common). With one strong link (StrongLink), three balanced questions with an error below 1/4 (ThreeEven) and the two general rules (CountAlike), the states of n cells are exactly the density matrices of n quantum bits and single-cell readings follow the trace rule (two_facts_rules); single-cell readings fix the state of every group (notes_of_two_facts). The same holds with principle 4 (NoCovert) in place of the two rules (two_facts_covert). Control: quantum bits satisfy all hypotheses in one world (CellsLinksModel, links_hold). Laws and joint readings not made cell by cell are not covered. The facts, the rules and the records are hypotheses, not consequences of the OI premises."
+    },
+    {
+      "name": "independence of two regions at two moments under the basic rule",
+      "modules": [
+        "BasicRuleFronts",
+        "LocalIndependence"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "`fronts` in `OIBridge/BasicRuleFronts.lean`"
+        },
+        {
+          "file": "papers/SM.md",
+          "anchor": "in `OIBridge/LocalIndependence.lean`"
+        }
+      ],
+      "note": "SM §4.1.2. Selected rule x' = Sx - x_before mod q, d >= 2, every q, all initial values independent and uniform: the pairs of slices on two finite regions T ticks apart are independent when 2T > W + W', W and W' the spans along two axes; for cubes when T >= R + S + 2. The failure at T = R + S + 1 is a paper proof. Two moments and this law only; no statement on the rounded rule, other laws of the initial values, or regions with W + W' >= 2T."
+    },
+    {
+      "name": "no exactly conserved local energy with real values",
+      "modules": [
+        "EnergyCore",
+        "EnergyLattice",
+        "LocalEnergy"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "all in `OIBridge/LocalEnergy.lean`"
+        },
+        {
+          "file": "papers/Substratum.md",
+          "anchor": "*Theorem (no local energy with real values)*"
+        }
+      ],
+      "note": "SM §4.2, cited in Substratum §6.2. In d >= 2 no non-trivial sum of densities with a common finite window and values in a group without q-torsion (on tori: in a field of characteristic zero) is kept exactly by the selected rule (every q) or by the rounded rule with divisor 3 (q >= 5), on Z^d and on tori of side at least 2w + 3, w - 1 the largest coordinate difference in the window along that axis. Not covered: values with q-torsion, such as the invariant E modulo q, approximate or sector-wise conservation, sums that are not local, the rounded rule at q <= 4. Control: in d = 1 the selected rule keeps the number of sites with x_t(n) != x_{t-1}(n-1) (one_dimension_gliders)."
     }
   ]
 }
