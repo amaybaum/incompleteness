@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 unset PYTHONPATH PYTHONOPTIMIZE
 python3 --version
 lean --version
-for f in A/check.py A/five.py A/product.py A/stronger.py B/checks.py B/extras.py B/predictive.py C/checks.py C/algebra.py D/checks.py D/contacts.py E/check.py E/audit.py resource.py cheap.py access.py note.py frontier.py threshold.py seed.py design.py review/info/additional_tests.py review/note/four_effects.py review/scales/certify_scales.py review/scales/boundary_controls.py review/walsh/audit.py review/composition/INDEPENDENT.py review/test/splice_verify.py review/test/cross_checks.py review/test/prefix_flow.py review/source/review_seed.py review/source/review_c2.py review/return/controls.py review/return/witness.py review/return/matrix_controls_v2.py
+for f in A/check.py A/five.py A/product.py A/stronger.py B/checks.py B/extras.py B/predictive.py C/checks.py C/algebra.py D/checks.py D/contacts.py E/check.py E/audit.py resource.py cheap.py access.py note.py frontier.py threshold.py seed.py design.py review/info/additional_tests.py review/note/four_effects.py review/scales/certify_scales.py review/scales/boundary_controls.py review/walsh/audit.py review/composition/INDEPENDENT.py review/test/splice_verify.py review/test/cross_checks.py review/test/prefix_flow.py review/source/review_seed.py review/source/review_c2.py review/return/controls.py review/return/witness.py review/return/matrix_controls_v2.py review/degree/notes.py review/degree/projection.py review/follow/conditioning_check.py review/follow/price_audit.py review/follow/shell_audit.py review/follow/hazard_audit.py review/matched/exact.py review/final/objections.py review/final/audit.py
 do
   echo "Checking $f"
   (cd "$(dirname "$f")"; python3 -B "$(basename "$f")")

@@ -35,4 +35,19 @@ Run `bash replay.sh` in this directory with Python 3.12 and Lean 4.33.0 availabl
 
 ### Local extraction correction
 
-At unpushed checkpoint `efc401317ee6468e30938d4d25a9fbd85ea62506`, the six Lean runs succeeded and their reports matched AXIOMS.txt. Line 19 of the final Python check failed. It treated Lean's two explicit axiom-free reports (Screen.eqv and Screen.fixed) as unknown axiom names. The forward correction matches both allowed output forms, keeps the whitelist and preserves the original failed log in the private package. No theorem or inventory changed.
+At the original local checkpoint `efc401317ee6468e30938d4d25a9fbd85ea62506`, the six Lean runs succeeded and their reports matched AXIOMS.txt. Line 19 of the final Python check failed. It treated Lean's two explicit axiom-free reports (Screen.eqv and Screen.fixed) as unknown axiom names. The forward correction matches both allowed output forms, keeps the whitelist and preserves the original failed log in the private package. No theorem or inventory changed.
+
+## Closing review of the supplemental results and synthesis
+
+The independent returns below were sealed and checked before this forward update. Each verdict applies to the stated author packet, including objections. Exact sealed originals and the controls that were not selected for the main replay are in the owner archive. The revised summary and test wording are the coordinating writer's responsibility.
+
+| Pushed author head | Additional review | Resolution |
+|---|---|---|
+| `9021e628b15184f283b61414e6fc23ddd461ca0b` and the authenticated source and note supplements | [Degree and early measurements](review/degree/REVIEW.md) | Supports the all-fixed-degree extension, the two-shift note result and the four-address distinction between score and conditional TV. Confirms that C line 132 overstates the homogeneous quadratic rank. C remains a first return |
+| Same, plus the price and reporting supplements | [Prices and hidden reporting faults](review/follow/REVIEW.md) | Supports the leading price .25220478468 per d/ln d at mean TV 1/3 and fixed-width code under the stated randomization assumptions. Confirms the reporting objection. The incorrect inequality direction in one early numerical test is retained in the archive |
+| `d7b4bad606d8b026840033306c1c8ffa5b0f61e6` | [Matched settings and delayed design](review/matched/REVIEW.md) | Supports the matched failure bounds and statistical margins. Rechecked Trials.lean. The decision paper now identifies which hypothesis a failure challenges. DESIGN charges the bit supply and gives a common-cause escape. Uniform Bell calibration is sufficient |
+| Same, entire 84-file research tree supplied | [Fresh final reader](review/final/REVIEW.md) and [independent controls](review/final/DERIVATION.md) | Retain conditional evidence with three necessary restorations in the decision paper. Use a uniform jointly independent shift, require actual reachability at unbounded sizes of a fixed high enough degree, and require identity return or convergence on a fixed spanning set of a fixed system |
+
+The final reader identified a useful distinction between the cost of a predictive record and information extracted by the eventual reply. The ideal delayed parity answer reveals at most one bit about the preparation given the query. The record must be capable of answering an independent question chosen after it is in place. The revised comparison also spells out timing protection and classical descriptions for the simulator, calibration clipping before square roots, and where the autonomous run has no new settings. The final reader assessed the pre-correction snapshot. The coordinating writer checked the changes against that review. These changes restore hypotheses and explain scope without changing the formal sources or the conditional inequalities.
+
+Run the combined replay for a selection of original independent controls on these objections. The standalone sources are separate from the repository's automatic workflow. A review's references to its own auxiliary files are relative to its full folder in the private archive.
