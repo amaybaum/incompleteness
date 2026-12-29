@@ -1,0 +1,4 @@
+# Sheet A-3 (follow-up of Q3)
+Seen: tip of the cone, T=0.5: L=8 0.0060 and falling faster than exponentially (free choice of explanation afterwards: random total charge shifts the frequency, effect falls like 1/sqrt(cells)); L=16 exponential, 0.0029 per tick. Ratio 0.47: neither my prediction ("the same") nor my limit for "wrong" (0.35). Control "k=0 of the plain law is not damped" failed as built: at finite size the order direction itself turns.
+New question: is the damping at the tip finite for large boxes? L=32, T=0.5, 700 ticks, 60 sweeps. In the same run: the phase wave of the e component at the smallest k (wavelength 32).
+Prediction: tip 0.0025 to 0.0033 (finite); phase wave at least 10 times weaker. If the tip gives below 0.0018 I report "not decided whether it goes to zero". One run.

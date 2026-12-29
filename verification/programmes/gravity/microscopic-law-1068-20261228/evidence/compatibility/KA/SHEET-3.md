@@ -1,0 +1,2 @@
+# Sheet KA-3 (last)
+Sheet 2 Q5 failed again as built: only the SUM of the two chequerboard worlds had zero charge, each world's order turned its own way (one copy ended with two eigenvalues 0.39, 0.60: itself a sign of two independent order directions). Now the noise has zero average on each sublattice and x = y. Predict as in Q5 within 0.02 for 200 ticks. Second line: one copy, exact calm state with different order in the two worlds: E = 0 and two nonzero eigenvalues, i.e. blocks (4,1,1). If it fails, the paper statement for the exact calm state alone is reported.
