@@ -1,0 +1,103 @@
+straight n=2: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---BBBBBBBBB-- j0-x ---BBBBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ---BBBBBBBBB-- j1-x ---BBBBBBBBB-- j1+y ---BBBBBBBBB-- j1-y ---BBBBBBBBB--
+straight n=3: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---BBBBBBBBB-- j0-x ---BBBBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBBBBB-- j1-x ------BBBBBB-- j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ---BBBBBBBBB-- j2-x ---BBBBBBBBB-- j2+y ---BBBBBBBBB-- j2-y ---BBBBBBBBB--
+straight n=4: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---BBBBBBBBB-- j0-x ---B-BBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBBBBB-- j1-x ------BBBBBB-- j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ------BBBBBB-- j2-x ------BBBBBB-- j2+y ------BBBBBB-- j2-y ------BBBBBB--
+ j3+x ---B-BBBBBBB-- j3-x ---BBBBBBBBB-- j3+y ---BBBBBBBBB-- j3-y ---BBBBBBBBB--
+straight n=5: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---B-BBBBBBB-- j0-x ---B-BBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBBBBB-- j1-x ------BBBBBB-- j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ------BBBBBB-- j2-x ------BBBBBB-- j2+y ------BBBBBB-- j2-y ------BBBBBB--
+ j3+x ------BBBBBB-- j3-x ------BBBBBB-- j3+y ------BBBBBB-- j3-y ------BBBBBB--
+ j4+x ---B-BBBBBBB-- j4-x ---B-BBBBBBB-- j4+y ---BBBBBBBBB-- j4-y ---BBBBBBBBB--
+straight n=8: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---B-BBBBBBB-- j0-x ---B-BBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBB-BB-- j1-x ---B-BBBBBBB-- j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ------BBBBBB-- j2-x ---B--BBBBBB-- j2+y ------BBBBBB-- j2-y ------BBBBBB--
+ j3+x ------BBBBBB-- j3-x ---B--BBBBBB-- j3+y ------BBBBBB-- j3-y ------BBBBBB--
+ j4+x ---B--BBBBBB-- j4-x ------BBBBBB-- j4+y ------BBBBBB-- j4-y ------BBBBBB--
+ j5+x ---B--BBBBBB-- j5-x ------BBBBBB-- j5+y ------BBBBBB-- j5-y ------BBBBBB--
+ j6+x ---B-BBBBBBB-- j6-x ------BBB-BB-- j6+y ------BBBBBB-- j6-y ------BBBBBB--
+ j7+x ---B-BBBBBBB-- j7-x ---B-BBBBBBB-- j7+y ---BBBBBBBBB-- j7-y ---BBBBBBBBB--
+straight n=20: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---B-BBBBBBB-- j0-x ---B-BBBBBBB-B j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBB-BB-- j1-x ---B--BBBBBB-B j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ------BBBBBB-- j2-x ---B--BBBBBB-B j2+y ------BBBBBB-- j2-y ------BBBBBB--
+stairs n=2: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---BBBBBBBBB-- j0-x ---BBBBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ---BBBBBBBBB-- j1-x ---BBBBBBBBB-- j1+y ---BBBBBBBBB-- j1-y ---BBBBBBBBB--
+stairs n=3: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---BBBBBBBBB-- j0-x ---BBBBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBBBBB-- j1-x ------BBBBBB-- j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ---BBBBBBBBB-- j2-x ---BBBBBBBBB-- j2+y ---BBBBBBBBB-- j2-y ---BBBBBBBBB--
+stairs n=4: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---BBBBBBBBB-- j0-x ---BBBBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBBBBB-- j1-x ------BBBBBB-- j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ------BBBBBB-- j2-x ------BBBBBB-- j2+y ------BBBBBB-- j2-y ------BBBBBB--
+ j3+x ---BBBBBBBBB-- j3-x ---BBBBBBBBB-- j3+y ---BBBBBBBBB-- j3-y ---BBBBBBBBB--
+stairs n=5: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---BBBBBBBBB-- j0-x ---BBBBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBBBBB-- j1-x ------BBBBBB-- j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ------BBBBBB-- j2-x ------BBBBBB-- j2+y ------BBBBBB-- j2-y ------BBBBBB--
+ j3+x ------BBBBBB-- j3-x ------BBBBBB-- j3+y ------BBBBBB-- j3-y ------BBBBBB--
+ j4+x ---BBBBBBBBB-- j4-x ---BBBBBBBBB-- j4+y ---BBBBBBBBB-- j4-y ---BBBBBBBBB--
+stairs n=8: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---BBBBBBBBB-- j0-x ---BBBBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBBBBB-- j1-x ------BBBBBB-- j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ------BBBBBB-- j2-x ------BBBBBB-- j2+y ------BBBBBB-- j2-y ------BBBBBB--
+ j3+x ------BBBBBB-- j3-x ------BBBBBB-- j3+y ------BBBBBB-- j3-y ------BBBBBB--
+ j4+x ------BBBBBB-- j4-x ------BBBBBB-- j4+y ------BBBBBB-- j4-y ------BBBBBB--
+ j5+x ------BBBBBB-- j5-x ------BBBBBB-- j5+y ------BBBBBB-- j5-y ------BBBBBB--
+ j6+x ------BBBBBB-- j6-x ------BBBBBB-- j6+y ------BBBBBB-- j6-y ------BBBBBB--
+ j7+x ---BBBBBBBBB-- j7-x ---BBBBBBBBB-- j7+y ---BBBBBBBBB-- j7-y ---BBBBBBBBB--
+stairs n=20: for each hit place j and side (+x,-x,+y,-y): lowest speeds 1..14 that break within 400 steps
+ j0+x ---BBBBBBBBB-- j0-x ---BBBBBBBBB-- j0+y ---BBBBBBBBB-- j0-y ---BBBBBBBBB--
+ j1+x ------BBBBBB-- j1-x ------BBBBBB-- j1+y ------BBBBBB-- j1-y ------BBBBBB--
+ j2+x ------BBBBBB-- j2-x ------BBBBBB-- j2+y ------BBBBBB-- j2-y ------BBBBBB--
+stairs n=2 push 0 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=2 push 0 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=2 push 1 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=2 push 1 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=2 push 2 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=2 push 2 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=2 push 3 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+stairs n=2 push 3 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+stairs n=3 push 0 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=3 push 0 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=3 push 1 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=3 push 1 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=3 push 2 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=3 push 2 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=3 push 3 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+stairs n=3 push 3 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+stairs n=5 push 0 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=5 push 0 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=5 push 1 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=5 push 1 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=5 push 2 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=5 push 2 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=5 push 3 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+stairs n=5 push 3 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+stairs n=8 push 0 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=8 push 0 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=8 push 1 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=8 push 1 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=8 push 2 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=8 push 2 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=8 push 3 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+stairs n=8 push 3 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+stairs n=30 push 0 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=30 push 0 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 0, largest distortion 0
+stairs n=30 push 1 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=30 push 1 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 1, largest distortion 1
+stairs n=30 push 2 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=30 push 2 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 2, largest distortion 2
+stairs n=30 push 3 along x: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+stairs n=30 push 3 along y: after 10000 steps energy off 0, N*|centre-(start+tP/N)| max 0, bonds changed 0, largest single step 3, largest distortion 3
+[cpu 3.149s rc=0; M1 used 124.212 of 140]

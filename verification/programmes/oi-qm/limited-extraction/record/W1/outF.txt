@@ -1,0 +1,17 @@
+disc+vapour J 2 T 0.7: N 1706 energy 4857; largest resting cluster at  0:616  500:785  2500:1020  10000:855; resting 1547 movers 159, ops per step 33, E/N/P faults 0, run back wrong 0
+disc+vapour J 2 T 0.9: N 1706 energy 8519; largest resting cluster at  0:616  500:732  2500:886  10000:981; resting 1457 movers 249, ops per step 31, E/N/P faults 0, run back wrong -1
+disc+vapour J 2 T 1.1: N 1706 energy 12365; largest resting cluster at  0:616  500:722  2500:884  10000:617; resting 1331 movers 375, ops per step 65, E/N/P faults 0, run back wrong -1
+disc+vapour J 2 T 1.4: N 1706 energy 18247; largest resting cluster at  0:616  500:493  2500:69  10000:125; resting 1087 movers 619, ops per step 154, E/N/P faults 0, run back wrong -1
+disc+vapour J 2 T 2.0: N 1706 energy 30297; largest resting cluster at  0:616  500:18  2500:27  10000:16; resting 669 movers 1037, ops per step 344, E/N/P faults 0, run back wrong -1
+disc+vapour J 0 T 0.9: N 1706 energy 11141; largest resting cluster at  0:616  500:12  2500:9  10000:8; resting 703 movers 1003, ops per step 647, E/N/P faults 0, run back wrong -1
+scattered start J 2 T 0.7: N 1932 energy 6419; largest resting cluster at  0:10  500:438  2500:532  10000:921; resting 1719 movers 213, ops per step 34, E/N/P faults 0, run back wrong -1
+scattered start J 2 T 0.9: N 1932 energy 10067; largest resting cluster at  0:10  500:296  2500:439  10000:893; resting 1615 movers 317, ops per step 58, E/N/P faults 0, run back wrong -1
+[cpu 31.635s rc=0; W1 used 170.222 of 420]
+push T 0.0: momentum given 251 to 441 resting; cluster after 2000 steps 533; centre shift 0.46 (spread 0.36), without push 0.15; shift if P/N held: 725
+push T 0.7: momentum given 250 to 441 resting; cluster after 2000 steps 550; centre shift -0.05 (spread 0.33), without push 0.16; shift if P/N held: 724
+push T 0.9: momentum given 250 to 441 resting; cluster after 2000 steps 537; centre shift 0.13 (spread 0.35), without push 0.10; shift if P/N held: 724
+[cpu 21.579s rc=0; W1 used 191.801 of 420]
+long hold T 0.9: 0:616 10000:981 20000:1036 30000:1000 40000:1008 50000:1092 energy same 1
+two kinds J 2 N 2082 P 1038 largest cluster rest/+x (others):  0:25 13 0 0 0   5000:274 155 2 1 3   10000:488 240 2 1 2   15000:690 303 3 1 2  exact 1
+two kinds J 0 N 2002 P 995 largest cluster rest/+x (others):  0:13 12 0 0 0   5000:9 16 3 1 3   10000:7 14 3 1 3   15000:7 14 3 1 3  exact 1
+[cpu 27.167s rc=0; W1 used 218.968 of 420]

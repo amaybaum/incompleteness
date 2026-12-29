@@ -1,0 +1,7 @@
+# K3 sheet 1 (before any program)
+Weakest claims, and what would refute them:
+1. R (M2/CROSS B): "held by energy, takes up pushes, chains AND loops". Rest vectors of all four signs allow folded cold bodies (0,5,0,5 on a line): two particles per site, so a third landing is no contact. Expect: that cold body is deaf to every push, all speeds. Refuted if any push is taken up. Controls: unfolded N=4 reacts; one-to-one of R itself expected to hold; loose odd speed passes.
+2. "No sheets" (CROSS Wall 2) and "only chains and odd rings" (THICK B4): expect Wall 2's proof to lose the case w=0 (reflection) and that R with x on the row snake, y on the column snake is a sheet; expect R's loops of 4 to obey Newton's form and stay bounded though B4 says even rings can't. Refuted if energy/momentum/bound fail.
+3. M2 Theorem 3: expect plain injective rule to exist without symmetry (priority rule, 1 state without past), and even g not to help in the mirror case (a mirror-symmetric state stays symmetric). Refuted if the priority rule has two states with one image.
+Also: M1 JOINT A, B2 from the text (own code), expect to hold; M2 Theorem 2 expect to hold; THICK C1 square of four expect to hold. Answer 2 of M2 (Theorem 1 without "bond energy by present distance") expect M1 to be a counterexample.
+Controls that must fail: R contact ignoring bond slots; Theorem 2 without (C); M1 without catchers; C1 with k=1.

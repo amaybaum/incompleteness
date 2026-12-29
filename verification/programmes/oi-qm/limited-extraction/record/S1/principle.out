@@ -1,0 +1,5 @@
+E1 weak 9216 contains gentle: True | strong 1152 contains gentle: False
+E2 whole maps 720 restrictions 24 bracket-keeping maps of present digits 24 equal: True | gentle in either: False
+E3 one-to-one True strip-copy-strip = gentle on all whole pairs: True | mover exchanged: restored in 8 of 24
+E4 best chance to name (x,p): arriving half read 1.0 | not read 0.5
+[cpu 0.154s rc=0; S1 used 1.562 of 200]

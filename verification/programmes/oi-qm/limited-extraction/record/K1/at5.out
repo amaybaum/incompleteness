@@ -1,0 +1,8 @@
+---
+starts in which the head, after getting its slot back, is turned: 46 [(0, 0, -3, 1, 2, 0, 0), (0, 0, -4, 1, 2, 0, 0), (0, 0, -4, 1, 2, -8, 1)]
+found: ((0, 1, -2, 1, 2, 0, 0), -6)
+ x,p= 0 0 (head,tail,light1,turner,light2) t101F10 t2F1010 t60101F 
+ x,p= 0 1 (head,tail,light1,turner,light2) t101F10 t2F1010 t61101F 
+ x,p= 1 0 (head,tail,light1,turner,light2) t111F10 t2F1010 t60101F 
+ x,p= 1 1 (head,tail,light1,turner,light2) t111F10 t2F1010 t61101F 
+[cpu 2.893s rc=0; K1 used 54.475 of 170]

@@ -1,0 +1,7 @@
+prepared from behind: (4, {(0, 0): {'carrier': 0, 'C': 0, 'T': 1}, (0, 1): {'carrier': 0, 'C': 1, 'T': 1}, (1, 0): {'carrier': 1, 'C': 0, 'T': 1}, (1, 1): {'carrier': 1, 'C': 1, 'T': 1}})
+  control without C,T: 2 histories
+chain head with lam (0, 2) flags of carrier per step (F=full): F (0, 0) light (0, 0) | bare (0, 4) light (0, 4) | F (0, 6) light (0, 8) | F (0, 6) light (0, 12) | F (0, 8) light (0, 16) | F (0, 12) light (0, 20) | 
+chain head with lam (0, 0) flags of carrier per step (F=full): F (0, 0) light (0, 0) | bare (0, 2) light (0, 4) | bare (0, 4) light (0, 8) | bare (0, 4) light (0, 12) | bare (0, 4) light (0, 16) | bare (0, 6) light (0, 20) | 
+histories seen by step 1: 2 ; final carrier after 3 steps: {(0, 0): {'carrier': (0, 0), 'light1': 0}, (0, 1): {'carrier': (0, 1), 'light1': 0}, (1, 0): {'carrier': (1, 0), 'light1': 0}, (1, 1): {'carrier': (1, 1), 'light1': 0}}
+light along the chain: (2, {(0, 0): {'O': (0, 0), 'chain3': 1, 'carrier': 0}, (0, 1): {'O': (1, 0), 'chain3': 1, 'carrier': 0}, (1, 0): {'O': (0, 0), 'chain3': 1, 'carrier': 1}, (1, 1): {'O': (1, 0), 'chain3': 1, 'carrier': 1}})
+[cpu 0.017s rc=0; K1 used 8.084 of 170]

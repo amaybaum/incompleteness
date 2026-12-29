@@ -1,0 +1,4 @@
+---
+own machine parts, light along the chain + one more light up column X at step t: (20, 13, {(0, 0): {'O': 0, 'chain3': 1, 'carrier': 0}, (0, 1): {'O': 1, 'chain3': 1, 'carrier': 0}, (1, 0): {'O': 0, 'chain3': 1, 'carrier': 1}, (1, 1): {'O': 1, 'chain3': 1, 'carrier': 1}})
+chain head: None
+[cpu 13.102s rc=0; K1 used 21.559 of 170]

@@ -1,0 +1,17 @@
+approach from 30 steps away, speeds (1,0): 832, stopped 832, pushed again later 0, bond opened 0, loose one moving at step 150: 0
+approach from 30 steps away, speeds (1,1): 832, stopped 832, pushed again later 0, bond opened 0, loose one moving at step 150: 0
+approach from 30 steps away, speeds (2,0): 832, stopped 832, pushed again later 20, bond opened 0, loose one moving at step 150: 0
+approach from 30 steps away, speeds (2,1): 1664, stopped 1664, pushed again later 0, bond opened 0, loose one moving at step 150: 0
+approach from 30 steps away, speeds (2,2): 832, stopped 832, pushed again later 0, bond opened 0, loose one moving at step 150: 0
+approach from 30 steps away, speeds (3,0): 832, stopped 832, pushed again later 0, bond opened 0, loose one moving at step 150: 0
+approach from 30 steps away, speeds (3,1): 1664, stopped 1664, pushed again later 0, bond opened 0, loose one moving at step 150: 0
+approach from 30 steps away, speeds (3,2): 1664, stopped 1664, pushed again later 0, bond opened 0, loose one moving at step 150: 0
+approach from 30 steps away, speeds (3,3): 832, stopped 832, pushed again later 94, bond opened 384, loose one moving at step 150: 58
+first opening: N=3 shape 0 struck 0 v=(-3,-3)
+ t29 (0,0)- (5,0) (-3,-3) heat 0
+ t30 (0,0)- (5,0) (0,0) heat 0
+ t31 (1,1)- (7,2) (0,0) heat 0
+ t32 (2,2)- (9,4) (0,0) heat 0
+ t33 (4,4)- (10,5) (0,0) heat 0
+ t34 (6,6)- (11,6) (0,0) heat 0
+[cpu 1.282s rc=0; K1 used 101.541 of 170]

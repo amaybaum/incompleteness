@@ -1,0 +1,5 @@
+# K2 sheet 5 (law RF, before any program)
+1. Contact, two loose particles, one direction, ALL 640,000 states, my own code from the text: one-to-one, energy and momentum exact, places/speeds/flags/coarse digits never depend on fine ones, fine digits move linearly and keep the pairing (also in the "turn", which isn't a write-with-kick of the first report). Expect all to hold. Control: "push iff x=3" (a fine digit steers) must be noticed.
+2. Weakest claim: "NO condition on who prepared". Expect: three prepared, fully known fast particles (fine p known too) and one ordinary turner put BOTH fine bits of a carrier into two separate sets, by plain meetings on the lattice. Control: same plan with unknown fine p: sum 2. If with known p the sum stays 2, my objection is refuted.
+3. Visible history (places, speeds, flags, coarse digits) carries 0 bits about protected digits, so in RF no event ever shows them.
+4. Question part of the machine, 4 runs, all carrier contents of two, random rest: 0 errors.

@@ -1,0 +1,4 @@
+# K3, second task (22 minutes; share stays 160 s, 56 used)
+Two reports nobody has examined yet. Write SECOND.md (at most 60 lines), same form as before, worst first.
+**A. ../W1/HELD.md**: law F (one-to-one? exact number, momentum, energy? own program from the text for a small box), does the drop really hold (own run if the share allows, with J=0 as control)? "P = N times a whole speed", the count test (energies at M and -M the same list), the search over tables: right and rightly worded? What may be said in one sentence?
+**B. ../S2/SEALED.md**: Theorem 5 (a)-(e), Theorem 6 (chance <= 3/2 - S/4), the two amounts for Bell (0.414 and 0.104), the circle law (one-to-one, right chances after every sequence), "finite hidden states are excluded". Are the laboratory conclusions (which escapes remain, one bit per ask, inside the room) supported? Is anything taken from quantum theory without a mark?

@@ -1,0 +1,7 @@
+  example m=4 D=24 g=37: end momenta A 13 body 81 B 2, wave energy(2E units) in B 3.7, heat total 228
+relay rule Q full: shots 200, body set moving whole 48, B whole with wave and body whole 7, and A whole too 7 | no-train runs still 5 of 5 | B touched without body 0 | bad 0
+relay rule Q no body: shots 200, body set moving whole 0, B whole with wave and body whole 0, and A whole too 0 | no-train runs still 5 of 5 | B touched without body 0 | bad 0
+  example m=4 D=24 g=55: end momenta A 13 body 79 B 4, wave energy(2E units) in B 14.7, heat total 318
+relay rule Q' full: shots 200, body set moving whole 50, B whole with wave and body whole 1, and A whole too 1 | no-train runs still 5 of 5 | B touched without body 0 | bad 0
+relay rule Q' no body: shots 200, body set moving whole 0, B whole with wave and body whole 0, and A whole too 0 | no-train runs still 5 of 5 | B touched without body 0 | bad 0
+[cpu 1.304s rc=0; W1 used 91.301 of 100]

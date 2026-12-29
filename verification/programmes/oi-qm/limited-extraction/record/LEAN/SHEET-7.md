@@ -1,0 +1,3 @@
+# SHEET-7 (LEAN), written before the first program on NoGentleBan.lean
+Claim: finite states; a set of allowed bijections of (system z, fact b, fact e) closed under "one after the other", with a contact C (not touching e) that makes b show f(z) when b was clean, and with "e += g(b), nothing else"; then the set contains a map that for clean b is (z,b,e) -> (z,b,e+f(z)).
+Expected: true, with closure under inverse proved from finiteness. Controls: without the copy, a closed set with C and no gentle map; with endless many states (something leaves), a closed set with both and no gentle map. Refuted if a further assumption is needed.

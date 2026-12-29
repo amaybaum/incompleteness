@@ -1,0 +1,39 @@
+no opening: c=3 N=2 shape 2 struck 0 v=(-6,0)
+no opening: c=3 N=2 shape 2 struck 1 v=(6,0)
+no opening: c=3 N=2 shape 5 struck 0 v=(0,-6)
+no opening: c=3 N=2 shape 5 struck 1 v=(0,6)
+no opening: c=5 N=2 shape 2 struck 0 v=(-6,0)
+no opening: c=5 N=2 shape 2 struck 1 v=(6,0)
+c=3 speed 5 N=2: 0 of 64 not opened
+c=3 speed 5 N=3: 0 of 768 not opened
+c=3 speed 5 N=4: 0 of 2736 not opened
+c=3 speed 6 N=2: 4 of 64 not opened
+c=3 speed 6 N=3: 0 of 768 not opened
+c=3 speed 6 N=4: 0 of 2736 not opened
+c=5 speed 10 N=2: 0 of 64 not opened
+c=5 speed 10 N=3: 4 of 768 not opened
+c=5 speed 10 N=4: 0 of 2736 not opened
+c=5 speed 5 N=2: 0 of 64 not opened
+c=5 speed 5 N=3: 0 of 768 not opened
+c=5 speed 5 N=4: 0 of 2736 not opened
+c=5 speed 6 N=2: 4 of 64 not opened
+c=5 speed 6 N=3: 0 of 768 not opened
+c=5 speed 6 N=4: 0 of 2736 not opened
+c=5 speed 7 N=2: 0 of 64 not opened
+c=5 speed 7 N=3: 0 of 768 not opened
+c=5 speed 7 N=4: 0 of 2736 not opened
+c=5 speed 8 N=2: 0 of 64 not opened
+c=5 speed 8 N=3: 0 of 768 not opened
+c=5 speed 8 N=4: 0 of 2736 not opened
+c=5 speed 9 N=2: 0 of 64 not opened
+c=5 speed 9 N=3: 0 of 768 not opened
+c=5 speed 9 N=4: 0 of 2736 not opened
+diagonal (1,1): opened 0 of 832
+diagonal (2,1): opened 0 of 1664
+diagonal (2,2): opened 0 of 832
+diagonal (3,1): opened 0 of 1664
+diagonal (3,2): opened 0 of 1664
+diagonal (3,3): opened 392 of 832
+v=1 shape 0 struck 2: stopped one is pushed again at step 16; after 80 steps it has 0, the chain 1
+v=2 shape 0 struck 2: stopped one is pushed again at step 8; after 80 steps it has 0, the chain 2
+[cpu 2.494s rc=0; K1 used 73.989 of 170]

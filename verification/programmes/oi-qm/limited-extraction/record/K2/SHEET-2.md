@@ -1,0 +1,2 @@
+# K2 sheet 2
+JOINT D says one can't afford catching waste (free retries) but calls prepared wind only "up to one extra digit per prepared digit". Expect: ONE known wind digit, at the first contact only, also gives both digits of a carrier when a half-known spare exists (contact 1 makes the spare fully known, carrier unharmed): fewest values of U = 1 at L=3, though nothing is caught. Without a spare: stays 2. If 2 with spare: my remark is refuted.

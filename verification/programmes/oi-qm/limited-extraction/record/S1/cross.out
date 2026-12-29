@@ -1,0 +1,11 @@
+P1 one-to-one rules 720 violations 0 (tokens told apart in 640 ) | other rules 45936 violations 44352
+P1 wind k 2 {'one': True, 'viol': 0, 'classes': {0: 2}, 'tokens': 2, 'matter': (32, 32)}
+   control inert waste {'one': False, 'viol': 16, 'classes': {0: 2, 1: 1}, 'tokens': 2, 'matter': (32, 32)}
+P1 wind k 3 {'one': True, 'viol': 0, 'classes': {0: 4}, 'tokens': 4, 'matter': (96, 96)}
+   control inert waste {'one': False, 'viol': 48, 'classes': {0: 4, 1: 1}, 'tokens': 4, 'matter': (96, 96)}
+P2 shares {(0,): (0.0, 0.0, 0.0), (1,): (0.0, 0.0, 0.0), (2,): (0.0, 0.0, 0.0), (0, 1): (1.0, 1.0, 2.0), (0, 2): (1.0, 1.0, 2.0), (1, 2): (1.0, 1.0, 2.0), (0, 1, 2): (1.0, 1.0, 2.0)}
+P2 plain copy {(0,): (1.0, 0.0, 1.0), (1,): (1.0, 0.0, 1.0), (2,): (1.0, 0.0, 1.0), (0, 1): (1.0, 0.0, 1.0), (0, 2): (1.0, 0.0, 1.0), (1, 2): (1.0, 0.0, 1.0), (0, 1, 2): (1.0, 1.0, 2.0)}
+P3 4a mod 2 (y=x, y=coarse x, carrier untouched, coarse p untouched, helper x back): {(True, True, True, True, True): 16}
+P3 4a mod 4 (y=x, y=coarse x, carrier untouched, coarse p untouched, helper x back): {(True, True, True, True, True): 96, (True, True, False, True, True): 32, (False, True, True, True, True): 96, (False, True, False, True, True): 32}
+P3 machine, 20000 runs in a row, errors: 0 | control without renewal: 7441
+[cpu 1.317s rc=0; S1 used 1.395 of 200]

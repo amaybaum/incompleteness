@@ -1,0 +1,11 @@
+matter-token, count whole numbers -8..8 : one-to-one True onto True
+matter-token, count 3 : one-to-one True onto True
+matter-matter one-to-one: True
+T 1 tokens t=0,0: both digits known at step 2 | t=0,-1: both digits known at step 2
+T 2 tokens t=0,0: both digits known at step 3 | t=0,-1: both digits known at step 3
+T 3 tokens t=0,0: both digits known at step 4 | t=0,-1: both digits known at step 4
+T 4 tokens t=0,0: both digits known at step 5 | t=0,-1: both digits known at step 5
+T 5 tokens t=0,0: both digits known at step 6 | t=0,-1: both digits known at step 6
+whole numbers, tokens 0,-1: never in 7 steps, 5738 situations
+whole numbers + pairing-keeping gate between full pairs: both digits known at step 3 | spare pair made from a bare (0,0): both digits known at step 4
+[cpu 0.779s rc=0; K1 used 102.565 of 170]

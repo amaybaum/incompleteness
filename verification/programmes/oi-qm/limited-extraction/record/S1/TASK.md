@@ -1,0 +1,4 @@
+# S1: build a protecting law
+Read ../COMMON.md and ../S-SETTING.md. Your name for run.sh: S1 (share 120 s). Finish by 13:27 UTC.
+**Question.** Is there a classical law, with its start, that selectively protects a record against every apparatus made of the same world? Build the best one you can, or several of different kinds, and say exactly which physical feature does the protecting. Include observers' needs: insiders must still be able to make some lasting record and act on it.
+**Wanted:** (1) an explicit law and start; (2) a proof or complete check of the late usefulness; (3) a bound on early extraction that holds for EVERY apparatus the law allows, or the exact class it covers; (4) how the protected amount grows with the number of cells; (5) your own attack on it, using the list; (6) the full bill. If all your attempts break, say how each breaks and whether the breaks have one cause.

@@ -1,0 +1,6 @@
+# S1, second task: how lost is lost? (30 minutes from your start; share now 200 s in total)
+You may now read ../O1/REPORT.md, ../S2/REPORT.md, ../PHASE2/COPYING.md. Your first report stays as it is. Write CROSS.md (at most 90 lines).
+**A. Check O1**: Lemma 1, Theorems 2 and 3, 4a to 4c, the machine and its induction. Try to break the limit with coordinated observers, returning waste, correlated supplies. Verdict per item.
+**B. "Nobody downwind" replaced by physics.** In your law and in O1's setting: waste flies off at finite speed in d = 1, 2, 3 dimensions and matter is scattered with some density, or observers chase it at lower or equal speed, or many observers cooperate over a region of size L for a time T. What is the chance, or the time, or the resources needed to restore the record? Give a law-independent lower or upper bound if you can (finite speed, one-to-one, finite cells): when does a record become irretrievable for observers confined to a region? What does irretrievability cost in fresh supply?
+**C. Many copies.** Can protected information be recorded redundantly for its USE (one answer, everywhere known) and still stay protected in the rest? What fixes which part becomes public?
+Keep proofs complete; one exact small check with a control.

@@ -1,0 +1,16 @@
+pairs on a line, c=3: 2276148 states, not undone 0, energy/momentum/law faults 0; opened 97508 closed 97508 pair clause 768
+ 1500 crowds x 14 steps: with energy/momentum/law faults 0, not undone 0; opened 27334 closed 27334 pair clause 16
+CONTROL sigma not flipped: 1500 crowds x 14 steps: with energy/momentum/law faults 64, not undone 0; opened 26009 closed 25945 pair clause 20
+axis speed 1               hits   3572 | not taken up at contact 0 | some bond opened 0 | stopped particle moves again later 349
+axis speed 2               hits   3572 | not taken up at contact 0 | some bond opened 0 | stopped particle moves again later 376
+axis speed 3               hits   3572 | not taken up at contact 0 | some bond opened 0 | stopped particle moves again later 258
+axis speed 4               hits   3572 | not taken up at contact 0 | some bond opened 213 | stopped particle moves again later 214
+axis speed 5               hits   3572 | not taken up at contact 0 | some bond opened 3568 | stopped particle moves again later 455
+axis speed 6               hits   3572 | not taken up at contact 0 | some bond opened 3564 | stopped particle moves again later 486
+diagonal, larger part 1    hits   3572 | not taken up at contact 0 | some bond opened 0 | stopped particle moves again later 97
+diagonal, larger part 2    hits  10716 | not taken up at contact 0 | some bond opened 0 | stopped particle moves again later 135
+diagonal, larger part 3    hits  17860 | not taken up at contact 0 | some bond opened 1793 | stopped particle moves again later 491
+diagonal, larger part 4    hits  25004 | not taken up at contact 0 | some bond opened 10534 | stopped particle moves again later 2004
+first opening with speeds <=3: N=3 code=0 struck=0 v=(-3,-3)
+two equal cold 3-chains on the same sites: 4608 hits, body changed in 0; one cold loose particle resting on the middle site: 4608 landings, reacted 1536
+[cpu 8.044s rc=0; K1 used 64.314 of 170]

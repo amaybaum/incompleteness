@@ -1,0 +1,6 @@
+# W1 sheet 4 (after T3b,T4b, T5 first try)
+Seen: T5 first try had a core only as high as the well, particles sat on one another and the sheet blew up on contact: results of modes 2,3 of f4 void, energy table (mode 1) redone too. New core: for r<1 V=-eps+k(1-r)^2/2, k=8eps/s^2 (height 20 eps).
+New paper claims to be checked: (i) 2E >= P^2/N - w^2*(bonds) in every state; so a cold body of N kicked by d with d^2(1-1/N) < w^2 can never lose a bond. (ii) breaking by a projectile run backwards = formation of a body out of loose particles.
+T6 projectile d=1..200, all phases (step 5), on cold pair / body 3,4: smallest d with fewer bonds at the end than before; must satisfy d^2 n/(n+1) >= w^2. Then take a full break-up of a pair, turn it round, and see the three loose particles form the pair, check it lasts 10000 steps. Refute: a break below the bound; no break at all.
+T7 random inner motion (all p_i uniform in -v..v), N=2..8, plane bent bodies too: smallest v with a bond lost; bound (i) checked on every state on the way. Control: bound with P^2/N replaced by 2P^2/N must be violated.
+T8 trace of the hit in the medium: body speed D=31..90 on resting medium: number of different inner states of the medium afterwards, still present unchanged (one period 2*12 later).
