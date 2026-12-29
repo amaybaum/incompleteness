@@ -1,0 +1,12 @@
+Cubic rule: 16 phase/command pairs x 4 ticks x 117 sites agree
+Real dimensions of commutants: phase plane 2 both controls on triples 1
+Six classical vertices closed for perpendicular controls; pointer and reversal OK
+Distinct repeated-block states through 64: 65
+slots 1 input/query pairs 2 probabilities 1 or 49/625
+slots 2 input/query pairs 8 probabilities 1 or 49/625
+slots 3 input/query pairs 24 probabilities 1 or 49/625
+slots 4 input/query pairs 64 probabilities 1 or 49/625
+slots 5 input/query pairs 160 probabilities 1 or 49/625
+slots 6 input/query pairs 384 probabilities 1 or 49/625
+Five-slot linear encoders into two Z/4 coordinates modulo slot order: 15504
+Necessary worst-case absolute probability error for that capacity: 288/625
