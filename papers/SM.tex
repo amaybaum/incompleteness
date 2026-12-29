@@ -2574,16 +2574,17 @@ torus this fails at large \(T\), since the rule has finite order: for
 \texttt{independence\_any\_start}, \texttt{mean\_of\_product} and
 \texttt{present\_values\_independent} in
 \texttt{OIBridge/LocalIndependence.lean}; the failure at \(T=R+S+1\)
-rests on the proof above, with an exact check of small cases in
-\texttt{bound.py} of the research record
+rests on the proof above, with an exact check of small cases in the
+research record
 \texttt{verification/programmes/gravity/local-obstructions/}.)
 
 \emph{Scope.} The theorem concerns two moments and one initial law. For
-one region at both moments, \(B=B'\) a box, independence is already part
-of the preceding theorem; the case of different regions gives the
-correlations as a function of displacement. The state at one time still
-determines the state at every other time. Quantities at three moments
-need not be independent: for a prime \(p\mid q\) the relation
+one region at both moments, \(B=B'\) a box, independence is already
+given by the preceding theorem (for \(T\ge\ell+1\) in its Lean form);
+the case of different regions gives the correlations as a function of
+displacement. The state at one time still determines the state at every
+other time. Quantities at three moments need not be independent: for a
+prime \(p\mid q\) the relation
 \(x_{t+p}+x_{t-p}\equiv\sum_jx_t(\cdot\pm p\hat e_j)\pmod p\) holds at
 every site. For \(d=1\) the statement fails, since
 \(y_t(n)=x_t(n)-x_{t-1}(n-1)\) satisfies \(y_{t+1}(n)=y_t(n+1)\), so a
@@ -2722,7 +2723,8 @@ whole shell, not for the existence of that invariant ensemble. The exact
 linear rule over \(\mathbb Z/q\mathbb Z\) conserves \(E\) below only
 modulo \(q\); its large modular-energy shells split into many cycles.
 The rounded rule has no nonconstant polynomial invariant of degree at
-most two in the computed instances, and for \(d\ge2\) and \(q\ge5\) no
+most two in the computed instances, and for \(d\ge2\) and \(q\ge5\) on
+\(\mathbb Z^d\) and on tori large compared with their range, no
 nonconstant conserved sum of finite-range real densities (\emph{Theorem
 (no local energy with real values)} below). Neither fact supplies the
 required real positive-definite conserved energy. For the real lift of
@@ -2887,14 +2889,16 @@ large. So \(\hat E=0\). For the rounded rule the proof compares mixed
 differences of \(E\) under changes at two sites; it is given in the
 research record
 \texttt{verification/programmes/gravity/local-obstructions/PROOFS.md}.
-On such a torus, whether \(\sum_nh_n\) is conserved under a change at
-one site depends only on a box of at most \(2w+3\) sites along each
-axis, which does not overlap itself. The periodically repeated densities
-are therefore conserved on \(\mathbb Z^d\), where the first part
-applies. (kernel: \texttt{basic\_rule\_no\_conserved\_quantity} and
+On a torus as in the statement, whether \(\sum_nh_n\) is conserved under
+a change at one site depends only on a box of at most \(2w+3\) sites
+along each axis, which does not overlap itself. The periodically
+repeated densities are therefore conserved on \(\mathbb Z^d\), where the
+first part applies. (kernel:
+\texttt{basic\_rule\_no\_conserved\_quantity} and
 \texttt{torus\_basic\_rule} for the selected rule;
-\texttt{rounded\_rule\_no\_local\_energy} and, on the torus,
-\texttt{torus\_any\_window} for the rounded rule; all in
+\texttt{rounded\_rule\_no\_local\_energy} (real values),
+\texttt{any\_window\_no\_conserved\_quantity} (complex values) and, on
+the torus, \texttt{torus\_any\_window} for the rounded rule; all in
 \texttt{OIBridge/LocalEnergy.lean}) \(\square\)
 
 \emph{Scope.} The theorem excludes exactly conserved sums of
@@ -5421,9 +5425,10 @@ That the realized bijection samples the on-shell measure is the
 stationary-law hypothesis of §4.2, which is open: the exact linear rule
 conserves its energy only modulo \(q\) and its large energy shells split
 into many cycles, and the rounded bijection conserves, for \(d\ge2\) and
-\(q\ge5\), no nonconstant sum of finite-range real densities (§4.2).
-Second, the canonical map from the \(\mathbb{Z}/q\mathbb{Z}\)-valued
-matter data to the group is the exponential
+\(q\ge5\), no nonconstant sum of real densities whose range is small
+compared with the lattice (§4.2). Second, the canonical map from the
+\(\mathbb{Z}/q\mathbb{Z}\)-valued matter data to the group is the
+exponential
 \(M(\mathbf{n}, \hat e_j) = \exp\!\big(\tfrac{2\pi i}{q}\,\mathrm{Lie}\,[\phi(\mathbf{n}+\hat e_j) - \phi(\mathbf{n})]\big)\)
 --- the composite of the canonical roots-of-unity homomorphism
 \(\mathbb{Z}/q\mathbb{Z} \to \mathrm{U}(1)\) with the Lie exponential
@@ -8644,18 +8649,19 @@ dividing \(L\) (§4.2, \emph{Remark (cycle structure of the exact linear
 rule)}), so that rule does not satisfy linear dynamics and cycle
 ergodicity jointly, and whether the rounded bijection samples any energy
 shell remains open (§4.2, §7.5): its tested quadratic-energy level sets
-are not invariant, and for \(d\ge2\) and \(q\ge5\) no nonconstant
-finite-range real energy is exactly conserved (§4.2). If Layer 2
-coefficients (Cond 2 ratio at 2(b) status, D11 mechanism, D10 K-value,
-\(\delta_0\) threshold --- all at Layer 2(a)-tractable or 2(b) status)
-are fixed by the discretization scheme, they are \emph{all} functions of
-the same underlying discretization choices --- they are not independent
---- and the framework's empirical matches at sub-percent / sub-σ
-precision (Cond 2 at 0.6σ on the sum rule, \(m_u/m_d\) at 0.6\%) are
-tighter tests of discretization scheme than they appear as tests of
-``generic bijection alignment.'' Cross-prediction consistency is then a
-meaningful test within structural clusters; the cubic-group
-\(T_1\)-Casimir cluster of §7.7 is one such successful test.
+are not invariant, and for \(d\ge2\) and \(q\ge5\) no nonconstant real
+energy with a range small compared with the lattice is exactly conserved
+(§4.2). If Layer 2 coefficients (Cond 2 ratio at 2(b) status, D11
+mechanism, D10 K-value, \(\delta_0\) threshold --- all at Layer
+2(a)-tractable or 2(b) status) are fixed by the discretization scheme,
+they are \emph{all} functions of the same underlying discretization
+choices --- they are not independent --- and the framework's empirical
+matches at sub-percent / sub-σ precision (Cond 2 at 0.6σ on the sum
+rule, \(m_u/m_d\) at 0.6\%) are tighter tests of discretization scheme
+than they appear as tests of ``generic bijection alignment.''
+Cross-prediction consistency is then a meaningful test within structural
+clusters; the cubic-group \(T_1\)-Casimir cluster of §7.7 is one such
+successful test.
 
 \textbf{Selection problem.} The framework characterizes a constrained
 class of substratum bijections (above) and derives empirical predictions
@@ -9955,4 +9961,4 @@ double-\(\beta\) decay in \(\mathrm{SU}(2)\times\mathrm{U}(1)\)
 theories,'' \emph{Phys. Rev.~D} \textbf{25}, 2951 (1982).
 
 \end{document}
-% source-sha256: d7d100aab21942cb10ca82d59a4462ebd9f93361b4a94420494a127c711fc796
+% source-sha256: 6efc96f4de02aca55f6308bf4c7def04ff0bc582acd09ae8751575557dfe885e

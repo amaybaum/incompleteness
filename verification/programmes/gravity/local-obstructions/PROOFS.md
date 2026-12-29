@@ -107,7 +107,7 @@ If the coordinates of two sites of $R$ along axis $i$ differ by at most $w_i-1$ 
 | Statement | Lean | Paper only |
 |---|---|---|
 | Fronts, any abelian group, $2T>W+W'$ | `fronts` in `BasicRuleFronts` | |
-| Independence of two regions | `independence` in `LocalIndependence`, `independence_any_start`, `cubes_independent` | |
+| Independence of two regions | `independence`, `independence_any_start`, `cubes_independent` in `LocalIndependence` | |
 | Mean of a product is the product of the means | `LocalIndependence.mean_of_product` | Sum over displacements at fixed wave number |
 | Present values | `LocalIndependence.present_values_independent` | |
 | The law of independent uniform values is invariant | `LocalIndependence.even_count_invariant` | |
