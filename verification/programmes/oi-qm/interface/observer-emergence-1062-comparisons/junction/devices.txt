@@ -1,0 +1,19 @@
+Two alternative cubes, 600/600 single faults repaired after isolation.
+Two-bit readout at 7, first mismatch [7, 8]
+(0, 0) 18d8c 018c0 00000 00000 00000 00000 00000
+(0, 1) 63063 018c0 00000 00000 00000 00000 00000
+(1, 0) 18d8c 00000 018c0 018c0 00000 00000 00000
+(1, 1) 018c0 00000 018c0 018c0 00000 00000 00000
+Distances [16, 12, 20, 28, 20, 8]
+Physical outer row/column ablation changes final result on 12 of 16 prefixes
+All 2800 settled-state flips repaired.
+tick / decode both at 7 / correct isolated record at 14 / both
+0 108 98 98
+1 113 98 98
+2 127 113 113
+3 129 127 127
+4 155 149 147
+5 151 139 139
+6 171 153 153
+7 175 151 151
+PASS

@@ -6,6 +6,8 @@ Can a site in a random world become a reusable recorder, and what must the updat
 
 ## Reading order
 
+**29 December junction supplement.** [The 5 × 5 study](junction/REPORT.md) gives an explicit decoder for two messages, eight entrance faults that erase the second message and a limit on exact feeding for any finite length. The alternative encoding census assumes a common last slice. Run `sh junction/replay.sh` for the [checks](junction/README.md).
+
 **29 December receiver supplement.** [A finite receiver](receiver/REPORT.md) uses stored information to control a later firing. All single-site faults in the settled record heal, but the entrance closes. Check the difference between failure of exact matching and a permanent cut. Run `sh receiver/replay.sh` here for the [receiver checks](receiver/README.md).
 
 **29 December supplement.** [Finite-width transport](channel/REPORT.md) adds a separate tetrahedral comparison. Its [standalone checks](channel/README.md) require a C++17 compiler. Run `sh channel/replay.sh` and `python3 channel/three.py` here in addition to the original seven controls. A continuing stream does not by itself supply a working physical receiver.

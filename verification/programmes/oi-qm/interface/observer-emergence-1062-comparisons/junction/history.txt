@@ -1,0 +1,11 @@
+tick / distinguishable at 7 / by history / minimum distinct histories
+0 122 124 1
+1 131 139 2
+2 139 139 2
+3 152 157 2
+4 171 171 3
+5 169 175 4
+6 175 175 4
+7 175 175 4
+All eight single deletions at tick 1 leave a permanent blank at x=-1 by tick 5.
+PASS
