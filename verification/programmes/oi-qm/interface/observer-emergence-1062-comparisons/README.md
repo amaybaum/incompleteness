@@ -6,6 +6,8 @@ Can a site in a random world become a reusable recorder, and what must the updat
 
 ## Reading order
 
+**29 December reusable receiver supplement.** [The same cube can act repeatedly](reuse/REPORT.md) when the two sources supply matching bits on a schedule. A changed input pattern restores all 96 protected sites every five ticks. Conflicting copies can cut the channel. Compare [one-use fault rejection](selector/REPORT.md) with [the reuse checks](reuse/README.md). Run `sh reuse/replay.sh` from this directory.
+
 **29 December physical selector supplement.** [One cube can act on the intact input](selector/REPORT.md) after a single check-site flip. The timed experiment isolates the stored fault pattern and needs a scheduled write. Its final state repairs single-site damage but isolates the output. Run `sh selector/replay.sh` for the [checks](selector/README.md).
 
 **29 December independent paths supplement.** [The path and encoding study](paths/REPORT.md) shows how a retreating end writes a permanent bit every nine ticks. Two live paths tolerate one physical flip with a supplied decoder. Two finished records can be ambiguous. Three suffice with a supplied majority vote. Run `sh paths/replay.sh` for the [checks](paths/README.md).

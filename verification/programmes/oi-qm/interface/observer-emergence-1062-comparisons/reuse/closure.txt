@@ -1,0 +1,2 @@
+independent initial 17 states 53226 nonfiring 29856 without immediate cut 0
+mirrored initial 9 states 10048 nonfiring 5862 without immediate cut 1366
