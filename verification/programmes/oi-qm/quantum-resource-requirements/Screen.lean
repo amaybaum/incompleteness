@@ -202,19 +202,13 @@ theorem data_count (xs : List X) (ms : List M) (vs : List V)
     simpa using in_words ((rs (send x)).map (bit x))
   simpa using Nat.le_trans (ig.length_le_of_subset cover) (budget ms rs k short)
 
-/-- For a menu of distinct labels each admitting an exact deterministic
-    parity answer from an a-bit message, twice its size is at most a(a+1).
-    The answering pair may depend on the message and the query. -/
-theorem exact_limit (xs : List X) (ms : List M) (vs : List V) (qs : List Q)
-    (send : X → M) (bit : X → V → Bool) (label : V → V → Q)
+theorem small_class (xs : List X) (ms : List M) (vs : List V)
+    (send : X → M) (bit : X → V → Bool)
     (a : Nat) (capacity : ms.length ≤ 2^a)
     (good : xs.Nodup) (full : xs.length = 2^vs.length)
     (range : ∀ x ∈ xs, send x ∈ ms)
-    (diff : ∀ x ∈ xs, ∀ y ∈ xs, (∀ i ∈ vs, bit x i = bit y i) → x = y)
-    (queries : qs.Nodup) (sym : ∀ i j, label i j = label j i)
-    (answer : ∀ m ∈ ms, ∀ q ∈ qs, ∃ i ∈ vs, ∃ j ∈ vs, i ≠ j ∧ label i j = q ∧
-        ∃ z : Bool, ∀ x, send x = m → (bit x i ^^ bit x j) = z) :
-    2 * qs.length ≤ a * (a+1) := by
+    (diff : ∀ x ∈ xs, ∀ y ∈ xs, (∀ i ∈ vs, bit x i = bit y i) → x = y) :
+    ∃ m ∈ ms, ∃ r d, Split (same send bit m) vs r d ∧ d.length ≤ a := by
   have all := fun m => split _ (eqv send bit m) vs
   let rs := fun m => Classical.choose (all m)
   have h1 : ∀ m, ∃ ds, Split (same send bit m) vs (rs m) ds :=
@@ -233,15 +227,7 @@ theorem exact_limit (xs : List X) (ms : List M) (vs : List V) (qs : List Q)
   intro bad
   have hard : ∀ m ∈ ms, a < (ds m).length := by
     intro m hm
-    have sub : qs ⊆ labels label (ds m) := by
-      intro q hq
-      obtain ⟨i,hi,j,hj,ne,h,z,ok⟩ := answer m hm q hq
-      rw [← h]
-      exact covered (eqv send bit m) (s m) label sym hi hj ne (fixed send bit m i j z ok)
-    have l := Nat.mul_le_mul_left 2 (queries.length_le_of_subset sub)
-    rw [labels_size] at l
-    exact Nat.lt_of_not_ge fun small =>
-      bad (Nat.le_trans l (Nat.mul_le_mul small (Nat.succ_le_succ small)))
+    exact Nat.lt_of_not_ge fun small => bad ⟨m,hm,rs m,ds m,s m,small⟩
   have short : ∀ m ∈ ms, (rs m).length ≤ vs.length - (a+1) := by
     intro m hm
     have := (s m).size
@@ -256,9 +242,151 @@ theorem exact_limit (xs : List X) (ms : List M) (vs : List V) (qs : List Q)
   have hh := hard m hm
   omega
 
+/-- For a menu of distinct labels each admitting an exact deterministic
+    parity answer from an a-bit message, twice its size is at most a(a+1).
+    The answering pair may depend on the message and the query. -/
+theorem exact_limit (xs : List X) (ms : List M) (vs : List V) (qs : List Q)
+    (send : X → M) (bit : X → V → Bool) (label : V → V → Q)
+    (a : Nat) (capacity : ms.length ≤ 2^a)
+    (good : xs.Nodup) (full : xs.length = 2^vs.length)
+    (range : ∀ x ∈ xs, send x ∈ ms)
+    (diff : ∀ x ∈ xs, ∀ y ∈ xs, (∀ i ∈ vs, bit x i = bit y i) → x = y)
+    (queries : qs.Nodup) (sym : ∀ i j, label i j = label j i)
+    (answer : ∀ m ∈ ms, ∀ q ∈ qs, ∃ i ∈ vs, ∃ j ∈ vs, i ≠ j ∧ label i j = q ∧
+        ∃ z : Bool, ∀ x, send x = m → (bit x i ^^ bit x j) = z) :
+    2 * qs.length ≤ a * (a+1) := by
+  obtain ⟨m,hm,rs,ds,s,small⟩ := small_class xs ms vs send bit a capacity good full range diff
+  have sub : qs ⊆ labels label ds := by
+    intro q hq
+    obtain ⟨i,hi,j,hj,ne,h,z,ok⟩ := answer m hm q hq
+    rw [← h]
+    exact covered (eqv send bit m) s label sym hi hj ne (fixed send bit m i j z ok)
+  have l := Nat.mul_le_mul_left 2 (queries.length_le_of_subset sub)
+  rw [labels_size] at l
+  exact Nat.le_trans l (Nat.mul_le_mul small (Nat.succ_le_succ small))
+
+variable {n : Nat}
+
+def Covers (qs bs : List (BitVec n)) : Prop :=
+  ∀ z ∈ qs, ∃ i ∈ (0#n :: bs), ∃ j ∈ (0#n :: bs), i ^^^ j = z
+
+def offsets (ds : List (BitVec n × BitVec n)) :=
+  ds.map (fun e => e.1 ^^^ e.2)
+
+theorem rooted {R : BitVec n → BitVec n → Prop} (he : Equivalence R)
+    {vs rs : List (BitVec n)} {ds : List (BitVec n × BitVec n)}
+    (h : Split R vs rs ds) (i : BitVec n) (hi : i ∈ vs) :
+    ∃ k ∈ rs, R i k ∧ (i ^^^ k) ∈ (0#n :: offsets ds) := by
+  rcases h.cover i hi with a|⟨j,hj⟩
+  · exact ⟨i,a,he.refl _, by simp⟩
+  obtain ⟨hk,r⟩ := h.parent _ hj
+  exact ⟨j,hk,r,List.mem_cons_of_mem _ (List.mem_map.mpr ⟨_,hj,rfl⟩)⟩
+
+theorem shift (a b r : BitVec n) :
+    (a ^^^ r) ^^^ (b ^^^ r) = a ^^^ b := by
+  rw [BitVec.xor_assoc a r, BitVec.xor_comm b r, ← BitVec.xor_assoc r r b,
+      BitVec.xor_self, BitVec.zero_xor]
+
+theorem one_shift (a i : BitVec n) :
+    ∃ r, a ^^^ r = i ∧ ∀ t, a ^^^ t = i → t = r := by
+  refine ⟨a ^^^ i,?_,?_⟩
+  · rw [← BitVec.xor_assoc,BitVec.xor_self,BitVec.zero_xor]
+  · intro t ht
+    rw [← ht,← BitVec.xor_assoc,BitVec.xor_self,BitVec.zero_xor]
+
+def protocol (xs : List X) (vs qs : List (BitVec n))
+    (bit : X → BitVec n → Bool) (a : Nat) : Prop :=
+  ∃ (ms : List (List Bool)) (send : X → List Bool), ms.length ≤ 2^a ∧
+    (∀ x ∈ xs, send x ∈ ms) ∧
+    ∀ m ∈ ms, ∀ q ∈ qs, ∃ i ∈ vs, ∃ j ∈ vs, i ≠ j ∧ i ^^^ j = q ∧
+      ∃ z : Bool, ∀ x, send x = m → (bit x i ^^ bit x j) = z
+
+theorem cover_necessary (xs : List X) (vs qs : List (BitVec n))
+    (bit : X → BitVec n → Bool) (a : Nat)
+    (good : xs.Nodup) (full : xs.length = 2^vs.length)
+    (diff : ∀ x ∈ xs, ∀ y ∈ xs, (∀ i ∈ vs, bit x i = bit y i) → x = y)
+    (p : protocol xs vs qs bit a) :
+    ∃ bs, bs.length ≤ a ∧ Covers qs bs := by
+  obtain ⟨ms,send,cap,ran,ok⟩ := p
+  obtain ⟨m,hm,rs,ds,s,small⟩ := small_class xs ms vs send bit a cap good full ran diff
+  refine ⟨offsets ds,by simpa [offsets],?_⟩
+  intro z hz
+  obtain ⟨i,hi,j,hj,_,q,b,hb⟩ := ok m hm z hz
+  have e := eqv send bit m
+  obtain ⟨k,hk,rk,u⟩ := rooted e s i hi
+  obtain ⟨l,hl,rl,v⟩ := rooted e s j hj
+  have eq := s.distinct k hk l hl
+    (e.trans (e.symm rk) (e.trans (fixed send bit m i j b hb) rl))
+  subst l
+  exact ⟨_,u,_,v,(shift i j k).trans q⟩
+
+def relative (bs : List (BitVec n)) (bit : X → BitVec n → Bool)
+    (r : BitVec n) (x : X) :=
+  bs.map fun i => bit x (i ^^^ r) ^^ bit x r
+
+theorem decode {bs : List (BitVec n)} {bit : X → BitVec n → Bool} {r : BitVec n}
+    {x y : X} (h : relative bs bit r x = relative bs bit r y)
+    (i : BitVec n) (hi : i ∈ (0#n :: bs)) :
+    (bit x (i ^^^ r) ^^ bit x r) = (bit y (i ^^^ r) ^^ bit y r) := by
+  rcases List.mem_cons.mp hi with rfl | u
+  · simp
+  exact List.map_inj_left.mp h i u
+
+theorem recover {bs : List (BitVec n)} {bit : X → BitVec n → Bool}
+    (r : BitVec n) {x y : X} (h : relative bs bit r x = relative bs bit r y)
+    (i : BitVec n) (hi : i ∈ (0#n :: bs)) (j : BitVec n) (hj : j ∈ (0#n :: bs)) :
+    (bit x (i ^^^ r) ^^ bit x (j ^^^ r)) = (bit y (i ^^^ r) ^^ bit y (j ^^^ r)) := by
+  have a := decode h i hi
+  have b := decode h j hj
+  revert a b
+  generalize bit x (i ^^^ r) = u, bit x (j ^^^ r) = v, bit y (i ^^^ r) = w,
+    bit y (j ^^^ r) = z, bit x r = f, bit y r = g
+  cases u <;> cases v <;> cases w <;> cases z <;> cases f <;> cases g <;> decide
+
+theorem cover_sufficient (xs : List X) (vs qs : List (BitVec n))
+    (bit : X → BitVec n → Bool) (a : Nat) (all : ∀ i, i ∈ vs)
+    (nz : ∀ q ∈ qs, q ≠ 0#n) (r : BitVec n)
+    (bs : List (BitVec n)) (sz : bs.length ≤ a) (h : Covers qs bs) :
+    protocol xs vs qs bit a := by
+  refine ⟨words bs.length, relative bs bit r,?_,?_,?_⟩
+  · rw [words_length]; exact Nat.pow_le_pow_right (by decide) sz
+  · intro x _
+    simpa [relative] using in_words (relative bs bit r x)
+  · intro m _ q hq
+    obtain ⟨i,hi,j,hj,ij⟩ := h q hq
+    refine ⟨_, all (i ^^^ r), _, all (j ^^^ r), ?_, (shift i j r).trans ij, ?_⟩
+    · intro eq
+      have zero := (shift i j r).trans ij
+      rw [eq,BitVec.xor_self] at zero
+      exact nz q hq zero.symm
+    · by_cases used : ∃ x, relative bs bit r x = m
+      · obtain ⟨x,hx⟩ := used
+        exact ⟨_, fun y hy => recover r (hy.trans hx.symm) i hi j hj⟩
+      · exact ⟨false, fun x hx => (used ⟨x,hx⟩).elim⟩
+
+/-- Exact fixed-width feasibility is equivalent to covering the query list
+    by differences of at most a+1 points, including the origin. -/
+theorem iff_basis (xs : List X) (vs qs : List (BitVec n))
+    (bit : X → BitVec n → Bool) (a : Nat)
+    (good : xs.Nodup) (full : xs.length = 2^vs.length)
+    (diff : ∀ x ∈ xs, ∀ y ∈ xs, (∀ i ∈ vs, bit x i = bit y i) → x = y)
+    (all : ∀ i, i ∈ vs) (nz : ∀ q ∈ qs, q ≠ 0#n) :
+    protocol xs vs qs bit a ↔ ∃ bs, bs.length ≤ a ∧ Covers qs bs := by
+  constructor
+  · exact cover_necessary xs vs qs bit a good full diff
+  · rintro ⟨bs,sz,h⟩
+    exact cover_sufficient xs vs qs bit a all nz 0#n bs sz h
+
 #print axioms Screen.split
 #print axioms Screen.covered
 #print axioms Screen.labels_size
 #print axioms Screen.data_count
+#print axioms Screen.small_class
 #print axioms Screen.exact_limit
+#print axioms Screen.shift
+#print axioms Screen.one_shift
+#print axioms Screen.cover_necessary
+#print axioms Screen.recover
+#print axioms Screen.cover_sufficient
+#print axioms Screen.iff_basis
 end Screen
