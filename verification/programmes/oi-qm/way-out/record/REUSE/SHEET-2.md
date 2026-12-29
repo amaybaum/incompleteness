@@ -1,0 +1,4 @@
+# SHEET-2 (before mask.py), harmless return
+Model q=2: store P (N digits, out of reach), record (x_r,p_r), helper x_h=0,p_h=0. Pass 1: p_h += a.P, X_j -= a_j x_h. Kick (B1, al=1, be=0): x_h += x_r, p_r -= p_h. Pass 2 with fresh a': same gate. Helper returns; observers read all of it and the record, and keep k returned samples.
+Expect: S1 helper returns exactly (x_r, (a+a').P): one sample, coefficient c=a+a' uniform. S2 record opens iff a.P lies in the span of what observers hold. S3 control unmasked: opens at every use. S4 k<N kept: share opened about 2^(k-N) for this keep-a-basis attacker; k=N: almost all after N uses. S5 reading the helper between kick and mask: opens. S6 forward and back restores everything.
+Refuted if any of S1-S3, S5, S6 fails once, or S4 is off by more than a factor 2 at k=N-1, N-2.

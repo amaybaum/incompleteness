@@ -1,0 +1,7 @@
+N 16: recycled a, period N, memory N bits: right after use N 1.000 | look-ahead, 1 bit: 0.650 control blind coefficients 0.512 | weight-1 a, N bits: right in last third 1.000, control uniform a 0.493
+N 24: recycled a, period N, memory N bits: right after use N 1.000 | look-ahead, 1 bit: 0.657 control blind coefficients 0.495 | weight-1 a, N bits: right in last third 1.000, control uniform a 0.491
+N 32: recycled a, period N, memory N bits: right after use N 1.000 | look-ahead, 1 bit: 0.655 control blind coefficients 0.532 | weight-1 a, N bits: right in last third 1.000, control uniform a 0.504
+control fresh a, same N-bit attacker (N=24): 0.503
+masked waste, one stored equation, N=24: kick right 0.494
+helper caught before the second pass: kick digit right: True | control after the second pass with a' hidden from catcher: right in 0.49
+[cpu 0.964s rc=0; OPP used 16.179 of 130]

@@ -1,0 +1,10 @@
+S1/S6 helper is (x_r,(a+a').P), record p_r+a.P, and undone exactly: faults 0 of 2000
+S3 CONTROL unmasked, nothing kept: share opened 1.000
+S5 masked, helper read between kick and mask: 1.000
+S4 masked, keep k= 0: share opened over 48 uses 0.0009; uses after 2N: 0.0004; 2^(k+1-N)=0.0005
+S4 masked, keep k= 4: share opened over 48 uses 0.0087; uses after 2N: 0.0100; 2^(k+1-N)=0.0078
+S4 masked, keep k= 8: share opened over 48 uses 0.1024; uses after 2N: 0.1229; 2^(k+1-N)=0.1250
+S4 masked, keep k=10: share opened over 48 uses 0.3515; uses after 2N: 0.4332; 2^(k+1-N)=0.5000
+S4 masked, keep k=11: share opened over 48 uses 0.5892; uses after 2N: 0.7524; 2^(k+1-N)=1.0000
+S4 masked, keep k=12: share opened over 48 uses 0.7717; uses after 2N: 1.0000; 2^(k+1-N)=1.0000
+[cpu 1.266s rc=0; REUSE used 13.088 of 110]

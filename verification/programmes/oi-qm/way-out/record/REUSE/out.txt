@@ -1,0 +1,30 @@
+E1 crowds not undone: 0 of 300; contacts 1039
+E2 starts 414 against the formula, wrong: 0 []
+E3 all bodies in the ball : cells that left 4997 ; later contacts with a body of the ball 0
+E3 CONTROL mirrors outside : cells that left 4980 ; later contacts with a body of the ball 447
+E4 nobody ahead: contents left per history: 3
+   body behind and beside: contents left per history: 3
+   T-body on the line at height 1 : contents left per history: 1
+   T-body on the line at height 2 : contents left per history: 1
+   T-body on the line at height 7 : contents left per history: 1
+   T-body on the line at height 20 : contents left per history: 1
+   T-body starts beside the line, r=3, height 5, walks in: contents left per history: 3 ; with one more cell that meets it afterwards: contents left per history: 1
+   mirror ahead at 5 and T-body behind the record: contents left per history: 1
+   mirror ahead at 15 and T-body behind the record: contents left per history: 1
+   ring of 16 , T-body behind the record, time 8 : contents left per history: 3 ; time 32 : contents left per history: 1
+   ring of 24 , T-body behind the record, time 16 : contents left per history: 3 ; time 48 : contents left per history: 1
+E5 steps until the bound of Theorem C reaches 1 % (q=2, R0=40)
+   memory grows 0 per step: N=200: 1.05e+03 N=300: 1.1e+09 N=400: 1.15e+15 N=800: 1.39e+39
+   memory grows 0.001 per step: N=200: 759 N=300: 2.52e+04 N=400: 5.63e+04 N=800: 1.86e+05
+   memory grows 0.1 per step: N=200: 65.3 N=300: 353 N=400: 668 N=800: 1.97e+03
+   memory grows 1 per step: N=200: 10.8 N=300: 40.5 N=400: 72.1 N=800: 202
+   memory grows 4 per step: N=200: 3.38 N=300: 10.9 N=400: 18.8 N=800: 51.4
+E6 ring 50 : back at a resting ball after 46 , at a spreading one after 31
+E6 ring 100 : back at a resting ball after 96 , at a spreading one after 64
+E6 ring 200 : back at a resting ball after 196 , at a spreading one after 131
+E7 one-to-one site rules that mark a cell as used: 39764 ; of these with a mark that no body can take off: 0
+E8 MODEL growth 0.01 : catcher at rest reached up to 1.010/H, mirror sends back up to 0.505/H
+E8 MODEL growth 0.001 : catcher at rest reached up to 1.001/H, mirror sends back up to 0.500/H
+E9 two mirrors 5 apart keep 10 cells, all back after 2d ticks: True
+E9 two mirrors 20 apart keep 40 cells, all back after 2d ticks: True
+[cpu 3.246s rc=0; REUSE used 10.091 of 110]
