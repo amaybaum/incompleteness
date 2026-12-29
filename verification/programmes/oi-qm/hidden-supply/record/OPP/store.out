@@ -1,0 +1,9 @@
+store: N hidden digits, exact over all starts; T* = readings until some token is known to half a digit / fully; bound 2N / -
+ N 1 latest half-digit leak after 1 readings (bound 2 ) | latest full: 1 | not fully known within 6 : 0 | largest sum h 1.000 | violations 0
+ N 2 latest half-digit leak after 2 readings (bound 4 ) | latest full: 5 | not fully known within 9 : 0 | largest sum h 2.000 | violations 0
+ N 3 latest half-digit leak after 3 readings (bound 6 ) | latest full: 9 | not fully known within 12 : 0 | largest sum h 3.000 | violations 0
+ N 4 latest half-digit leak after 4 readings (bound 8 ) | latest full: 12 | not fully known within 15 : 0 | largest sum h 4.000 | violations 0
+ N 5 latest half-digit leak after 5 readings (bound 10 ) | latest full: 13 | not fully known within 18 : 0 | largest sum h 5.000 | violations 0
+ N 6 latest half-digit leak after 6 readings (bound 12 ) | latest full: 12 | not fully known within 21 : 0 | largest sum h 6.000 | violations 0
+ N 7 latest half-digit leak after 7 readings (bound 14 ) | latest full: 17 | not fully known within 24 : 0 | largest sum h 7.000 | violations 0
+[cpu 0.998s rc=0; OPP used 0.998 of 150]

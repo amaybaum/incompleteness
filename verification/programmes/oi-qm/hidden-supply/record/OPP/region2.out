@@ -1,0 +1,18 @@
+loose cells 0 N 2 cycles until both digits of the foreign pair are facts [None, None, None, None, None, None, None, None, None, None] = readings/4
+loose cells 0 N 4 cycles until both digits of the foreign pair are facts [None, None, None, None, None, None, None, None, None, None] = readings/4
+loose cells 0 N 8 cycles until both digits of the foreign pair are facts [None, None, None, None, None, None, None, None, None, None] = readings/4
+loose cells 0 N 16 cycles until both digits of the foreign pair are facts [None, None, None, None] = readings/4
+loose cells 0 N 24 cycles until both digits of the foreign pair are facts [None, None, None, None] = readings/4
+loose cells 1 N 2 cycles until both digits of the foreign pair are facts [None, None, None, None, None, None, None, None, None, None] = readings/4
+loose cells 1 N 4 cycles until both digits of the foreign pair are facts [None, None, None, None, None, None, None, None, None, None] = readings/4
+loose cells 1 N 8 cycles until both digits of the foreign pair are facts [None, None, None, None, None, None, None, None, None, None] = readings/4
+loose cells 1 N 16 cycles until both digits of the foreign pair are facts [None, None, None, None] = readings/4
+loose cells 1 N 24 cycles until both digits of the foreign pair are facts [None, None, None, None] = readings/4
+loose cells 2 N 2 cycles until both digits of the foreign pair are facts [None, None, None, None, None, None, None, None, None, None] = readings/4
+loose cells 2 N 4 cycles until both digits of the foreign pair are facts [None, None, None, None, None, None, None, None, None, None] = readings/4
+loose cells 2 N 8 cycles until both digits of the foreign pair are facts [None, None, None, None, None, None, None, None, None, None] = readings/4
+loose cells 2 N 16 cycles until both digits of the foreign pair are facts [None, None, None, None] = readings/4
+loose cells 2 N 24 cycles until both digits of the foreign pair are facts [None, None, None, None] = readings/4
+control fresh digits, 40 cycles: [None, None, None, None, None, None]
+control no exchange after the first: [None, None, None, None, None, None]
+[cpu 9.437s rc=0; OPP used 14.126 of 150]

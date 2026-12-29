@@ -1,0 +1,18 @@
+loose known cells 0 N 2 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 0 N 4 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 0 N 8 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 0 N 16 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 0 N 32 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1] = readings/4
+loose known cells 1 N 2 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 1 N 4 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 1 N 8 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 1 N 16 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 1 N 32 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1] = readings/4
+loose known cells 2 N 2 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 2 N 4 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 2 N 8 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 2 N 16 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = readings/4
+loose known cells 2 N 32 cycles until both digits of the foreign pair are facts [1, 1, 1, 1, 1] = readings/4
+control fresh digits, 40 cycles: [1, 1, 1, 1, 1, 1]
+control no exchange after the first: [1, 1, 1, 1, 1, 1]
+[cpu 0.207s rc=0; OPP used 4.689 of 150]

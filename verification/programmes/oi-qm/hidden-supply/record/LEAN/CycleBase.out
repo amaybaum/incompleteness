@@ -1,0 +1,40 @@
+CycleBase.lean:45:6: warning: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CycleBase.lean:336:0: warning: automatically included section variable(s) unused in theorem `Cycle.block_shift`:
+  [DecidableEq T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CycleBase.lean:398:18: warning: Unused tactic linter: `simp [run, List.ofFn_succ]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CycleBase.lean:398:18: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CycleBase.lean:476:66: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CycleBase.lean:476:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CycleBase.lean:473:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+CycleBase.lean:493:0: warning: automatically included section variable(s) unused in theorem `Cycle.ask_sum`:
+  [DecidableEq J]
+  [DecidableEq T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] [DecidableEq T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Cycle.names_all' depends on axioms: [propext, Quot.sound]
+'Cycle.code_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle.cycle_repairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle.cycles_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle.repairs_and_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 16.91s rc=0; LEAN used 48.491 of 240]

@@ -1,0 +1,41 @@
+KickBase.lean:318:12: warning: This simp argument is unused:
+  fun j l => (ent (K := K) (J := J) (T := T) j l).2.2.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fun j l => (ent (K := K) (J := J) (T := T) j l).1,
+    fun j l => (ent (K := K) (J := J) (T := T) j l).2.1, fun j l => (ent (K := K) (J := J) (T := T) j l).2.2.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KickBase.lean:318:67: warning: This simp argument is unused:
+  fun j l => (ent (K := K) (J := J) (T := T) j l).2.2.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fun j l => (ent (K := K) (J := J) (T := T) j l).1,
+    fun j l => (ent (K := K) (J := J) (T := T) j l).2.1, fun j l => (ent (K := K) (J := J) (T := T) j l).2.2.1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KickBase.lean:323:21: warning: This simp argument is unused:
+  fun j l => (ent (K := K) (J := J) (T := T) j l).1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fun j l => (ent (K := K) (J := J) (T := T) j l).2.1,
+    fun j l => (ent (K := K) (J := J) (T := T) j l).2.2.1, fun j l => (ent (K := K) (J := J) (T := T) j l).2.2.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KickBase.lean:323:72: warning: This simp argument is unused:
+  fun j l => (ent (K := K) (J := J) (T := T) j l).2.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fun j l => (ent (K := K) (J := J) (T := T) j l).1,
+    fun j l => (ent (K := K) (J := J) (T := T) j l).2.2.1, fun j l => (ent (K := K) (J := J) (T := T) j l).2.2.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Kick.contacts_undone' depends on axioms: [propext, Quot.sound]
+'Kick.asked_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kick.run_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kick.after_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kick.kick_after_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kick.kick_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kick.control_token' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kick.control_token_returns' depends on axioms: [propext, Quot.sound]
+[cpu 11.432s rc=0; LEAN used 31.581 of 240]
