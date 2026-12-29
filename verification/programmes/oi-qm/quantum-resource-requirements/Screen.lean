@@ -390,3 +390,14 @@ theorem iff_basis (xs : List X) (vs qs : List (BitVec n))
 #print axioms Screen.cover_sufficient
 #print axioms Screen.iff_basis
 end Screen
+
+#print axioms Screen.eqv
+#print axioms Screen.fixed
+#print axioms Screen.parent_label
+#print axioms Screen.cross_label
+#print axioms Screen.words_length
+#print axioms Screen.in_words
+#print axioms Screen.map_count
+#print axioms Screen.budget
+#print axioms Screen.rooted
+#print axioms Screen.decode

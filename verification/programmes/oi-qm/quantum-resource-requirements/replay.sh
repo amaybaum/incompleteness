@@ -11,7 +11,7 @@ do
   (cd "$(dirname "$f")"; python3 -B "$(basename "$f")")
 done
 axioms=""
-for f in Screen Finite
+for f in Screen Finite Return Groups Precision
 do
   echo "Lean $f"
   reply=$(lean -j1 -M2550 -DwarningAsError=true "$f.lean")

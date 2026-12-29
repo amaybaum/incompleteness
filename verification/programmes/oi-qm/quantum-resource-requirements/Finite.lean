@@ -188,3 +188,17 @@ theorem capacity (xs ys : List X) (ms : List M) (send : X → M)
 #print axioms FinitePrice.moment
 #print axioms FinitePrice.capacity
 end FinitePrice
+
+#print axioms FinitePrice.empty
+#print axioms FinitePrice.next
+#print axioms FinitePrice.square
+#print axioms FinitePrice.center
+#print axioms FinitePrice.double
+#print axioms FinitePrice.atMost
+#print axioms FinitePrice.monotone
+#print axioms FinitePrice.plus
+#print axioms FinitePrice.exchange
+#print axioms FinitePrice.capped
+#print axioms FinitePrice.lin
+#print axioms FinitePrice.coe
+#print axioms FinitePrice.addBound
