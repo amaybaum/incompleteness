@@ -14,4 +14,4 @@ WIP / UNVERIFIED. Research draft, not for merging. Issue: #2104. Related: #2105,
 | `record/MAIN` | certified: `Cycle.lean` (repair and late answer). `ind.py`: second program for the law of motion. `Join-DRAFT.lean`: NOT accepted by Lean |
 | `record/CRIT`, `record/READ` | critic and reader |
 
-The reports in `record/` are kept as written. Where the critic corrected them, `REPORT.md` section 8 holds the corrected wording. The Lean files need Lean 4.33.0 and Mathlib v4.33.0; continuous integration doesn't build them. In the programs, local paths were replaced by `$ROUND` and `$BASE`.
+The reports in `record/` are kept as written. Where the critic corrected them, `REPORT.md` section 8 holds the corrected wording. The Lean files need Lean 4.33.0 and Mathlib v4.33.0; continuous integration doesn't build them. In the programs, local paths were replaced by `$ROUND` and `$BASE`. In `record/CRIT/m.py`, line 15, two spaces were added around the matrix product sign, because the repository's scanner took it for an address; the program is otherwise as run.

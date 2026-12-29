@@ -12,7 +12,7 @@ for j in range(5):
         for k in range(4): i=i*3+(CO[k][j][0]*a+CO[k][j][1]*b)%3
         assert LK[i,0]==-1; LK[i]=(j,a,b)
 C=np.array(list(itertools.product(range(3),repeat=10)),np.int16)
-SOL=C[((C@np.array([[c[0] for c in r]+[c[1] for c in r] for r in CO]).T)%3==0).all(1)]; assert len(SOL)==729
+SOL=C[((C @ np.array([[c[0] for c in r]+[c[1] for c in r] for r in CO]).T)%3==0).all(1)]; assert len(SOL)==729
 SH=np.array([(a,b) for a in range(3) for b in range(3) if a or b])
 def world(n,M,cont):
   P={}
