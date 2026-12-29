@@ -64,7 +64,7 @@ For any classical localized realization for which the full required record is sc
 
 [Finite.lean](Finite.lean) proves a distribution-free finite inequality that uses integer arithmetic throughout. It covers the part of the argument in which a sender can pick a message as a function of the preparation. It also proves the moment transfer from a reference list to a generator list. Here is the full interpretation, including the remaining paper steps.
 
-Represent the program source and independent sign source by lists xs and ys on a common type, repeating entries to make the two lists equally long, say N. Keep the program as a label even when two strings coincide. For ys arbitrary dummy labels suffice. Use as atoms both signs of all even parity products, including the constants. The class is closed under multiplication. The difference of the two sums of any atom is at most Δ=Nζ, choosing an integer upper bound. For each prospective message t, with the decoder fixed on every query, set
+Represent the program source and independent sign source by lists xs and ys on a common type, repeating entries to make the two lists equally long, say N. Keep the program as a label even when two strings coincide. For ys arbitrary dummy labels suffice. Use as atoms both signs of all even parity products, including the constants. The class is closed under multiplication. The difference of the two sums of any atom is at most Δ=⌊Nζ⌋, since each excess is integral. The dyadic example permits Nζ integral. For each prospective message t, with the decoder fixed on every query, set
 
     w_t = 50 m (P + λ Z_t),     s₀ = 50 m (P + λ),     P=2^k,    0<λ≤P integer.
 

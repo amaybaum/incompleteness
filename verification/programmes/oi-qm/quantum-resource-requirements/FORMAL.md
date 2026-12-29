@@ -20,6 +20,10 @@ Run `bash replay.sh` from this directory. Each standalone source imports only St
 
 [Return.lean](Return.lean) checks the ordered-ring obstruction `ReturnGap.error_floor` in the [real-system test](RETURN.md). The input consists of inequalities, not matrix maps. In the proof by contradiction take ε≤1/20. Set i=√ε, j=√(2ε), y=‖T(XZ)‖, s=g(X²), b=g(ZX²Z), and use a,q from the paper. Use u,v,w for the three absolute summands in the split of g(Z). Their squared bounds, the ordering of the moments and the small-norm estimates imply 1<20ε. Lean uses rational separating inequalities in place of angles. Matrix positivity, the scalar Cauchy reductions, finite tomography and statistical interpretation remain paper arguments.
 
+### Matched-setting follow-on
+
+[Trials.lean](Trials.lean) checks a separate scalar consequence from the [matched-setting analysis](review/return/MOMENTS.md). In the regime where t and u are the mean failures at depths one and two, put x=√(2t(1−q)). The input bounds are q≤2t, x²≤2t and 2(1−2u)²−1≤2x+q. The latter follows from the paper's correlation argument directly, or from its displayed inequality for u≤1/2. For larger u the desired conclusions are already immediate under their respective hypotheses. The one-depth argument supplies u≤(3+2√2)t≤6t. The checked conclusions are t>1/70 with that extra input, and t+u>1/12 without it. Completion of the qubit block matrix, physical interpretation of the correlations and error-rate calculations are paper steps.
+
 ## Testing a physical split
 
 [Groups.lean](Groups.lean) proves `Groups.limit` and `Groups.sharp` over ordered rings for the scalar game in [E §1](E/FIRST.md). Starting at (1,−1), multiply by one complex pair (u,v) per group, with each component in [−1,1]. The first component is at most cap(m) in absolute value. Its recurrence starts at 1,2 and doubles every two steps. A list of sign choices realizes the positive bound for every length. Dividing by 2^m gives maximum bias 2^−floor(m/2). The reduction from uniform independent settings and product response kernels to those pairs, the physical implementations, calibration and statistical error are outside Lean.

@@ -56,3 +56,5 @@
 'Precision.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Precision.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Precision.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trials.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trials.two' depends on axioms: [propext, Classical.choice, Quot.sound]

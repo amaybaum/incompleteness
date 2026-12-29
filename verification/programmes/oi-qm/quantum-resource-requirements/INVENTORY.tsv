@@ -78,3 +78,6 @@ Precision	Std	theorem	Precision.support	63
 Precision	Std	def	Precision.acc	83
 Precision	Std	theorem	Precision.add	87
 Precision	Std	theorem	Precision.aggregate	102
+Trials	Std	structure	Trials.Test	10
+Trials	Std	theorem	Trials.one	15
+Trials	Std	theorem	Trials.two	24
