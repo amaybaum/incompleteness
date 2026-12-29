@@ -1,0 +1,14 @@
+#include "tet.hpp"
+typedef array<uint16_t,4> Q;static vector<ul> G(1u<<21);static inline bool ug(u a,u b,u c){size_t k=(size_t)a<<18|b<<9|c;return G[k>>6]>>(k&63)&1;}
+static u rf(u m,int t){u r=0;for(int j=0;j<16;j++)if(m>>j&1){int y=j/4,z=j%4;if(t&1)y=3-y;if(t&2)z=3-z;r|=1u<<(4*y+z);}return r;}
+int main(int ac,char**av){init();FILE*f=fopen("use3.bits","rb");size_t rd=fread(G.data(),8,G.size(),f);(void)rd;fclose(f);int ns=SGm.size();double per=atof(av[1]);int part=atoi(av[2]);size_t W=60;mt19937 g(3);
+ ifstream in("best.txt");string line;int no=0;map<int,int> H;while(getline(in,line)){no++;if(no%2!=part)continue;stringstream ss(line);string w;int type;u C,D,M;ss>>w>>w>>w>>type>>w>>hex>>C>>w>>D>>w>>M;u Mr=rf(M,type),Dr=rf(D,type),Cr=rf(C,type);
+  typedef vector<Q> B;B b;set<Q> sn;for(int j=0;j<16;j++){u a=F(C^(1u<<j),D),b1=F(D,M),c=F(M,Mr),e=F(Mr,Dr),h=F(Dr,Cr);Q q{(uint16_t)(a^b1),(uint16_t)(b1^c),(uint16_t)(c^e),(uint16_t)(e^h)};if(sn.insert(q).second)b.push_back(q);}
+  int k=b.size();vector<pair<B,vector<u>>> cur{{b,{}}};int best=0,bt=0;vector<u> bp;auto t0=clock();vector<u> R(65536);for(u m:SGm)R[m]=rf(m,type);
+  for(int t=1;t<=10&&!cur.empty()&&best<k;t++){vector<tuple<int,ul,int,int>> top;unordered_set<ul> hs;for(size_t w2=0;w2<cur.size();w2++){auto&c=cur[w2].first;u e0[16],e3[16],a[16],b2[16],c3[16];int kk=c.size();for(int j=0;j<kk;j++){e0[j]=E[c[j][0]];e3[j]=E[c[j][3]];a[j]=F(e0[j],E[c[j][1]]);b2[j]=F(E[c[j][1]],E[c[j][2]]);c3[j]=F(E[c[j][2]],e3[j]);}
+     int stp=1+(t>1?(int)cur.size()/20:0);for(int i=g()%stp;i<ns;i+=stp){u m=SGm[i],r=R[m];int un=0,sc=0,ok=0;bool dead=false;ul h=1469598103934665603ull;for(int j=0;j<kk;j++){u n0=F(m,e0[j])^a[j],n3=c3[j]^F(e3[j],r),n1=a[j]^b2[j],n2=b2[j]^c3[j];if(!n1||!n2||!n3){dead=true;break;}bool us=ug(n1,n2,n3);if(!n0&&!us){dead=true;break;}ok+=!n0&&us;un+=n0!=0;sc+=(!n0&&us)?20:(us?6:0)-__builtin_popcount(n0);for(u q:{n0,n1,n2,n3})h=(h^q)*1099511628211ull;}if(dead)continue;
+       if(ok==kk){best=k;bt=t;bp=cur[w2].second;bp.push_back(m);goto done;}if(ok*16/kk>best*16/k){best=ok*k/kk;bt=t;}if(!hs.insert(h).second)continue;top.emplace_back(sc*64/kk,h,w2,i);}}
+     {sort(top.rbegin(),top.rend());vector<pair<B,vector<u>>> nx;set<B> sb;for(auto&x:top){if(nx.size()>=W)break;auto&c=cur[get<2>(x)];u m=SGm[get<3>(x)];set<Q> z;for(auto&q:c.first){u e0=E[q[0]],e3=E[q[3]],l=F(m,e0),r=F(e3,R[m]),aa=F(e0,E[q[1]]),bb=F(E[q[1]],E[q[2]]),cc=F(E[q[2]],e3);z.insert({(uint16_t)(l^aa),(uint16_t)(aa^bb),(uint16_t)(bb^cc),(uint16_t)(cc^r)});}B n(z.begin(),z.end());if(!sb.insert(n).second)continue;auto p=c.second;p.push_back(m);nx.push_back({n,p});}cur.swap(nx);}
+     if((clock()-t0)/(double)CLOCKS_PER_SEC>per)break;}
+  done: H[best]++;if(best==k){printf("BEST 100%% type %d C %04X D %04X M %04X drives",type,C,D,M);for(u d:bp)printf(" %04X",d);puts("");fflush(stdout);}else printf("# start %d reached %d of %d at tick %d\n",no,best,k,bt);}
+}

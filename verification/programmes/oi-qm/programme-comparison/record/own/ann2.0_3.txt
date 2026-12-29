@@ -1,0 +1,2 @@
+type 0 evaluations 83986 best share of damage marks with cut and usable half 75% ; runs by best: 0%:35 10%:15 20%:13 60%:50 70%:2
+[cpu 38.019s rc=0; MAIN used 550.638 of 700]

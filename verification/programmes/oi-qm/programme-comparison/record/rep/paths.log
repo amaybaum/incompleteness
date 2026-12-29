@@ -1,0 +1,17 @@
+README.md: OK
+REPORT.md: OK
+live.py: OK
+live.txt: OK
+paths.py: OK
+paths.txt: OK
+physical.py: OK
+physical.txt: OK
+recorder.py: OK
+recorder.txt: OK
+replay.sh: OK
+wave.py: OK
+paths passed
+recorder passed
+live passed
+physical passed
+[cpu 1.621s rc=0; REPLAY used 17.012 of 260]

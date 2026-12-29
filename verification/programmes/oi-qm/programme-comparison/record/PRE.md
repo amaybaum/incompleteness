@@ -1,0 +1,8 @@
+# Record before the comparison (2026-12-29T13:55:58Z)
+Frozen round: N6/FREEZE.txt. Instruction file opened after 13:52:20, #2098 (at 0d2aee46) after 13:54. From here everybody is informed.
+Unchanged verdict before comparison: an observer law and a limit on extraction are compatible; every example has the decisive rule written in; if facts copy freely and contacts can be undone, gentle reading follows; finite reversible worlds need outside supplies to keep records; one law with recording, deciding, matter and a limit exists only with hand-written waste rules.
+Prior guess on the joint test, before any calculation: with an arbitrary clocked source just outside the receiver, a design exists 6 in 10; with four-slice packets only, 4 in 10; with one self-running prepared stream, 1 in 10.
+## Joint test, rule fixed before the search (14:04 UTC)
+Search: receiver D M | M' D', check slice C outside, one flip in C at tick 0, message-free mirrored drive for at most 5 ticks. Success = for every one of the 16 flips the damaged side is blank at x=-1 AND the other half lies in the set usable for ever (use3.bits). A success is then tested on the full 512 damaged cases. Budget 300 s, then stop. No success = "not found", never "impossible".
+### Outcome of the 300 s search (14:06 UTC): NOT FOUND for all 16 flips; best 12 of 16 per side.
+### Amendment 1 (14:08 UTC), after seeing that result: one targeted continuation, at most 60 s, on the 25 best starts only: longer common drives (up to 10 ticks, beam 60) to cut the damaged arm for the missing four positions too. Same success rule. Reported as an extension chosen after the result.

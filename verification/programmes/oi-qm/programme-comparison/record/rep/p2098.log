@@ -1,0 +1,29 @@
+README.md: OK
+emergence/REPORT.md: OK
+emergence/c.txt: OK
+emergence/controls.py: OK
+emergence/p.txt: OK
+emergence/physical.py: OK
+emergence/s.txt: OK
+emergence/scalar.py: OK
+emergence/slices.txt: OK
+emergence/t.txt: OK
+emergence/travel.py: OK
+emergence/v.txt: OK
+emergence/verify.py: OK
+law-study/REPORT.md: OK
+law-study/check.py: OK
+law-study/results.txt: OK
+replay.sh: OK
+transmission/REPORT.md: OK
+transmission/checks.py: OK
+transmission/results.txt: OK
+Matched law-study/check.py
+Matched transmission/checks.py
+Matched emergence/verify.py
+Matched emergence/physical.py
+Matched emergence/scalar.py
+Matched emergence/controls.py
+Matched emergence/travel.py
+All seven outputs matched.
+[cpu 10.536s rc=0; REPLAY used 10.536 of 260]
