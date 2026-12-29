@@ -1,0 +1,9 @@
+-- lean OneSide.lean, exit 0, no errors, no warnings
+'OneSide.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.equal_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.control_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.control_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.four_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.control_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.605s rc=0; LEAN used 188.254 of 270]

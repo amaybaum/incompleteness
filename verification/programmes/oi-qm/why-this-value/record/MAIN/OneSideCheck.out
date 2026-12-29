@@ -1,0 +1,8 @@
+'OneSide.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.equal_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.control_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.control_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.four_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneSide.control_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.085s rc=0; MAIN used 50.591 of 140]

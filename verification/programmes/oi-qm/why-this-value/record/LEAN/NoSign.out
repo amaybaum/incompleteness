@@ -1,0 +1,13 @@
+-- lean NoSign.lean, exit 0, no errors, no warnings
+'NoSign.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.four_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.equal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.control_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.control_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.control_four_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.four_four_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.control_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.control_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoSign.control_single_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 25.923s rc=0; LEAN used 164.633 of 270]

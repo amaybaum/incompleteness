@@ -54,7 +54,7 @@ Proof. The chance that A gets signs s and B gets s' is 1/16 times [1 + sums of s
 Exact runs, smallest chance: 82/29 and 478/169: 0; S = 2.832: -79/250000; S = 3: -1/64; S = 4: -1/8.
 - **Not a derivation:** premise (iii) is the quantum contact rule for joint questions. But the value 2.83 no longer has to be written in; and no square rule or table f is used.
 - Without equal copies or without joint questions the argument says nothing.
-- **Steered contacts limit even one pair:** S = 4 gives a negative chance from 4 contacts per side on (then S <= 2.857), with 8 contacts S <= 2.82845 (all plans to 8). That it tends to 2 sqrt 2 is a GUESS.
+- **Steered contacts limit even one pair:** S = 4 gives a negative chance from 4 contacts on, one side being enough (then S <= 2.857; see REPORT-2.md), with 8 contacts S <= 2.82845 (all plans to 8). That it tends to 2 sqrt 2 is proved in REPORT-2.md.
 
 ## Pairs made by contacts
 From blank cells, unsteered: all T are 0, 1 or -1, so S is a whole number, and as S <= 2 sqrt 2, S <= 2 (PROVED). A value like 82/29 must come from the source or from steered contacts (the latter not run).

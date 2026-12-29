@@ -1,0 +1,2 @@
+# Final reader (6 minutes, no programs needed, READER-REPORT.md at most 30 lines)
+Read ../out/REPORT.md against the REPORT*.md files of all five folders. List: (1) sentences that say more than the sources, with your replacement; (2) mistakes; (3) missing limits that change a reader's decision; (4) words a careful layperson can't follow. Especially: the three-row table in section 2 and its bullets; "None can simply be dropped"; the even start; section 5; the recommendation. End with: ready / ready after changes / not ready.

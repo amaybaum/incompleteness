@@ -22,3 +22,15 @@
 19:01:09 MAIN 10.162 rc=0 TwoPairsCheck.lean
 19:02:46 REUSE 0.197 rc=0 v.py
 19:02:51 OPP 0.246 rc=0 v.py
+19:03:01 BUILD 9.747 rc=0 card2.py
+19:03:05 CRIT 2.53 rc=0 v.py
+19:03:11 LEAN 25.923 rc=0 NoSign.lean
+19:03:13 CRIT 0.076 rc=0 v2.py
+19:03:31 BUILD 0.636 rc=0 card2c.py
+19:04:07 MAIN 22.181 rc=0 NoSignCheck.lean
+19:05:04 LEAN 3.844 rc=1 EvenStart.lean
+19:05:06 LEAN 7.476 rc=1 OneSide.lean
+19:05:15 LEAN 4.696 rc=0 EvenStart.lean
+19:05:17 LEAN 7.605 rc=0 OneSide.lean
+19:05:41 MAIN 4.842 rc=0 EvenStartCheck.lean
+19:05:44 MAIN 7.085 rc=0 OneSideCheck.lean

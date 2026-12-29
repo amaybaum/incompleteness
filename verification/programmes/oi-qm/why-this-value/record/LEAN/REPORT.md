@@ -16,7 +16,7 @@ All five expectations of SHEET.md came out. File `TwoPairs.lean`, output `TwoPai
 - Where the sign comes from (`quantum_sign`): if Z X = -X Z and Y = i X Z, then (XX)(ZZ) = -YY and (XZ)(ZX) = +YY. The quantum rule is used here and nowhere else.
 
 **Put in by hand**
-- a. The twisted sign, the same on both sides. It is the decisive premise. Nothing here explains it from contacts, kicks or undoing. With the additive sign the limit is 2.
+- a. The twisted sign, the same on both sides. This proof needs it because it uses one plan only. The limit 2.83 itself doesn't need it (REPORT-2, REPORT-4; pointed out by OPP). The sign decides whether more than 2 is possible: with the additive sign the limit is 2. Nothing here explains the sign.
 - b. The parities xx and pp of two cells CAN be asked together, on both sides, and chances of the four results exist (>= 0).
 - c. The parity asked jointly has the same mean as the parity calculated from two single questions.
 - d. The two pairs are independent, and in 1 they are equal.
@@ -24,7 +24,7 @@ All five expectations of SHEET.md came out. File `TwoPairs.lean`, output `TwoPai
 
 **Not shown**
 - That a contact world must have a to d. Nor that passing makes a pair quantum: only S is bounded, and only this test was examined.
-- By hand, not in Lean: for the additive sign the bound on the four squares is false (all results 1: the sum is 4), so the twisted sign is really used in 1.
+- By hand, not in Lean: for the additive sign the bound on the four squares is false (all results 1: the sum is 4), so the twisted sign is really used in the proof of 1.
 - Whether three or more pairs restrict more: not examined. For S they can't, since the quantum pair already reaches the limit and is quantum for any number of pairs (QUOTED knowledge, not proved here).
 
-**Reading.** Between 2 and 4 the value is fixed by the pair of premises "twisted sign + joint asking of two equal pairs". No-signal statements don't occur in the proof. The idea that joining pairs limits S is known from the literature on joint measurements and swapping; I claim no novelty and couldn't check it without the web.
+**Reading.** What gives 2.83 is the joint asking of parities of two equal independent pairs, with chances >= 0. No-signal statements don't occur in the proof. The idea that joining pairs limits S is known from the literature on joint measurements and swapping; I claim no novelty and couldn't check it without the web.
