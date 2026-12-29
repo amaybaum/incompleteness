@@ -1,0 +1,9 @@
+patterns 32 single-violation lists 96
+states 2 mode lines tries 3000 found False
+states 3 mode lines tries 834 found True
+   (1, 1, 1, 1, -1, -1, 1, -1, -1) jumps {5: 1, 8: 2}
+   (-1, -1, 1, 1, -1, -1, 1, 1, 1) jumps {0: 2, 3: 0}
+   (-1, -1, 1, -1, -1, 1, 1, -1, -1) jumps {1: 1, 7: 0}
+   questions for which two states end in the same state with the same result: 6 of 9
+states 3 mode any order tries 3000 found False
+[cpu 27.999s rc=137; REUSE used 70.429 of 140]
