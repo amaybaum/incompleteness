@@ -1884,7 +1884,8 @@
     {
       "name": "CHSH values of many pairs compared without disturbance",
       "modules": [
-        "ManyPairCeiling"
+        "ManyPairCeiling",
+        "ManyPairAttained"
       ],
       "status": "current",
       "manuscript": [
@@ -1894,14 +1895,14 @@
         },
         {
           "file": "papers/Main.md",
-          "anchor": "(kernel: `two_pairs_attained`)"
+          "anchor": "(kernel: `attained`, `attained_least` and `attained_max` in `OIBridge/ManyPairAttained.lean`)"
         },
         {
           "file": "book/The-Incompleteness-of-Observation-FULL.md",
           "anchor": "the mean over $N$ pairs is at most $\\sqrt{8+8/N}$"
         }
       ],
-      "note": "Main §3.3, theorem on the CHSH values of many pairs; book §1.7. Conditional: joint all-x and all-p runs from one preparation, every pairwise comparison available, preservation of the relation to the product of the far outcomes, and a mean of the product of the two results that does not depend on the far settings; the far settings on the other pairs are averaged uniformly and independently. Pairs may be unlike and dependent. Kernel: the inequality for every integer m of parity opposite to the number of pairs, with errors d and e, its consequences, and attainment for two pairs. Not kernel: attainment for other N (exact fractions, many-pairs-1060/attained.py) and the quantum example. No statement that the substratum dynamics admits such comparisons."
+      "note": "Main §3.3, theorem on the CHSH values of many pairs; book §1.7. Conditional: joint all-x and all-p runs from one preparation, every pairwise comparison available, preservation of the relation to the product of the far outcomes, and a mean of the product of the two results that does not depend on the far settings; the far settings on the other pairs are averaged uniformly and independently. Pairs may be unlike and dependent. Kernel: the inequality for every integer m of parity opposite to the number of pairs, with errors d and e, its consequences, and attainment for every N (ManyPairAttained). Not kernel: the quantum example. No statement that the substratum dynamics admits such comparisons."
     },
     {
       "name": "retained record without disturbance",

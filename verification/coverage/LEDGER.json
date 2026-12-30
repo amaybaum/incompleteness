@@ -1025,7 +1025,7 @@
       ],
       "kernel": "K3",
       "delta": "",
-      "note": "The manuscript inequality is parity_bound with T the set of all pairs and d = e = 0. World carries the three kinds of runs as tables of chances for every list of far settings; its record of a comparison holds u, v and the product of the two far outcomes, the only quantities (i) and (ii) use. The kernel form is more general: any subset of the pairs, errors d in (i) and e in (ii). The finite consequences are two_pairs_le_six, at_most_eight_pairs, few_pairs and mean_value_le. Attainment is outside this statement: two_pairs_attained for two pairs, verification/programmes/oi-qm/bell/many-pairs-1060/attained.py in exact fractions for the other listed N."
+      "note": "The manuscript inequality is parity_bound with T the set of all pairs and d = e = 0. World carries the three kinds of runs as tables of chances for every list of far settings; its record of a comparison holds u, v and the product of the two far outcomes, the only quantities (i) and (ii) use. The kernel form is more general: any subset of the pairs, errors d in (i) and e in (ii). The finite consequences are two_pairs_le_six, at_most_eight_pairs, few_pairs and mean_value_le. Attainment is outside this statement: attained, attained_least and attained_max in OIBridge/ManyPairAttained.lean, for every N."
     },
     {
       "id": "MAIN:L-non-permutation-witness",

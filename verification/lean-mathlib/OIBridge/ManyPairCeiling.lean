@@ -36,7 +36,7 @@ the far questions on the other pairs being uniform and independent.
 * `two_pairs_attained` : a world with two pairs, fair far answers, and value 3 for both pairs.
 
 Not stated: that a comparison with these properties exists in a given dynamics; that the bounds for more than two pairs
-are attained; anything about the values when the far questions on the other pairs are held fixed.
+are attained (this is in `ManyPairAttained`); anything about the values when the far questions on the other pairs are held fixed.
 -/
 open Finset
 namespace ManyPairCeiling

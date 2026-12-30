@@ -345,8 +345,15 @@ import OIBridge.EnergyCore
 import OIBridge.EnergyLattice
 import OIBridge.LocalEnergy
 import OIBridge.ManyPairCeiling
+import OIBridge.ManyPairAttained
 import OIBridge.RecordDisturbance
 import OIBridge.QuestionReach
+import OIBridge.FiniteSummary
+import OIBridge.SustainedReadback
+import OIBridge.RecordingEnergy
+import OIBridge.LocalRecord
+import OIBridge.RetainedStrength
+import OIBridge.ReturnNeedsResult
 
 namespace OIBridge
 
