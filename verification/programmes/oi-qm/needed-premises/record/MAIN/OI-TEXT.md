@@ -1,0 +1,13 @@
+# What OI's text says about each premise (coordinator; `main` at 47e1d0f6, papers Main, SM, Substratum)
+| | Verdict | Passage |
+|---|---|---|
+| P1 influence of the far question | **stated as a hypothesis (H-Bell), not derived** | Main 3.3(a): "Ontic parameter dependence - the option taken"; Substratum 3.2, H-Bell: preparation-indexed graphs "must (i) supply the required ontic parameter dependence". Main 3.3 Corollary: the fixed nearest-neighbour law excludes it |
+| P2 more than the compared digits | open | not discussed. H-Bell only demands "bounded-degree Bell-relevant long edges (or an equivalent ontically nonlocal response map)" |
+| P3 comparisons create links | **partly** | Substratum 3.2: "an entangling preparation supplies" the long edges. That a comparison made by B is such a preparation, and by which rule, isn't said. "No theorem in the present chain selects a unique preparation-indexed Bell edge rule" (3.5) |
+| P4 notes cost | open; examples point the other way | SM 4.1.2: under the selected rule there is "a copy that leaves the value in the environment" and copies "without changing" the holder, from a ready reader. Main 3.4: that instruments don't commute "belongs to the coherent-instrument completion", which bare OI doesn't supply |
+| P5 supply of unknown digits | **stated as a bound** | Substratum 3.2, scope of clause (ii): entropy of the hidden variables at least the sum of max(0, S_n/2 - 1) bits, "so on a finite configuration set clause (ii) can hold in this sense only for a bounded number of runs" |
+| P6 limited starts | **need stated, content open** | Substratum 3.2: "Operational no-signaling cannot be demanded of all states ... a realization of H-Bell has to state them, and how the ensembles are prepared and sustained. No dynamical mechanism that enforces clause (ii) is given here." Main 4.5: "no result of this paper derives the preparation". SM 4.1.2 uses holders in one known state |
+| P7 context and memory | context **stated**, growth of memory open | Main 3.4: "every deterministic account reproducing the exact statistics must assign values contextually" |
+| P8 what picks the quantum chances | **said to be missing** | Substratum 3.2: "Clauses (i) and (ii) together admit values up to 4, so H-Bell does not derive the quantum value." Main 3.3: response tables also realise PR-box behaviour |
+| P9 reach grows with the group (found later) | open; in tension with one word | Substratum 3.2: "bounded-degree" edges. Compatible if influences may pass through several cells and the answering time may grow |
+| Enough, by a table | **yes, in OI's own text** | Main 3.4: every finite stochastic law has a finite reversible realization by a response table; the same construction gives S = 4 |
