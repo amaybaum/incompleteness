@@ -52,3 +52,17 @@
 11:09:54 BUILD 0.218 rc=0 k
 11:10:14 MAIN 0.013 rc=0 halfread.py
 11:11:03 MAIN 0.015 rc=0 partner.py
+11:13:07 CRIT 1.41 rc=0 dep.py
+11:13:08 CRIT 0.073 rc=1 lp.py
+11:13:32 CRIT 0.856 rc=0 lp.py
+11:13:33 CRIT 0.412 rc=0 coin2.py
+11:13:34 CRIT 0.013 rc=0 count.py
+11:13:53 CRIT 1.177 rc=0 lp2.py
+11:14:30 CRIT 0.025 rc=0 ans.py
+11:14:30 CRIT 1.751 rc=0 plans.py
+11:14:45 CRIT 0.276 rc=0 ring.py
+11:14:56 CRIT 0.371 rc=0 ring3.py
+11:16:35 MAIN 2.294 rc=0 dep.py
+11:16:38 MAIN 0.024 rc=0 ans.py
+11:16:38 MAIN 0.397 rc=0 coin2.py
+11:16:38 MAIN 0.2 rc=0 ring.py
