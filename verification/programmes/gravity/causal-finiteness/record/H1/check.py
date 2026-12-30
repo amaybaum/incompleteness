@@ -84,7 +84,7 @@ ok("blank inflow: periodic from some time on",any((np.linalg.matrix_power(G,t+n)
 K=np.zeros((16,16))
 for c in S:
     for u in (0,1): K[idx[c],idx[F(c,u)[0]]]+=.5
-pt=np.zeros(16); pt[3]=1; es=[Hn(pt@np.linalg.matrix_power(K,t)) for t in range(9)]
+pt=np.zeros(16); pt[3]=1; es=[Hn(pt @ np.linalg.matrix_power(K,t)) for t in range(9)]
 ok("fresh uniform inflow: doubly stochastic, entropy never falls, tends to the counting law, no return",
    np.allclose(K.sum(0),1) and all(b>=a-1e-12 for a,b in zip(es,es[1:])) and abs(es[-1]-4)<1e-12 and not any(np.allclose(np.linalg.matrix_power(K,n),np.eye(16)) for n in range(1,40)))
 M=3

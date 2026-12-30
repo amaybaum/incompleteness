@@ -147,6 +147,6 @@ say("7 side 6 already exceeds the area count for every q and sigma <= ln q; the 
 # --- 8. an entropy density ~ 1/f(n) needs f(n)*R_nn = const on the sphere with R quadratic: best fit for f = max|n_i| and |n|_1
 nv=rng.normal(size=(4000,3)); nv/=np.linalg.norm(nv,axis=1)[:,None]
 Q=np.stack([np.ones(4000),*nv.T,*(nv[:,i]*nv[:,j] for i,j in((0,1),(0,2),(1,2),(0,0),(1,1)))],1); res=[]
-for h in (1/np.abs(nv).max(1),1/np.abs(nv).sum(1),np.ones(4000)): res.append(np.abs(Q@np.linalg.lstsq(Q,h,rcond=None)[0]-h).max()/h.mean())
+for h in (1/np.abs(nv).max(1),1/np.abs(nv).sum(1),np.ones(4000)): res.append(np.abs(Q @ np.linalg.lstsq(Q,h,rcond=None)[0]-h).max()/h.mean())
 say("8 1/max|n| and 1/|n|_1 are not quadratic in n; a constant is",res[0]>.05 and res[1]>.05 and res[2]<1e-12,f"misfit {res[0]:.2f} {res[1]:.2f} {res[2]:.0e}")
 print(f"{time.time()-T0:.0f} s"); print("all as expected" if ok else "NOT as expected")
