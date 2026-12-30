@@ -150,9 +150,60 @@ theorem strong_signals : strong.e (fun u => s u.1) false + strong.e (fun u => s 
   · intro q; cases q <;> simp [strong, s]
   · simp [table, strong, bits]
   · simp [table, strong, bits, Fintype.sum_prod_type]; try norm_num
+/-! ## The ceiling is reached under exactly these premises -/
+/-- a small model: a cell has averages (x, p) in the unit disc. A pair carries xx, pp and the table of (X2, P1) with averages x2, p1 and x2p1 = h. -/
+structure DPair where
+  (xx pp x2 p1 h : ℝ)
+  tab : ∀ a b, 0 ≤ 1 + s a * x2 + s b * p1 + s a * s b * h
+  sum : ∀ a b, 0 ≤ 1 + s a * xx + s b * pp
+abbrev Disc := {v : ℝ × ℝ // v.1 ^ 2 + v.2 ^ 2 ≤ 1}
+noncomputable def discs : Theory DPair where
+  xx r := r.xx
+  pp r := r.pp
+  x2 r := r.x2
+  p1 r := r.p1
+  t a b r := (1 + s a * r.x2 + s b * r.p1 + s a * s b * r.h) / 4
+  pos a b r := div_nonneg (r.tab a b) (by norm_num)
+  one r := by simp [s]; ring
+  tx r := by simp [s]; ring
+  tp r := by simp [s]; ring
+  C r := ⟨0, 0, r.xx, r.pp, 0, fun a b => by have := r.sum a b; linarith, fun a b => by simp⟩
+  copy r := rfl
+  back r := rfl
+def side (u v : Disc) : DPair where
+  xx := u.1.1 * v.1.1
+  pp := u.1.2 * v.1.2
+  x2 := v.1.1
+  p1 := u.1.2
+  h := v.1.1 * u.1.2
+  tab a b := by
+    have h1 := abs_le.1 (abs_le_of_sq_le_sq (show v.1.1 ^ 2 ≤ 1 ^ 2 by nlinarith [v.2, sq_nonneg v.1.2]) (by norm_num))
+    have h2 := abs_le.1 (abs_le_of_sq_le_sq (show u.1.2 ^ 2 ≤ 1 ^ 2 by nlinarith [u.2, sq_nonneg u.1.1]) (by norm_num))
+    have : 0 ≤ (1 + s a * v.1.1) * (1 + s b * u.1.2) := mul_nonneg (by cases a <;> simp [s] <;> linarith) (by cases b <;> simp [s] <;> linarith)
+    linarith
+  sum a b := by
+    have h1 := u.2; have h2 := v.2
+    cases a <;> cases b <;> simp only [s, if_true, Bool.false_eq_true, if_false] <;>
+      nlinarith [sq_nonneg (u.1.1 + v.1.1), sq_nonneg (u.1.2 + v.1.2), sq_nonneg (u.1.1 - v.1.1), sq_nonneg (u.1.2 - v.1.2)]
+theorem half : (√2 / 2) * (√2 / 2) = 1 / 2 := by nlinarith [Real.mul_self_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
+theorem ss (b : Bool) : s b * s b = 1 := by cases b <;> simp [s]
+noncomputable def best : Link Disc := ⟨fun _ _ => 1/2, fun _ _ => by norm_num, fun _ => by norm_num, fun q c => ⟨(s c * (√2 / 2), s c * s q * (√2 / 2)), by
+  have := half; have := ss c; have := ss q
+  have e : (s c * (√2 / 2)) ^ 2 + (s c * s q * (√2 / 2)) ^ 2 = (s c * s c) * ((√2 / 2) * (√2 / 2)) * (1 + s q * s q) := by ring
+  rw [e, ss, ss, half]; norm_num⟩⟩
+/-- all premises of `ceiling` hold and S = 2√2 -/
+theorem reached : (∀ u v, discs.xx (side u v) = u.1.1 * v.1.1) ∧ (∀ u v, discs.pp (side u v) = u.1.2 * v.1.2) ∧
+    (∀ q q' a b, table discs side best q q' a b = table discs side best false false a b) ∧
+    best.e (fun u => u.1.1) false + best.e (fun u => u.1.1) true + best.e (fun u => u.1.2) false - best.e (fun u => u.1.2) true = 2 * √2 := by
+  refine ⟨fun _ _ => rfl, fun _ _ => rfl, fun q q' a b => ?_, ?_⟩
+  · have : ∀ q q', table discs side best q q' a b = 1 / 4 := fun q q' => by
+      simp only [table, discs, side, best, Fintype.sum_prod_type, Fintype.sum_bool, show s true = -1 from rfl, show s false = 1 from rfl]; ring
+    rw [this, this]
+  · simp only [Link.e, best, Fintype.sum_bool, show s true = -1 from rfl, show s false = 1 from rfl]; ring
 end Contact
 #print axioms Contact.joint
 #print axioms Contact.ceiling
 #print axioms Contact.quiet_of_mixtures
 #print axioms Contact.shared_ok
 #print axioms Contact.strong_signals
+#print axioms Contact.reached

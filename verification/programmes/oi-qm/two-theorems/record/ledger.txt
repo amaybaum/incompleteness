@@ -41,3 +41,14 @@
 08:09:40 LEAN 16.463 rc=0 TheoremB.lean
 08:09:56 ALT 5.238 rc=0 c.py
 08:09:58 MAIN 17.509 rc=0 TheoremBCheck.lean
+08:12:16 LEAN 3.158 rc=1 Exists.lean
+08:12:24 LEAN 3.007 rc=1 Exists.lean
+08:12:34 LEAN 3.04 rc=0 Exists.lean
+08:12:36 LEAN 21.044 rc=0 Full.lean
+08:13:28 MAIN 20.71 rc=0 FullCheck.lean
+08:13:33 LEAN 5.744 rc=0 Contact.lean
+08:13:37 LEAN 6.9 rc=1 T8.lean
+08:13:57 LEAN 3.448 rc=0 T8.lean
+08:14:07 LEAN 20.779 rc=0 Full.lean
+08:14:48 MAIN 22.156 rc=0 FullCheck.lean
+08:14:48 MAIN 5.773 rc=0 ContactCheck.lean
