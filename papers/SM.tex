@@ -3001,10 +3001,11 @@ independence of §4.1.2 does not hold for this rule: with independent
 uniform initial values, \(x_{t+1}\) and \(x_{t-1}\) at one site are
 dependent for every \(q\ge2\), because
 \(\lfloor(\sum_{\rm nn}x+1)/3\rfloor\) is not uniform modulo \(q\). For
-\(q=2,3\) part (a) is not claimed. A finite memory that is exact in all
-surroundings is therefore excluded for the rounded rule as for the
-selected one; a memory that holds in a restricted class of surroundings
-is not, and what restricts the surroundings is not derived here.
+\(q=2,3\) part (a) is not claimed. For \(q\ge4\) a finite memory that is
+exact in all surroundings for longer than the bound in (a) is therefore
+excluded for the rounded rule, as it is for the selected one; a memory
+that holds in a restricted class of surroundings is not, and what
+restricts the surroundings is not derived here.
 
 \textbf{Theorem (return of erased information under the rounded rule).}
 \emph{Let the values of the initial slices \(x_0,x_1\) on
@@ -3129,17 +3130,21 @@ side \(64\) with independent values \(\pm1\) on \(1\%\) of the sites of
 each slice, and let the rule run for \(200\) updates, after which the
 values have standard deviation about \(3\). A wave of amplitude \(3\)
 and wavelength \(64/3\) along an axis, added then, keeps its amplitude
-within \(4\%\) and its phase within \(0.03\) rad in one evolution over
-\(300\) further steps. Added without these \(200\) updates it loses
-about \(20\%\) of its amplitude and shifts in phase. The state does not
-last at fixed \(q\). The rounding heats it, and at \(q=48\) the wave
-follows the equation up to about \(460\) updates after the preparation
-of the noise and is lost after about \(830\) (about \(0.2q^2\) and
-\(0.36q^2\)), as values cross the boundary of the alphabet. On a flat
-configuration without noise a change of one unit at one site does not
-propagate. The narrow initial state is thus a hypothesis; under the
-counting measure an added signal changes no later law, as the next
-proposition shows. (programs:
+within \(4\%\) in one evolution over \(300\) further steps. Its fitted
+phase lags the solution of the wave equation with the same initial
+values by \(0.10\) to \(0.12\) rad. This offset is present in the first
+\(50\) steps, and the fitted phase varies by less than \(0.03\) rad from
+then on. Added without the \(200\) updates, the wave has a fitted
+amplitude of about \(0.8\) of the initial one and a phase lag of about
+\(1.3\) rad. The state does not last at fixed \(q\). The rounding heats
+it, and at \(q=48\) the wave keeps its amplitude within \(4\%\), and its
+fitted phase within \(0.1\) rad of the first fit, up to about \(460\)
+updates after the preparation of the noise, and is lost after about
+\(770\) (about \(0.2q^2\) and \(0.33q^2\)), as values cross the boundary
+of the alphabet. On a flat configuration without noise a change of one
+unit at one site does not propagate. The narrow initial state is thus a
+hypothesis; under the counting measure an added signal changes no later
+law, as the next proposition shows. (programs:
 \texttt{verification/programmes/gravity/rounded-signals/})
 
 \textbf{Proposition (added signals in the uniform state).} \emph{Let the
@@ -3260,8 +3265,11 @@ field is at rest, the pulses that move away do not return, and the
 device is at rest again before the next pulse arrives.
 
 \emph{Scope.} Device, background and signal are prepared exactly, and a
-single wrong value on or beside the device can destroy the reset; others
-remain at their site. The device occupies a line that is infinite in the
+single wrong value on or beside the line that carries device and pulses
+can destroy the reset. An error of one unit elsewhere stays at its site
+as long as no pulse and no other error reaches it. An error of three
+units spreads in the flat background and can reach the device from
+outside the line. The device occupies a line that is infinite in the
 direction \((1,-1,0)\) or closed on a torus whose first two sides are
 multiples of \(4\); for a fixed number of updates a finite piece
 suffices, since influence moves at most one cell per update. The message
@@ -3271,19 +3279,27 @@ device. The cycle is classical. It gives no quantum law, no reason for
 the preparation, and no statement that such devices are typical.
 
 \emph{Remark (growth of small errors in the flat background;
-computation).} In a flat background of the rounded rule a change of one
-unit at one site and one slice stays at that site. Two such changes are
-enough for growth in the runs made. At \(q=8\) and background \(3\),
-with one unit added on one slice at two sites two steps apart along an
-axis, the numbers of changed sites after \(20\), \(80\) and \(120\)
-updates are \(42\), \(9410\) and \(44006\), and the last lie within
-distance \(34\) along the axes. For \(q=1000\) and background \(500\)
-the count after \(80\) updates is of the same size. With a change of one
-unit at a fraction \(0.01\) of the sites, the fraction of sites at
-\(q=8\) that differ from the background by two units or more, counted
-around the cycle of values, reaches \(5/8\), the value in the uniform
-state, within about \(150\) updates. These are computations of finite
-duration, not a theorem on all times or all backgrounds (program:
+computation).} In a flat background of the rounded rule of value \(b\),
+\(1\le b\le q-2\), a change of one unit at one site and one slice stays
+at that site; for \(q\ge3\) and \(b=0\) or \(b=q-1\) it crosses the
+boundary of the alphabet and spreads. A pair of such changes can start
+growth. At \(q=8\) and background \(3\), take all pairs of changes by
+\(\pm1\) at sites at most four steps apart along each axis, on the same
+slice or on successive slices, up to symmetry. All pairs but one return
+exactly to their initial state after \(12\) updates and are thus
+periodic; the only periodic pair that reaches further sites consists of
+equal changes on one slice at two sites displaced by \((1,1,0)\). The
+exception consists of equal changes on one slice at two sites two steps
+apart along an axis. For it the numbers of changed sites after \(20\),
+\(80\) and \(120\) updates are \(42\), \(9410\) and \(44006\), and the
+last lie within distance \(34\) along the axes. For \(q=1000\) and
+background \(500\) the count after \(80\) updates is of the same size.
+With a change of one unit at a fraction \(0.01\) of the sites, the
+fraction of sites at \(q=8\) that differ from the background by two
+units or more, counted around the cycle of values, reaches \(5/8\), the
+value in the uniform state, within about \(150\) updates. These are
+computations of finite duration, not a theorem on all times or all
+backgrounds (program:
 \texttt{verification/programmes/gravity/rounded-signals/check.py}). They
 limit every construction above that uses the exact flat background:
 device, signals and reset need a clean region that grows with the
@@ -10336,4 +10352,4 @@ double-\(\beta\) decay in \(\mathrm{SU}(2)\times\mathrm{U}(1)\)
 theories,'' \emph{Phys. Rev.~D} \textbf{25}, 2951 (1982).
 
 \end{document}
-% source-sha256: 1a1677662a17dadf09a288036fb08fcee3ccd4189d220cda5bb10a6473b966aa
+% source-sha256: fda4c8ff0aafcc71ea8bc5cabde3260cd3969fa3f4d2bf54db9c097f6ac000a1

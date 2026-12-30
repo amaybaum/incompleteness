@@ -1413,8 +1413,8 @@ of \(x_{t-1}\) are equally likely, and they give opposite flags
 \(d_{t+1}\). (C4), reversibility and finite range together therefore do
 not give return or P-indivisibility when the hidden sector is infinite.
 If the line is closed to a ring, the configuration space is finite and
-the theorem above applies. (kernel: \texttt{undo}, \texttt{redo},
-\texttt{readback}, \texttt{used}, \texttt{rooted\_even},
+the first theorem of this section applies. (kernel: \texttt{undo},
+\texttt{redo}, \texttt{readback}, \texttt{used}, \texttt{rooted\_even},
 \texttt{past\_even} and \texttt{past\_decides} in
 \texttt{OIBridge/SustainedReadback.lean}, for any finite number of
 ticks; the matrix statements follow from these counts on paper)
@@ -1429,9 +1429,10 @@ mutual informations satisfy \(\sum_iI(w_i;c)\le M\). If \(M\le N\), some
 value of \(c\) occurs with at least \(2^{N-M}\) different values of
 \(h\).}
 
-\emph{(b) For every choice of \(M\) of \(N\) stored bits there is a
-permutation of the stores that places these \(M\) bits in the visible
-part.}
+\emph{(b) Suppose in addition that the bits are held one each in \(N\)
+separate two-valued stores, \(M\) of them visible. For every choice of
+\(M\) of the bits there is a permutation of the stores that places these
+bits in the visible part.}
 
 \emph{(c) Let the visible part change by \(c_{t+1}=F(c_t,u_t)\) with an
 inflow \(u_t\) from a finite set \(U\), and let \(r(c_{t+1})\in B\) be a
@@ -1460,17 +1461,24 @@ informations is proved on paper)
 Finite capacity and reversibility thus imply that among \(N>M\)
 independent recorded facts some are at every time not determined by the
 observer's content, while content and exterior together still determine
-all of them; which these are is not fixed. That one particular fact is
-inaccessible for ever is a stronger statement. Part (c) gives a
-sufficient condition: the inflow is used up completely by the readings,
-and the visible value at one time together with all later readings is
-independent of that fact. This condition is not derived here for an
-observer in the substratum. For the rounded cubic update of {[}SM
-§4.2{]} erased information does return to a finite region from uniform
-surroundings, as shown for \(q=2\) and \(q=6\), whereas for the selected
-linear update it does not return to a convex one ({[}SM §4.1.2,
-§4.2{]}). The bound is one of capacity and not a balance between what is
-known and unknown; it equals one half of the bits only for \(N=2M\).
+all of them. The counting does not say which these are. Part (b) shows
+that, for bits in separate stores, capacity and reversibility alone
+favour none of them. Separate stores are an assumption about the
+recording and do not follow from the capacity: the configuration
+\((c,h)\) may hold the bits only jointly. Part (b) is a statement on the
+existence of a permutation. Whether the dynamics carries it out, and
+whether an observer can address the single stores, are further
+questions. That one particular fact is inaccessible for ever is a
+stronger statement. Part (c) gives a sufficient condition: the inflow is
+used up completely by the readings, and the visible value at one time
+together with all later readings is independent of that fact. This
+condition is not derived here for an observer in the substratum. For the
+rounded cubic update of {[}SM §4.2{]} erased information does return to
+a finite region from uniform surroundings, as shown for \(q=2\) and
+\(q=6\), whereas for the selected linear update it does not return to a
+convex one ({[}SM §4.1.2, §4.2{]}). The bound is one of capacity and not
+a balance between what is known and unknown; it equals one half of the
+bits only for \(N=2M\).
 
 \emph{Remark (timing as a resource).} What a region can read depends on
 the timing it has or receives. Let \(\rho(b,T)\) be the reading for the
@@ -1486,8 +1494,8 @@ phase with the device, a bit in the sign of one pulse is of the first
 kind, and a bit in the distance between two pulses is read for every
 launch time by a device that then returns exactly to its initial state
 ({[}SM §4.2{]}, \emph{Theorem (one observation cycle of the rounded
-rule)}). There the bit is afterwards found in the outgoing pulses, in
-accordance with part (a) above.
+rule)}). There the bit is afterwards found in the outgoing pulses, as
+the reversibility of the update requires.
 
 The recurrence argument establishes P-indivisibility across the
 recurrence cycle of a finite representative. The readback lemma below
@@ -3561,7 +3569,23 @@ the outcome of wing \(B\) when it then applies \(b\) alone. Suppose that
 would have obtained without the first step, so that neither the first
 measurement nor the retained record disturbs the evolution on which the
 second outcome depends. \(B\) can then compare the retained outcome with
-the second one, and
+the second one, and \[
+\Pr(r_0\neq r_1\mid a=1)-\Pr(r_0\neq r_1\mid a=0)\;\ge\;\frac{S-2}{2}.
+\] \emph{Proof.}
+\(S=\langle q_0(r_0+r_1)\rangle_{a=0}+\langle q_1(r_0-r_1)\rangle_{a=1}\le2\Pr(r_0=r_1\mid a=0)+2\Pr(r_0\neq r_1\mid a=1)\).
+\(\square\) The bound concerns the outcome of the comparison. Each of
+the two outcomes by itself can be uninformative: for \(z\) a fair sign,
+\(q_a=z\) and \(r_b=(-1)^{ab}z\), \(S=4\) and the difference is \(1\),
+while \(r_0\) and \(r_1\) are fair for both values of \(a\) (kernel:
+\texttt{undisturbed\_record}, for this example \texttt{reached\_signal}
+and \texttt{single\_answers\_even}, and, with terms for the disturbance,
+\texttt{disturb}, in \texttt{OIBridge/RecordDisturbance.lean}). Above
+\(S=2\), operational no-signaling, applied to the whole procedure of
+\(B\), therefore excludes such a record. The order of the acts enters:
+if \(B\) completes the procedure before \(a\) is applied, \(r_0\) and
+\(r_1\) do not depend on \(a\) and the difference is \(0\), whatever the
+value of \(S\). That jointly available outcomes for the two settings of
+one wing and no-signaling give \(|S|\le2\) is known {[}25, 92{]}.
 
 \textbf{Proposition (strength of a retained record).} \emph{Let wing
 \(A\) apply a setting \(\varphi\) and record \(q=\pm1\). In the same run
@@ -3573,10 +3597,11 @@ Let \(G,V\ge0\), not both \(0\), let
 \(\langle qw\rangle_\varphi=V\sin\varphi\) for \(\varphi=\theta\) and
 \(\varphi=-\theta\). Then} \[
 \sqrt{G^2+V^2}\le1+D,\qquad D=\Pr(t\ne w\mid-\theta)-\Pr(t\ne w\mid\theta).
-\] \emph{If the comparison of \(t\) with \(w\) does not show the far
-setting, \(G^2+V^2\le1\). Conversely, for \(G^2+V^2\le1\) there are laws
-of \((q,t,w)\) with these means for every \(\varphi\) in which \((t,w)\)
-is uniformly distributed for every \(\varphi\).}
+\] \emph{If the probability of \(t\ne w\) is the same for
+\(\varphi=\theta\) and \(\varphi=-\theta\), \(G^2+V^2\le1\). Conversely,
+for \(G^2+V^2\le1\) there are laws of \((q,t,w)\) with these means for
+every \(\varphi\) in which \((t,w)\) is uniformly distributed for every
+\(\varphi\).}
 
 \emph{Proof.} For signs, \(\alpha+\beta\le1+\alpha\beta\). Take
 \(\alpha=qt\), \(\beta=qw\) at \(\theta\) and \(\alpha=qt\),
@@ -3599,29 +3624,19 @@ that survives. Undiminished later correlations, \(V=1\), require
 completes the procedure before \(A\) applies its setting, and \(t\) and
 \(w\) are functions of a microstate whose law does not depend on that
 setting, then \(D=0\) without a hypothesis on signals. If \(A\) acts
-first, \(D=0\) is no-signaling for the whole procedure of \(B\). The two
-correlation laws are inputs; their derivation from the substratum
-dynamics belongs to H-Bell and is open, as is whether an embedded
-observer can carry out a procedure with given \(G\) and \(V\). In
-quantum mechanics \(G^2+V^2\le1\) is the condition for the joint
-measurability of two unsharp orthogonal spin components {[}98{]};
-compare {[}25, 92{]}. \[
-\Pr(r_0\neq r_1\mid a=1)-\Pr(r_0\neq r_1\mid a=0)\;\ge\;\frac{S-2}{2}.
-\] \emph{Proof.}
-\(S=\langle q_0(r_0+r_1)\rangle_{a=0}+\langle q_1(r_0-r_1)\rangle_{a=1}\le2\Pr(r_0=r_1\mid a=0)+2\Pr(r_0\neq r_1\mid a=1)\).
-\(\square\) The bound concerns the outcome of the comparison. Each of
-the two outcomes by itself can be uninformative: for \(z\) a fair sign,
-\(q_a=z\) and \(r_b=(-1)^{ab}z\), \(S=4\) and the difference is \(1\),
-while \(r_0\) and \(r_1\) are fair for both values of \(a\) (kernel:
-\texttt{undisturbed\_record}, for this example \texttt{reached\_signal}
-and \texttt{single\_answers\_even}, and, with terms for the disturbance,
-\texttt{disturb}, in \texttt{OIBridge/RecordDisturbance.lean}). Above
-\(S=2\), operational no-signaling, applied to the whole procedure of
-\(B\), therefore excludes such a record. The order of the acts enters:
-if \(B\) completes the procedure before \(a\) is applied, \(r_0\) and
-\(r_1\) do not depend on \(a\) and the difference is \(0\), whatever the
-value of \(S\). That jointly available outcomes for the two settings of
-one wing and no-signaling give \(|S|\le2\) is known {[}25, 92{]}.
+first, \(D=0\) is a condition on one statistic, the frequency of
+\(t\ne w\) at two settings. Operational no-signaling for the whole
+procedure of \(B\) requires that the joint law of \((t,w)\), that is,
+\(\langle t\rangle_\varphi\), \(\langle w\rangle_\varphi\) and
+\(\langle tw\rangle_\varphi\), does not depend on \(\varphi\). It
+implies \(D=0\), and the converse fails: \(D=0\) does not restrict
+\(\langle t\rangle_\varphi\) and \(\langle w\rangle_\varphi\). The bound
+uses the weaker condition. The two correlation laws are inputs; their
+derivation from the substratum dynamics belongs to H-Bell and is open,
+as is whether an embedded observer can carry out a procedure with given
+\(G\) and \(V\). In quantum mechanics \(G^2+V^2\le1\) is the condition
+for the joint measurability of two unsharp orthogonal spin components
+{[}98{]}; compare {[}25, 92{]}.
 
 \textbf{Theorem (CHSH values of many pairs).} \emph{Let one preparation
 supply \(N\ge2\) pairs, one half of each at wing \(A\) and the other at
@@ -3721,19 +3736,21 @@ the outcomes of the commuting products \(\hat x\otimes\hat x\) and
 \(S_i=2\sqrt2\).
 
 \emph{Scope.} (i), (ii) and the availability of every comparison are
-hypotheses. Without (ii), all pairs can have the value \(4\), with
-\(u=x_ix_j\) and \(v=p_ip_j\); without (i), they can with \(u\) and
-\(v\) independent fair signs. Cabello {[}93{]} obtains the bound
-\(2\sqrt2\), for theories with sharp measurements, from the exclusivity
-principle and two assumptions: the CHSH experiments on two equally
-prepared pairs are independent, and the products of one wing's outcomes
-on the two pairs, for its two settings, have a joint distribution. The
-theorem uses such products too, assumes neither independence nor equal
-preparation, and gives a weaker bound for two pairs (\(S_1+S_2\le6\)).
-It restricts correlations from above, does not explain values above
-\(2\), and is not a derivation of \(2\sqrt2\) from the substratum
-dynamics: whether that dynamics admits comparisons with (i) and (ii) is
-open.
+hypotheses. (ii) concerns the mean of the product \(uv\) only;
+operational no-signaling for the comparison requires that the joint law
+of \((u,v)\) does not depend on \(\sigma\), and is stronger. Without
+(ii), all pairs can have the value \(4\), with \(u=x_ix_j\) and
+\(v=p_ip_j\); without (i), they can with \(u\) and \(v\) independent
+fair signs. Cabello {[}93{]} obtains the bound \(2\sqrt2\), for theories
+with sharp measurements, from the exclusivity principle and two
+assumptions: the CHSH experiments on two equally prepared pairs are
+independent, and the products of one wing's outcomes on the two pairs,
+for its two settings, have a joint distribution. The theorem uses such
+products too, assumes neither independence nor equal preparation, and
+gives a weaker bound for two pairs (\(S_1+S_2\le6\)). It restricts
+correlations from above, does not explain values above \(2\), and is not
+a derivation of \(2\sqrt2\) from the substratum dynamics: whether that
+dynamics admits comparisons with (i) and (ii) is open.
 
 \emph{Remark (how many settings an answer must depend on).} Let \(N\)
 parties share the state fixed by the commuting operators
@@ -7613,4 +7630,4 @@ and C. Monroe, ``Random numbers certified by Bell's theorem,''
 nonsignaling theories,'' \emph{Phys. Rev.~A} \textbf{73}, 012112 (2006).
 
 \end{document}
-% source-sha256: da1fa01d108b28f997b2966cfbc0febfbf3f798204a5915446da94dba9e31e0b
+% source-sha256: 9f9031aaa26ed5cce2570afb2622f226ff285ec4831cc3471f9ab899fb50756b

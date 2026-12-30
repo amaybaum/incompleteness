@@ -1982,14 +1982,17 @@ somewhere in a reversible world and the observer has room for \(M<N\) of
 them. Then at every moment at least \(N-M\) bits are not fixed by what
 the observer holds, and they can still be recovered from the outside
 together with what the observer holds. This follows by counting. The
-count does not say which bits these are: for every choice of \(M\) bits
-there is a rearrangement of the stores that puts exactly these within
-reach. A stronger statement is that one particular bit is out of reach
-for ever. It follows if every signal that enters the observer is used up
-by a reading and neither these readings nor the observer's present
-content depend on that bit; one spare bit of inflow is enough to undo
-it. The framework does not derive this second condition for an observer
-in the substratum.
+count does not say which bits these are. If each bit sits in a store of
+its own, there is for every choice of \(M\) bits a rearrangement of the
+stores that puts exactly these within reach. Separate stores are an
+extra assumption, since a record may hold the bits only jointly, and
+nothing here says that the dynamics carries out the rearrangement. A
+stronger statement is that one particular bit is out of reach for ever.
+It follows if every signal that enters the observer is used up by a
+reading and the observer's present content together with all these
+readings is independent of that bit; one spare bit of inflow is enough
+to undo it. The framework does not derive this second condition for an
+observer in the substratum.
 
 \emph{Corollary (near-return).} \emph{Let \(\mathcal{C}_V\) be finite
 with \(|\mathcal{C}_V| \geq 2\), let \(\rho\) be a probability on a
@@ -2373,14 +2376,15 @@ One further restriction concerns many pairs from a common preparation
 measurement with two results, one for each setting of that side. Each
 result is correlated with the product of the two far results exactly as
 in runs in which that setting is measured on all halves of the side. The
-product of the two results reveals nothing about the far settings.
-Average the CHSH value of each pair over uniform, independent far
-settings on the other pairs. Then at most one pair can lie above \(3\),
-and the mean over \(N\) pairs is at most \(\sqrt{8+8/N}\), which falls
-to the quantum value \(2\sqrt2\) only as \(N\) grows without limit. The
-pairs need not be alike or independent. The result assumes that such
-comparisons exist; whether the substratum's dynamics allows them is
-open.
+mean of the product of the two results does not depend on the far
+settings, which is again weaker than no-signaling for the whole
+comparison. Average the CHSH value of each pair over uniform,
+independent far settings on the other pairs. Then at most one pair can
+lie above \(3\), and the mean over \(N\) pairs is at most
+\(\sqrt{8+8/N}\), which falls to the quantum value \(2\sqrt2\) only as
+\(N\) grows without limit. The pairs need not be alike or independent.
+The result assumes that such comparisons exist; whether the substratum's
+dynamics allows them is open.
 
 A related restriction concerns a record that is kept while the same
 system is used again (Main §3.3). Let one wing retain a first result and
@@ -2388,13 +2392,15 @@ then obtain a second one from a complementary measurement. Let \(G\) be
 the strength of the correlation of the retained result with the far
 result, and \(V\) the fraction of the quantum correlations that the
 second result still shows, both between \(0\) and \(1\). If the
-comparison of the two near results does not show the far setting,
-\(G^2+V^2\le1\). A second result with undiminished correlations leaves a
-retained record that says nothing about the far result, and a record
-that is right in \(75\%\) of the runs leaves at most \(\sqrt3/2\) of the
-later correlations. The proof uses the two correlation laws as inputs
-and no quantum formalism. Deriving these laws from the substratum's
-dynamics is open.
+frequency with which the two near results differ does not depend on the
+far setting, \(G^2+V^2\le1\). This is less than full no-signaling, which
+would also require that neither near result alone shows the far setting.
+A second result with undiminished correlations leaves a retained record
+that says nothing about the far result, and a record that is right in
+\(75\%\) of the runs leaves at most \(\sqrt3/2\) of the later
+correlations. The proof uses the two correlation laws as inputs and no
+quantum formalism. Deriving these laws from the substratum's dynamics is
+open.
 
 A last restriction counts hidden data (Main §3.3). Suppose that one
 hidden configuration, with one probability law for all settings, fixes
@@ -7316,14 +7322,16 @@ If the values of one initial slice are independent and uniform on
 mean effect of any change at finitely many cells obeys the lattice wave
 equation with coefficient \(1/3\) exactly for the first \(N\) steps.
 This equation is isotropic at long wavelength, and its coefficient is an
-average over the rounding errors. In a flat background without noise a
-unit change at one cell does not move at all. In a computation at
-\(q=48\) in which a weak noise first develops for \(200\) steps, the
-wave is lost after about \(0.36\,q^2\) steps. In the state in which all
-configurations are equally likely, a signal that is added to a cell
-cannot be detected later by any observation. Light-like waves and the
-equal weighting of all configurations therefore refer to different
-states.
+average over the rounding errors. In a flat background without noise,
+away from the ends of the alphabet, a unit change at one cell does not
+move at all. In a computation at \(q=48\) in which a weak noise first
+develops for \(200\) steps, the wave is lost about \(770\) steps after
+the noise was prepared, that is, about \(0.33\,q^2\). In the state in
+which all configurations are equally likely, a signal that is added to a
+cell leaves the probabilities of all later observations unchanged. Only
+a comparison with what was observed before the addition can show it.
+Light-like waves and the equal weighting of all configurations therefore
+refer to different states.
 
 In an exactly flat background a prepared device of four oscillators
 compares two pulses, keeps the result, lets a later pulse leave at a
@@ -7342,10 +7350,13 @@ the linear rule excludes this for convex regions. An empty memory is
 thus no proof that the information has gone for good.
 
 A computation shows a further difficulty. In a flat background two
-nearby errors of one unit already start a growing disorder, for small
-and for large alphabets. Stable matter, lasting memory, undisturbed
-waves and continued observation would all need a background that carries
-signals and heals or contains errors; none is known for this rule.
+errors of one unit, of equal sign and two steps apart along an axis,
+start a growing disorder at \(q=8\) and at \(q=1000\). The other close
+pairs that were tested at \(q=8\) stay bounded for ever. Errors of one
+unit on \(1\%\) of the cells lead at \(q=8\) to complete disorder.
+Stable matter, lasting memory, undisturbed waves and continued
+observation would all need a background that carries signals and heals
+or contains errors; none is known for this rule.
 
 The device, the background and the signal have to be prepared, a single
 wrong value can spoil the cycle, and the device is not finite in all
@@ -21659,10 +21670,12 @@ independent of the inputs.
 \textbf{Stability of backgrounds.} The rounded cubic rule permits a
 prepared observation cycle, guided signals and, on average over suitable
 initial data, a scalar wave (§5.4 and {[}SM §4.2{]}). All of these need
-a background that is either exact or suitably noisy. In computations two
-nearby unit errors in a flat background start a growing disorder, and a
-noisy background heats up until the wave is lost. No finite region keeps
-an exact record in arbitrary surroundings. This leaves open whether
+a background that is either exact or suitably noisy. In computations one
+kind of close pair of unit errors in a flat background starts a growing
+disorder, sparse random unit errors do so as well, and a noisy
+background heats up until the wave is lost. For \(q\ge4\) no finite
+region keeps an exact record of its earlier content in arbitrary
+surroundings beyond a time set by its size. This leaves open whether
 physically admissible surroundings, restricted by a preparation or by
 the dynamics itself, permit lasting records. The question common to
 stable matter, memory, wave propagation and continued observation is
@@ -27939,4 +27952,4 @@ convergence in proteins. In: V. Bryson \& H. J. Vogel (eds.),
 {[}Origin of the molecular clock hypothesis.{]}
 
 \end{document}
-% source-sha256: 0569b30de4498c8e149913491428de2b02f586cd88a5fcf394b0516338c0bfca
+% source-sha256: 287529ff4c88a0a9eaaf865663c3a5d3d6bc78dd1d60f1b7c3ea7bd3733fbc93

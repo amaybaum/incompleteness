@@ -3321,10 +3321,10 @@
     {
       "id": "MAIN:P-strength-retained-record",
       "paper": "papers/Main.md",
-      "line": 511,
+      "line": 515,
       "kind": "Proposition",
       "label": "(strength of a retained record)",
-      "fingerprint": "7fce36a86f75c474",
+      "fingerprint": "af695f13282d4fd4",
       "area": "oi-foundations",
       "assumptions": "the two correlation laws at the two far settings; one near procedure for all far settings",
       "checks": [

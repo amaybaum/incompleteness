@@ -15,11 +15,12 @@ Support for the statements on the rounded rule in `papers/SM.md`, §4.2:
 | One observation cycle, `q = 8` | reduction | `ObservationCycle.lean`, including the evaluation | full rule on a 4 x 4 x N torus |
 | Repetition of the cycle | yes | – | five rounds |
 
-Computation only: a wave in thin noise and its loss at `q = 48`; the growth of small errors in the flat background.
+Computation only: a wave in thin noise and its loss at `q = 48`; the growth of small errors in the flat background; the
+effect of one wrong value on the observation cycle.
 
-    python3 check.py    # about 45 s, needs numpy; ends "all as expected"
+    python3 check.py    # about 60 s, needs numpy; ends "all as expected"
     python3 cube.py     # about 2 s
 
-Each check has a control that must fail. The device, its background and its signals are prepared exactly; none of the statements
-concerns errors in the initial data. The devices were found by the investigations recorded on the branch `research/cosmic-rotation`
+Each check has a control that must fail. The device, its background and its signals are prepared exactly; none of the exact
+statements concerns errors in the initial data. The devices were found by the investigations recorded on the branch `research/cosmic-rotation`
 (draft pull request 2128); the programs here were written separately.

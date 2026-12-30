@@ -108,20 +108,31 @@ def fit(o, lo, hi):
     return float(np.hypot(*c)), float(np.arctan2(c[1], c[0]))
 
 
+rng0 = np.random.default_rng(6)
 o = wave(0, .01, 300, 200)
 f = np.array([fit(o, a, a + 50) for a in range(0, 300, 50)])
-report('noise on 1% of the sites: amplitude and phase over 300 steps', np.ptp(f[:, 0]) < .03 and np.ptp(f[:, 1]) < .03 and abs(f[0, 0] - 1) < .03,
-       np.round(f[[0, -1]], 3).tolist())
+report('noise on 1% of the sites: amplitude within 4%, phase lag 0.10 to 0.12 rad, varying by less than 0.03 over 300 steps',
+       np.all(abs(f[:, 0] - 1) < .04) and np.all((f[:, 1] > .1) & (f[:, 1] < .12)) and np.ptp(f[:, 1]) < .03, np.round(f, 3).tolist())
+o = wave(0, .01, 300, 0)
+g = fit(o, 0, 301)
+report('  control: wave added without the 200 updates: amplitude and phase lag', abs(g[0] - .8) < .03 and abs(g[1] - 1.3) < .05, np.round(g, 3).tolist())
 
 
+x = 1000 + (2 * rng0.integers(0, 2, (2, L, L, L)) - 1) * (rng0.random((2, L, L, L)) < .01)
+for _ in range(200):
+    x = np.stack([x[1], R(nb(x[1])) - x[0]])
+report('  standard deviation of the noise after 200 updates about 3', 2.7 < x[1].std() < 3.3, round(float(x[1].std()), 2))
 e = np.zeros((2, 16, 16, 16), int)
 e[1][8, 8, 8] = 1
 for _ in range(50):
     e = np.stack([e[1], R(nb(e[1])) - e[0]])
 report('  control: without noise a change of one unit at one site stays', np.abs(e).sum() == 1)
 o = wave(48, .01, 600, 200)
-early, late = fit(o, 240, 300)[0], fit(o, 540, 600)[0]
-report('q = 48: wave present at 240-300, lost at 540-600 steps', early > .95 and late < .1, round(early, 3), round(late, 3))
+g = np.array([fit(o, a, a + 60) for a in range(0, 600, 60)])
+report('q = 48: amplitude within 4% and phase within 0.1 rad of the first fit up to 260 steps, lost at 540-600 steps',
+       np.all(abs(g[:4, 0] - 1) < .04) and np.all(abs(g[:4, 1] - g[0, 1]) < .1) and abs(fit(o, 200, 261)[1] - g[0, 1]) < .1 and g[-1, 0] < .1, np.round(g[[0, 3, -1]], 3).tolist())
+report('  amplitude 480 to 510 and 570 to 600 steps after the wave was added (200 updates later than the noise)', .5 < fit(o, 480, 510)[0] < .8 and fit(o, 570, 600)[0] < .03,
+       round(fit(o, 480, 510)[0], 3), round(fit(o, 570, 600)[0], 3))
 
 
 # 4. two transverse signals, q = 20
@@ -212,6 +223,20 @@ rng = np.random.default_rng(3)
 ok = all(cycle(int(T), G) == (G == 366, True) for T in [0, 1, 2, 3, *rng.integers(-10**6, 10**6, 4)] for G in (360, 366))
 report('observation cycle: answer, reset and outgoing pulses for all launch classes', ok)
 report('  control: gap 362 gives an answer that depends on the launch time', len({cycle(T, 362)[0] for T in range(4)}) == 2)
+
+def spoiled(at, v, T=0, G=360):
+    g = lambda w, t: dev(w, t) + sum(P(c, w, t - T) for c in (0, G, 500))
+    a, b = (np.tile(lift(row(g, t)), (2, 2, 1)) for t in (-41, -40))
+    b[at[0], at[1], at[2] - LO] = (b[at[0], at[1], at[2] - LO] + v) % q8
+    for t in range(781):
+        a, b = step(a, b)
+    out = lambda w, t: dev(w, t) + sum(P(c, -w, t - T) for c in LAGS[0, 0])
+    return int((b != np.tile(lift(row(out, 741)), (2, 2, 1))).sum())
+
+
+m = [spoiled((0, 0, -20), 0), spoiled((0, 0, -20), 1), spoiled((2, 0, 15), 3), spoiled((2, 0, 60), 1)]
+report('one wrong value: none / one unit on the line / three units beside it / one unit beside it: wrong cells at the end', m[0] == 0 and m[1] > 1000 and m[2] > 1000 and m[3] <= 1, m)
+
 
 # 6. repetition with a sender at layer -100
 LO, HI = -420, 60
@@ -332,6 +357,24 @@ m = melt(8, 3, [(0, 0, 0), (2, 0, 0)], (20, 80, 120), 81)
 report('two unit errors, q = 8: changed sites and reach after 20, 80, 120 updates', [c for c, _ in m] == [42, 9410, 44006] and m[-1][1] == 34, m)
 m = melt(1000, 500, [(0, 0, 0), (2, 0, 0)], (80,), 61)
 report('  the same at q = 1000 after 80 updates', 4000 < m[0][0] < 20000, m)
+pairs = [(s, o, v) for o in ((i, j, k) for i in range(5) for j in range(i + 1) for k in range(j + 1)) for s in (0, 1) for v in (1, -1) if (s, o) != (1, (0, 0, 0))]
+x = np.full((2, len(pairs), 29, 29, 29), 3, np.int16)
+for i, (s, o, v) in enumerate(pairs):
+    x[1, i, 14, 14, 14] += 1
+    x[(s, i) + tuple(14 + c for c in o)] += v
+a, b = x
+seen = (a != 3) | (b != 3)
+for _ in range(12):
+    a, b = b, (R(nb(b)) - a) % 8
+    seen |= b != 3
+spread = seen.sum((1, 2, 3))
+back = (a == x[0]).all((1, 2, 3)) & (b == x[1]).all((1, 2, 3))
+report('all pairs of unit errors up to four steps apart: one kind grows, the others have a period dividing 12',
+       [p for p, r in zip(pairs, back) if not r] == [(1, (2, 0, 0), 1)] and [p for p, r, w in zip(pairs, back, spread) if r and w > 2] == [(1, (1, 1, 0), 1)], len(pairs), 'pairs')
+m = [[melt(q, b0, [(0, 0, 0)], (40,), 2 * 40 + 3 if b0 in (0, q - 1) else 11)[0][0] for b0 in (0, 1, q // 2, q - 2, q - 1)] for q in (5, 8)]
+report('one unit error stays for backgrounds 1 to q-2 and spreads at 0 and q-1', all(min(r[0], r[-1]) > 50 and max(r[1:-1]) <= 1 for r in m), m)
+m = melt(8, 3, [(0, 0, 0)] * 3, (40,), 83)
+report('one error of three units spreads', m[0][0] > 100, m)
 m = melt(8, 3, [(0, 0, 0)], (1, 2, 81, 120), 21)
 report('  control: one unit error stays at its site', all(c <= 1 for c, _ in m), m)
 rng = np.random.default_rng(4)
