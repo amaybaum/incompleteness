@@ -1,0 +1,17 @@
+no3 -> worst neg. chance L=4,12,40: 2.4e-06 4.1e-06 6.5e-06 | nearest list member 0.00 (no3) | quantum-act test 1.001 -1.001 skew -0.001 const 0.000
+no3 -> worst neg. chance L=4,12,40: 1.3e-06 1.9e-06 2.1e-06 | nearest list member 0.00 (no3) | quantum-act test 3.000 -1.000 skew -0.000 const 0.000
+no3 -> worst neg. chance L=4,12,40: 2.8e-06 4.2e-06 8.2e-06 | nearest list member 0.00 (no3) | quantum-act test 1.001 -1.000 skew 0.000 const 0.000
+ok3 -> worst neg. chance L=4,12,40: 2.5e-06 4.1e-06 6.6e-06 | nearest list member 0.00 (ok3) | quantum-act test 4.000 -0.001 skew 0.000 const 0.000
+no3 -> worst neg. chance L=4,12,40: 1.8e-04 2.8e-04 2.9e-04 | nearest list member 0.00 (no3) | quantum-act test 1.001 -1.001 skew 0.001 const 0.000
+no3 -> worst neg. chance L=4,12,40: 5.6e-01 6.5e-01 1.3e+00 | nearest list member 0.51 (no3) | quantum-act test 2.125 -2.116 skew -0.144 const 0.026
+no3 -> worst neg. chance L=4,12,40: 2.8e-06 5.1e-06 5.8e-06 | nearest list member 0.00 (no3) | quantum-act test 2.000 -2.000 skew -0.001 const 0.000
+no3 -> worst neg. chance L=4,12,40: 2.2e-06 4.0e-06 4.7e-06 | nearest list member 0.00 (no3) | quantum-act test 1.001 -1.001 skew 0.001 const 0.000
+no3 -> worst neg. chance L=4,12,40: 1.8e-04 3.1e-04 4.2e-04 | nearest list member 0.01 (no3) | quantum-act test 2.000 -2.000 skew -0.006 const 0.000
+no3 -> worst neg. chance L=4,12,40: 2.8e-06 5.0e-06 5.8e-06 | nearest list member 0.00 (no3) | quantum-act test 1.001 -1.001 skew 0.001 const 0.000
+no3 -> worst neg. chance L=4,12,40: 9.6e-07 1.2e-06 2.2e-06 | nearest list member 0.00 (no3) | quantum-act test 2.000 -2.000 skew -0.001 const 0.000
+ok3 -> worst neg. chance L=4,12,40: 2.5e-06 4.4e-06 6.4e-06 | nearest list member 0.00 (ok3) | quantum-act test 4.000 -0.001 skew -0.000 const 0.000
+no3 -> worst neg. chance L=4,12,40: 4.6e-01 8.6e-01 2.3e+00 | nearest list member 0.40 (no3) | quantum-act test 1.414 -1.200 skew 0.097 const 0.058
+no3 -> worst neg. chance L=4,12,40: 1.5e-06 1.6e-06 2.0e-06 | nearest list member 0.00 (no3) | quantum-act test 3.000 -1.000 skew 0.000 const 0.000
+ok3 -> worst neg. chance L=4,12,40: 2.4e-05 3.6e-05 5.9e-05 | nearest list member 0.00 (ok3) | quantum-act test 4.000 -0.002 skew 0.001 const 0.000
+no3 -> worst neg. chance L=4,12,40: 1.6e-15 2.6e-15 3.3e-15 | nearest list member 0.00 (no3) | quantum-act test 3.170 -1.000 skew 0.000 const 0.000
+[cpu 6.308s rc=0; OPP used 107.508 of 160]

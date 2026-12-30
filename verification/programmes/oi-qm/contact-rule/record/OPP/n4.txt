@@ -1,0 +1,11 @@
+random -> worst neg. chance L=4,12,40: 1.5e+00 1.6e+00 2.4e+00 | nearest list member 1.05 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.038 const 0.053
+random -> worst neg. chance L=4,12,40: 1.7e+00 2.0e+00 3.0e+00 | nearest list member 1.03 (ok3 ord) | quantum-act test 0.000 0.000 skew 0.074 const 0.094
+random -> worst neg. chance L=4,12,40: 1.5e+00 1.6e+00 3.3e+00 | nearest list member 0.99 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.078 const 0.092
+random -> worst neg. chance L=4,12,40: 1.7e+00 2.1e+00 2.7e+00 | nearest list member 1.05 (no3) | quantum-act test 0.000 0.000 skew -0.074 const 0.091
+random -> worst neg. chance L=4,12,40: 1.5e+00 2.3e+00 2.7e+00 | nearest list member 1.07 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.048 const 0.077
+random -> worst neg. chance L=4,12,40: 1.5e+00 2.0e+00 3.1e+00 | nearest list member 1.04 (ok3 ord) | quantum-act test 0.000 0.000 skew 0.037 const 0.069
+random -> worst neg. chance L=4,12,40: 1.7e+00 1.9e+00 2.5e+00 | nearest list member 0.97 (no3) | quantum-act test 0.000 0.000 skew 0.022 const 0.055
+random -> worst neg. chance L=4,12,40: 1.5e+00 1.7e+00 2.4e+00 | nearest list member 1.06 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.122 const 0.047
+random -> worst neg. chance L=4,12,40: 1.4e+00 1.9e+00 3.2e+00 | nearest list member 1.05 (ok3 ord) | quantum-act test 0.000 0.000 skew 0.042 const 0.074
+random -> worst neg. chance L=4,12,40: 1.6e+00 1.8e+00 2.3e+00 | nearest list member 0.96 (no3) | quantum-act test 0.000 0.000 skew 0.057 const 0.058
+[cpu 4.454s rc=0; OPP used 122.826 of 160]

@@ -1,0 +1,7 @@
+start 1 turn +1: smallest chance -0.0007, not reversible by 0.0036, distance from signed permutation 0.0633
+start 2 turn -1: smallest chance -0.0001, not reversible by 0.0002, distance from signed permutation 0.0005
+start 3 turn +1: smallest chance -0.0008, not reversible by 0.0040, distance from signed permutation 0.0689
+start 4 turn -1: smallest chance -0.0000, not reversible by 0.0001, distance from signed permutation 0.0007
+start 5 turn +1: smallest chance -0.0007, not reversible by 0.0033, distance from signed permutation 0.0636
+start 6 turn -1: smallest chance -0.0001, not reversible by 0.0001, distance from signed permutation 0.0020
+[cpu 7.228s rc=0; LAW used 75.904 of 150]
