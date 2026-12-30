@@ -1,4 +1,5 @@
 import Mathlib.Tactic.Common
+import Mathlib.Tactic.IntervalCases
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.List.Basic
 set_option maxRecDepth 100000
@@ -37,7 +38,7 @@ theorem fair_iff (a b c : ℕ) : fair a b c = true ↔ ∀ m, loc ((nb (a / 2)).
       · exact Or.inr e
       · left; refine Nat.eq_of_testBit_eq fun m => ?_
         have := (h m).2.resolve_right e
-        simp only [Nat.testBit_and, Nat.zero_testBit]; simpa using this
+        simp only [Nat.testBit_and, Nat.zero_testBit]; simpa only [Bool.not_eq_true'] using this
 def pm : List ℤ := [1, -1]
 def sg (b : Bool) : ℤ := if b then -1 else 1
 /-- value of a question at the start "k has answer s0, l has answer t0": 0 not fixed, 1 = k, 2 = l, 3 = their product -/
@@ -74,7 +75,7 @@ theorem ap_agree {P l : List ℕ} (h : Agree P l) {a b : ℕ} (e : a = 31 ∨ a 
   rcases e with rfl | rfl
   · left; simp [ap]
   · unfold ap; rcases h (a / 2) with k | k
-    · left; simp [k]
+    · left; rw [if_pos k]; split_ifs <;> rfl
     · right; rw [k]
 theorem run_agree {r : Bool} {P l : List ℕ} (h : Agree P l) (w : List ℕ) : ∀ {a b : ℕ}, (a = 31 ∨ a = b) → run r P w a = 31 ∨ run r P w a = run r l w b := by
   induction w with
@@ -82,6 +83,7 @@ theorem run_agree {r : Bool} {P l : List ℕ} (h : Agree P l) (w : List ℕ) : �
   | cons g w ih =>
     intro a b e; refine ih ?_
     have s : ∀ t, Agree t t := fun t q => Or.inr rfl
+    show act r P g a = 31 ∨ act r P g a = act r l g b
     unfold act; split_ifs
     exacts [ap_agree (s _) e, ap_agree (s _) e, ap_agree h e, ap_agree (s _) (ap_agree h (ap_agree (s _) e))]
 def pass (r : Bool) (P : List ℕ) (t : List ℕ × ℕ) : Bool :=

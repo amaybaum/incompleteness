@@ -54,4 +54,15 @@
 07:03:10 OPP 0.061 rc=0 mirror.py
 07:03:10 LAW 0.098 rc=0 half.py
 07:03:45 LAW 45.464 rc=0 0.5
-07:04:16 LEAN 25 RESERVED 25602
+07:04:16 LEAN 0.589 rc=124 Signed.lean
+07:06:11 LEAN 0.29 rc=124 Mutual.lean
+07:06:14 OPP 0.38 rc=0 v2.py
+07:06:44 LEAN 0.319 rc=124 Mutual.lean
+07:06:44 LEAN 0.535 rc=124 Signed.lean
+07:06:50 LAW 0.014 rc=0 proof2.py
+07:07:46 LEAN 0.524 rc=0 null
+07:07:56 LEAN 25.173 rc=137 Signed.lean
+07:08:22 LEAN 3.314 rc=0 Mutual.lean
+07:08:59 LEAN 1.817 rc=1 SignedA.lean
+07:09:09 LEAN 12.082 rc=137 SignedA.lean
+07:10:07 MAIN 3.145 rc=0 MutualCheck.lean
