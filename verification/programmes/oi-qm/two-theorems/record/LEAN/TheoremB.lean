@@ -44,7 +44,7 @@ theorem orthoR (c d : Q) : ∑ g, (chi g c : ℝ) * chi g d = if c = d then 16 e
 /-- flip as an act -/
 def D (g : Q) : Matrix Q Q ℝ := diagonal fun r => (chi g r : ℝ)
 
-/-! ## Bounded, reversible, with flips: nothing but the exchange is left (steps 5b and 6) -/
+/-! ## Bounded, with flips: nothing but the exchange is left -/
 def n (W : Matrix Q Q ℝ) (r : Q) : ℝ := ∑ c, W r c ^ 2
 theorem flip_average (C W : Matrix Q Q ℝ) (r : Q) : ∑ g, n (C * (D g * W)) r = 16 * ∑ k, C r k ^ 2 * n W k := by
   have e : ∀ g c, (C * (D g * W)) r c = ∑ k, C r k * (chi g k * W k c) := fun g c => by
@@ -62,50 +62,53 @@ theorem flip_average (C W : Matrix Q Q ℝ) (r : Q) : ∑ g, n (C * (D g * W)) r
     _ = _ := by rw [sum_comm, mul_sum]; refine sum_congr rfl fun k _ => ?_
                 simp only [n, mul_sum]
 
-/-- **No invariant scalar product has to be assumed**: closed under products, reversible, entries at most 1 in size, all flips are acts. -/
-theorem only_pi (G : Set (Matrix Q Q ℝ)) (mul : ∀ W ∈ G, ∀ V ∈ G, W * V ∈ G) (inv : ∀ W ∈ G, ∃ V ∈ G, W * V = 1) (bd : ∀ W ∈ G, ∀ r c, |W r c| ≤ 1)
+/-- **Nothing but the exchange is left.** Closed under products, entries at most 1 in size, all flips are acts. Not needed: an undoing act, or an invariant scalar product.
+Proof: with d = C(r,c)^2, let `f W` weigh the squared rows r, pi r once and c, pi c forty times. Averaged over the flips, putting C in front of W never lowers f,
+and doing it twice raises it by at least d times the squared rows c, pi c. At the supremum of f this is impossible unless d = 0. -/
+theorem only_pi (G : Set (Matrix Q Q ℝ)) (one : 1 ∈ G) (mul : ∀ W ∈ G, ∀ V ∈ G, W * V ∈ G) (bd : ∀ W ∈ G, ∀ r c, |W r c| ≤ 1)
     (fl : ∀ g, D g ∈ G) (C : Matrix Q Q ℝ) (hC : C ∈ G) (big : ∀ r, |C r (pi r)| = 1) (r c : Q) (hc : c ≠ pi r) : C r c = 0 := by
   have up : ∀ W ∈ G, ∀ r, n W r ≤ 16 := fun W hW r => by
-    have : n W r ≤ ∑ _c : Q, (1 : ℝ) := sum_le_sum fun c _ => by have := bd W hW r c; rw [← sq_abs]; nlinarith [abs_nonneg (W r c)]
+    have : n W r ≤ ∑ _c : Q, (1 : ℝ) := sum_le_sum fun c _ => by have := bd W hW r c; rw [← sq_abs]; exact pow_le_one₀ (abs_nonneg _) this
     simpa using this
-  have low : ∀ W ∈ G, ∀ r, 1 / 16 ≤ n W r := fun W hW r => by
-    obtain ⟨V, hV, e⟩ := inv W hW
-    have e1 : ∑ k, W r k * V k r = 1 := by have := congrFun (congrFun e r) r; simpa [Matrix.mul_apply] using this
-    have cs := sum_mul_sq_le_sq_mul_sq univ (fun k => W r k) (fun k => V k r)
-    rw [e1] at cs
-    have v : ∑ k, V k r ^ 2 ≤ 16 := by
-      have : ∑ k, V k r ^ 2 ≤ ∑ _c : Q, (1 : ℝ) := sum_le_sum fun c _ => by have := bd V hV c r; rw [← sq_abs]; nlinarith [abs_nonneg (V c r)]
-      simpa using this
-    have p : 0 ≤ n W r := sum_nonneg fun _ _ => sq_nonneg _
-    have : 1 ≤ n W r * ∑ k, V k r ^ 2 := by simpa [n] using cs
-    nlinarith
-  have ne : Nonempty G := ⟨⟨C, hC⟩⟩
-  let w : Q → ℝ := fun r => ⨆ W : G, n W.1 r
-  have bdd : ∀ r, BddAbove (Set.range fun W : G => n W.1 r) := fun r => ⟨16, by rintro _ ⟨W, rfl⟩; exact up W.1 W.2 r⟩
-  have step : ∀ r, ∀ W ∈ G, ∑ k, C r k ^ 2 * n W k ≤ w r := by
-    intro r W hW
-    have a := flip_average C W r
-    have b : ∑ g, n (C * (D g * W)) r ≤ ∑ _g : Q, w r := sum_le_sum fun g _ => le_ciSup (bdd r) ⟨C * (D g * W), mul _ hC _ (mul _ (fl g) _ hW)⟩
-    rw [a] at b; simp at b; linarith
-  have one : ∀ r, C r (pi r) ^ 2 = 1 := fun r => by rw [← sq_abs, big]; norm_num
+  have n1 : ∀ k, n 1 k = 1 := fun k => by simp [n, Matrix.one_apply]
+  have sq1 : ∀ r, C r (pi r) ^ 2 = 1 := fun r => by rw [← sq_abs, big]; norm_num
   have nn : ∀ W r k, 0 ≤ C r k ^ 2 * n W k := fun W r k => mul_nonneg (sq_nonneg _) (sum_nonneg fun _ _ => sq_nonneg _)
-  have back : w (pi r) ≤ w r - C r c ^ 2 / 16 := by
-    refine ciSup_le fun W => ?_
-    have a := step r W.1 W.2
-    have b : C r (pi r) ^ 2 * n W.1 (pi r) + C r c ^ 2 * n W.1 c ≤ ∑ k, C r k ^ 2 * n W.1 k := by
-      rw [← sum_pair (f := fun k => C r k ^ 2 * n W.1 k) hc.symm]
+  have row : ∀ W s, 16 * n W (pi s) ≤ ∑ g, n (C * (D g * W)) s := fun W s => by
+    have b := single_le_sum (f := fun k => C s k ^ 2 * n W k) (fun k _ => nn _ _ _) (mem_univ (pi s))
+    rw [sq1, one_mul] at b; rw [flip_average]; linarith
+  have rowr : ∀ W, 16 * (n W (pi r) + C r c ^ 2 * n W c) ≤ ∑ g, n (C * (D g * W)) r := fun W => by
+    have b : C r (pi r) ^ 2 * n W (pi r) + C r c ^ 2 * n W c ≤ ∑ k, C r k ^ 2 * n W k := by
+      rw [← sum_pair (f := fun k => C r k ^ 2 * n W k) hc.symm]
       exact sum_le_sum_of_subset_of_nonneg (subset_univ _) fun k _ _ => nn _ _ _
-    rw [one] at b
-    nlinarith [low W.1 W.2 c, sq_nonneg (C r c)]
-  have forth : w r ≤ w (pi r) := by
-    refine ciSup_le fun W => ?_
-    have a := step (pi r) W.1 W.2
-    have b := single_le_sum (f := fun k => C (pi r) k ^ 2 * n W.1 k) (fun k _ => nn _ _ _) (mem_univ (pi (pi r)))
-    simp only [pi_pi] at b
-    have := one (pi r); rw [pi_pi] at this; rw [this, one_mul] at b
-    exact b.trans a
-  have : C r c ^ 2 ≤ 0 := by linarith
-  exact pow_eq_zero_iff (two_ne_zero) |>.1 (le_antisymm this (sq_nonneg _))
+    rw [sq1, one_mul] at b; rw [flip_average]; linarith
+  have rowp : ∀ W s, 16 * n W s ≤ ∑ g, n (C * (D g * W)) (pi s) := fun W s => by have := row W (pi s); rwa [pi_pi] at this
+  have next : ∀ W ∈ G, ∀ g, C * (D g * W) ∈ G := fun W hW g => mul _ hC _ (mul _ (fl g) _ hW)
+  set d := C r c ^ 2 with hd
+  have d0 : 0 ≤ d := sq_nonneg _
+  let f : Matrix Q Q ℝ → ℝ := fun W => n W r + n W (pi r) + 40 * (n W c + n W (pi c))
+  have ne : Nonempty G := ⟨⟨C, hC⟩⟩
+  let w : ℝ := ⨆ W : G, f W.1
+  have bdd : BddAbove (Set.range fun W : G => f W.1) := ⟨2592, by
+    rintro _ ⟨W, rfl⟩; simp only [f]; linarith [up W.1 W.2 r, up W.1 W.2 (pi r), up W.1 W.2 c, up W.1 W.2 (pi c)]⟩
+  have le : ∀ W ∈ G, f W ≤ w := fun W hW => le_ciSup bdd ⟨W, hW⟩
+  have gain : ∀ W, 16 * (f W + d * n W c) ≤ ∑ g, f (C * (D g * W)) := fun W => by
+    simp only [f, sum_add_distrib, ← mul_sum]; linarith [rowr W, rowp W r, row W c, rowp W c]
+  have once : ∀ W ∈ G, f W + d * n W c ≤ w := fun W hW => by
+    have : ∑ g, f (C * (D g * W)) ≤ ∑ _g : Q, w := sum_le_sum fun g _ => le _ (next W hW g)
+    simp at this; linarith [gain W]
+  have twice : ∀ W ∈ G, f W + d * (n W c + n W (pi c)) ≤ w := fun W hW => by
+    have : ∑ g, (f (C * (D g * W)) + d * n (C * (D g * W)) c) ≤ ∑ _g : Q, w := sum_le_sum fun g _ => once _ (next W hW g)
+    rw [sum_add_distrib, ← mul_sum] at this; simp at this
+    linarith [gain W, mul_le_mul_of_nonneg_left (row W c) d0]
+  have all : w ≤ (32 * d + 40 * w) / (40 + d) := ciSup_le fun W => by
+    rw [le_div_iff₀ (by linarith)]
+    have a := twice W.1 W.2
+    have b : f W.1 ≤ 32 + 40 * (n W.1 c + n W.1 (pi c)) := by simp only [f]; linarith [up W.1 W.2 r, up W.1 W.2 (pi r)]
+    linarith [mul_le_mul_of_nonneg_left b d0]
+  rw [le_div_iff₀ (by linarith)] at all
+  have big1 : 82 ≤ w := by have := le 1 one; simp only [f, n1] at this; linarith
+  have : d = 0 := by linarith [mul_le_mul_of_nonneg_left big1 d0]
+  exact pow_eq_zero_iff (two_ne_zero) |>.1 (hd ▸ this)
 
 /-! ## Chances -/
 /-- one cell: question k has answer s (as a start), or: question k is asked and answer s looked for -/
@@ -136,10 +139,9 @@ theorem val_diag (d : Q → ℝ) (k s l t i a j b) : val (diagonal d) k s l t i 
 
 /-- **Premises of the classification** (named) -/
 structure Premises (G : Set (Matrix Q Q ℝ)) (C : Matrix Q Q ℝ) : Prop where
-  /-- acts can be done one after the other -/
+  /-- doing nothing is an act, and acts can be done one after the other -/
+  one : 1 ∈ G
   mul : ∀ W ∈ G, ∀ V ∈ G, W * V ∈ G
-  /-- and undone -/
-  inv : ∀ W ∈ G, ∃ V ∈ G, W * V = 1
   /-- no negative chance, for any word -/
   good : ∀ W ∈ G, Good W
   /-- the constant stays -/
@@ -338,10 +340,10 @@ theorem classify {G : Set (Matrix Q Q ℝ)} {C : Matrix Q Q ℝ} (P : Premises G
   have bd : ∀ W ∈ G, ∀ r c, |W r c| ≤ 1 := fun W hW => entries (P.good W hW) (by rw [P.const W hW, if_pos rfl])
   have key := mains (m := m) g1 g2 (fun r => bd C P.hC _ _) ((P.const C P.hC _).trans (if_pos rfl)) ((P.x1 _).trans (if_pos rfl)) ((P.x2 _).trans (if_pos rfl))
     (P.xx) ((P.p2 _).trans (if_pos rfl)) ((P.p1 _).trans (if_pos rfl)) (P.pp) P.y1 P.y2
-  exact ⟨fun r c hc => only_pi G P.mul P.inv bd P.flips C P.hC key.1 r c hc, key.1, key.2.1, key.2.2.1, key.2.2.2.1, key.2.2.2.2.1, key.2.2.2.2.2⟩
+  exact ⟨fun r c hc => only_pi G P.one P.mul bd P.flips C P.hC key.1 r c hc, key.1, key.2.1, key.2.2.1, key.2.2.2.1, key.2.2.2.2.1, key.2.2.2.2.2⟩
 
 /-! # The flips and "Y isn't erased" follow from positivity
-`Word C Ci`: everything that can be done to a pair of cells: the contact, its undoing, and contacts of ONE of the two cells with a fresh partner (`Lm`, `Rm`), in any order.
+`Word C`: everything that can be done to a pair of cells: the contact, and contacts of ONE of the two cells with a fresh partner (`Lm`, `Rm`), in any order.
 No limit, no repetition without end, no turn, no mixing by coins and no sorting by answers is used. -/
 abbrev M4 := Matrix (Fin 4) (Fin 4) ℝ
 /-- A on the first cell, B on the second -/
@@ -350,15 +352,14 @@ def two (A B : M4) : Matrix Q Q ℝ := fun q c => A q.1 c.1 * B q.2 c.2
 def Lm (C : Matrix Q Q ℝ) (b : ℝ) : M4 := fun k c => C (k,0) (c,0) + b * C (k,0) (c,2)
 /-- what the contact does to its target if the control is a fresh cell with X = a -/
 def Rm (C : Matrix Q Q ℝ) (a : ℝ) : M4 := fun k c => C (0,k) (0,c) + a * C (0,k) (1,c)
-inductive Word (C Ci : Matrix Q Q ℝ) : Matrix Q Q ℝ → Prop
-  | one : Word C Ci 1
-  | mul {W V} : Word C Ci W → Word C Ci V → Word C Ci (W * V)
-  | contact : Word C Ci C
-  | undo : Word C Ci Ci
-  | l1 {b} : pm b → Word C Ci (two (Lm C b) 1)
-  | l2 {b} : pm b → Word C Ci (two 1 (Lm C b))
-  | r1 {a} : pm a → Word C Ci (two (Rm C a) 1)
-  | r2 {a} : pm a → Word C Ci (two 1 (Rm C a))
+inductive Word (C : Matrix Q Q ℝ) : Matrix Q Q ℝ → Prop
+  | one : Word C 1
+  | mul {W V} : Word C W → Word C V → Word C (W * V)
+  | contact : Word C C
+  | l1 {b} : pm b → Word C (two (Lm C b) 1)
+  | l2 {b} : pm b → Word C (two 1 (Lm C b))
+  | r1 {a} : pm a → Word C (two (Rm C a) 1)
+  | r2 {a} : pm a → Word C (two 1 (Rm C a))
 /-- the prescribed rows: total; X1, X2 (copy); P2, P1 (reciprocity). The other eleven are open. -/
 structure Rows (C : Matrix Q Q ℝ) : Prop where
   c0 : ∀ c, C (0,0) c = if c = (0,0) then 1 else 0
@@ -420,53 +421,52 @@ theorem out4 (W : Matrix Q Q ℝ) {i j : Fin 4} (hi : i ≠ 0) (hj : j ≠ 0) (a
     out W i a j b q = W q (0,0) + a * W q (i,0) + b * W q (0,j) + a * b * W q (i,j) := by
   rw [← two_cells i j hi hj a b (W q)]; exact sum_congr rfl fun c _ => by ring
 section
-variable {C Ci : Matrix Q Q ℝ} (R : Rows C) (u : C * Ci = 1) (u' : Ci * C = 1) (good : ∀ W, Word C Ci W → Good W)
-include R u
-theorem const {W} (hW : Word C Ci W) : ∀ c, W (0,0) c = if c = (0,0) then 1 else 0 := by
+variable {C : Matrix Q Q ℝ} (R : Rows C) (good : ∀ W, Word C W → Good W)
+include R
+theorem const {W} (hW : Word C W) : ∀ c, W (0,0) c = if c = (0,0) then 1 else 0 := by
   have t : ∀ {A B : M4}, (∀ c, A 0 c = if c = 0 then 1 else 0) → (∀ c, B 0 c = if c = 0 then 1 else 0) → ∀ c : Q, two A B (0,0) c = if c = (0,0) then 1 else 0 := by
     intro A B hA hB c; simp only [two, hA, hB, Prod.ext_iff]; split_ifs <;> simp_all
   induction hW with
   | one => intro c; simp only [Matrix.one_apply, eq_comm]
   | mul _ _ h1 h2 => intro c; rw [Matrix.mul_apply, row_sum h1]; exact h2 c
   | contact => exact R.c0
-  | undo => intro c; have := congrFun (congrFun u (0,0)) c; rw [Matrix.mul_apply, row_sum R.c0] at this; rw [this]; simp only [Matrix.one_apply, eq_comm]
   | l1 _ => exact t (shL R _).h0 Sh.one.h0
   | l2 _ => exact t Sh.one.h0 (shL R _).h0
   | r1 _ => exact t (shR R _).h0 Sh.one.h0
   | r2 _ => exact t Sh.one.h0 (shR R _).h0
-theorem out0 {W} (hW : Word C Ci W) {i j : Fin 4} (hi : i ≠ 0) (hj : j ≠ 0) (a b) : out W i a j b (0,0) = 1 := by
-  rw [out, row_sum (const R u hW)]; simp [cs]
+theorem out0 {W} (hW : Word C W) {i j : Fin 4} (hi : i ≠ 0) (hj : j ≠ 0) (a b) : out W i a j b (0,0) = 1 := by
+  rw [out, row_sum (const R hW)]; simp [cs]
 include good
-theorem out_le {W} (hW : Word C Ci W) {k l i j : Fin 4} (hk : k ≠ 0) (hl : l ≠ 0) (hi : i ≠ 0) (hj : j ≠ 0) {a b : ℝ} (ha : pm a) (hb : pm b) : |out W i a j b (k,l)| ≤ 1 := by
+theorem out_le {W} (hW : Word C W) {k l i j : Fin 4} (hk : k ≠ 0) (hl : l ≠ 0) (hi : i ≠ 0) (hj : j ≠ 0) {a b : ℝ} (ha : pm a) (hb : pm b) : |out W i a j b (k,l)| ≤ 1 := by
   have g := fun {s t} (hs : pm s) (ht : pm t) => good_out (good W hW) hk hl hi hj hs ht ha hb
   have h1 := g p1 p1; have h2 := g m1 m1; have h3 := g p1 m1; have h4 := g m1 p1
-  rw [out0 R u hW hi hj] at h1 h2 h3 h4
+  rw [out0 R hW hi hj] at h1 h2 h3 h4
   rw [abs_le]; constructor <;> linarith
 /-- after any word V do the contact and ask P of cell 1 with X of cell 2 -/
-theorem ask {V} (hV : Word C Ci V) {i j : Fin 4} (hi : i ≠ 0) (hj : j ≠ 0) {s t a b : ℝ} (hs : pm s) (ht : pm t) (ha : pm a) (hb : pm b) :
+theorem ask {V} (hV : Word C V) {i j : Fin 4} (hi : i ≠ 0) (hj : j ≠ 0) {s t a b : ℝ} (hs : pm s) (ht : pm t) (ha : pm a) (hb : pm b) :
     0 ≤ 1 + t * out V i a j b (2,2) + s * out V i a j b (1,1) + t * s * ∑ c, C (2,1) c * out V i a j b c := by
   have := good_out (good _ (.mul .contact hV)) (k := 2) (l := 1) (by decide) (by decide) hi hj ht hs ha hb
-  rwa [out0 R u (.mul .contact hV) hi hj, out_mul, out_mul, out_mul, row_sum R.p1, row_sum R.x2] at this
+  rwa [out0 R (.mul .contact hV) hi hj, out_mul, out_mul, out_mul, row_sum R.p1, row_sum R.x2] at this
 /-- the rows for X1X2 and P1P2, as far as they are needed -/
 theorem inPart : C (1,1) (0,1) = 1 ∧ C (2,2) (2,0) = 1 ∧ out C 2 1 1 1 (1,1) = 1 ∧ out C 2 1 1 1 (2,2) = 1 := by
   have n1 : (1 : Fin 4) ≠ 0 := by decide
   have n2 : (2 : Fin 4) ≠ 0 := by decide
-  have gw : Word C Ci C := .contact
+  have gw : Word C C := .contact
   have x : ∀ {a b}, pm a → pm b → out C 1 a 1 b (1,1) = b := fun {a b} ha hb => by
     have e1 : out C 1 a 1 b (1,0) = a := by rw [out, row_sum R.x1]; simp [cs]
     have e2 : out C 1 a 1 b (0,1) = a * b := by rw [out, row_sum R.x2]; simp [cs]
-    have := cert ha fun s t hs ht => by have := good_out (good C gw) (k := 1) (l := 1) n1 n1 n1 n1 hs ht ha hb; rwa [out0 R u gw n1 n1, e1, e2] at this
+    have := cert ha fun s t hs ht => by have := good_out (good C gw) (k := 1) (l := 1) n1 n1 n1 n1 hs ht ha hb; rwa [out0 R gw n1 n1, e1, e2] at this
     rw [this, ← mul_assoc, pm_sq ha, one_mul]
   have p : ∀ {a b}, pm a → pm b → out C 2 a 2 b (2,2) = a := fun {a b} ha hb => by
     have e1 : out C 2 a 2 b (0,2) = b := by rw [out, row_sum R.p2]; simp [cs]
     have e2 : out C 2 a 2 b (2,0) = a * b := by rw [out, row_sum R.p1]; simp [cs]
-    have := cert hb fun s t hs ht => by have := good_out (good C gw) (k := 2) (l := 2) n2 n2 n2 n2 ht hs ha hb; rw [out0 R u gw n2 n2, e1, e2] at this; linarith
+    have := cert (x := a * b) (y := out C 2 a 2 b (2,2)) hb fun s t hs ht => by have := good_out (good C gw) (k := 2) (l := 2) n2 n2 n2 n2 ht hs ha hb; rw [out0 R gw n2 n2, e1, e2] at this; rw [mul_comm s t]; linarith
     rw [this, mul_comm a b, ← mul_assoc, pm_sq hb, one_mul]
   have x1 := x p1 p1; have x2 := x p1 m1; have x3 := x m1 p1; have x4 := x m1 m1
   have q1 := p p1 p1; have q2 := p p1 m1; have q3 := p m1 p1; have q4 := p m1 m1
   rw [out4 _ n1 n1] at x1 x2 x3 x4
   rw [out4 _ n2 n2] at q1 q2 q3 q4
-  have b := fun {k a b} (hk : k ≠ 0) (ha : pm a) (hb : pm b) => abs_le.1 (out_le R u good gw (k := k) (l := k) (i := 2) (j := 1) hk hk n2 n1 ha hb)
+  have b := fun {k a b} (hk : k ≠ 0) (ha : pm a) (hb : pm b) => abs_le.1 (out_le R good gw (k := k) (l := k) (i := 2) (j := 1) hk hk n2 n1 ha hb)
   have a1 := b n1 p1 p1; have a2 := b n1 p1 m1; have a3 := b n1 m1 p1; have a4 := b n1 m1 m1
   have c1 := b n2 p1 p1; have c2 := b n2 p1 m1; have c3 := b n2 m1 p1; have c4 := b n2 m1 m1
   rw [out4 _ n2 n1] at a1 a2 a3 a4 c1 c2 c3 c4 ⊢
@@ -488,22 +488,22 @@ theorem famSh {C} (R : Rows C) (i : Fin 4) : Sh (fam C i) (X4 i) (Z4 i) := by
   have c : Sh (Pm C * Pm' C) (-1) (-1) := by simpa using a.mul b
   fin_cases i
   exacts [Sh.one, a, b, c]
-theorem word1 {C Ci : Matrix Q Q ℝ} (i : Fin 4) : Word C Ci (two (fam C i) 1) := by
-  have a : Word C Ci (two (Pm C) 1) := by have := Word.mul (Word.l1 (C := C) (Ci := Ci) p1) (.l1 m1); rwa [two_mul, one_mul] at this
-  have b : Word C Ci (two (Pm' C) 1) := by have := Word.mul (Word.r1 (C := C) (Ci := Ci) p1) (.r1 m1); rwa [two_mul, one_mul] at this
-  have c : Word C Ci (two (Pm C * Pm' C) 1) := by have := a.mul b; rwa [two_mul, one_mul] at this
+theorem word1 {C : Matrix Q Q ℝ} (i : Fin 4) : Word C (two (fam C i) 1) := by
+  have a : Word C (two (Pm C) 1) := by have := Word.mul (Word.l1 (C := C) p1) (.l1 m1); rwa [two_mul, one_mul] at this
+  have b : Word C (two (Pm' C) 1) := by have := Word.mul (Word.r1 (C := C) p1) (.r1 m1); rwa [two_mul, one_mul] at this
+  have c : Word C (two (Pm C * Pm' C) 1) := by have := a.mul b; rwa [two_mul, one_mul] at this
   fin_cases i
-  · change Word C Ci (two 1 1); rw [two_one]; exact .one
+  · change Word C (two 1 1); rw [two_one]; exact .one
   exacts [a, b, c]
-theorem word2 {C Ci : Matrix Q Q ℝ} (i : Fin 4) : Word C Ci (two 1 (fam C i)) := by
-  have a : Word C Ci (two 1 (Pm C)) := by have := Word.mul (Word.l2 (C := C) (Ci := Ci) p1) (.l2 m1); rwa [two_mul, one_mul] at this
-  have b : Word C Ci (two 1 (Pm' C)) := by have := Word.mul (Word.r2 (C := C) (Ci := Ci) p1) (.r2 m1); rwa [two_mul, one_mul] at this
-  have c : Word C Ci (two 1 (Pm C * Pm' C)) := by have := a.mul b; rwa [two_mul, one_mul] at this
+theorem word2 {C : Matrix Q Q ℝ} (i : Fin 4) : Word C (two 1 (fam C i)) := by
+  have a : Word C (two 1 (Pm C)) := by have := Word.mul (Word.l2 (C := C) p1) (.l2 m1); rwa [two_mul, one_mul] at this
+  have b : Word C (two 1 (Pm' C)) := by have := Word.mul (Word.r2 (C := C) p1) (.r2 m1); rwa [two_mul, one_mul] at this
+  have c : Word C (two 1 (Pm C * Pm' C)) := by have := a.mul b; rwa [two_mul, one_mul] at this
   fin_cases i
-  · change Word C Ci (two 1 1); rw [two_one]; exact .one
+  · change Word C (two 1 1); rw [two_one]; exact .one
   exacts [a, b, c]
-theorem wordF {C Ci : Matrix Q Q ℝ} (i j : Fin 4) : Word C Ci (two (fam C i) (fam C j)) := by
-  have := (word1 (C := C) (Ci := Ci) i).mul (word2 j); rwa [two_mul, one_mul, mul_one] at this
+theorem wordF {C : Matrix Q Q ℝ} (i j : Fin 4) : Word C (two (fam C i) (fam C j)) := by
+  have := (word1 (C := C) i).mul (word2 j); rwa [two_mul, one_mul, mul_one] at this
 /-- summed with signs, everything but Y cancels -/
 theorem famSum {C} (R : Rows C) (k d : Fin 4) (hk : k ≠ 3) : ∑ i, X4 i * Z4 i * fam C i k d = 0 := by
   have : k = 0 ∨ k = 1 ∨ k = 2 := by revert k; decide
@@ -514,16 +514,16 @@ theorem famSum {C} (R : Rows C) (k d : Fin 4) (hk : k ≠ 3) : ∑ i, X4 i * Z4 
   · simp only [(famSh R _).h2]; split_ifs <;> simp [X4, Z4]
 
 section
-variable {C Ci : Matrix Q Q ℝ} (R : Rows C) (u : C * Ci = 1) (good : ∀ W, Word C Ci W → Good W)
-include R u good
+variable {C : Matrix Q Q ℝ} (R : Rows C) (good : ∀ W, Word C W → Good W)
+include R good
 /-- **Sixteen words.** Contact, flips made with fresh partners, contact again; start P = 1, X = 1; ask P1 and X2.
 Each word forces new P1X2 = plus or minus 1. In the signed sum only Y1Y2 survives, so it must carry everything. -/
 theorem sixteen : |C (2,1) (3,3)| = 1 ∧ ∀ i j, C (2,1) (3,3) * (X4 i * Z4 i * (X4 j * Z4 j) * out (two (fam C i) (fam C j) * C) 2 1 1 1 (3,3)) = 1 := by
   let H := C (2,1) (3,3)
   let o : Fin 4 → Fin 4 → Q → ℝ := fun i j => out (two (fam C i) (fam C j) * C) 2 1 1 1
   have oe : ∀ i j q, o i j q = ∑ d, two (fam C i) (fam C j) q d * out C 2 1 1 1 d := fun i j q => out_mul _ _ _ _ _ _ _
-  have w11 : out C 2 1 1 1 (1,1) = 1 := (inPart R u good).2.2.1
-  have w22 : out C 2 1 1 1 (2,2) = 1 := (inPart R u good).2.2.2
+  have w11 : out C 2 1 1 1 (1,1) = 1 := (inPart R good).2.2.1
+  have w22 : out C 2 1 1 1 (2,2) = 1 := (inPart R good).2.2.2
   have r11 : ∀ i j, o i j (1,1) = X4 i * X4 j := fun i j => by
     rw [oe, Fintype.sum_prod_type, sum_eq_single 1, sum_eq_single 1]
     · simp only [two, (famSh R _).h1, if_true, w11, mul_one]
@@ -539,7 +539,7 @@ theorem sixteen : |C (2,1) (3,3)| = 1 ∧ ∀ i j, C (2,1) (3,3) * (X4 i * Z4 i 
     · intro d _ hd; exact sum_eq_zero fun d' _ => by simp only [two, (famSh R _).h2, if_neg hd]; ring
     · simp
   have big : ∀ i j, 1 ≤ X4 i * Z4 i * (X4 j * Z4 j) * ∑ c, C (2,1) c * o i j c := fun i j => by
-    have a := ask R u good ((wordF i j).mul .contact) (i := 2) (j := 1) (by decide) (by decide) (pm_neg (pm_mul (X4pm i) (X4pm j))) (pm_neg (pm_mul (Z4pm i) (Z4pm j))) p1 p1
+    have a := ask R good ((wordF i j).mul .contact) (i := 2) (j := 1) (by decide) (by decide) (pm_neg (pm_mul (X4pm i) (X4pm j))) (pm_neg (pm_mul (Z4pm i) (Z4pm j))) p1 p1
     change 0 ≤ 1 + _ * o i j (2,2) + _ * o i j (1,1) + _ * ∑ c, C (2,1) c * o i j c at a
     rw [r11, r22] at a
     have e1 := pm_sq (pm_mul (X4pm i) (X4pm j)); have e2 := pm_sq (pm_mul (Z4pm i) (Z4pm j))
@@ -563,7 +563,7 @@ theorem sixteen : |C (2,1) (3,3)| = 1 ∧ ∀ i j, C (2,1) (3,3) * (X4 i * Z4 i 
       _ = C (2,1) (3,3) * ∑ i, ∑ j, X4 i * Z4 i * (X4 j * Z4 j) * o i j (3,3) := sum_eq_single _ (fun c _ hc => by rw [z c hc, mul_zero]) (by simp)
       _ = _ := by simp only [mul_sum]; rfl
   have hH : |H| ≤ 1 := entries (good _ .contact) (by rw [R.c0, if_pos rfl]) _ _
-  have ho : ∀ i j, |o i j (3,3)| ≤ 1 := fun i j => out_le R u good ((wordF i j).mul .contact) (by decide) (by decide) (by decide) (by decide) p1 p1
+  have ho : ∀ i j, |o i j (3,3)| ≤ 1 := fun i j => out_le R good ((wordF i j).mul .contact) (by decide) (by decide) (by decide) (by decide) p1 p1
   have ab : ∀ {a : ℝ}, pm a → |a| = 1 := by rintro a (rfl | rfl) <;> simp
   have small : ∀ i j, H * (X4 i * Z4 i * (X4 j * Z4 j) * o i j (3,3)) ≤ 1 := fun i j => by
     refine (le_abs_self _).trans ?_
@@ -595,25 +595,25 @@ theorem pick1 (m : Fin 4) (e : ℝ) (f : Fin 4 → ℝ) : ∑ d, (if d = m then 
 theorem chi_sq : ∀ g r, chi g r * chi g r = 1 := by decide +kernel
 
 section
-variable {C Ci : Matrix Q Q ℝ} (R : Rows C) (u : C * Ci = 1) (good : ∀ W, Word C Ci W → Good W)
-include R u good
+variable {C : Matrix Q Q ℝ} (R : Rows C) (good : ∀ W, Word C W → Good W)
+include R good
 /-- if exactly one of X1X2, P1P2 is definite and the other even, new P1X2 is even -/
-theorem null {V} (hV : Word C Ci V) {i j : Fin 4} (hi : i ≠ 0) (hj : j ≠ 0) {a b : ℝ} (ha : pm a) (hb : pm b)
+theorem null {V} (hV : Word C V) {i j : Fin 4} (hi : i ≠ 0) (hj : j ≠ 0) {a b : ℝ} (ha : pm a) (hb : pm b)
     (h : (out V i a j b (1,1) = 1 ∧ out V i a j b (2,2) = 0) ∨ (out V i a j b (1,1) = 0 ∧ out V i a j b (2,2) = 1)) : ∑ c, C (2,1) c * out V i a j b c = 0 := by
-  have g := fun {s t} (hs : pm s) (ht : pm t) => ask R u good hV hi hj hs ht ha hb
+  have g := fun {s t} (hs : pm s) (ht : pm t) => ask R good hV hi hj hs ht ha hb
   rcases h with ⟨e1, e2⟩ | ⟨e1, e2⟩
   · have h1 := g m1 p1; have h2 := g m1 m1; rw [e1, e2] at h1 h2; linarith
   · have h1 := g p1 m1; have h2 := g m1 m1; rw [e1, e2] at h1 h2; linarith
 /-- **No tilt.** A cell on which something was done has X = e (or P = e) and the other of the two even. Then Y is even, too. -/
-theorem flat {A : M4} (w1 : Word C Ci (two A 1)) (w2 : Word C Ci (two 1 A)) {i k : Fin 4} (hi : i ≠ 0) (hk : k = 1 ∨ k = 2) {a e : ℝ} (ha : pm a) (he : pm e)
+theorem flat {A : M4} (w1 : Word C (two A 1)) (w2 : Word C (two 1 A)) {i k : Fin 4} (hi : i ≠ 0) (hk : k = 1 ∨ k = 2) {a e : ℝ} (ha : pm a) (he : pm e)
     (hv : ∀ l, l ≠ 3 → ∑ d, A l d * cs i a d = cs k e l) : ∑ d, A 3 d * cs i a d = 0 := by
   let v : Fin 4 → ℝ := fun l => ∑ d, A l d * cs i a d
   let v' : Fin 4 → ℝ := cs k e
   have k0 : k ≠ 0 := by rcases hk with rfl | rfl <;> decide
   have v'3 : v' 3 = 0 := by rcases hk with rfl | rfl <;> simp [v', cs]
   have idc : ∀ (j : Fin 4) (b : ℝ) (l : Fin 4), ∑ d, (1 : M4) l d * cs j b d = cs j b l := fun j b l => by simp [Matrix.one_apply]
-  have w12 : Word C Ci (two A A) := by have := w1.mul w2; rwa [two_mul, one_mul, mul_one] at this
-  have w00 : Word C Ci (two 1 1) := by rw [two_one]; exact .one
+  have w12 : Word C (two A A) := by have := w1.mul w2; rwa [two_mul, one_mul, mul_one] at this
+  have w00 : Word C (two 1 1) := by rw [two_one]; exact .one
   have par : ∀ {f g : Fin 4 → ℝ}, (∀ l, l ≠ 3 → f l = v' l) → (∀ l, l ≠ 3 → g l = v' l) → (f 1 * g 1 = 1 ∧ f 2 * g 2 = 0) ∨ (f 1 * g 1 = 0 ∧ f 2 * g 2 = 1) := by
     intro f g hf hg
     rw [hf 1 (by decide), hg 1 (by decide), hf 2 (by decide), hg 2 (by decide)]
@@ -621,20 +621,20 @@ theorem flat {A : M4} (w1 : Word C Ci (two A 1)) (w2 : Word C Ci (two 1 A)) {i k
     · left; simp [v', cs, pm_sq he]
     · right; simp [v', cs, pm_sq he]
   have e11 : ∑ c : Q, C (2,1) c * (v c.1 * v c.2) = 0 := by
-    have := null R u good w12 hi hi ha ha (by simp only [out_two]; exact par hv hv); simpa only [out_two] using this
+    have := null R good w12 hi hi ha ha (by simp only [out_two]; exact par hv hv); simpa only [out_two] using this
   have e10 : ∑ c : Q, C (2,1) c * (v c.1 * v' c.2) = 0 := by
-    have := null R u good w1 hi k0 ha he (by simp only [out_two, idc]; exact par hv fun _ _ => rfl); simpa only [out_two, idc] using this
+    have := null R good w1 hi k0 ha he (by simp only [out_two, idc]; exact par hv fun _ _ => rfl); simpa only [out_two, idc] using this
   have e01 : ∑ c : Q, C (2,1) c * (v' c.1 * v c.2) = 0 := by
-    have := null R u good w2 k0 hi he ha (by simp only [out_two, idc]; exact par (fun _ _ => rfl) hv); simpa only [out_two, idc] using this
+    have := null R good w2 k0 hi he ha (by simp only [out_two, idc]; exact par (fun _ _ => rfl) hv); simpa only [out_two, idc] using this
   have e00 : ∑ c : Q, C (2,1) c * (v' c.1 * v' c.2) = 0 := by
-    have := null R u good w00 k0 k0 he he (by simp only [out_two, idc]; exact par (fun _ _ => rfl) fun _ _ => rfl); simpa only [out_two, idc] using this
+    have := null R good w00 k0 k0 he he (by simp only [out_two, idc]; exact par (fun _ _ => rfl) fun _ _ => rfl); simpa only [out_two, idc] using this
   have tot : ∑ c : Q, C (2,1) c * ((v c.1 - v' c.1) * (v c.2 - v' c.2)) = 0 := by
     have : ∑ c : Q, C (2,1) c * ((v c.1 - v' c.1) * (v c.2 - v' c.2)) = ∑ c : Q, C (2,1) c * (v c.1 * v c.2) - ∑ c : Q, C (2,1) c * (v c.1 * v' c.2) - ∑ c : Q, C (2,1) c * (v' c.1 * v c.2) + ∑ c : Q, C (2,1) c * (v' c.1 * v' c.2) := by
       rw [← sum_sub_distrib, ← sum_sub_distrib, ← sum_add_distrib]; exact sum_congr rfl fun c _ => by ring
     rw [this, e11, e10, e01, e00]; ring
   rw [sum_eq_single (3,3)] at tot
   · simp only [v'3, sub_zero] at tot
-    have H := (sixteen R u good).1
+    have H := (sixteen R good).1
     rcases mul_eq_zero.1 tot with h | h
     · rw [h] at H; norm_num at H
     · exact mul_self_eq_zero.1 h
@@ -645,9 +645,9 @@ theorem flat {A : M4} (w1 : Word C Ci (two A 1)) (w2 : Word C Ci (two 1 A)) {i k
     · rw [show v c.1 = v' c.1 from hv _ h]; ring
   · simp
 /-- so Y goes to a multiple of Y -/
-theorem diag3 {A : M4} {e f : ℝ} (S : Sh A e f) (he : pm e) (hf : pm f) (w1 : Word C Ci (two A 1)) (w2 : Word C Ci (two 1 A)) : ∀ c, A 3 c = if c = 3 then A 3 3 else 0 := by
+theorem diag3 {A : M4} {e f : ℝ} (S : Sh A e f) (he : pm e) (hf : pm f) (w1 : Word C (two A 1)) (w2 : Word C (two 1 A)) : ∀ c, A 3 c = if c = 3 then A 3 3 else 0 := by
   have x : ∀ {a}, pm a → A 3 0 + a * A 3 1 = 0 := fun {a} ha => by
-    have := flat R u good w1 w2 (i := 1) (k := 1) (by decide) (.inl rfl) ha (pm_mul he ha) (fun l hl => by
+    have := flat R good w1 w2 (i := 1) (k := 1) (by decide) (.inl rfl) ha (pm_mul he ha) (fun l hl => by
       have : l = 0 ∨ l = 1 ∨ l = 2 := by revert l; decide
       rcases this with rfl | rfl | rfl
       · simp only [S.h0]; rw [pick1]; simp [cs]
@@ -655,7 +655,7 @@ theorem diag3 {A : M4} {e f : ℝ} (S : Sh A e f) (he : pm e) (hf : pm f) (w1 : 
       · simp only [S.h2]; rw [pick1]; simp [cs])
     simp [cs, Fin.sum_univ_four] at this; linarith
   have p : ∀ {a}, pm a → A 3 0 + a * A 3 2 = 0 := fun {a} ha => by
-    have := flat R u good w1 w2 (i := 2) (k := 2) (by decide) (.inr rfl) ha (pm_mul hf ha) (fun l hl => by
+    have := flat R good w1 w2 (i := 2) (k := 2) (by decide) (.inr rfl) ha (pm_mul hf ha) (fun l hl => by
       have : l = 0 ∨ l = 1 ∨ l = 2 := by revert l; decide
       rcases this with rfl | rfl | rfl
       · simp only [S.h0]; rw [pick1]; simp [cs]
@@ -666,13 +666,13 @@ theorem diag3 {A : M4} {e f : ℝ} (S : Sh A e f) (he : pm e) (hf : pm f) (w1 : 
   intro c; fin_cases c <;> simp <;> linarith
 /-- **Two uses of a fresh partner, with P = 1 and P = -1, reverse Y; and one use never shrinks Y.** `g`: factor of Y. -/
 theorem reverse {A B : M4} {i0 : Fin 4} (S : Sh A 1 1 ∨ Sh A 1 (-1) ∨ Sh A (-1) 1) (S' : Sh B 1 1 ∨ Sh B 1 (-1) ∨ Sh B (-1) 1)
-    (a1 : Word C Ci (two A 1)) (a2 : Word C Ci (two 1 A)) (b1 : Word C Ci (two B 1)) (b2 : Word C Ci (two 1 B)) (h : fam C i0 = A * B) (hi : X4 i0 * Z4 i0 = -1) :
+    (a1 : Word C (two A 1)) (a2 : Word C (two 1 A)) (b1 : Word C (two B 1)) (b2 : Word C (two 1 B)) (h : fam C i0 = A * B) (hi : X4 i0 * Z4 i0 = -1) :
     A 3 3 * B 3 3 = -1 ∧ |A 3 3| = 1 ∧ |B 3 3| = 1 ∧ (∀ c, A 3 c = if c = 3 then A 3 3 else 0) ∧ ∀ c, B 3 c = if c = 3 then B 3 3 else 0 := by
-  have dg : ∀ {A : M4}, (Sh A 1 1 ∨ Sh A 1 (-1) ∨ Sh A (-1) 1) → Word C Ci (two A 1) → Word C Ci (two 1 A) → ∀ c, A 3 c = if c = 3 then A 3 3 else 0 := by
+  have dg : ∀ {A : M4}, (Sh A 1 1 ∨ Sh A 1 (-1) ∨ Sh A (-1) 1) → Word C (two A 1) → Word C (two 1 A) → ∀ c, A 3 c = if c = 3 then A 3 3 else 0 := by
     rintro A (S | S | S) w1 w2
-    exacts [diag3 R u good S p1 p1 w1 w2, diag3 R u good S p1 m1 w1 w2, diag3 R u good S m1 p1 w1 w2]
+    exacts [diag3 R good S p1 p1 w1 w2, diag3 R good S p1 m1 w1 w2, diag3 R good S m1 p1 w1 w2]
   have dA := dg S a1 a2; have dB := dg S' b1 b2
-  obtain ⟨hH, all⟩ := sixteen R u good
+  obtain ⟨hH, all⟩ := sixteen R good
   have o1 : ∀ {A : M4}, (∀ c, A 3 c = if c = 3 then A 3 3 else 0) → out (two A 1 * C) 2 1 1 1 (3,3) = A 3 3 * out C 2 1 1 1 (3,3) := fun {A} hA => by
     rw [out_mul, sum_eq_single (3,3)]
     · simp [two]
@@ -699,8 +699,8 @@ theorem reverse {A B : M4} {i0 : Fin 4} (S : Sh A 1 1 ∨ Sh A 1 (-1) ∨ Sh A (
     have : C (2,1) (3,3) * w = 1 := by linarith
     have e : A 3 3 * B 3 3 * (C (2,1) (3,3) * w) = -1 := by linarith
     rwa [this, mul_one] at e
-  have le : ∀ {A : M4}, (∀ c, A 3 c = if c = 3 then A 3 3 else 0) → Word C Ci (two A 1) → |A 3 3| ≤ 1 := fun {A} hA wA => by
-    have := out_le R u good (wA.mul .contact) (k := 3) (l := 3) (i := 2) (j := 1) (by decide) (by decide) (by decide) (by decide) p1 p1
+  have le : ∀ {A : M4}, (∀ c, A 3 c = if c = 3 then A 3 3 else 0) → Word C (two A 1) → |A 3 3| ≤ 1 := fun {A} hA wA => by
+    have := out_le R good (wA.mul .contact) (k := 3) (l := 3) (i := 2) (j := 1) (by decide) (by decide) (by decide) (by decide) p1 p1
     rwa [o1 hA, abs_mul, hw, mul_one] at this
   have lA := le dA a1; have lB := le dB b1
   have ab : |A 3 3| * |B 3 3| = 1 := by rw [← abs_mul, pr]; simp
@@ -708,9 +708,9 @@ theorem reverse {A B : M4} {i0 : Fin 4} (S : Sh A 1 1 ∨ Sh A 1 (-1) ∨ Sh A (
   exact ⟨pr, le_antisymm lA (by linarith [mul_le_mul_of_nonneg_left lB nA]), le_antisymm lB (by linarith [mul_le_mul_of_nonneg_right lA nB]), dA, dB⟩
 
 /-- **Y isn't erased, and both flips are words.** -/
-theorem flips : (∀ g, Word C Ci (D g)) ∧ |C (3,0) (3,2)| = 1 ∧ |C (0,3) (1,3)| = 1 := by
-  have l := reverse R u good (A := Lm C 1) (B := Lm C (-1)) (i0 := 1) (.inl (shL R 1)) (.inr (.inl (shL R (-1)))) (.l1 p1) (.l2 p1) (.l1 m1) (.l2 m1) rfl (by simp [X4, Z4])
-  have r := reverse R u good (A := Rm C 1) (B := Rm C (-1)) (i0 := 2) (.inl (shR R 1)) (.inr (.inr (shR R (-1)))) (.r1 p1) (.r2 p1) (.r1 m1) (.r2 m1) rfl (by simp [X4, Z4])
+theorem flips : (∀ g, Word C (D g)) ∧ |C (3,0) (3,2)| = 1 ∧ |C (0,3) (1,3)| = 1 := by
+  have l := reverse R good (A := Lm C 1) (B := Lm C (-1)) (i0 := 1) (.inl (shL R 1)) (.inr (.inl (shL R (-1)))) (.l1 p1) (.l2 p1) (.l1 m1) (.l2 m1) rfl (by simp [X4, Z4])
+  have r := reverse R good (A := Rm C 1) (B := Rm C (-1)) (i0 := 2) (.inl (shR R 1)) (.inr (.inr (shR R (-1)))) (.r1 p1) (.r2 p1) (.r1 m1) (.r2 m1) rfl (by simp [X4, Z4])
   have key : ∀ {x y : ℝ}, (x + 1 * y) * (x + -1 * y) = -1 → |x + 1 * y| = 1 → |x + -1 * y| = 1 → |y| = 1 := by
     intro x y h h1 h2
     have e1 : (x + 1 * y) ^ 2 = 1 := by rw [← sq_abs, h1]; norm_num
@@ -751,33 +751,22 @@ theorem flips : (∀ g, Word C Ci (D g)) ∧ |C (3,0) (3,2)| = 1 ∧ |C (0,3) (1
     · rw [if_neg fun e => h1 (congrArg Prod.fst e), if_neg h1, zero_mul]
   rw [this]; exact wordF _ _
 
-/-- **All named premises of the classification hold.** The acts are the words that a word can undo. -/
-theorem premises (u' : Ci * C = 1) : Premises {W | Word C Ci W ∧ ∃ V, Word C Ci V ∧ W * V = 1 ∧ V * W = 1} C where
-  mul := by
-    rintro W ⟨hW, V, hV, a, b⟩ W' ⟨hW', V', hV', a', b'⟩
-    refine ⟨hW.mul hW', V' * V, hV'.mul hV, ?_, ?_⟩
-    · rw [Matrix.mul_assoc, ← Matrix.mul_assoc W', a', Matrix.one_mul, a]
-    · rw [Matrix.mul_assoc, ← Matrix.mul_assoc V, b, Matrix.one_mul, b']
-  inv := by rintro W ⟨hW, V, hV, a, b⟩; exact ⟨V, ⟨hV, W, hW, b, a⟩, a⟩
-  good W hW := good W hW.1
-  const W hW := const R u hW.1
-  hC := ⟨.contact, Ci, .undo, u, u'⟩
+/-- **All named premises of the classification hold for the words.** -/
+theorem premises : Premises {W | Word C W} C where
+  one := .one
+  mul _ hW _ hV := hW.mul hV
+  good W hW := good W hW
+  const W hW := const R hW
+  hC := .contact
   x1 := R.x1
   x2 := R.x2
-  xx := (inPart R u good).1
+  xx := (inPart R good).1
   p2 := R.p2
   p1 := R.p1
-  pp := (inPart R u good).2.1
-  flips g := by
-    have h := (flips R u good).1 g
-    have s : D g * D g = 1 := by
-      ext q c; rw [D, Matrix.diagonal_mul_diagonal, Matrix.diagonal_apply, Matrix.one_apply]
-      split_ifs
-      · exact_mod_cast chi_sq g q
-      · rfl
-    exact ⟨h, _, h, s, s⟩
-  y1 := (flips R u good).2.1
-  y2 := (flips R u good).2.2
+  pp := (inPart R good).2.1
+  flips := (flips R good).1
+  y1 := (flips R good).2.1
+  y2 := (flips R good).2.2
 end
 
 /-! # Any number of cells
@@ -791,16 +780,15 @@ def bring {n} (σ : Table n) (k0 : Fin 4) (s : ℝ) : Table (n + 1) := fun k => 
 def tn (a : Fin 4) : Fin 4 := if a = 1 then 2 else if a = 2 then 1 else a
 def turn {n} (e : ℝ) (i : Fin n) (σ : Table n) : Table n := fun k => (if k i = 3 then e else 1) * σ (Function.update k i (tn (k i)))
 /-- all tables that can be made. `Tn e`: the turn with Y -> eY is allowed (perhaps none is) -/
-inductive Made (Tn : ℝ → Prop) (C Ci : Matrix Q Q ℝ) : ∀ n, Table n → Prop
-  | nothing : Made Tn C Ci 0 fun _ => 1
-  | turn {n σ e} {i : Fin n} : Tn e → Made Tn C Ci n σ → Made Tn C Ci n (turn e i σ)
-  | bring {n σ k0 s} : Made Tn C Ci n σ → k0 ≠ 0 → pm s → Made Tn C Ci (n + 1) (bring σ k0 s)
-  | contact {n σ} {i j : Fin n} : Made Tn C Ci n σ → i ≠ j → Made Tn C Ci n (act C i j σ)
-  | undo {n σ} {i j : Fin n} : Made Tn C Ci n σ → i ≠ j → Made Tn C Ci n (act Ci i j σ)
+inductive Made (Tn : ℝ → Prop) (C : Matrix Q Q ℝ) : ∀ n, Table n → Prop
+  | nothing : Made Tn C 0 fun _ => 1
+  | turn {n σ e} {i : Fin n} : Tn e → Made Tn C n σ → Made Tn C n (turn e i σ)
+  | bring {n σ k0 s} : Made Tn C n σ → k0 ≠ 0 → pm s → Made Tn C (n + 1) (bring σ k0 s)
+  | contact {n σ} {i j : Fin n} : Made Tn C n σ → i ≠ j → Made Tn C n (act C i j σ)
 /-- the table of two of the cells, the others not asked -/
 def pr {n} (i j : Fin n) (σ : Table n) : Q → ℝ := fun c => σ fun m => if m = i then c.1 else if m = j then c.2 else 0
 /-- **no negative chance**: 4 times the chance of answers s, t when k is asked at cell i and l at cell j -/
-def NoNeg (Tn : ℝ → Prop) (C Ci : Matrix Q Q ℝ) : Prop := ∀ n σ, Made Tn C Ci n σ → ∀ i j : Fin n, i ≠ j → ∀ k l : Fin 4, k ≠ 0 → l ≠ 0 → ∀ s t, pm s → pm t →
+def NoNeg (Tn : ℝ → Prop) (C : Matrix Q Q ℝ) : Prop := ∀ n σ, Made Tn C n σ → ∀ i j : Fin n, i ≠ j → ∀ k l : Fin 4, k ≠ 0 → l ≠ 0 → ∀ s t, pm s → pm t →
   0 ≤ pr i j σ (0,0) + s * pr i j σ (k,0) + t * pr i j σ (0,l) + s * t * pr i j σ (k,l)
 
 theorem pr_act {n} (M : Matrix Q Q ℝ) {i j : Fin n} (h : i ≠ j) (σ : Table n) (q : Q) : pr i j (act M i j σ) q = ∑ c, M q c * pr i j σ c := by
@@ -846,8 +834,8 @@ theorem pr_partner {n} (M : Matrix Q Q ℝ) {k0 : Fin 4} (hk : k0 ≠ 0) (s : �
   exact sum_congr rfl fun y _ => by ring
 
 /-- every word on a pair can be carried out, with more and more fresh cells -/
-theorem carry {Tn C Ci W} (hW : Word C Ci W) : ∀ {n} {σ : Table n}, Made Tn C Ci n σ → ∀ {i j : Fin n}, i ≠ j →
-    ∃ (m : ℕ) (σ' : Table m) (i' j' : Fin m), i' ≠ j' ∧ Made Tn C Ci m σ' ∧ ∀ q, pr i' j' σ' q = ∑ c, W q c * pr i j σ c := by
+theorem carry {Tn C W} (hW : Word C W) : ∀ {n} {σ : Table n}, Made Tn C n σ → ∀ {i j : Fin n}, i ≠ j →
+    ∃ (m : ℕ) (σ' : Table m) (i' j' : Fin m), i' ≠ j' ∧ Made Tn C m σ' ∧ ∀ q, pr i' j' σ' q = ∑ c, W q c * pr i j σ c := by
   have inj : ∀ {n} {i j : Fin n}, i ≠ j → i.castSucc ≠ j.castSucc := fun h e => h (Fin.castSucc_injective _ e)
   have li : ∀ {n} (m : Fin n), m.castSucc ≠ Fin.last n := fun m => (Fin.castSucc_lt_last m).ne
   have flip : ∀ {A : M4} (f : Q → ℝ) (q : Q), ∑ d, two A 1 q.swap d * f d.swap = ∑ d, two 1 A q d * f d := fun {A} f q =>
@@ -863,7 +851,6 @@ theorem carry {Tn C Ci W} (hW : Word C Ci W) : ∀ {n} {σ : Table n}, Made Tn C
     simp only [e2, e1, Matrix.mul_apply, sum_mul, mul_sum]; rw [sum_comm]
     exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
   | contact => intro n σ h i j hij; exact ⟨n, _, i, j, hij, .contact h hij, pr_act C hij σ⟩
-  | undo => intro n σ h i j hij; exact ⟨n, _, i, j, hij, .undo h hij, pr_act Ci hij σ⟩
   | @l1 b hb =>
     intro n σ h i j hij
     exact ⟨n + 1, _, _, _, inj hij, .contact (.bring h (by decide) hb) (li i), pr_partner C (by decide) b hij σ⟩
@@ -881,9 +868,9 @@ theorem carry {Tn C Ci W} (hW : Word C Ci W) : ∀ {n} {σ : Table n}, Made Tn C
     refine ⟨n + 1, _, _, _, inj hij, .contact (.bring h (k0 := 1) (by decide) ha) (li j).symm, fun q => ?_⟩
     rw [act_swap C (li j), pr_swap (inj hij).symm]; refine (pr_partner (sw C) (by decide) a hij.symm σ _).trans ?_
     simp only [pr_swap hij]; exact flip (A := Rm C a) _ q
-theorem good_of_cells {Tn C Ci} (h : NoNeg Tn C Ci) : ∀ W, Word C Ci W → Good W := by
+theorem good_of_cells {Tn C} (h : NoNeg Tn C) : ∀ W, Word C W → Good W := by
   intro W hW k l i j hk hl hi hj s t a b hs ht ha hb
-  have start : Made Tn C Ci 2 (bring (bring (fun _ => 1) i a) j b) := .bring (.bring .nothing hi ha) hj hb
+  have start : Made Tn C 2 (bring (bring (fun _ => 1) i a) j b) := .bring (.bring .nothing hi ha) hj hb
   obtain ⟨m, σ, i', j', ne, r, e⟩ := carry hW start (i := 0) (j := 1) (by decide)
   have := h m σ r i' j' ne k l hk hl s t hs ht
   rw [← two_cells k l hk hl s t (pr i' j' σ)] at this
@@ -892,13 +879,13 @@ theorem good_of_cells {Tn C Ci} (h : NoNeg Tn C Ci) : ∀ W, Word C Ci W → Goo
   have : pr (n := 2) 0 1 (bring (bring (fun _ => 1) i a) j b) c = cs i a c.1 * cs j b c.2 := by simp [pr, bring]
   rw [this]; ring
 
-/-- **Theorem B, first half.** Separate questions fix the state of any number of cells (tables), the contact is a real 16 x 16 matrix with an inverse,
+/-- **Theorem B, first half.** Separate questions fix the state of any number of cells (tables), the contact is a real 16 x 16 matrix,
 its rows for total, X1, X2 (copy) and P2, P1 (reciprocity) are prescribed, and no chance for two questions to two cells is ever negative.
 Then every question goes to plus or minus ONE question, along the exchange `pi`, and the signs are tied in pairs. No turn is needed (`Tn` may be empty). -/
-theorem law {Tn : ℝ → Prop} {C Ci : Matrix Q Q ℝ} (R : Rows C) (u : C * Ci = 1) (u' : Ci * C = 1) (h : NoNeg Tn C Ci) :
+theorem law {Tn : ℝ → Prop} {C : Matrix Q Q ℝ} (R : Rows C) (h : NoNeg Tn C) :
     (∀ r c, c ≠ pi r → C r c = 0) ∧ (∀ r, |C r (pi r)| = 1) ∧ C (1,2) (1,2) = 1 ∧
     C (3,2) (3,0) = C (3,0) (3,2) ∧ C (1,3) (0,3) = C (0,3) (1,3) ∧ C (2,1) (3,3) = C (3,3) (2,1) ∧ C (3,1) (2,3) = C (2,3) (3,1) :=
-  classify (premises R u (good_of_cells h) u')
+  classify (premises R (good_of_cells h))
 
 /-! # The signs: three alike cells, two of them asked
 A signed question to three cells is ((a1, a2, a3), minus?). Free are the signs e1 (y1-y1p2), e2 (y2-x1y2), u (p1x2-y1y2), v (y1x2-p1y2) and q (does the turn reverse Y?). `true` = minus. -/
@@ -974,7 +961,7 @@ def start3 (k : Fin 4 × Fin 4 × Fin 4) : Table 3 := bring (bring (bring (fun _
 def run (C : Matrix Q Q ℝ) (e : ℝ) (k : Fin 4 × Fin 4 × Fin 4) : List Act → Table 3
   | [] => start3 k
   | a :: w => carryOut C e a (run C e k w)
-theorem run_made {Tn C Ci e} {k : Fin 4 × Fin 4 × Fin 4} (h : k.1 ≠ 0 ∧ k.2.1 ≠ 0 ∧ k.2.2 ≠ 0) (w : List Act) (he : ∀ a ∈ w, a = .t1 → Tn e) : Made Tn C Ci 3 (run C e k w) := by
+theorem run_made {Tn C e} {k : Fin 4 × Fin 4 × Fin 4} (h : k.1 ≠ 0 ∧ k.2.1 ≠ 0 ∧ k.2.2 ≠ 0) (w : List Act) (he : ∀ a ∈ w, a = .t1 → Tn e) : Made Tn C 3 (run C e k w) := by
   induction w with
   | nil => exact .bring (.bring (.bring .nothing h.1 p1) h.2.1 p1) h.2.2 p1
   | cons a w ih =>
@@ -1009,18 +996,18 @@ theorem sign_two : ∀ (q b : Bool) (r : Q), sign ⟨q, false, false, b, false�
 theorem rule_sign (q b : Bool) : rule (bs b) = fun r c => if c = pi r then bs (sign ⟨q, false, false, b, false⟩ r) else 0 := by
   funext r c; rw [sign_two]; refine if_congr Iff.rfl ?_ rfl; split_ifs <;> rfl
 /-- what a test says about the real contact -/
-theorem test_real {Tn C Ci} {L : Law} (h : NoNeg Tn C Ci) (hC : ∀ r c, C r c = if c = pi r then bs (sign L r) else 0) (t : Test) (ht : t ∈ tests ++ tests')
+theorem test_real {Tn C} {L : Law} (h : NoNeg Tn C) (hC : ∀ r c, C r c = if c = pi r then bs (sign L r) else 0) (t : Test) (ht : t ∈ tests ++ tests')
     (hT : ∀ a ∈ t.1, a = .t1 → Tn (bs L.q)) : 0 ≤ chance4 L t.1 t.2.1 t.2.2.1 t.2.2.2 := by
   obtain ⟨⟨l1, l2⟩, k0⟩ := tests_ok t ht
-  have p := h 3 _ (run_made (Ci := Ci) k0 t.1 hT) 0 (if t.2.1.2.2 then 2 else 1) (by split_ifs <;> decide) _ _ l1 l2 _ _ (bs_pm t.2.2.2.1) (bs_pm t.2.2.2.2)
+  have p := h 3 _ (run_made k0 t.1 hT) 0 (if t.2.1.2.2 then 2 else 1) (by split_ifs <;> decide) _ _ l1 l2 _ _ (bs_pm t.2.2.2.1) (bs_pm t.2.2.2.2)
   rw [← four] at p; simp only [run_vl hC] at p
   unfold chance4; exact_mod_cast p
 
-/-- **Theorem B.** Separate questions fix the state of any number of alike cells; the contact is a real 16 x 16 matrix with an inverse and the prescribed rows `Rows`;
+/-- **Theorem B.** Separate questions fix the state of any number of alike cells; the contact is a real 16 x 16 matrix with the prescribed rows `Rows`;
 no chance for two questions to two different cells is negative, whatever contacts were made among any number of cells. Then the contact is one of exactly two matrices:
 the ordinary rule (P1X2 -> Y1Y2) or the quantum rule (P1X2 -> -Y1Y2). No turn is used: `Tn` may be empty. -/
-theorem exactly_two {Tn : ℝ → Prop} {C Ci : Matrix Q Q ℝ} (R : Rows C) (u : C * Ci = 1) (u' : Ci * C = 1) (h : NoNeg Tn C Ci) : C = rule 1 ∨ C = rule (-1) := by
-  obtain ⟨z, a, x1p2, e1, e2, uu, vv⟩ := law R u u' h
+theorem exactly_two {Tn : ℝ → Prop} {C : Matrix Q Q ℝ} (R : Rows C) (h : NoNeg Tn C) : C = rule 1 ∨ C = rule (-1) := by
+  obtain ⟨z, a, x1p2, e1, e2, uu, vv⟩ := law R h
   have bl : ∀ {x : ℝ}, |x| = 1 → ∃ b, x = bs b := fun {x} h => by
     rcases (abs_eq (by norm_num)).1 h with h | h
     exacts [⟨false, h⟩, ⟨true, h⟩]
@@ -1030,8 +1017,8 @@ theorem exactly_two {Tn : ℝ → Prop} {C Ci : Matrix Q Q ℝ} (R : Rows C) (u 
     have w : ∀ {r c}, C r c = (if c = c then 1 else 0) → C r c = bs false := fun h => by rw [h, if_pos rfl]; rfl
     exact fun r => match r with
       | (0,0) => w (R.c0 _) | (0,1) => w (R.x2 _) | (0,2) => w (R.p2 _) | (0,3) => h2
-      | (1,0) => w (R.x1 _) | (1,1) => (inPart R u (good_of_cells h)).1 | (1,2) => x1p2 | (1,3) => e2.trans h2
-      | (2,0) => w (R.p1 _) | (2,1) => h3 | (2,2) => (inPart R u (good_of_cells h)).2.1 | (2,3) => vv.symm.trans h4
+      | (1,0) => w (R.x1 _) | (1,1) => (inPart R (good_of_cells h)).1 | (1,2) => x1p2 | (1,3) => e2.trans h2
+      | (2,0) => w (R.p1 _) | (2,1) => h3 | (2,2) => (inPart R (good_of_cells h)).2.1 | (2,3) => vv.symm.trans h4
       | (3,0) => h1 | (3,1) => h4 | (3,2) => e1.trans h1 | (3,3) => uu.symm.trans h3
   have hC : ∀ r c, C r c = if c = pi r then bs (sign ⟨false, b1, b2, b3, b4⟩ r) else 0 := fun r c => by
     split_ifs with hc
@@ -1042,16 +1029,17 @@ theorem exactly_two {Tn : ℝ → Prop} {C Ci : Matrix Q Q ℝ} (R : Rows C) (u 
   cases b3
   exacts [.inl this, .inr this]
 /-- **Corollary: an exact turn is tied to the rule.** If X <-> P, Y -> eY is an act, too, then e = 1 goes with the ordinary and e = -1 with the quantum rule. -/
-theorem turn_tied {C Ci : Matrix Q Q ℝ} {e : ℝ} (he : pm e) (R : Rows C) (u : C * Ci = 1) (u' : Ci * C = 1) (h : NoNeg (· = e) C Ci) : C = rule e := by
+theorem turn_tied {C : Matrix Q Q ℝ} {e : ℝ} (he : pm e) (R : Rows C) (h : NoNeg (· = e) C) : C = rule e := by
   obtain ⟨q, rfl⟩ : ∃ q, e = bs q := by
     rcases he with rfl | rfl
     exacts [⟨false, rfl⟩, ⟨true, rfl⟩]
   have k : ∀ b, C = rule (bs b) → b = q := fun b hb => turn_sign q b fun t ht =>
     test_real h (fun r c => by rw [hb, rule_sign q]) t (List.mem_append_right _ ht) fun _ _ _ => rfl
-  rcases exactly_two R u u' h with h | h
+  rcases exactly_two R h with h | h
   · exact h.trans (congrArg (fun b => rule (bs b)) (k false h))
   · exact h.trans (congrArg (fun b => rule (bs b)) (k true h))
 end Classify
+#print axioms Classify.only_pi
 #print axioms Classify.inPart
 #print axioms Classify.sixteen
 #print axioms Classify.flips

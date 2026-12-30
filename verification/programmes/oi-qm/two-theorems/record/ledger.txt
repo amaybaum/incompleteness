@@ -34,3 +34,10 @@
 08:07:47 LEAN 17.967 rc=1 TheoremB.lean
 08:07:53 LAW 0.097 rc=0 noturn.py
 08:08:02 LEAN 19.756 rc=1 TheoremB.lean
+08:09:14 LEAN 8.768 rc=1 T5.lean
+08:09:19 FRESH 0.883 rc=0 fresh_review_scripts
+08:09:28 LEAN 8.85 rc=1 T6.lean
+08:09:32 LEAN 6.162 rc=1 T4.lean
+08:09:40 LEAN 16.463 rc=0 TheoremB.lean
+08:09:56 ALT 5.238 rc=0 c.py
+08:09:58 MAIN 17.509 rc=0 TheoremBCheck.lean
