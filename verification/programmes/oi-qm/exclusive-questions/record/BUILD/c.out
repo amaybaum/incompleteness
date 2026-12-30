@@ -1,0 +1,165 @@
+periodic cubic 2x2x2 q2 R rec(0,1): starts 64 xfact 60 pfact 60 both(any time) 60 joint 36 uncut 0 
+periodic cubic 2x2x2 q2 R rec(0,2): starts 64 xfact 60 pfact 60 both(any time) 60 joint 36 uncut 0 
+periodic cubic 2x2x2 q2 R rec(0,3): starts 64 xfact 64 pfact 64 both(any time) 64 joint 48 uncut 0 
+periodic cubic 2x2x2 q2 R rec(0,4): starts 64 xfact 60 pfact 60 both(any time) 60 joint 36 uncut 0 
+periodic cubic 2x2x2 q2 R rec(0,5): starts 64 xfact 64 pfact 64 both(any time) 64 joint 48 uncut 0 
+periodic cubic 2x2x2 q2 R rec(0,6): starts 64 xfact 64 pfact 64 both(any time) 64 joint 48 uncut 0 
+periodic cubic 2x2x2 q2 R rec(0,7): starts 64 xfact 64 pfact 64 both(any time) 64 joint 52 uncut 0 
+periodic cubic 2x2x2 q2 A rec(0,1): starts 64 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+periodic cubic 2x2x2 q2 A rec(0,2): starts 64 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+periodic cubic 2x2x2 q2 A rec(0,3): starts 64 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+periodic cubic 2x2x2 q2 A rec(0,4): starts 64 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+periodic cubic 2x2x2 q2 A rec(0,5): starts 64 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+periodic cubic 2x2x2 q2 A rec(0,6): starts 64 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+periodic cubic 2x2x2 q2 A rec(0,7): starts 64 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+periodic cubic 2x2x2 q3 R rec(0,1): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+periodic cubic 2x2x2 q3 R rec(0,2): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+periodic cubic 2x2x2 q3 R rec(0,3): starts 729 xfact 727 pfact 727 both(any time) 725 joint 725 uncut 4 
+periodic cubic 2x2x2 q3 R rec(0,4): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+periodic cubic 2x2x2 q3 R rec(0,5): starts 729 xfact 727 pfact 727 both(any time) 725 joint 725 uncut 4 
+periodic cubic 2x2x2 q3 R rec(0,6): starts 729 xfact 727 pfact 727 both(any time) 725 joint 725 uncut 4 
+periodic cubic 2x2x2 q3 R rec(0,7): starts 729 xfact 729 pfact 729 both(any time) 729 joint 726 uncut 2 
+periodic cubic 2x2x2 q3 A rec(0,1): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+periodic cubic 2x2x2 q3 A rec(0,2): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+periodic cubic 2x2x2 q3 A rec(0,3): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+periodic cubic 2x2x2 q3 A rec(0,4): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+periodic cubic 2x2x2 q3 A rec(0,5): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+periodic cubic 2x2x2 q3 A rec(0,6): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+periodic cubic 2x2x2 q3 A rec(0,7): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+cube graph q2 R rec(0,1): starts 64 xfact 48 pfact 48 both(any time) 36 joint 24 uncut 0 
+cube graph q2 R rec(0,2): starts 64 xfact 48 pfact 48 both(any time) 36 joint 24 uncut 0 
+cube graph q2 R rec(0,3): starts 64 xfact 40 pfact 40 both(any time) 40 joint 40 uncut 0 
+cube graph q2 R rec(0,4): starts 64 xfact 48 pfact 48 both(any time) 36 joint 24 uncut 0 
+cube graph q2 R rec(0,5): starts 64 xfact 40 pfact 40 both(any time) 40 joint 40 uncut 0 
+cube graph q2 R rec(0,6): starts 64 xfact 40 pfact 40 both(any time) 40 joint 40 uncut 0 
+cube graph q2 R rec(0,7): starts 64 xfact 48 pfact 48 both(any time) 36 joint 24 uncut 0 
+cube graph q2 A rec(0,1): starts 64 xfact 64 pfact 64 both(any time) 64 joint 64 uncut 0 
+cube graph q2 A rec(0,2): starts 64 xfact 64 pfact 64 both(any time) 64 joint 64 uncut 0 
+cube graph q2 A rec(0,3): starts 64 xfact 64 pfact 64 both(any time) 64 joint 64 uncut 0 
+cube graph q2 A rec(0,4): starts 64 xfact 64 pfact 64 both(any time) 64 joint 64 uncut 0 
+cube graph q2 A rec(0,5): starts 64 xfact 64 pfact 64 both(any time) 64 joint 64 uncut 0 
+cube graph q2 A rec(0,6): starts 64 xfact 64 pfact 64 both(any time) 64 joint 64 uncut 0 
+cube graph q2 A rec(0,7): starts 64 xfact 64 pfact 64 both(any time) 64 joint 64 uncut 0 
+cube graph q3 R rec(0,1): starts 729 xfact 716 pfact 716 both(any time) 708 joint 706 uncut 23 
+cube graph q3 R rec(0,2): starts 729 xfact 716 pfact 716 both(any time) 708 joint 706 uncut 23 
+cube graph q3 R rec(0,3): starts 729 xfact 723 pfact 723 both(any time) 722 joint 719 uncut 9 
+cube graph q3 R rec(0,4): starts 729 xfact 716 pfact 716 both(any time) 708 joint 706 uncut 23 
+cube graph q3 R rec(0,5): starts 729 xfact 723 pfact 723 both(any time) 722 joint 719 uncut 9 
+cube graph q3 R rec(0,6): starts 729 xfact 723 pfact 723 both(any time) 722 joint 719 uncut 9 
+cube graph q3 R rec(0,7): starts 729 xfact 721 pfact 721 both(any time) 714 joint 705 uncut 24 
+cube graph q3 A rec(0,1): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+cube graph q3 A rec(0,2): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+cube graph q3 A rec(0,3): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+cube graph q3 A rec(0,4): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+cube graph q3 A rec(0,5): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+cube graph q3 A rec(0,6): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+cube graph q3 A rec(0,7): starts 729 xfact 729 pfact 729 both(any time) 729 joint 729 uncut 0 
+ring4 q2 R rec(0,1): starts 4 xfact 2 pfact 2 both(any time) 1 joint 0 uncut 0 << only at different times
+ring4 q2 R rec(0,2): starts 4 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+ring4 q2 R rec(0,3): starts 4 xfact 2 pfact 2 both(any time) 1 joint 0 uncut 0 << only at different times
+ring4 q2 A rec(0,1): starts 4 xfact 4 pfact 4 both(any time) 4 joint 4 uncut 0 
+ring4 q2 A rec(0,2): starts 4 xfact 4 pfact 4 both(any time) 4 joint 4 uncut 0 
+ring4 q2 A rec(0,3): starts 4 xfact 4 pfact 4 both(any time) 4 joint 4 uncut 0 
+ring4 q3 R rec(0,1): starts 9 xfact 3 pfact 3 both(any time) 0 joint 0 uncut 7 <<< CONFLICT OF STARTS
+ring4 q3 R rec(0,2): starts 9 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+ring4 q3 R rec(0,3): starts 9 xfact 3 pfact 3 both(any time) 0 joint 0 uncut 7 <<< CONFLICT OF STARTS
+ring4 q3 A rec(0,1): starts 9 xfact 9 pfact 9 both(any time) 9 joint 9 uncut 0 
+ring4 q3 A rec(0,2): starts 9 xfact 9 pfact 9 both(any time) 9 joint 9 uncut 0 
+ring4 q3 A rec(0,3): starts 9 xfact 9 pfact 9 both(any time) 9 joint 9 uncut 0 
+ring4 q4 R rec(0,1): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 16 
+ring4 q4 R rec(0,2): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 4 
+ring4 q4 R rec(0,3): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 16 
+ring4 q4 A rec(0,1): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+ring4 q4 A rec(0,2): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+ring4 q4 A rec(0,3): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+ring6 q2 R rec(0,1): starts 16 xfact 10 pfact 10 both(any time) 8 joint 8 uncut 0 
+ring6 q2 R rec(0,2): starts 16 xfact 10 pfact 10 both(any time) 10 joint 10 uncut 0 
+ring6 q2 R rec(0,3): starts 16 xfact 12 pfact 12 both(any time) 9 joint 4 uncut 0 
+ring6 q2 R rec(0,4): starts 16 xfact 10 pfact 10 both(any time) 10 joint 10 uncut 0 
+ring6 q2 R rec(0,5): starts 16 xfact 10 pfact 10 both(any time) 8 joint 8 uncut 0 
+ring6 q2 A rec(0,1): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+ring6 q2 A rec(0,2): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+ring6 q2 A rec(0,3): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+ring6 q2 A rec(0,4): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+ring6 q2 A rec(0,5): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+ring6 q3 R rec(0,1): starts 81 xfact 52 pfact 52 both(any time) 45 joint 44 uncut 15 
+ring6 q3 R rec(0,2): starts 81 xfact 46 pfact 46 both(any time) 36 joint 32 uncut 33 
+ring6 q3 R rec(0,3): starts 81 xfact 41 pfact 41 both(any time) 15 joint 13 uncut 50 
+ring6 q3 R rec(0,4): starts 81 xfact 46 pfact 46 both(any time) 36 joint 32 uncut 33 
+ring6 q3 R rec(0,5): starts 81 xfact 52 pfact 52 both(any time) 45 joint 44 uncut 15 
+ring6 q3 A rec(0,1): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+ring6 q3 A rec(0,2): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+ring6 q3 A rec(0,3): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+ring6 q3 A rec(0,4): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+ring6 q3 A rec(0,5): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+ring6 q4 R rec(0,1): starts 256 xfact 162 pfact 160 both(any time) 126 joint 68 uncut 186 
+ring6 q4 R rec(0,2): starts 256 xfact 170 pfact 170 both(any time) 128 joint 90 uncut 166 
+ring6 q4 R rec(0,3): starts 256 xfact 186 pfact 178 both(any time) 146 joint 102 uncut 150 
+ring6 q4 R rec(0,4): starts 256 xfact 170 pfact 170 both(any time) 128 joint 90 uncut 166 
+ring6 q4 R rec(0,5): starts 256 xfact 162 pfact 160 both(any time) 126 joint 68 uncut 186 
+ring6 q4 A rec(0,1): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+ring6 q4 A rec(0,2): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+ring6 q4 A rec(0,3): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+ring6 q4 A rec(0,4): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+ring6 q4 A rec(0,5): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+K33 q2 R rec(0,1): starts 16 xfact 8 pfact 8 both(any time) 4 joint 4 uncut 0 
+K33 q2 R rec(0,2): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 q2 R rec(0,3): starts 16 xfact 8 pfact 8 both(any time) 4 joint 4 uncut 0 
+K33 q2 R rec(0,4): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 q2 R rec(0,5): starts 16 xfact 8 pfact 8 both(any time) 4 joint 4 uncut 0 
+K33 q2 A rec(0,1): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+K33 q2 A rec(0,2): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+K33 q2 A rec(0,3): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+K33 q2 A rec(0,4): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+K33 q2 A rec(0,5): starts 16 xfact 16 pfact 16 both(any time) 16 joint 16 uncut 0 
+K33 q3 R rec(0,1): starts 81 xfact 30 pfact 30 both(any time) 11 joint 7 uncut 32 
+K33 q3 R rec(0,2): starts 81 xfact 31 pfact 31 both(any time) 31 joint 9 uncut 33 
+K33 q3 R rec(0,3): starts 81 xfact 30 pfact 30 both(any time) 11 joint 7 uncut 32 
+K33 q3 R rec(0,4): starts 81 xfact 31 pfact 31 both(any time) 31 joint 9 uncut 33 
+K33 q3 R rec(0,5): starts 81 xfact 30 pfact 30 both(any time) 11 joint 7 uncut 32 
+K33 q3 A rec(0,1): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 q3 A rec(0,2): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 q3 A rec(0,3): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 q3 A rec(0,4): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 q3 A rec(0,5): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 q4 R rec(0,1): starts 256 xfact 27 pfact 29 both(any time) 7 joint 1 uncut 164 
+K33 q4 R rec(0,2): starts 256 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 76 
+K33 q4 R rec(0,3): starts 256 xfact 27 pfact 29 both(any time) 7 joint 1 uncut 164 
+K33 q4 R rec(0,4): starts 256 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 76 
+K33 q4 R rec(0,5): starts 256 xfact 27 pfact 29 both(any time) 7 joint 1 uncut 164 
+K33 q4 A rec(0,1): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+K33 q4 A rec(0,2): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+K33 q4 A rec(0,3): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+K33 q4 A rec(0,4): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+K33 q4 A rec(0,5): starts 256 xfact 256 pfact 256 both(any time) 256 joint 256 uncut 0 
+K33 double (6 nbrs) q2 R rec(0,1): starts 16 xfact 8 pfact 8 both(any time) 4 joint 4 uncut 0 
+K33 double (6 nbrs) q2 R rec(0,2): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q2 R rec(0,3): starts 16 xfact 8 pfact 8 both(any time) 4 joint 4 uncut 0 
+K33 double (6 nbrs) q2 R rec(0,4): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q2 R rec(0,5): starts 16 xfact 8 pfact 8 both(any time) 4 joint 4 uncut 0 
+K33 double (6 nbrs) q2 A rec(0,1): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q2 A rec(0,2): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q2 A rec(0,3): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q2 A rec(0,4): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q2 A rec(0,5): starts 16 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q3 R rec(0,1): starts 81 xfact 27 pfact 27 both(any time) 9 joint 5 uncut 0 
+K33 double (6 nbrs) q3 R rec(0,2): starts 81 xfact 1 pfact 1 both(any time) 1 joint 0 uncut 0 << only at different times
+K33 double (6 nbrs) q3 R rec(0,3): starts 81 xfact 27 pfact 27 both(any time) 9 joint 5 uncut 0 
+K33 double (6 nbrs) q3 R rec(0,4): starts 81 xfact 1 pfact 1 both(any time) 1 joint 0 uncut 0 << only at different times
+K33 double (6 nbrs) q3 R rec(0,5): starts 81 xfact 27 pfact 27 both(any time) 9 joint 5 uncut 0 
+K33 double (6 nbrs) q3 A rec(0,1): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 double (6 nbrs) q3 A rec(0,2): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 double (6 nbrs) q3 A rec(0,3): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 double (6 nbrs) q3 A rec(0,4): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 double (6 nbrs) q3 A rec(0,5): starts 81 xfact 81 pfact 81 both(any time) 81 joint 81 uncut 0 
+K33 double (6 nbrs) q4 R rec(0,1): starts 256 xfact 48 pfact 40 both(any time) 12 joint 4 uncut 184 
+K33 double (6 nbrs) q4 R rec(0,2): starts 256 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 192 
+K33 double (6 nbrs) q4 R rec(0,3): starts 256 xfact 48 pfact 40 both(any time) 12 joint 4 uncut 184 
+K33 double (6 nbrs) q4 R rec(0,4): starts 256 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 192 
+K33 double (6 nbrs) q4 R rec(0,5): starts 256 xfact 48 pfact 40 both(any time) 12 joint 4 uncut 184 
+K33 double (6 nbrs) q4 A rec(0,1): starts 256 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q4 A rec(0,2): starts 256 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q4 A rec(0,3): starts 256 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q4 A rec(0,4): starts 256 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+K33 double (6 nbrs) q4 A rec(0,5): starts 256 xfact 0 pfact 0 both(any time) 0 joint 0 uncut 0 
+[cpu 27.334s rc=0; BUILD used 39.56 of 210]
