@@ -1,0 +1,3 @@
+q=2 striped background. X_t(x,y,z) = (floor(t/2) + x + y) mod 2, for all z.   Period 4 in t, 2 in x, 2 in y, 1 in z.
+one period, rows y=0,1, columns x=0,1:
+t=0: 01/10   t=1: 01/10   t=2: 10/01   t=3: 10/01
