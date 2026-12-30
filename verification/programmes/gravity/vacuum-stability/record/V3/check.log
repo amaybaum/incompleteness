@@ -1,0 +1,26 @@
+ok       0.0s glider: (5 ticks, shift (1,1,1), sign -), q=5,8,12 
+ok       0.0s   control: q=5, level 1 (value -1 needed) fails 
+ok       1.1s second glider, along an axis: 5 ticks, shift (0,0,1); 100 ticks, q=5,8 
+ok       1.4s   control: one glider cell left out: not a glider 
+ok       1.5s passive healing: 3 resting cells + one wrong cell -> 3 cells + one glider ('G', (1, 1, -1), 1, (13, 13, -12))
+ok       1.5s   control: 3 cells alone, wrong cell alone: nothing leaves 
+ok       4.6s seeds up to 4 cells: 0,0,0,880 send something away 
+ok      13.1s one-cell errors healed passively by resting clusters of 1,2,3 cells: 0,0,26 k=3 resting classes 266 errors 182476 healed 26 fatal 10764 persist 167612 changed 4074 | 0:252 1:2 2:12 
+ok      13.4s one passing glider removes the wrong cell; same glider leaves the clean pair alone and leaves identically 
+ok      13.7s   read backwards: two gliders in, pair + one written cell + one glider out 
+ok      13.8s write: one glider moves a resting pair and flies on (launch distance +0) 
+ok      14.0s write: one glider moves a resting pair and flies on (launch distance +4) 
+ok      14.4s glider bouncing between two one-cell mirrors: periods 10D-4 
+ok      14.4s   control: mirror of the other sign: melts 
+ok      14.5s device D=10: exact period 96 
+ok      14.5s   wrong cell removed within one period, one glider away, q=5 
+ok      14.6s   wrong cell removed within one period, one glider away, q=8 
+ok      14.6s   control: without the glider the wrong cell stays 
+ok      14.7s   control: without the resting pair everything melts 
+ok      17.0s errors in rounds 1 and 3 only: all resets exact, outgoing gliders are the log 
+ok      23.6s one-cell errors near the device, all phases mod 4 sites 420 cases 9936 healed 13 harmless 1302 changed 262 fatal 8359
+ok      29.8s sheet-wide error: two fixed pulses bring an oscillator displaced by 4 layers home; correct one unchanged 
+ok      30.0s one-cell error on a pulse line is carried 4 layers to the source (3-D); wrong phase melts 
+ok      30.9s q=2 wire: 4 of 8 one-cell errors split into two one-cell signals and leave, 4 do not 
+ok      31.0s flux bound and noise contraction on a ring of 5 sites, q=3, random laws 
+all as expected
