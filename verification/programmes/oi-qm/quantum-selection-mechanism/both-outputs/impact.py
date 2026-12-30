@@ -169,7 +169,8 @@ segments = [(v,scale(-1,v)) for v in (x,z,d)]
 polys = [avg([experiment(j) for j in vs],(1,1)) for vs in segments]
 polys.append(avg([experiment(j) for j in (x,y,unit((-1,-1,0)))],(1,1,sqrt(2))))
 polys.append(avg([experiment(unit(j)) for j in ((1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1))],(1,)*4))
-assert_small('three carriers, 16 histories, polygon TVs', [tv(p,polys[0]) for p in polys])
+assert_small('three carriers, 16 histories, all ten pair TVs',
+             [tv(p,q) for i,p in enumerate(polys) for q in polys[:i]])
 
 def attacks(h, missed):
     m = exchange(fresh(h,origin),0,1,mix)

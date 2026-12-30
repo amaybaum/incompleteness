@@ -1,6 +1,6 @@
 # Can the observer keep the common cause?
 
-**Additional writer calculation during consolidation.** This extends the four-pole and triangle arguments in [Readings](READINGS.md). It was outside the checkpoint examined by the other investigators. Treat it as preliminary pending independent scrutiny, including the real-valued envelope. It makes a prediction for one fixed pair of commands and an alternative return. It does not assume spatial separation.
+**Additional writer calculation during consolidation.** This extends the four-pole and triangle arguments in [Readings](READINGS.md). This calculation was added after the first checkpoint. Reviewer C examined the new files at `5fc3ab61cebb336581bf902ab17be6e17baf6001` in the non-author cycle. See [scope and corrections](REVIEW.md). It makes a prediction for one fixed pair of commands and an alternative return. It does not assume spatial separation.
 
 ## The physical question
 
@@ -86,7 +86,7 @@ $$
    =(zG-K)^2+4xy A^2 B^2(1-S)\ \ge0 .
 $$
 
-Since $A^2+B^2\le S/x$ and $z\le1-xS$, one has $g(1-x S)\ge1-S/x$. Solving gives $v\le F(\min(1,g))$. Average the increasing concave majorant and use Jensen's inequality. At $x=1/2$ the function F is convex, so its majorant is the chord. More generally the sign of its second derivative is the sign of $3x-1+4x^2g$. For $x\le1/4$ no concavification is necessary.
+Since $A^2+B^2\le S/x$ and $z\le1-xS$, one has $g(1-x S)\ge1-S/x$. Solving gives $v\le F(\min(1,g))$. Average the increasing concave majorant applied to $\min(1,g)$ and use Jensen's inequality. The pointwise cost g itself can exceed one. This curve assumes exact path protection, calibration and a free choice. The budget quantifies residual conditional dependence only. At $x=1/2$ the function F is convex, so its majorant is the chord. More generally the sign of its second derivative is the sign of $3x-1+4x^2g$. For $x\le1/4$ no concavification is necessary.
 
 ### Attainment for these two continuations
 
@@ -106,6 +106,38 @@ Substitution gives the required probabilities $P_h(i,j)(1+lia)/2$ including the 
 
 This implements the **tested records** with an engineered internal state and a joint readout. A reversible preliminary mixer and its inverse can supply the incoming field again before filtering. The construction does not realize arbitrary separated settings on ordinary local matter or explain how raw fields or random seeds stay inaccessible. The earlier record must be available to the observer on both alternatives. If a record is generated only when the signs are read, it cannot be inserted into the other branch of this argument.
 
+## What the saved instruction has to contain
+
+The following refinements come from C's examination of the supplement. The writer checked their deductions. They pertain to these two alternative uses of the same record, with no assumption about distant intervention.
+
+* Conditional independence here permits a degenerate draw. If both signs must still be genuinely random given h and L on every branch, the row-or-column condition makes that impossible. For unequal splits, equality at zero cost requires L to fix the sign with the smaller sensitivity. At equal split either column or row can do it.
+* If the accessible seed L has an input-independent law, $A=B=0$ and the expression for g gives $1+G^2\ge1$. Such a seed cannot explain away the conditional dependence. For example one can draw the comparison coin $J=ij$ in advance in the circuit of [Readings](READINGS.md). It fixes the parity exactly and can be kept even on an untouched echo. The signs remain dependent given the coin and h. At half exchange the conditional TV cost is $1/4$.
+* If L by itself must account for **all** input dependence of the pair, it must determine both signs. Two different supported cells have a probability ratio that varies across directions, already among $\pm e,\pm f$ where all cells are positive. This contradicts an h-independent law conditional on L alone. A single cell gives $S=1$ and polar success at most 50%.
+
+**An attempted escape using the inverse filter.** At exact screening set $d=c$, emit l and on the read branch give the first sign l and draw the other with mean Y. If one can also invert the filter deterministically on the echo branch while keeping l, the polar sign q can have mean $h_k$. The joint probabilities would be
+
+$$
+ P_h(l,q)=(1+lc h_e)(1+q h_k)/4.
+$$
+
+Both separate records still hide every path. Yet the two segments along $(e+k)/\sqrt2$ and $(e-k)/\sqrt2$ give product means $\pm c/2$, so their joint TV is $c/2$. At half exchange an observer with both records could identify the hidden line with about 67.68% success. This is an explicit violation of joint protection. The algebraic inverse used to **check** the construction must not be mistaken for a freely available physical operation. Reversing the initial mixing **before** such an intervention raises no such problem.
+
+## Evaluating the general curve
+
+Here is the reviewer's explicit form of the upper hull, checked by the writer. Put $c=\sqrt{x}$ after ordering and clip
+
+$$
+ g_*=\min\left(1,\max\left(0,\frac{1-c-c^2-c^3}{2c^4}\right)\right).
+$$
+
+Use F up to $g_*$, then the straight line from that point to $(1,1)$ if $g_*<1$. Indeed for $q=F(g)$ one has
+
+$$
+ (1-g)F'(g)-(1-q)=\frac{(1-q)^2}{2q}[1-x(1+q)^2].
+$$
+
+The slope of the line from $(g,F(g))$ to $(1,1)$ reaches its minimum at the clipped solution of $q=1/c-1$. This yields the stated join. For an interior join the curvature sign factor there is $(1-2c)(1+c^2)\le0$ and the piece to the left is concave. The line majorizes F to the right by the minimum-slope property. At a join of one the entire graph is concave, while a join of zero leaves just the chord. Any concave majorant must lie above the chord between the contact points. For example $c=13/25$ gives $g_*=13475/28561$ with contrast $12/13$. Mixing this intervention one third of the time with untouched recovery otherwise gives $g=70597/85683$ and contrast $38/39$, strictly above the unmixed curve.
+
 ## Evidence boundary
 
-`record.py` uses rational arithmetic to test 2,275 record refinements, 105 points of the curve before mixing and 585 causal implementations. `Record.lean` verifies the half-contact scalar identity, cost inequality and a pointwise chord bound with rational upper approximations t to $1/\sqrt2$ satisfying its stated inequalities, for example 707107/1000000. The conditional-density reduction, geometry, integration, optimality and physical interpretation are paper arguments. The finite code and the Lean module were written by the coordinator. This extension needs separate non-author review before use as an established result.
+`record.py` uses rational arithmetic to test 2,275 normalized density tuples for a single record value, 105 points of the curve before mixing and 585 filter parameter tuples with $c=3/5$, $s=4/5$. That grid includes repeated inputs and covers only the nonnegative polar hemisphere. These are arithmetic checks, without hardware. `Record.lean` verifies the half-contact scalar identity, cost inequality and a pointwise chord bound with rational upper approximations t to $1/\sqrt2$ satisfying its stated inequalities, for example 707107/1000000. The conditional-density reduction, geometry, integration, optimality and physical interpretation are paper arguments. The finite code and the Lean module were written by the coordinator. The examiner read the formal statements and checked the general real calculation separately. This remains conditional research, with no claim of a realized physical device.

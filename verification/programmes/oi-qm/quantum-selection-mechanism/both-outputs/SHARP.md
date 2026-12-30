@@ -60,3 +60,23 @@ For parallel pure inputs a small angular misalignment can diagnose the cost of a
 This gives a sufficient condition using conservation of the two vector means in sum, preparation equivalence separately on each independent ball, and vanishing leading purity loss. No rotation covariance or exchange symmetry needs to be added. Given compatibility of the two meters with the calibrated marginal means and preparation equivalence for joint events at **either** input, this also fixes all their joint probabilities on fresh products. The near-alignment condition is a substantive efficiency premise. It does not follow merely from the option of bringing the outputs back unread.
 
 `Drift.lean` checks the rational scalar budget and list inequality after the transverse estimate. `drift.py` verifies realizations, including the boundary of the budget. Geometry and physical sufficiency assumptions are paper arguments.
+
+## Two checks contributed during examination
+
+**Which return is fixed?** For a **known** map one can keep $\rho=n\cdot r$ in place of R in the transverse estimate. Put $S_\rho=\sqrt{\mu^2+\rho^2}$. The term discarded with $j^2$ is $-(\rho+S_\rho)j^2\le0$, and $\rho-S_\rho\le0$ still gives concavity. With only z constrained the resulting sharp ceiling is
+
+$$
+ Y\le\lambda z+\rho(1+z^2)+S_\rho(1-z^2).
+$$
+
+In the common-sign construction use second transverse unit vector $(-\rho x+\mu y)/S_\rho$ in place of y when $S_\rho>0$. The two transverse terms then attain their joint maximum. If $S_\rho=0$ any such direction works. A known half return therefore gives success at most $(3-z^2)/4$. At $|z|=0.1$ this is 74.75%, compared with 75.25% for the best map chosen from the entire class. A selector that also changes the map on each trial evades both arguments. For instance, a hidden flag can instruct a coupler to exchange opposite poles only in the order that needs exchanging. The mean drift vanishes but the target is always recovered.
+
+**Can the strength be tested at finite angles?** Under the exact classified form, average the sum of squared-length losses over the two signs of y in the unit-input construction above and divide by $2t^2$. The cross term linear in y cancels. The result is
+
+$$
+ A(t)=1-\lambda^2-4\mu^2+4t^2(\mu^2-R^2).
+$$
+
+Thus $[16A(3/5)-9A(4/5)]/7$ measures the deficit $1-\lambda^2-4\mu^2$ directly. The total error is at most $8425\ell/2016$ if each averaged sum is known within absolute error $\ell$ before dividing by $2t^2$. The budget bounds $R$ by one fourth of the true deficit. One output alone can be misleading. For $\lambda=\mu=0$ and $r=x/4$ the positive side has only fourth-order loss, while the sum of both losses divided by $t^2$ tends to two. None of the finite estimates certifies the global product law it uses.
+
+Both refinements are from reviewer B and were checked algebraically by the writer. The original Lean reductions do not cover them.
