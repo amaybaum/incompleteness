@@ -49,3 +49,7 @@
 10:50:59 MAIN 0.033 rc=0 skin.py
 10:50:59 MAIN 2.407 rc=0 Twice.lean
 10:52:04 MAIN 4.03 rc=0 ManyPairs.lean
+10:52:40 MAIN 11.785 rc=0 ManyPairs.lean
+10:53:49 CRIT 0.023 rc=0 y.py
+10:53:49 CRIT 0.026 rc=0 skin.py
+10:54:38 MAIN 0.089 rc=0 both.py

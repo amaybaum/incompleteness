@@ -128,8 +128,50 @@ theorem six_pairs (m : H → ℝ) (m0 : ∀ h, 0 ≤ m h) (m1 : ∑ h, m h = 1) 
     calc (6 * 0.82 : ℝ) = ∑ _i : Fin 6, (0.82:ℝ) := by simp
       _ ≤ _ := Finset.sum_le_sum fun i _ => by linarith [hn i]
   have := h (by linarith); rw [Fintype.card_fin] at this; push_cast at this; nlinarith
+
+/-- **Two pairs, any dependence, no signals: the two values add up to at most 6.** -/
+theorem two_any (m : H → ℝ) (m0 : ∀ h, 0 ≤ m h) (m1 : ∑ h, m h = 1) (a x p b y q : Bool → H → ℝ)
+    (ha : ∀ s, Sign (a s)) (hx : ∀ s, Sign (x s)) (hp : ∀ s, Sign (p s)) (hb : ∀ s, Sign (b s)) (hy : ∀ s, Sign (y s)) (hq : ∀ s, Sign (q s))
+    (quiet : ∀ s t s' t', joint m x p y q s t = joint m x p y q s' t') : S m a x p + S m b y q ≤ 6 := by
+  have h1 := value_le m m0 m1 a x p ha hx hp
+  have h2 := value_le m m0 m1 b y q hb hy hq
+  have h3 : E m (fun h => D x p h * D y q h) = 0 := by
+    rw [cross, quiet false false true true, quiet false true true true, quiet true false true true]; ring
+  have h4 : E m (D x p) + E m (D y q) ≤ 2 * (∑ h, m h) + 1/2 * E m (fun h => D x p h * D y q h) := by
+    simp only [E, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun h _ => ?_
+    have : D x p h + D y q h ≤ 2 + 1/2 * (D x p h * D y q h) := by
+      unfold D
+      rcases hx false h with h3 | h3 <;> rcases hx true h with h4 | h4 <;> rcases hp false h with h5 | h5 <;>
+        rcases hp true h with h6 | h6 <;> rw [h3, h4, h5, h6] <;>
+        rcases hy false h with g3 | g3 <;> rcases hy true h with g4 | g4 <;> rcases hq false h with g5 | g5 <;>
+        rcases hq true h with g6 | g6 <;> rw [g3, g4, g5, g6] <;> norm_num
+    nlinarith [mul_le_mul_of_nonneg_left this (m0 h)]
+  rw [h3, m1] at h4; linarith
+
+/-- **It is reached** (example of the critic): a hidden digit says which of the two pairs is linked. State: (which, digit 1, digit 2, spare). -/
+def sg (b : Bool) : ℝ := if b then -1 else 1
+abbrev W := Bool × Bool × Bool × Bool
+def far (linked : Bool) (l w s : Bool) : ℝ := sg l * (if linked then sg s else sg w)
+theorem three_reached : ∃ (a x p b y q : Bool → W → ℝ), (∀ s, Sign (a s)) ∧ (∀ s, Sign (x s)) ∧ (∀ s, Sign (p s)) ∧
+    (∀ s, Sign (b s)) ∧ (∀ s, Sign (y s)) ∧ (∀ s, Sign (q s)) ∧ S (fun _ => 1/16) a x p = 3 ∧ S (fun _ => 1/16) b y q = 3 ∧
+    ∀ s t s' t', joint (fun _ => 1/16) x p y q s t = joint (fun _ => 1/16) x p y q s' t' := by
+  have sgs : ∀ b, sg b = 1 ∨ sg b = -1 := by intro b; cases b <;> simp [sg]
+  have fs : ∀ k l w s, far k l w s = 1 ∨ far k l w s = -1 := by
+    intro k l w s; cases k <;> cases l <;> cases w <;> cases s <;> simp [far, sg]
+  refine ⟨fun _ h => sg h.2.1, fun _ h => sg h.2.1, fun s h => far (!h.1) h.2.1 h.2.2.2 s,
+    fun _ h => sg h.2.2.1, fun _ h => sg h.2.2.1, fun s h => far h.1 h.2.2.1 h.2.2.2 s,
+    fun _ h => sgs _, fun _ h => sgs _, fun _ h => fs _ _ _ _, fun _ h => sgs _, fun _ h => sgs _, fun _ h => fs _ _ _ _, ?_, ?_, ?_⟩
+  · simp [S, E, far, sg, Fintype.sum_prod_type]; norm_num
+  · simp [S, E, far, sg, Fintype.sum_prod_type]; norm_num
+  · have z : ∀ s t, joint (fun _ => (1/16:ℝ)) (fun _ (h : W) => sg h.2.1) (fun s h => far (!h.1) h.2.1 h.2.2.2 s)
+        (fun _ h => sg h.2.2.1) (fun s h => far h.1 h.2.2.1 h.2.2.2 s) s t = 0 := by
+      intro s t; cases s <;> cases t <;> simp [joint, E, far, sg, Fintype.sum_prod_type]
+    intro s t s' t'; rw [z, z]
 end ManyPairs
 #print axioms ManyPairs.value_le
 #print axioms ManyPairs.many
 #print axioms ManyPairs.mean_value
 #print axioms ManyPairs.six_pairs
+#print axioms ManyPairs.two_any
+#print axioms ManyPairs.three_reached
