@@ -23,14 +23,27 @@ WP-2 under #2131 · guiding draft #2132 · #1973 M2 and M4 · QS-COPY-20261230-0
 
 The underlying restrictions are different. A hidden classical table can defeat an inference based on averaged returns. A closed causal cut need not carry a new physical channel. A finite balanced dynamics assumption limits storage time. The geometry of preparations and joint observational equivalence constrain which tables are possible. A quantum instrument already imports stronger structure. None of these alone is an OI derivation.
 
+## Additional tests after comparison
+
+1. [Remove a physical connection](LINK.md). A local pointer first acquires a genuinely noisy result. It is then copied to a separate register. At a cut where the pointer still holds the result, a closed reset by permutations or their mixtures cannot restore the entire lab more often than it can predict the result from the initial conditions and available return signals. With a 1/4 chance of a fresh flip this gives **75%**. Allow the archive to control the reset, preload the seed, or use an irreversible overwrite and the constructed lab returns **100%** of the time, except for the separate archive. It can display that actual record in the next cycle.
+2. [Select successes and test them](SELECT.md). In the protected path model an exact recovery retaining the label has probability at most the sum of the minimum probabilities of each recorded label over preparations. This bound needs only two nonparallel perfect late polar tests with full path protection. It is attained with an engineered ball filter and a genuinely later recovery decision. No quantum instrument assumption enters. For a 75% binary label the ceiling is **50%**. Keeping a further noise bit with no marginal information can reduce the ceiling to **zero**. Repeating failed attempts on the same input cannot defeat the result if the earlier record survives and the entire procedure remains protected.
+
+An exact return of the full lab microstate in the first example need not supply a fresh independent statistical preparation. Conversely, the second test returns an operational signal and places no requirement on the microscopic controller. Both questions matter to an embedded observer.
+
 ## Local checks
 
 See [first evidence and scope](EVIDENCE.md). Run from this directory with Python 3.11+ and Lean 4.33.0. No project changes, numerical libraries or network are needed.
 
 ```sh
 set -eu
-for f in paths world quantum capacity; do python3 -IB "$f.py"; done
-for f in Cut ReturnCheck; do lean -j1 "$f.lean"; done
+for f in paths world quantum capacity link choose; do python3 -IB "$f.py"; done
+for f in Cut ReturnCheck Archive Select; do lean -j1 "$f.lean"; done
 ```
 
-`Cut.lean` proves the exact rational factorization bound for the recursively defined noisy binary word channel at every finite length. It constructs a decoder for the linear algebra proof, not a physical decoder. Interpreting a cut as a factorization and extending the paper proof to real probabilities are separate. `ReturnCheck.lean` proves the rational coordinate criterion after the signed test reduction, the one-event error inequality and a last volume-bound rearrangement. No quantum-channel optimization, Markov lifetime argument, continuous geometry or physical accessibility is certified by these modules. The four Python files check particular constructions, finite instances and numerical controls. The analytical claims are paper arguments.
+`Cut.lean` proves the exact rational factorization bound for the recursively defined noisy binary word channel at every finite length. It constructs a decoder for the linear algebra proof, not a physical decoder. Interpreting a cut as a factorization and extending the paper proof to real probabilities are separate. `ReturnCheck.lean` proves the rational coordinate criterion after the signed test reduction, the one-event error inequality and a last volume-bound rearrangement. No quantum-channel optimization, Markov lifetime argument, continuous geometry or physical accessibility is certified by these modules. The original four Python files check particular constructions, finite instances and numerical controls. The analytical claims are paper arguments.
+
+## Verification of the addition
+
+`link.py` replays all four reset variants, including a delayed display, and a small two-message problem. `choose.py` checks rational filter identities, finite coefficients and a numerical comparison with integer allocations. The latter uses tolerance $10^{-12}$ and is a control, not the proof of the continuous optimum.
+
+`Archive.lean` verifies the rational target-column inequality and a recurrence for the finite retention argument. In that recurrence let entry be the first step into the good states and T the submatrix inside them. Cumulative good-path mass for horizons 1 through k+1 is entry plus the previous cumulative mass propagated through T. The column inequality gives at most one unit per good state. The interpretation of the recurrence and the physical partition are paper steps. `Select.lean` verifies the finite two-triangle inequality from the displayed primitive inequalities, a numerical consequence, the finite common-mass sum after constancy, and the mass and longitudinal composition identities after clearing the determinant. These checks do not prove the continuous optimization, geometric inputs or physical implementation.
