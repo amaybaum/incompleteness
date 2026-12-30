@@ -106,3 +106,5 @@
 09:12:29 LEAN 3.177 rc=1 OneCell.lean
 09:12:36 LEAN 2.964 rc=0 OneCell.lean
 09:12:51 MAIN 2.896 rc=0 OneCellCheck.lean
+09:13:33 CRIT 4.659 rc=0 h.py
+09:14:44 CRIT 0.145 rc=0 i.py
