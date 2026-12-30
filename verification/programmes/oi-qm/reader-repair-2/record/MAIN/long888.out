@@ -1,0 +1,11 @@
+surroundings are the crystal with A in the store: yes; ones per unit cell 232 of 512
+crystal returns exactly after 4 ticks: yes
+value A: whole state returns after a round: yes
+value B: whole state returns after a round: yes
+one flip at distance 0: 16 cases, store wrong at some later round end: 16
+   wrong at round end 2..12: 0 8 8 6 10 14 12 12 12 12 14
+   something still changed within 3 cells: 16 16 16 16 16 16 16 16 16 16 16
+one flip at distance 1: 64 cases, store wrong at some later round end: 46
+   wrong at round end 2..12: 0 14 24 30 26 36 36 32 26 38 40
+   something still changed within 3 cells: 64 64 64 64 64 64 64 64 64 64 64
+[cpu 0.535s rc=0; MAIN used 1112.79 of 2200]

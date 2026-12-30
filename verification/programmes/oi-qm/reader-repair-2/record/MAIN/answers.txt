@@ -1,0 +1,56 @@
+2x2x1_4_0_FF_0_R3      -> found | proposals 15, cases used 30 of 32, variables 9143, clauses 458016, 80.1s
+2x2x1_4_0_FF_0_R3_one  -> found | proposals 2, cases used 7 of 24, variables 4281, clauses 200033, 0.2s
+2x2x1_4_0_FF_1_R2_one  -> found | proposals 1, cases used 4 of 12, variables 1097, clauses 48291, 0.1s
+2x2x1_4_0_MM_1_R2_K1   -> found | proposals 4, cases used 16 of 40, variables 4529, clauses 223312, 2.3s
+2x2x1_4_0_MM_1_R2_K1s_L10108 -> found | proposals 8, cases used 26 of 40, variables 6641, clauses 341698, 12.0s
+2x2x1_4_0_MM_1_R2_K1s_L442 -> impossible | proposals 1, cases used 4 of 40, variables 835, clauses 44288, 0.1s
+2x2x1_4_0_MM_1_R2_K1s_L444 -> impossible | proposals 1, cases used 4 of 40, variables 1223, clauses 64216, 1.1s
+2x2x1_4_0_MM_1_R2_K1s_L662 -> impossible | proposals 1, cases used 4 of 40, variables 901, clauses 47150, 0.4s
+2x2x1_4_0_MM_1_R2_K1s_L664 -> impossible | proposals 2, cases used 8 of 40, variables 1835, clauses 95412, 8.9s
+2x2x1_4_0_MM_1_R2_K1s_L666 -> impossible | proposals 4, cases used 14 of 40, variables 3529, clauses 183970, 14.8s
+2x2x1_4_0_MM_1_R2_K1s_L884 -> impossible | proposals 3, cases used 12 of 40, variables 2877, clauses 148974, 7.1s
+2x2x1_4_0_MM_1_R2_K1s_L888 -> found | proposals 7, cases used 25 of 40, variables 6311, clauses 327864, 11.8s
+2x2x1_6_0_FF_1_R2      -> impossible | proposals 2, cases used 8 of 24, variables 5419, clauses 262556, 14.7s
+2x2x2_4_0_T_0_R3_one   -> found | proposals 4, cases used 8 of 24, variables 3557, clauses 172071, 0.3s
+2x2x2_4_0_T_1_R2_one   -> found | proposals 1, cases used 4 of 12, variables 797, clauses 36579, 0.1s
+2x2x2_6_0_T_0_R2       -> found | proposals 1, cases used 4 of 24, variables 2871, clauses 135602, 0.3s
+2x2x2_6_0_T_0_R3       -> found | proposals 3, cases used 13 of 48, variables 17503, clauses 880328, 27.0s
+2x2x2_6_0_Td_1_R2_one  -> impossible | proposals 1, cases used 4 of 18, variables 2033, clauses 98101, 0.4s
+2x2x2_8_0_Td_1_R2_one  -> found | proposals 2, cases used 5 of 24, variables 5859, clauses 291379, 2.2s
+3x3x3_4_0_T_1          -> impossible | proposals 2, cases used 8 of 116, variables 3042, clauses 154202, 1.0s
+3x3x3_4_1_T_1          -> impossible | proposals 2, cases used 9 of 116, variables 2952, clauses 149486, 0.3s
+3x3x3_6_0_Oh_1         -> impossible | proposals 2, cases used 8 of 174, variables 4130, clauses 214422, 0.5s
+3x3x3_6_0_T_1_R2       -> impossible | proposals 1, cases used 4 of 42, variables 5516, clauses 274310, 0.2s
+3x3x3_6_1_Oh_1         -> impossible | proposals 1, cases used 4 of 174, variables 2592, clauses 132692, 0.8s
+4x4x4_4_0_Td_0         -> impossible | proposals 4, cases used 18 of 264, variables 5137, clauses 266138, 2.9s
+4x4x4_4_0_Td_1         -> impossible | proposals 3, cases used 12 of 264, variables 3829, clauses 198862, 3.1s
+MAIN/log_3x1x1_4_1_C2_8-8-8_2_0_1.txt no answer
+MAIN/log_3x1x1_4_1_C2_8-8-8_3_1_2_one.txt no answer
+MAIN/log_3x1x1_4_1_F_8-8-8_2_1_1.txt no answer
+MAIN/log_3x1x1_4_1_e_8-8-8_2_0_1.txt no answer
+MAIN/twC2_2x2x1_4_0_F_8-8-8_3_0_1.txt no answer
+MAIN/twC2_2x2x1_4_0_F_8-8-8_3_0_2.txt no answer
+loc_2x2x1_s0-0-0_r4R3D1_CF_2                 -> found | flips 8, variables 8921, clauses 497918, build 0.3s, total 6.6s
+loc_2x2x1_s0-0-0_r4R3D1_FF_2                 -> impossible | flips 8, variables 5163, clauses 288270, build 0.2s, total 0.4s
+loc_2x2x1_s0-0-0_r4R3D3_FF_A                 -> impossible | flips 8, variables 3651, clauses 208890, build 0.2s, total 0.2s
+loc_2x2x1_s0-0-0_r5R4D1_FF_2                 -> found | flips 8, variables 11581, clauses 649034, build 0.6s, total 8.1s
+loc_2x2x1_s0-0-0_r5R4D3_FF_A                 -> impossible | flips 8, variables 7730, clauses 439008, build 0.6s, total 9.0s
+loc_2x2x1_s0-0-4_r4R3D1_FF_2                 -> impossible | flips 8, variables 5191, clauses 292274, build 0.4s, total 1.0s
+loc_2x2x1_s0-0-4_r5R4D1_FF_2                 -> found | flips 8, variables 11637, clauses 653238, build 0.5s, total 5.8s
+loc_2x2x1_s0-0-4_r5R4D3_FF_2                 -> impossible | flips 8, variables 15641, clauses 890962, build 0.7s, total 24.5s
+loc_2x2x1_s4-4-0_r4R3D1_FF_2                 -> impossible | flips 8, variables 5089, clauses 281806, build 0.2s, total 2.7s
+loc_2x2x1_s4-4-0_r5R4D1_FF_2                 -> found | flips 8, variables 11697, clauses 655690, build 0.5s, total 9.4s
+loc_2x2x1_s4-4-4_r4R3D1_FF_2                 -> impossible | flips 8, variables 5043, clauses 280414, build 0.2s, total 0.3s
+loc_2x2x1_s4-4-4_r5R4D1_FF_2                 -> found | flips 8, variables 11605, clauses 648890, build 0.5s, total 7.7s
+wC2_2x2x1_4_0_F_L8-8-8_R2K1D1                  -> impossible | proposals 5, cases used 16 of 40, variables 6534, clauses 339951, 12.4s
+wC2_2x2x1_4_0_F_L8-8-8_R3K0D0                  -> found | proposals 4, cases used 11 of 16, variables 11316, clauses 592933, 29.9s
+wI_2x2x1_4_0_F_L8-8-8_R2K0D1                   -> impossible | proposals 2, cases used 8 of 16, variables 4474, clauses 230419, 9.3s
+wI_2x2x1_4_0_F_L8-8-8_R2K0D2                   -> impossible | proposals 1, cases used 4 of 16, variables 3664, clauses 187649, 2.3s
+wI_2x2x1_4_0_F_L8-8-8_R2K1D1                   -> impossible | proposals 5, cases used 16 of 40, variables 6534, clauses 339951, 10.8s
+x_2x2x1_4_0_FF_L8-8-8_R2K1D2_one               -> found | proposals 3, cases used 8 of 12, variables 3370, clauses 175124, 1.1s
+x_2x2x1_4_0_FF_L8-8-8_R3K1D2_one               -> found | proposals 3, cases used 7 of 12, variables 9744, clauses 512890, 20.6s
+x_2x2x1_4_0_MM_L8-8-8_R2K1D0                   -> found | proposals 9, cases used 23 of 40, variables 5574, clauses 288281, 8.2s
+x_2x2x1_4_0_MM_L8-8-8_R2K1D1                   -> impossible | proposals 4, cases used 13 of 40, variables 5708, clauses 295719, 9.7s
+x_2x2x1_6_0_FF_L8-8-8_R2K1D0                   -> impossible | proposals 3, cases used 10 of 48, variables 5102, clauses 267021, 10.5s
+x_2x2x2_4_0_T_L12-12-12_R3K1D3_one             -> found | proposals 2, cases used 7 of 8, variables 14208, clauses 750670, 6.1s
+x_2x2x2_4_0_T_L8-8-8_R3K1D2_one                -> found | proposals 2, cases used 7 of 8, variables 10920, clauses 578366, 5.0s

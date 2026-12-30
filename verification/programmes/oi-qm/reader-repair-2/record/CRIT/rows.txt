@@ -1,0 +1,10 @@
+2x2x1_4_0_FF_1         -> impossible | proposals 3, cases used 13 of 24, variables 1805, clauses 86336, 0.6s
+2x2x1_4_0_MM_1         -> impossible | proposals 4, cases used 15 of 24, variables 2901, clauses 137020, 9.5s
+2x2x2_4_0_T_1          -> impossible | proposals 2, cases used 9 of 40, variables 1001, clauses 48048, 0.1s
+2x2x2_4_0_Td_1         -> impossible | proposals 1, cases used 4 of 40, variables 697, clauses 33552, 0.0s
+2x2x2_4_0_S3_1         -> impossible | proposals 3, cases used 13 of 40, variables 3183, clauses 155176, 2.7s
+3x1x1_4_0_XYF_1        -> impossible | proposals 2, cases used 7 of 20, variables 1689, clauses 79026, 0.7s
+3x1x1_4_1_XYF_1        -> impossible | proposals 2, cases used 9 of 20, variables 1399, clauses 63668, 0.7s
+2x2x2_6_0_Td_1         -> impossible | proposals 2, cases used 8 of 60, variables 3293, clauses 166306, 0.5s
+2x2x2_6_0_T_1          -> impossible | proposals 2, cases used 8 of 60, variables 4431, clauses 221002, 1.7s
+[cpu 16.9s rc=0; SEC used 648.349 of 700]

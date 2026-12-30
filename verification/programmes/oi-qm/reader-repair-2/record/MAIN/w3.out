@@ -1,0 +1,9 @@
+0,0,0 4 3 1 F 2x2x1 2 no answer
+loc_2x2x1_s0-0-0_r4R3D1_CF_2                 -> found | flips 8, variables 8921, clauses 497918, build 0.3s, total 6.6s
+   store A [(0, 0, 0), (1, 1, 0)] B [(0, 0, 0), (0, 1, 0), (1, 0, 0), (1, 1, 0)] changed cells [78, 74]
+4,4,0 4 3 1 F 2x2x1 2 no answer
+4,4,0 4 3 1 CF 2x2x1 2 no answer
+0,0,4 4 3 1 F 2x2x1 2 no answer
+0,0,4 4 3 1 CF 2x2x1 2 no answer
+4,4,4 4 3 1 F 2x2x1 2 no answer
+[cpu 78.588s rc=124; MAIN used 2084.27 of 2200]

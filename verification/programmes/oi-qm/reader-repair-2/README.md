@@ -1,9 +1,13 @@
 # Reader repair, second round (research record)
 
-Work in progress; not yet criticised. The plan is in `PLAN.md`. It was fixed at 12:35:45 UTC on 30 December 2026, before the first calculation of this round, and first published here at about 12:59 UTC, when calculations had begun.
+Research draft for #2116, 30 December 2026. Not for merging, no change to manuscripts or premises. Follows #2130, which stays unchanged.
 
-First findings, unverified by a critic:
+**Start with `REPORT.md`.** Verdict by the plan's rule: partial.
 
-- For a single round-trip of repair, designs exist that meet the plan's four conditions for two rounds of four ticks. An independent program found some as well.
-- Crystal surroundings exist (repeating every 8 cells) that return exactly everywhere and repair any single flip in or next to the store at the end of round 2. Followed longer, the damage spreads and destroys the stored value within a few rounds. So this isn't the lasting design the plan asks for.
-- Two short proofs on paper: two stored values must differ in at least three cells; and after a flip the damage can never stay in a bounded region.
+- `PLAN.md`: conditions and verdict rule, fixed at 12:35:45 UTC before the first calculation of the round, first published here at 12:57 UTC, when calculations had begun.
+- `record/MAIN`: first search programs (`lazy*.py` any surroundings, `cry.py` and `cry2.py` crystals, `loc.py` local patterns in a known crystal), simulators (`oracle*.cpp`, `orac*.cpp`), follow-up programs (`long*.cpp`, `far*.cpp`, `rate.cpp`, `medium.cpp`), the exact checks `forever.py` and `endless.py`, the Lean file `Travel.lean`, and all designs as `.json`. `answers.txt` lists every answer, `firstwrong.txt` the first failing rounds.
+- `record/SEC`: the second, independently written programs, proof checker and proofs on paper.
+- `record/CRIT`: the critic's reading.
+- `record/ledger.txt`: metered processor time.
+
+Not to be used: `MAIN/core.py` (its conclusions contradicted known designs). `MAIN/second.py` gave wrong zeros before its control was added; the stored version is the corrected one. The programs expect the folder `record` as working directory; the package `python-sat` isn't included.
