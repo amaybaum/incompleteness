@@ -4,6 +4,8 @@ Three fresh AI investigators were given separately frozen briefs without inherit
 
 Each check is small, deterministic and uses standard Python. A initially could not find an optional external timing executable and used shell timing. The calculations passed. The first partial Lean draft needed correction of simplification and rewriting steps. Its errors are in the private evidence. The display of rational formulas and their physical meaning remain separate.
 
+The following fingerprints describe the **originals**. The displayed denominator in A's return is superseded by the [correction](REVIEW.md). The consolidated path check adds 1,720 occupied-branch cases. Clarifications also cover the world geometry, quantum success instrument and the causal partition. Use the consolidated files for reproduction of the scientific findings.
+
 ### A · PATHS
 
 - Return manifest `e7e683d4958e24953a3aa725a865b95faad3e0dd4b5c62b2ab27ca541e59b3a5`

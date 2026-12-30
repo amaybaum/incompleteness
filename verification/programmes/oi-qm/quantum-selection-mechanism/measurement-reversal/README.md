@@ -2,7 +2,7 @@
 
 WP-2 under #2131 · guiding draft #2132 · #1973 M2 and M4 · QS-COPY-20261230-05
 
-**Research checkpoint for non-author examination.** No change of premise or release claim. The [preceding two-output work](../both-outputs/README.md) at `1966c5e1aa9aa6427ad8997e938ec346d6288d76` is conditional. Its polar recovery test concerns one distinction. Here the challenge is to restore the process and keep an actual record.
+**Conditional evidence for owner assessment.** See [non-author examination, corrections and limits](REVIEW.md). No change of premise or release claim. The [preceding two-output work](../both-outputs/README.md) at `1966c5e1aa9aa6427ad8997e938ec346d6288d76` is conditional. Its polar recovery test concerns one distinction. Here the challenge is to restore the process and keep an actual record.
 
 ## Which reversal?
 
@@ -26,9 +26,15 @@ The underlying restrictions are different. A hidden classical table can defeat a
 ## Additional tests after comparison
 
 1. [Remove a physical connection](LINK.md). A local pointer first acquires a genuinely noisy result. It is then copied to a separate register. At a cut where the pointer still holds the result, a closed reset by permutations or their mixtures cannot restore the entire lab more often than it can predict the result from the initial conditions and available return signals. With a 1/4 chance of a fresh flip this gives **75%**. Allow the archive to control the reset, preload the seed, or use an irreversible overwrite and the constructed lab returns **100%** of the time, except for the separate archive. It can display that actual record in the next cycle.
-2. [Select successes and test them](SELECT.md). In the protected path model an exact recovery retaining the label has probability at most the sum of the minimum probabilities of each recorded label over preparations. This bound needs only two nonparallel perfect late polar tests with full path protection. It is attained with an engineered ball filter and a genuinely later recovery decision. No quantum instrument assumption enters. For a 75% binary label the ceiling is **50%**. Keeping a further noise bit with no marginal information can reduce the ceiling to **zero**. Repeating failed attempts on the same input cannot defeat the result if the earlier record survives and the entire procedure remains protected.
+2. [Select successes and test them](SELECT.md). In the protected path model an exact recovery retaining the label has probability at most the sum of the minimum probabilities of each recorded label over preparations. This bound needs only two nonparallel perfect late polar tests with full path protection. It is attained with an engineered ball filter and a genuinely later recovery decision. No quantum instrument assumption enters. For the symmetric binary 75% meter the ceiling is **50%**. Keeping a further noise bit with no marginal information can reduce the ceiling to **zero**. Repeating failed attempts on the same input cannot defeat the result if the earlier record survives and the entire procedure remains protected.
 
 An exact return of the full lab microstate in the first example need not supply a fresh independent statistical preparation. Conversely, the second test returns an operational signal and places no requirement on the microscopic controller. Both questions matter to an embedded observer.
+
+**Use a small menu.** [Finite test and construction](FINITE.md). A refinement from the review gives an exact tradeoff for three finite comparison designs. One uses eight inputs, a fixed late command and five comparisons. At 75% symmetric calibration, perfect acceptance and correct late signs at both perpendicular poles force at least 5/396 joint variation in one comparison.
+
+## What remains open
+
+The priority under #1973 M2 and M4 is to find or defeat a physical reason that different preparation routes stay indistinguishable even after comparing every constructible record. Include returning signals, the observer's timing, waste and renewal. Then test the return with a reference outside the apparatus and a command selected after the success flag. Exact lab return, statistical renewal and complete operational restoration have different requirements. A local example or a match to the quantum curve does not select the correct hypothesis.
 
 ## Local checks
 
@@ -36,7 +42,7 @@ See [first evidence and scope](EVIDENCE.md). Run from this directory with Python
 
 ```sh
 set -eu
-for f in paths world quantum capacity link choose; do python3 -IB "$f.py"; done
+for f in paths world quantum capacity link choose witness; do python3 -IB "$f.py"; done
 for f in Cut ReturnCheck Archive Select; do lean -j1 "$f.lean"; done
 ```
 
@@ -44,6 +50,6 @@ for f in Cut ReturnCheck Archive Select; do lean -j1 "$f.lean"; done
 
 ## Verification of the addition
 
-`link.py` replays all four reset variants, including a delayed display, and a small two-message problem. `choose.py` checks rational filter identities, finite coefficients and a numerical comparison with integer allocations. The latter uses tolerance $10^{-12}$ and is a control, not the proof of the continuous optimum.
+`witness.py` reconstructs nine rational vertices of the finite comparison problem and checks every event against the reference in each case. `link.py` replays all four reset variants, including a delayed display, and a small two-message problem. `choose.py` checks rational filter identities, finite coefficients and a numerical comparison with integer allocations. The latter uses tolerance $10^{-12}$ and is a control, not the proof of the continuous optimum.
 
 `Archive.lean` verifies the rational target-column inequality and a recurrence for the finite retention argument. In that recurrence let entry be the first step into the good states and T the submatrix inside them. Cumulative good-path mass for horizons 1 through k+1 is entry plus the previous cumulative mass propagated through T. The column inequality gives at most one unit per good state. The interpretation of the recurrence and the physical partition are paper steps. `Select.lean` verifies the finite two-triangle inequality from the displayed primitive inequalities, a numerical consequence, the finite common-mass sum after constancy, and the mass and longitudinal composition identities after clearing the determinant. These checks do not prove the continuous optimization, geometric inputs or physical implementation.
