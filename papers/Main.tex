@@ -3373,19 +3373,19 @@ the second one, and \[
 \Pr(r_0\neq r_1\mid a=1)-\Pr(r_0\neq r_1\mid a=0)\;\ge\;\frac{S-2}{2}.
 \] \emph{Proof.}
 \(S=\langle q_0(r_0+r_1)\rangle_{a=0}+\langle q_1(r_0-r_1)\rangle_{a=1}\le2\Pr(r_0=r_1\mid a=0)+2\Pr(r_0\neq r_1\mid a=1)\).
-\(\square\) The bound concerns the outcome of the comparison. Each
-retained outcome by itself can be uninformative: for \(z\) a fair sign,
+\(\square\) The bound concerns the outcome of the comparison. Each of
+the two outcomes by itself can be uninformative: for \(z\) a fair sign,
 \(q_a=z\) and \(r_b=(-1)^{ab}z\), \(S=4\) and the difference is \(1\),
 while \(r_0\) and \(r_1\) are fair for both values of \(a\) (kernel:
-\texttt{undisturbed\_record}, \texttt{single\_answers\_even} and, with
-terms for the disturbance, \texttt{disturb}, in
-\texttt{OIBridge/RecordDisturbance.lean}). Above \(S=2\), operational
-no-signaling, applied to the whole procedure of \(B\), therefore
-excludes such a record. The order of the acts enters: if \(B\) completes
-the procedure before \(a\) is applied, \(r_0\) and \(r_1\) do not depend
-on \(a\) and the difference is \(0\), whatever the value of \(S\). That
-jointly available outcomes for the two settings of one wing and
-no-signaling give \(|S|\le2\) is known {[}25, 92{]}.
+\texttt{undisturbed\_record}, for this example \texttt{reached\_signal}
+and \texttt{single\_answers\_even}, and, with terms for the disturbance,
+\texttt{disturb}, in \texttt{OIBridge/RecordDisturbance.lean}). Above
+\(S=2\), operational no-signaling, applied to the whole procedure of
+\(B\), therefore excludes such a record. The order of the acts enters:
+if \(B\) completes the procedure before \(a\) is applied, \(r_0\) and
+\(r_1\) do not depend on \(a\) and the difference is \(0\), whatever the
+value of \(S\). That jointly available outcomes for the two settings of
+one wing and no-signaling give \(|S|\le2\) is known {[}25, 92{]}.
 
 \textbf{Theorem (CHSH values of many pairs).} \emph{Let one preparation
 supply \(N\ge2\) pairs, one half of each at wing \(A\) and the other at
@@ -3400,13 +3400,13 @@ outcomes \(p_i=\pm1\); (\(C_{ij}\)), available for every two halves
 list \(\sigma\) of far settings, and suppose that for all \(i\neq j\)
 and all \(\sigma\)}
 
-\emph{(a) (preservation)
+\emph{(i) (preservation)
 \(\langle u\,q_iq_j\rangle_\sigma=\langle x_ix_j\,q_iq_j\rangle_\sigma\)
 and
 \(\langle v\,q_iq_j\rangle_\sigma=\langle p_ip_j\,q_iq_j\rangle_\sigma\),
 the right-hand sides taken in the runs \(X\) and \(P\);}
 
-\emph{(b) (silence) \(\langle uv\rangle_\sigma\) does not depend on
+\emph{(ii) (silence) \(\langle uv\rangle_\sigma\) does not depend on
 \(\sigma\).}
 
 \emph{Let \(S_i\) be the CHSH value of pair \(i\),
@@ -3419,9 +3419,9 @@ m\sum_{i=1}^NS_i\le N^2+N-2+2m^2 .
 \emph{Proof.} Put \(U_i=q_ix_i\), \(V_i=(-1)^{\sigma_i}q_ip_i\) and
 \(w=(-1)^{\sigma_i+\sigma_j}\). For signs \(\alpha,\beta\) one has
 \(\alpha+\beta\le1+\alpha\beta\). With \(\alpha=u\,q_iq_j\) and
-\(\beta=w\,v\,q_iq_j\), (a) gives
+\(\beta=w\,v\,q_iq_j\), (i) gives
 \(\langle U_iU_j\rangle_\sigma+\langle V_iV_j\rangle_\sigma\le1+w\langle uv\rangle_\sigma\),
-and by (b) the last term averages to \(0\) over uniform \(\sigma\).
+and by (ii) the last term averages to \(0\) over uniform \(\sigma\).
 Hence \(M_U=\sum_iU_i\) and \(M_V=\sum_iV_i\) satisfy
 \(\overline{\langle M_U^2\rangle}+\overline{\langle M_V^2\rangle}\le2N+N(N-1)\),
 the bar denoting the average over \(\sigma\). Both sums have the parity
@@ -3432,8 +3432,8 @@ adding the two averaged inequalities gives the claim. \(\square\)
 
 \emph{Finite consequences.} The theorem applies to every subset of the
 pairs. For two pairs it gives \(S_i+S_j\le6\), so at most one of the
-\(N\) pairs has \(S_i>3\); at most eight have \(S_i\ge3\); at most
-\(8/(s^2-8)\) have \(S_i\ge s\), for each \(s>2\sqrt2\); and \[
+\(N\) pairs has \(S_i>3\); at most \(8/(s^2-8)\) have \(S_i\ge s\), for
+each \(s>2\sqrt2\), hence at most eight have \(S_i\ge3\); and \[
 \frac1N\sum_{i=1}^NS_i\le\sqrt{8+\frac8N}.
 \] These bounds lie above \(2\sqrt2\) at every finite \(N\); \(2\sqrt2\)
 is the limit of the bound on the mean as \(N\to\infty\), not a bound on
@@ -3441,38 +3441,45 @@ a single pair. The pairs may be unlike and dependent, and nothing is
 assumed about hidden variables, the range of influences or the order in
 which the wings act. The averaging in \(S_i\) is part of the statement:
 with the far settings on the other pairs held at one value, two pairs
-that satisfy (a) and (b) can both have the value \(4\). The inequality
-and its consequences are checked in the kernel, with errors allowed in
-(a) and (b) (\texttt{parity\_bound}, \texttt{two\_pairs\_le\_six},
-\texttt{at\_most\_eight\_pairs}, \texttt{few\_pairs},
-\texttt{mean\_value\_le} in \texttt{OIBridge/ManyPairCeiling.lean}).
+that satisfy (i) and (ii) can both have the value \(4\). The inequality
+and its consequences are checked in the kernel (\texttt{parity\_bound}
+and \texttt{few\_pairs}, which also allow errors in (i) and (ii);
+\texttt{two\_pairs\_le\_six}, \texttt{at\_most\_eight\_pairs} and
+\texttt{mean\_value\_le} in \texttt{OIBridge/ManyPairCeiling.lean}, for
+exact (i) and (ii)).
 
 \emph{Attainment.} That the upper bounds are reached is a separate
 statement about explicit probability tables. For two pairs a table with
-fair far outcomes that satisfies (a) and (b) has \(S_1=S_2=3\) (kernel:
+fair far outcomes that satisfies (i) and (ii) has \(S_1=S_2=3\) (kernel:
 \texttt{two\_pairs\_attained}). For \(N=2,\dots,16\) and \(N=50\)
-explicit tables satisfy (a) and (b) with all \(S_i\) equal to the least
-of the bounds \((N^2+N-2+2m^2)/(mN)\), \(m>0\); this is a computation in
-exact fractions
+explicit tables satisfy (i) and (ii) with all \(S_i\) equal to the least
+of the bounds \((N^2+N-2+2m^2)/(mN)\), \(m>0\), which is \(3\) for
+\(N\le8\), \(80/27\approx2.963\) for \(N=9\) and \(357/125=2.856\) for
+\(N=50\); this is a computation in exact fractions
 (\texttt{verification/programmes/oi-qm/bell/many-pairs-1060/attained.py}),
 not a kernel result. No substratum realization of these tables is given.
-In quantum mechanics independent maximally entangled pairs satisfy (a)
-and (b), with \(u\) and \(v\) the outcomes of the commuting products
-\(\sigma_x\otimes\sigma_x\) and \(\sigma_z\otimes\sigma_z\) on two
-halves of \(B\), and every pair can have \(S_i=2\sqrt2\).
+In quantum mechanics, let the pairs be independent and each in the state
+\((|00\rangle+|11\rangle)/\sqrt2\), let the settings \(0\) and \(1\) of
+\(B\) be the Pauli observables \(\hat x\) and \(\hat z\), and those of
+\(A\) be \((\hat x+\hat z)/\sqrt2\) and \((\hat x-\hat z)/\sqrt2\). Then
+(i) and (ii) hold with \(u\) and \(v\) the outcomes of the commuting
+products \(\hat x\otimes\hat x\) and \(\hat z\otimes\hat z\) on two
+halves of \(B\), and every \(S_i=2\sqrt2\).
 
-\emph{Scope.} (a), (b) and the availability of every comparison are
-hypotheses. Without (b), all pairs can have the value \(4\), with
-\(u=x_ix_j\) and \(v=p_ip_j\); without (a), they can with \(u\) and
-\(v\) independent fair signs. For two independent and equally prepared
-pairs, Cabello {[}93{]} obtains the value \(2\sqrt2\) from the
-exclusivity principle, using product measurements on two copies and a
-further assumption on joint distributions. The theorem keeps the product
-measurements, does not assume independence or equal preparation, and
-gives less for two pairs (\(S_1+S_2\le6\)). It restricts correlations
-from above, does not explain values above \(2\), and is not a derivation
-of \(2\sqrt2\) from the substratum dynamics: whether that dynamics
-admits comparisons with (a) and (b) is open.
+\emph{Scope.} (i), (ii) and the availability of every comparison are
+hypotheses. Without (ii), all pairs can have the value \(4\), with
+\(u=x_ix_j\) and \(v=p_ip_j\); without (i), they can with \(u\) and
+\(v\) independent fair signs. Cabello {[}93{]} obtains the bound
+\(2\sqrt2\), for theories with sharp measurements, from the exclusivity
+principle and two assumptions: the CHSH experiments on two equally
+prepared pairs are independent, and the products of one wing's outcomes
+on the two pairs, for its two settings, have a joint distribution. The
+theorem uses such products too, assumes neither independence nor equal
+preparation, and gives a weaker bound for two pairs (\(S_1+S_2\le6\)).
+It restricts correlations from above, does not explain values above
+\(2\), and is not a derivation of \(2\sqrt2\) from the substratum
+dynamics: whether that dynamics admits comparisons with (i) and (ii) is
+open.
 
 \emph{Remark (how many settings an answer must depend on).} Let \(N\)
 parties share the state fixed by the commuting operators
@@ -3480,37 +3487,49 @@ parties share the state fixed by the commuting operators
 \((-1)^{c_i}\): the graph state of the complete graph, which local
 changes of basis turn into the \(N\)-party GHZ state. Each party
 measures \(X\) or \(Z\) and records \(\pm1\). Quantum mechanics fixes
-the product of the \(N\) outcomes in two cases: it is \((-1)^{c_i}\)
+the product of the \(N\) outcomes whenever an odd number of parties
+measures \(X\). Two cases are used here: the product is \((-1)^{c_i}\)
 when party \(i\) alone measures \(X\), and \(-(-1)^{c_i+c_j+c_r}\) when
 exactly the three parties \(i,j,r\) measure \(X\). Let a pre-setting
-microstate with one law for all lists of settings fix all outcomes.
-Almost every microstate then satisfies all these finitely many parities.
-For such a microstate and one run, count for each outcome the parties on
-whose setting it depends, the party's own setting included, and with
-every setting that reaches the outcome through anything passed on by
-other parties; which settings are read may depend on what was read
-before. If no outcome in any run depends on more than \(K\) settings,
-then \[
+microstate with one law for all lists of settings fix all outcomes, and
+let these parities hold with probability \(1\). Almost every microstate
+then satisfies all of them, since they are finitely many. For such a
+microstate and one run, take for each outcome a set of settings that
+fixes it: every list of settings that agrees with the given one on this
+set gives the same outcome. The set contains whatever the outcome
+depends on directly or through anything passed on by other parties, the
+party's own setting not excepted; which settings are read may depend on
+what was read before. If in every run each outcome has such a set with
+at most \(K\) settings, then \[
 N\le12K^2+3
 \] (kernel: \texttt{reach} in \texttt{OIBridge/QuestionReach.lean};
 \texttt{one\_reader} there meets these parities, with all \(c_i=0\), for
 every \(N\) by one outcome that depends on all settings). This bounds
 the dependence accumulated between settings and outcomes, not the
-connections used in one update. If each site reads at most \(b\ge2\)
-sites per update, and the settings are applied at one step to disjoint
-regions, then by the cone bound an outcome read from \(n\) sites \(T\)
-updates later depends on at most \(n\,b^T\) settings. The parities for
-\(N\) parties therefore require \(12\,n^2b^{2T}+3\ge N\): at a fixed
-number of updates \(N\) is bounded, and a bounded number of connections
-per update remains compatible with every \(N\) when the number of
-updates may grow, logarithmically in \(N\) at the least. For classical
-circuits with bounded fan-in a separation of this kind, constant against
-logarithmic depth, is known for another family of quantum correlations
-{[}94{]}. One round of messages between parties adjacent in the graph
-suffices for the outcome products of Pauli measurements on graph states
-{[}95{]}; in the complete graph all parties are adjacent. The remark
-constrains the prepared dependences of option (a) and does not supply
-them.
+connections used in one update. Let the settings be applied at one step
+to disjoint regions, and let the new value of each site, in every state,
+be fixed by the values of at most \(b\ge2\) sites, the site itself
+counted when it is read; which sites these are may depend on the state.
+Following the sites read in the run back from the readout shows that an
+outcome read from \(n\) sites \(T\) updates later is fixed by at most
+\(n\,b^T\) settings. The parities for \(N\) parties therefore require
+\(12\,n^2b^{2T}+3\ge N\): for fixed \(n\) and \(b\), \(T\) must grow at
+least logarithmically with \(N\). Bounded local connectivity is
+compatible with every \(N\) when the number of updates may grow in this
+way: along a tree in which each site reads \(b\) others, about
+\(\log_bN\) updates pass on the number of \(X\) settings modulo \(4\)
+and the sum of their \(c_i\) modulo \(2\), which fix one outcome so that
+all these parities hold, the other outcomes being \(+1\). For the
+nearest-neighbour cubic update the number of sites within \(T\) steps
+grows as a power of \(T\), so the required \(T\) grows at least as a
+power of \(N\). For classical circuits with bounded fan-in a depth
+growing logarithmically is necessary for another family of quantum
+correlations, which quantum circuits of constant depth produce {[}94{]}.
+One round of messages between parties adjacent in the graph suffices for
+the outcome products of Pauli measurements on graph states {[}95{]}; in
+the complete graph all parties are adjacent. The remark constrains the
+prepared dependences of option (a) of this section, ontic parameter
+dependence, and does not supply them.
 
 \textbf{Selection principles.} Information causality holds for classical
 and for quantum correlations {[}74{]}. It is therefore a restriction
@@ -7219,4 +7238,4 @@ nearest-neighbor classical communication,'' \emph{Phys. Rev.~A}
 \textbf{75}, 012103 (2007); arXiv:quant-ph/0603032.
 
 \end{document}
-% source-sha256: 979702db5d69eefc5b90c2b1e0dd4952b0f417d4927de19972d85ee947d35b27
+% source-sha256: 16c17c7eb2208941c7b489154164abc041129f258078847d03bbd95579052e05

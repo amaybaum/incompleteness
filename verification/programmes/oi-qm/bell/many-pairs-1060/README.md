@@ -11,8 +11,8 @@ Files behind two remarks and one theorem of `papers/Main.md`, §3.3. Accountable
 `attained.py` concerns the second statement and uses exact fractions only. It does three things:
 
 1. For $N=2,\dots,6$ it builds the tables of all runs for every list of far settings and tests every condition of the theorem literally.
-2. For $N=2,\dots,16$ and $N=50$ it does the same through the symmetry of the tables. All values equal the least of the bounds.
-3. It shows by three examples that all pairs can have the value 4 without preservation or without silence, and that two pairs can both have the value 4 when the far settings on the other pair are held fixed.
+2. For $N=2,\dots,16$ and $N=50$ it tests the conditions reduced by the symmetry of the tables. All values equal the least of the bounds.
+3. It shows by three examples with two pairs that both can have the value 4 without preservation or without silence, and that both can have the value 4 when the far settings on the other pair are held fixed.
 
 Run `python3 attained.py`. Expected last line: `all as expected`.
 

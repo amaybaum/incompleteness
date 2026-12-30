@@ -115,11 +115,28 @@ def value(U, V, t=None):
 
 full = {s: (1, 1) for s in product((0, 1), repeat=2)}
 w = {s: (-1) ** sum(s) for s in full}
-# u = x_i x_j, v = p_i p_j: <u q q> = 1, <v q q> = w, <u v> = w
-check("without silence both pairs have 4: preservation holds, <uv> depends on the far settings",
-      value(full, full) == [4, 4] and len(set(w.values())) == 2)
-# u, v independent fair signs: <u q q> = 0 instead of 1, <u v> = 0
-check("without preservation both pairs have 4: silence holds, <u q q> = 0 instead of 1", value(full, full) == [4, 4])
+
+
+def example(comparison_law):
+    """runs with x_i = q_i, p_i = (-1)^(s_i) q_i, q fair; returns (preservation, silence)"""
+    keep, uv = True, set()
+    for s in full:
+        m = [F(0)] * 3
+        for q in product(R, repeat=2):
+            p = [(-1) ** s[i] * q[i] for i in (0, 1)]
+            for (u, v), c in comparison_law(q, p).items():
+                for k, f in enumerate((u * q[0] * q[1], v * q[0] * q[1], u * v)):
+                    m[k] += c * f / 4
+        # in the runs: <x x q q> = 1, <p p q q> = w
+        keep &= m[0] == 1 and m[1] == w[s]
+        uv.add(m[2])
+    return keep, len(uv) == 1
+
+
+a1 = example(lambda q, p: {(q[0] * q[1], p[0] * p[1]): F(1)})
+a2 = example(lambda q, p: {uv: F(1, 4) for uv in product(R, repeat=2)})
+check(f"u = x x, v = p p: both pairs have 4, preservation {a1[0]}, silence {a1[1]}", value(full, full) == [4, 4] and a1 == (True, False))
+check(f"u, v independent fair signs: both pairs have 4, preservation {a2[0]}, silence {a2[1]}", value(full, full) == [4, 4] and a2 == (False, True))
 # a half answers at random when the far setting on the OTHER pair is 1; comparison: u = v always, u q q = 1 at (0, 0) and fair otherwise
 mean = {s: (1 - s[1], 1 - s[0]) for s in full}
 prod_ = {s: prod(mean[s]) for s in full}

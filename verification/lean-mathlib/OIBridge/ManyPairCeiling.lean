@@ -192,7 +192,7 @@ theorem all_reach (T : Finset I) (m : ℤ) (odd : Odd ((T.card : ℤ) - m)) (m0 
   refine le_trans (mul_le_mul_of_nonneg_left ?_ (by exact_mod_cast m0.le)) (parity_bound W T m odd)
   have := card_nsmul_le_sum T (S W) s h; rwa [nsmul_eq_mul] at this
 
-/-- **Two pairs:** the values add up to at most 6, so at most ONE pair in the world has `S > 3`. -/
+/-- **Two pairs:** the values add up to at most 6, so at most one pair in the world has `S > 3`. -/
 theorem two_pairs_le_six (W : World I H 0 0) (i j : I) (h : i ≠ j) : S W i + S W j ≤ 6 := by
   have := parity_bound W {i, j} 1 (by rw [card_pair h]; decide)
   rw [sum_pair h, card_pair h] at this; push_cast at this; linarith
