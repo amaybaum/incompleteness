@@ -4,7 +4,7 @@ Coordinator analysis for #2131. Conditional model and paper proofs. This is a co
 
 ## 1. Microscopic rules and intervention boundary
 
-On a periodic unit square, load a particle at position $X_0$ sampled uniformly, independently of its direction, its preparation label and **all** side information of a reader. All reader resources are also independent of the label and direction. The source can choose a direction or a distribution of directions. There is no other signal from the source. The later query is independent. Without contact,
+On a periodic unit square, load a particle at position $X_0$ sampled uniformly conditional on the **entire tuple** of direction, preparation label and all side information of a reader. All reader resources are also independent of the label and direction. The source can choose a direction or a distribution of directions. There is no other signal from the source. The later query is independent. Without contact,
 
 $$
 X(t)=X_0+D_v(t),\qquad D_v(t)=\int_0^t u_v(s)\,ds,\qquad |u_v(s)|\le 1 .
@@ -14,7 +14,7 @@ Here $v$ is the initial velocity. The principal example has unit speed and const
 
 * A probe anywhere in the medium initiates a permanent absorbing region that expands locally at unit speed. All reader interactions with this species work by this conversion. No reflection, scattering before contact, steering by the reader, field of the undetected particle, or second read of the particle. At the first encounter the particle is consumed. It leaves the spacetime event and no other direction-dependent trace. This last clause includes waste, recoil and environment available even later. It is a physical loss or screening assumption. Energy and momentum bookkeeping of a closed apparatus has not been derived.
 * Grant the reader any arrangement of seeds, all clocks, observation of first contact including the point, all absences, correlated apparatus coins independent of the source, and any downstream processing. Include pre-positioned and adaptive probes and auxiliary construction obeying the same rules. There is a single particle. Reloading the label, accessing the source or intervening on free flight changes the experiment.
-* Fix the reader's random tape. Run the script under no hits, with its predetermined responses to absence. The time at which point $x$ becomes active is the infimum $\tau(x)$ of seed times plus periodic distances, clamped to zero for pre-existing activation. Adopt closed activated sets with a well-defined causal script. Up to the first encounter this construction agrees with actual dynamics, even if notification to a central reader takes further time. Anything done in reaction to a hit only processes that event. No seeds gives an empty observation. Otherwise $\tau$ is bounded and 1-Lipschitz. The proof even allows every such graph. Finite seeds suffice for the lower controls.
+* Fix the reader's random tape. Run the script under no hits, with its predetermined responses to absence. The time at which point $x$ becomes active is the infimum $\tau(x)$ of seed times plus periodic distances, clamped to zero for pre-existing activation. Adopt closed activated sets with a well-defined measurable causal script. Up to the first encounter this construction agrees with actual dynamics, even if notification to a central reader takes further time. Anything done in reaction to a hit only processes that event. No seeds gives an empty observation. Otherwise $\tau$ is bounded and 1-Lipschitz. The proof even allows every such graph. Finite seeds suffice for the lower controls.
 
 ## 2. Exact capture law, including arrival and nonarrival
 
@@ -45,7 +45,7 @@ p\le \tfrac12+\tfrac18 (|a_1+a_2|+|a_1-a_2|)
 \le q:=\tfrac12+\tfrac{\sqrt2}{4}.
 $$
 
-Indeed, the gain is $\sum_{s,t}(s a_1+t a_2)\cdot \bar v_{st}/16$, and the last step uses the parallelogram identity and Cauchy–Schwarz. Equality needs two unit orthogonal reads and matched diagonal velocities. The code $v_{st}=(s,t)/\sqrt2$ makes each parity mixture have mean zero. Thus (1) hides the parity **exactly** even when the optimal read is only approached. This benchmark by itself does not certify a qubit.
+Indeed, the gain is $\sum_{s,t}(s a_1+t a_2)\cdot \bar v_{st}/16$, and the last step uses the parallelogram identity and Cauchy–Schwarz. Equality needs two unit orthogonal reads and matched diagonal velocities. The code $v_{st}=(s,t)/\sqrt2$ makes each parity mixture have mean zero. Thus (1) hides the parity **exactly** even when the optimal read is only approached. The sharp value is a supremum. The finite arrays below need not attain it. This benchmark by itself does not certify a qubit.
 
 **Reachable reads.** At common time $L$ initiate parallel lines spaced $1/M$ along the horizontal coordinate. Write $s'$ for signed horizontal offset from the nearest line, $h=1/(2M)$. Then $\tau=L+|s'|$. Report minus the sign of $s'$ at contact. This is a spatially labeled binary trace. Equation (1), integrating the two sides, gives contrast
 
@@ -57,7 +57,7 @@ $$
 
 Wait as many full periods as needed for query distribution and synchronization. The center phase sets either read. In the zero-turn control use horizontal and vertical arrays. More generally a grating with integer normal $k\ne0$ uses distance $\operatorname{dist}(Mk\cdot x,\mathbb Z)/(M|k|)$. The gradient away from ridges is ±$k/|k|$ and the fractional part is uniform in area. Rational slopes are dense. For continuous velocity this gives every oriented component at every accessible time **in closure**. Finite point nets on these closed lines converge to the line distances uniformly. Away from ridges and lines, the minimizing displacement tends to the unique normal displacement, so the gradients also converge almost everywhere. Bounded convergence applies to (1).
 
-**Finite stations.** Replace each vertical line with $N$ equally spaced seeds. In the area integral the absolute offsets $s',y$ (now nonnegative) are independent uniform variables on $[0,h]$ and $[0,1/(2N)]$. Set $r=\sqrt{s'^2+y^2}$. Tangential terms cancel by reflection. The mean contrast is the area average of $(s'/r)e_1\cdot u_v(L+r)$. Relative to a read at center phase, the loss in the parallel coefficient is bounded by
+**Finite stations.** Replace each vertical line with $N$ equally spaced seeds, aligned at the same row offsets on every line to form a rectangular grid. In the area integral the absolute offsets $s',y$ (now nonnegative) are independent uniform variables on $[0,h]$ and $[0,1/(2N)]$. Set $r=\sqrt{s'^2+y^2}$. Tangential terms cancel by reflection. The mean contrast is the area average of $(s'/r)e_1\cdot u_v(L+r)$. Relative to a read at center phase, the loss in the parallel coefficient is bounded by
 
 $$
 \ell=\frac{M}{2N}+\frac{\omega^2}{2}\left(\frac1{4M}+\frac1{2N}\right)^2 .
