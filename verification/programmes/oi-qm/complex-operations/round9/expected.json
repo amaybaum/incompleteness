@@ -1,0 +1,1 @@
+{"additive_best_of_8": 6, "bad_gate": [0, 1, 1, 1], "full_reversals": 64, "gate_edits": 256, "joint": 4, "joint_edits": 16, "periods": [2, 12, 12, 16], "tail_checks": 32, "wrong_xor_after_one_flip": [2, 10, 10, 5]}
