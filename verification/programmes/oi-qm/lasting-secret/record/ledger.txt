@@ -69,4 +69,12 @@
 04:42:55 LEAN 2.547 rc=0 Clean.lean
 04:42:57 LEAN 8.918 rc=1 Life.lean
 04:43:15 OPP 0.078 rc=0 go13.py
-04:43:54 LEAN 20 RESERVED 32059
+04:43:54 LEAN 3.139 rc=0 Life.lean
+04:43:56 LEAN 1.972 rc=1 Denom.lean
+04:44:19 LEAN 2.493 rc=1 Denom.lean
+04:44:27 LEAN 2.372 rc=0 Denom.lean
+04:44:29 LEAN 12.724 rc=0 Alike.lean
+04:44:48 MAIN 12.6 rc=0 AlikeCheck.lean
+04:44:48 MAIN 2.496 rc=0 CleanCheck.lean
+04:44:48 MAIN 2.368 rc=0 DenomCheck.lean
+04:44:48 MAIN 3.035 rc=0 LifeCheck.lean

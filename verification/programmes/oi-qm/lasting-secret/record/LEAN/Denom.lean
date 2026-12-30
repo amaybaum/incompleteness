@@ -8,6 +8,7 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
@@ -36,7 +37,10 @@ noncomputable def chance (n : ℕ) : ℝ := (step^[n] (1, 0, 0)).1 ^ 2
 theorem form (n : ℕ) : ∃ a b c d e f : ℤ, Odd a ∧ Even c ∧ Odd e ∧ step^[n + 1] (1, 0, 0) =
     (√2 * (a + b * √2) / 2 ^ (n + 1), √2 * (c + d * √2) / 2 ^ (n + 1), √2 * (e + f * √2) / 2 ^ (n + 1)) := by
   induction n with
-  | zero => exact ⟨1, 0, 0, 0, 1, 0, by decide, by decide, by decide, by simp [step, A, B, div2]⟩
+  | zero => exact ⟨1, 0, 0, 0, 1, 0, by decide, by decide, by decide, by
+      have t := div2 1
+      rw [one_div, one_mul] at t
+      simp [step, A, B, t]⟩
   | succ n ih =>
     obtain ⟨a, b, c, d, e, f, ha, hc, he, h⟩ := ih
     refine ⟨2 * b + c - e, a + d - f, 2 * (d + f), c + e, 2 * b - c + e, a - d + f, ?_, ?_, ?_, ?_⟩
@@ -48,7 +52,7 @@ theorem form (n : ℕ) : ∃ a b c d e f : ℤ, Odd a ∧ Even c ∧ Odd e ∧ s
       have t := two
       have p : (2 : ℝ) ^ (n + 1) ≠ 0 := by positivity
       rw [pow_succ (2 : ℝ) (n + 1)]
-      refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring_nf <;> simp only [show √2 ^ 2 = (2 : ℝ) by rw [pow_two, two], show √2 ^ 3 = (2 : ℝ) * √2 by rw [pow_succ, pow_two, two], show √2 ^ 4 = (4 : ℝ) by rw [show √2 ^ 4 = (√2 * √2) * (√2 * √2) by ring, two]; norm_num] <;> ring
+      refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring_nf <;> simp only [show √2 ^ 2 = (2 : ℝ) by rw [pow_two, two], show √2 ^ 3 = (2 : ℝ) * √2 by rw [pow_succ, pow_two, two]] <;> ring
 
 /-- **the quantum chance never returns to 1** -/
 theorem never_back (n : ℕ) : chance (n + 1) ≠ 1 := by
@@ -88,17 +92,18 @@ theorem no_finite_world {Z : Type*} [Fintype Z] [DecidableEq Z] (μ : Z → ℝ)
   rw [pow_zero] at h0
   exact never_back m (h1.symm.trans (h0.trans (by simp [chance])))
 
+def flip : Equiv.Perm (Bool × Bool) := ⟨fun z => (!z.1, z.2), fun z => (!z.1, z.2), by decide, by decide⟩
 /-- control: `A` alone returns after two steps, and four hidden states follow it exactly for ever (start picture 10) -/
-theorem control_returns : ∀ n, (∑ z : Bool × Bool, if (!((Equiv.prodCongr Equiv.boolNot (Equiv.refl Bool)) ^ n) z |>.1) || (((Equiv.prodCongr Equiv.boolNot (Equiv.refl Bool)) ^ n) z).2 then (if z.1 then (0:ℝ) else 1/2) else 0)
+theorem control_returns : ∀ n, (∑ z : Bool × Bool, if (!((flip ^ n) z).1) || ((flip ^ n) z).2 then (if z.1 then (0:ℝ) else 1/2) else 0)
     = (A^[n] (0, 1, 0)).2.1 ^ 2 := by
   intro n
   have hA : ∀ v, A^[2] v = v := A_A
-  have hs : (Equiv.prodCongr Equiv.boolNot (Equiv.refl Bool)) ^ 2 = 1 := by ext z <;> simp [pow_two]
+  have hs : flip ^ 2 = 1 := by decide
   obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' n
   · rw [pow_mul, hs, one_pow, Function.iterate_mul, show A^[2] = id from funext hA, Function.iterate_id]
     simp [Fintype.sum_prod_type]; norm_num
   · rw [pow_succ, pow_mul, hs, one_pow, Function.iterate_succ_apply, Function.iterate_mul, show A^[2] = id from funext hA, Function.iterate_id]
-    simp [Fintype.sum_prod_type, A, div_pow]
+    simp [Fintype.sum_prod_type, A, flip]
 end Denom
 #print axioms Denom.A_A
 #print axioms Denom.never_back

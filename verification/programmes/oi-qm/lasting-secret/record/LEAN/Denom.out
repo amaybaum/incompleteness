@@ -1,0 +1,5 @@
+'Denom.A_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Denom.never_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Denom.no_finite_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Denom.control_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.372s rc=0; LEAN used 173.353 of 270]
