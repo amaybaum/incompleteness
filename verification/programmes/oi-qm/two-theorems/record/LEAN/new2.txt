@@ -1,0 +1,181 @@
+
+section
+variable {C Ci : Matrix Q Q ℝ} (R : Rows C) (u : C * Ci = 1) (good : ∀ W, Word C Ci W → Good W)
+include R u good
+/-- if exactly one of X1X2, P1P2 is definite and the other even, new P1X2 is even -/
+theorem null {V} (hV : Word C Ci V) {i j : Fin 4} (hi : i ≠ 0) (hj : j ≠ 0) {a b : ℝ} (ha : pm a) (hb : pm b)
+    (h : (out V i a j b (1,1) = 1 ∧ out V i a j b (2,2) = 0) ∨ (out V i a j b (1,1) = 0 ∧ out V i a j b (2,2) = 1)) : ∑ c, C (2,1) c * out V i a j b c = 0 := by
+  have g := fun {s t} (hs : pm s) (ht : pm t) => ask R u good hV hi hj hs ht ha hb
+  rcases h with ⟨e1, e2⟩ | ⟨e1, e2⟩
+  · have h1 := g m1 p1; have h2 := g m1 m1; rw [e1, e2] at h1 h2; linarith
+  · have h1 := g p1 m1; have h2 := g m1 m1; rw [e1, e2] at h1 h2; linarith
+/-- **No tilt.** A cell on which something was done has X = e (or P = e) and the other of the two even. Then Y is even, too. -/
+theorem flat {A : M4} (w1 : Word C Ci (two A 1)) (w2 : Word C Ci (two 1 A)) {i k : Fin 4} (hi : i ≠ 0) (hk : k = 1 ∨ k = 2) {a e : ℝ} (ha : pm a) (he : pm e)
+    (hv : ∀ l, l ≠ 3 → ∑ d, A l d * cs i a d = cs k e l) : ∑ d, A 3 d * cs i a d = 0 := by
+  let v : Fin 4 → ℝ := fun l => ∑ d, A l d * cs i a d
+  let v' : Fin 4 → ℝ := cs k e
+  have k0 : k ≠ 0 := by rcases hk with rfl | rfl <;> decide
+  have v'3 : v' 3 = 0 := by rcases hk with rfl | rfl <;> simp [v', cs]
+  have idc : ∀ (j : Fin 4) (b : ℝ) (l : Fin 4), ∑ d, (1 : M4) l d * cs j b d = cs j b l := fun j b l => by simp [Matrix.one_apply]
+  have w12 : Word C Ci (two A A) := by have := w1.mul w2; rwa [two_mul, one_mul, mul_one] at this
+  have w00 : Word C Ci (two 1 1) := by rw [two_one]; exact .one
+  have par : ∀ {f g : Fin 4 → ℝ}, (∀ l, l ≠ 3 → f l = v' l) → (∀ l, l ≠ 3 → g l = v' l) → (f 1 * g 1 = 1 ∧ f 2 * g 2 = 0) ∨ (f 1 * g 1 = 0 ∧ f 2 * g 2 = 1) := by
+    intro f g hf hg
+    rw [hf 1 (by decide), hg 1 (by decide), hf 2 (by decide), hg 2 (by decide)]
+    rcases hk with rfl | rfl
+    · left; simp [v', cs, pm_sq he]
+    · right; simp [v', cs, pm_sq he]
+  have e11 : ∑ c : Q, C (2,1) c * (v c.1 * v c.2) = 0 := by
+    have := null R u good w12 hi hi ha ha (by simp only [out_two]; exact par hv hv); simpa only [out_two] using this
+  have e10 : ∑ c : Q, C (2,1) c * (v c.1 * v' c.2) = 0 := by
+    have := null R u good w1 hi k0 ha he (by simp only [out_two, idc]; exact par hv fun _ _ => rfl); simpa only [out_two, idc] using this
+  have e01 : ∑ c : Q, C (2,1) c * (v' c.1 * v c.2) = 0 := by
+    have := null R u good w2 k0 hi he ha (by simp only [out_two, idc]; exact par (fun _ _ => rfl) hv); simpa only [out_two, idc] using this
+  have e00 : ∑ c : Q, C (2,1) c * (v' c.1 * v' c.2) = 0 := by
+    have := null R u good w00 k0 k0 he he (by simp only [out_two, idc]; exact par (fun _ _ => rfl) fun _ _ => rfl); simpa only [out_two, idc] using this
+  have tot : ∑ c : Q, C (2,1) c * ((v c.1 - v' c.1) * (v c.2 - v' c.2)) = 0 := by
+    have : ∑ c : Q, C (2,1) c * ((v c.1 - v' c.1) * (v c.2 - v' c.2)) = ∑ c : Q, C (2,1) c * (v c.1 * v c.2) - ∑ c : Q, C (2,1) c * (v c.1 * v' c.2) - ∑ c : Q, C (2,1) c * (v' c.1 * v c.2) + ∑ c : Q, C (2,1) c * (v' c.1 * v' c.2) := by
+      rw [← sum_sub_distrib, ← sum_sub_distrib, ← sum_add_distrib]; exact sum_congr rfl fun c _ => by ring
+    rw [this, e11, e10, e01, e00]; ring
+  rw [sum_eq_single (3,3)] at tot
+  · simp only [v'3, sub_zero] at tot
+    have H := (sixteen R u good).1
+    rcases mul_eq_zero.1 tot with h | h
+    · rw [h] at H; norm_num at H
+    · exact mul_self_eq_zero.1 h
+  · intro c _ hc
+    by_cases h : c.1 = 3
+    · have h2 : c.2 ≠ 3 := fun h' => hc (Prod.ext h h')
+      rw [show v c.2 = v' c.2 from hv _ h2]; ring
+    · rw [show v c.1 = v' c.1 from hv _ h]; ring
+  · simp
+/-- so Y goes to a multiple of Y -/
+theorem diag3 {A : M4} {e f : ℝ} (S : Sh A e f) (he : pm e) (hf : pm f) (w1 : Word C Ci (two A 1)) (w2 : Word C Ci (two 1 A)) : ∀ c, A 3 c = if c = 3 then A 3 3 else 0 := by
+  have x : ∀ {a}, pm a → A 3 0 + a * A 3 1 = 0 := fun {a} ha => by
+    have := flat R u good w1 w2 (i := 1) (k := 1) (by decide) (.inl rfl) ha (pm_mul he ha) (fun l hl => by
+      have : l = 0 ∨ l = 1 ∨ l = 2 := by revert l; decide
+      rcases this with rfl | rfl | rfl
+      · simp only [S.h0]; simp [cs]
+      · simp only [S.h1]; simp [cs]
+      · simp only [S.h2]; simp [cs])
+    simp [cs, Fin.sum_univ_four] at this; linarith
+  have p : ∀ {a}, pm a → A 3 0 + a * A 3 2 = 0 := fun {a} ha => by
+    have := flat R u good w1 w2 (i := 2) (k := 2) (by decide) (.inr rfl) ha (pm_mul hf ha) (fun l hl => by
+      have : l = 0 ∨ l = 1 ∨ l = 2 := by revert l; decide
+      rcases this with rfl | rfl | rfl
+      · simp only [S.h0]; simp [cs]
+      · simp only [S.h1]; simp [cs]
+      · simp only [S.h2]; simp [cs])
+    simp [cs, Fin.sum_univ_four] at this; linarith
+  have a1 := x p1; have a2 := x m1; have b1 := p p1; have b2 := p m1
+  intro c; fin_cases c <;> simp <;> linarith
+/-- **Two uses of a fresh partner, with P = 1 and P = -1, reverse Y; and one use never shrinks Y.** `g`: factor of Y. -/
+theorem reverse {A B : M4} {i0 : Fin 4} (S : Sh A 1 1 ∨ Sh A 1 (-1) ∨ Sh A (-1) 1) (S' : Sh B 1 1 ∨ Sh B 1 (-1) ∨ Sh B (-1) 1)
+    (a1 : Word C Ci (two A 1)) (a2 : Word C Ci (two 1 A)) (b1 : Word C Ci (two B 1)) (b2 : Word C Ci (two 1 B)) (h : fam C i0 = A * B) (hi : X4 i0 * Z4 i0 = -1) :
+    A 3 3 * B 3 3 = -1 ∧ |A 3 3| = 1 ∧ |B 3 3| = 1 ∧ (∀ c, A 3 c = if c = 3 then A 3 3 else 0) ∧ ∀ c, B 3 c = if c = 3 then B 3 3 else 0 := by
+  have dg : ∀ {A : M4}, (Sh A 1 1 ∨ Sh A 1 (-1) ∨ Sh A (-1) 1) → Word C Ci (two A 1) → Word C Ci (two 1 A) → ∀ c, A 3 c = if c = 3 then A 3 3 else 0 := by
+    rintro A (S | S | S) w1 w2
+    exacts [diag3 R u good S p1 p1 w1 w2, diag3 R u good S p1 m1 w1 w2, diag3 R u good S m1 p1 w1 w2]
+  have dA := dg S a1 a2; have dB := dg S' b1 b2
+  obtain ⟨hH, all⟩ := sixteen R u good
+  have o1 : ∀ {A : M4}, (∀ c, A 3 c = if c = 3 then A 3 3 else 0) → out (two A 1 * C) 2 1 1 1 (3,3) = A 3 3 * out C 2 1 1 1 (3,3) := fun {A} hA => by
+    rw [out_mul, sum_eq_single (3,3)]
+    · simp [two]
+    · intro c _ hc
+      by_cases h : c.1 = 3
+      · have h2 : ¬ 3 = c.2 := fun h' => hc (Prod.ext h h'.symm)
+        simp [two, Matrix.one_apply, h2]
+      · simp only [two]; rw [hA, if_neg h]; ring
+    · simp
+  have dAB : (A * B) 3 3 = A 3 3 * B 3 3 := by rw [Matrix.mul_apply, sum_eq_single 3 (fun c _ hc => by rw [dA, if_neg hc, zero_mul]) (by simp)]
+  have dAB' : ∀ c, (A * B) 3 c = if c = 3 then (A * B) 3 3 else 0 := fun c => by
+    rw [dAB, Matrix.mul_apply, sum_eq_single 3 (fun c _ hc => by rw [dA, if_neg hc, zero_mul]) (by simp), dB]; split_ifs <;> simp
+  have f0 : fam C 0 = 1 := rfl
+  have z0 := all 0 0; have z1 := all i0 0
+  have w0 : out (two (1 : M4) 1 * C) 2 1 1 1 (3,3) = out C 2 1 1 1 (3,3) := by rw [two_one, one_mul]
+  rw [f0, w0] at z0
+  rw [f0, h, o1 dAB', dAB, hi] at z1
+  have x0 : X4 0 * Z4 0 = 1 := by simp [X4, Z4]
+  rw [x0] at z0 z1
+  set w := out C 2 1 1 1 (3,3)
+  have hw : |w| = 1 := by
+    have := congrArg abs z0; rw [abs_mul, hH] at this; simpa using this
+  have pr : A 3 3 * B 3 3 = -1 := by
+    have : C (2,1) (3,3) * w = 1 := by linarith
+    have e : A 3 3 * B 3 3 * (C (2,1) (3,3) * w) = -1 := by linarith
+    rwa [this, mul_one] at e
+  have le : ∀ {A : M4}, (∀ c, A 3 c = if c = 3 then A 3 3 else 0) → Word C Ci (two A 1) → |A 3 3| ≤ 1 := fun {A} hA wA => by
+    have := out_le R u good (wA.mul .contact) (k := 3) (l := 3) (i := 2) (j := 1) (by decide) (by decide) (by decide) (by decide) p1 p1
+    rwa [o1 hA, abs_mul, hw, mul_one] at this
+  have lA := le dA a1; have lB := le dB b1
+  have ab : |A 3 3| * |B 3 3| = 1 := by rw [← abs_mul, pr]; simp
+  have nA := abs_nonneg (A 3 3); have nB := abs_nonneg (B 3 3)
+  exact ⟨pr, by nlinarith, by nlinarith, dA, dB⟩
+
+/-- **Y isn't erased, and both flips are words.** -/
+theorem flips : (∀ g, Word C Ci (D g)) ∧ |C (3,0) (3,2)| = 1 ∧ |C (0,3) (1,3)| = 1 := by
+  have l := reverse R u good (A := Lm C 1) (B := Lm C (-1)) (i0 := 1) (.inl (shL R 1)) (.inr (.inl (shL R (-1)))) (.l1 p1) (.l2 p1) (.l1 m1) (.l2 m1) rfl (by simp [X4, Z4])
+  have r := reverse R u good (A := Rm C 1) (B := Rm C (-1)) (i0 := 2) (.inl (shR R 1)) (.inr (.inr (shR R (-1)))) (.r1 p1) (.r2 p1) (.r1 m1) (.r2 m1) rfl (by simp [X4, Z4])
+  have key : ∀ {x y : ℝ}, (x + 1 * y) * (x + -1 * y) = -1 → |x + 1 * y| = 1 → |x + -1 * y| = 1 → |y| = 1 := by
+    intro x y h h1 h2
+    have e1 : (x + 1 * y) ^ 2 = 1 := by rw [← sq_abs, h1]; norm_num
+    have e2 : (x + -1 * y) ^ 2 = 1 := by rw [← sq_abs, h2]; norm_num
+    have : |y| ^ 2 = 1 := by rw [sq_abs]; nlinarith
+    have := abs_nonneg y; nlinarith
+  have dm : ∀ {A B : M4} {i : Fin 4}, fam C i = A * B → A 3 3 * B 3 3 = -1 → (∀ c, A 3 c = if c = 3 then A 3 3 else 0) → (∀ c, B 3 c = if c = 3 then B 3 3 else 0) → ∀ c, fam C i 3 c = if c = 3 then -1 else 0 := by
+    intro A B i h pr dA dB c
+    rw [h, Matrix.mul_apply, sum_eq_single 3 (fun c _ hc => by rw [dA, if_neg hc, zero_mul]) (by simp), dB]
+    split_ifs
+    · exact pr
+    · ring
+  have f1 := dm (i := 1) rfl l.1 l.2.2.2.1 l.2.2.2.2
+  have f2 := dm (i := 2) rfl r.1 r.2.2.2.1 r.2.2.2.2
+  have f3 : ∀ c, fam C 3 3 c = if c = 3 then 1 else 0 := fun c => by
+    change (fam C 1 * fam C 2) 3 c = _
+    rw [Matrix.mul_apply, sum_eq_single 3 (fun c _ hc => by rw [f1, if_neg hc, zero_mul]) (by simp), f1, f2]; split_ifs <;> norm_num
+  have fd : ∀ i k c, fam C i k c = if k = c then (ch i k : ℝ) else 0 := by
+    intro i k c
+    have e : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by revert k; decide
+    rcases e with rfl | rfl | rfl | rfl
+    · rw [(famSh R i).h0]; fin_cases i <;> simp [ch, eq_comm]
+    · rw [(famSh R i).h1]; fin_cases i <;> simp [ch, X4, eq_comm]
+    · rw [(famSh R i).h2]; fin_cases i <;> simp [ch, Z4, eq_comm]
+    · fin_cases i
+      · change (1 : M4) 3 c = _; simp [ch, Matrix.one_apply]
+      · refine (f1 c).trans ?_; simp [ch, eq_comm]
+      · refine (f2 c).trans ?_; simp [ch, eq_comm]
+      · refine (f3 c).trans ?_; simp [ch, eq_comm]
+  refine ⟨fun g => ?_, key l.1 l.2.1 l.2.2.1, key r.1 r.2.1 r.2.2.1⟩
+  have : D g = two (fam C g.1) (fam C g.2) := by
+    ext q c; simp only [D, Matrix.diagonal_apply, two, fd, chi, Prod.ext_iff]; push_cast; split_ifs <;> simp_all
+  rw [this]; exact wordF _ _
+
+/-- **All named premises of the classification hold.** The acts are the words that a word can undo. -/
+theorem premises (u' : Ci * C = 1) : Premises {W | Word C Ci W ∧ ∃ V, Word C Ci V ∧ W * V = 1 ∧ V * W = 1} C where
+  mul := by
+    rintro W ⟨hW, V, hV, a, b⟩ W' ⟨hW', V', hV', a', b'⟩
+    refine ⟨hW.mul hW', V' * V, hV'.mul hV, ?_, ?_⟩
+    · rw [Matrix.mul_assoc, ← Matrix.mul_assoc W', a', Matrix.one_mul, a]
+    · rw [Matrix.mul_assoc, ← Matrix.mul_assoc V, b, Matrix.one_mul, b']
+  inv := by rintro W ⟨hW, V, hV, a, b⟩; exact ⟨V, ⟨hV, W, hW, b, a⟩, a⟩
+  good W hW := good W hW.1
+  const W hW := const R u hW.1
+  hC := ⟨.contact, Ci, .undo, u, u'⟩
+  x1 := R.x1
+  x2 := R.x2
+  xx := R.xx
+  p2 := R.p2
+  p1 := R.p1
+  pp := R.pp
+  flips g := by
+    have h := (flips R u good).1 g
+    have s : D g * D g = 1 := by
+      have : ∀ r, chi g r * chi g r = 1 := by revert g; decide +kernel
+      ext q c; rw [D, Matrix.diagonal_mul_diagonal, Matrix.diagonal_apply, Matrix.one_apply]
+      split_ifs
+      · exact_mod_cast this q
+      · rfl
+    exact ⟨h, _, h, s, s⟩
+  y1 := (flips R u good).2.1
+  y2 := (flips R u good).2.2
+end

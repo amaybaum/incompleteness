@@ -1,0 +1,8 @@
+07:53:45 ALT 0.415 rc=1 a.py
+07:53:50 LAW 2.785 rc=0 eight.py
+07:54:39 ALT 1.361 rc=0 a.py
+07:54:56 LEAN 4.256 rc=1 Contact.lean
+07:55:10 LEAN 3.031 rc=0 Contact.lean
+07:56:10 LAW 0.019 rc=0 chk.py
+07:59:02 LEAN 5.894 rc=1 T1.lean
+07:59:56 LEAN 20 RESERVED 18852
