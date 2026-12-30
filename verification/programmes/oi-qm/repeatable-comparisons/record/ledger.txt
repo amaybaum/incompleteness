@@ -66,3 +66,6 @@
 11:16:38 MAIN 0.024 rc=0 ans.py
 11:16:38 MAIN 0.397 rc=0 coin2.py
 11:16:38 MAIN 0.2 rc=0 ring.py
+11:18:04 CRIT 0.487 rc=0 coin3.py
+11:18:05 CRIT 0.013 rc=0 partner0.py
+11:18:48 MAIN 0.018 rc=0 partner0.py

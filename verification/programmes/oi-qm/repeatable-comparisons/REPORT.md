@@ -9,7 +9,7 @@ subtitle: "Report on laws whose links join OI's two families, 30 December 2026. 
 
 **1. The compared digits aren't enough** (Lean; the core found twice independently). Assume that a comparison keeps its relation to the far side, as in quantum mechanics, and that nobody signals. Assume also that it changes things only according to the four digits compared and to chance that isn't linked to the far side. Then of two independent pairs at most one has *S* above 2. **This holds for every law in which nothing else linked to the far side reaches the comparison.**
 
-**2. So for independent pairs something more must act:** a hidden mark linked to A's question or answer. In our example one extra digit per half reaches 2.83, the quantum value, for two halves compared once in each way. More questions need more hidden digits, and with three halves our rules fail. We fitted the rule and its chance.
+**2. So for independent pairs something more must act if both are to exceed 2 without signals:** a hidden mark linked to A's question or answer. In our example one extra digit per half reaches 2.83, the quantum value, for two halves with one XX and one PP. More questions need more hidden digits, and with three halves our rules fail. We fitted the rule and its chance.
 
 **3. In our example the mark gives signals away.** Both marks together with both notes show the sum of A's two questions with certainty. Even without reading a mark, comparing with a suitable, fully known cell shows A's question.
 
@@ -21,11 +21,11 @@ subtitle: "Report on laws whose links join OI's two families, 30 December 2026. 
 
 ## 1. What was asked
 
-#2125 showed: if halves hold definite digits and comparisons are true, many pairs can't reach 2.83 without signals. So a definite world needs comparisons that aren't true and still hold up when repeated.
+#2125 showed: if halves hold definite digits and comparisons are true, many pairs can't reach 2.83 without signals. So a definite world needs comparisons that aren't true and still hold up when repeated, or links that depend on questions to several pairs at once. This round examined the first way.
 
 **The test, fixed in #2125:** (a) each comparison alone is right; (b) both notes repeat; (c) they agree with later separate questions; (d) no reader gets two true notes; (e) only then a mean of *S* above 2 + 2/√*N* for *N* pairs, without signals.
 
-**Added in the plan of this round:** (f) **compatible**: the second note's relation to the far side is the same whether or not the other comparison came first. Quantum mechanics passes this. **The addition was needed.** In a world of pairs with *S* = 4, let every question add a fresh hidden digit to what it doesn't ask for, and let the first comparison add one more to one half. Then all 1,554 plans of up to four acts repeat and are silent, and the two notes are never both true for certain. The second note is a mere coin toss.
+**Added in the plan of this round:** (f) **compatible**: the second note's relation to the far side is the same whether or not the other comparison came first. Quantum mechanics passes this. **The addition was needed.** In a world of pairs with *S* = 4, let every question add a fresh hidden digit to what it doesn't ask for, and let the first comparison add one more to one half. Then all 1,554 plans of up to four acts with XX, PP and separate questions of two halves repeat and are silent, and the two notes are never both true for certain. The second note is a mere coin toss.
 
 ## 2. The compared digits aren't enough
 
@@ -45,7 +45,7 @@ subtitle: "Report on laws whose links join OI's two families, 30 December 2026. 
 
 **What it means for OI.** Let *x* be a site's value now and *p* its value before. If a half is such a site, these two digits are its *whole* state. If in addition nothing around it was touched by the source or by A, then rounding, joining links and noise change nothing. SM 3.1 allows further links laid by the source, so a mark could sit there.
 
-**Two ways past the theorem** (exact examples of the critic):
+**Two ways past the theorem** (exact examples; the first from #2125, the second from the critic):
 
 - **Dependent pairs.** Two pairs can have *S* = 3 each with true notes and no signals (#2125). For many pairs, true notes still allow only 2 + 2/√*N*. **Open:** whether kicks can lift many dependent pairs above that.
 - **A mark that copies only A's answer,** not her question, reaches *S* = 2.4 in two alike independent pairs. This is shown for one order of the comparisons.
@@ -62,15 +62,15 @@ subtitle: "Report on laws whose links join OI's two families, 30 December 2026. 
 - **The bound is reached:** *k* known digits carry a false note through 2^*k*^ rounds; 40 digits give 10^12^ rounds.
 - If repeating is asked for every inner state of the halves, both notes are true without a fresh cell outside (Lean, the builder).
 
-**The quantum pattern needs the far question.** Quantum mechanics links XX, PP and XP, PX in a way that no fixed digits can (Peres and Mermin). In a definite world whose four notes follow it in every run, whoever reads all that decides B's notes can name which of four far questions was asked with chance at least 1/3 instead of 1/4 (Lean, if she asked for the sum of one of the four comparisons and holds its exact record; the core is known).
+**The quantum pattern needs the far question.** Quantum mechanics links XX, PP and XP, PX in a way that no fixed digits can (Peres and Mermin). In a definite world whose four notes follow it in every run, whoever reads all that decides B's notes can name which of four far questions was asked with chance at least 1/3 instead of 1/4 (Lean, if YY is asked first, A asked for the sum of one of the four comparisons and holds its exact record, and (f) holds after two comparisons; the core is [known](https://arxiv.org/abs/1007.3650)).
 
 ## 4. OI's own rule
 
 SM 3.1: on a ring, a site reads its second neighbour instead of its first if the first is 0.
 
 - **Known surroundings, two values** (rings of 4, 5 and 6): after at most 8 ticks one run gives both XX and PP truly, in all surroundings.
-- **Known surroundings, three values** (ring of 4): the same for all neighbours, and for opposite sites in 76 of 81 surroundings. In the other five at most one of the two comparisons shows.
-- **At most one known digit per outer cell:** two values as above; three values, opposite sites: 20 of 36.
+- **Known surroundings, three values** (ring of 4): the same for all neighbours, and for opposite sites in 76 of 81 surroundings after 12 ticks, unchanged up to 60. In the other five at most one of the two comparisons shows.
+- **Exactly one known digit per outer cell:** two values as above; three values, opposite sites: 20 of 36 after 12 ticks, unchanged up to 60.
 - **So (d) fails:** one allowed reader is enough.
 - **Two cousins on the cubic lattice:** some known surroundings again give both truly.
 - **In general (Lean):** if the digits of a site act tellably on other cells whose earlier digits are known, a reader of all cells sees both digits a tick later. This holds for every law of the papers' form.
@@ -126,7 +126,7 @@ The builder wrote one law of the form "next = something of the surroundings − 
 |----------------------------|----------------|----------------|-----------------------------|
 | (a) each alone right | yes | yes | yes |
 | (b), (c) repeat and agree later | not examined | yes, once per two cells | two halves: yes, up to four acts, by using up hidden digits |
-| (d) no reader has two true notes | **no** | **no**, four attacks | yes only in the sense "not always": both are true in 91% of runs |
+| (d) no reader has two true notes | **no** | **no**, four attacks | **no**, if B may use a fully known cell with flag 0. Otherwise only "not always": both are true in 91% of runs |
 | (f) compatible | not examined | **no**, unless linked to A | two halves: yes, up to four acts. Three: **no** |
 | (e) mean *S* above 2 + 2/√*N*, no signals | no | **no** | **not met:** 2.83 would need six pairs, and three halves already fail |
 | Put in by hand | nothing | hidden digit, memories, timetable | flag, rule, chance, secrecy |
@@ -147,7 +147,7 @@ The builder wrote one law of the form "next = something of the surroundings − 
 
 **Order of work.** Test, condition (f) and decision rule were fixed before the calculations. Construction and obstruction worked separately and sealed their first returns before any exchange. Then came a fresh critic. The Lean files were compiled twice, by their authors and by the coordinator. They aren't part of the automatic checks.
 
-**The critic found three wrong statements in the draft; all are corrected.** It claimed that dependent pairs are covered or open. It claimed that SM 3.1 gives both truths in *every* case. And its coin world signalled as soon as separate questions were allowed; the critic's repaired world stands here instead. The draft also misquoted (e), called the mark always linked to the question, and left out how cheap repeating is. The corrected report had no second outside reading.
+**The critic found three wrong statements in the draft; all are corrected.** It claimed that dependent pairs are covered or open. It claimed that SM 3.1 gives both truths in *every* case. And its coin world signalled as soon as separate questions were allowed; the critic's repaired world stands here instead. The draft also misquoted (e), called the mark always linked to the question, and left out how cheap repeating is. The critic read the corrected report once more and found further errors, among them a target for the next question that even quantum mechanics would miss. The changes made after that had no outside reading.
 
 **Sealed forecasts of the coordinator:** seven. Five were right as far as examined. One (a coin world passes the old test) was right in its conclusion, but not with the world named. One was wrong: with adding-only contacts repeatable comparisons needn't both be true.
 
@@ -163,4 +163,9 @@ The builder wrote one law of the form "next = something of the surroundings − 
 | 2 | Can a mark linked to the far side stay unreadable for a statistical reason, as in Valentini's equilibrium, under a law with links? | A physical reason not yet examined for such a law. | 45 min, 400 s, 4 participants |
 | 3 | Are the limits of #2125 and section 2 known? | Needed before any claim of novelty. | 20 min, 2 participants, reading only |
 
-**Test for rank 1, fixed beforehand.** The target is (a) to (f) at *S* = 2.83 for all plans of up to four acts. A premise counts as **needed** only with a proof, or with an explicit world that lacks just this one and fails. A set counts as **enough** only with an explicit world. A world that simply stores the whole quantum state serves as a comparison, not as a success. **Success:** both answers for at least one complete set. Otherwise the result is "not decided", with a list of what is open.
+**Test for rank 1, fixed beforehand.**
+
+- **Target:** (a) to (d) and (f) for halves of linked pairs, no signals, and all chances as in quantum mechanics at *S* = 2.83, for all plans of up to four acts. (d) means: no reader, also with fully known cells of his own, has two notes that are true for certain.
+- **Needed** only with a proof that every world without the premise fails.
+- **Enough** only with an explicit world. It must be one local rule with a fixed number of two-valued digits per half and per compared group, without amplitudes or tables of chances or plans. It is then frozen and must also pass plans of five acts and of four halves that weren't used to build it.
+- **Success:** both answers for at least one complete set. Otherwise "not decided", with a list of what is open.
