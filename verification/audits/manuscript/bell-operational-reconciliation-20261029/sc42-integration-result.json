@@ -2436,7 +2436,15 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: A limit on energy does not by itself supply this capacity ([..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Lemma 2 (Causal partition).** *The product model uses $\\Ga..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
     },
     {
       "ok": true,
@@ -2552,6 +2560,18 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: The hidden sector need not be finite for the return, provide..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: What a finite observer cannot know has two parts that should..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: *Corollary (near-return).* *Let $\\mathcal{C}_V$ be finite wi..."
     },
     {
@@ -2573,6 +2593,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: The witnessed readback gap gives conditional memory inside i..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
     },
     {
       "ok": true,
@@ -2661,6 +2685,22 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: One further restriction concerns many pairs from a common pr..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: A related restriction concerns a record that is kept while t..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: A last restriction counts hidden data (Main §3.3). Suppose t..."
     },
     {
       "ok": true,
@@ -3784,6 +3824,50 @@
     },
     {
       "ok": true,
+      "predicate": "chapter line mirrored in FULL: **What the rounded update can do.** The finite linear rule h..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: If the values of one initial slice are independent and unifo..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: In an exactly flat background a prepared device of four osci..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: Two results limit this. For $q\\ge4$ no finite region can kee..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: A computation shows a further difficulty. In a flat backgrou..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: The device, the background and the signal have to be prepare..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
+    },
+    {
+      "ok": true,
       "predicate": "chapter line mirrored in FULL: **Multi-component dynamics with $K$ internal components.** T..."
     },
     {
@@ -3797,6 +3881,10 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: $$\\boldsymbol{\\phi}(\\mathbf{n}, t+1) = \\frac{M}{d} \\sum_{j=1..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
     },
     {
       "ok": true,
@@ -8585,6 +8673,14 @@
     {
       "ok": true,
       "predicate": "chapter line mirrored in FULL: **Framework status.** Open. The sector-*differential* (inter..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: **Stability of backgrounds.** The rounded cubic rule permits..."
+    },
+    {
+      "ok": true,
+      "predicate": "chapter line mirrored in FULL: ..."
     },
     {
       "ok": true,

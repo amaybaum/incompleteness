@@ -1935,6 +1935,182 @@
         }
       ],
       "note": "Main §3.3, remark on how many settings an answer must depend on; cited in Substratum §3.3. Parities of the complete graph state with x on one party or on exactly three. The dependence set of an outcome contains the party's own setting and all settings that reach it directly or through anything passed on, and may vary with the run. Bound N <= 12 K^2 + 3. The step from connections per update to K uses the cone bound of the paper and is not in the kernel."
+    },
+    {
+      "name": "finite test for a finite summary of an observer's results",
+      "modules": [
+        "FiniteSummary"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "(kernel: `test`, `predict` and `returnAll` in `OIBridge/FiniteSummary.lean`)"
+        }
+      ],
+      "note": "Main §2.3. States, actions and visible values of any cardinality; the condition ranges over all states. Common visible return at step k! for an action that is onto. chsh_of_means: joint answers to both settings are excluded for |S| > 2."
+    },
+    {
+      "name": "readback at every tick without return",
+      "modules": [
+        "SustainedReadback"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/SustainedReadback.lean`, for any finite number of ticks"
+        }
+      ],
+      "note": "Main §2.3, example. Infinite line, reversible and of finite range; the matrix statements follow from the counts on paper."
+    },
+    {
+      "name": "energy threshold for finite capacity",
+      "modules": [
+        "RecordingEnergy"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "(kernel: `finite_iff_liminf`, `finite_iff_readable` in `OIBridge/RecordingEnergy.lean`)"
+        }
+      ],
+      "note": "Main §4.3. A bound on energy alone gives no uniform capacity bound; both directions in the kernel. Model statement, not a derivation of the finite-capacity clause."
+    },
+    {
+      "name": "strength of a retained record",
+      "modules": [
+        "RetainedStrength"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/RetainedStrength.lean`"
+        }
+      ],
+      "note": "Main §3.3. Extends the remark on a retained record that disturbs nothing (RecordDisturbance) to weak records. The correlation laws are inputs."
+    },
+    {
+      "name": "return of a laboratory that holds a result",
+      "modules": [
+        "ReturnNeedsResult"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/ReturnNeedsResult.lean`"
+        }
+      ],
+      "note": "Main §4.1. Injectivity of the laboratory's evolution for each value of the incoming data is a hypothesis."
+    },
+    {
+      "name": "no exact record of a finite region under the rounded rule",
+      "modules": [
+        "LocalRecord"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "(kernel: `rounded_no_record`, `rounded_no_wall` in `OIBridge/LocalRecord.lean`)"
+        },
+        {
+          "file": "papers/SM.md",
+          "anchor": "(for the rounded rule see *Theorem (no exact record of a finite region under the rounded rule)*"
+        }
+      ],
+      "note": "SM §4.2. Relations required for every initial configuration. Not covered: approximate or statistical records, records of particular contents, part (a) at q = 2, 3."
+    },
+    {
+      "name": "return of erased information under the rounded rule",
+      "modules": [
+        "ErasedReturn"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "in `OIBridge/ErasedReturn.lean`; programs for the counts"
+        }
+      ],
+      "note": "SM §4.2 (c): q = 2, half-space, prescribed content near one site. Parts (a) and (b) are not in the kernel."
+    },
+    {
+      "name": "mean wave law and added signals under the rounded rule",
+      "modules": [
+        "MeanWave"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "(kernel: `mean_wave` in `OIBridge/MeanWave.lean`"
+        },
+        {
+          "file": "papers/SM.md",
+          "anchor": "(kernel: `pad` in `OIBridge/MeanWave.lean`)"
+        }
+      ],
+      "note": "SM §4.2. The mean law needs a noise of 3^N levels and no reduction modulo q; the pad needs the uniform state."
+    },
+    {
+      "name": "exact signals of the rounded rule",
+      "modules": [
+        "ExactSignals"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "in `OIBridge/ExactSignals.lean`)"
+        }
+      ],
+      "note": "SM §4.2. q = 20: two transverse signals. q = 2: a signal one cell wide. Prepared, no error protection."
+    },
+    {
+      "name": "one observation cycle of the rounded rule",
+      "modules": [
+        "ObservationCycle"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "(kernel: `observer` in `OIBridge/ObservationCycle.lean`"
+        }
+      ],
+      "note": "SM §4.2, q = 8. Every launch time, both messages; exact preparation."
+    },
+    {
+      "name": "what finite capacity hides",
+      "modules": [
+        "HiddenShare"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/HiddenShare.lean`; the inequality"
+        }
+      ],
+      "note": "Main §2.3. Counting statements; the saturation condition is a hypothesis."
+    },
+    {
+      "name": "hidden entropy used by repeated Bell tests",
+      "modules": [
+        "HiddenEntropy"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/HiddenEntropy.lean`)"
+        }
+      ],
+      "note": "Main §3.3. No signalling given the earlier records of both wings and one hidden law for all settings are hypotheses."
     }
   ]
 }

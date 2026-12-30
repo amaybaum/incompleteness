@@ -354,6 +354,12 @@ import OIBridge.RecordingEnergy
 import OIBridge.LocalRecord
 import OIBridge.RetainedStrength
 import OIBridge.ReturnNeedsResult
+import OIBridge.ObservationCycle
+import OIBridge.MeanWave
+import OIBridge.HiddenShare
+import OIBridge.HiddenEntropy
+import OIBridge.ExactSignals
+import OIBridge.ErasedReturn
 
 namespace OIBridge
 
