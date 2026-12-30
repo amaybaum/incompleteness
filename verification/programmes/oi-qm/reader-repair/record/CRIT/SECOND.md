@@ -1,0 +1,9 @@
+# Second look: figures, verdict and corrected rows match my findings; eight sentences to fix
+1. Full demand, after "...according to the solver." add: "This covers two rounds only. It is also stricter than the plan: the waste must be the same for both values, and the neighbouring cells of the box must start equal for both."
+2. Point 2, wrong if part of the value lies outside. Replace: "If the whole difference between the two values lies inside a fully protected box, it covers at least three cells at every moment."
+3. Annex, 3x3x3 full 6 ticks: "one round" was lost, so the header now makes it two. Replace demand: "one round, flips only at the start".
+4. Annex rows 1 and "2x2x2, none; 2x2x1, none, 6 ticks": same header problem. File names (`_round`, `r_2x2x2_4_1`) suggest one-round runs. Unless the log shows two rounds, write "one round, flips only at the start" (I did not open those files).
+5. Annex, missing row for the cube named in the text: "2x2x2, twelve rotations | full demand | impossible". The existing row should read "flips next to the store too, all must recover"; it does not imply the new one.
+6. Annex, "value never outside" (2x2x1 half-turn and mirror; 2x2x2 threefold): replace by "value never outside the store". Define above the table: "Full demand: surroundings return, value never outside the store and its neighbouring cells, flips in all these cells, only the store must recover." For 3x1x1 mirror / 2x2x1 diagonal: "value never outside the store, or versions of the full demand".
+7. Table, "as at the start": add below it "Checked once, after round 1 without a flip, up to distance 4."
+8. "One flip was counted twice, the second time with one tick too little for repair." Replace: "Some flips at tick 1 were entered twice, the second time with only three ticks for repair."
