@@ -9,7 +9,7 @@ def span(K):
 mask=lambda L:sum(3<<(2*i) for i in L)
 def score(S,f,L):   # |E| = 1 iff f + (something on L) is known, else 0: characters of a uniform coset
     m=mask(L); return int(any((k^f)&~m==0 for k in S))
-X,P=1,2; both=sep=0; best={'x and p from separate places':0,'x and p from the same place, outside reader':0,'x+p from the record alone':0}
+X,P=1,2; both=sep=0; best={'x and p from separate places':0,'x and p from the same place, outside reader':0}
 for _ in range(60000):
     K=[]
     if random.random()<.6: K.append(random.choice((X,P,X^P))^random.randrange(1<<2*N)&mask(random.choice(((1,2),(3,4),(1,2,3,4)))))
