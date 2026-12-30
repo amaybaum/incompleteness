@@ -50,7 +50,7 @@ theorem bell_note (μ : Z → ℚ) (pos : ∀ z, 0 ≤ μ z) (one : ∑ z, μ z 
       - (sgn (s true z) * sgn (d (g true z)) - sgn (s true z) * sgn (d (t (g true z)))
         + sgn (s false z) * sgn (d (g false z)) + sgn (s false z) * sgn (d (t (g false z))))) := by
     have two : (2 : ℚ) = ∑ z, μ z * 2 := by rw [← sum_mul, one, one_mul]
-    simp only [S, noteYes, Fintype.sum_bool, Bool.and_true, Bool.and_false, Bool.true_and, Bool.false_and, if_true, Bool.false_eq_true, if_false]
+    simp only [S, noteYes, Fintype.sum_bool, Bool.and_true, Bool.and_false, if_true, Bool.false_eq_true, if_false]
     conv_lhs => rw [show (2 : ℚ) + 2 * ((∑ z, if (copy d (turn t (copy d (g true z, false)))).2 = true then μ z else 0) - ∑ z, if (copy d (turn t (copy d (g false z, false)))).2 = true then μ z else 0) = (∑ z, μ z * 2) + 2 * ((∑ z, if (copy d (turn t (copy d (g true z, false)))).2 = true then μ z else 0) - ∑ z, if (copy d (turn t (copy d (g false z, false)))).2 = true then μ z else 0) by rw [← two]]
     simp only [mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
     refine sum_congr rfl fun z _ => ?_
@@ -153,7 +153,7 @@ theorem one_note (μ : Z → ℚ) (pos : ∀ z, 0 ≤ μ z) (one : ∑ z, μ z =
     refine sum_congr rfl fun z _ => ?_
     simp only [mul_ite, mul_one, mul_zero, ite_mul, zero_mul]; rw [sum_ite_eq]; simp
   have ptot : ∀ x, ∑ T, p x T = 1 := by
-    intro x; simp only [p]; rw [sum_comm, ← one]
+    intro x; simp only [p]; rw [sum_comm]; refine Eq.trans ?_ one
     exact sum_congr rfl fun z _ => by rw [← mul_sum, sum_ite_eq, if_pos (mem_univ _), mul_one]
   have ppos : ∀ x T, 0 ≤ p x T := fun x T => sum_nonneg fun z _ => mul_nonneg (pos z) (by split_ifs <;> norm_num)
   calc score μ g s t d V ≤ ∑ x, ∑ T, p x T * W x T := by

@@ -1,0 +1,10 @@
+quantum rule: strongest single cell r beside 1 copies of strength r': {0.5: 1.0, 0.55: 0.9091, 0.6: 0.8333, 0.65: 0.7692, 0.7: 0.7143, 0.7071: 0.7071}
+quantum rule: strongest single cell r beside 2 copies of strength r': {0.5: 1.0, 0.55: 0.9091, 0.6: 0.8333, 0.65: 0.7692, 0.7: 0.7143, 0.7071: 0.7071}
+quantum rule: strongest single cell r beside 3 copies of strength r': {0.5: 1.0, 0.55: 0.9045, 0.6: 0.8312, 0.65: 0.7692, 0.7: 0.7143, 0.7071: 0.7071}
+formula check, largest difference 2.220446049250313e-16
+ordinary rule, 20,000 random cells: classical or reflected 9803 of these with a chance < 0: 0 ; others 10197 caught by up to 512 copies 10196
+|b|^2 = 1.1 greatest weight for N = 2,4,8,16,32,64,128: [0.91, 0.88, 0.8, 0.62, 0.4, 0.18, 0.047]
+|b|^2 = 1.5 greatest weight for N = 2,4,8,16,32,64,128: [0.67, 0.57, 0.37, 0.15, 0.031, 0.0008, 6.5e-07]
+|b|^2 = 2.0 greatest weight for N = 2,4,8,16,32,64,128: [0.5, 0.37, 0.18, 0.04, 0.0016, 2.3e-06, 5.4e-12]
+|b|^2 = 3.0 greatest weight for N = 2,4,8,16,32,64,128: [0.33, 0.2, 0.059, 0.0039, 1.5e-05, 2.3e-10, 5.4e-20]
+[cpu 1.342s rc=0; LIMIT used 15.644 of 150]

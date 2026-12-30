@@ -1,0 +1,24 @@
+Alike.lean:185:70: error: unsolved goals
+case refine_4
+⊢ #{x | x = (false, false)} = 1
+
+case refine_5
+⊢ #({x ∈ {true, false} | x = false}) = 1
+
+case refine_6
+⊢ #({x ∈ {true, false} | x = false}) = 1
+'Alike.keep_products' depends on axioms: [propext, Quot.sound]
+'Alike.sign_of_product' depends on axioms: [propext, Quot.sound]
+'Alike.link_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.unlike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.two_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.alone_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.alone_fine' depends on axioms: [propext, Quot.sound]
+'Alike.ordinary_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.ordinary_ball' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Alike.ordinary_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.ordinary_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 13.664s rc=1; LEAN used 151.912 of 270]
