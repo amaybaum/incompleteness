@@ -416,9 +416,9 @@ $$
 
 **Theorem (one observation cycle of the rounded rule).** *Let $q=8$ and the background be $3$. Put $r(n)=1,0,-1,0$ for $n\equiv0,1,2,3\pmod4$; $f(n)=1,-2,2,-1$ for $n=0,2,4,6$ and $f(n)=0$ otherwise; and $P_c(w,t)=-(-1)^tf(3w-t+c-2)$, a pulse of speed $1/3$. All configurations have the value $3+(-1)^yd(z,t)$ on the cells with $x+y=0$ and $3$ elsewhere. The device is*
 $$
-\textstyle d^0(w,t)=\sum_{(w_0,s)}s\,[w=w_0]\,\bigl(r(t-w_0)+r(t-w_0-1)\bigr),\qquad(w_0,s)=(0,+),(30,+),(31,-),(35,+).
+\textstyle d^0(w,t)=\sum_{(w_0,s)}s\,[w=w_0]\,\bigl(r(t-w_0)+r(t-w_0-1)\bigr),
 $$
-*The signal launched at $T\in\mathbb Z$ is $P_0+P_G+P_{500}$ at $(w,t-T)$, with $G=360$ for the message "same" and $G=366$ for "different". Let the two slices at times $4\lfloor T/4\rfloor-41$ and $4\lfloor T/4\rfloor-40$ be the sum of device and signal. Then, under the rule on $\mathbb Z^3$, for every $T$ and both messages:*
+*with $(w_0,s)=(0,+),(30,+),(31,-),(35,+)$. The signal launched at $T\in\mathbb Z$ is $P_0+P_G+P_{500}$ at $(w,t-T)$, with $G=360$ for the message "same" and $G=366$ for "different". Let the two slices at times $4\lfloor T/4\rfloor-41$ and $4\lfloor T/4\rfloor-40$ be the sum of device and signal. Then, under the rule on $\mathbb Z^3$, for every $T$ and both messages:*
 
 *(a) the value at the cell $(0,0,-4)$ differs from $3$ at time $T+430$ or $T+431$ if and only if the message is "different";*
 

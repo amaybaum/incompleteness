@@ -3492,7 +3492,7 @@
       "line": 417,
       "kind": "Theorem",
       "label": "(one observation cycle of the rounded rule)",
-      "fingerprint": "8acdd62fef88ab03",
+      "fingerprint": "51ac9cc10d5b8538",
       "area": "sm",
       "assumptions": "q = 8, background 3; device, background and signal prepared exactly; device infinite in one direction",
       "checks": [
