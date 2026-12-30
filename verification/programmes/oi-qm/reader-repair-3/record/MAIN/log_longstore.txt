@@ -1,0 +1,15 @@
+   differing cells outside the column: [(0, 0, 3), (0, 0, 4), (0, 0, 5), (0, 0, 11), (0, 0, 12), (0, 0, 13), (0, 1, 4), (0, 1, 12), (1, 1, 4), (1, 1, 12), (2, 0, 3), (2, 0, 4), (2, 0, 12), (2, 0, 13), (2, 1, 3), (2, 1, 13)]
+m=2 rests True height 3..13; differing cells 21 (every tick: [17, 19, 19, 17]); in the middle 3
+   value cells protected in both contents: middle 3 of 3, ends 0 of 18; slowest clean at tick 40
+    {(1, 0, 10): [('leaves', 36, (2, 2)), ('leaves', 36, (2, 2)), ('leaves', 36, (2, 2)), ('leaves', 40, (2, 2))], (1, 0, 6): [('leaves', 32, (2, 2)), ('leaves', 32, (2, 2)), ('leaves', 32, (2, 2)), ('leaves', 36, (2, 2))], (1, 0, 8): [('leaves', 32, (2, 2)), ('leaves', 36, (2, 2)), ('leaves', 36, (2, 2)), ('leaves', 36, (2, 2))]}
+[cpu 5.073s rc=0; MAIN used 2048.02 of 2200]
+   differing cells outside the column: [(0, 0, 3), (0, 0, 4), (0, 0, 5), (0, 0, 15), (0, 0, 16), (0, 0, 17), (0, 1, 4), (0, 1, 16), (1, 1, 4), (1, 1, 16), (2, 0, 3), (2, 0, 4), (2, 0, 16), (2, 0, 17), (2, 1, 3), (2, 1, 17)]
+m=3 rests True height 3..17; differing cells 23 (every tick: [19, 21, 21, 19]); in the middle 5
+   value cells protected in both contents: middle 5 of 5, ends 0 of 18; slowest clean at tick 44
+    {(1, 0, 14): [('leaves', 40, (2, 2)), ('leaves', 40, (2, 2)), ('leaves', 40, (2, 2)), ('leaves', 44, (2, 2))], (1, 0, 10): [('leaves', 36, (2, 2)), ('leaves', 36, (2, 2)), ('leaves', 36, (2, 2)), ('leaves', 40, (2, 2))], (1, 0, 6): [('leaves', 36, (2, 2)), ('leaves', 36, (2, 2)), ('leaves', 36, (2, 2)), ('leaves', 40, (2, 2))]}
+[cpu 4.953s rc=0; MAIN used 2042.55 of 2200]
+   differing cells outside the column: [(0, 0, 3), (0, 0, 4), (0, 0, 5), (0, 0, 27), (0, 0, 28), (0, 0, 29), (0, 1, 4), (0, 1, 28), (1, 1, 4), (1, 1, 28), (2, 0, 3), (2, 0, 4), (2, 0, 28), (2, 0, 29), (2, 1, 3), (2, 1, 29)]
+m=6 rests True height 3..29; differing cells 29 (every tick: [25, 27, 27, 25]); in the middle 11
+   value cells protected in both contents: middle 11 of 11, ends 0 of 18; slowest clean at tick 56
+    {(1, 0, 14): [('leaves', 40, (2, 2)), ('leaves', 40, (2, 2)), ('leaves', 40, (2, 2)), ('leaves', 44, (2, 2))], (1, 0, 20): [('leaves', 44, (2, 2)), ('leaves', 48, (2, 2)), ('leaves', 48, (2, 2)), ('leaves', 48, (2, 2))], (1, 0, 26): [('leaves', 52, (2, 2)), ('leaves', 52, (2, 2)), ('leaves', 52, (2, 2)), ('leaves', 56, (2, 2))]}
+[cpu 6.545s rc=0; MAIN used 2049.09 of 2200]

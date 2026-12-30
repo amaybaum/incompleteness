@@ -1,0 +1,9 @@
+t_3x3o0_p4h3_c8D1_v2s_s1111_e1_diff.json       store 3, value cells 21 | all leave False | store last wrong at round end 16, any value cell 16
+t_3x3o0_p4h3_c8D1_v2s_s1111_e2_diff.json       store 3, value cells 37 | all leave False | store last wrong at round end 16, any value cell 16
+t_3x3o0_p4h4_c8D1_v2s_s1111_e1_diff.json       store 4, value cells 25 | all leave False | store last wrong at round end 16, any value cell 16
+t_3x3o0_p4h5_c8D1_v2s_s1111_e2_diff.json       store 5, value cells 49 | all leave False | store last wrong at round end 16, any value cell 16
+[cpu 0.596s rc=0; MAIN used 2059.79 of 2200]
+t_3x3o0_p4h3_c12D3_v2s_s1111_e2_t8_diff.json   store 3, value cells 28 | all leave True | store last wrong at round end 2, any value cell 2
+[cpu 0.173s rc=0; MAIN used 2127.57 of 2200]
+t_3x3o0_p4h3_c12D3_v2s_s1111_e2_t6_diff.json   store 3, value cells 29 | all leave False | store last wrong at round end 16, any value cell 16
+[cpu 0.127s rc=0; MAIN used 2145.8 of 2200]

@@ -1,0 +1,5 @@
+t_3x3o0_p4h3_c8D1_v2s_s1111_e1_diff.json       rests True | store 3, protected 2, differing 3 | differing cells 21, protected 2 | places near the store 45, protected in both 5
+t_3x3o0_p4h3_c8D1_v2s_s1111_e2_diff.json       rests True | store 3, protected 0, differing 3 | differing cells 37, protected 0 | places near the store 63, protected in both 0
+t_3x3o0_p4h4_c8D1_v2s_s1111_e1_diff.json       rests True | store 4, protected 0, differing 4 | differing cells 25, protected 0 | places near the store 54, protected in both 2
+t_3x3o0_p4h5_c8D1_v2s_s1111_e2_diff.json       rests True | store 5, protected 0, differing 5 | differing cells 49, protected 0 | places near the store 81, protected in both 0
+[cpu 1.119s rc=0; MAIN used 2060.91 of 2200]
