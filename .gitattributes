@@ -42,6 +42,7 @@ verification/programmes/gravity/drafts/g3-coupling-feasibility-20261118 -export-
 verification/programmes/gravity/local-obstructions -export-ignore
 verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206 -export-ignore
 verification/programmes/oi-qm/bell/finite-bell-calibration-1060-20261209 -export-ignore
+verification/programmes/oi-qm/bell/many-pairs-1060 -export-ignore
 verification/programmes/oi-qm/born/born-exp-lean-1059-20261206 -export-ignore
 verification/programmes/oi-qm/born/born-geom-1059-20261208 -export-ignore
 verification/programmes/oi-qm/born/born-mix-1059-20261205 -export-ignore

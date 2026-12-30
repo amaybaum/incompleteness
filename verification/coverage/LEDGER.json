@@ -1006,9 +1006,31 @@
       "note": ""
     },
     {
+      "id": "MAIN:T-chsh-values-many-pairs",
+      "paper": "papers/Main.md",
+      "line": 484,
+      "kind": "Theorem",
+      "label": "(CHSH values of many pairs)",
+      "fingerprint": "8cd94eaf767e4e1f",
+      "area": "locality-combs",
+      "assumptions": "one preparation for all runs; joint setting-0 and joint setting-1 runs on all near halves; an available comparison of every two near halves with two outcomes u, v; (a) preservation of the relation of u and v to the product of the two far outcomes; (b) the mean of uv does not depend on the far settings; far settings on the other pairs uniform and independent in S_i",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/ManyPairCeiling.lean",
+          "names": [
+            "parity_bound"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "The manuscript inequality is parity_bound with T the set of all pairs and d = e = 0. World carries the three kinds of runs as tables of chances for every list of far settings; its record of a comparison holds u, v and the product of the two far outcomes, the only quantities (a) and (b) use. The kernel form is more general: any subset of the pairs, errors d in (a) and e in (b). The finite consequences are two_pairs_le_six, at_most_eight_pairs, few_pairs and mean_value_le. Attainment is outside this statement: two_pairs_attained for two pairs, verification/programmes/oi-qm/bell/many-pairs-1060/attained.py in exact fractions for the other listed N."
+    },
+    {
       "id": "MAIN:L-non-permutation-witness",
       "paper": "papers/Main.md",
-      "line": 486,
+      "line": 521,
       "kind": "Lemma",
       "label": "(non-permutation witness)",
       "fingerprint": "03fb0792a2de9627",
@@ -1035,7 +1057,7 @@
     {
       "id": "MAIN:T-c2-necessity-quantitative-mixing-form",
       "paper": "papers/Main.md",
-      "line": 504,
+      "line": 539,
       "kind": "Theorem",
       "label": "(C2 necessity, quantitative mixing form)",
       "fingerprint": "1f167567abfe42c2",
@@ -1056,7 +1078,7 @@
     {
       "id": "MAIN:T-physical-memory-c2-process-form",
       "paper": "papers/Main.md",
-      "line": 518,
+      "line": 553,
       "kind": "Theorem",
       "label": "(physical memory: C2, process form)",
       "fingerprint": "093c9c6326a32f83",
@@ -1077,7 +1099,7 @@
     {
       "id": "MAIN:T-intervention-dilation-finite-classical-action",
       "paper": "papers/Main.md",
-      "line": 532,
+      "line": 567,
       "kind": "Theorem",
       "label": "(intervention dilation: the finite classical action-labelled comb)",
       "fingerprint": "e639740e89f576ed",
@@ -1116,7 +1138,7 @@
     {
       "id": "MAIN:P-no-horizon-independent-intervened-representation",
       "paper": "papers/Main.md",
-      "line": 544,
+      "line": 579,
       "kind": "Proposition",
       "label": "(no horizon-independent intervened representation)",
       "fingerprint": "546efbc4c09ea030",
@@ -1137,7 +1159,7 @@
     {
       "id": "MAIN:T-c3-necessity",
       "paper": "papers/Main.md",
-      "line": 556,
+      "line": 591,
       "kind": "Theorem",
       "label": "(C3 necessity)",
       "fingerprint": "851d788fb738c428",
@@ -1170,7 +1192,7 @@
     {
       "id": "MAIN:C-per-process-capacity-bound",
       "paper": "papers/Main.md",
-      "line": 564,
+      "line": 599,
       "kind": "Corollary",
       "label": "(per-process capacity bound)",
       "fingerprint": "cd4ddb4be1e0ed60",
@@ -1197,7 +1219,7 @@
     {
       "id": "MAIN:T-finite-horizon-process-dilation",
       "paper": "papers/Main.md",
-      "line": 568,
+      "line": 603,
       "kind": "Theorem",
       "label": "(finite-horizon process dilation)",
       "fingerprint": "14ba7415d84378ee",
@@ -1218,7 +1240,7 @@
     {
       "id": "MAIN:D-unitarily-evolving-qm",
       "paper": "papers/Main.md",
-      "line": 576,
+      "line": 611,
       "kind": "Definition",
       "label": "(unitarily evolving QM)",
       "fingerprint": "af4bd6ab0aee86ab",
@@ -1232,7 +1254,7 @@
     {
       "id": "MAIN:L-fixed-hat-h-form-realized",
       "paper": "papers/Main.md",
-      "line": 582,
+      "line": 617,
       "kind": "Lemma",
       "label": "(fixed-$\\hat{H}$ form for realized processes)",
       "fingerprint": "073a270ea5497b99",
@@ -1253,7 +1275,7 @@
     {
       "id": "MAIN:T-finite-horizon-stochastic-reversible-unitary",
       "paper": "papers/Main.md",
-      "line": 598,
+      "line": 633,
       "kind": "Theorem",
       "label": "(finite-horizon stochastic–reversible–unitary equivalence)",
       "fingerprint": "eb7422303f7624ea",
@@ -1292,7 +1314,7 @@
     {
       "id": "MAIN:T-finite-operational-realization-gluing-form",
       "paper": "papers/Main.md",
-      "line": 620,
+      "line": 655,
       "kind": "Theorem",
       "label": "(finite operational realization and gluing — ε-form)",
       "fingerprint": "63d633237a5ff991",
@@ -1313,7 +1335,7 @@
     {
       "id": "MAIN:T-uniform-continuum-realization-mutual-density",
       "paper": "papers/Main.md",
-      "line": 652,
+      "line": 687,
       "kind": "Theorem",
       "label": "(uniform continuum realization — mutual ε-density)",
       "fingerprint": "05c2ed3556fe962c",
@@ -1334,7 +1356,7 @@
     {
       "id": "MAIN:T-unavoidable-hidden-predictive-memory",
       "paper": "papers/Main.md",
-      "line": 660,
+      "line": 695,
       "kind": "Theorem",
       "label": "(unavoidable hidden predictive memory)",
       "fingerprint": "699b41247cfb4d89",
@@ -1382,7 +1404,7 @@
     {
       "id": "MAIN:T-canonical-predictive-quotient-purification-ingredient",
       "paper": "papers/Main.md",
-      "line": 678,
+      "line": 713,
       "kind": "Theorem",
       "label": "(canonical predictive quotient — a purification ingredient, substratum form)",
       "fingerprint": "9f4f8626d7c3bc87",
@@ -1403,7 +1425,7 @@
     {
       "id": "MAIN:L-rest-frame-selection",
       "paper": "papers/Main.md",
-      "line": 722,
+      "line": 757,
       "kind": "Lemma",
       "label": "(rest-frame selection)",
       "fingerprint": "990927d001224c55",
@@ -1417,7 +1439,7 @@
     {
       "id": "MAIN:C-boost-rotation-inequivalence",
       "paper": "papers/Main.md",
-      "line": 726,
+      "line": 761,
       "kind": "Corollary",
       "label": "(boost/rotation inequivalence)",
       "fingerprint": "c43feff7d5263a97",
@@ -1431,7 +1453,7 @@
     {
       "id": "MAIN:T-structural-observer-selection-conditional-em",
       "paper": "papers/Main.md",
-      "line": 815,
+      "line": 850,
       "kind": "Theorem",
       "label": "(structural observer selection — conditional on (EM))",
       "fingerprint": "2e71bd02c3215d6d",
@@ -1445,7 +1467,7 @@
     {
       "id": "MAIN:C-anti-boltzmann-brain",
       "paper": "papers/Main.md",
-      "line": 825,
+      "line": 860,
       "kind": "Corollary",
       "label": "(anti-Boltzmann-brain)",
       "fingerprint": "b1f23d78754ddaf2",
@@ -1459,7 +1481,7 @@
     {
       "id": "MAIN:C-observer-selection-rule-rate-condition",
       "paper": "papers/Main.md",
-      "line": 827,
+      "line": 862,
       "kind": "Corollary",
       "label": "(observer-selection rule, with its rate condition)",
       "fingerprint": "b735ef39a31f6de4",

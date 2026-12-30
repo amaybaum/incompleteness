@@ -344,6 +344,9 @@ import OIBridge.LocalIndependence
 import OIBridge.EnergyCore
 import OIBridge.EnergyLattice
 import OIBridge.LocalEnergy
+import OIBridge.ManyPairCeiling
+import OIBridge.RecordDisturbance
+import OIBridge.QuestionReach
 
 namespace OIBridge
 
