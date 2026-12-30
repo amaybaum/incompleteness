@@ -14,3 +14,9 @@ WP-2 · [Issue #2131](https://github.com/amaybaum/incompleteness/issues/2131) ·
 ## Procedure
 
 Three separately briefed investigators first record assumptions and alternatives. Save and hash their first returns before comparison. Then compare the best common proposal to the strongest obstruction and the two separate controls. After the result checkpoint, a participant other than the author examines each principal claim once against the pushed text. Record counters, repairs and limits. Use small independently checkable cases and standalone formal checks where they materially test the argument. Stop at a scoped theorem, controlled counterexample or documented obstacle, and always within the authority record. No launch or frozen protocol.
+
+## Result checkpoint for review
+
+1. Start at [CONTACT](CONTACT.md) for the candidate common explanation and [AXES](AXES.md) for a finite obstruction. A physical current test is more restrictive than merely getting two scores right.
+2. [SEPARATIONS](SEPARATIONS.md) gives the independent finite-source and mechanical controls. [FRONTS](FRONTS.md) develops a classical mechanism that passes both benchmarks under a specified destructive coupling. [RIGIDITY](RIGIDITY.md) asks what the score forces within that geometry. [POLYGONS](POLYGONS.md) changes the geometry and gives an equal-mean discriminator.
+3. [REPLAY](REPLAY.md) lists the tests and formal scope. Every physical conclusion is conditional. In particular, the assumed completeness of a signal space is a question about the construction of observers and their equipment.
