@@ -7,7 +7,7 @@
 **We found three results that go beyond a restatement.** Two concern the quantum limit 2.83; one of them limits an earlier conclusion of ours. The third solves the repair question of the last three rounds, though for a sibling of our rule.
 
 1. **The ceiling of 2.83 doesn't need equal or independent pairs.** With many pairs, however they depend on each other, at most one can lie above 3, and only a few noticeably above 2.83.
-2. **A shared hidden cause changes the picture.** For independent pairs of definite digits, #2126 showed that only a mark from the far side leads past 2. A shared cause leads further: to 2.71 if it leaves the far answers fair, and to 2.80 or 2.83 if it favours some of them.
+2. **A shared hidden cause changes the picture.** For independent pairs of definite digits, #2126 showed that only a mark from the far side leads past 2. A shared cause leads further: to 2.71 if it leaves the far answers fair (proved and reached). If it favours some of them, 2.8 is reached exactly and 2.83 in numbers. If the relation to *each* far answer must also be kept, the exact evidence ends at 36/13 ≈ 2.77; higher values, up to 2.8068, are numerical only.
 3. **A small store that repairs every one of its cells exists.** It holds two contents, and its damage runs away for ever. It needs the rule "flip if none or two of six neighbours are 1", not ours ("two, three or four").
 
 **What we still don't have:** a reason for the quantum value, or such a store under our own rule.
@@ -44,8 +44,8 @@ Then the mean of *S* over *N* pairs is limited as follows, and tables that meet 
 | the compared digits; pairs independent | 2 | Lean, #2126 |
 | the compared digits; a shared cause that leaves far answers fair | 2.300 | paper, checked by the critic; reached |
 | the digits **and** such a cause | **2 + 1/√2 = 2.707** | **Lean; reached** (exact example) |
-| the digits **and** a cause that favours some far answers | **2.83** | ceiling of #2122; reached (numbers to 15 places); **2.8** exactly |
-| the same, but the relation to *each* far answer is kept | **at least 2.80** | exact example with 36/13 = 2.77; numbers to 2.8068; 2.83 open |
+| the digits **and** a cause that favours some far answers | **2.83** | ceiling of #2122 is a proof. Exact example: **2.8** = 14/5. Numerical only: 2.83, to rounding error |
+| the same, but the relation to *each* far answer is kept | **at least 36/13 ≈ 2.769** | exact example in fractions. Numerical only: 2.8068 (linear program). Whether 2.83 is reached is open |
 
 **The first version was wrong.** I had concluded that a shared cause can never lead to 2.83. The critic found the gap: my Lean theorem treats the far answers as fair for every value of the cause, and my wording left that out. Without it there is a counterexample. I checked it with my own program and then found the last row.
 

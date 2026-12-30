@@ -13,7 +13,7 @@ Start with `REPORT.md`. `PLAN.md` was published before the first calculation.
 | `record/SEC/FIRST.md` | second participant's first report, unchanged; its checksum is in `first.sha.md` |
 | `record/SEC/ExitLemma.lean`, `Mean.lean` | section 3 and 4 |
 | `record/MAIN/lean_cause.py`, `exact36_13.py` | section 2, last rows: own check of the critic's worlds; exact world with 36/13 where the relation to each far answer is kept |
-| `record/MAIN/strong_lp.py` | the same with finer tables, up to 2.8068 (`echo 40 \| python3 strong_lp.py`; needs `strong.py`) |
+| `record/MAIN/strong_lp.py` | numerical only, not exact: the same with finer tables, up to 2.8068 (`echo 40 \| python3 strong_lp.py`; needs `strong.py`) |
 | `record/MAIN/strong.py`, `strong2.py`, `strong3.py` | searches that led there; random starts in the strict case found nothing usable |
 | `record/CRIT/` | the critic's claims sheet and first report, unchanged |
 
