@@ -6,7 +6,7 @@ from fractions import Fraction as F
 import itertools
 
 signs = ((-1,-1),(-1,1),(1,-1),(1,1))
-q = (0,F(1,8),F(1,8),F(11,16))
+q = (F(0),F(1,8),F(1,8),F(11,16))
 T = 10**30
 
 def logbox(x):
@@ -131,8 +131,12 @@ def floors():
         lam=sum(q)/(1-p)
         z=[v/lam for v in q]
         assert sum(z)==1-p and min(z)>=0 and 1>=lam>0
-        assert all((1-lam)*v<=3*F(1,64) for v in z)
-        assert 4*F(1,64)==(1-lam)*(1-p)+p
+        # Reserve the floor for every type, including the remote mass.
+        # A singleton may route its residual to exactly three other columns.
+        capacity = (1-lam)/4
+        assert all(v<=F(3,4) and (1-lam)*v<=3*capacity for v in z)
+        assert 4*capacity==(1-lam)*(sum(z)+p)
+        assert all(lam*v==loss for v,loss in zip(z,q))
     for bits in itertools.product([-1,1],repeat=4):
         losses=[i for i,((x,y),sgn) in enumerate(zip(((0,0),(0,1),(1,0),(1,1)),(-1,-1,-1,1)))
                 if bits[x]*bits[2+y]!=sgn]
