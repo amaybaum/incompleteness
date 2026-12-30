@@ -1,0 +1,23 @@
+cell 3.23e-35 m, tick 1.08e-43 s
+Hubble time 4.58e+17 s; digits: Hubble radius 3.27e+122, later radius 4.77e+122
+volume sites, Hubble radius 3.21e+182 (full ball), (L/cell)^3 7.66e+181
+1 m area digits 1.74e+70, ball sites 1.24e+104
+Earth area digits 7.04e+83, ball sites 3.21e+124
+light second area digits 1.56e+87, ball sites 3.34e+129
+OI own: 1e32 lab steps x 1e80 baryons = 1e112; implied step 1e-15 s
+person 1e15/s, 100 y 3.16e+24
+1e6 cells at 1e9/s, 100 y 3.16e+24
+Avogadro 6e23 cells at 1e9/s, 100 y 1.89e+42
+1e80 particles at 1e15/s, 4.35e17 s 4.35e+112
+1 kg max acts 1.71e+60 vs area digits 1.74e+70; share 9.87e-11; exhausted after 1.01e+12 years
+70 kg max acts 1.2e+62 vs area digits 1.74e+70; share 6.91e-09; exhausted after 1.45e+10 years
+Earth max acts 4.6e+92 vs area digits 7.04e+83; share 6.53e+08; exhausted after 6.89 years
+critical mass 9.24e+52 kg, max acts per Hubble time 2.3e+121, digits/acts 14.239, pi^2/ln2=14.239
+crossing 1 1 1.043e-28 1.043e-28
+crossing 5.97e+24 6370000.0 9.775e-11 9.775e-11
+crossing 2e+30 700000000.0 2.98e-07 2.98e-07
+crossing 2e+30 2970.1811436666026 0.07023 0.07023
+1 m window 3.34e-09 s; acts at 1e15/s 3.34e+06; 6e32/s 2e+24
+1200 km window 0.004 s; acts at 1e15/s 4e+12; 6e32/s 2.4e+30
+Earth-Moon window 1.28 s; acts at 1e15/s 1.28e+15; 6e32/s 7.69e+32
+[cpu 0.013s rc=0; FIT used 0.038 of 60]

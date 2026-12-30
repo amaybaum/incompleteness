@@ -1,0 +1,15 @@
+q 2 L 3 D 1 m 2 period 6 bound 30 divides True 1-D formula qL 6 states 2^6 | changed law: 6
+q 2 L 7 D 1 m 3 period 7 bound 126 divides True 1-D formula qL 14 states 2^14 | changed law: 7
+q 3 L 8 D 1 m 2 period 24 bound 240 divides True 1-D formula qL 24 states 3^16 | changed law: 24
+q 2 L 3 D 3 m 2 period 6 bound 30 divides True 1-D formula qL 6 states 2^54 | changed law: None
+q 2 L 5 D 3 m 4 period 30 bound 510 divides True 1-D formula qL 10 states 2^250 | changed law: None
+q 2 L 7 D 3 m 3 period 126 bound 126 divides True 1-D formula qL 14 states 2^686 | changed law: None
+q 2 L 9 D 3 m 6 period 126 bound 8190 divides True 1-D formula qL 18 states 2^1458 | changed law: None
+q 2 L 15 D 3 m 4 period 510 bound 510 divides True 1-D formula qL 30 states 2^6750 | changed law: None
+q 2 L 31 D 3 m 5 period 2046 bound 2046 divides True 1-D formula qL 62 states 2^59582 | changed law: -
+q 3 L 4 D 3 m 2 period 12 bound 240 divides True 1-D formula qL 12 states 3^128 | changed law: None
+q 3 L 8 D 3 m 2 period 120 bound 240 divides True 1-D formula qL 24 states 3^1024 | changed law: None
+q 3 L 13 D 3 m 3 period 1092 bound 2184 divides True 1-D formula qL 39 states 3^4394 | changed law: None
+q 5 L 4 D 3 m 1 period 60 bound 120 divides True 1-D formula qL 20 states 5^128 | changed law: None
+q 5 L 6 D 3 m 2 period 60 bound 3120 divides True 1-D formula qL 30 states 5^432 | changed law: None
+[cpu 6.701s rc=0; FIT used 6.739 of 60]

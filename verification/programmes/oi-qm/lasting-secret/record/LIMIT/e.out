@@ -1,0 +1,9 @@
+alike cells 1 quantum greatest r 1.0 S = 4r = 4.0
+alike cells 1 ordinary greatest r 1.0 S = 4r = 4.0
+alike cells 2 quantum greatest r 0.7071 S = 4r = 2.8284
+alike cells 2 ordinary greatest r 0.7071 S = 4r = 2.8284
+alike cells 3 quantum greatest r 0.7071 S = 4r = 2.8284
+alike cells 3 ordinary greatest r 0.63 S = 4r = 2.5198
+alike cells 4 quantum greatest r 0.7071 S = 4r = 2.8284
+alike cells 4 ordinary greatest r 0.5946 S = 4r = 2.3784
+[cpu 1.345s rc=0; LIMIT used 12.486 of 150]

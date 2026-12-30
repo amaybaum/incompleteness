@@ -1,0 +1,6 @@
+S<=2+2e+2(d0+d1): violations 0 smallest gap 0 worlds with S>2 1496 of them exactly at the limit 1060
+box world: states 8 closed, one-to-one True plans 8191 one-time signals 0 S = 4
+ A chose 0 -> B's note and later digit equal in 2 of 2
+ A chose 1 -> B's note and later digit equal in 0 of 2
+S<=2+2(q0+q1)+2e: violations 41 exactly at the limit with S>2: 21
+[cpu 4.72s rc=0; LIMIT used 4.72 of 150]

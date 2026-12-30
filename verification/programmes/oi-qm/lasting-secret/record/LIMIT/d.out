@@ -1,0 +1,22 @@
+simple pictures {1: 6, 2: 60, 3: 1080}
+strong link, all simple questions, smallest chance 0.0 S 4.0
+one strong + blank, cells 2 pictures 72 smallest chance -7.974382874445962e-17 S up to 3.999999999999999 faults 0 of 288 first plan to S=4 (turn (j,), add (a,b)): [(0, 1), (0,), (0, 1)]
+  linked picture = the coordinator's link up to renaming: True
+one strong + blank, cells 3 pictures 1680 smallest chance -2.55301057923233e-17 S up to 0 faults 0 of 15120 first plan to S=4 (turn (j,), add (a,b)): None
+control, blank cells only: S up to 1.9999999999999996
+r 1 S one link 4.0 smallest chance: one 0.0 two -0.25 three -0.25 formula (1-2rr)/4 -0.25
+r 0.8 S one link 3.2 smallest chance: one 0.1 two -0.07 three -0.063 formula (1-2rr)/4 -0.07
+r 0.71 S one link 2.84 smallest chance: one 0.145 two -0.00205 three -0.00175 formula (1-2rr)/4 -0.00205
+r 0.7071 S one link 2.828 smallest chance: one 0.1464 two -0.0 three -0.0 formula (1-2rr)/4 -0.0
+r 0.7 S one link 2.8 smallest chance: one 0.15 two 0.005 three 0.00075 formula (1-2rr)/4 0.005
+unlike 1 0.5 S*T 8.0 smallest chance 0.0
+unlike 1 0.51 S*T 8.16 smallest chance -0.005
+unlike 0.9 0.55 S*T 7.92 smallest chance 0.0025
+unlike 0.9 0.56 S*T 8.064 smallest chance -0.002
+unlike 0.8 0.625 S*T 8.0 smallest chance -0.0
+unlike 0.8 0.63 S*T 8.064 smallest chance -0.002
+question between x and p: smallest chance -0.20710678118654757
+undoable decision, plan length 1 smallest chance 0.0 new pictures 3
+undoable decision, plan length 2 smallest chance 0.0 new pictures 8
+undoable decision, plan length 3 smallest chance -0.1036 new pictures 19
+[cpu 0.87s rc=0; LIMIT used 13.356 of 150]
