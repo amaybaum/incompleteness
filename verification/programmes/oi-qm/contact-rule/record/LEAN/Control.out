@@ -1,0 +1,2 @@
+'Classify.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.112s rc=0; LEAN used 335.863 of 370]

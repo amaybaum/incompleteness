@@ -1,0 +1,5 @@
+'Classify.step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classify.only_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classify.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classify.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.736s rc=0; LEAN used 314.32 of 370]

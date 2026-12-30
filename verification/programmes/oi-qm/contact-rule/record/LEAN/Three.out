@@ -1,0 +1,4 @@
+'Three.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.two_laws' depends on axioms: [propext]
+'Three.survivors' depends on axioms: [propext]
+[cpu 2.626s rc=0; LEAN used 318.853 of 370]
