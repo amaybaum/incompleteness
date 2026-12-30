@@ -81,7 +81,7 @@ if 'q' in fl:
 def xo(p,q):
     o=new(); cl.extend([[-o,p,q],[-o,-p,-q],[o,-p,q],[o,p,-q]]); return o
 cl.append([xo(W[0][i],W[1][i]) for i in first])
-f='/tmp/claude-0/s/656197318611/scratchpad/ob/N23/CRIT/y_'+opt.replace(':','')+'_'+'_'.join(sys.argv[1:6])+'.cnf'
+f='CRIT/y_'+opt.replace(':','')+'_'+'_'.join(sys.argv[1:6])+'.cnf'
 with open(f,'w') as h: h.write(f'p cnf {nv} {len(cl)}\n'); h.write('\n'.join(' '.join(map(str,c))+' 0' for c in cl)+'\n')
 g=time.time()-t00; t0=time.time(); o=subprocess.run(['cadical','-q',*(['--sat'] if 's' in fl else []),'-t',str(lim),f],capture_output=True,text=True).stdout
 res='SAT' if 's SATISFIABLE' in o else 'UNSAT' if 's UNSAT' in o else 'no answer'
