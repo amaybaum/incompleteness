@@ -21,7 +21,7 @@ $$
 \ \ge\ [g/2-e-\delta]_+ .
 $$
 
-With g = 1/2 and exact X recovery and protection, the late experiment must predict a saved fair answer with success at least 75%. A 1% X error and 1% protection loss still require 73%. This differs from asking how well Y reports its **own** intended input on Z. The late marginal on Z can be perfect.
+With g = 1/2 and exact X recovery and protection, the late experiment on the equally mixed Z poles must predict a saved fair answer with success at least 75%. A 1% X error and 1% protection loss still require 73%. This differs from asking how well Y reports its **own** intended input on Z. The late marginal on Z can be perfect.
 
 Suppose the archived answer is beyond reach during the return test. At an intervening cut let L include **every** variable needed to generate Y with fresh independent resources, such that $R\to L\to Y$ at each H on Z. This is a classical statistical screening assumption. The observer need not read L. By data processing and the binary error bound,
 
@@ -44,7 +44,7 @@ $$
 
 The error word and late answers determine the archive. Subadditivity of error entropy proves the result. A memory bit read n times does not constitute n bits of b. This concerns simultaneous live correlations. A stream processed with renewal and a new cut per answer need not use that much peak storage.
 
-**Exact state count under stronger block controls.** On the all-X ensemble let the pole word be uniform. Require the archived bits conditional on this word to have independent binary flip noise with probability $p=(1-g)/2$ and a faultless return of the pole word. Require protection of the *whole* observable pair of words when switching from all X to all Z. Its joint matrix on Z must be
+**Exact state count under stronger block controls.** On the all-X ensemble let the pole word be uniform. Here compare entire words before pooling over hidden source labels for the per-pole calibration. The law used for the rank bound then averages over all labels. Require the archived bits conditional on this word to have independent binary flip noise with probability $p=(1-g)/2$ and a faultless return of the pole word. Require protection of the *whole* observable pair of words when switching from all X to all Z. Its joint matrix on Z must be
 
 $$
 Q=2^{-n}
@@ -57,7 +57,7 @@ $$
 K\ge 2^n \qquad (g>0).
 $$
 
-This is n bits of capacity even for a very weak but exact archived reading. Independent copies of U as the cut for predicting the X answers attain it. W is additionally needed if the device also returns the Z labels. Unconditional screening must count latent source labels if they furnish a common cause. The conditional entropy bound above avoids charging the given labels. Neither result implies n **additional** bits beyond the premeasurement world. A physical volume estimate needs a separate alphabet, causal geometry and completeness argument. For a cut of m sites of alphabet size a with no bypass, $m\log_2 a\ge n$ in the exact rank test.
+This is n bits of capacity even for a very weak but exact archived reading. Independent copies of U as the cut for predicting the X answers attain it. W additionally supplies the Z labels in that implementation. The rank proof makes no separate storage claim for them. Unconditional screening must count latent source labels if they furnish a common cause. The conditional entropy bound above avoids charging the given labels. Neither result implies n **additional** bits beyond the premeasurement world. A physical volume estimate needs a separate alphabet, causal geometry and completeness argument. For a cut of m sites of alphabet size a with no bypass, $m\log_2 a\ge n$ in the exact rank test.
 
 **Finite accuracy.** Let the actual Z law have distance D from Q. One may add a whole-word calibration error, the probability of any return mistake on X, and a whole-transcript protection error to bound D by coupling and the triangle inequality. Put $\tau=\operatorname{TV}(P_R,\mathrm{uniform})\le D$ for the actual Z archive word. With $V_k=\sum_{j=0}^k {n\choose j}$ and $F_k=P(\mathrm{Binomial}(n,p)\le k)$,
 
@@ -65,7 +65,7 @@ $$
 K\ \ge\ 2^n [F_k-D-\tau]_+/V_k,\qquad 0\le k\le n.
 $$
 
-Under Q, the event that the words differ in at most k places has probability $F_k$. At archive r the real probability is at most the largest of the K decoder probabilities of the radius-k ball around r. This maximum lies in [0,1]. Averaging it against a uniform r costs at most $K V_k/2^n$, by replacing max by sum and counting how many balls contain each decoder output. Changing the averaging distribution costs at most $\tau$ **once**. This proves the inequality. It applies to stochastic decoders. It is a lower bound, with no finite-error optimality claim. For fixed $p<1/2$, $D+\tau$ bounded strictly below one and increasing n, take $k/n$ approaching p from above more slowly than $1/\sqrt n$. Concentration and $V_k\le2^{n h_2(k/n)}$ for $k\le n/2$ give a rate of at least $1-h_2(p)$ bits of capacity per slot. At fixed n a sufficiently small g can instead be approximated with K=1. The exact rank statement is discontinuous at g=0.
+Under Q, the event that the words differ in at most k places has probability $F_k$. At archive r the real probability is at most the largest of the K decoder probabilities of the radius-k ball around r. This maximum lies in [0,1]. Averaging it against a uniform r costs at most $K V_k/2^n$, by replacing max by sum and counting how many balls contain each decoder output. Changing the averaging distribution costs at most $\tau$ **once**. This proves the inequality. It applies to stochastic decoders. It is a lower bound, with no finite-error optimality claim. For fixed $p<1/2$, $D+\tau$ bounded strictly below one and increasing n, take $k/n$ approaching p from above more slowly than $1/\sqrt n$. Concentration and $V_k\le2^{n h_2(k/n)}$ for $k\le n/2$ give a rate of at least $1-h_2(p)$ bits of capacity per slot. At fixed n a sufficiently small g can instead be approximated with K=1. The exact rank statement is discontinuous at g=0. For example n=16, g=1/2 and D,τ at most 1/100 give K at least 168 by k=1. The unconditional cut is crucial. See REVIEW.md for the counterexample with label-dependent correlations.
 
 ## Limits of the inference
 

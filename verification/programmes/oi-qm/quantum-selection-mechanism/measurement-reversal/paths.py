@@ -104,3 +104,18 @@ axes = [path for path in pairs if 0 in path[0][0]]
 assert len(axes) == 2 and diameter(independent, axes) == 0
 assert diameter(independent, pairs) == P*L
 print(f'independent TV on axes=0 on all pairs={P*L}')
+
+# Recover the squared length on every occupied branch, including
+# the formerly failing x=0, a=-1, g=3/5 case and sharp endpoints.
+branches=0
+for x in [Q(i,20) for i in range(-20,21)]:
+    for g in [Q(j,20) for j in range(21)]:
+        for a in SIGNS:
+            denom=1+a*g*x
+            numerator=(x+a*g)**2 + (1-g*g)*(1-x*x)
+            assert numerator==denom**2
+            if denom>0:
+                assert numerator/denom**2==1
+                branches+=1
+assert (P**2+L**2)/(1-P)**2==Q(25,4)  # historical counterexample
+print("Normalized occupied branches",branches)

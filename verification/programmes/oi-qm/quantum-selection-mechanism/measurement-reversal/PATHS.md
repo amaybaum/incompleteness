@@ -92,11 +92,11 @@ For perpendicular u,v a simulated return can keep h and sample the signs indepen
 
 A more selective deception fools *all* opposite pairs for perpendicular v. Take C = 0 and B equal to v·h clipped to ±(1−|A|). Positivity holds, B is odd, and the poles are perfect. Every opposite pair yields uniform joint bits. For g = 1 and (x,y) = (3/5,4/5) the two triangles differ by 2/9 in b probability. This is why the second comparison adds information.
 
-The strongest objection is that the table model need not return a body in an independently specified state space. Its sharpness concerns the stated operational promises. It allows an inaccessible internal direction but no extra readout of that direction. Choosing v after seeing a may enlarge path distinguishability. The construction bounds it by 2ε by summing the separate variations on each branch, and by ε when D = 0 (then ΔB = 0). For ε = 0 the exact bound even has an ordinary unit-ball realization. With x = u·h and t = sqrt(1−g²), the conditional returned vector is
+The strongest objection is that the table model need not return a body in an independently specified state space. Its sharpness concerns the stated operational promises. It allows an inaccessible internal direction but no extra readout of that direction. Choosing v after seeing a may enlarge path distinguishability. The construction bounds it by 2ε by summing the separate variations on each branch, and by ε when D = 0 (then ΔB = 0). A reviewer found an explicit adaptive failure for a positive tolerance, documented in REVIEW.md. For ε = 0 the exact bound even has an ordinary unit-ball realization. With x = u·h and t = sqrt(1−g²), the conditional returned vector is
 
-    [(x+a g)u + t(h−x u)]/(1+a g)
+    [(x+a g)u + t(h−x u)]/(1+a g x)
 
-on nonzero branches. Its norm is one. Taking the dot product with v for the later mean gives affine B and constant C = g c, so adaptive reading also hides the path.
+on nonzero branches. Its norm is one. The squared numerator is (1+a g x)². The denominator is twice the probability of the branch. Omit branches of zero probability only. Taking the dot product with v for the later mean gives affine B and constant C = g c, so adaptive reading also hides the path.
 
 Conversely suppose every conditional returned state has a mean vector of norm at most one for all tests. Exact return for every v forces each occupied branch to have vector h, because a mean of one at v = h forces each branch to achieve one there. Thus C must equal the independent model above. In this stronger model exact return requires ε ≥ g/2 and that value suffices. For general v the range of (u·h)(v·h) has width at most one, since four times the product equals ((u+v)·h)² − ((u−v)·h)² and |u+v|² + |u−v|² = 4. Hence each fixed choice gives |ΔC| ≤ g, also enough for adaptive reading since ΔB = 0.
 

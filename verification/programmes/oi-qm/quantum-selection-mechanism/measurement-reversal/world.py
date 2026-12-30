@@ -6,7 +6,7 @@ D, J = 6, 3
 
 
 def tick(tags, state, base, coin):
-    """Enumerated runs have at most one noisy arrival on any tick."""
+    """Enumerated runs have at most one noisy arrival per cycle."""
     u, belt, right, left = map(list, state)
     for i, tag in enumerate(tags):
         if tag == "M":
