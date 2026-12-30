@@ -40,6 +40,7 @@ verification/programmes/black-hole-information -export-ignore
 verification/programmes/gravity/btfr-z-20261119 -export-ignore
 verification/programmes/gravity/drafts/g3-coupling-feasibility-20261118 -export-ignore
 verification/programmes/gravity/local-obstructions -export-ignore
+verification/programmes/gravity/rounded-signals -export-ignore
 verification/programmes/oi-qm/approximation/finprec-lean-1216-20261206 -export-ignore
 verification/programmes/oi-qm/bell/finite-bell-calibration-1060-20261209 -export-ignore
 verification/programmes/oi-qm/bell/many-pairs-1060 -export-ignore
