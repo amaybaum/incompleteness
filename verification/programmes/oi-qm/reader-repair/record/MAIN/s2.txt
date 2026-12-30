@@ -1,0 +1,2 @@
+supplies 184 exact 85 cpu 7.0
+[cpu 7.036s rc=0; MAIN used 31.799 of 110]
