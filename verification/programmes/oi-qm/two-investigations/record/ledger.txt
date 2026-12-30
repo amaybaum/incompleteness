@@ -36,3 +36,12 @@
 10:08:29 LEAN 8.579 rc=0 Readers.lean
 10:08:30 MAIN 8.453 rc=0 Readers.lean
 10:08:35 MAIN 2.617 rc=0 Notes.lean
+10:12:00 CRIT 0.026 rc=0 star.py
+10:12:00 CRIT 0.199 rc=0 ring.py
+10:12:00 CRIT 0.09 rc=0 z3.py
+10:13:34 MAIN 0.298 rc=0 star.py
+10:13:57 MAIN 0.073 rc=0 sign.py
+10:15:56 CRIT 0.085 rc=0 sign2.py
+10:15:56 CRIT 0.297 rc=0 star.py
+10:16:46 MAIN 0.013 rc=0 sign2.py
+10:16:57 MAIN 0.014 rc=0 sign2.py
