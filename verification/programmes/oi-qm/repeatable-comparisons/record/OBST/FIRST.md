@@ -1,0 +1,28 @@
+# OBST, first attempt (own work, nothing heard from others). Lean file: `Need.lean`, no sorry, standard axioms, 10 s used
+**Words.** A comparison is **kicked** at a start if XX, made first, changes the digit PP asks for (*p*₁+*p*₂), so that the PP note is false of the digits before. (d) needs kicked starts. A **record** is anything fixed earlier, near or far, that names *p*₁+*p*₂. World: definite, reversible, links depending on the state in any way. The same holds with the kinds exchanged.
+
+**1. Records forbid kicks (Lean, `recorded_true`, `half_known`).** If (a) holds, and (f) holds together with a record, the second note is true in every start that occurs there. If every start occurs in some preparation with a record, both notes are true always.
+- Neither the form of the law nor reversibility is used. Chance in the law may be counted into the start.
+- **So the plan's test contradicts itself for definite digits:** the lists K, H and U fix only the surroundings, and (a) speaks of "all starts of the two cells". If (f) is asked for each such start, or for "both *p* known, *x* open", then (a) and (f) make (d) impossible in *every* law. (d) can only be saved by starts that never occur when *p*₁+*p*₂ is recorded. The world must then carry a **mark** of how the cells were prepared.
+- Edge (Lean, `control_record`): with no record, (f) for the note alone holds although every note is false. With a record of error *e* the kicks are at most 2*e* (Lean, #2125, `record_limits_link`).
+
+**2. Repeating costs known memory (Lean, `price`, `known_needed`, `for_ever`, `all_starts`).** Let each round "XX, then PP" be the same reversible change of the finite world.
+- Kicked starts whose notes hold up for *n* further rounds are at most 1/(*n*+1) of all states. If *k* two-valued digits are known and all others are even, their chance is at most 2^*k*/(*n*+1).
+- Reason: such a start never comes back to a kicked one, and different starts stay different (recurrence, known idea).
+- **For ever: no kick at all.** If (b) and (c) hold for all starts of the *whole* world, one repetition is enough to exclude kicks, also in an infinite world.
+- So a kick can't be renewed for ever by repetition alone. Each kicked start needs a known "not yet compared", which is used up. A counter of *k* known digits lasts at most 2^*k* rounds, and this is reached (paper).
+- Edge (Lean, `control_price`, `control_holds`): one digit and one mark reach the bound for *n* = 1, and the next round fails.
+
+**3. H, and contacts that only add: (a) to (c) do NOT force true notes (Lean, `control_add`).** XX adds an unknown digit *u* to *p*₁ and exchanges *u* with a known 0. The PP note is false for *u* = 1 and repeats once. Without the known 0 it doesn't repeat. This example fails (f) as soon as *p*₁+*p*₂ has a record (item 1), and *u* still stands in one cell: note + *u* = old digit. So whoever reads that cell breaks (d). In general the old digit is always a function of the whole later state (reversibility).
+
+**4. K: one question per site shows everything (Lean, `one_pattern`).** Any law next = *F*(now) − before. If the present digits of the two cells can be told from what they do to *other* sites under some known surroundings, the single pattern one tick later fixes all four digits: *p* at the cells themselves, *x* at the others. **What decides is whether *x* acts elsewhere tellably.** It does under SM 3.1 on the ring of 5 with known ones at sites 3 and 4 (`control_ring`, all cases). With zeros there and a one at site 1, one tick isn't enough. A digit that acts nowhere stays hidden (`control_dead`). A reader who sees all cells at two neighbouring ticks always knows all. That such a reader counts as holding two notes is my reading of (d).
+
+**5. Quantum pattern (Lean, `no_common`, `one_fails`, `guess`).** Ask YY first, then either XX, PP (sum of all three odd) or XP, PX (sum even). A far side prepares by asking *xx*, *pp*, *xp* or *px*, and so holds an exact record of one sum. By item 1 that note is true.
+- **No start can occur in all four preparations.** If B's start doesn't depend on A's question, the four chances of a false note add up to at least 1 (quantum mechanics: 0).
+- **So A's question must be written into what determines B's notes.** Whoever reads that names one of the four questions with chance at least 1/3 instead of 1/4: a signal. 1/3 is exact (`control_quantum`: three of four preparations share each start).
+- Hence the mark must be unreadable, or the link acts only while B asks. By #2125 ("what acts can be read") a mark that acts on a note is shown by a cell whose surroundings the reader can prepare. In a law of the plan's form secrecy therefore needs a limit on preparations (reading, not one joint proof).
+- Needed premises: A's record is exact; (f) also after *two* earlier compatible comparisons; the pattern holds in every run. The core is known: Peres–Mermin square, and its two-pair form by Cabello and Aravind. Its memory cost was studied by Kleinmann and others (from memory, not looked up).
+
+**6. What a passing example must have.** (i) (f) asked only where no record of the sum exists, or a mark that separates the preparations; (ii) a known, used-up "not yet compared" per kick, or another question in between that renews it; (iii) an unreadable place for *u* and for the mark. A mark set by *local* handling needn't signal. A mark set by a *far* question does, once it is read.
+
+**Not shown:** that a law of the plan's form can't hide mark and *u* by its own dynamics; bounds for *n* rounds with other questions in between; item 5 with errors in the records (item 1 suggests 2*e* each).
