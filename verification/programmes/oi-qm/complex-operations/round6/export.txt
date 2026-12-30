@@ -1,0 +1,6 @@
+512 seeds, 18432 paired face comparisons. Positive at origin, axial, diagonal: [480, 504, 511]
+32 sparse controls, positive: 2 silent: 30
+added edges 0 128 histories, 16384 central slices, 4352 readings, 128 reversals
+added edges 2 128 histories, 16384 central slices, 4352 readings, 128 reversals
+added edges 5 128 histories, 16384 central slices, 4352 readings, 128 reversals
+PASS
