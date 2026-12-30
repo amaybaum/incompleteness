@@ -1,0 +1,34 @@
+# OBST, stage 1: what prevents (I), (B) and (N) from coming together (30 December 2026)
+**Short answer.** The law alone never gives (N) once S is above 2; it's always a balance of chances at the start. A noted answer must break or renew the link it came from. For laws of second order with links that depend on the state (the form of SM 3.1), everything that acts on a preparable cell can be read, and the law itself hands the used link digit back after two ticks. So secrecy there needs unknown digits that flow in and that nobody can prepare. I found no physical reason for that inflow. This isn't an impossibility for all worlds: the controls name the way out.
+Class for T1–T3: finite set of hidden values, definite answers that may depend on the far setting, any chances independent of the settings, every run counted. "Kept runs" = runs with a chosen earlier record. Lean file: `NotesAndLinks.lean` (no gaps, standard axioms).
+
+**T1. The law alone never gives (N)** (Lean `signal_from_change`; the fact as such is known: Wood and Spekkens, "fine-tuning"). S above 2 and no signal: there is a hidden value such that moving the share *t* of the start there gives a signal of exactly *t*, for every *t* from 0 to 1. At *t* = 1: from that known start the signal is certain.
+- Upper side (proof): a change of the start by *t* (total variation) gives a signal of at most 2*t*; in kept runs of chance *p* at most 2*t*/*p*. So (N) is robust in the sense of the plan, but the choice of rare runs amplifies errors.
+- Exactly balanced (proof): in every kept class, the hidden values that push an answer up and those that push it down weigh the same. No record may favour one of them.
+
+**T2. Knowledge plus link gives signal** (Lean `link_error_signal`, `one_answer_each`). A record guesses ONE answer with error *e*, whatever the reader did to the pair. Then the far setting matters for that answer with chance at most 2*e* + signal in the kept runs. For four separate plans, one per question, that leave the pair as it was, and no signals: errors sum to at least (S-2)/4. New against #2115: no plan contains both answers; the same question asked again is enough. Core idea known (Masanes, Acín, Gisin).
+- **Repeatable means unlinked** (Lean `repeatable_unlinked`): if a noted answer comes back whenever the far side does the same as before, then no kept run lets the far side change it. So (I) as repeatability and (B) can only live together because noting *breaks* the link for that question (the theorem says nothing about the pair's other question). Quantum mechanics does the same.
+- "Undoing" needn't be assumed: in a finite reversible world an act that can be repeated is undone by going on (Lean `undo_by_repeating`; the number of repeats may be huge).
+- **What all allowed preparations must have in common (task b):** given any record, the direction in which the far setting pushes the next answer must be exactly 50:50, for every pair, for ever. One digit per linked pair stays out of reach of all observers together.
+
+**T3. An even start can't do it** (proof). If *all* cells start even, a reversible law keeps them even; settings, answers and notes standing in different cells at one time are then independent and S = 0, also in runs kept by a record that still stands. To show S over *N* pairs in records kept together, with even settings, the start must lack at least *N*(1 - h((4+S)/8)) digits of evenness: 0.19 per pair at 2, 0.40 at 2.83, 1 at 4 (h = entropy of a yes-no chance). So the start must be ordered in the notes and uneven, yet even in the link digits. That's a premise about *which* cells.
+
+**T4. Laws of second order: what acts can be read** (Lean `acts_then_read`, `pad`, for any number of cells, any digits, any dependence of the links on the state). Next = F(now) - before. If the digit of cell *i* makes any difference at *j* in some surrounding, then whoever prepares that surrounding and *j*'s old digit sees it at *j* one tick later, and the digit still stands at *i*. The only cover is an unknown even digit in *j* (or an unknown surrounding).
+- **This is the deciding property (task c):** not kick back, not reversibility, but whether every cell the link digit acts on holds an unknown digit that nobody can replace. The kick arrives one tick later than the copy and is a known one if the reader is known.
+- All cases, one tick, six neighbours: additive law reads in all 6 counts of the other neighbours; rounded law in counts 1 and 4 only. A lone digit next to blank cells is thus silent under the rounded law; one prepared neighbour opens it, as in round 9. If the other five are even and unknown, one cell learns *nothing* under either law (16/32 and 16/32; 25/32 and 25/32).
+- Ring rule of SM 3.1 (q = 2, 3, 5): cell 0 shows the digit that lays its own link completely, exactly when the digit at +2 is prepared as 0.
+
+**T5. The law gives the used digit back** (Lean `returns`, `third_round`; any commutative number ring). Two ticks later a cell holds minus its old digit plus the influence of its surroundings. If *b* answers "link digit + L(far, own)", then (answer at tick 3) + 2·(answer at tick 1) contains no hidden digit any more, only the far setting's effect, the influence on the link cell, and Bob's own old digit.
+- Explicit world of this form, link present only if Bob's setting is 1, all hidden values and settings (`world.py`): S = 4 in rounds 1, 2 and 3; no signal in rounds 1 and 2; **certain signal in round 3**, with or without influence of the answers on the link cell. One blank cell beside the link cell: certain signal already in round 1.
+- So secrecy lasts exactly as long as the cell's two digits do. For links of this form it lasts longer only if a new unknown digit enters the link cell (then: no signal in round 3 either).
+
+**Edges (task d)**
+| Theorem | Just outside | Basis |
+|---|---|---|
+| T2 | the note exchanges the used digit for a spare hidden one: S stays 4, no signal in any kept runs of that round. (N) holds; repeatable it isn't | Lean `control_exchange` |
+| T2 | kept runs not demanded: no signal, S = 4, though the runs with record 0 show the far choice for certain | Lean `control_kept` |
+| T4 | *j*'s old digit unknown and even: nothing to see | Lean `pad` |
+| T5 | a feed of fresh hidden digits | all cases |
+| T1 | chance in the law itself, instead of the start, isn't covered | reading |
+**Weak points.** T4 speaks about one tick and about an observer who *can* prepare the surroundings; carrying the copy away is only shown for round 9's special start (reading). The world in T5 has one-way links from settings to answers. S = 4 throughout: nothing here prefers 2.83.
+**Test for any proposed world:** list the cells the link digit acts on; say which *law or start* forbids preparing each; then run three rounds with one blank cell beside each.
