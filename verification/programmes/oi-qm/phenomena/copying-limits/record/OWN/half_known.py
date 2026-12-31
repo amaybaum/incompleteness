@@ -1,4 +1,4 @@
-"""Second program for the half-known broadcast of record/C/Half.lean (raw rule, 3-D, unknown slots random). The lists are read from the Lean file.
+"""Second program for the half-known broadcast of record/C/Half.lean (raw rule, 3-D, unknown slots random). The lists are read from the Lean file."""
 import re,numpy as np,sys
 rng=np.random.default_rng(5)
 t=open(sys.argv[1]).read()
