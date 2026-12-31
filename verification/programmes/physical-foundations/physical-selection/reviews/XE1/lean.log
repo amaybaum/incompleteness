@@ -1,0 +1,5 @@
+'Cert.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m4.260s
+user	0m3.364s
+sys	0m1.100s

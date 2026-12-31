@@ -129,14 +129,15 @@ Support: **L** machine-checked in Lean, **P** proof on paper, **F** complete fin
 
 ## Depth stage: results
 
-Records in `depth/`, the coordinator's own programs in `own/`. All files were rebuilt or rerun by the coordinator. The opponent of E1 is at work, so the wording may still change.
+Records in `depth/`, the coordinator's own programs in `own/`. All files were rebuilt or rerun by the coordinator. Statements in `depth/` that a review corrects are not to be used in their older form.
 
-**E1, universality.** Five large-scale limits were tested: many copies read by their sign, noise with wiring, the central limit, few typical numbers of a big carrier, and a deterministic law with ignorance.
-- None of the five has quantum mechanics as its only attracting end. Local coarse-graining never leads out of classical physics (P, known).
-- One half survives. Observers who reach only a few *typical* numbers of a carrier see a nearly round carrier, and then two-sided comparisons stay at or below 2√2. This is known ([Kleinmann and others](https://arxiv.org/abs/1205.3358)), who also show that three sides can exceed quantum tables.
-- The value reached depends on the start. A box world gives π/√2 ≈ 2.22, not 2√2 (P, own check). Heavy-tailed instruments give rivals with larger values (P, core L).
-- A carrier that stores N distinguishable states has an outer to inner radius of at least N−1 (L; known in a related form, [Matsumoto and Kimura](https://arxiv.org/abs/1802.01162)). For a pair, 1+λ is at least the product of the two values 1+λ (P, last step L, own check for five pairs). So a pair of carriers is never round, and "few typical numbers" cannot explain one carrier and the pair together.
-- *Present reading:* in these flows universality can explain why nature is not *more* than quantum, not why it is more than classical.
+**E1, universality** (reviewed in `reviews/XE1`). Five large-scale limits were tested: many copies read by their sign, noise with wiring, the central limit, few typical numbers of a big carrier, and a deterministic law with ignorance. The review added hidden fast influence and weak contacts with an environment that never returns.
+- *No flow examined has quantum mechanics as its only attracting end.* Local coarse-graining never leads out of classical physics (P, known). Hidden influence does lead out, but in its smallest case ends at S = 4 or falls to classical values (F). Weak contacts make the main part of the motion undoable in every theory, quantum or not (P).
+- *A ceiling for two sides.* Observers who reach only a few *typical* numbers of a carrier stay at or below 2√2 in two-sided comparisons. This is known ([Kleinmann and others](https://arxiv.org/abs/1205.3358)), who also show that three sides can exceed quantum tables. Heavy-tailed instruments pass the ceiling (P, core L).
+- *The value reached depends on the start.* Cube-shaped carriers give at most π/√2 ≈ 2.22 (P, own check). A quantum start can give 2√2 exactly.
+- *Pairs.* If λ is the ratio of the best outer to the best inner ellipsoid, then 1+λ of a pair is at least the product of the two values 1+λ (P with a new proof in the review, averaging step L, own check for five pairs). Classical letters and quantum systems both reach the bound. So coarse access does not explain where the pair comes from, and the bound separates neither.
+- *Why observers would be coarse for ever* is not derived. OI's finite memory gives few numbers, not typical ones. A prohibition on addressing fine questions would be needed.
+- *Present reading:* in the flows examined coarse access gives at most a ceiling for two sides. The line is closed as a selector.
 
 **D1, disturbance** (reviewed in `reviews/XD1`). The proposition is false as stated: reversible digits copy and decide without any reaction.
 - *One apparatus, two answers.* Whoever learns both x and z with shares a and b can tell the two even mixtures apart by at least (a+b)c − 1 (L). So if two such mixtures are alike for every possible apparatus, keeping one answer costs the other. This is close to the definition of the property and to the known limit on joint measurements. No observer need for it was found.
@@ -174,8 +175,7 @@ Records in `depth/`, the coordinator's own programs in `own/`. All files were re
 
 | Line | State |
 |---|---|
-| D1, D4 | finished and reviewed (`reviews/XD1`, `reviews/XD4`); wording above corrected |
-| E1 | finished, opponent at work |
+| E1, D1, D4 | finished and reviewed; wording above corrected |
 | D2 | finished; its main theorem has now had two readers |
 | D5 | finished; lower bound and construction in Lean, no separate opponent |
 | D3 | running |
