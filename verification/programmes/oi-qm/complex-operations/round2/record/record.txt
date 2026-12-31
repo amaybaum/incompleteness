@@ -1,0 +1,13 @@
+record c=0 d=1 X-error=1/2
+record c=3/5 d=4/5 X-error=1/5
+record c=1 d=0 X-error=0
+Y before / B cleared with C live / all undone = 4/5 / 0 / 4/5
+triangle 000 p=0
+triangle 001 p=-1/5
+triangle 010 p=-1/5
+triangle 011 p=0
+triangle 100 p=-1/5
+triangle 101 p=0
+triangle 110 p=0
+triangle 111 p=-1/5
+hidden sectors: all product data identical, XZ after contact = 1 vs 0

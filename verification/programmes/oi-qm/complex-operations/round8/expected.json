@@ -1,0 +1,1 @@
+{"exterior": 32, "known_partner": 16, "port_histories_3_5_7": {"00": [4, 4, 7], "01": [4, 12, 16], "10": [4, 12, 16], "11": [4, 8, 12]}, "reversed_and_recomputed": 80, "selected": 16, "single_changes": {"injective": 0, "retained": 104, "sites": 46, "trials": 184}, "two_changes": 16}
