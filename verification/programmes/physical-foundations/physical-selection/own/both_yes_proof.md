@@ -2,6 +2,8 @@
 
 *Second reading of `depth/D7` by the coordinator, 31 December 2026, with the omitted steps filled in and a weaker premise. Found by the investigators of D6 and D7; attacked line by line in `reviews/XD7`, whose repairs and simplification are built in. Not checked by a human specialist. Nothing is adopted.*
 
+**Lean.** The statement "C is self-dual and homogeneous" is fully proved in Lean from T, E, R and G (`one_joint_question` in `depth/D7/lean`, standard axioms, no assumed input), and one example shows that the premises can be met. Not in Lean: the theorem of Koecher and Vinberg with the list of types, the steps before the last line of section 6, and section 7.
+
 ## Setting
 
 C is the closed, pointed, full cone of weighted states of a carrier, V its finite-dimensional space, u the total chance, V\* the averages, C\* the tests without negative chances. For a question e, F₁ and F₀ are the states with a certain "yes" and a certain "no", V₁ and V₀ their spans.
@@ -27,6 +29,8 @@ Let z ∈ V\* vanish on V₁ and V₀. Put f(L_{z,x} y) = z(N(x,y)f). Then L_{z,
 
 ## 3. The factor ½
 
+*Exchanging the carriers.* N gives numbers for each start and test. A functional on tests that is never negative on them is a start, because C is closed and T holds. So the same numbers define what is left on the second carrier, and sections 1 and 2 apply to both (Lean `Gentle.swap`, `bipolar`).
+
 By R, a mixture of inner points of F₁ and F₀ is an inner point s of C. Elements of 𝔤 that vanish on V₁ and V₀ fix s, so they generate a bounded group and have trace 0, on V and on the quotient Z = V/(V₁+V₀). Call their images on Z the space 𝔯.
 
 N induces an operator B on Z⊗Z. By step 2, and since L_{z,x} vanishes on V₁ and V₀ if z(x) = 0, all slices of B over the first factor lie in 𝔯 up to multiples of one slice. So B = 1⊗M₂ + terms in gl₀(Z)⊗𝔯, with M₂ the normalised trace over the first factor. The same argument with the carriers exchanged gives B = M₁⊗1 + terms in 𝔯⊗gl₀(Z). Taking the normalised trace over the first factor in both forms: M₂ = k·1 with k = tr M₁/dim Z. In the same way M₁ = k·1.
@@ -35,7 +39,7 @@ So the first carrier has a flow with factors (0, k, 1) on (V₁, Z, V₀). On th
 
 $$S_e=(1,\tfrac12,0)\in\mathfrak g .$$
 
-If Z = 0, then V₁ is one line and P₁y = e(y)a has no negative chances; f(y) = 0 gives f(P₀y) = 0, so the flow (1, 0) is tangent and lies in 𝔤. For large times the flow gives the projections P₁ and P₀, both without negative chances.
+If Z = 0, then V₁ is one line and P₁y = e(y)a has no negative chances; nor has y − e(y)a (Lean `filt_flat`); f(y) = 0 gives f(P₀y) = 0, so the flow (1, 0) is tangent and lies in 𝔤. For large times the flow gives the projections P₁ and P₀, both without negative chances.
 
 *A remark used below.* If a test f vanishes on V₁ or on V₀, or if f = u or f = e, then f = 0 on Z. *Proof.* f(x) ≥ 0 along the flow gives f(P_Z x) ≥ 0 for all x ∈ C when f vanishes on one level; so f∘P_Z is a test that vanishes on both levels, and R gives 0. For e and u − e this applies directly, hence also for u.
 

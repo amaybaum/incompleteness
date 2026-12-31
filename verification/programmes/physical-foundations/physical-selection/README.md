@@ -184,8 +184,8 @@ Records in `depth/`, the coordinator's own programs in `own/`. All files were re
 - *Linked states.* A pair left after "not both yes" is itself certain for "not both yes", so a second reading must change nothing. With joint states fixed by separate questions, two-number carriers fail this (L `not_separate`). Real quantum bits pass only because their pairs hold a tenth number that separate questions miss.
 - *Literature.* For single carriers with finitely many sharp states, gentle readings of all questions force classical physics: [Pfister and Wehner](https://arxiv.org/abs/1210.0194). For all systems, stronger rules on sequences of readings lead to Jordan algebras ([van de Wetering](https://arxiv.org/abs/1803.11139)), and with composite systems to real or complex quantum theory with classical parts ([same author](https://arxiv.org/abs/1801.05798)). The statement on "both yes" was not found in these papers or in [Chiribella and Yuan](https://arxiv.org/abs/1504.02395); only parts of them were read.
 
-**D7, joint questions for carriers of any finite size** (full proof by the coordinator in `own/both_yes_proof.md`; reviewed in `reviews/XD7`; Lean work running).
-- *Theorem (P; first two steps L).* Assume: every pure state is the whole "yes" level of a sharp question; no test is surely "no" at both ends of such a question without being always "no"; all possible tests exist; and for two alike carriers "is the first yes and the second no?" can be read gently. Then each carrier is a Jordan cell: real, complex or quaternionic quantum theory, a ball, the three-level octonionic cell, or a sum of these. S ≤ 2√2 with any partner.
+**D7, joint questions for carriers of any finite size** (full proof by the coordinator in `own/both_yes_proof.md`; reviewed in `reviews/XD7`; main part in Lean, `depth/D7/lean`).
+- *Theorem* (L up to "self-dual and homogeneous", `one_joint_question`; the list of types is a known theorem; the bound on S is P). Assume: every pure state is the whole "yes" level of a sharp question; no test is surely "no" at both ends of such a question without being always "no"; all possible tests exist; and for two alike carriers "is the first yes and the second no?" can be read gently. Then each carrier is a Jordan cell: real, complex or quaternionic quantum theory, a ball, the three-level octonionic cell, or a sum of these. S ≤ 2√2 with any partner.
 - *Way.* The joint reading gives each sharp question a two-sided flow of the state space with the factors (1, ½, 0). This makes the space self-dual and homogeneous; the rest is the theorem of Koecher and Vinberg.
 - *Corollary (P).* If a pair is again such a carrier and separate questions fix its joint state, only complex quantum theory and classical parts remain (count of dimensions in `own/dims_own.py`). Similar results are known under other premises ([Barnum and Wilce](https://arxiv.org/abs/1202.4513)).
 - *Review.* No error in the theorem. Two gaps in the corollary were closed. One joint question suffices instead of two. The converse holds for separate starts and tests, so the premise is equivalent to a known kind of filter premise once the others are granted. A world exists for each premise left out.
@@ -205,7 +205,7 @@ Records in `depth/`, the coordinator's own programs in `own/`. All files were re
 | E1, D1, D2, D4, D5 | finished and reviewed; wording above corrected |
 | D6 | finished and reviewed |
 | D3 | finished, opponent at work |
-| D7 | finished and reviewed; Lean work running |
+| D7 | finished and reviewed; Lean proof complete |
 
 From one log in `depth/D3` a local file path was removed. In `depth/D5/Row.lean` one lemma name was replaced so that the file builds under both Lean versions in use.
 
