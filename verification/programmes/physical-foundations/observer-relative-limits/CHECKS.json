@@ -1,0 +1,266 @@
+[
+  {
+    "source": "depth/A/Transfer.lean",
+    "sha256": "dfc76b966a49ae50bdde4eec4486bb616fc096b3074c8f8e4a6b4466fab003b5",
+    "exit": 0,
+    "stdout_sha256": "551484f15f371041a41cfdf99c16ab8f9224cce7f941d9cddab519c6c9b4b906",
+    "printed": [
+      "CommonMenu.menuOfLength",
+      "CommonMenu.commonMenu",
+      "CommonMenu.quantitativeTransfer",
+      "CommonMenu.positiveTransfer",
+      "CommonMenu.extendRows"
+    ],
+    "inventory": [
+      "'CommonMenu.menuOfLength' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CommonMenu.commonMenu' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CommonMenu.quantitativeTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CommonMenu.positiveTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CommonMenu.extendRows' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/A/verify.py",
+    "sha256": "6058766b3dba242c85560d68fc750a58642bcd3ecf1bbfa143ea12450d117463",
+    "exit": 0,
+    "stdout_sha256": "0cac02bdc68e82b2f7bb69d2bec3816c356ce1dae61fcf739f9bf7fd3a7298dd",
+    "matched": "depth/A/verify.txt"
+  },
+  {
+    "source": "depth/B/MovingFront.lean",
+    "sha256": "6ccf64d808927087b8f73cde8d44bf10aa10b7dd4f48579d43d6bfbefaaab949",
+    "exit": 0,
+    "stdout_sha256": "345918f24e501b79ff034a5264421eaa61c3a0997739bee5577f9045bd948250",
+    "printed": [
+      "MovingFront.cone",
+      "MovingFront.beforeLeft",
+      "MovingFront.beforeRight",
+      "MovingFront.leftIsolation",
+      "MovingFront.rightIsolation",
+      "MovingFront.prefixAgreement",
+      "MovingFront.persists",
+      "MovingFront.unique",
+      "MovingFront.finishSome",
+      "MovingFront.finishNone",
+      "MovingFront.factor",
+      "MovingFront.cannotWinAll",
+      "MovingFront.perfectYield",
+      "MovingFront.localBound",
+      "MovingFront.beforeCrossing",
+      "MovingFront.bound",
+      "MovingFront.unlimited",
+      "MovingFront.cutoff",
+      "MovingFront.mixture",
+      "MovingFront.launch",
+      "MovingFront.exactlyOne",
+      "MovingFront.leastAt",
+      "MovingFront.sharp",
+      "MovingFront.sharpUnlimited",
+      "MovingFront.sharpCutoff",
+      "MovingFront.mixtureSharp",
+      "MovingFront.relayRange",
+      "MovingFront.propagated",
+      "MovingFront.threshold",
+      "MovingFront.consistentBy",
+      "MovingFront.arrivesBy",
+      "MovingFront.firstField",
+      "MovingFront.secondField",
+      "MovingFront.relayReads",
+      "MovingFront.bypass",
+      "MovingFront.speedTwo",
+      "MovingFront.cutoffIff",
+      "MovingFront.unlimitedIff"
+    ],
+    "inventory": [
+      "'MovingFront.cone' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.beforeLeft' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.beforeRight' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.leftIsolation' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.rightIsolation' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.prefixAgreement' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.persists' depends on axioms: [propext]",
+      "'MovingFront.unique' depends on axioms: [propext]",
+      "'MovingFront.finishSome' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.finishNone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.factor' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.cannotWinAll' depends on axioms: [propext]",
+      "'MovingFront.perfectYield' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.localBound' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.beforeCrossing' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.bound' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.unlimited' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.cutoff' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.launch' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.exactlyOne' depends on axioms: [propext]",
+      "'MovingFront.leastAt' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.sharp' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.sharpUnlimited' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.sharpCutoff' depends on axioms: [propext, Quot.sound]",
+      "'MovingFront.mixtureSharp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.relayRange' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.propagated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.consistentBy' does not depend on any axioms",
+      "'MovingFront.arrivesBy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.firstField' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.secondField' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.relayReads' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.speedTwo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.cutoffIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MovingFront.unlimitedIff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/B/verify.py",
+    "sha256": "6b393404ce49bb0d51b7340149ecb55e9306b2141c80059d23c862c502a00d65",
+    "exit": 0,
+    "stdout_sha256": "f575a71e65e0aef822ad789f86dc6d789ade7d11aff90eb99a94433cda46f933",
+    "matched": "depth/B/verify.txt"
+  },
+  {
+    "source": "depth/C/Tape.lean",
+    "sha256": "98dbf983f9d3f2a742847e42c7dbab863f4937b5bcb538f470b1b39e0c6480bd",
+    "exit": 0,
+    "stdout_sha256": "c1fbda8b502799aa474587c5a2c0b12b8f714187d243a03329aa2c65fff5a4bd",
+    "printed": [
+      "GeometricTape.nearest_lt",
+      "GeometricTape.cost_one",
+      "GeometricTape.cost_fork",
+      "GeometricTape.support",
+      "GeometricTape.attained",
+      "GeometricTape.exact_cost",
+      "GeometricTape.lower",
+      "GeometricTape.realize",
+      "GeometricTape.optimal_risk"
+    ],
+    "inventory": [
+      "'GeometricTape.nearest_lt' depends on axioms: [propext, Quot.sound]",
+      "'GeometricTape.cost_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GeometricTape.cost_fork' depends on axioms: [propext, Quot.sound]",
+      "'GeometricTape.support' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GeometricTape.attained' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GeometricTape.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GeometricTape.lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GeometricTape.realize' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'GeometricTape.optimal_risk' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/C/verify.py",
+    "sha256": "883a1fa7073688702baffff60ad4dfbc268bcd0d1bd1be390895db64cb899037",
+    "exit": 0,
+    "stdout_sha256": "51d680cdfec36d542831c489e12d8a37d840526381246e227c9cd7f885783b84",
+    "matched": "depth/C/verify.txt"
+  },
+  {
+    "source": "depth/writer/Exposure.lean",
+    "sha256": "1dd6b19e418f499bd6904c7c3a7944029a670608d8d8000e83ca4ae859bc4341",
+    "exit": 0,
+    "stdout_sha256": "ee929784df95b4ee44f6524e1d2d2a98e04c35b1c34e9db01a922d54ffd60144",
+    "printed": [
+      "step",
+      "forest",
+      "potential",
+      "needed"
+    ],
+    "inventory": [
+      "'Exposure.step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Exposure.forest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Exposure.potential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Exposure.needed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/writer/Probe.lean",
+    "sha256": "822ab22afa5e5c7ceda0ff34de496293d1f1e557d2e5019c0063ac1a5b6b00d9",
+    "exit": 0,
+    "stdout_sha256": "df09cdaae8d90c02d21c204a0a3b4c8644084a9c6d6d72e49e1923ea3e41dbde",
+    "printed": [
+      "forest",
+      "potential",
+      "uniformGap",
+      "exampleSaturates"
+    ],
+    "inventory": [
+      "'Probe.forest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Probe.potential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Probe.uniformGap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Probe.exampleSaturates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/writer/Records.lean",
+    "sha256": "b53c874c61a1050818ad8ebff7ebcedb7172813646d63c66c01edb3cd2a7d9fd",
+    "exit": 0,
+    "stdout_sha256": "803c7887f95e58c0f268708ab1ad1de9e2582a7b8ebd53231688efca56d1129f",
+    "printed": [
+      "combination",
+      "diagonal",
+      "cofinal",
+      "characterization"
+    ],
+    "inventory": [
+      "'Records.combination' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Records.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Records.cofinal' depends on axioms: [propext, Quot.sound]",
+      "'Records.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/writer/Unequal.lean",
+    "sha256": "5f6b4db35250a1e6a84e9b69d484a73a9f1b0e19f61abb5059ac1ae0e817fd50",
+    "exit": 0,
+    "stdout_sha256": "97306629730ffa1d4b7204c8a8340933f42afc6a50e13f77c7eb062ff9646a35",
+    "printed": [
+      "link",
+      "localStep",
+      "forest",
+      "potential",
+      "uniformGap"
+    ],
+    "inventory": [
+      "'Unequal.link' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Unequal.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Unequal.forest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Unequal.potential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Unequal.uniformGap' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/writer/sensor.py",
+    "sha256": "e9c00680c417d488584fd9c9d252271bed0bb634cb83f6706e0481ad9e77aba3",
+    "exit": 0,
+    "stdout_sha256": "c037a14734f01c66832dd7570468c770096a262829594e46ab77b96856ae736e",
+    "matched": "depth/writer/sensor.txt"
+  },
+  {
+    "source": "exploration/A/check.py",
+    "sha256": "fda80f37b3f1197f166aaa351d3ed4851af20a11245d1b939f94a82e1f00255f",
+    "exit": 0,
+    "stdout_sha256": "2a63643b00c55636da76b3966b404a766014e868647f106a16ba0ef1f0ebf90b",
+    "matched": "exploration/A/check.txt"
+  },
+  {
+    "source": "exploration/B/check.py",
+    "sha256": "09ef51d7e7f565953335a68696de9d6e4e4fd264b450b1ba67bd8f4b875e77a4",
+    "exit": 0,
+    "stdout_sha256": "f210658024d6e819cf6625db8c9588f67f6022bf8943c049b421b12e8b7044f4",
+    "matched": "exploration/B/check.txt"
+  },
+  {
+    "source": "exploration/C/check.py",
+    "sha256": "9fea4ebecf86ddcf7bd9f0b165ec77409bef4e35fb256f0c4a4b6f559c3d67c8",
+    "exit": 0,
+    "stdout_sha256": "3eb22f1da279d40a17fb0cbab54c8980449a46b7fbcf898002d6220ed2fddb3a",
+    "matched": "exploration/C/check.txt"
+  },
+  {
+    "source": "exploration/writer/check.py",
+    "sha256": "3c91ef3385ac66bdddeefa25ae585ca61a84a4d4f3dec112a016a43f3405c75b",
+    "exit": 0,
+    "stdout_sha256": "2ec93028a6265c9244b6df1d589e43a45a61e9dad91464f55ea0feb090e7ede0",
+    "matched": "exploration/writer/check.txt"
+  }
+]
