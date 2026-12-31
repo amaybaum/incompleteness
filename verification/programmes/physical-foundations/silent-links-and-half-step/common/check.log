@@ -1,0 +1,49 @@
+ok   Q   quantum relations, turns: closed, chances >= 0
+ok   P   opposite relations, turns: closed, chances >= 0
+ok   T   toy relations, toy acts: closed, chances >= 0
+ok   HQ  as Q, with a hand: closed, chances >= 0
+ok   HT  as T, with a hand: closed, chances >= 0
+ok   E1/E2 Q   quantum relations, turns: silent, S = 2.8
+ok   E1/E2 P   opposite relations, turns: silent, S = 2.8
+ok   E1/E2 T   toy relations, toy acts: silent, S = 2.8
+ok   E1/E2 HQ  as Q, with a hand: silent, S = 2.8
+ok   E1/E2 HT  as T, with a hand: silent, S = 2.8
+ok   E3 Q   quantum relations, turns: told apart by one test, one and two carriers : (2, 4)
+ok   E3 P   opposite relations, turns: told apart by one test, one and two carriers : (2, 4)
+ok   E3 T   toy relations, toy acts: told apart by one test, one and two carriers : (2, 4)
+ok   E3 HQ  as Q, with a hand: told apart by one test, one and two carriers : (2, 8)
+ok   E3 HT  as T, with a hand: told apart by one test, one and two carriers : (2, 8)
+ok   E4 H twice turns x,z and keeps y; M twice is nothing
+ok   E4 Q   quantum relations, turns: half-step / mirror among the acts : (True, False)
+ok   E4 P   opposite relations, turns: half-step / mirror among the acts : (True, False)
+ok   E4 T   toy relations, toy acts: half-step / mirror among the acts : (False, True)
+ok   E4 HQ  as Q, with a hand: half-step / mirror among the acts : (True, True)
+ok   E4 HT  as T, with a hand: half-step / mirror among the acts : (True, True)
+ok   E4 half-step added to T: some chance becomes negative
+ok   E4 mirror added to Q: some chance becomes negative
+ok   only two of the three index-2 sign groups avoid the full reversal: turns and toy
+ok   E5 Q   quantum relations, turns: signs of the two lines, per kind of pair : {((-1,), (1,))}
+ok   E5 P   opposite relations, turns: signs of the two lines, per kind of pair : {((1,), (-1,))}
+ok   E5 T   toy relations, toy acts: signs of the two lines, per kind of pair : {((1,), (1,))}
+ok   E5 HQ  as Q, with a hand: signs of the two lines, per kind of pair : {((-1,), (1,)), ((1,), (-1,))}
+ok   E5 HT  as T, with a hand: signs of the two lines, per kind of pair : {((1,), (1,)), ((-1,), (-1,))}
+ok   E6 bit-by-bit quantum description for two, three alike carriers : {'Q': (True, True), 'P': (True, False), 'T': (False, False), 'HQ': (True, True), 'HT': (False, False)}
+ok   uneven push 1/100 in Q   quantum relations, turns: signal, capacity unchanged : 1/50
+ok   uneven push 1/100 in P   opposite relations, turns: signal, capacity unchanged : 1/50
+ok   uneven push 1/100 in T   toy relations, toy acts: signal, capacity unchanged : 1/50
+ok   uneven push 1/100 in HQ  as Q, with a hand: signal, capacity unchanged : 1/50
+ok   uneven push 1/100 in HT  as T, with a hand: signal, capacity unchanged : 1/50
+time 21.3
+ok   digits known, in Q: share of runs in which B can see that A asked : 1/2
+ok   digits known: one carrier told apart by single questions / with a known helper : (2, 3)
+ok   digits known: signs of the lines and the half-step are untouched (they are in the list of relations)
+ok   copy contact added: two copies agree if A asked z / x : (Fraction(1, 1), Fraction(1, 2))
+ok   ask-once world: S = 4, silent, two told apart, no fresh push at any contact
+ok   ask-once world, m known: B sees x
+ok   stored digits: two-digit, three-digit carrier, pair of three-digit ones (joint) with unknown push; then the first two with known push : [2, 2, 8, 4, 8]
+ok   uneven e: signal, surplus of capacity (with helper, graded), surplus of capacity by single questions : [('0', '0', '0.0', '0'), ('1/20', '1/10', '0.005', '0'), ('1/10', '1/5', '0.02', '0'), ('1/5', '2/5', '0.104', '0')]
+ok   twin: half-step, its square, mirror keep the table of relations
+ok   twin with half-step: silent, S = 4, told apart 2 and 4, lines : (True, Fraction(4, 1), 2, 4, {1}, {-1})
+ok   twin with mirror: the same, lines : (True, Fraction(4, 1), 2, 4, {1}, {1})
+time 26.9
+all as expected

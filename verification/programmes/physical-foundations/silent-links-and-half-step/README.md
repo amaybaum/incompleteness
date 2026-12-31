@@ -55,7 +55,7 @@ Not opened or used: #2061 and #2073, #2064, the blind part of #2067, neutrino ma
 
 ## First stage: seven independent lines
 
-Each line worked without the others' results. The coordinating session rebuilt every check script and proof file. All Lean files compile without gaps on the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). **These are first returns.** They haven't been reviewed by a separate opponent yet, and later stages may correct them. No common mechanism was looked for at this stage.
+Each line worked without the others' results. The coordinating session rebuilt every check script and proof file. All Lean files compile without gaps on the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). **These are first returns.** What opponents corrected afterwards is stated in the section *Second stage*. No common mechanism was looked for at this stage.
 
 ### A. Silent links between far places
 
@@ -64,10 +64,10 @@ Each line worked without the others' results. The coordinating session rebuilt e
 | [S1](lines/S1/REPORT.md) exclusion | Silence alone doesn't force one of two pairs down to 2: a world with S = 4 in both is silent for every plan. If comparisons of two halves are *right* (they agree with the separate answers), S > 2 is excluded exactly when certain starts lie in the span of what readers can prepare. With one half free of hidden marks, (S₁ − 2)(S₂ − 2) ≤ 2 × signal [Lean]. | "Right comparisons" is an extra demand; no law must provide it. |
 | [S2](lines/S2/REPORT.md) construction | A secret spread over the whole world as a parity: any team with too few places learns nothing, exactly [Lean]. S = 4 in both pairs. It works for questions in the same tick. For late questions: if every place can be read or reset by somebody, S ≤ 2 + 4η + ε, where η and ε are the traces left [Lean]. | Uses run out with the unknown digits. Shared secret, partner rule and common tick are written in. |
 | [S3](lines/S3/REPORT.md) reachable preparations | S ≤ 2 + 2 × the chance of contents outside the span of attainable preparations. A balance (*veil*) that one step of the law preserves is never pierced by any record, plan or equipment [Lean, any deterministic law, links of any range]. A small world with S = 4 in both pairs uses it. | That the balance lasts is derived. That it holds at the start isn't. In a finite one-to-one world such a veil leaves no chance events [Lean]. |
-| [S4](lines/S4/REPORT.md) quantum compatibility | **World W**: one deterministic law, finitely many values per site, links of any length. S = 14/5 for each of two independent pairs, again after crossing partners, silent for every reader made of its visible cells, and one Hilbert-space description of all its tests. | The chance table is quantum theory entered by hand. An equally silent twin has S = 4. No contact reaches the waiting digits, by the author's rule. |
+| [S4](lines/S4/REPORT.md) quantum compatibility | **World W**: one deterministic law, finitely many values per site, links of any length. S = 14/5 for each of two independent pairs, again after crossing partners, and one Hilbert-space description of all its tests. | As first coded it could signal along a crowded row; the corrected law in [`depth/W`](depth/W/REPORT.md) is silent. The chance table is quantum theory entered by hand. An equally silent twin has S = 4. No contact shows, copies or sets a hidden content, by the author's rule. |
 | [S5](lines/S5/REPORT.md) attack | If S > 2 stays silent after every history, n runs need at least 2ⁿ hidden starts [Lean]. Known, reused or closed supplies give a message; so does a touchable far cell that decides who is linked with whom. | A world built to block all of these survives, with six written-in features. |
 
-**The five achievements in W:** a far dependence exists: yes. It changes a microscopic state: yes. It changes observable frequencies: no. A reader can send a message: no, unless someone knows a waiting digit. One quantum description: yes.
+**The five achievements in the corrected W:** a far dependence exists: yes. It changes a microscopic state: yes, in the same tick. It changes observable frequencies beyond ordinary news: no, for mutual links and even waiting digits at the start, and because no contact shows, copies, sets or removes a hidden content or distance. A reader can send a message: no, under the same conditions. One quantum description: yes.
 
 ### B. The half-step
 
@@ -78,13 +78,34 @@ Each line worked without the others' results. The coordinating session rebuilt e
 
 **Correction to #2149.** Its sentence that one demand on one carrier would decide holds only inside its own family, where the sign depends on the tests alone. Outside it, H1 and H2 found counterexamples independently.
 
+## Second stage: depth, common mechanism, opponents
+
+Every script and Lean file named here was rebuilt by the coordinating session; no gaps, standard axioms. Three opponents' returns are still outstanding: law L, the half-step results, and the second reading of the corrected exclusion theorem.
+
+### Silent links in depth
+
+| Record | Result | Limits |
+|---|---|---|
+| [Corrected W](depth/W/REPORT.md), reviewed twice in [OA](review/OA/REPORT.md) and [its second part](review/OA/SECOND.md) | S = 14/5 for both pairs with settings made inside the law. No signal beyond the ordinary speed of two places per tick in 21,096 exact runs, in the opponent's own model, or by proof. | An existence result. Two start conditions and two prohibitions are written in. |
+| [One kind of matter](depth/DA2/REPORT.md) (law L) | Devices, tested halves, sources and readers are the same carriers with **one** deterministic contact. S = 9/4 for two pairs in one run. Silent for every plan of contacts with decisions; after any notes all unused digits of all carriers are still even [Lean]. **So no recipe can make a carrier whose next digit is known: this is derived from the contact and the start, not imposed on readers.** A start with a density relaxes to the even law. | A contact shows only its result and uses up for good the digits behind it; that is chosen. Endless digits per carrier or endless new carriers are needed. The quantum value is one whole number put in by hand; the next one gives an equally silent S = 3. |
+| [Exclusion with bounded reading](depth/DA1c/REPORT.md) | One-to-one law, answers that read at most k cells at any distance, contents that can be exchanged with known ones, nothing dead, lasting records: late pairs have S ≤ 2 or some group gets a message [Lean `no_silent_link`]. The conditions can be met together with S = 2 [Lean]. Eight ways out are listed, each with a world. | It isn't a theorem about all finite-alphabet worlds. Room, time and geometry are on paper. |
+| [Opponent OX](review/OX/REPORT.md) | Found a one-to-one world with known devices and readable cells that is silent with S = 4: its link reads the past of a whole region. The earlier list of four ways out ([DA1](depth/DA1/REPORT.md)) was therefore not complete. | That link reads without bound. |
+
+### The half-step in depth
+
+[Additive capacity](depth/HD/REPORT.md) [Lean]: *no single test tells apart more than 2ⁿ preparations of n carriers.* With repeatable, order-free questions and excluded questions left open, two compatible answers then fix the third by one constant. With a half-step on one carrier, no stored list of answers is possible, and for three carriers the Pauli rule follows. A simple local law has the capacity for every n and no half-step; another world has the half-step and lacks the capacity. Given the other conditions, capacity is equivalent to the second demand, so it is plainer wording and not a deeper cause. No law with both was found that doesn't have the sign written in. For three parted carriers both together exclude laws in which each carrier answers from its own question only.
+
+### Common mechanism
+
+[Remove-and-vary test](common/REPORT.md). Keeping the hidden push, the hidden contents and the overwriting fixed, silence with S = 2.8 stays while capacity, half-step and sign go on and off. A silent world with **S = 4** has capacity, half-step and the opposite signs as well. An uneven push gives a signal and leaves half-step and sign untouched. **No common mechanism was found**, and the proposed ones are ruled out as stated. There is one shared ingredient, questions that disturb each other, and one arrow each way: silence with S > 2 forces such disturbance, S − 2 at most the disturbance summed over two settings [Lean `kick`]; capacity and half-step on three parted carriers force a far influence. Neither arrow contains the sign.
+
 ## Known work found so far
 
-See [`literature/notes.md`](literature/notes.md). Closest to A: Dürr, Goldstein and Zanghì, *absolute uncertainty*; Bendersky and others, who show that computable outputs give a signal; Wood and Spekkens on fine-tuning. Closest to B: Coecke, Edwards and Spekkens, whose group with four elements against its rival with two times two is nearly our half-step against the unsigned exchange. Credit for these ideas is theirs.
+See [`literature/notes.md`](literature/notes.md). Closest to A: Valentini (2002), who shows for two wings that signals appear exactly off a balanced start, up to special cases; Dürr, Goldstein and Zanghì, *absolute uncertainty*; Bendersky and others, who show that computable outputs give a signal; Wood and Spekkens on fine-tuning. Closest to B: Coecke, Edwards and Spekkens, whose group with four elements against its rival with two times two is nearly our half-step against the unsigned exchange. Credit for these ideas is theirs.
 
 ## Running it
 
-Each folder has a `check.py` (Python 3 with NumPy, S1 also SciPy) that ends with "all as expected". `control/qcompat.py` is the quantum test used by S4. Lean files need Lean 4 with Mathlib unless they have no import; `S3/World.lean` also imports `S3/Veil.lean`.
+Each folder has a `check.py` (Python 3 with NumPy, S1 also SciPy) that ends with "all as expected". `control/qcompat.py` is the quantum test used by S4. Lean files need Lean 4 with Mathlib unless they have no import; `S3/World.lean` also imports `S3/Veil.lean`, and `depth/HD/Three.lean` imports `Capacity.lean` and `Selection.lean` of #2149 (`deterministic-carriers/depth/CO`).
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_

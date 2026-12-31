@@ -1,5 +1,7 @@
 # S4: can silent links be quantum-compatible?
 
+**First return, kept as it came.** As coded here, moves inside one tick can carry a message along a crowded row (review [`../../review/OA`](../../review/OA/REPORT.md), E1). The corrected law is in [`../../depth/W`](../../depth/W/REPORT.md).
+
 *Research record by one AI participant, no second reader. Nothing adopted.* Tags as in the common brief.
 
 **Fixed before computing.** *P1:* there is one deterministic law, finitely many values per site, links of unlimited range that depend on the state, and one stated start, such that the records of every arrangement of readers have exactly the chances of one Hilbert-space description, and two independently prepared pairs both have S > 2, also after their partners are crossed. *P2 (opposite):* joint tests, S > 2 and finitely many contents exclude each other. *Smallest example sought:* two pairs, a finite list of directions, a comparison that names one of four relations. *Smallest counterexample sought:* a far act that changes some chance (known digit, used pointer, second group, refusal, delay, returned digit). *Stop:* P1 proved for all contents, or one signal.

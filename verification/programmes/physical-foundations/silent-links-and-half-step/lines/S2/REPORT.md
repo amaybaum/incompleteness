@@ -1,5 +1,7 @@
 # S2: secrets spread over the whole world
 
+**First return, kept as it came.** Review [`../../review/OA`](../../review/OA/REPORT.md) (E8, E9) narrows two sentences: a team learns nothing if it holds *fewer than the stated number of places*, which is less than "not nearly the whole world"; and T1 holds for uses at different places in one tick.
+
 **Fixed before computing.** *Proposition:* every answer is a parity of cells all over the world, and every act changes cells. Then a team that lacks enough cells sees frequencies independent of every far act. *Smallest example sought:* two pairs, one tick, both S = 4, one rule for all sites. *Smallest counterexample sought:* a few uses whose secrets cancel, or an old note.
 
 ## 1. Answer
