@@ -1,0 +1,34 @@
+Direct copy and forced replay controls
+direct source mismatch in printed formula 2 of 4
+erased switch 16/16, forced cell follows 8/16, physical copy 8/16
+q then H then q recovers first bit on each separate support only
+H C graph charts and all labelled target cuts
+sites 1 supports 2 singular incl zero 3 old order fails 0 repaired fails 0
+  targets 1 committed 3/4 delayed 3/4
+sites 2 supports 6 singular incl zero 10 old order fails 1 repaired fails 0
+  targets 1 committed 3/4 delayed 1
+  targets 2 committed 9/16 delayed 9/16
+sites 3 supports 30 singular incl zero 36 old order fails 9 repaired fails 0
+  targets 1 committed 3/4 delayed 1
+  targets 2 committed 9/16 delayed 3/4
+  targets 3 committed 27/64 delayed 27/64
+sites 4 supports 270 singular incl zero 136 old order fails 55 repaired fails 0
+  targets 1 committed 3/4 delayed 1
+  targets 2 committed 9/16 delayed 1
+  targets 3 committed 27/64 delayed 9/16
+  targets 4 committed 81/256 delayed 81/256
+settings with actual exterior words 22432 point fibres 14428
+Directed admission, two old active pairs and one incoming pair
+forbidden coefficients on branch and test pullbacks 1512 all zero
+re-entry and correlated stream attacks passed
+additional G attack, full hidden starts 1048576 all successful
+Additional claim on the two-site F
+explicit two- and three-site exact preparation controls passed
+sites 2 supports by F count [(0, 6), (1, 17), (2, 35)]
+  conditional minimum length 5
+    H1 F12 H2 F12 H1
+  unconditional minimum length 7
+    H1 F12 H2 C21 F12 H1 C12
+sites 3 supports by F count [(0, 30), (1, 205), (2, 1395)]
+  conditional minimum length 5
+  unconditional minimum length 7

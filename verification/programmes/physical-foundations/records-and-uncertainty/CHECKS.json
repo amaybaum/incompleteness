@@ -1,0 +1,281 @@
+{
+  "runs": [
+    {
+      "exit": 0,
+      "matched": "exploration/first/A/check.txt",
+      "sha256": "0ca21a3aefd61ff1127b8ba02c9fc9e8c32aa2701db896f50549665d6f76770b",
+      "source": "exploration/first/A/check.py",
+      "stdout_sha256": "3509b4910539aeec873c8650735f128d0680704adacbe41d21d159fe82290a48"
+    },
+    {
+      "exit": 0,
+      "matched": "exploration/first/B/check.log",
+      "sha256": "2cb468da6b5635eaf65dfca874f01bf173a1da5322947fe5017b73a519a49fbe",
+      "source": "exploration/first/B/check.py",
+      "stdout_sha256": "279190a9a35f7b1b7bd026188bab37863347a1fae774663d6fc9fdc761254cb3"
+    },
+    {
+      "excluding_cpu_sha256": "6f7e21430d65df74c9dd41b968f6569060fb4d46226b92eac6d7970895f56ed5",
+      "exit": 0,
+      "matched": "exploration/first/C/check.log",
+      "sha256": "3e983b6ed2cade64903b4306111146fb937555643074e8a349349e9aa5fd055c",
+      "source": "exploration/first/C/check.py"
+    },
+    {
+      "exit": 0,
+      "matched": "depth/A/audit.txt",
+      "sha256": "54425486100d602dcc7102b8b284bc69c81d8a6e7419029f854596d1a701ce11",
+      "source": "depth/A/audit.py",
+      "stdout_sha256": "fbe9e9770ed0f1566ffa401b4e38f48acec6a325a494f271bdffd88378047d3f"
+    },
+    {
+      "exit": 0,
+      "matched": "depth/B/audit.log",
+      "sha256": "b2eb20503cc842fd8c9dc568abd6268a175ac2c1d9566a60d0d543fbeec00e5c",
+      "source": "depth/B/audit.py",
+      "stdout_sha256": "d391204ae9bd7acb71cdfd2f02819ac7bb6d0448a014a6ba9c375687aefea9ac"
+    },
+    {
+      "exit": 0,
+      "matched": "depth/C/selection.log",
+      "sha256": "c47410f0314e9c15471053fccdec7cb52bc1c20dfe5e52c534b48fc46156f75c",
+      "source": "depth/C/selection.py",
+      "stdout_sha256": "49c01f271ac39bdce5e9260e5edd82950f5b5e2cb2021cbf99348952f46a03a3"
+    },
+    {
+      "exit": 0,
+      "matched": "depth/writer/explore.txt",
+      "sha256": "0638782fefcbef4b76d9333bc8f501ef824ca5a20cee09367f9b0e8fb2f6c3bd",
+      "source": "exploration/writer/explore.py",
+      "stdout_sha256": "df2f493d4afe4efeba711a230858f5fc8a16436e979a92a139a0b29de86807f1"
+    },
+    {
+      "exit": 0,
+      "matched": "depth/writer/planes.txt",
+      "sha256": "31c33713fe251e4716f5726fde04b639caa8744662b6aeedd3788be85eb2ff88",
+      "source": "exploration/writer/planes.py",
+      "stdout_sha256": "54b21c4cae2f9e243aac4334c3504a3d4271cd3b3468278168137cbc1e4bed56"
+    },
+    {
+      "exit": 0,
+      "matched": "depth/writer/priors.json",
+      "sha256": "8ec24421cf34492ef1e7d2400fb629177dd7428a515fc8de5b634a3675a18af6",
+      "source": "depth/writer/priors.py",
+      "stdout_sha256": "7c9d0cd3ec9a8cd06a8fd951d0dcd67055e6aa48611dc4ace42a5a9ca43a3f9b"
+    },
+    {
+      "exit": 0,
+      "matched": "depth/writer/tables.json",
+      "sha256": "874c137a627c04b86201c54b745765e5b827442351ef8342c49268c9fa9a3038",
+      "source": "depth/writer/tables.py",
+      "stdout_sha256": "92986142256dccea52f6671db3cd4252514333002c54276e98b56e45b937be65"
+    },
+    {
+      "exit": 0,
+      "matched": "opposition/plus/controls.txt",
+      "sha256": "c2e39b2e7bc7f3eb358598c582e516bd6b8f06193c691d9639ed2c9bfbba1a08",
+      "source": "opposition/plus/controls.py",
+      "stdout_sha256": "5bcca548e19251baab5d1e0915a632c1e3c35191f55e35b5fbb240a451e8fdd2"
+    },
+    {
+      "exit": 0,
+      "matched": "opposition/minus/exclusion.txt",
+      "sha256": "a27529ac7d8af8a82d436006086445eb86045a06b40e624deea0693728ffdd77",
+      "source": "opposition/minus/exclusion.py",
+      "stdout_sha256": "cdb9e026c1330aa462472052128dd3eb04e28774410e6c2ac5b4312f462c15ff"
+    },
+    {
+      "exit": 0,
+      "matched": "opposition/stock/RESULTS.txt",
+      "sha256": "22893ccc7778f7fde6ab65ea5998979f85f6b07cb4a67ad45eff619a1869aa6a",
+      "source": "opposition/stock/countercheck.py",
+      "stdout_sha256": "1c7ac903c1b2d38ad13d2c3215474f3e93a0de22873da7ae3820768f78fa0b78"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Passive.other_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Passive.commutes_on_sharp' does not depend on any axioms",
+        "'Passive.active_forces_flip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Passive.undo' depends on axioms: [propext]",
+        "'Passive.collect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Passive.hidden_of_noKnown' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Passive.classification' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sha256": "0112f289b54dfdf115219607a6987d992321c9c5d08eb48d4aaae859a4855cf6",
+      "source": "depth/A/Passive.lean",
+      "stdout_sha256": "561735ebeddbdbf61379b35b0a0c81ec891abe2946518f87ba7096e1119ef0b0"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Records.H_twice' does not depend on any axioms",
+        "'Records.C_twice' does not depend on any axioms",
+        "'Records.H_Q' does not depend on any axioms",
+        "'Records.C_Q' does not depend on any axioms",
+        "'Records.write_by_exchange' does not depend on any axioms",
+        "'Records.copy_twice' does not depend on any axioms",
+        "'Records.persistent' depends on axioms: [propext]",
+        "'Records.reverse_restores' depends on axioms: [propext, Quot.sound]",
+        "'Records.free_direct' does not depend on any axioms",
+        "'Records.free_exterior' does not depend on any axioms",
+        "'Records.physical_exterior' does not depend on any axioms",
+        "'Records.physical_direct' does not depend on any axioms",
+        "'Records.unique_reciprocal' does not depend on any axioms",
+        "'Records.D_involutive_conserves' does not depend on any axioms",
+        "'Records.D_fails' does not depend on any axioms"
+      ],
+      "sha256": "bfae8e3a0e22ddcab33ac3f1e0f85fdced3d24cb02aca6a4cd11926f6c5b1ca5",
+      "source": "depth/A/Records.lean",
+      "stdout_sha256": "59f46379d66708aa80dd64c15a5baf1394c2b70b6d0195beafcb31e8d4524252"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Admission.uniquePreimage' depends on axioms: [propext]",
+        "'Admission.outputProduct' depends on axioms: [propext]",
+        "'Admission.swapLaw' depends on axioms: [propext]",
+        "'Admission.toggleLaw' depends on axioms: [propext]",
+        "'Admission.shearLaw' depends on axioms: [propext]",
+        "'Admission.diagonalTest' depends on axioms: [propext]",
+        "'Admission.feedbackBreaks' does not depend on any axioms"
+      ],
+      "sha256": "6240f81c526b00a90c198308a950eb485965ec881af00c494184f6f894a2530a",
+      "source": "depth/B/Admission.lean",
+      "stdout_sha256": "0e57c18e0baf41018af648e7cd20c62fbb1bcb87e62d67f703de6d7876728f10"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Challenge.oddDirection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Challenge.fixedAffinePair' does not depend on any axioms",
+        "'Challenge.freeFeedback' depends on axioms: [propext]",
+        "'Challenge.H_ok' depends on axioms: [propext]",
+        "'Challenge.C_ok' depends on axioms: [propext]",
+        "'Challenge.exchange_ok' depends on axioms: [propext]",
+        "'Challenge.composed' depends on axioms: [propext]",
+        "'Challenge.shifted' depends on axioms: [propext]",
+        "'Challenge.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Challenge.anchoredRead' depends on axioms: [propext]",
+        "'Challenge.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Challenge.oneLine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Challenge.atCommitment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Challenge.fixedFirstBit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Challenge.equipaired' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Challenge.twins' depends on axioms: [propext]",
+        "'Challenge.retainedOldInput' depends on axioms: [propext]",
+        "'Challenge.twinSelectors' depends on axioms: [propext]",
+        "'Challenge.uncopy' depends on axioms: [propext]"
+      ],
+      "sha256": "08e51dab287cf071b370979c3b52cc002b88546f6d9ba156c84c98fd1b5564bf",
+      "source": "depth/B/Challenge.lean",
+      "stdout_sha256": "eb75b103a24689e52037d90963b1f783bb9717c5212a62664132b1b4367d23ce"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Disclosure.indistinct' depends on axioms: [propext]",
+        "'Disclosure.exact_depth' depends on axioms: [propext, Classical.choice]",
+        "'Disclosure.first_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Disclosure.protected_branch' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Disclosure.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Disclosure.retained_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sha256": "6f1993843edd78c4f23a6805e000a8b172f38f1af733f9ebcc4790ad93205676",
+      "source": "depth/C/Disclosure.lean",
+      "stdout_sha256": "92050f5fd1ca7be69efcf24c84393b3709516e838985316a3a3a9c334cfeb2b0"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Retained.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Retained.replay_ok' depends on axioms: [propext]",
+        "'Retained.recover_all' depends on axioms: [propext, Quot.sound]",
+        "'Retained.copy_by_tests' depends on axioms: [propext]",
+        "'Retained.diagnose' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sha256": "d98fad8edb3e0439480244172dc9cd8865e1163f53895be0fb6b264e11968ee7",
+      "source": "depth/C/Survey.lean",
+      "stdout_sha256": "92a9227492150997e986400eb1935a925cd3ace6d4b317b9a9318dea4a4ccd4e"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Material.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Material.half' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Material.wordBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Material.fair' depends on axioms: [propext, Quot.sound]",
+        "'Material.independent' depends on axioms: [propext, Quot.sound]",
+        "'Material.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Material.bitFaithful' does not depend on any axioms",
+        "'Material.prodFaithful' depends on axioms: [propext]",
+        "'Material.double' depends on axioms: [propext]",
+        "'Material.splitSmall' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sha256": "3954806fe3aaf89f6826569220c07fda7cfdbd75f2df97c489545587d1429427",
+      "source": "depth/writer/Access.lean",
+      "stdout_sha256": "e77e10137112398e9c2de85189b79257f46ae9ab9efe128d83ca990f726ee4f1"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Collision.small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Collision.collision' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "sha256": "3de85b89f0a458ca8c65314200f409cc5b2e1dae857893e5903c71c6f6bb201e",
+      "source": "depth/writer/Collision.lean",
+      "stdout_sha256": "a66a05da3e0c288424c61159aeb3424f6e68c2e7e43e8b3a82fbebfe05fc1c9a"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Compile.combine' does not depend on any axioms",
+        "'Compile.compiler' depends on axioms: [propext, Quot.sound]",
+        "'Compile.synth' depends on axioms: [propext, Quot.sound]"
+      ],
+      "sha256": "4afab5c885e1d3397b63f2b440239efd01093688a4682d502abe3b408a9eb47c",
+      "source": "depth/writer/Compile.lean",
+      "stdout_sha256": "29e9f1146681b6becc59dc38750c5801fd8519b189bbe743019df1de411db17a"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Conveyor.account' does not depend on any axioms",
+        "'Conveyor.allRuns' depends on axioms: [propext]"
+      ],
+      "sha256": "99b86ad846a6ad2f9d4d10c03dd088ec2714050ba417d0e35a666c45ec2df7e8",
+      "source": "depth/writer/Conveyor.lean",
+      "stdout_sha256": "9e94a08c74625c37fac318e01972a0183981db3cfdfed70a26efe9040c0e015f"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Sharp.rows' does not depend on any axioms",
+        "'Sharp.defectPair' does not depend on any axioms",
+        "'Sharp.nonlinear' does not depend on any axioms",
+        "'Sharp.reciprocal' does not depend on any axioms",
+        "'Sharp.wrongOrder' does not depend on any axioms",
+        "'Sharp.defect' does not depend on any axioms",
+        "'Sharp.radical' does not depend on any axioms",
+        "'Sharp.prepare' does not depend on any axioms"
+      ],
+      "sha256": "871170fc88005a1fb5192ae7fa1a21b43277f4ded3f0daca2d5995d9b222bfcb",
+      "source": "depth/writer/Sharp.lean",
+      "stdout_sha256": "6d159ae87b434d1550fe45dda7323be1261b69cdc64676a2064db5f9c3ef26d8"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Opposition.physicalCopy' does not depend on any axioms",
+        "'Opposition.printedFails' does not depend on any axioms",
+        "'Opposition.clearingAfterSwitch' does not depend on any axioms",
+        "'Opposition.defect' does not depend on any axioms",
+        "'Opposition.unchangedPairing' does not depend on any axioms",
+        "'Opposition.twoCalls' does not depend on any axioms"
+      ],
+      "sha256": "2fa749178e63e24fe90d0147ea346172993ec0660719f2c90de8ca6ab55ede2f",
+      "source": "opposition/plus/Controls.lean",
+      "stdout_sha256": "940c19f5c3bd83d7a5d3254698543457fb94b336fbe05d393b827a102111259e"
+    }
+  ]
+}

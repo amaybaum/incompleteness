@@ -1,0 +1,17 @@
+Visible signatures among 16^4 candidates, by number of split rows [(0, 24), (2, 288), (3, 768), (4, 1440)]
+First visible fixed? False
+Exact dead-profile set and count on two slots [((), 106258564644864), ((0,), 1212791390208), ((0, 1, 2), 0), ((0, 1, 2, 3), 63403380965376), ((0, 3), 173946175488), ((1, 2), 173946175488), ((1, 2, 3), 0), ((3,), 1212791390208)]
+Minimum working slots and table-pair counts {2: 437763136697222617123258368, 3: 2499670966272, 'never': 169935749775360}
+Inclusion-exclusion by intersection order [173663512952832, 1254264668160, 36775657472, 12952010752, 3758096384, 1879048192, 536870912, 67108864]
+First visible fixed? True
+Exact dead-profile set and count on two slots [((), 20401094656), ((0,), 4831838208), ((0, 1, 2), 0), ((0, 1, 2, 3), 1761205026816), ((0, 3), 0), ((1, 2), 0), ((1, 2, 3), 0), ((3,), 4831838208)]
+Minimum working slots and table-pair counts {2: 2642906502095962112, 3: 8589934592, 'never': 1782679863296}
+Inclusion-exclusion by intersection order [1894382567424, 108598919168, 7784628224, 2885681152, 939524096, 469762048, 134217728, 16777216]
+Sharp example, slots, (size, classes), classes with known letter 2 [(2, 6), (4, 1)] 0
+Sharp example, slots, (size, classes), classes with known letter 3 [(1, 56), (8, 1)] 56
+Conservation for fixed visible C [('conserving', 1536), ('involutions', 160), ('involutions fixing second p', 16), ('lane separated', 1)]
+Exterior tap length, successful word/visible pairs, total 0 0 4
+Exterior tap length, successful word/visible pairs, total 1 0 16
+Exterior tap length, successful word/visible pairs, total 2 0 64
+Exterior tap length, successful word/visible pairs, total 3 24 256
+All exact checks passed.
