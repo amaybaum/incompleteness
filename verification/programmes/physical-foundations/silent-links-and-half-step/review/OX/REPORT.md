@@ -77,4 +77,4 @@ No reason has been derived. What is established is a list of prices. If inhabita
 ## 8. Strongest objection to this review
 P's link must work out a whole region's past in one tick. Anyone who demands a bounded number of cells per answer removes it, and then DA1's list is probably complete; my proof of that is a sketch, and it needs time and room for the exchanges. World P was tested as contacts plus a link rule, not coded as one cell law.
 
-**Files.** `Exits.lean` (5 statements), `check.py` (2 s), `check.log`, `lean.log`, `py.log`.
+**Files.** `Exits.lean` (5 statements), `check.py` (2 s), `check.log`.

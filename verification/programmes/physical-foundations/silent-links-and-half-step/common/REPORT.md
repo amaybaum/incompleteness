@@ -83,4 +83,4 @@ Two separate gaps remain. *For A:* why the push or the sealed digit is even and 
 *Smallest missing assumption for a real common origin:* one property of a law that yields both "the answers of a test balance exactly" and "the relations of a pair form a list without the full reversal and without a mark". Row 6 shows that even this wouldn't give 2.83.
 **Recommendation.** Report A and B as two results joined by two arrows. If depth is wanted: *a local law with silent links in which pair tests arise from single contacts, and the hand is destroyed by the same event that destroys the unasked alternative.* First kill: H2's E′, where questions scramble the hand, with links added; it must lose the 8. *Stop* when the pair test still names 8, or when the list of relations has to be entered by hand.
 
-**Files.** `Common.lean` (Mathlib, no gaps, standard axioms, `lean.log`); `worlds.py`, `check.py` with `part2.py` (28 s, `check.log`).
+**Files.** `Common.lean` (Mathlib, no gaps, standard axioms); `worlds.py`, `check.py` with `part2.py` (28 s, `check.log`).

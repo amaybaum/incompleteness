@@ -1,0 +1,19 @@
+ok   same table as DA2 True [0.0s]
+ok   acts of a second party on carriers the reader gave away, decisions on all records: silent 150 [0.8s]
+ok   same digits, two orders of far contacts: results differ 12 of 16 digit pairs [0.8s]
+ok   S per setting pair, settings = records of far-linked further carriers, both pairs in one run: 9/4 and 3 where all four occur (11, 5) [1.3s]
+ok   ... but then the two settings can depend on each other ('8 of 24: some setting pair never occurs', [['3/16', '5/16'], ['1/8', '3/8']]) [1.3s]
+ok   preparable from any start by noted contacts: relation 60 (one contact, 1/4) and 0 (three contacts) chance of 0: 1/16 [1.3s]
+ok   best S over the relative relation, x=3 and 4 {3: {'2': 8, '9/4': 4}, 4: {'2': 8, '3': 4}} [2.1s]
+ok   crossed partners, all 16 middle results: mean of the best S 17/8 [2.6s]
+ok   result plus any two-valued function of the used digit: chance of a pair impossible without A 3/8 to 1/2 [2.6s]
+ok   law L, all digits 0 and known, odd turns: every result 0 for every pattern, so silent ({0}, 391, True) [2.8s]
+ok   same digits, links with relation 0: some result changes ({0, 1}, 2281, True) [2.8s]
+ok   known far digit u: B's result unmoved for these (u,d) [(0, 0), (1, 1), (2, 2), (3, 3)] [2.8s]
+ok   x=0..4: weights >= 0, sum 4 for every relation  [2.8s]
+ok   S against x (x need not be whole with finer digits) [('2', 2.0), ('9/4', 2.0), ('5/2', 2.0), ('11/4', 2.0625), ('3', 2.25), ('13/4', 2.4375), ('7/2', 2.625), ('15/4', 2.8125), ('4', 3.0)] [2.9s]
+all as expected
+
+real	0m2.972s
+user	0m2.958s
+sys	0m0.012s

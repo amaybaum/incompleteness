@@ -1,6 +1,6 @@
 # Silent links and the half-step: two parallel investigations
 
-**Status: in progress.** Research record. No premise, manuscript or status change. A1 stays retired. Successor of #2149 (`research/deterministic-carriers`), accepted by the owner as research at `c3c6acd7057b1070e678aff3c115637c04b31526`; it stays open and unmerged with all its qualifications.
+**Status: complete, for the owner's decision.** Research record. No premise, manuscript or status change. A1 stays retired. Successor of #2149 (`research/deterministic-carriers`), accepted by the owner as research at `c3c6acd7057b1070e678aff3c115637c04b31526`; it stays open and unmerged with all its qualifications.
 
 **Goal link (§A.47).** #1973 M1 to M4, with #1958, #2104, #1060 and #2003. Decisions served: can links without a speed limit stay unusable for messages, for reasons found in the law; and does the law supply the local operation that selects the quantum sign rule?
 
@@ -80,20 +80,20 @@ Each line worked without the others' results. The coordinating session rebuilt e
 
 ## Second stage: depth, common mechanism, opponents
 
-Every script and Lean file named here was rebuilt by the coordinating session; no gaps, standard axioms. Three opponents' returns are still outstanding: law L, the half-step results, and the second reading of the corrected exclusion theorem.
+The consolidated answer is in [`ASSESSMENT.md`](ASSESSMENT.md). Every script and Lean file named here was rebuilt by the coordinating session; no gaps, standard axioms.
 
 ### Silent links in depth
 
 | Record | Result | Limits |
 |---|---|---|
 | [Corrected W](depth/W/REPORT.md), reviewed twice in [OA](review/OA/REPORT.md) and [its second part](review/OA/SECOND.md) | S = 14/5 for both pairs with settings made inside the law. No signal beyond the ordinary speed of two places per tick in 21,096 exact runs, in the opponent's own model, or by proof. | An existence result. Two start conditions and two prohibitions are written in. |
-| [One kind of matter](depth/DA2/REPORT.md) (law L) | Devices, tested halves, sources and readers are the same carriers with **one** deterministic contact. S = 9/4 for two pairs in one run. Silent for every plan of contacts with decisions; after any notes all unused digits of all carriers are still even [Lean]. **So no recipe can make a carrier whose next digit is known: this is derived from the contact and the start, not imposed on readers.** A start with a density relaxes to the even law. | A contact shows only its result and uses up for good the digits behind it; that is chosen. Endless digits per carrier or endless new carriers are needed. The quantum value is one whole number put in by hand; the next one gives an equally silent S = 3. |
-| [Exclusion with bounded reading](depth/DA1c/REPORT.md) | One-to-one law, answers that read at most k cells at any distance, contents that can be exchanged with known ones, nothing dead, lasting records: late pairs have S ≤ 2 or some group gets a message [Lean `no_silent_link`]. The conditions can be met together with S = 2 [Lean]. Eight ways out are listed, each with a world. | It isn't a theorem about all finite-alphabet worlds. Room, time and geometry are on paper. |
-| [Opponent OX](review/OX/REPORT.md) | Found a one-to-one world with known devices and readable cells that is silent with S = 4: its link reads the past of a whole region. The earlier list of four ways out ([DA1](depth/DA1/REPORT.md)) was therefore not complete. | That link reads without bound. |
+| [One kind of matter](depth/DA2/REPORT.md) (law L), reviewed in [OL](review/OL/REPORT.md) | Devices, tested halves, sources and readers are the same carriers with **one** deterministic contact. S = 9/4 for two pairs in one run. Silent for every finite plan of the whole world whose decisions use only records, fine digits counted [Lean `silent_exact`]. No recipe can make a carrier whose next digit is known: that is derived from the contact and the start. | That secrecy isn't what makes L silent; the law of chances is chosen so that far contacts exchange. A contact shows only its result; that is chosen too. Endless digits per carrier are needed. The quantum value is one whole number put in by hand; the next one gives an equally silent S = 3. |
+| [Exclusion with bounded reading](depth/DA1c/REPORT.md) | One-to-one law, answers and contacts that use at most k cells at any distance, contents (those used by contacts included) that can be exchanged with known ones, nothing dead, lasting records: late pairs have S ≤ 2 or some group gets a message [Lean `no_silent_link`]. The conditions can be met together with S = 2 [Lean]. Eight ways out are listed, each with an example; for some it is only a model in which that one condition fails. | It isn't a theorem about all finite-alphabet worlds. Room, time and geometry are on paper. |
+| [Opponent OX](review/OX/REPORT.md) | Found a one-to-one world with known devices and readable cells that is silent with S = 4: its link reads the past of a whole region. The [second reading](review/OX/SECOND.md) added a missing condition to the words of the corrected theorem and a better example that meets all conditions. The earlier list of four ways out ([DA1](depth/DA1/REPORT.md)) was therefore not complete. | That link reads without bound. |
 
 ### The half-step in depth
 
-[Additive capacity](depth/HD/REPORT.md) [Lean]: *no single test tells apart more than 2ⁿ preparations of n carriers.* With repeatable, order-free questions and excluded questions left open, two compatible answers then fix the third by one constant. With a half-step on one carrier, no stored list of answers is possible, and for three carriers the Pauli rule follows. A simple local law has the capacity for every n and no half-step; another world has the half-step and lacks the capacity. Given the other conditions, capacity is equivalent to the second demand, so it is plainer wording and not a deeper cause. No law with both was found that doesn't have the sign written in. For three parted carriers both together exclude laws in which each carrier answers from its own question only.
+[Additive capacity](depth/HD/REPORT.md), reviewed in [OB](review/OB/REPORT.md) [Lean]: *no single test tells apart more than 2ⁿ preparations of n carriers.* With repeatable, order-free questions and excluded questions left open, two compatible answers then fix the third by one constant. With a half-step on one carrier, no stored list of answers is possible, and for three carriers the Pauli rule follows. A simple local law has the capacity for every n and no half-step; another world has the half-step and lacks the capacity. Given the other conditions, capacity is equivalent to the second demand, and the half-step is equivalent to the quantum sign: a translation, not an origin. No law with both was found that doesn't have the sign written in. For three parted carriers both together exclude laws in which each carrier answers from its own question only.
 
 ### Common mechanism
 
@@ -105,7 +105,7 @@ See [`literature/notes.md`](literature/notes.md). Closest to A: Valentini (2002)
 
 ## Running it
 
-Each folder has a `check.py` (Python 3 with NumPy, S1 also SciPy) that ends with "all as expected". `control/qcompat.py` is the quantum test used by S4. Lean files need Lean 4 with Mathlib unless they have no import; `S3/World.lean` also imports `S3/Veil.lean`, and `depth/HD/Three.lean` imports `Capacity.lean` and `Selection.lean` of #2149 (`deterministic-carriers/depth/CO`).
+Each folder with calculations has a `check.py` (Python 3 with NumPy, S1 also SciPy) that ends with "all as expected". `control/qcompat.py` is the quantum test used by S4. Lean files need Lean 4 with Mathlib unless they have no import; `S3/World.lean` also imports `S3/Veil.lean`, and `depth/HD/Three.lean` imports `Capacity.lean` and `Selection.lean` of #2149 (`deterministic-carriers/depth/CO`), `review/OB/Together.lean` imports `Capacity.lean`, `review/OL/Bridge.lean` imports `depth/DA2/Depth.lean` and `Links.lean`, and `review/OX/Witness.lean` imports `depth/DA1c/Joined.lean`.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_

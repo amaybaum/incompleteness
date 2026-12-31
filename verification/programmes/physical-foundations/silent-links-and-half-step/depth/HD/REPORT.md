@@ -1,14 +1,14 @@
 # HD: does additive capacity give the second demand?
-*Research record by one AI participant; no second reader. Nothing adopted.* Tags: [Lean] [proof] [finite] = complete check, [sample], [reading], [memory]; U universal, C construction, O open.
+*Research record by one AI participant; reviewed in [`review/OB`](../../review/OB/REPORT.md), whose corrections of wording are entered in the text by the coordinating session. Nothing adopted.* Tags: [Lean] [proof] [finite] = complete check, [sample], [reading], [memory]; U universal, C construction, O open.
 
 **Fixed before computing.** *Proposition:* if at most four preparations of two carriers can be told apart by one test, then XX, ZZ, YY add up to one constant; with a half-step on one carrier the quantum sign follows. *Smallest example:* a quantum pair. *Counterexamples looked for:* one world per dropped hypothesis; a sign-free world that meets both demands. *Stop:* proof plus these worlds. **Reached.**
 
 ## 1. Answer
 1. **Yes. Additive capacity gives the second demand** [Lean, U]. It mentions no sign, no product and no constant. Products appear in the conclusion only.
-2. **Capacity plus a half-step on one carrier gives the quantum sign**: for two carriers as the odd square, for three as the Pauli rule for all questions [Lean].
+2. **Capacity plus a half-step on one carrier gives the quantum sign**: for two carriers as the odd square, for three as the Pauli rule for all questions [Lean]. The half-step must break no link, and the partner's answers must stay put during it. Given the first conditions, the half-step and the sign are the same fact. The conditions can be met together for two carriers [Lean, `review/OB/Together.lean`].
 3. **Neither condition alone contains the sign.** World T has the capacity for every number of carriers and no half-step [Lean]. World E has the half-step and lacks the capacity [finite].
-4. **Capacity alone can come from a local law**: in T it is a consequence of the contact, for every n and every start [Lean]. The half-step alone can too (token world, H1). **Both together come from no law found here.** The one world that has both is programmed.
-5. **For three parted carriers, both together exclude every law in which each carrier answers from its own question only** [Lean]. A deterministic law then needs an influence on parted carriers. So capacity plus half-step does not remove the nonlocal influence; it demands one.
+4. **Capacity alone can come from a local law**: in T it is a consequence of the contact *and of a fresh unknown push for every question*, for every n and all contents [Lean]; a returning push breaks it. The half-step alone can too (token world, H1). **Both together come from no law found here.** The one world that has both is programmed.
+5. **For three parted carriers, both together exclude every law in which each carrier answers from its own question only** [Lean]. This supposes settings independent of the hidden course of events, questions that are always answered, and a preparation that survives parting. A deterministic law then needs an influence on parted carriers. So capacity plus half-step does not remove the nonlocal influence; it demands one.
 6. Capacity is **not an independent explanation** of "two answers fix the third". Under the other hypotheses each implies the other (section 4). It is the same demand in plainer words.
 
 ## 2. Hypotheses and theorems
@@ -47,7 +47,7 @@ A *preparation* is a carrier system with everything done and recorded before, ch
 | **answers last** while nobody acts | a constant that changes at some date. It must then turn a certain answer without a cause. The theorem speaks of preparations tested by the same test, so lasting answers are part of R |
 
 - *Does the constant depend on preparation, history or a hidden hand?* No: it is one number for all preparations of this pair of carriers.
-- *Kinds of matter.* A readable, unchangeable label gives one carrier more than two preparations. It must count as a kind, with capacity counted inside each kind. The constants may then differ from kind to kind. The sum over the six lines may not: it is sX + sZ for each pair of kinds.
+- *Kinds of matter.* A readable, unchangeable label gives one carrier more than two preparations. It must count as a kind, with capacity counted inside each kind. This is allowed only if no available act, the half-step included, changes the kind. World E escapes otherwise: its hand is a kind, the half-step changes it, and the six constants add up to 0 in each pair of kinds.
 - *Marks readable only in comparison* are exactly what N forbids. In E each carrier alone shows 2 preparations, two together 8. With a standard carrier in the laboratory the mark of a single carrier is readable and survives its single questions. In E′ it does not survive (chance 1/2), and carriers prepared apart show nothing. So "a carrier has no property that shows only against a standard" excludes E but not E′. N is needed for *linked* pairs too.
 - *A third system as a helper* is allowed as part of the test if it is the same for all preparations. A helper linked with the carrier counts as a carrier.
 - *Label of the apparatus:* two devices with opposite YY only rename an answer. The sum over the six lines does not change.
@@ -62,7 +62,7 @@ A *preparation* is a carrier system with everything done and recorded before, ch
 
 ## 5. A weaker condition than the half-step
 **`halved_exchange`** [Lean]. *Hypotheses:* (i) a carrier is described by its three frequencies for X, Z, Y, and acts respect mixing; (ii) some exchange of X and Z that keeps Y is *one act on the carrier done twice*. The act may be noisy and may move Y. *Conclusion:* sX + sZ = 1. The reason is short: an act done twice has a determinant that is not negative, the silent mirror has −1.
-- So the turned answer need not be demanded. "The exchange can be done in two equal halves" is enough. The same follows if the exchange is reached by a continuous chain of acts that never becomes singular (determinant stays positive) [proof].
+- So the turned answer need not be demanded. But (i) and (ii) together already exclude definite answers to X, Z, Y on a single carrier, so this is a strong premise that isn't classical (`review/OB`). "The exchange can be done in two equal halves" is enough. The same follows if the exchange is reached by a continuous chain of acts that never becomes singular (determinant stays positive) [proof].
 - T meets (i) with any mixture of its four contents, has the exchange, and cannot halve it, not even with noise. *Without (i)* the condition is empty: T with a clock digit on the carrier halves its silent mirror [finite], and the clock does not show in the three frequencies.
 - *Price:* the half act turns X into a question outside X, Y, Z (no turn of the cube, done twice, is a quarter turn). A demand of continuity of this kind is known from Hardy's axioms [memory].
 - With R, C, O, N, and the exchange leaving other carriers alone, this reads: *capacity adds up, and an exchange can be done by halves* ⇒ the Pauli rule. No sign, no turned answer and no product is mentioned.
@@ -76,7 +76,7 @@ A *preparation* is a carrier system with everything done and recorded before, ch
 | | capacity | half-step | both |
 |---|---|---|---|
 | programmed | yes | yes | yes (room, one place) |
-| available under a law not made for it | yes (T) | yes (token world, E) | **none found**; impossible with stored answers; impossible for three parted carriers without far influence |
+| available under a law not made for it | yes (T, with fresh pushes) | yes (token world, while the dial of a known pusher is unknown; E) | **none found**; impossible with stored answers; impossible for three parted carriers without far influence |
 | required by independent conditions | no | from (i) and (ii) of section 5 | the *sign* is required once both are granted |
 
 **What remains unexplained:** why capacity adds up *in a world that has the half-step*. Capacity is explained in T by digits that leave no room for a half-step. The half-step is explained in the token world by a third digit that breaks the capacity.
