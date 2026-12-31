@@ -1,0 +1,15 @@
+one trial m, use, all states checked 16 False 8192
+train m,k,use,selected inputs 20 5 False 8192
+train m,k,use,selected inputs 24 4 False 8192
+separate continued access, five choices at m=20, use False
+tagged restored T and tagged correct B of 8192, pulse phase +1 4096
+tagged restored T and tagged correct B of 8192, q=1 opposite incoming T 8192
+tagged restored T and tagged correct B of 8192, q=1 opposite incoming B 4096
+one trial m, use, all states checked 18 True 8192
+train m,k,use,selected inputs 20 5 True 8192
+train m,k,use,selected inputs 24 4 True 8192
+separate continued access, five choices at m=20, use True
+tagged restored T and tagged correct B of 8192, pulse phase +1 4096
+tagged restored T and tagged correct B of 8192, q=1 opposite incoming T 8192
+tagged restored T and tagged correct B of 8192, q=1 opposite incoming B 4096
+independent rail control, all a and working p, later use 512

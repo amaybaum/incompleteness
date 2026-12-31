@@ -1,0 +1,7 @@
+N=1, 65536 starts incl. downstream readers, (flag,exact) [((0, 0), 16384), ((0, 1), 16384), ((1, 1), 32768)]
+loaded then back-to-back N=2 pairs, selected starts 8192
+missing charge (0, 2) (flag,exact and correct) [((0, 0), 8), ((0, 1), 8)]
+missing charge (0, 3) (flag,exact and correct) [((0, 0), 4), ((0, 1), 4), ((1, 0), 4), ((1, 1), 4)]
+missing charge (-1, 7) (flag,exact and correct) [((0, 0), 4), ((0, 1), 12)]
+deterministic, observed target minus answer W separation [(3, 32768)]
+first capture, indices 0..4 or 5 (no capture) [(0, 512), (1, 256), (2, 128), (3, 64), (4, 32), (5, 32)]

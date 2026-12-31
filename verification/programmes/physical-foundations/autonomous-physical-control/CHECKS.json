@@ -1,0 +1,528 @@
+[
+  {
+    "source": "depth/A/Occupied.lean",
+    "sha256": "a36514d9caeac2a1b9ca8c8c0699ba89b1149844390846d3244df92e4dcbd783",
+    "exit": 0,
+    "stdout_sha256": "6a820ff2cfe87822b3623b9383ea3742ac840dc75387c3e8cb65abd8697c407f",
+    "printed": [
+      "occupiedTick",
+      "stageSix",
+      "toggle",
+      "read",
+      "erase",
+      "replay",
+      "disabled",
+      "acted",
+      "passenger",
+      "transfer",
+      "pauseOK",
+      "distinctRays",
+      "clean",
+      "repeated",
+      "chargeH",
+      "chargeC",
+      "chargeExchange",
+      "singleNote"
+    ],
+    "inventory": [
+      "'Occupied.occupiedTick' depends on axioms: [propext]",
+      "'Occupied.stageSix' depends on axioms: [propext]",
+      "'Occupied.toggle' depends on axioms: [propext]",
+      "'Occupied.read' depends on axioms: [propext]",
+      "'Occupied.erase' depends on axioms: [propext]",
+      "'Occupied.replay' depends on axioms: [propext]",
+      "'Occupied.disabled' depends on axioms: [propext]",
+      "'Occupied.acted' depends on axioms: [propext]",
+      "'Occupied.passenger' depends on axioms: [propext]",
+      "'Occupied.transfer' depends on axioms: [propext]",
+      "'Occupied.pauseOK' depends on axioms: [propext]",
+      "'Occupied.distinctRays' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Occupied.clean' depends on axioms: [propext]",
+      "'Occupied.repeated' depends on axioms: [propext]",
+      "'Occupied.chargeH' depends on axioms: [propext]",
+      "'Occupied.chargeC' does not depend on any axioms",
+      "'Occupied.chargeExchange' depends on axioms: [propext]",
+      "'Occupied.singleNote' depends on axioms: [propext]"
+    ]
+  },
+  {
+    "source": "depth/A/filled.py",
+    "sha256": "ee8fab0d403915dbdc07fde35249dc1afb813a3f5d4768f9ecf1ef3d86ee1c38",
+    "exit": 0,
+    "stdout_sha256": "a8665c2424d452c7ba666c9b7498b0c06365637ca705e2063c1b71d25b735b55",
+    "matched": "depth/A/filled.txt"
+  },
+  {
+    "source": "depth/A/search.py",
+    "sha256": "398811c7031b3aeb44118c89c931112177c1d5b09c083b07f8fc2159819a5d37",
+    "exit": 0,
+    "stdout_sha256": "2efebcb4f0cab743dc1cc4ee8a019a4a05ae595e99a5d82dbcddbfb0a39880e3",
+    "matched": "depth/A/search.txt"
+  },
+  {
+    "source": "depth/B/Calibration.lean",
+    "sha256": "1ac5385ac99c1bfff991016afdec7072fcddd19312906655a398ae7d92c144ec",
+    "exit": 0,
+    "stdout_sha256": "8f6f5482d3e3e75588d2994415ffa29e51282d5e3760a1615f3b82bc8b3d1402",
+    "printed": [
+      "floor",
+      "replace",
+      "stored",
+      "attempt"
+    ],
+    "inventory": [
+      "'Calibration.floor' depends on axioms: [propext, Quot.sound]",
+      "'Calibration.replace' depends on axioms: [propext]",
+      "'Calibration.stored' depends on axioms: [propext]",
+      "'Calibration.attempt' depends on axioms: [propext]"
+    ]
+  },
+  {
+    "source": "depth/B/Fibres.lean",
+    "sha256": "bbf791571ca79393e11c99fc376a6d40a39fe946b69f3559dc236c36ec0a7fe4",
+    "exit": 0,
+    "stdout_sha256": "bf6d2d808d2ff825d587e8460880270a69e7c7f203f46854ec728ded1885577e",
+    "printed": [
+      "blockPlane",
+      "blockInside",
+      "criterion",
+      "everyRow",
+      "witness"
+    ],
+    "inventory": [
+      "'Fibres.blockPlane' depends on axioms: [propext]",
+      "'Fibres.blockInside' does not depend on any axioms",
+      "'Fibres.criterion' depends on axioms: [propext]",
+      "'Fibres.everyRow' does not depend on any axioms",
+      "'Fibres.witness' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/B/Kernel.lean",
+    "sha256": "c735dbb886e7c2ac5345e1f8e763a89a0563dbcdbaf014ef757dd9877a13091e",
+    "exit": 0,
+    "stdout_sha256": "6c08e202db1aa2ddfa9ce167a5b77c65a4e2c447891c4201cfc216c4c7b93469",
+    "printed": [
+      "dichotomy",
+      "fair",
+      "receiver",
+      "formula",
+      "givenDigit",
+      "allStarts"
+    ],
+    "inventory": [
+      "'Control.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Control.fair' does not depend on any axioms",
+      "'Control.receiver' does not depend on any axioms",
+      "'Control.formula' depends on axioms: [propext]",
+      "'Control.givenDigit' depends on axioms: [propext]",
+      "'Control.allStarts' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/B/Transport.lean",
+    "sha256": "5bc888166c7a8260ab8729e283d7fcb580fd0b3a78eb83fc2e27db0c13b7daa2",
+    "exit": 0,
+    "stdout_sha256": "0b402637f9f5f0eb5d6ce98b580ba9d1a8f8337c2d035ca3f6105c7c9dcc5ebc",
+    "printed": [
+      "uniqueCrossing",
+      "incoming",
+      "coflow",
+      "twelfth",
+      "return24",
+      "coflowWins"
+    ],
+    "inventory": [
+      "'Transport.uniqueCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Transport.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Transport.coflow' does not depend on any axioms",
+      "'Transport.twelfth' depends on axioms: [propext, Quot.sound]",
+      "'Transport.return24' depends on axioms: [propext, Quot.sound]",
+      "'Transport.coflowWins' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/B/checks.py",
+    "sha256": "4695b4afea21a3be34142dcb335a1770c6d0d0c07f0dbbd4ee41fed70dc194b5",
+    "exit": 0,
+    "stdout_sha256": "faa19287a72f028ba309554bd8c3688a86114f66987fb26d2aaa31baffd96ead",
+    "matched": "depth/B/checks.txt"
+  },
+  {
+    "source": "depth/C/Arrival.lean",
+    "sha256": "2740c8766dfb18466ec86fb9ef0bdf13a5dc5275fcac56219ff09bb9dca6ad95",
+    "exit": 0,
+    "stdout_sha256": "daf63d2eb0c047cb5c1077a4d5c59acbb8214e95409dc1d27e62fa7e0cbca2b1",
+    "printed": [
+      "public_limit",
+      "per_start",
+      "recurrence",
+      "certified",
+      "one_reentry",
+      "time_limit",
+      "event_limit",
+      "two_limits",
+      "first_score",
+      "has_both",
+      "sharp"
+    ],
+    "inventory": [
+      "'Arrival.public_limit' depends on axioms: [propext, Quot.sound]",
+      "'Arrival.per_start' depends on axioms: [propext, Quot.sound]",
+      "'Arrival.recurrence' depends on axioms: [propext, Quot.sound]",
+      "'Arrival.certified' depends on axioms: [propext, Quot.sound]",
+      "'Arrival.one_reentry' depends on axioms: [propext, Quot.sound]",
+      "'Arrival.time_limit' depends on axioms: [propext, Quot.sound]",
+      "'Arrival.event_limit' depends on axioms: [propext, Quot.sound]",
+      "'Arrival.two_limits' depends on axioms: [propext, Quot.sound]",
+      "'Arrival.Nested.first_score' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Arrival.Nested.has_both' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Arrival.Nested.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/C/Collision.lean",
+    "sha256": "5a16b10b272496eeb7d099410d5a5b26b447bf220e9b58a8cb656b261fd0913b",
+    "exit": 0,
+    "stdout_sha256": "dae91163df2e0c12d364dd28857f5125dd59ad51774b1125ea609bd464b2ce38",
+    "printed": [
+      "timing_probe",
+      "involution",
+      "short_effect",
+      "two_records",
+      "reset_left",
+      "add_effect",
+      "write_effect",
+      "undo_write",
+      "clean",
+      "signal_effect",
+      "certification"
+    ],
+    "inventory": [
+      "'Collision.timing_probe' depends on axioms: [propext]",
+      "'Collision.involution' does not depend on any axioms",
+      "'Collision.short_effect' depends on axioms: [propext]",
+      "'Collision.two_records' depends on axioms: [propext]",
+      "'Collision.reset_left' depends on axioms: [propext]",
+      "'Collision.add_effect' depends on axioms: [propext]",
+      "'Collision.write_effect' depends on axioms: [propext]",
+      "'Collision.undo_write' depends on axioms: [propext]",
+      "'Collision.clean' depends on axioms: [propext]",
+      "'Collision.signal_effect' depends on axioms: [propext]",
+      "'Collision.certification' depends on axioms: [propext]"
+    ]
+  },
+  {
+    "source": "depth/C/Return.lean",
+    "sha256": "fa58d96af0d1e4352d07e62e704a67f33cc095741785aacd7e0ed06cca3f34e5",
+    "exit": 0,
+    "stdout_sha256": "fdc01bbef0a79d2b9029709e86b1935a3a2b41209a2dd4a82ac0d6017797293f",
+    "printed": [
+      "readout",
+      "two_passes",
+      "any_period",
+      "discharge"
+    ],
+    "inventory": [
+      "'Reentry.readout' depends on axioms: [propext]",
+      "'Reentry.two_passes' depends on axioms: [propext]",
+      "'Reentry.any_period' depends on axioms: [propext]",
+      "'Reentry.discharge' depends on axioms: [propext]"
+    ]
+  },
+  {
+    "source": "depth/C/adversary.py",
+    "sha256": "926145b116007fe8061f25edb75b77e0a787c1ec8d8742bc9d0c4b19cfafd5ca",
+    "exit": 0,
+    "stdout_sha256": "64c5aec0ac6c06dc9860763cf796d8f3911960bf9a3de28bbb98ccc500e3f112",
+    "matched": "depth/C/adversary.txt"
+  },
+  {
+    "source": "depth/writer/Delivery.lean",
+    "sha256": "a459257bb82ff9ce3b747ea157f3c8abe1d87af0ee8409e85778028a7f1dddbb",
+    "exit": 0,
+    "stdout_sha256": "6dad83433e3936654cc9d80f7db121739cf74f0155af0ae310c95efd3913d86b",
+    "printed": [
+      "eject_formula",
+      "together",
+      "ambiguity",
+      "lane_bound",
+      "mark_bound",
+      "pre_formula",
+      "group",
+      "usingTable"
+    ],
+    "inventory": [
+      "'Delivery.eject_formula' does not depend on any axioms",
+      "'Delivery.together' does not depend on any axioms",
+      "'Delivery.ambiguity' does not depend on any axioms",
+      "'Delivery.lane_bound' does not depend on any axioms",
+      "'Delivery.mark_bound' depends on axioms: [propext]",
+      "'Delivery.pre_formula' does not depend on any axioms",
+      "'Delivery.group' does not depend on any axioms",
+      "'Delivery.usingTable' does not depend on any axioms"
+    ]
+  },
+  {
+    "source": "depth/writer/Elastic.lean",
+    "sha256": "18916bb6e743fda14875b516d3911079fb77d8f04ca778773fad4928ec0e4b14",
+    "exit": 0,
+    "stdout_sha256": "9c8d36c60c5bdc5efc10d3b24f0a3059030a1f231ef351eb29e1970e1d1ae422",
+    "printed": [
+      "vacancy",
+      "normalize",
+      "representation",
+      "parity",
+      "readBlank",
+      "recorded",
+      "one",
+      "reuse",
+      "visibleZero"
+    ],
+    "inventory": [
+      "'Elastic.vacancy' depends on axioms: [propext, Quot.sound]",
+      "'Elastic.normalize' depends on axioms: [propext]",
+      "'Elastic.representation' does not depend on any axioms",
+      "'Elastic.parity' depends on axioms: [propext]",
+      "'Elastic.readBlank' does not depend on any axioms",
+      "'Elastic.recorded' depends on axioms: [propext]",
+      "'Elastic.one' depends on axioms: [propext]",
+      "'Elastic.reuse' depends on axioms: [propext]",
+      "'Elastic.visibleZero' does not depend on any axioms"
+    ]
+  },
+  {
+    "source": "depth/writer/Loop.lean",
+    "sha256": "cf3cfbbcb366d6ab559c813aabfc9471a27ce6f232b767880c618fa1515bf093",
+    "exit": 0,
+    "stdout_sha256": "f07eac7fde338e495d481ef6401a47ddbc3b901d6c4f53ece3f297b127a0f188",
+    "printed": [
+      "block",
+      "chain",
+      "ring",
+      "useCopy"
+    ],
+    "inventory": [
+      "'Loop.block' depends on axioms: [propext]",
+      "'Loop.chain' depends on axioms: [propext]",
+      "'Loop.ring' depends on axioms: [propext]",
+      "'Loop.useCopy' depends on axioms: [propext]"
+    ]
+  },
+  {
+    "source": "depth/writer/Observation.lean",
+    "sha256": "0c178dcfd8ea2ca3e177d0473b04256b58d3a75b82893b9fa091a785850d26fd",
+    "exit": 0,
+    "stdout_sha256": "511e43fd48018739c6a22411c48ec845415b917bf60963fa091b65bbd60a44b4",
+    "printed": [
+      "rate",
+      "coverage",
+      "mirrors",
+      "unchanged",
+      "oneContact",
+      "first",
+      "joint",
+      "thickRead",
+      "thickMove",
+      "ceiling",
+      "adaptive"
+    ],
+    "inventory": [
+      "'Surface.rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Surface.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Surface.mirrors' depends on axioms: [propext, Quot.sound]",
+      "'Surface.unchanged' depends on axioms: [propext, Quot.sound]",
+      "'Surface.oneContact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Surface.first' depends on axioms: [propext, Quot.sound]",
+      "'Surface.joint' depends on axioms: [propext, Quot.sound]",
+      "'Surface.thickRead' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Surface.thickMove' depends on axioms: [Quot.sound]",
+      "'Surface.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Surface.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/writer/Parity.lean",
+    "sha256": "5a9599dc506422553f4755775637ca9be6de88e5a77ba6a983ac8b55bfa4fb55",
+    "exit": 0,
+    "stdout_sha256": "0c2fe60bed6de89181f292c459b13decd69fc13eef617a93d1929d0c63785498",
+    "printed": [
+      "equalCells",
+      "invariant",
+      "necessity"
+    ],
+    "inventory": [
+      "'Parity.equalCells' depends on axioms: [propext, Quot.sound]",
+      "'Parity.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Parity.necessity' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/writer/Square.lean",
+    "sha256": "1c4ca14a99c9820cd69bb5a2ccac78018e8ab51add98fd955a3c65daa08d5a7a",
+    "exit": 0,
+    "stdout_sha256": "d81a22a9629490c65bd5c81ff34016dfdac87b097c82ca169996430ee56d8579",
+    "printed": [
+      "weights",
+      "hit",
+      "outgoing",
+      "restored",
+      "everyCorner"
+    ],
+    "inventory": [
+      "'Square.weights' does not depend on any axioms",
+      "'Square.hit' does not depend on any axioms",
+      "'Square.outgoing' depends on axioms: [propext]",
+      "'Square.restored' depends on axioms: [propext]",
+      "'Square.everyCorner' depends on axioms: [propext]"
+    ]
+  },
+  {
+    "source": "depth/writer/elastic.py",
+    "sha256": "50f490a66300abd4655789270c2960404292b15b7e2f17de50023b48b5d8fd37",
+    "exit": 0,
+    "stdout_sha256": "b63d277e11dd33f9e9726c004a5d9760096efc6ac6c800ffb75d6a65c289f261",
+    "matched": "depth/writer/elastic.txt"
+  },
+  {
+    "source": "depth/writer/fibres.py",
+    "sha256": "7c595814ee8fdccc3b22024be0cb827736eb3a12ae0a8689278693a78f23dc77",
+    "exit": 0,
+    "stdout_sha256": "e3d55aa23d3017d0fb64e2293f222225ed041ab9ae2e0129eadf67988d9f1766",
+    "matched": "depth/writer/fibres.txt"
+  },
+  {
+    "source": "depth/writer/patch.py",
+    "sha256": "9932fde76b805524645c1aca2b5d82d49ddf637a9774b1079cd447964b306d47",
+    "exit": 0,
+    "stdout_sha256": "a3d1b8ac5f7930230efb6685174a596b64461ad31d1106a39cbe6f19eb5654eb",
+    "matched": "depth/writer/patch.txt"
+  },
+  {
+    "source": "exploration/first/A/check.py",
+    "sha256": "9d006b4fde2ebc27ce07067ffe2150d497869b1d2849172b6bc913f5132688f5",
+    "exit": 0,
+    "stdout_sha256": "fa2ca31eb295ea96a2858db740bbb7ee0e37fa77af5d906680ad5279f01ebf42",
+    "matched": "exploration/first/A/check.txt"
+  },
+  {
+    "source": "exploration/first/B/check.py",
+    "sha256": "dec8d757b0c7d97171f0895879c47079014df1b409050ad868eb85ca04f57f60",
+    "exit": 0,
+    "stdout_sha256": "47c630e0ef7f6e840426d7196358a7fc2fb67c088e71cb3ef24d4407ea306478",
+    "matched": "exploration/first/B/check.txt"
+  },
+  {
+    "source": "exploration/first/C/check.py",
+    "sha256": "2cd6cbab01d5bc0467cc0e97c6152a0cafb3646e4dfe7cd35f58e3bcda62e601",
+    "exit": 0,
+    "stdout_sha256": "d964574f009d4604bcfff803f1af2956b8457fad5ba9226ab2c5c2f942d3d01a",
+    "matched": "exploration/first/C/check.txt"
+  },
+  {
+    "source": "exploration/paper/path.py",
+    "sha256": "8539e8332f8d42a0c26c7f47fa2df231a5d2e14c88e3feb6fe9b5e6a6a62756f",
+    "exit": 0,
+    "stdout_sha256": "f652f53ec78d65ce37d8c1d0d6072ac0d9e2f8139ff3c02d25651e7d483648ca",
+    "matched": "exploration/paper/path.txt"
+  },
+  {
+    "source": "opposition/math/collision.py",
+    "sha256": "5dfb1c4e1b2f1f4bd2a0cecb4a60acd7a61ef7cf64d375582e14ece105e08822",
+    "exit": 0,
+    "stdout_sha256": "17008b89f737aa7e703ae8845fa633c66f225fe29f0b93d9628478238b64f000",
+    "matched": "opposition/math/collision.txt"
+  },
+  {
+    "source": "opposition/math/crossing.py",
+    "sha256": "b0a56cf74e4f5a0229c86a36d3cf11f49824a2b25562fa6a0a41d6e9f011a09f",
+    "exit": 0,
+    "stdout_sha256": "41faf1789a61bee7ae98ed4f98155fb86416cb2c17335cec4de25cbc1aa437f9",
+    "matched": "opposition/math/crossing.txt"
+  },
+  {
+    "source": "opposition/math/instances.py",
+    "sha256": "345737dd28899528c82ceb9ce1ceee31c48e53d9ab64843bccb0b9c9bbc01fe6",
+    "exit": 0,
+    "stdout_sha256": "5d865bfaf03c98c138bf3638e1a6d52243d19653da6e76e830f7694b72d287f6",
+    "matched": "opposition/math/instances.txt",
+    "witness_inventory": [
+      "writer/Observation 'Sat.attained' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "writer/Parity 'ExampleParity.demo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "B/Calibration 'ExampleTree.demo' depends on axioms: [propext, Quot.sound]",
+      "B/Kernel 'ExampleRow.demo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "B/Transport 'ExampleReturn.demo' depends on axioms: [propext, Quot.sound]",
+      "B/Fibres 'ExampleBlock.demo' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  {
+    "source": "opposition/math/routes.py",
+    "sha256": "5f9530e8a6131bd31a8402fa1877c0edfa79612a783f60bdc9481ebfba8d6079",
+    "exit": 0,
+    "stdout_sha256": "0d020fd18d81da027efc7f7bc589fb39749e9e11d7d0861639fb13d8c04dd714",
+    "matched": "opposition/math/routes.txt"
+  },
+  {
+    "source": "opposition/math/stations.py",
+    "sha256": "b173f8b74cbe3ac69d065e48d277192998642d2eda12cd2bb9944751407c1dca",
+    "exit": 0,
+    "stdout_sha256": "a382d001779af21840edd44bf818a36e18b46c889792a1051819bbd6970362d8",
+    "matched": "opposition/math/stations.txt"
+  },
+  {
+    "source": "opposition/operations/access.py",
+    "sha256": "b41f5958a6513d25f29a6639ca741b168d68f718c96b650561c0cb9e9ff58131",
+    "exit": 0,
+    "stdout_sha256": "1adff9c13b61164ee41224fab3c55f049e0518ef2a781ccbb56b5b17dbf8ec14",
+    "matched": "opposition/operations/access.txt"
+  },
+  {
+    "source": "opposition/operations/cuts.py",
+    "sha256": "ef93c111c35e5a282cda8b15f51af3aa4238040cb2d329427f1b6250e7ed1079",
+    "exit": 0,
+    "stdout_sha256": "a59d9c5e331d1de6c5ca84aa3ccf00d1ccab1cd65adb25f57acf45701fa09607",
+    "matched": "opposition/operations/cuts.txt"
+  },
+  {
+    "source": "opposition/operations/dispatch.py",
+    "sha256": "bb519429e2fdfe9fc7492bd51d0cfb9abc9331991a34ba3b215ed5cfcaa2980d",
+    "exit": 0,
+    "stdout_sha256": "26f7c459f0acc8f56a43e748579b8a61877af6c290e6fffffe2dc7458f705762",
+    "matched": "opposition/operations/dispatch.txt"
+  },
+  {
+    "source": "opposition/operations/location.py",
+    "sha256": "93bc91d1e8b888629250afd5b45018e7039be10faade8ae1b7088c25a0d476bf",
+    "exit": 0,
+    "stdout_sha256": "4874aa102ef00f1d3a2301c057a8ff99be20655057d81fef797bc0082efb1958",
+    "matched": "opposition/operations/location.txt"
+  },
+  {
+    "source": "opposition/physics/drift.py",
+    "sha256": "b3d5d875a48d64387bb677c972ff20314969ad5acec2435fd21e5003a455af1d",
+    "exit": 0,
+    "stdout_sha256": "778626f4afd801458cdb67bed4c36f550559687b72e24c160406c526c72931f7",
+    "matched": "opposition/physics/drift.txt"
+  },
+  {
+    "source": "opposition/physics/occupied.py",
+    "sha256": "a6facd27f68d837d19ecafeacabca888e0b4c94dabe6c40309bcfc7cd0984236",
+    "exit": 0,
+    "stdout_sha256": "07e3b25a9a40ec2ac4ef8225944ddbd95ee5c7c971b1480f787cd6b903e11100",
+    "matched": "opposition/physics/occupied.txt"
+  },
+  {
+    "source": "opposition/physics/rays.py",
+    "sha256": "af7856306b3e40a9d457daa65ada722236456de15fe2746527e165e7e696c3e2",
+    "exit": 0,
+    "stdout_sha256": "5eb52c0866ff7ba73879da50f69edd4d470542fc17040f5b43846107f1bee1de",
+    "matched": "opposition/physics/rays.txt"
+  },
+  {
+    "source": "opposition/physics/square.py",
+    "sha256": "563732c1ee15cbbf7e7bb65d777b811dfad38a30c5c6a3a9a0374793471eacc1",
+    "exit": 0,
+    "stdout_sha256": "66f5c8c0a78121e2ebe817fd327206eb871d1d03efd91247ef7c324da739ac5a",
+    "matched": "opposition/physics/square.txt"
+  }
+]

@@ -1,0 +1,7 @@
+single cycles, every a and twelve participating p, two modes 16384
+full z histories matching factored runs 16
+fifth-round erasures verified 32
+T restored and tagged B note, of 512 {'D': 512, 'still': 256, 'always': 256, 'R zero': 256, 'rear B one': 0, 'L one': 512, 'substitute': 0}
+one-site phase error, of 512 at nominated exits 256
+initial longer sequence 512
+separate continuations reading a nominated released note 192

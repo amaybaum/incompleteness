@@ -1,0 +1,3 @@
+three consecutive blocks, affine traces 512
+W intercepts relative to block start, report 9 and specimen 12
+reader at -2, report at 11 and specimen at 14, separation 3

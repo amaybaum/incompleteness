@@ -1,0 +1,22 @@
+local involutions, including emptiness 100000
+temporary, reverse, surviving copy, two fixed and two adaptive choices 64
+lone meter cases 3072 missing meter 16
+short with qR zero 512 both zero 256 clean 20-tick resets 64
+calibration /64: herald, one success, two success, bad donor, direct rerun 32 48 64 32 0
+k 1 all hits, correct hits, correct first with fallback, starts 4 2 3 4
+k 2 all hits, correct hits, correct first with fallback, starts 8 4 7 8
+k 3 all hits, correct hits, correct first with fallback, starts 16 8 15 16
+k 4 all hits, correct hits, correct first with fallback, starts 32 16 31 32
+k 5 all hits, correct hits, correct first with fallback, starts 64 32 63 64
+k 6 all hits, correct hits, correct first with fallback, starts 128 64 127 128
+k 7 all hits, correct hits, correct first with fallback, starts 256 128 255 256
+nested opportunities 1 hits, correct, first errors, starts 4 2 2 4
+nested opportunities 2 hits, correct, first errors, starts 12 6 2 8
+nested opportunities 3 hits, correct, first errors, starts 28 14 2 16
+nested opportunities 4 hits, correct, first errors, starts 60 30 2 32
+nested opportunities 5 hits, correct, first errors, starts 124 62 2 64
+nested opportunities 6 hits, correct, first errors, starts 252 126 2 128
+nested opportunities 7 hits, correct, first errors, starts 508 254 2 256
+nested opportunities 8 hits, correct, first errors, starts 1020 510 2 512
+wrong q, absent particle, early and late cuts, inverse, extra drift 64
+earlier flag retained by material copy 32

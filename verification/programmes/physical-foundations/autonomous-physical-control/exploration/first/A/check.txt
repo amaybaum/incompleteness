@@ -1,0 +1,17 @@
+local involution checks 600
+reference controls 384
+joint bit and release checks by (D active, s, stock as specified)
+(0, 0, False) 48 224
+(0, 0, True) 16 32
+(0, 1, False) 48 224
+(0, 1, True) 16 32
+(1, 0, False) 40 224
+(1, 0, True) 32 32
+(1, 1, False) 24 224
+(1, 1, True) 32 32
+two successive frames 2048
+controls, each out of 64 [('base forced replay collision', 64), ('block exact target at 8', 32), ('early exact target at 8', 32), ('late exact target at 8', 64), ('missing exact target at 8', 64), ('silent forced replay collision', 64), ('slip exact target at 8', 64)]
+other requests, out of 64 each, complement and zero 64 32
+full working rails by (D active, missing blocker), out of 512 {(1, False): 512, (0, False): 0, (1, True): 0}
+full-rail forced replays with matching exterior 512
+two rounds sharing B, E, R and blockers 512

@@ -1,0 +1,4 @@
+distinct laws 128 unlabelled row tests 3200
+[('gap', 64), ('one', 36), ('safe', 4), ('two', 24)]
+apparatus cases [('gap', 2048), ('one use', 3840), ('two uses', 1536)]
+per two-class law, one use: 32 correct accepted; 16 correct and 16 wrong rejected

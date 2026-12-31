@@ -1,0 +1,3 @@
+Runs with exact same-body return, mark and use 32
+Best simultaneous identification from straight marks 16 of 32
+Best simultaneous identification from all visible bits 24 of 32

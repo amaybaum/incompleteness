@@ -1,0 +1,6 @@
+writer/Observation 'Sat.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+writer/Parity 'ExampleParity.demo' depends on axioms: [propext, Classical.choice, Quot.sound]
+B/Calibration 'ExampleTree.demo' depends on axioms: [propext, Quot.sound]
+B/Kernel 'ExampleRow.demo' depends on axioms: [propext, Classical.choice, Quot.sound]
+B/Transport 'ExampleReturn.demo' depends on axioms: [propext, Quot.sound]
+B/Fibres 'ExampleBlock.demo' depends on axioms: [propext, Quot.sound]
