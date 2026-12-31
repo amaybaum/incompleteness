@@ -1,6 +1,6 @@
 # B2: one carrier and small groups in one place
 
-*Research record by one AI participant, no second reader. Corrected after opponent review X2. Nothing adopted; no premise or status changes.* Tags: [Lean] [proof] = on paper, by me; [finite] complete check; [numerical]; [memory] known result, not looked up. U universal, C construction, O open.
+*Research record by one AI participant, corrected after opponent review X2. Nothing adopted; no premise or status changes.* Tags: [Lean] [proof] = on paper, by me; [finite] complete check; [numerical]; [memory] known result, not looked up. U universal, C construction, O open.
 
 **Fixed before computing.** *Proposition:* a finite deterministic carrier that meets T, E, R, G of #2148 D7 is a digit; with known equipment its questions never exclude each other. *Smallest example sought:* one two-valued carrier with three exclusive questions, or a pair with the Peres–Mermin square, under one lattice law and every equipment pattern. *Smallest counterexample sought:* a finite carrier that meets all four premises and is no digit. *Stop:* proof, construction, or a reason why one place cannot decide the owner's question.
 

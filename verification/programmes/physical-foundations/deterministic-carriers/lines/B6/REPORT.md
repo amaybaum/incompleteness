@@ -27,7 +27,7 @@ Setting: definite marks; the start does not depend on the questions; allowed pre
 **Setting.** A finite group G commutes with the law and leaves equipment, questions and blank notes alone. A two-valued mark can then only be kept or turned over, so each mark carries a sign rule. An **orbit preparation** fixes everything neutral about the start and leaves the rest to a fair element of G. "Symmetry is the only protection" means: all orbit preparations are allowed. An act that records a neutral fact without changing it makes them available, by sorting.
 
 - **Certain or fair** [Lean; U]. In an orbit preparation, every product of marks is either certain or exactly fair. A single mark that turns is fair, whatever A asks. That is the silence.
-- **Two or four** [Lean; U]. S <= 2 or S = 4 for every orbit preparation, also if the sign rule depends on the question. Reason: three correlations that are not fair force the fourth to be certain.
+- **Two or four** [Lean; U]. S <= 2 or S = 4 for every orbit preparation, if the sign rule depends on the own question only. If B's sign may depend on A's question, S = 3 occurs too [Lean `three_is_possible`, `reviews/X2`]. Reason: three correlations that are not fair force the fourth to be certain.
 - **Quantum only if ordinary** [proof; Lean for the main step]. Two wings, one two-valued mark per question, any number of questions. The table contains only 0, +1 and -1. Group questions by their sign rule: products inside a group are certain, products between groups are 0. Quantum theory writes a product as an inner product of unit vectors. If all of these are +1 or -1, the vectors agree up to sign (Lean), so fixed signs times one fair sign per group give the same table.
 - **Marks with d values, symmetry = all permutations** [proof; Lean for the count]. Each pair of questions gives "always equal" or "always different". Quantum vectors for k questions shared by both wings plus one further question per wing are mutually orthogonal, so their number is at most d. Then ordinary colours suffice too. Other symmetries on four or more values: **open**.
 - **Relative signs** [Lean; U]. Let a second charge of B turn with the first. If no orbit preparation of both together signals through the product of B's two *separate* answers, the near answer does not depend on the far question at all, and S <= 2.
@@ -55,7 +55,7 @@ In all 32 the question takes the whole charge away. So the second question is ex
 ## 4. What would stop at the quantum limit?
 | Added to the symmetry | Result |
 |---|---|
-| nothing | 2 or 4 |
+| nothing | 2, 3 or 4 |
 | comparison of two carriers that shows their relative sign and spoils nothing | 2 |
 | comparison whose second note is a coin toss | 4 can remain (#2126) |
 | two equal pairs, two joint questions that agree with separate ones (#2118: S squared <= 8) | 2 |
@@ -82,7 +82,7 @@ In all 32 the question takes the whole charge away. So the second question is ex
 ## 6. Mechanisms examined (all avoid assumption 3)
 | Mechanism | Does it follow from the dynamics? | Verdict | Killer |
 |---|---|---|---|
-| One sign symmetry and a link | fairness of a single mark: yes. Rest: no | 2 or 4; one pair only | relative sign of two carriers |
+| One sign symmetry and a link | fairness of a single mark: yes. Rest: no | 2, 3 or 4; one pair only | relative sign of two carriers |
 | Separate symmetry at each place | yes | protects no record | answers become incomparable |
 | Shifts of hidden digits (additive hidden part) | independence yes, but unreadable cells no | 2 or 4 per preparation | #2125: repeated question, second link, true comparisons |
 | Hidden runner faster than visible carriers | delay: yes | 4, or 2 if asked early | catch the runner; for any finite speed the known results for 3 or 4 parties |

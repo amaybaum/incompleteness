@@ -1,8 +1,8 @@
 # B5: settings made inside a closed deterministic world
-Research draft, nothing adopted; one AI investigator, no second reader. Tags [Lean] [proof] [finite] [numerical] [reading] [memory]. U universal, T typical, C construction, O open. S = CHSH value of the recorded data. "Past" of a record = the start cells that can influence it. "Paper proof" = not in Lean.
+Research draft, nothing adopted; one AI investigator. **Corrected after opponent review X1:** the chances of each setting must be fixed whatever all cells outside its own source hold. Merely using a fresh source isn't enough; S = 7/2 is possible then (`reviews/X1`, section 4 has the full wording). Tags [Lean] [proof] [finite] [numerical] [reading] [memory]. U universal, T typical, C construction, O open. S = CHSH value of the recorded data. "Past" of a record = the start cells that can influence it. "Paper proof" = not in Lean.
 
 ## 1. Answer
-1. **For independent starts, S ≤ 2 is a theorem without the posit "settings independent of the hidden start"** [Lean, U]. Settings and answers may be made inside by any devices under any local law. The posit is replaced by one fact: each setting has a source of chance outside the other wing's past.
+1. **For independent starts, S ≤ 2 is a theorem without the posit "settings independent of the hidden start"** [Lean, U]. Settings and answers may be made inside by any devices under any local law. The posit is replaced by one fact: each setting has a source of chance outside the other wing's past, and its chances are the same whatever all other cells hold.
 2. **A global constraint cannot help more than a few runs** [Lean, U]. If the start is an independent start restricted to an event of chance 1/K, then a mean S near 2√2 in n runs needs about 0.0463·n bits of log₂K. One parity law gives 1 bit, about 21 runs in the whole history of the world. One conserved sum over 10⁸⁰ two-valued cells gives 133 bits, about 2,900 runs.
 3. **Equilibrium does not help either**: the excess over 2 falls exponentially with the distance between the settings and what both wings read, above an explicit temperature [Lean for the bound; paper proof for the decay].
 4. **What remains is built, not natural.** S = 4 is reached if *all* chance in both settings comes from the common past and the devices use this [finite, C], or if a condition on the future is aimed at the devices.
@@ -11,7 +11,7 @@ I recommend: exclude for the classes below; do not pursue as a positive mechanis
 
 ## 2. Setting of the theorems
 **Law:** cells `V` (any number, also infinite), finitely many values each; next value of a cell = fixed function of finitely many cells. Reversible or not. No symmetry is needed.
-**Independent start:** each cell has its own law and the cells are independent. A certainty counts as a law. So any prepared laboratory with sources and stations is included, with chance in some cells.
+**Independent start:** each cell has its own law and the cells are independent. A certainty counts as a law. So a laboratory whose cells are prepared independently is included, with chance in some cells. Usable runs that depend on the setting aren't (`reviews/X1`).
 **Record:** any function of finitely many cells at some tick. Wing A has setting record a and answer q; wing B has b and r. S uses the averages in the runs with given (a, b). Runs without a laboratory are a further value of the setting.
 
 ## 3. Exclusion theorems
@@ -100,7 +100,7 @@ Assumption avoided in all: (2) settings independent of the hidden start. (1), (3
 - Conditions on every cell at the end of time, and constraints on every cell, have a budget that grows with the volume. For these I have only §4 and examples, no general exclusion.
 
 ## 9. Recommendation
-**Consolidate T1 to T5 as an exclusion theorem of the round, after a second reader.** Clean statement: *in a world with a local law, finitely many values and an independent start, embedded wings whose settings each use one fresh source outside the other wing's past cannot violate CHSH; an extra condition of chance 1/K on the start buys at most about log₂K / 0.0463 runs at the quantum value.*
+**Consolidate T1 to T5 as an exclusion theorem of the round, as reviewed in `reviews/X1`.** Clean statement: *in a world with a local law, finitely many values and an independent start, embedded wings whose settings each have fixed chances given all cells outside a source of their own, unread by the other wing, cannot violate CHSH; an extra condition of chance 1/K on the start buys at most about log₂K / 0.0463 runs at the quantum value.*
 **One depth question, optional:** a second-order law, uniform start, and at the end a condition of the same kind on every cell that does not mention devices. Prove S ≤ 2 + (term falling with distance and with time to the end), or find a natural condition with a lasting excess. Stopping rule: a decay proof for one mixing law, or one example without a tailored comparison device.
 **Do not pursue** dependence of the settings as an explanation of quantum behaviour: it can be paid for only by a tailored start, and then it allows every table.
 

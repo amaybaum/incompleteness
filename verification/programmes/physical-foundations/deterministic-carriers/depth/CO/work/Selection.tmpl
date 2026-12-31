@@ -1,0 +1,235 @@
+/-!
+Selection of the sign rule (core Lean, no Mathlib).
+Three carriers in one room. A test is a number p < 64: bits 0,1,2 = X part, bits 3,4,5 = Z part of carriers 1,2,3.
+Two tests are *compatible* when their kicks cancel on each other (`omega p q = false`).
+`b p q` says whether the answers to p, q and p+q (one after the other) add up to 1 instead of 0.
+Hypotheses: b is a function of the set {p, q, p+q} (`symm`, `line`), equal or empty tests give no sign (`self`, `zero`),
+and three pairwise compatible tests can be combined in either order (`assoc`): that is all.
+Theorem: up to renaming the answers (`f`) there are only two rules: no sign at all, or the sign of the Pauli products.
+-/
+/-- number of ones of a three-digit number -/
+def cnt (n : Nat) : Nat := n % 2 + n / 2 % 2 + n / 4 % 2
+/-- compatible iff false -/
+def omega (p q : Nat) : Bool := (cnt ((p &&& 7) &&& (q >>> 3)) + cnt ((p >>> 3) &&& (q &&& 7))) % 2 == 1
+/-- sign of the product of two commuting Hermitian Pauli operators i^(x·z) X^x Z^z -/
+def beta (p q : Nat) : Bool :=
+  let y := fun r : Nat => cnt ((r &&& 7) &&& (r >>> 3))
+  (y p + y q + 2 * cnt ((p >>> 3) &&& (q &&& 7)) + 3 * y (p ^^^ q)) % 4 == 2
+
+structure Consistent (b : Nat → Nat → Bool) : Prop where
+  symm : ∀ p q, b p q = b q p
+  line : ∀ p q, b p q = b p (p ^^^ q)
+  self : ∀ p, b p p = false
+  zero : ∀ p, b p 0 = false
+  assoc : ∀ p q r, p < 64 → q < 64 → r < 64 → omega p q = false → omega p r = false → omega q r = false →
+    (b p q ^^ b (p ^^^ q) r) = (b q r ^^ b p (q ^^^ r))
+
+/-! ### sums of values of b, coded as bits -/
+def ev (g : Nat → Bool) : Nat → Nat → Bool
+  | 0, _ => false
+  | n + 1, m => ((m.testBit n) && g n) ^^ ev g n m
+
+theorem ev_xor (g n a c) : ev g n (a ^^^ c) = (ev g n a ^^ ev g n c) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [ev, Nat.testBit_xor, ih]
+    cases a.testBit n <;> cases c.testBit n <;> cases g n <;> cases ev g n a <;> cases ev g n c <;> rfl
+
+theorem ev_zero (g n) : ev g n 0 = false := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [ev, ih]
+
+theorem ev_bit (g : Nat → Bool) (n i) : ev g n (2 ^ i) = (decide (i < n) && g i) := by
+  induction n with
+  | zero => simp [ev]
+  | succ n ih =>
+    simp only [ev, ih, Nat.testBit_two_pow]
+    by_cases h : i = n
+    · subst h; simp
+    · have : (i < n + 1) ↔ (i < n) := by omega
+      simp [h, this]
+
+def srt (p q : Nat) : Nat × Nat :=
+  let r := p ^^^ q
+  if p < q then (if q < r then (p, q) else if p < r then (p, r) else (r, p))
+  else (if p < r then (q, p) else if q < r then (q, r) else (r, q))
+def code (p q : Nat) : Nat := if p = 0 ∨ q = 0 ∨ p = q then 0 else 2 ^ (64 * (srt p q).1 + (srt p q).2)
+def val (b : Nat → Nat → Bool) (m : Nat) : Bool := ev (fun i => b (i / 64) (i % 64)) 4096 m
+
+theorem val_code {b} (h : Consistent b) {p q : Nat} (hp : p < 64) (hq : q < 64) : val b (code p q) = b p q := by
+  unfold code
+  have l2 : ∀ p q, b p q = b q (p ^^^ q) := by
+    intro p q; rw [h.symm p q, h.line q p, Nat.xor_comm]
+  split
+  · rename_i c
+    unfold val; rw [ev_zero]
+    rcases c with c | c | c
+    · subst c; rw [h.symm]; exact (h.zero q).symm
+    · subst c; exact (h.zero p).symm
+    · subst c; exact (h.self p).symm
+  · have hr : p ^^^ q < 64 := Nat.xor_lt_two_pow (n := 6) hp hq
+    have key : ∀ s : Nat × Nat, s.1 < 64 → s.2 < 64 → b s.1 s.2 = b p q → val b (2 ^ (64 * s.1 + s.2)) = b p q := by
+      intro s h1 h2 h3
+      unfold val; rw [ev_bit]
+      have e1 : (64 * s.1 + s.2) / 64 = s.1 := by omega
+      have e2 : (64 * s.1 + s.2) % 64 = s.2 := by omega
+      have e3 : 64 * s.1 + s.2 < 4096 := by omega
+      simp [e1, e2, e3, h3]
+    apply key
+    · unfold srt; dsimp only; split <;> split <;> (try split) <;> assumption
+    · unfold srt; dsimp only; split <;> split <;> (try split) <;> assumption
+    · unfold srt; dsimp only
+      split
+      · split
+        · rfl
+        · split
+          · exact (h.line p q).symm
+          · exact (h.symm _ _).trans (h.line p q).symm
+      · split
+        · exact h.symm _ _
+        · split
+          · exact (l2 p q).symm
+          · exact (h.symm _ _).trans (l2 p q).symm
+
+/-! ### the certificate -/
+def tri (t : Nat × Nat × Nat) : Nat :=
+  code t.1 t.2.1 ^^^ code (t.1 ^^^ t.2.1) t.2.2 ^^^ (code t.2.1 t.2.2 ^^^ code t.1 (t.2.1 ^^^ t.2.2))
+def okTri (t : Nat × Nat × Nat) : Bool :=
+  decide (t.1 < 64) && decide (t.2.1 < 64) && decide (t.2.2 < 64) && !omega t.1 t.2.1 && !omega t.1 t.2.2 && !omega t.2.1 t.2.2
+
+theorem val_tri {b} (h : Consistent b) (t) (ht : okTri t = true) : val b (tri t) = false := by
+  simp only [okTri, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at ht
+  obtain ⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩ := ht
+  have x1 : t.1 ^^^ t.2.1 < 64 := Nat.xor_lt_two_pow (n := 6) h1 h2
+  have x2 : t.2.1 ^^^ t.2.2 < 64 := Nat.xor_lt_two_pow (n := 6) h2 h3
+  have e := h.assoc _ _ _ h1 h2 h3 h4 h5 h6
+  unfold tri
+  unfold val at *
+  simp only [ev_xor]
+  have c1 := val_code h h1 h2
+  have c2 := val_code h x1 h3
+  have c3 := val_code h h2 h3
+  have c4 := val_code h h1 x2
+  unfold val at c1 c2 c3 c4
+  rw [c1, c2, c3, c4, e]; simp
+
+def base : List (Nat × Nat × Nat) := [
+  @BASE@]
+def cert : List (Nat × Nat × Nat) := [
+  @CERT@]
+
+def comb (c : Nat) : List (Nat × Nat × Nat) → Nat → Nat
+  | [], _ => 0
+  | t :: l, i => (if c.testBit i then tri t else 0) ^^^ comb c l (i + 1)
+
+theorem val_comb {b} (h : Consistent b) (c) : ∀ (l : List (Nat × Nat × Nat)) (i), l.all okTri = true → val b (comb c l i) = false
+  | [], _, _ => by unfold val comb; exact ev_zero _ _
+  | t :: l, i, hl => by
+    simp only [List.all_cons, Bool.and_eq_true] at hl
+    have a := val_tri h t hl.1
+    have r := val_comb h c l (i + 1) hl.2
+    unfold comb; unfold val at *
+    rw [ev_xor, r]
+    split
+    · rw [a]; rfl
+    · rw [ev_zero]; rfl
+
+/-! ### the renaming f and the one free digit eps, both read off from b -/
+def f0 (p : Nat) : Nat := code (p &&& 9) (p &&& 18) ^^^ code (p &&& 27) (p &&& 36)
+def pair (x z : Nat) : Nat := code x z ^^^ (f0 x ^^^ (f0 z ^^^ f0 (x ^^^ z)))
+def eps : Nat := pair 3 24 ^^^ pair 17 10
+def fm (p : Nat) : Nat :=
+  f0 p ^^^ ((if p &&& 18 = 0 then 0 else pair 3 24 ^^^ eps) ^^^ (if p &&& 36 = 0 then 0 else pair 5 40 ^^^ eps))
+
+theorem check : cert.all (fun l =>
+    code l.1 l.2.1 ^^^ (fm l.1 ^^^ (fm l.2.1 ^^^ (fm (l.1 ^^^ l.2.1) ^^^ (if beta l.1 l.2.1 then eps else 0))))
+      == comb l.2.2 base 0) = true := by decide +kernel
+theorem base_ok : base.all okTri = true := by decide +kernel
+/-- every compatible pair has the same sign as its sorted name -/
+theorem cover1 : (List.range 64).all (fun p => (List.range 64).all (fun q =>
+    omega p q || p == 0 || q == 0 || p == q ||
+      (beta p q == beta (srt p q).1 (srt p q).2 && !omega (srt p q).1 (srt p q).2 &&
+        decide (0 < (srt p q).1 ∧ (srt p q).1 < (srt p q).2 ∧ (srt p q).2 < (srt p q).1 ^^^ (srt p q).2)))) = true := by
+  decide +kernel
+/-- the certificate contains every sorted compatible pair -/
+theorem cover2 : (List.range 64).all (fun p => (List.range 64).all (fun q =>
+    omega p q || !decide (0 < p ∧ p < q ∧ q < p ^^^ q) || cert.any (fun l => l.1 == p && l.2.1 == q))) = true := by
+  decide +kernel
+
+/-- **Two rules only.** -/
+theorem two_sign_rules {b} (h : Consistent b) :
+    ∃ (f : Nat → Bool) (e : Bool), ∀ p q, p < 64 → q < 64 → p ≠ 0 → q ≠ 0 → p ≠ q → omega p q = false →
+      b p q = ((f p ^^ f q ^^ f (p ^^^ q)) ^^ (e && beta p q)) := by
+  refine ⟨fun p => val b (fm p), val b eps, ?_⟩
+  -- first for the listed representatives
+  have main : ∀ l ∈ cert, l.1 < 64 → l.2.1 < 64 → b l.1 l.2.1 =
+      ((val b (fm l.1) ^^ val b (fm l.2.1) ^^ val b (fm (l.1 ^^^ l.2.1))) ^^ (val b eps && beta l.1 l.2.1)) := by
+    intro l hl h1 h2
+    have c := beq_iff_eq.mp (List.all_eq_true.mp check l hl)
+    have v := val_comb h l.2.2 base 0 base_ok
+    rw [← c, ← val_code h h1 h2] at *
+    unfold val at *
+    simp only [ev_xor] at v
+    cases hb : beta l.1 l.2.1 <;> simp only [hb, ite_true, ite_false, ev_zero, Bool.false_eq_true] at v ⊢ <;> revert v <;>
+      generalize ev _ 4096 (code l.1 l.2.1) = x1 <;> generalize ev _ 4096 (fm l.1) = x2 <;>
+      generalize ev _ 4096 (fm l.2.1) = x3 <;> generalize ev _ 4096 (fm (l.1 ^^^ l.2.1)) = x4 <;>
+      generalize ev _ 4096 eps = x5 <;> revert x1 x2 x3 x4 x5 <;> decide
+  intro p q hp hq p0 q0 pq ho
+  have c := List.all_eq_true.mp (List.all_eq_true.mp cover1 p (List.mem_range.mpr hp)) q (List.mem_range.mpr hq)
+  simp only [ho, p0, q0, pq, Bool.false_or, Bool.or_eq_true, beq_iff_eq, Bool.and_eq_true, Bool.not_eq_true',
+    decide_eq_true_eq, false_or] at c
+  obtain ⟨⟨hb, hO⟩, hC⟩ := c
+  have hr : p ^^^ q < 64 := Nat.xor_lt_two_pow (n := 6) hp hq
+  have s1 : (srt p q).1 < 64 := by unfold srt; dsimp only; split <;> split <;> (try split) <;> assumption
+  have s2 : (srt p q).2 < 64 := by unfold srt; dsimp only; split <;> split <;> (try split) <;> assumption
+  have c2 := List.all_eq_true.mp (List.all_eq_true.mp cover2 _ (List.mem_range.mpr s1)) _ (List.mem_range.mpr s2)
+  simp only [hO, hC, Bool.false_or, Bool.or_eq_true, beq_iff_eq, Bool.and_eq_true, Bool.not_eq_true',
+    decide_eq_false_iff_not, not_true_eq_false, and_self, false_or, List.any_eq_true] at c2
+  obtain ⟨l, hl, l1, l2⟩ := c2
+  have m := main l hl (l1 ▸ s1) (l2 ▸ s2)
+  rw [l1, l2, ← hb] at m
+  have bb : b (srt p q).1 (srt p q).2 = b p q := by
+    have e := val_code h hp hq
+    have l2 : ∀ p q, b p q = b q (p ^^^ q) := by
+      intro p q; rw [h.symm p q, h.line q p, Nat.xor_comm]
+    unfold srt; dsimp only
+    split
+    · split
+      · rfl
+      · split
+        · exact (h.line p q).symm
+        · exact (h.symm _ _).trans (h.line p q).symm
+    · split
+      · exact h.symm _ _
+      · split
+        · exact (l2 p q).symm
+        · exact (h.symm _ _).trans (l2 p q).symm
+  rw [← bb, m]
+  -- the three names of one line
+  have x1 : p ^^^ (p ^^^ q) = q := by rw [← Nat.xor_assoc, Nat.xor_self, Nat.zero_xor]
+  have x2 : q ^^^ (p ^^^ q) = p := by rw [Nat.xor_comm p q, ← Nat.xor_assoc, Nat.xor_self, Nat.zero_xor]
+  have x3 : (p ^^^ q) ^^^ p = q := by rw [Nat.xor_comm, x1]
+  have x4 : (p ^^^ q) ^^^ q = p := by rw [Nat.xor_comm, x2]
+  have x5 : q ^^^ p = p ^^^ q := Nat.xor_comm _ _
+  unfold srt; dsimp only
+  split <;> split <;> (try split) <;> simp only [x1, x2, x3, x4, x5] <;>
+    cases val b (fm p) <;> cases val b (fm q) <;> cases val b (fm (p ^^^ q)) <;> rfl
+
+/-- Peres–Mermin square: XI IX XX / IZ ZI ZZ / XZ ZX YY. Every renaming gives an even number of signs, beta gives one. -/
+theorem square_no_assignment : ¬ ∃ f : Nat → Bool, ∀ l ∈ [(1,2),(16,8),(17,10),(1,16),(2,8),(3,24)],
+    beta l.1 l.2 = (f l.1 ^^ f l.2 ^^ f (l.1 ^^^ l.2)) := by
+  rintro ⟨f, h⟩
+  have a1 := h (1,2) (by simp); have a2 := h (16,8) (by simp); have a3 := h (17,10) (by simp)
+  have a4 := h (1,16) (by simp); have a5 := h (2,8) (by simp); have a6 := h (3,24) (by simp)
+  have e : beta 1 2 = false ∧ beta 16 8 = false ∧ beta 17 10 = false ∧ beta 1 16 = false ∧ beta 2 8 = false ∧ beta 3 24 = true := by
+    decide
+  obtain ⟨e1, e2, e3, e4, e5, e6⟩ := e
+  simp only [e1, e2, e3, e4, e5, e6] at a1 a2 a3 a4 a5 a6
+  simp only [show (1:Nat) ^^^ 2 = 3 from rfl, show (16:Nat) ^^^ 8 = 24 from rfl, show (17:Nat) ^^^ 10 = 27 from rfl,
+    show (1:Nat) ^^^ 16 = 17 from rfl, show (2:Nat) ^^^ 8 = 10 from rfl, show (3:Nat) ^^^ 24 = 27 from rfl] at a1 a2 a3 a4 a5 a6
+  revert a1 a2 a3 a4 a5 a6
+  cases f 1 <;> cases f 2 <;> cases f 3 <;> cases f 16 <;> cases f 8 <;> cases f 24 <;> cases f 17 <;> cases f 10 <;> cases f 27 <;> decide
+#print axioms two_sign_rules
+#print axioms square_no_assignment

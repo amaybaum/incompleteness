@@ -16,7 +16,7 @@
 
 **Theorem 1** [Lean `all_runs`, `recorded`, U]. (a) All runs counted, silence written as 0 (or as any fixed sign): S ≤ 2. (b) Recorded runs only: **S ≤ 4/η − 2**. If c is the same for all setting pairs, (a) also gives S ≤ 2/c [proof].
 - S = 2√2 needs η ≤ 2(√2 − 1) = 0.828; the control table (2.5) needs η ≤ 8/9; S = 4 needs η ≤ 2/3.
-- The limit is reached at every step tested [finite, C], see the clocks below. The bound itself is known (Garg–Mermin, Larsson) [memory].
+- The clocks below reach the limit at every step tested that contains the usual four settings; the clock with K = 12 doesn't contain them (limit 3, value 5/2) [finite, C]. The bound itself is known (Garg–Mermin, Larsson) [memory].
 
 **Clock law** [finite; K = 12 Lean `control_table`, C]. Both carriers bring the same direction, one of K, all equally likely. The answer is the side on which it lies. Exactly on the border: no click. No parameter is adjusted.
 
@@ -41,7 +41,7 @@
 **Many pairs:** if n independent pairs shall each show 2√2 with uniform c, the share of complete n-fold records is at most 2^(−n/2) [proof]. Quantum theory allows share 1.
 
 ## 3. Would observers notice?
-**Theorem 2** [Lean `no_unmatched` for S; proof in general, U]. *Same setting as above, and the setting that belongs to a run on each side is fixed without influence of the carriers. If in no pair of settings a click lacks its partner, then the recorded runs have one local model and obey every Bell inequality* [Lean `all_bell`, `reviews/X3`]*.* The added hypothesis is needed: carriers that wait until the setting they want is offered reach S = 4 with no unmatched click [Lean `waiting`, `reviews/X3`]. Their trace is in the click times. Reason: the silent starts of each A setting equal those of each B setting, so one and the same set of starts is recorded always. Discarding then depends on no setting.
+**Theorem 2** [Lean `no_unmatched` for S; Lean `all_bell` in `reviews/X3` in general, U]. *Same setting as above, and the setting that belongs to a run on each side is fixed without influence of the carriers. If in no pair of settings a click lacks its partner, then the recorded runs have one local model and obey every Bell inequality* [Lean `all_bell`, `reviews/X3`]*.* The added hypothesis is needed: carriers that wait until the setting they want is offered reach S = 4 with no unmatched click [Lean `waiting`, `reviews/X3`]. Their trace is in the click times. Reason: the silent starts of each A setting equal those of each B setting, so one and the same set of starts is recorded always. Discarding then depends on no setting.
 - Hypotheses: no far influence, one answer per side and run, runs correctly paired, start independent of settings. The first follows from a fixed neighbourhood law, the second from records that aren't changed later. Correct pairing is a demand on record keeping. Free settings are a posit.
 - Knowing the attempts isn't needed. If attempts can be counted by any sign outside the reach of the settings, S ≤ 2 holds for the counted runs [proof: Theorem 1(a) for the starts with that sign].
 - The laws above betray themselves in more ways: in the 12-clock the share of double records depends on both settings (8/12 or 10/12).
@@ -109,4 +109,4 @@ where L = Π(2ᵏ+1) is the number of maximal commuting sets and M the limit der
 ## 8. Recommendation
 **Close "missing runs" as a road to quantum matter.** The scope is fixed-neighbourhood laws, free settings, lasting records, correct pairing. **Close "waves plus thresholds"** likewise for separated wings. If one item is continued: *Theorem 3 with constant average error.* Exact proposition: there are ε, δ > 0 such that error ≤ ε averaged over preparations and questions needs δn² bits. Stop at a proof, or at a code with o(n²) bits. Priority is low: it bounds sizes and builds nothing.
 
-**Files.** `check.py` (about 5 s, "all as expected", log in `check.log`); `Records.lean` (Mathlib, no `sorry`, standard axioms only). On paper only: Theorem 2 beyond S, Theorem 3 except sign and small counts, W4. From memory, to be looked up: Garg–Mermin, Larsson, Larsson–Gill, Gisin–Gisin, Pearle, Karanjai–Wallman–Bartlett, hidden matching.
+**Files.** `check.py` (about 5 s, "all as expected", log in `check.log`); `Records.lean` (Mathlib, no `sorry`, standard axioms only). On paper only: Theorem 3 except sign and small counts, W4. From memory, to be looked up: Garg–Mermin, Larsson, Larsson–Gill, Gisin–Gisin, Pearle, Karanjai–Wallman–Bartlett, hidden matching.

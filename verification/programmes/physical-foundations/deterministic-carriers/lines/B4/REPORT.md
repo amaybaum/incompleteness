@@ -97,4 +97,4 @@ In all rows (2) free settings, (3) no influence in time and (4) all runs counted
 
 Stop this road as an origin of quantum matter: it needs unjustified fine-tuning (matching table, counting rule) and fails for growing size. Keep the two theorems as scoped exclusions. If depth is wanted, one proposition: *the price of copies holds with a positive rate also when copies split unequally and are re-sorted later, if no copy ends and all copies are satisfied.* Without these two conditions it is false (`reviews/X2`). Smallest case: two rounds, one copy splitting into two and another not splitting. Stop at a proof from the parallel-repetition theorem or at a law with polynomially many copies.
 
-Files: `Copies.lean` (Mathlib, no sorry, standard axioms), `check.py` (about 2 s), `modal.py`, `work/` (table search). Checked by its author only.
+Files: `Copies.lean` (Mathlib, no sorry, standard axioms), `check.py` (about 2 s), `modal.py`, `work/` (table search). Reviewed in `reviews/X2`.
