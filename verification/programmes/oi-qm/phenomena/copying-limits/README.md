@@ -1,6 +1,6 @@
 # Readable but uncopyable records
 
-**Status: plan and positive control. No result yet.** Research record only. No premise, manuscript or status change.
+**Status: work in progress.** Lines B and C have delivered first reports. Their opponent is at work, so the statements below may still be narrowed. Line A is running. Research record only. No premise, manuscript or status change.
 
 Goal link (§A.47): #1210 (which limits on copying follow from the dynamics) and #1973.
 
@@ -35,6 +35,15 @@ Every device is counted with its preparation, timing, memory and renewal.
 | C | General reversible dynamics. What does copying cost, compared with reading and repair? | A theorem with exact hypotheses, a case that attains it and a case for each hypothesis that is needed |
 
 Separate opponents review all three lines. A search that finds nothing is reported as "none found in this class".
+
+## First results, review pending
+
+- **The restriction of COPY-1 does not carry over to the rounded rule** (two values per cell). Let every apparatus cell have at most one known slot, and let all other slots of the world be arbitrary. Then the complete state of a cell, both time slices, is held by two disjoint pairs of cells at one tick (Lean: `record/C/Half.lean`, `record/B/HalfKnown.lean`, found independently). With the same preparation the additive rule fails. The restriction of COPY-1 stands for its own rule.
+- **One budget for reading, copying and repair** (Lean: `record/C/Info.lean`, `Budget.lean`). For reversible dynamics it limits how much is held in separate places. The price of a copy depends on the amount of information, not on the kind of question.
+- In completely random surroundings two disjoint parts never both determine anything, not even a classical bit (proof on paper).
+- No source for half-known surroundings was found in the dynamics.
+
+Limits: the half-known devices need many slots with the right known value (47 in one of them), and none of them renews itself. `record/OWN/half_known.py` is a second program for the first result.
 
 ## Positive control
 
