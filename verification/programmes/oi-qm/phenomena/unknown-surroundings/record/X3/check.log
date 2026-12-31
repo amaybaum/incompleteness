@@ -1,0 +1,13 @@
+ok   clean ahead: every later bit read at 18j+3, for all pasts
+ok   wrong cell at slice 0 (1,0,5): all later bits read, delay 0 if past bit 0 is 0, delay 2 if it is 1
+ok   wrong cell at slice 0 (2,2,16): all later bits read, delay 2 if past bit 1 is 0, delay 0 if it is 1
+ok   wrong cell at slice 0 (0,2,12): all later bits read, delay 0 if past bit 1 is 0, delay 6 if it is 1
+     [[3], [21, 85], [39], [57], [75], [95], [113, 177], [131], [149], [167], [187], [205, 269], [223], [241], [259], [279], [297]]
+ok   one mirror, bits 1, 6, 11 asked back: each shown again after 64 ticks, all 17 bits read at fixed ticks
+ok   control: bits 1 and 3 (too close) spoil some later fixed ticks
+ok   empty lane: the empty cell shows bit j at tick 12j; after the last different bit both pasts agree
+ok   reader of W3, one wrong cell, wide box: 444 / 0 / 160 / 44
+ok   endless reader, constant shift allowed: past returns and reading goes on in 50 of 206
+ok   exact T = 5, rho = 0.1: known 0.35653, unknown 0.07942
+ok   sampling program agrees with the exact law 0.3569 0.0789
+all as expected

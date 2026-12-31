@@ -1,0 +1,15 @@
+one request [[3], [21, 85], [39], [57], [75], [95], [113], [131], [149], [167], [185], [203], [221], [239]]
+-- same bit 1 again, second helper pair at time 'at'
+-- bit 1, then another bit j2, all helper times
+h 28 bits 1 and 2 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [39, 107], False, 6), (0, [39, 107], False, 6)]
+h 28 bits 1 and 3 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [57, 125], False, 7), (0, [57, 125], False, 7)]
+h 28 bits 1 and 4 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [75, 143], False, 8), (0, [75, 143], False, 8)]
+h 28 bits 1 and 5 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(0, [95, 159], True, 14)]
+h 28 bits 1 and 6 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [113, 177], False, 10), (0, [113, 177], True, 14)]
+h 28 bits 1 and 7 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [131, 195], False, 11), (0, [131, 195], True, 14)]
+h 36 bits 1 and 2 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [39, 125], False, 7), (0, [39, 125], False, 7)]
+h 36 bits 1 and 3 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [57, 143], False, 8), (0, [57, 143], False, 8)]
+h 36 bits 1 and 4 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [75, 161], False, 9), (0, [75, 161], False, 9)]
+h 36 bits 1 and 5 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [93, 179], False, 10), (0, [93, 179], False, 10)]
+h 36 bits 1 and 6 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(0, [113, 195], True, 14)]
+h 36 bits 1 and 7 (delay, ticks of j2, all others at fixed ticks?, how many bits): [(-4, [131, 213], False, 12), (0, [131, 213], True, 14)]

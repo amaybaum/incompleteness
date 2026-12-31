@@ -1,0 +1,4 @@
+known cells 58 ; shown at tick 4 in 200 of 200
+partner start: inside the block only the bit differs: True ; slices 1, 2, 3 equal everywhere but at n: True
+control, one wrong ring cell in slice 1: right in 0.875
+all as expected

@@ -1,0 +1,9 @@
+Fixed before the runs (W8).
+Idea: news as a FRONT (a large active region growing into dirty calm surroundings), not as a single mark.
+F1 "works at density rho": a seed crosses D >= 10/(8 rho) in at least 90 % of worlds (bit 1), and without seed no spontaneous
+   activity reaches the reader within twice that time in at least 90 % of worlds (bit 0). Everything dirty, seed and reader too.
+F2 the front must be driven by the rule itself; control rho = 0: the front must not move (closure lemma).
+F3 finite seed: nothing touches the box walls before the reader is read, or the walls are exact and stated.
+F4 "tube": a zero channel inside another calm pattern counts as isolating only if the reader outside the tube stays quiet for the same time.
+F5 second program on the raw two-slice rule in full 3-D must agree bit by bit with the fast program on a small box.
+If F1 fails for zeros: report the 1/rho limit as unbroken.

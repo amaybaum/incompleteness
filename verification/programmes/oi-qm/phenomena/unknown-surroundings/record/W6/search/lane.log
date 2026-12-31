@@ -1,0 +1,12 @@
+L 1 contents 2 stay busy 0 (first 0) others empty after tick 3
+L 2 contents 4 stay busy 0 (first 0) others empty after tick 4
+L 3 contents 8 stay busy 0 (first 0) others empty after tick 7
+L 4 contents 16 stay busy 0 (first 0) others empty after tick 8
+L 5 contents 32 stay busy 0 (first 0) others empty after tick 11
+L 6 contents 64 stay busy 0 (first 0) others empty after tick 12
+L 7 contents 128 stay busy 0 (first 0) others empty after tick 15
+L 8 contents 256 stay busy 0 (first 0) others empty after tick 16
+L 9 contents 512 stay busy 0 (first 0) others empty after tick 19
+L 10 contents 1024 stay busy 0 (first 0) others empty after tick 20
+L 11 contents 2048 stay busy 0 (first 0) others empty after tick 23
+L 12 contents 4096 stay busy 0 (first 0) others empty after tick 24

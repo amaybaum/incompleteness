@@ -1,0 +1,4 @@
+slabs A=0 B=0 rho 0.001 depth 24, reader active of 6: t0:0 t40:0 t80:0 t120:0 t160:0 t200:0 t240:0 t280:0 t320:0 t360:0 t400:0 t440:0 t480:0 t520:0 t560:0 t600:0
+slabs A=1 B=0 rho 0.001 depth 24, reader active of 6: t0:0 t40:0 t80:0 t120:0 t160:0 t200:0 t240:3 t280:6 t320:6 t360:6 t400:6 t440:6 t480:6 t520:6 t560:6 t600:6
+slabs A=0 B=1 rho 0.001 depth 24, reader active of 6: t0:0 t40:0 t80:0 t120:0 t160:0 t200:0 t240:4 t280:6 t320:6 t360:6 t400:6 t440:6 t480:6 t520:6 t560:6 t600:6
+slabs A=1 B=1 rho 0.001 depth 24, reader active of 6: t0:0 t40:0 t80:6 t120:6 t160:6 t200:6 t240:6 t280:6 t320:6 t360:6 t400:6 t440:6 t480:6 t520:6 t560:6 t600:6
