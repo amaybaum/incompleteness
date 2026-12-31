@@ -1,0 +1,28 @@
+Two-site baseline plane components [2, 6, 9, 18]
+Conditional and unconditional component sizes [18] [18]
+Minimum calls (any stock predicted, two sites conditional, two sites unconditional)
+[((-1, -1, -1), 720), ((1, 1, 1), 19008), ((2, 2, 2), 432)] (-1 means no detection in the test)
+Two-call defects, multiplicities 6 [72, 72, 72, 72, 72, 72]
+Two-call witness outputs (u,v), (q1,p1,q2,p2) for short and long word
+(0, 0) (0, 0, 0, 0) (0, 0, 0, 0)
+(0, 1) (1, 0, 1, 1) (0, 0, 1, 1)
+(1, 0) (0, 1, 0, 0) (0, 0, 0, 1)
+(1, 1) (1, 1, 1, 1) (0, 0, 1, 0)
+Nonlinear shear, supports before, after one use 240 1704
+Two uses with q=000, terminal states in q+8p coding [0, 16, 50, 2, 32, 48, 18, 34]
+Fixed first visible False component partition terms [483787800576, 4735201443840, 1642489446400, 4735201443840, 160838740606976]
+Minimum 2, minimum 3, protected 437763136697222617123258368 2499670966272 169935749775360
+Fixed first visible True component partition terms [110075314176, 335057780736, 0, 335057780736, 1011078922240]
+Minimum 2, minimum 3, protected 2642906502095962112 8589934592 1782679863296
+2 sites, exterior passive history
+length, successes, cases 0 0 4
+length, successes, cases 1 0 16
+length, successes, cases 2 0 64
+length, successes, cases 3 24 256
+3 sites, exterior passive history
+length, successes, cases 0 0 8
+length, successes, cases 1 0 96
+length, successes, cases 2 0 1152
+length, successes, cases 3 320 13824
+Menus by exact adaptive depth (-1 means impossible) [(-1, 33328), (2, 24516), (3, 1152)]
+Every trial total and safe, each pair immediately separable, fixed list succeeds 3888

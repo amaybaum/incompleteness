@@ -10,3 +10,5 @@ sha256sum -c FIRST.sha256
 ```
 
 Each lead's exploratory check runs with Python 3 in its own directory using `python3 -I -B check.py`. Timing in C is incidental. Use `python3 -I -B explore.py` and `python3 -B planes.py` inside writer for the initial restricted search. The inputs and hypotheses are specified in the adjacent notes. The support size and word printed for an exploratory search can depend on where its stopping rule first fires. The proof in doubling.md is an initial proposal for criticism.
+
+**Correction from opposition.** In doubling.md, apply H at the occupied pivot *before* clearing the remaining p bits with C. The historical hypothesis is left unchanged. See [decisions](../opposition/DECISIONS.md) and [working synthesis](../depth/writer/CONTACTS.md).

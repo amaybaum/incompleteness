@@ -1,0 +1,6 @@
+'Opposition.physicalCopy' does not depend on any axioms
+'Opposition.printedFails' does not depend on any axioms
+'Opposition.clearingAfterSwitch' does not depend on any axioms
+'Opposition.defect' does not depend on any axioms
+'Opposition.unchangedPairing' does not depend on any axioms
+'Opposition.twoCalls' does not depend on any axioms

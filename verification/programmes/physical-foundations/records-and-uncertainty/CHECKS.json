@@ -72,6 +72,27 @@
     },
     {
       "exit": 0,
+      "matched": "opposition/plus/controls.txt",
+      "sha256": "c2e39b2e7bc7f3eb358598c582e516bd6b8f06193c691d9639ed2c9bfbba1a08",
+      "source": "opposition/plus/controls.py",
+      "stdout_sha256": "5bcca548e19251baab5d1e0915a632c1e3c35191f55e35b5fbb240a451e8fdd2"
+    },
+    {
+      "exit": 0,
+      "matched": "opposition/minus/exclusion.txt",
+      "sha256": "a27529ac7d8af8a82d436006086445eb86045a06b40e624deea0693728ffdd77",
+      "source": "opposition/minus/exclusion.py",
+      "stdout_sha256": "cdb9e026c1330aa462472052128dd3eb04e28774410e6c2ac5b4312f462c15ff"
+    },
+    {
+      "exit": 0,
+      "matched": "opposition/stock/RESULTS.txt",
+      "sha256": "22893ccc7778f7fde6ab65ea5998979f85f6b07cb4a67ad45eff619a1869aa6a",
+      "source": "opposition/stock/countercheck.py",
+      "stdout_sha256": "1c7ac903c1b2d38ad13d2c3215474f3e93a0de22873da7ae3820768f78fa0b78"
+    },
+    {
+      "exit": 0,
       "inventory": [
         "'Passive.other_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
         "'Passive.commutes_on_sharp' does not depend on any axioms",
@@ -225,6 +246,36 @@
       "sha256": "99b86ad846a6ad2f9d4d10c03dd088ec2714050ba417d0e35a666c45ec2df7e8",
       "source": "depth/writer/Conveyor.lean",
       "stdout_sha256": "9e94a08c74625c37fac318e01972a0183981db3cfdfed70a26efe9040c0e015f"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Sharp.rows' does not depend on any axioms",
+        "'Sharp.defectPair' does not depend on any axioms",
+        "'Sharp.nonlinear' does not depend on any axioms",
+        "'Sharp.reciprocal' does not depend on any axioms",
+        "'Sharp.wrongOrder' does not depend on any axioms",
+        "'Sharp.defect' does not depend on any axioms",
+        "'Sharp.radical' does not depend on any axioms",
+        "'Sharp.prepare' does not depend on any axioms"
+      ],
+      "sha256": "871170fc88005a1fb5192ae7fa1a21b43277f4ded3f0daca2d5995d9b222bfcb",
+      "source": "depth/writer/Sharp.lean",
+      "stdout_sha256": "6d159ae87b434d1550fe45dda7323be1261b69cdc64676a2064db5f9c3ef26d8"
+    },
+    {
+      "exit": 0,
+      "inventory": [
+        "'Opposition.physicalCopy' does not depend on any axioms",
+        "'Opposition.printedFails' does not depend on any axioms",
+        "'Opposition.clearingAfterSwitch' does not depend on any axioms",
+        "'Opposition.defect' does not depend on any axioms",
+        "'Opposition.unchangedPairing' does not depend on any axioms",
+        "'Opposition.twoCalls' does not depend on any axioms"
+      ],
+      "sha256": "2fa749178e63e24fe90d0147ea346172993ec0660719f2c90de8ca6ab55ede2f",
+      "source": "opposition/plus/Controls.lean",
+      "stdout_sha256": "940c19f5c3bd83d7a5d3254698543457fb94b336fbe05d393b827a102111259e"
     }
   ]
 }

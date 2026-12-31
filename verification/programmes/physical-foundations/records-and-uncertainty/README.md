@@ -2,6 +2,8 @@
 
 [Research issue #2151](https://github.com/amaybaum/incompleteness/issues/2151) · [guiding draft #2152](https://github.com/amaybaum/incompleteness/pull/2152) · WP-2 · 31 December 2026. Scientific working record for owner review. No acceptance, merger, manuscript change or premise follows. Read [PROTOCOL](PROTOCOL.md) first for the prior #2150 boundary, resources and prospective tests.
 
+**Start with the [consolidated assessment and sixteen decisions](ASSESSMENT.md)**. The conditional construction survived opposition after corrections. A passive-log exclusion and a contact that defeats the protection only after reuse delimit the result. [What changed in opposition](opposition/DECISIONS.md) · [one-use theorem](depth/writer/REUSE.md) · [checks and limitations](VERIFY.md).
+
 ## Claims put to opposition
 
 Can a device keep a usable copy and still deliver the microscopic state it claims to know? Test what was recorded, where it is after uncomputation, and when the observer may learn the question.

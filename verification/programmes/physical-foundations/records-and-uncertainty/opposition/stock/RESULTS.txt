@@ -1,0 +1,22 @@
+n 1 full matrices 2 single-site frames modulo exterior basis and offsets 2 maximal exterior spans by k [1]
+all q and prescribed targets, distinct nonempty scored branches 6 of which oriented pairs 6
+n 2 full matrices 72 single-site frames modulo exterior basis and offsets 72 maximal exterior spans by k [3, 1]
+all q and prescribed targets, distinct nonempty scored branches 237 of which oriented pairs 171
+n 3 full matrices 40320 single-site frames modulo exterior basis and offsets 3136 maximal exterior spans by k [7, 7, 1]
+all q and prescribed targets, distinct nonempty scored branches 4676 of which oriented pairs 1757
+flag rank 0 cells 1 splits 15 maximum 2/3
+flag rank 1 cells 30 splits 210 maximum 4/5
+flag rank 2 cells 140 splits 420 maximum 8/9
+flag rank 3 cells 120 splits 120 maximum 16/17
+law mass 23 fixed 14 adaptive 15
+law mass 24 fixed 15 adaptive 16
+protected switch succeeds on [0, 2, 4, 5, 8, 11, 12, 14]
+n 1 top halves 2 no separating shift 0
+n 2 top halves 6 no separating shift 0
+n 3 top halves 70 no separating shift 0
+n 4 top halves 12870 no separating shift 10080
+one physical flag plus nonlinear decoder 112/135
+copy correction 4 starts, unrestricted meter switch 16 starts, 2 forced paths
+one-use OR defect 2 sites 256 ordered pairs
+one-use OR defect 3 sites 4096 ordered pairs
+bare write fails transitivity on labels 0, 1, 8

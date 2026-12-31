@@ -42,6 +42,8 @@ def invoke(rel,command,expected=None):
             raise AssertionError((rel,expected,digest(reference),digest(value)))
         rec["matched"]=expected
     else:
+        if rel=="opposition/plus/Controls.lean" and p.stdout!=(root/"opposition/plus/axioms.txt").read_bytes():
+            raise AssertionError(rel)
         rec["inventory"]=p.stdout.decode().splitlines()
     runs.append(rec)
 
@@ -56,11 +58,14 @@ if args.only!="lean":
         tests["exploration/writer/"+f+".py"]="depth/writer/"+f+".txt"
     for f in ("priors","tables"):
         tests["depth/writer/"+f+".py"]="depth/writer/"+f+".json"
+    tests.update({"opposition/plus/controls.py":"opposition/plus/controls.txt",
+                  "opposition/minus/exclusion.py":"opposition/minus/exclusion.txt",
+                  "opposition/stock/countercheck.py":"opposition/stock/RESULTS.txt"})
     for s,out in tests.items():
         invoke(s,[sys.executable,"-E","-s","-B"],out)
 
 if args.only!="python":
-    for path in sorted(root.glob("depth/*/*.lean")):
+    for path in sorted([*root.glob("depth/*/*.lean"),*root.glob("opposition/*/*.lean")]):
         invoke(path.relative_to(root).as_posix(),[args.lean,"-j1"])
 
 print(json.dumps({"runs":runs},indent=2,sort_keys=True))
