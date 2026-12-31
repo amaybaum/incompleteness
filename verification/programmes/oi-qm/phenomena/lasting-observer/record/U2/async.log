@@ -1,0 +1,5 @@
+all pairs of streams of 9 places, gap >= 4 ticks: 7921 wrong 0
+gap 2 ticks, 60 random pairs of streams of 400 ticks, wrong 60
+gap 4 ticks, 60 random pairs of streams of 400 ticks, wrong 0
+gap 6 ticks, 60 random pairs of streams of 400 ticks, wrong 0
+gap 10 ticks, 60 random pairs of streams of 400 ticks, wrong 0

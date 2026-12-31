@@ -1,0 +1,30 @@
+== Models
+'Models.vote_keeps' does not depend on any axioms
+'Models.repair_reversible' depends on axioms: [propext]
+'Models.cool_keeps' depends on axioms: [propext]
+'Models.hot_loses' does not depend on any axioms
+'Models.tape_keeps' depends on axioms: [propext]
+'Models.record_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Models.fetch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Models.due_often' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Models.ring_keeps' depends on axioms: [propext]
+'Models.pair_keeps' does not depend on any axioms
+'Models.pair_forgets' does not depend on any axioms
+'Models.copies_betray' depends on axioms: [propext, Classical.choice]
+'Models.pairs_silent' depends on axioms: [propext, Classical.choice]
+'Models.pairs_readable' depends on axioms: [propext, Classical.choice]
+'Models.wiped_leaves' does not depend on any axioms
+== Phase
+'Phase.class_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.relation_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.same_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.on_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.window_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Shannon
+'Shannon.disorder_is_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Private
+'Private.private_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Private.certain' depends on axioms: [Classical.choice]

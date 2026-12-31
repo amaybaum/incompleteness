@@ -1,0 +1,9 @@
+A: 72 worlds, bound positive in 10 , violated in 0 ; smallest gap 0.0039
+A control, no errors: left side 0.0 claimed 2.0517 -> fails as it should: True
+B: n=1 d=0.02: factor 1-w = 0.980000, copies reach it exactly and outside shows nothing: True; largest factor in 200 random pairs 0.980000
+B: n=1 d=0.3: factor 1-w = 0.700000, copies reach it exactly and outside shows nothing: True; largest factor in 200 random pairs 0.700000
+B: n=3 d=0.02: factor 1-w = 0.999404, copies reach it exactly and outside shows nothing: True; largest factor in 200 random pairs 0.993982
+B: n=3 d=0.3: factor 1-w = 0.878500, copies reach it exactly and outside shows nothing: True; largest factor in 200 random pairs 0.845917
+B: n=5 d=0.02: factor 1-w = 0.999980, copies reach it exactly and outside shows nothing: True; largest factor in 200 random pairs 0.986318
+B: n=5 d=0.3: factor 1-w = 0.946776, copies reach it exactly and outside shows nothing: True; largest factor in 200 random pairs 0.780338
+all as expected

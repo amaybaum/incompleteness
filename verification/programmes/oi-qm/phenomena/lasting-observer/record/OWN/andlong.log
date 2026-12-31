@@ -1,0 +1,11 @@
+rod, spacing 4 : 8 of 8 word pairs of 40 bits right
+rod, spacing 6 : 8 of 8 word pairs of 40 bits right
+rod, spacing 8 : 8 of 8 word pairs of 40 bits right
+rod, spacing 10 : 8 of 8 word pairs of 40 bits right
+control, spacing 2 : 0 of 8 right
+control, spacing 3 : 3 of 8 right
+all as expected
+
+real	0m19.886s
+user	0m19.741s
+sys	0m0.160s

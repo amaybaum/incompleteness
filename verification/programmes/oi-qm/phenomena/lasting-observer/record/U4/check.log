@@ -1,0 +1,22 @@
+ok   phase: 22 faults, formula = raw rule at all cells and ticks, both phases
+ok   phase: majority of three cells right at every tick, both phases
+ok   phase: the two histories differ by one common flip, so all relations between cells agree
+ok   phase: at most one wrong cell in the plane z=0
+ok   phase: number of outgoing signals = 2 per fault
+ok   phase: fault list read back from the signals alone
+ok   control: a fault at every tick spoils it (wrong cells left near: 92, wrong readings: 1)
+ok   control: stripes only in |z|<=H, H=10,20,30: bit lost at ticks [12, 22, 32], no faults needed
+ok   phase: also in a 5x5 rod in empty space for faults in the inner 9 columns (formula exact)
+ok   control: faults on the faces of the rod do not simply leave
+ok   mirror: signal of a fault at tick 6 is back at its birth place at tick [48]
+ok   mirror: nothing comes back without the mirror, nor without a fault
+ok   mirror: a fault one tick later (other half of the lattice) is not returned
+ok   reader: after use its own surroundings are the same for bit 1 and 0, the lane outside is not
+     d=0.02: after 6 rounds I(bit;observer)=0.659 nat, H(outside|bit)=1.610, lower bound sum d*I=0.081 (minus size)
+ok   law d=0.02: disorder grows by at least d*(order of observer) each round
+ok   law d=0.02: outside carries exactly nothing about the bit (difference 3.3e-16)
+     d=0.2: after 6 rounds I(bit;observer)=0.108 nat, H(outside|bit)=7.014, lower bound sum d*I=0.402 (minus size)
+ok   law d=0.2: disorder grows by at least d*(order of observer) each round
+ok   law d=0.2: outside carries exactly nothing about the bit (difference 5.6e-17)
+ok   cooled closed device, 1 % errors, tick 3000 (bound for unbiased errors: 1115): right 1.000; same device, unbiased: 0.510
+all as expected

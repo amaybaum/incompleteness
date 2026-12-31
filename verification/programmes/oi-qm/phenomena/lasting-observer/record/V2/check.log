@@ -1,0 +1,13 @@
+ok   16 random worlds: outside tells past states (after errors) beyond the observer itself slack 1.517, bound positive in 2
+ok   supply of blank cells: past states after errors T h(d/2) 1.718, bound 0.140
+ok   counterexample: states before the errors (repaired states): outside tells 0 
+ok   least overlap = opposite words = 2 P(majority flipped) for odd n; larger than d^n for n>1 (fractions) 
+ok   n copies + majority + blanks: private bit shrinks by exactly 1-overlap, outside shows 0: the bound is reached 
+     n=3, d=1%: 1/overlap = 6.7e+03 ticks, old bound 1/d^n = 1e6
+     n=11, d=1%: 1/overlap = 7.1e+10 ticks, old bound 1/d^n = 1e22
+     n=101, d=1%: 1/overlap = 7.2e+87 ticks, old bound 1/d^n = 1e202
+ok   surface struck for D ticks: what is known of M is at most outside + (1-d)^(2D) n slack 0.0000
+ok   one window: both <= (1-d^(bD)) both + d^(bD)(outer+eps) slack 0.0063
+ok   control: without the strikes the first line fails in 16 of 40
+ok   chosen summary (parity of all past hits) kept exactly, all 7^4 fault lists, both bits 
+all as expected

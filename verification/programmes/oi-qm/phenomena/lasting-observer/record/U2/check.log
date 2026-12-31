@@ -1,0 +1,25 @@
+ok   raw 3-D: both lanes = explicit field of Word.lean at every cell and slice, AND at 2(p+jq)+2N(j)+1; Q 4
+ok   raw 3-D: both lanes = explicit field of Word.lean at every cell and slice, AND at 2(p+jq)+2N(j)+1; Q 6
+ok   raw 3-D: both lanes = explicit field of Word.lean at every cell and slice, AND at 2(p+jq)+2N(j)+1; Q 8
+ok   control: the same field without the delay does not fit
+ok   raw 3-D, all short words + random; Q 4 words 86 smallest gap 4
+ok   raw 3-D, all short words + random; Q 6 words 22 smallest gap 4
+ok   raw 3-D, all short words + random; Q 20 words 22 smallest gap 18
+ok   Q = 2 fails, e.g. [((0, 1), (1, 1), [], [27])]
+ok   control: a source cell removed, the gate fails
+ok   control: odd arrival tick, the gate fails
+ok   lanes: all 1024 pairs of 5 bits and 3 pairs of 200 bits right; Q 4
+ok   lanes: all 1024 pairs of 5 bits and 3 pairs of 200 bits right; Q 6
+ok   lanes: all 1024 pairs of 5 bits and 3 pairs of 200 bits right; Q 8
+ok   lanes: all 1024 pairs of 5 bits and 3 pairs of 200 bits right; Q 10
+ok   lanes: all 1024 pairs of 5 bits and 3 pairs of 200 bits right; Q 12
+ok   lanes: all 1024 pairs of 5 bits and 3 pairs of 200 bits right; Q 14
+ok   lanes: all 1024 pairs of 5 bits and 3 pairs of 200 bits right; Q 16
+ok   lanes: all 1024 pairs of 5 bits and 3 pairs of 200 bits right; Q 18
+ok   lanes: all 1024 pairs of 5 bits and 3 pairs of 200 bits right; Q 20
+ok   odd Q: contact shows AND of the even-numbered bits only (period 2Q); odd-numbered bits pass unread
+ok   pairs of 5 bits with a meeting that is not isolated within 6 cells; Q 8 : 205
+ok   pairs of 5 bits with a meeting that is not isolated within 6 cells; Q 10 : 0
+ok   one signal added or removed in one lane, Q = 4: only that answer changes, later ones shift by 2 ticks
+time 3 s
+all as expected

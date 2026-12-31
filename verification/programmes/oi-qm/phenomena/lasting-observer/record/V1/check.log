@@ -1,0 +1,13 @@
+ok   raw rule, region of 3 or 4 cells, b outer neighbours, even and odd ticks: never above the bound 72 cases, largest share 0.50
+ok   voting law (irreversible), no outside: knowledge of order volume after 1000 ticks, reversible bound 0 0.713 of 2n ln 2; bit wrong with probability 1.8e-04
+ok   fully correlated errors: n-1 of n bits stay for ever 
+ok   biased errors, law = rest, no outside: 2nJ(pi) stays (Lean term is reached) J(pi)=0.368 per value
+ok   outside that foresees the errors: J = ln 2 with d = 1, stated bound 0 
+ok   reset pipe, one border cell, exact law = 2*sum h((1-d)^k) share of the limit at d=0.3: 0.769
+ok   reset pipe reaches 81 % for small d (first checkpoint said 40 %) d=0.3: 0.770 d=0.1: 0.797 d=0.03: 0.808 d=0.01: 0.812 d=0.003: 0.813
+ok   tilted blocks: share of the limit tends to 1, so the constant is sharp 0.933 0.978 0.991 0.996 0.999
+     helper that learns error syndromes only, best codes, share of the limit: d=0.3: 0.67 d=0.1: 0.58 d=0.01: 0.43 d=0.001: 0.32 d=0.0001: 0.25
+ok   syndrome record has the same law for all 16 messages 
+ok   ignorance of the outside: below d* no region is both possible and limited d*=0.150
+ok   rounded rule: helper at the border keeps 5 layers, not 16; without helper 5 layers melt wrong cells: 0.018 / 0.410 / 0.499
+all as expected

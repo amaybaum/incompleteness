@@ -1,0 +1,2 @@
+stripes d=0.001 L=100 dL=0.10 T=600 | twin wrong 0 | error density front 0.532 mid 0.508 back 0.510 | knowledge>= 0.000 info(message) 0.000 of surface limit (volume cap 0.10)
+8x8     d=0.001 L=100 dL=0.10 T=600 | twin wrong 0 | error density front 0.484 mid 0.480 back 0.423 | knowledge>= 0.000 info(message) 0.000 of surface limit (volume cap 0.10)
