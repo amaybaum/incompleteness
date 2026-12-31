@@ -1,0 +1,135 @@
+--- ADDENDUM-QA1.md	2026-11-24 10:30:16.048414088 +0000
++++ ADDENDUM-QA1-r2.md	2026-11-24 10:35:00.163688731 +0000
+@@ -2,8 +2,10 @@
+ 
+ **Standing.** Author addendum to `FEASIBILITY-R1.md` (sha256
+ `3f597efa2a701e66c6d391aef101654c8f13d7edb7d389a282369c0de4e62f1a`), which it leaves unchanged.
+-Writer: Claude. Not independently reviewed. It is to go to the independent non-author review
+-(ChatGPT) together with the Round 1 report. Paper-only: the addendum runs no computation, adopts no
++Writer: Claude. Revision r2 of `ADDENDUM-QA1.md` (sha256
++`b584593a95baee51e0a08bef45afbec39ae04df8b88991ae77f839d8ffbeaf56`, unchanged). Review standing:
++independent review ACCEPT WITH CHANGES (ChatGPT, relayed by the owner, 2026-11-24); this revision
++applies R1–R4. Paper-only: the addendum runs no computation, adopts no
+ premise, attempts no construction, edits no repository file and makes no GitHub write. It does not
+ read or rely on the A1 retirement plan (#1477) or the ledger-coverage tool. It changes nothing in
+ the A1 retirement programme.
+@@ -38,32 +40,44 @@
+    infinite-lattice results (`phaseQ_ne_heisQ`, `q3_countermodel [Infinite ι]`) show that on an
+    infinite site set the substratum-induced dynamics still supplies no phase, and that finite-region
+    availability does not entail any infinite-support coherent operation. A native mixer therefore
+-   needs a different mechanism; retiring A1 does not supply one.
++   needs a mechanism other than the removal of A1; retiring A1 does not supply one. This does not
++   imply that a Layer-0 change is needed: a mechanism not yet found within the existing dynamics
++   remains possible, in particular for adaptive protocols at `q = 2` (X8, open). That infinite
++   carriers cannot supply native mixing is not proved.
+ 2. **The preparation obstruction splits.** Its core, that reversible autonomous dynamics creates no
+    net preparation supply in a fixed block under an invariant law, does not depend on A1.
+    PREP-REGRESS-1 itself records one escape that exists only without A1: a stationary
+    low-entropy stream entering from spatial infinity (`RESULT.md:285–290`, `:500`). That escape is a
+-   supplied boundary law. A1 retirement makes it admissible. It does not make it native, and
+-   ledger item (iv)'s maximal-entropy selection would not supply it.
++   supplied boundary law. A1 retirement removes the finite-total-budget obstruction to it. It does
++   not establish that such a stream exists physically or that it can be obtained from the
++   framework's existing premises, and ledger item (iv)'s maximal-entropy selection would not
++   supply it.
+ 3. **One obstruction outside Round 1's list does depend on finiteness of the carrier.** Exact
+    infinite-order encoded rotations (`rot`) and the exact continuum qubit theory are excluded on
+    finite carriers. For arbitrary hidden priors the exclusion uses total-carrier finiteness
+    (H-FIN; Perron–Frobenius on a finite stochastic matrix). Under a uniform product hidden law
+    (H-INF-μ) a separate dyadicity argument excludes `rot` without H-FIN. These are exactness
+-   results. A computational benchmark needs only approximate gates, which finite carriers
+-   already admit to any accuracy (`Main:610`). For the native class, `rot` is excluded in any
+-   case by gradedness, independently of A1.
++   results. A computational benchmark needs approximate gates, not exact ones, so these rows do
++   not decide the benchmark question. Finite carriers admit arbitrarily accurate finite-test
++   representations (`Main:610`), with the quantum data supplied; that does not establish that the
++   native dynamics can execute arbitrary approximate gates, or do so efficiently. For the native
++   class within the scope of X6 and X7, `rot` is excluded by gradedness, independently of A1; the
++   adaptive `q = 2` case remains open (X8).
+ 4. **The one finiteness-linked gap in the mixer proofs points the other way.** The gradedness proofs
+    need a bipartite coupling graph. A finite periodic lattice of odd side is not bipartite, and
+    Q-A records "mixing through winding" on such a torus as an unused exception (H-FIN,
+    `Q-A DESIGN.md:307–315`). It lies inside finite carriers, so A1 retirement neither creates nor
+-   removes it. At odd prime `q` Proposition C would still confine any operation it yields to the
+-   classically modelled stabilizer fragment.
++   removes it. At odd prime `q`, for protocols that meet Theorem W's hypotheses (native or NNB
++   linear steps, the R-W identification, ancilla laws whose R-W images are quantum states, P1
++   registration and P3 arming, the `−v` sign), Proposition C would still confine any operation
++   it yields to the classically modelled stabilizer fragment. Outside those hypotheses this
++   record makes no such claim.
+ 5. **Mechanism space.** Retiring A1 leaves the first missing ingredient and the Round 1 label
+    (BLOCKED) unchanged. It admits two candidate directions, which existing records exclude only
+    under finiteness: exact infinite-order encoded operations on infinite carriers with non-product
+    hidden laws, and preparation from an incoming stream at infinity. Both would need new premises:
+-   a hidden or boundary law beyond ledger item (iv). Neither supplies a native mixer.
++   a hidden or boundary law beyond ledger item (iv). Neither supplies a native mixer, and the
++   existence of either is not established.
+ 6. **Dependency recommendation.** #1555 should not depend on the A1 retirement. A non-blocking
+    cross-reference is enough. If the retirement lands, rows R-ROT, R-DIM and P1(d) of §3 are
+    re-read; no other row of this addendum would change.
+@@ -132,7 +146,7 @@
+ | X7 | Q-A node 1 (Lemmas G1, G2): native non-adaptive processes at `q = 2` give no encoded quarter phase with native `X` reads [R] | Stated "on any number of cells and with a hidden sector of any size, finite or not" (`Q-A:39`, `:345`). Lemmas G1, G2 and Q do not use N2 (`Q-A:777`) | **Independent** | Proved impossibility (reviewed paper proof) for non-adaptive native N on bipartite graphs |
+ | X8 | `q = 2`, adaptive: whether every encoded unitary is graded | No proof exists (`MECH-1:650–655`) | **Unclassified** (open question) | Absence |
+ | P1 | PREP-REGRESS-1: no net preparation supply in a fixed block under an invariant law [R, reviewed CONFIRMED] | Node 1 (1.1–1.3) uses invariance of the law, not finiteness; it holds in infinite volume (1.5(d): "1.3 holds"). The global budget of node 2 uses `D(p₀‖u)` with the counting law on a finite `S`. In infinite volume it is replaced by the local form 2.6, under hypothesis H-ν, which "is automatic for finite `S`" and otherwise "a hypothesis to check for each model" (`RESULT.md:375–383`) | **Independent** for the exclusion. The finite total budget `log₂|S|` is **dependent on A1** | Proved [W, reviewed]: no supply created in law by the dynamics |
+-| P1(d) | The incoming-stream escape | Exists only "without A1": a Bernoulli product law shifted in from infinity supplies readiness at a constant rate; "escape from the finite total budget only; the supply is the law of the incoming stream, a boundary condition at spatial infinity" (`RESULT.md:285–290`); an incoming stream "needs A1 to fail" (`:500`) | **Dependent on A1**: A1 closes this route, and this use was located in the record | Not a mechanism. It is a supplied boundary law, singular to the product-uniform law, so it is not what ledger item (iv)'s maximal-entropy selection supplies [W] |
++| P1(d) | The incoming-stream escape | Exists only "without A1": a Bernoulli product law shifted in from infinity supplies readiness at a constant rate; "escape from the finite total budget only; the supply is the law of the incoming stream, a boundary condition at spatial infinity" (`RESULT.md:285–290`); an incoming stream "needs A1 to fail" (`:500`) | **Dependent on A1**: A1 closes this route, and this use was located in the record | Not a mechanism. Retiring A1 removes the finite-total-budget obstruction only; it does not establish that such a stream exists physically or follows from existing premises. It is a supplied boundary law, singular to the product-uniform law, so it is not what ledger item (iv)'s maximal-entropy selection supplies [W] |
+ | P2 | `DECISION.md:3`: the first missing operation is a native producer of the joint ready precursor; the first record cannot be read from the same four coordinates at re-arming [R] | The fixed binary ring of length `L ≥ 9` is the stated model. The source gap is an absence of evidence for a producer. The re-arming argument uses one tick's bijectivity and a fixed read function of four coordinates, with no total count. The `2^{−8}` counting-law comparison is a control, not a premise | **Independent** | Absence (source gap), together with a proved limitation for a fixed read function on the stated ready signatures |
+ | B1 | Cone lemma and Bell–lattice corollary, `|S_CHSH| ≤ 2` (`Main:368`, `:420`) [P] | The first form of `Main:368` uses finiteness of the site set `V`, and `Main:420(1)` uses a finite site set. `Main:368` also proves the induction "on a site set `V` of any cardinality" when every output reads a finite reading set, and `Main:420(2)` states the bound "on a site set of any cardinality" with finite setting and readout regions. Census D30 and line 534 classify it as **A** ("the proof edge uses the causal cone, not total finiteness") | **Independent** (the arbitrary-cardinality form) | Proved bound for the stated class: nearest-neighbour update, wing-local interventions, finite regions, measurement independence |
+ | B2 | AW-B6, efficiency side: polynomial dependency sets and a samplable prior (BQP-P5 [RR]) | The cone part needs uniformly bounded reading sets, not A1. The samplable prior H2 is the counting measure "on finite representatives only; on ℤ^d, product uniform is an added hypothesis" (BQP-P4 §1.1 [RR]; `Main:736`, ledger (iv)) | Cone part **independent**. The prior part **depends on A1** for its normalization and becomes a separate hypothesis without A1 | Not an obstruction to a mechanism; a condition for efficient classical simulation |
+@@ -142,8 +156,8 @@
+ | Row | Statement | Where finiteness enters | A1 class | Status |
+ |---|---|---|---|---|
+ | R-ROT | Exact infinite-order encoded rotation `rot` (`cos φ = 3/5`) | AP1 §5.3 (`:960–976`): on a finite ontic carrier `Λ` the encoded action is one stochastic matrix `Γ`; Perron–Frobenius makes `P_j` periodic plus vanishing, and Niven's theorem excludes that. The Q-A ledger names the finite-carrier form H-FIN, "finiteness of the total carrier" (`:787`), and applies AP1 §5.3 "only under H-FIN" for non-uniform priors (`:646–651`). Under H-INF-μ the dyadicity of counts on a finite cone excludes `rot` without H-FIN | **Dependent on A1** for arbitrary hidden priors (the use is located: finite `Γ`). **Independent** under a uniform product hidden law | Proved impossibility on finite carriers, and under product laws on finite cones. For infinite carriers with non-product laws: not excluded (absence). Hardy's theorem requires infinitely many ontic states for a qubit's pure states and projective measurements (AP1 `:982–989`, imported) |
+-| R-DIM | "no fixed finite carrier can reproduce the entire exact continuum operational theory of even a qubit" (`Main:572`, `:612` item (3)) | The hypothesis is a fixed finite carrier; its unbounded-dimension half is imported. A1 would make every carrier finite | **Dependent on A1** in its application to nature. The theorem itself is about finite carriers | Proved impossibility for fixed finite carriers. Exactness only: the finite-test density corollary (`Main:610`) gives arbitrary finite accuracy on finite carriers |
+-| R-WIND | Odd-side periodic torus: gradedness can fail through winding | Bipartiteness fails only on finite periodic lattices of odd side. "Mixing through winding needs a finite carrier (Substratum A1 ...) and ... coherent use of the whole torus over at least `L` ticks"; recorded as exception H-FIN and "not used" (`Q-A:307–315`) | Not an obstruction. The open loophole requires a finite carrier: it exists under A1 and is unaffected by retirement | Unanalysed. At odd `q` Theorem W and Proposition C (`MECH-1:467`, `:751`) keep any operation it yields in the stabilizer fragment [W, reading of their hypotheses, which do not require bipartiteness] |
++| R-DIM | "no fixed finite carrier can reproduce the entire exact continuum operational theory of even a qubit" (`Main:572`, `:612` item (3)) | The hypothesis is a fixed finite carrier; its unbounded-dimension half is imported. A1 would make every carrier finite | **Dependent on A1** in its application to nature. The theorem itself is about finite carriers | Proved impossibility for fixed finite carriers. Exactness only: the finite-test density corollary (`Main:610`) gives arbitrarily accurate finite-test representations on finite carriers, with supplied quantum data; it does not show that native dynamics executes approximate gates |
++| R-WIND | Odd-side periodic torus: gradedness can fail through winding | Bipartiteness fails only on finite periodic lattices of odd side. "Mixing through winding needs a finite carrier (Substratum A1 ...) and ... coherent use of the whole torus over at least `L` ticks"; recorded as exception H-FIN and "not used" (`Q-A:307–315`) | Not an obstruction. The open loophole requires a finite carrier: it exists under A1 and is unaffected by retirement | Unanalysed. At odd `q`, for protocols meeting Theorem W's hypotheses (native or NNB linear steps; R-W identification; ancilla laws with quantum-state R-W images, P2 included; P1, P3; the `−v` sign), Theorem W and Proposition C (`MECH-1:467`, `:751`) keep any operation it yields in the stabilizer fragment [W, reading of their hypotheses, which do not require bipartiteness] |
+ 
+ ***
+ 
+@@ -163,17 +177,24 @@
+ read/write dynamics with configuration readout acts by monomial (graded) operations. This matches
+ #1211's reviewed finding FI-1 (c.6742071797), stated "on any finite carrier with a bijection", with
+ the exclusion's mechanism given as the monomial form, not the finiteness. In the owner's words, the
+-obstruction survives without A1, so a different mechanism is needed.
++obstruction survives without A1, so a mechanism other than the removal of A1 is needed. That does
++not make a Layer-0 change necessary. The open cases include adaptive protocols at `q = 2` (X8),
++non-bipartite native graphs beyond those analysed (R-WIND), and native mixing on infinite carriers,
++whose impossibility is not proved; a mechanism within the existing dynamics may yet be found there.
+ 
+ **What A1 retirement does admit (candidates only; each would need a new premise).**
+ 1. *Exact infinite-order encoded operations on infinite carriers* (R-ROT, R-DIM). The finite-carrier
+    exclusions no longer apply to infinite carriers with non-product hidden laws. A hidden law outside
+    ledger item (iv) and H-INF-μ is a new premise. Any mechanism of this kind must also escape X6/X7's
+-   gradedness, which A1 retirement does not touch. #1555 needs approximate gates, which finite
+-   carriers already admit (`Main:610`), so exactness does not bear on the benchmark.
++   gradedness, which A1 retirement does not touch. #1555 needs approximate gates, not exact ones,
++   so exactness does not decide the benchmark. That finite carriers admit arbitrarily accurate
++   finite-test representations (`Main:610`) does not show that the native dynamics executes
++   approximate gates, or does so efficiently.
+ 2. *Preparation from a stationary incoming low-entropy stream* (P1(d)). This is a boundary law at
+    spatial infinity. It is not produced by the dynamics, it is singular to the product-uniform law,
+-   and specifying it is a new premise.
++   and specifying it is a new premise. Retiring A1 removes the finite-total-budget obstruction to
++   it; it does not establish that such a stream exists physically or can be obtained from the
++   framework's existing premises.
+ 
+ Neither candidate supplies the coherent mixer. Under §A.29 each would be judged as a Layer-0
+ revision: an advance statement of the results it preserves, and at least one independent prediction.
+@@ -211,11 +232,13 @@
+   open it. Classification: NEW for #1555: it sharpens Round 1 §5's scope statement on non-bipartite
+   graphs.
+ - **AW-QA1-3 (exactness versus approximation).** The obstructions that do depend on finiteness
+-  (R-ROT, R-DIM) concern exact statistics. A computational benchmark needs ε-approximation, which
+-  finite carriers admit. Classification: ELABORATING (QOPS AW-QOPS-1 [RR]; `Main:610`).
++  (R-ROT, R-DIM) concern exact statistics. A computational benchmark needs ε-approximation. Finite
++  carriers admit ε-accurate finite-test representations with supplied data; native executability
++  of approximate gates, and its efficiency, are not established. Classification: ELABORATING (QOPS AW-QOPS-1 [RR]; `Main:610`).
+ - **AW-QA1-4 (the incoming stream and ledger item (iv)).** P1(d) requires a non-uniform law at
+   infinity. Ledger item (iv)'s maximal-entropy selection would not supply it, so the route trades
+-  A1 for a change to the measure posit. Classification: NEW cross-programme marker for #866 and
++  A1 for a change to the measure posit. Retiring A1 removes only the finite-total-budget
++  obstruction; the stream's existence is not established. Classification: NEW cross-programme marker for #866 and
+   #1055; [W].
+ 
+ ***

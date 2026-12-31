@@ -1,0 +1,54 @@
+--- ADDENDUM-QA1-r2.md	2026-11-24 10:35:00.163688731 +0000
++++ ADDENDUM-QA1-r3.md	2026-11-24 10:46:12.132710530 +0000
+@@ -2,10 +2,13 @@
+ 
+ **Standing.** Author addendum to `FEASIBILITY-R1.md` (sha256
+ `3f597efa2a701e66c6d391aef101654c8f13d7edb7d389a282369c0de4e62f1a`), which it leaves unchanged.
+-Writer: Claude. Revision r2 of `ADDENDUM-QA1.md` (sha256
+-`b584593a95baee51e0a08bef45afbec39ae04df8b88991ae77f839d8ffbeaf56`, unchanged). Review standing:
+-independent review ACCEPT WITH CHANGES (ChatGPT, relayed by the owner, 2026-11-24); this revision
+-applies R1–R4. Paper-only: the addendum runs no computation, adopts no
++Writer: Claude. Revision r3 of `ADDENDUM-QA1.md`, following r2 (`ADDENDUM-QA1-r2.md`, sha256
++`c4d8a1aa7d211f3d44b20714fe6cbd24e1a7541ebc2add339b847919efb8f5c5`, unchanged); r1 sha256
++`b584593a95baee51e0a08bef45afbec39ae04df8b88991ae77f839d8ffbeaf56`. Review standing: r2,
++independent review ACCEPT WITH CHANGES (ChatGPT, relayed by the owner, 2026-11-24), applying
++R1–R4; r3, independent review ACCEPT WITH CHANGES (ChatGPT, relayed by the owner, 2026-11-24);
++this revision applies the two Q-A1 items (X8 finiteness wording; scope of the "unchanged
++classifications" statements). The companion Round 1 report is `FEASIBILITY-R1-r2.md`. Paper-only: the addendum runs no computation, adopts no
+ premise, attempts no construction, edits no repository file and makes no GitHub write. It does not
+ read or rely on the A1 retirement plan (#1477) or the ledger-coverage tool. It changes nothing in
+ the A1 retirement programme.
+@@ -80,7 +83,9 @@
+    existence of either is not established.
+ 6. **Dependency recommendation.** #1555 should not depend on the A1 retirement. A non-blocking
+    cross-reference is enough. If the retirement lands, rows R-ROT, R-DIM and P1(d) of §3 are
+-   re-read; no other row of this addendum would change.
++   re-read. Among currently established results, no other row is expected to change. The A1-09
++   census is INCOMPLETE / UNCLASSIFIED, so a row resting on a dependency it has not traced could
++   change.
+ 
+ ***
+ 
+@@ -163,8 +168,9 @@
+ 
+ ## 4. Does retiring A1 change the mechanism space?
+ 
+-**For the first missing ingredient (the native mixer): no.** X1–X7 do not depend on A1. X8 is open
+-for reasons unrelated to finiteness. Where infinite site sets are treated, the kernel results go the
++**For the first missing ingredient (the native mixer): no, as far as current results establish.**
++X1–X7 do not depend on A1. The A1 dependence of X8 is unclassified, because the relevant theorem
++is not established. Where infinite site sets are treated, the kernel results go the
+ same way:
+ - reversible finite-range substratum dynamics on any site set transports real-entry matrices and
+   induces no single-site phase (`phaseQ_ne_heisQ`, `QuasilocalCharacterization.lean:792`);
+@@ -214,7 +220,9 @@
+ 
+ **No.** The Round 1 label, BLOCKED, and its first missing ingredient do not change under either
+ status of A1. A non-blocking cross-reference is enough:
+-- R-ROT, R-DIM and P1(d) are the only rows whose scope would widen if the retirement lands;
++- among currently established results, R-ROT, R-DIM and P1(d) are the only rows whose scope
++  would widen if the retirement lands; the census is incomplete, so this is not an exhaustive
++  statement;
+ - none of them bears on the native mixer;
+ - §A.47 item 2 gives no reason to sequence #1555 behind #1477.
+ 
