@@ -1,0 +1,6 @@
+UNSAT: torus 4 4 sh 0 PZ 1; rounds 7 learned 164 clauses 4421 3s
+UNSAT: torus 6 4 sh 0 PZ 1; rounds 23 learned 591 clauses 15485 11s
+UNSAT: torus 8 4 sh 0 PZ 1; rounds 29 learned 678 clauses 26837 15s
+UNSAT: torus 6 6 sh 0 PZ 1; rounds 41 learned 1036 clauses 114557 28s
+UNSAT: torus 10 4 sh 0 PZ 1; rounds 27 learned 578 clauses 29365 15s
+UNSAT: torus 12 4 sh 0 PZ 1; rounds 30 learned 530 clauses 37349 17s

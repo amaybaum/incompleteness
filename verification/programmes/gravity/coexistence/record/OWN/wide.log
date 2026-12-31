@@ -1,0 +1,3 @@
+cells 0-21 pairs 43167, most wrong cells at ticks 84-85: 9, at tick 140: 8, runs that got larger by more than 2: 12
+cells 21-42 pairs 43167, most wrong cells at ticks 84-85: 9, at tick 140: 9, runs that got larger by more than 2: 23
+cells 42-64 pairs 45198, most wrong cells at ticks 84-85: 10, at tick 140: 10, runs that got larger by more than 2: 26

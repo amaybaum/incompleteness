@@ -1,0 +1,26 @@
+ok   staircases solve the rule, period 4
+ok   every cell has exactly two equal neighbours, never opposite each other (no straight line)
+ok   staircases: single errors split and leave largest number of wrong cells per slice 2
+ok   staircases: signal + wrong partner = formula of Stairs.stairs_source, 90 ticks [21, 41, 61]
+ok   staircases: two single errors, two ticks apart, start a source [21, 41, 60]
+ok   sheets: two single errors two ticks apart start a source [15, 29, 42, 56]
+ok   stripes: two single errors two ticks apart start a source [20, 38, 56, 74]
+ok   repeat cell 14, a single error travels in the plane (1,1,0) directions wrong cells after 60 ticks [[-26, -29, 0], [-26, -28, 0], [31, 29, 0], [32, 29, 0]]
+ok   same pattern: another single error has more than 12 wrong cells for a moment, so the scan of K2 dropped the pattern 13
+ok   repeat cell 16: a travelling signal of six cells, not a one-column line 12 cells at |x| from 54 to 59
+ok   holding neighbour pairs per cell >= 1 (counting proof, Hold.lean) {'stripes': 2.0, 'sheets': 2.67, 'tiles': 2.0, 'staircases': 2.0}
+ok   repeat cell 8: 66 patterns with travelling singles
+ok   all of 6+66+168 patterns contain two parallel wires (hypotheses of Wires.lean) w4.txt {'straight pair+straight wire': 6} | w8.txt {'straight pair+straight wire': 42, 'bent pair+bent wire': 24} | v14.txt {'bent pair+bent wire': 168}
+ok   z-uniform, period 4x4, with a straight line: every colouring has a growing pair UNSAT: torus 4 4 sh 0 PZ 1; rounds 8 learned 185 clauses 3717 1s
+ok   z-uniform, period 6x6, with a straight line: every colouring has a growing pair UNSAT: torus 6 6 sh 0 PZ 1; rounds 17 learned 410 clauses 36293 3s
+ok   stripes, density 0.002, 400 ticks: short torus far too optimistic z-length 64: 1.57  z-length 896: 9.45
+ok   8x8: raw rule, period 4, sums 2..4
+ok   8x8: single error on the line = two signals and nothing else
+ok   8x8: 14 random pairs stay small, raw rule [5, 7, 5, 5, 8, 7, 5, 4, 2, 5, 3, 3, 4, 3] -> [5, 8, 7, 5, 8, 5, 5, 2, 2, 5, 3, 3, 4, 3]
+ok   8x8: the triple grows 30 -> 51
+ok   8x8: exact certificates, 46,144 near pairs: all bounded for ever
+ok   8x8: the triple is an exact eternal source GROWS FOR EVER: (0;0,0,0) (4;-3,0,-3) (1;1,0,2) returns after 48 ticks, runners sent 4
+ok   8x8: the windows of pairs_near.log and pairs_line.log cover all pairs
+ok   8x8: logs of the full run
+28 s
+all as expected
