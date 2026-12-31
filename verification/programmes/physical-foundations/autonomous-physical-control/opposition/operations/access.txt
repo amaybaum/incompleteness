@@ -1,0 +1,3 @@
+Nonempty three-bit fibres times four-seed histograms 84150 safe 582
+Two-slot pre/post direction cases with one terminal-only label 864
+Constant target q cases, all retain a hidden target flip 192

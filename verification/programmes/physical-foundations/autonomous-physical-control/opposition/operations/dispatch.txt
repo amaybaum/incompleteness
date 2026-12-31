@@ -1,0 +1,4 @@
+Two successive N=2 calibrations, initial installation and later reads: 512
+Four successive deterministic blocks with later reads: 128
+Five trial stations by first capture position or miss: {4: 256, 28: 128, 52: 64, 76: 32, 100: 16, None: 16}
+All other hidden work inputs formal, unrequired transverse p outputs arbitrary.

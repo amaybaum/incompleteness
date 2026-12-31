@@ -1,0 +1,4 @@
+C exact five, eight, twenty, separate use and two more circuits 64
+C deletion still delivers on all 64 [('clean after deletion', 32), ('gap agreements of 32', 24)]
+distinct untagged tables 128 construction categories [('gap', 64), ('no transfer', 4), ('one', 36), ('two', 24)]
+each two-use class, one drift, flag/return counts 11=32 01=16 00=16 of 64

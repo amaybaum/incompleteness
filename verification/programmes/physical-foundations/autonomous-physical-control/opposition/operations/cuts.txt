@@ -1,0 +1,4 @@
+First error minima agree for 6 horizons x 6 repeat caps x 9 hitter counts
+Timed detector copies correctly for periods 1 through 12
+Independent fresh boundary bits instead leave a nonzero linear error
+Permanent detector copies correctly at the stated final use for periods [2, 4, 6, 8, 10, 12]

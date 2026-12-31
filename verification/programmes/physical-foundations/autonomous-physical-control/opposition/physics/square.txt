@@ -1,0 +1,8 @@
+all shutters, 1 idle (restored,correct later q) [((1, 1), 2048)]
+all shutters, 0 idle (restored,correct later q) [((1, 1), 2048)]
+odd delay, no phase correction (restored,correct later q) [((1, 0), 2048)]
+cut edge opposite detector (restored,correct later q) [((0, 1), 1024), ((1, 1), 1024)]
+cut edge at detector (restored,correct later q) [((0, 0), 512), ((0, 1), 512), ((1, 0), 512), ((1, 1), 512)]
+all gaps two (restored,correct later q) [((1, 0), 1024), ((1, 1), 1024)]
+receiver off (restored,correct later q) [((1, 0), 1024), ((1, 1), 1024)]
+changed law, detector before second contact (restored,correct later q) [((0, 0), 512), ((1, 0), 512), ((1, 1), 1024)]

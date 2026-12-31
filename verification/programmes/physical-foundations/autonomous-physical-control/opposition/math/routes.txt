@@ -1,0 +1,3 @@
+open patch sizes, kick image and annihilator 256 16
+failure counts by gap parity mask [0, 994, 994, 994, 994, 994, 994, 994]
+square fields by count of usable receivers [(0, 256), (1, 1024), (2, 1536), (3, 1024), (4, 256)]

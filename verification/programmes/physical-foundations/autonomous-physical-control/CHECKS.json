@@ -238,6 +238,32 @@
     "matched": "depth/C/adversary.txt"
   },
   {
+    "source": "depth/writer/Delivery.lean",
+    "sha256": "a459257bb82ff9ce3b747ea157f3c8abe1d87af0ee8409e85778028a7f1dddbb",
+    "exit": 0,
+    "stdout_sha256": "6dad83433e3936654cc9d80f7db121739cf74f0155af0ae310c95efd3913d86b",
+    "printed": [
+      "eject_formula",
+      "together",
+      "ambiguity",
+      "lane_bound",
+      "mark_bound",
+      "pre_formula",
+      "group",
+      "usingTable"
+    ],
+    "inventory": [
+      "'Delivery.eject_formula' does not depend on any axioms",
+      "'Delivery.together' does not depend on any axioms",
+      "'Delivery.ambiguity' does not depend on any axioms",
+      "'Delivery.lane_bound' does not depend on any axioms",
+      "'Delivery.mark_bound' depends on axioms: [propext]",
+      "'Delivery.pre_formula' does not depend on any axioms",
+      "'Delivery.group' does not depend on any axioms",
+      "'Delivery.usingTable' does not depend on any axioms"
+    ]
+  },
+  {
     "source": "depth/writer/Elastic.lean",
     "sha256": "18916bb6e743fda14875b516d3911079fb77d8f04ca778773fad4928ec0e4b14",
     "exit": 0,
@@ -399,5 +425,104 @@
     "exit": 0,
     "stdout_sha256": "f652f53ec78d65ce37d8c1d0d6072ac0d9e2f8139ff3c02d25651e7d483648ca",
     "matched": "exploration/paper/path.txt"
+  },
+  {
+    "source": "opposition/math/collision.py",
+    "sha256": "5dfb1c4e1b2f1f4bd2a0cecb4a60acd7a61ef7cf64d375582e14ece105e08822",
+    "exit": 0,
+    "stdout_sha256": "17008b89f737aa7e703ae8845fa633c66f225fe29f0b93d9628478238b64f000",
+    "matched": "opposition/math/collision.txt"
+  },
+  {
+    "source": "opposition/math/crossing.py",
+    "sha256": "b0a56cf74e4f5a0229c86a36d3cf11f49824a2b25562fa6a0a41d6e9f011a09f",
+    "exit": 0,
+    "stdout_sha256": "41faf1789a61bee7ae98ed4f98155fb86416cb2c17335cec4de25cbc1aa437f9",
+    "matched": "opposition/math/crossing.txt"
+  },
+  {
+    "source": "opposition/math/instances.py",
+    "sha256": "345737dd28899528c82ceb9ce1ceee31c48e53d9ab64843bccb0b9c9bbc01fe6",
+    "exit": 0,
+    "stdout_sha256": "5d865bfaf03c98c138bf3638e1a6d52243d19653da6e76e830f7694b72d287f6",
+    "matched": "opposition/math/instances.txt",
+    "witness_inventory": [
+      "writer/Observation 'Sat.attained' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "writer/Parity 'ExampleParity.demo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "B/Calibration 'ExampleTree.demo' depends on axioms: [propext, Quot.sound]",
+      "B/Kernel 'ExampleRow.demo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "B/Transport 'ExampleReturn.demo' depends on axioms: [propext, Quot.sound]",
+      "B/Fibres 'ExampleBlock.demo' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  {
+    "source": "opposition/math/routes.py",
+    "sha256": "5f9530e8a6131bd31a8402fa1877c0edfa79612a783f60bdc9481ebfba8d6079",
+    "exit": 0,
+    "stdout_sha256": "0d020fd18d81da027efc7f7bc589fb39749e9e11d7d0861639fb13d8c04dd714",
+    "matched": "opposition/math/routes.txt"
+  },
+  {
+    "source": "opposition/math/stations.py",
+    "sha256": "b173f8b74cbe3ac69d065e48d277192998642d2eda12cd2bb9944751407c1dca",
+    "exit": 0,
+    "stdout_sha256": "a382d001779af21840edd44bf818a36e18b46c889792a1051819bbd6970362d8",
+    "matched": "opposition/math/stations.txt"
+  },
+  {
+    "source": "opposition/operations/access.py",
+    "sha256": "b41f5958a6513d25f29a6639ca741b168d68f718c96b650561c0cb9e9ff58131",
+    "exit": 0,
+    "stdout_sha256": "1adff9c13b61164ee41224fab3c55f049e0518ef2a781ccbb56b5b17dbf8ec14",
+    "matched": "opposition/operations/access.txt"
+  },
+  {
+    "source": "opposition/operations/cuts.py",
+    "sha256": "ef93c111c35e5a282cda8b15f51af3aa4238040cb2d329427f1b6250e7ed1079",
+    "exit": 0,
+    "stdout_sha256": "a59d9c5e331d1de6c5ca84aa3ccf00d1ccab1cd65adb25f57acf45701fa09607",
+    "matched": "opposition/operations/cuts.txt"
+  },
+  {
+    "source": "opposition/operations/dispatch.py",
+    "sha256": "bb519429e2fdfe9fc7492bd51d0cfb9abc9331991a34ba3b215ed5cfcaa2980d",
+    "exit": 0,
+    "stdout_sha256": "26f7c459f0acc8f56a43e748579b8a61877af6c290e6fffffe2dc7458f705762",
+    "matched": "opposition/operations/dispatch.txt"
+  },
+  {
+    "source": "opposition/operations/location.py",
+    "sha256": "93bc91d1e8b888629250afd5b45018e7039be10faade8ae1b7088c25a0d476bf",
+    "exit": 0,
+    "stdout_sha256": "4874aa102ef00f1d3a2301c057a8ff99be20655057d81fef797bc0082efb1958",
+    "matched": "opposition/operations/location.txt"
+  },
+  {
+    "source": "opposition/physics/drift.py",
+    "sha256": "b3d5d875a48d64387bb677c972ff20314969ad5acec2435fd21e5003a455af1d",
+    "exit": 0,
+    "stdout_sha256": "778626f4afd801458cdb67bed4c36f550559687b72e24c160406c526c72931f7",
+    "matched": "opposition/physics/drift.txt"
+  },
+  {
+    "source": "opposition/physics/occupied.py",
+    "sha256": "a6facd27f68d837d19ecafeacabca888e0b4c94dabe6c40309bcfc7cd0984236",
+    "exit": 0,
+    "stdout_sha256": "07e3b25a9a40ec2ac4ef8225944ddbd95ee5c7c971b1480f787cd6b903e11100",
+    "matched": "opposition/physics/occupied.txt"
+  },
+  {
+    "source": "opposition/physics/rays.py",
+    "sha256": "af7856306b3e40a9d457daa65ada722236456de15fe2746527e165e7e696c3e2",
+    "exit": 0,
+    "stdout_sha256": "5eb52c0866ff7ba73879da50f69edd4d470542fc17040f5b43846107f1bee1de",
+    "matched": "opposition/physics/rays.txt"
+  },
+  {
+    "source": "opposition/physics/square.py",
+    "sha256": "563732c1ee15cbbf7e7bb65d777b811dfad38a30c5c6a3a9a0374793471eacc1",
+    "exit": 0,
+    "stdout_sha256": "66f5c8c0a78121e2ebe817fd327206eb871d1d03efd91247ef7c324da739ac5a",
+    "matched": "opposition/physics/square.txt"
   }
 ]

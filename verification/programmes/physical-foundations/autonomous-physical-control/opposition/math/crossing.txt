@@ -1,0 +1,7 @@
+nonempty fibres x kick histograms 525 violations 464
+pointwise circuit cases with separating mark 53760
+one-outcome passes by fibre mask [256, 24, 24, 36, 24, 36, 36, 24, 24, 36, 36, 24, 36, 24, 24, 256]
+full two-outcome laws 143456 pass 905120 fail
+marginal fairness alone 16 perfect returns with mark
+transverse tables [(('fixed', 'deterministic'), 112), (('fixed', 'intermediate'), 128), (('fixed', 'protected'), 16), (('writable', 'deterministic'), 69632), (('writable', 'intermediate'), 196608), (('writable', 'protected'), 65536)]
+coflow cases 4608 uniform pair+control return times through 24 [24]

@@ -23,7 +23,8 @@ def run(path, lean):
     source = path.read_bytes()
     rel = path.relative_to(root).as_posix()
     command = [args.lean, "-j1"] if lean else [sys.executable, "-I", "-B"]
-    child = subprocess.run([*command, path.name], cwd=path.parent, capture_output=True)
+    extra = [str(root), args.lean] if rel == "opposition/math/instances.py" else []
+    child = subprocess.run([*command, path.name, *extra], cwd=path.parent, capture_output=True)
     if child.returncode or child.stderr:
         raise RuntimeError((rel, child.returncode, child.stderr.decode(), child.stdout.decode()))
     row = dict(source=rel, sha256=digest(source), exit=child.returncode,
@@ -40,11 +41,17 @@ def run(path, lean):
         if child.stdout != expected.read_bytes():
             raise ValueError((rel, child.stdout.decode(), expected.name))
         row.update(matched=expected.relative_to(root).as_posix())
+        if extra:
+            row.update(witness_inventory=child.stdout.decode().splitlines())
     runs.append(row)
 
 
 for path in sorted(root.rglob("*")):
     if path == Path(__file__).resolve():
+        continue
+    if path.relative_to(root).as_posix() == "opposition/math/instances.py":
+        if args.only != "python":
+            run(path, False)
         continue
     if path.suffix == ".py" and args.only != "lean":
         run(path, False)
