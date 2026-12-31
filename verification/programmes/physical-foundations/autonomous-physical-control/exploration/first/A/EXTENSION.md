@@ -1,0 +1,10 @@
+# Additional forecasts after the initial checks
+
+Initial S and D tests have run. These are further predictions made before implementing these controls.
+
+1. Exhaust the four possible unary rules for requesting a crossing from q. The two constants should retain the obstruction. Switching q to 1+q should work if the x=5 pulse is moved to s+1. B then enters that step on h+1 and Dn on s+1. Both rails should rejoin as before.
+2. Try two full rails on every working channel in D, with no data vacancies involved in reading. This challenges the idea that the empty slot itself explains the escape. On the T channel, put an opposite-rail particle R with q=1. On all other channels block the opposite rail by q=0. A step after each contact now exchanges the two T particles exactly while the front q is 1. Two such exchanges with C(T,B) in between should direct the reciprocal p kick to R instead of T. With two C's, one before and one between the movements, the net change should add q_T times p_B to both T and R, leaving q unchanged. Use this twice with a visible flip by donor E around the second use to cancel the full p kick left by an ordinary copy. Test the same tagged particle, full opposite rails, a later use, clean roles, reversal, and one missing blocker. Opposite-rail R is a visible-one particle with unrestricted p. No licensed gate other than S or D motion and the stated installation.
+
+## Additional reuse test after the full-rail check
+
+Earlier section SHA-256 was 29050f21c042d43e8d35feef4517a1fe33d9a32eb2c0f9a3b0ea95a91764cba5. The full-rail check supports a stronger reusable station. Predict that the 14-tick copying operation also works at nonzero B.q. After C(B,L) apply that operation again to reset B.q. I expect the initial p of L to change B.p and both working sources, with no damage to T or L. Exchange L and T for incoming particles by the same bend mechanism and test a second round at the same B, E, opposite R and blockers. Give a sufficiently large transverse circle to keep the flying inputs separate.

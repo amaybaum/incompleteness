@@ -1,0 +1,32 @@
+# C · Prospective adversarial tests for #2153
+
+WP-2, #1973 M1 and M4. I have read the common protocol, the supplied issue record (which describes #2151), and the named prior materials. I have reasoned through possible attacks. No calculation script, decisive enumeration, or other lead's return has been examined. I fix the hypotheses and predictions here before testing.
+
+## Common dynamics
+
+On a two-sided integer line a site has five moving lanes T, D, B, 0, 1. These are lane names, with no built-in specimen or apparatus. Lanes 0, 1 are neighbouring points on a transverse ring of length two. Each moving slot is empty or has a particle carrying (q,p). An identity can be followed from its worldline, with no extra readable tag. Each site also holds a stationary material tile with a structural symbol plus (q,p). The symbol is idle, H on any lane, C on any distinct ordered lanes, C from any straight lane to both transverse lanes, or a transverse drift region. A missing tile is idle. An occupied tile's two data bits are spectators. Its symbol is permanent. There is no invalid symbol in the alphabet. H interchanges the two bits. C adds source q into recipient q and recipient p into source p, modulo two. Skip contacts missing a participant. In the double C, apply each available pair in order 0 then 1.
+
+A homogeneous discrete tick applies the local symbol everywhere in parallel, then advances every moving slot (including vacancies) by one longitudinal site. A drift region permits free transverse motion, with all other regions confining it. Compare three laws on the same states.
+
+* R. No transverse displacement.
+* J. A lone particle advances by q on the ring. When both slots are occupied they both stay put with their bits unchanged.
+* E. A lone particle advances by q. Two particles with matching velocities advance freely, exchanging positions if both move. If a moving particle would enter a stationary one, their velocities exchange elastically and both remain at their current addresses for this step. The carried p follows its particle. Velocity means the q bit in drift regions. There is no measurement primitive.
+
+The distinction in crowded motion is to test whether vacancies are essential. All candidate rules are meant to be reversible. No external switching, adaptive timetable, mechanical power reservoir, loss of particles, or latent data transducer. Tick and propagation are microscopic assumptions. Station symbols, geometry, longitudinal motion, supplies and relative phases are initial resources, with no manufacture or equilibrium claim. In reference starts all occupied q and positions and all symbols are supplied, every p including each tile's is independent fair. No additional hidden variables. All starts use the same apparatus when a proposed path is forced.
+
+## Predictions to challenge
+
+1. R, and J with a completely filled moving lattice, should inherit the fixed-word bound at each cut. Terminal selection must account for timing and lost consultations. I will try to fake success by selecting a return time or reusing material.
+2. A single occupied transverse lane in J or E should route an erasable indication into a permanent address. Try a meter with visible one, a reversible exposure using T and both possible lanes, one drift step, then inverse exposure and a local receiver. Force each route, alter the drift count, change the receiver address, remove the meter, and try a delayed record. Test whether the route can be used without a passive observer, including a later action.
+3. E may win even without an empty moving slot. Test the conjecture that two drift steps separated by adding a visible one to a selected lane can exchange p entries predictably when one initial q is one. Try to concentrate a calibrated p from H on another lane, restore the indicated specimen, and retain an ordinary q record. Vary the donor, auxiliary data and occupied slots. Compare a single use, reuse and delayed release. Check whether a previous success licenses reuse of the same physical apparatus.
+4. Controls include both forced branches of a switch, a granted conditional switch, a destructive read, H-C-H, complete reversal, a further material copy before reversal, a temporary indication whose history disappears and a false timing herald. Separate the ideal score, actual readable evidence and release. Seek legitimate rare outcomes or repeating limits, including nonarrival. Count failures when no physical result exists. No claim that checking small arrays excludes larger attacks.
+
+Use exact bit and occupancy cases with finite propagation and paper arguments for extensions. Local calculations will use only Python's standard library. The experiment concerns the same restored specimen and a separate record, with no broader conclusions on other mechanisms.
+
+## Timing refinement before any code or exact runs
+
+After the above plan I derived a specific first-hit challenge. At successive checkpoints try all-zero patterns on k auxiliaries whose projected q is v + x u after exposure, with u the old target p, x ranging over k-bit vectors and v the fresh auxiliary hidden vector. Undo each projection. A final fallback can state zero. I predict that an ideal analyst choosing the first hit among these checkpoints can score exactly 1 − 2^(-k-1) on all starts. The earliest positive checkpoint should make this optimal for arbitrary time with k visible controls per checkpoint in R. Keeping prior hits by ordinary material copies should spoil this argument. Also test one E drift with an explicit exterior success bit. The first two-particle drift alone may prepare a usable reference on one of two equally probable branches.
+
+## Stronger analytic candidate before enumeration
+
+While planning the checker I noticed that in E a pair with one visible zero never has two moving particles. The velocity interchange then transfers a q without moving either p. Test H(T), C(T,0), drift, C(T,0), H(T) with transverse q initially zero. I predict two copies of the original hidden bit and exact recovery. Try resetting the first copy by C(1,0). Also test the six-tick sequence C(X,0), drift, C(1,Y), drift, C(1,Y), C(X,0) as a clean visible addition X into Y between straight lanes. Combined with H it might restore every working bit while a later output keeps the answer. This would improve the two-drift calibration plan. Distinguish a real stored result from resetting all degrees of freedom including that result.

@@ -1,0 +1,20 @@
+S active ports including gaps, inverse checks 6000
+copy, reversal, destructive, second record, forced and switched 32
+one transfer, all visible and hidden inputs including gap 24576
+d, timing, readable-old, simultaneous, total 0 0 256 256 256
+d, timing, readable-old, simultaneous, total 0 1 128 128 256
+d, timing, readable-old, simultaneous, total 0 2 128 128 256
+d, timing, readable-old, simultaneous, total 1 0 256 128 256
+d, timing, readable-old, simultaneous, total 1 1 128 128 256
+d, timing, readable-old, simultaneous, total 1 2 128 128 256
+two successive transfers with one body 2048
+exchange, branch-dependent identity, ordinary and late release 1024
+two crossings d, transverse, simultaneous when donor=1, total 0 0 1024 1024
+two crossings d, transverse, simultaneous when donor=1, total 0 1 2048 2048
+two crossings d, transverse, simultaneous when donor=1, total 1 0 1024 1024
+two crossings d, transverse, simultaneous when donor=1, total 1 1 1024 2048
+two crossings including inactive donor 12288
+S graph slices, uniform affine isotropic dimensions d0=5 d1=6 32
+tables by number of constant rows [(0, 16), (1, 64), (2, 96), (3, 64), (4, 16)]
+physical flag control runs, fixed spectator p values 2048
+writable charge permutations by output sums for p=0,1 [((0, 2), 4), ((1, 1), 16), ((2, 0), 4)]

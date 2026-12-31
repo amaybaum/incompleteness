@@ -1,0 +1,21 @@
+# A · prospective choices and controls
+
+#2153 · #1973 M1 and M4. Prepared before running the finite checks. Candidate formulae are deductions to test, not results of a search.
+
+## Gas, before choosing an installation
+
+Time is counted in equal integer steps. Space is a longitudinal integer x, a transverse circle z modulo m with m ≥ 16, and two neighbouring rails y = 0,1. One program slot and two velocity slots v = 0,1 for each of four data channels occur at each (x,z,y). Each is empty or holds one particle with (q,p) bits. A program particle also has a fixed species H(i), C(i,j), or bend(i), with i,j any distinct channels for C. Treat that type, the channel and the occupied slot as physical structure. No inaccessible extra labels influence motion. No hidden bit in an empty slot. Artificial identity tags for analysis follow whole particles.
+
+At every site apply the resident species, if present. H interchanges bits on the v=0 particle i, using the pulse as spectator. C acts from i into j in v=0 by the reciprocal rule of #2152. Missing participants mean no action. Bend exchanges i's two v slots, including their emptiness. No instruction changes the program particle. Next, at each x,z for each data channel and v pair the two rails. If every present particle requests crossing, exchange the whole two slots. Otherwise leave both in place. In gas S every data particle requests crossing. In gas D the request is its **own q** after contact. Finally every data slot goes to (x+1,z+v) and every program slot to (x,z+1), keeping its y. This is the entire law, also for bad layouts and simultaneous arrivals. The no-blocker condition is the mechanical exclusion rule. No schedule reads a bit. Energy can be one constant unit per particle, degenerate across velocities and internal values. Fixed lattice and synchronous update are postulates. The resource costs to test include input ordering, pulses, motion and output space.
+
+## Competing forecasts
+
+* S. The controller should fail at the simultaneous task even with arbitrary added apparatus of this gas. Geometry is independent of all data. Check whether any unintended durable mark escapes this explanation.
+* D. Transport of q itself could save a temporary reading as a position with no extra p kick. The opposite possibility is that restoring the reading or aligning the output also removes the spatial distinction, in particular on reuse. Test all participating hidden bits. No independent velocity register with calibrated p is supplied.
+* Compare a private schedule that consults a meter, an erased or unread choice, fixed reversal, an ordinary intervening copy and a destructive read. Inspect replay across both supported target inputs. A real route can also fail replay yet be useless. As another control a motion rule depending only on a recoverable nuisance coordinate might defeat a path criterion without revealing the target.
+
+## Proposed encounters
+
+At local x = −8 supply T at z=0 at rest transversely (v=0), B,Dn,L at z = −2,−4,−6 with v=1. All move in x. Place bend pulses at −6,−4,−2 for B,Dn,L respectively in their initial y. Set y_T=y_B=0, y_Dn=y_L=1−s for chosen rail s. Initial q's are a,0,1,0. At x=0,2,3,4,5,6 respectively install H(T) on 0, C(T,B) on 0, C(T,B) on both rails, H(T) on 0, C(Dn,B) on s, C(B,L) on 1−s. Optional release by bend T at 7, both rails. A pulse at x=c passes z=0 at time c modulo m. The first frame is at x=−8 at time −8, subsequent frames start m sites farther back in x, stagger their z to reach the same preassembly coordinates. There is no pulse at the unlisted places.
+
+In D, T and B should walk together after copying, uncopy while displaced, then separate because B is again a zero. The donor should contact B exactly for h=s where h is T's initial p. I predict T restored on rail 0 at x=6 with B on 1−s holding the indicator for h=s. A later C should actuate L, giving a direct h for s=1. In S the pulses should give a constant donor action. Both signs, both target q and p, adverse stock, timing, absent or blocked routes, altered access, repeated frames and pulse reuse need testing. The program geometry is supplied. Distinguish this from assembly by bends, formation from unprepared material and a closed finite cyclic reset.

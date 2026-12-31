@@ -1,0 +1,6 @@
+n shutter_patterns ring_wins cut_wins trials_per_setup
+3 8 256 128 256
+4 16 1024 512 1024
+5 32 4096 2048 4096
+6 64 16384 8192 16384
+three-column crossing inputs all shutters 1048576
