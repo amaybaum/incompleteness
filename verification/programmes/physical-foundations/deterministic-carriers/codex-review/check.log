@@ -1,0 +1,15 @@
+ok   1a contact trace of the timed AND/OR, all words: Q=96 n=6, Q=24 n=7 
+ok   1b smallest even spacing in this code is 20 (words of 6 pairs) {16: False, 18: False, 20: True, 22: True, 28: True}
+ok   1c raw rule, own random words, spacings 20, 24, 96 (20, 20, 10 rounds) 
+ok   1d chain of two gates: x AND y AND c at the second contact, all 4096 words of 4 rounds, (Q,H)=(56,16),(100,24) 
+ok   1e the same, 64 random words of 40 rounds; fails without the first contact 
+ok   1f raw rule: 8 worlds of 8 rounds, one firing per round, right slot; controls with one missing source mark fail 
+ok   2a last slice with a difference = 2E + R + 2*floor((R-1)/(q-1)) - 2q in every case; the Lean bound holds and is at most 2 larger 
+ok   2b the receding difference on the ray of speed (q-1)/(q+1) 
+ok   3a no wrong certificate; partner starts give the same observer on slices 2 and 3 
+ok   3b chance times 256: Codex certificate near 1, shorter certificate near 3 [0.95, 0.83, 2.94, 2.95]
+ok   3c exact counts over 1024 equally likely cases per bit ([4, 4], [12, 12])
+ok   4a off the axis D = 2(N-1) is reached: diagonal rows to D=40, winding rows to D=28 
+ok   4b no violation of D <= 2(N-1) in 4000 random sparse starts 
+ok   4c volume step of the sparse corollary: true from L=3, false for L=2 
+all as expected
