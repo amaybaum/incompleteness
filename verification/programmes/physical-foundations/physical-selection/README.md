@@ -129,7 +129,7 @@ Support: **L** machine-checked in Lean, **P** proof on paper, **F** complete fin
 
 ## Depth stage: results
 
-Records in `depth/`, the coordinator's own programs in `own/`. All files were rebuilt or rerun by the coordinator. Opponents of E1, D1 and D4 are at work, so the wording may still change.
+Records in `depth/`, the coordinator's own programs in `own/`. All files were rebuilt or rerun by the coordinator. The opponent of E1 is at work, so the wording may still change.
 
 **E1, universality.** Five large-scale limits were tested: many copies read by their sign, noise with wiring, the central limit, few typical numbers of a big carrier, and a deterministic law with ignorance.
 - None of the five has quantum mechanics as its only attracting end. Local coarse-graining never leads out of classical physics (P, known).
@@ -138,12 +138,20 @@ Records in `depth/`, the coordinator's own programs in `own/`. All files were re
 - A carrier that stores N distinguishable states has an outer to inner radius of at least N−1 (L; known in a related form, [Matsumoto and Kimura](https://arxiv.org/abs/1802.01162)). For a pair, 1+λ is at least the product of the two values 1+λ (P, last step L, own check for five pairs). So a pair of carriers is never round, and "few typical numbers" cannot explain one carrier and the pair together.
 - *Present reading:* in these flows universality can explain why nature is not *more* than quantum, not why it is more than classical.
 
-**D1, disturbance.** The proposition is false as stated: reversible digits copy and decide without any reaction.
-- It becomes true with one property of the world: two mixtures with the same averages of x and z are alike for every possible apparatus. Then keeping one answer costs the other, whatever helpers are used (L). This is close to the known limit on joint measurements. No observer need for the property was found.
-- Definite digits together with a ban on knowing both do not survive undoable copying and deciding: either the ban fails directly, or both digits of a note are known with chance at least 3/5 (L, class of two digits per carrier).
-- The open hypothesis of the review has a counterexample if "indivisible" only means "does not split into labelled kinds": a quantum bit with an idle box part (P). Repair: a certain x leaves exactly one state.
-- In a finite classical ring, gradual steps, few numbers and undoing do not appear together. Few numbers and full disturbance appear up to a vanishing error as long as the old carrier never returns (N).
-- *Sectors* (P): one that never acts back and cannot be read defeats only the uniqueness of the underlying law. A readable classical sector defeats "every carrier has exclusive questions", but not the limit 2√2. A usable box sector defeats operational selection.
+**D1, disturbance** (reviewed in `reviews/XD1`). The proposition is false as stated: reversible digits copy and decide without any reaction.
+- *One apparatus, two answers.* Whoever learns both x and z with shares a and b can tell the two even mixtures apart by at least (a+b)c − 1 (L). So if two such mixtures are alike for every possible apparatus, keeping one answer costs the other. This is close to the definition of the property and to the known limit on joint measurements. No observer need for it was found.
+- *At most the circle.* One undoable copying contact between two alike carriers with two numbers, sharp answers in one way only, gives x² + z² ≤ 1 and S ≤ 2√2 for linked pairs (L). Digits with a ban on knowing both pass the same premises, so the contact does not select the full circle (L `inside_passes`).
+- *Undoing a decision.* Two definite digits per carrier, a quiet copy and a decision that observers can undo completely, its reaction included: then a ban on knowing both digits fails (L `and_breaks`).
+- *Without complete undoing the ban survives.* The review built a one-to-one classical world with copying, exact AND and readings in which nobody ever knows both digits, because a hidden store keeps the reaction (L `bath_hides`; the statement for ever on paper; own exact runs agree). Its scores stay at S ≤ 2. **So unavoidable disturbance alone does not separate quantum from classical.** The ban and the store are put in by hand there.
+- *Gradual steps in a finite classical world.* With n classes and largest single loss δ, n²·δ ≥ 2 (P). The simpler n·δ ≥ 2 holds only if the same step is repeated (L `step_times_number`, `steps_vary`). For one carrier the approach to quantum behaviour works as long as supply lasts and old carriers stay away. For linked pairs it fails at every step size: S ≤ 2 without influence between the parts.
+- *Sectors* (P):
+
+| Extra sector | Effect |
+|---|---|
+| never acts back, cannot be read | defeats only the uniqueness of the underlying law |
+| acts back, is never read (the kind OI has) | can remove quantum behaviour, S from 2.83 to 2, or give a classical world disturbance of single carriers |
+| classical and readable | defeats "every carrier has exclusive questions", not the limit 2√2 |
+| usable box sector | defeats operational selection |
 
 **D2, composition.** Theorem X of `reviews/XR` stands after a second reading, with a shorter proof, and its finite-dimensional core is now one Lean development (`no_quiet_plane`, `three_numbers`, `ball`).
 - In words: if one gradual undoable contact leaves two sharp states of a cell alone, turns a like cell differently beside each, and leaves a third state quiet, then a cell has exactly three numbers and its states form a ball. Assumed and not derived: a cell in a boundary state is linked to nothing; its laws are rigid turns; a contact with a fresh sharp cell acts as a law of one cell; gradual change; undoing.
@@ -152,10 +160,11 @@ Records in `depth/`, the coordinator's own programs in `own/`. All files were re
 - Alternatives must cancel if a certain "yes" can be led gradually and undoably to a certain "no", with one state per certain answer (L).
 - *Correction to* `reviews/XR`: its statement on classical worlds with few numbers needs in addition that the complete states can be prepared. So it does not refute OI.
 
-**D4, one limiting speed.** Both a mechanism and its limit were found, in classical models only.
-- Waves that turn into each other share one long-wave speed (L for equal inertia). A mixture with only one conserved flow has one sound speed (L).
-- The number of long-wave speeds equals the number of separately conserved charges (P, own check on 400 networks). So this merges kinds; it does not give one speed to kinds that stay distinct by a conserved label.
-- Outside this test: quantum vacuum fluctuations are known to draw the speeds of distinct species together, slowly ([Anber and Donoghue](https://arxiv.org/abs/1102.0789)). Whether a classical vacuum can do so is under review.
+**D4, one limiting speed** (reviewed in `reviews/XD4`).
+- Waves that turn into each other share one long-wave speed (L for equal inertia). This merges kinds. In a weakly excited ordered classical medium the number of long-wave speeds equals the number of separately conserved charges (P, own check on 400 networks).
+- *Correction.* "Species with labels of their own keep different speeds unless tuned" is true for such waves and for some weakly coupled quantum fields, not in general. Particles that exchange a third wave with a lasting coupling do draw their speeds together: the gap falls as (energy) to the power g²/24π² (P, lowest order; the effect itself is known, for instance [Anber and Donoghue](https://arxiv.org/abs/1102.0789)). At weak coupling this is far too slow. A gap of 10⁻²⁰ in 19 decades needs a power of about 1, that is strong coupling throughout.
+- A quantum vacuum is not sufficient: two kinds of weakly coupled quantum waves keep two speeds for ever (P, perturbative). It is not shown to be necessary either: classical noise with the same action in every mode has the same effect at lowest order. In the simplest exchange laws classical balance cannot keep such noise and quantum balance fixes it at ħ/2 (L for the algebra). This is a link between programmes 1 and 4, in one direction and to lowest order. It selects nothing.
+- For OI one speed for distinct species still needs a symmetry premise, or a strongly coupled vacuum without a scale over many decades. Neither has been shown.
 
 **D5, what a signal costs in empty space.** The owner relayed a result obtained separately by Codex: in empty space a signal over distance D needs between ⌈D/2⌉+1 and 8D+5 occupied sites. Its proof and program were not received; what follows is a separate reconstruction.
 - At least ⌊D/2⌋+2 occupied sites are needed, for every start and every time (L). For odd D this is the same number as Codex's lower bound, for even D one more.
@@ -165,7 +174,8 @@ Records in `depth/`, the coordinator's own programs in `own/`. All files were re
 
 | Line | State |
 |---|---|
-| E1, D1, D4 | finished, opponents at work |
+| D1, D4 | finished and reviewed (`reviews/XD1`, `reviews/XD4`); wording above corrected |
+| E1 | finished, opponent at work |
 | D2 | finished; its main theorem has now had two readers |
 | D5 | finished; lower bound and construction in Lean, no separate opponent |
 | D3 | running |
