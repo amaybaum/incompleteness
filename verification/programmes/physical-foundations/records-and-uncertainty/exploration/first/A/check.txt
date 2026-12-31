@@ -1,0 +1,11 @@
+4 gates, 16 inputs each. Exchange 18 contacts on 64 triples.
+Homogeneous bridge and attack 8 of 16.
+40320 rows, (autonomous,equivariant) [((False, False), 38912), ((False, True), 256), ((True, False), 1024), ((True, True), 128)]
+arbitrary all, dead, active protected, vulnerable 437763136697395052544000000 63403380965376 106532368809984 437763136697225116794224640
+first visible fixed all, dead, active protected, vulnerable 2642908293365760000 1761205026816 21474836480 2642906510685896704
+prefix 0 through 7 best odds 512/257
+prefix 1 through 7 best odds 384/257
+mean 1 4/7
+mean 4 5888/10241
+mean 10 2222727881200/3865952062819
+All exact checks passed.

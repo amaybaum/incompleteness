@@ -1,0 +1,5 @@
+2 (1,) graphs 64 graph-state pairs 1024 fibres 393 all labels fixed 0 graphs by free roots [(1, 38), (2, 19), (3, 6), (4, 1)]
+3 (1,) graphs 64 graph-state pairs 5184 fibres 2314 all labels fixed 19 graphs by free roots [(0, 19), (1, 23), (2, 15), (3, 6), (4, 1)]
+3 (1, -1) graphs 4096 graph-state pairs 331776 fibres 299584 all labels fixed 3533 graphs by free roots [(0, 3533), (1, 468), (2, 82), (3, 12), (4, 1)]
+16 disturbed inputs recovered and restored
+All checks passed. CPU seconds 0.317
