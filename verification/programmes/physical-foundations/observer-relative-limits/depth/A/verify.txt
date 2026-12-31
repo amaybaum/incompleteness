@@ -1,0 +1,8 @@
+messages 2 laws 255 positive 219 positive with separate perfection 30
+messages 3 laws 255 positive 163 positive with separate perfection 82
+thresholds 2 weight 1/16 risk 1/48 audit 1/576 minimum 2
+thresholds 2 weight 1/32 risk 1/96 audit 1/2304 minimum 2
+thresholds 3 weight 1/16 risk 1/64 audit 9/65536 minimum 3
+thresholds 3 weight 1/32 risk 1/128 audit 9/524288 minimum 3
+thresholds 4 weight 1/16 risk 1/80 audit 9/640000 minimum 4
+thresholds 4 weight 1/32 risk 1/160 audit 9/10240000 minimum 4

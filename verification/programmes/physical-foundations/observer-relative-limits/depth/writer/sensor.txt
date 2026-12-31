@@ -1,0 +1,14 @@
+safe microscopic drive/crossover tables at both signs 536
+half of sign records disclosed, drive 1/4, cap 8, floor(loss x 10^6) 510385
+half of sign records disclosed, drive 1/16, cap 64, floor(loss x 10^6) 285682
+half of sign records disclosed, drive 1/64, cap 512, floor(loss x 10^6) 111319
+half of sign records disclosed, drive 1/256, cap 4096, floor(loss x 10^6) 23706
+unequal-hazard local controls using upper enclosures of loss of affinity 20250
+staged 1/8 1 floor(loss x 10^6), floor(mean), cap 55101 108 288
+staged 1/8 1/2 floor(loss x 10^6), floor(mean), cap 55369 431 1152
+staged 1/8 1/4 floor(loss x 10^6), floor(mean), cap 55436 1726 4608
+staged 1/8 1/8 floor(loss x 10^6), floor(mean), cap 55453 6906 18432
+staged 1/16 1 floor(loss x 10^6), floor(mean), cap 40234 218 576
+staged 1/16 1/2 floor(loss x 10^6), floor(mean), cap 40383 873 2304
+staged 1/16 1/4 floor(loss x 10^6), floor(mean), cap 40420 3494 9216
+staged 1/16 1/8 floor(loss x 10^6), floor(mean), cap 40430 13978 36864

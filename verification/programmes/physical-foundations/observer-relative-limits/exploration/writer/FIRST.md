@@ -1,0 +1,9 @@
+# Contact controls before cross-reading
+
+The [prediction](PRETEST.md) uses L. Write t = 1+L. Test a symmetric chance h of consuming the specimen, a conditional channel with affinity c on success, and perfect learning on consumption. The intended local law is 1−(1−h)c ≤ th. Here affinity is the sum of square roots of products of probabilities for the two input signs.
+
+A one-contact equality case has unconditional probabilities t/(t+1) for an intact correct reply, 1/[t(t+1)] for an intact mistake and (t−1)/[t(t+1)] for consumption with a correct reply. The two intact labels swap with the input. The sum of error and consumption is 1/(t+1). The script checks 555 rational parameters and optimizes three small adaptive catalogs to depth five, including early stopping and a destructive read. It counts the adaptive continuation by dynamic programming on subprobability masses. This does not exhaust continuous probes, arbitrary depths or physical laws.
+
+A separate test varies the drive through dyadic grids. It finds consistent controls for one and two thresholds and a three-threshold attack. The latter includes a direct exact finite comparison. The scale schedule uses n = m² floor(√m), drive 1/m, a union bound on consumption and the variance bound on a majority error, with ties charged as errors. The display clips the bound at one for the special policy that always learns on consumption. The general derivation, physical assumptions and limitations require depth work and opposition. No assertion that embedding forces this contact.
+
+A product of unchanged one-step contrasts would need justification under adaptive selection. Summing losses of affinity over intact transcript prefixes instead leads to a finite decision-tree proof. A provisional ordered-ring core compiled before comparison. Initial tactic and API probes needed the Std namespace and an explicit contradiction step. Those engineering trials make no scientific claim.

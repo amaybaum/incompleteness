@@ -1,0 +1,12 @@
+sharp one-step witnesses, distinct rational t 555
+all deterministic decision trees via DP, t 3/2 depth 5 loss 2/5 states 467
+all deterministic decision trees via DP, t 2 depth 5 loss 1/3 states 467
+all deterministic decision trees via DP, t 3 depth 5 loss 1/4 states 467
+dyadic k=1,2,3 rows (not all drives) 3093
+k=3 m 2 contacts 4 elementary loss upper bound 1
+k=3 m 4 contacts 32 elementary loss upper bound 1
+k=3 m 8 contacts 128 elementary loss upper bound 3/4
+k=3 m 16 contacts 1024 elementary loss upper bound 1/2
+k=3 m 32 contacts 5120 elementary loss upper bound 57/160
+k=3 m 64 contacts 32768 elementary loss upper bound 1/4
+k=3 m=8 n=129 exact loss between millionths 282461 282462

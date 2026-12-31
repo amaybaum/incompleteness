@@ -1,0 +1,17 @@
+Local maps 81 total, 16 complete, 8 optimal
+Minimum sum of conditional losses 1/2, perfect local selection yield 1/2
+Simultaneous copy and agreement minimum sum of losses 1/2
+Shared observation error 0 minimum sum of losses 0
+Shared observation error 1/8 minimum sum of losses 1/8
+Shared observation error 1/3 minimum sum of losses 1/3
+Shared observation error 1/2 minimum sum of losses 1/2
+Cones checked for separations 2 through 14 in steps of 2
+Binding probe minimum sum of losses 1/2, perfect selection yield 1/2
+Finite codebooks checked through n=4, K=1,2,4 where K <= 2**n
+Perfect accepted answers checked through n=3 with the same K range
+Infinite tape prefix 0 loss 1/2
+Infinite tape prefix 1 loss 1/4
+Infinite tape prefix 2 loss 1/8
+Infinite tape prefix 8 loss 1/512
+Infinite tape prefix 16 loss 1/131072
+Copy and reset checked, zero consistent equal-and-opposite assignments

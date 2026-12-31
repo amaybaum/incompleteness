@@ -1,0 +1,13 @@
+register 70 codes, gap 1/4 all pairs exact, copy gap 0
+prefix 12 one loss 1/8192 both 1/4096
+routing 9 noise laws, gap 1/2 doubled coating gap 0
+clean routing 28 two-point menus, gap 0
+noiseless classes 1 minimum witness 2
+noiseless classes 2 minimum witness 3
+noiseless classes 4 minimum witness 5
+pilot depth 0 TV 34207089/134217728 gap 1/4
+pilot depth 2 TV 1/16 gap 7/16
+pilot depth 6 TV 0 gap 1/2
+noisy pair depth 64 cost <= 1, sum loss < 1/100
+noisy pair depth 128 cost <= 1, sum loss < 1/1000
+mutual prediction control inconsistent
