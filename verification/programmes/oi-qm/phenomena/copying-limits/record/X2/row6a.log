@@ -1,0 +1,10 @@
+block 3^3, box 7^3, tick 160, apparatus slots equal to one: 315 of 632
+world 0 part x<  (98 slots): 134217728 states, 134217728 different keys
+world 0 part x>= (98 slots): 134217728 states, 134217728 different keys
+world 1 part x<  (98 slots): 134217728 states, 134217728 different keys
+world 1 part x>= (98 slots): 134217728 states, 134217728 different keys
+EXACT: both parts determine every state
+
+real	1m35.512s
+user	3m2.272s
+sys	0m0.847s

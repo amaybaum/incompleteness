@@ -1,0 +1,18 @@
+ok   A row 6 engine on 2x2x2, A's apparatus, tick 40: parts that determine all contents: 4
+ok      control, tick 6: 0
+ok      log of the full 3x3x3 run: injective parts: 4
+ok      log of the full 3x3x3 run with three pulses: injective parts: 4
+ok   three pulses on 3x3x3, first 2^18 contents per world: 4
+ok   A row 4 replayed (raw 3-D): contents kept and cloned; without auxiliary cells; one wave symbol changed: (16, 1, 0)
+ok   one cell, one sheet pulse: both parity classes know it, box and rim are empty afterwards: [(2, 2, 0), (2, 2, 0)]
+ok   2x2x2, six sheet pulses, tick 40: part states of 256, six parts, two worlds: 12
+ok      control without pulses: 12
+ok   2x2x3, six sheet pulses, tick 32: even and odd cells, 4096 contents per world: [(4096, 4096), (4096, 4096)]
+ok   2x2x2: contents (non-empty, one world) removed by one or two sheet moves: 255
+ok      ... each confirmed with a wide border: 0
+ok   Sheet.lean accepted, no sorry: (0, False)
+'Sheet.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sheet.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok   A/Plane.lean accepted, no sorry: (0, False)
+ok   A/AnyQ.lean accepted, no sorry: (0, False)
+all as expected
