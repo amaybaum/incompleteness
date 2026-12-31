@@ -1,0 +1,14 @@
+== Copies
+'Copies.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.majority_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Gate
+'Gate.eternal_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.source_untouched' depends on axioms: [propext]
+'Gate.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.one_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.and_for_ever' depends on axioms: [propext, Classical.choice, Quot.sound]
+== GateRod
+'GateRod.rod_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateRod.rod_gate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+q 2 cells 4 d 0.1 largest J/bound 0.881 J at the end 0.0003 OK
+q 2 cells 4 d 0.03 largest J/bound 0.943 J at the end 0.2602 OK
+q 2 cells 5 d 0.2 largest J/bound 0.830 J at the end 0.0003 OK
+q 3 cells 3 d 0.1 largest J/bound 0.817 J at the end 0.0002 OK
+q 3 cells 2 d 0.3 largest J/bound 0.598 J at the end 0.0000 OK
+q 5 cells 2 d 0.1 largest J/bound 0.842 J at the end 0.0214 OK
+control, noise resetting to 0: J/bound reaches 3.9

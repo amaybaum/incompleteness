@@ -1,0 +1,7 @@
+'Forget.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forget.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forget.rounded_forgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forget.forget_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kind.no_copy' depends on axioms: [propext]
+'Kind.clocks' depends on axioms: [propext]
+'Kind.third_ok' depends on axioms: [propext, Classical.choice, Quot.sound]

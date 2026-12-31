@@ -1,0 +1,16 @@
+ok   forget_two, outside quiet J at 2,40,120: 5.762 0.376 0.00286 ; bound 6.256 0.891 0.01471
+ok   forget_two, outside stripes held outside J at 2,40,120: 5.762 0.637 0.00943 ; bound 6.256 0.891 0.01471
+ok   control: noise that resets to 0 in quiet surroundings makes the box MORE known J 5.293 -> 6.916 of 6.931; weight on the resting state 0.9982
+ok   repetition reaches the bound up to < 0.9/d ticks (L, reached x d, bound x d) [(10, 9.21, 10.03), (100, 16.07, 16.88), (1000, 22.92, 23.73)]
+ok   quarter columns: own cells right after 2L ticks, nothing else touched, 170 ticks 
+ok   a THIRD of the columns (x+y divisible by 3) works as well 
+ok   control: half of the columns (x+y even) does not 
+ok   one later fault in the column beside an unknown one makes a growing source {0: (0, [0, 0]), 1: (4, [50, 90]), 2: (4, [49, 89]), 3: (4, [48, 88]), 4: (4, [48, 88]), 5: (4, [47, 87]), 6: (4, [46, 86]), 7: (2, [46, 86]), 8: (0, [0, 0])}
+ok   control: fault two columns away or diagonal: nothing stays 
+ok   noisy column: open ends stay known, ends HELD at the right values forget ([0.119, 0.109, 0.115], [0.494, 0.5, 0.498])
+ok   C5: column of L unknown cells, all contents: known from tick [3, 4, 7, 8, 11]
+     C6 (block 2x2x2, one half-world, tick 40): own cells right for 93 of 256
+ok   one half-world 10 ticks ahead commutes with the rule 
+ok   quiet: one of two separate boxes 7 ticks ahead commutes with the rule 
+ok   fully correlated noise (whole class flipped at random every tick): relations inside a class exact, single values random 
+all as expected
