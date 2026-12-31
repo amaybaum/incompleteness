@@ -1,0 +1,13 @@
+sparse heavy [0, 2, 5, 10, 11, 13, 14] total mass 23
+TV numerators for shifts 1..15 [5, 5, 5, 5, 3, 5, 3, 3, 5, 5, 3, 5, 5, 3, 3]
+best fixed pair score 14 selected score 15 wins [0, 2, 5, 7, 10, 11, 13, 14]
+291 affine cells and 645 splits give optimum 15
+linear heavy [0, 2, 4, 5, 8, 11, 12, 14] total mass 24
+TV numerators for shifts 1..15 [6, 4, 6, 4, 4, 4, 4, 4, 4, 4, 4, 2, 6, 2, 6]
+best fixed pair score 15 selected score 16 wins [0, 2, 4, 5, 8, 11, 12, 14]
+291 affine cells and 645 splits give optimum 16
+36 pairs of top sets share a separating shift
+control rank 0 cells 1 cuts 15 best 2/3
+control rank 1 cells 30 cuts 210 best 4/5
+control rank 2 cells 140 cuts 420 best 8/9
+control rank 3 cells 120 cuts 120 best 16/17

@@ -1,0 +1,16 @@
+{
+  "by_charge_and_first_exact_witness_length_rows": {
+    "(False, (4, 1))": 154,
+    "(False, (4, 2))": 30,
+    "(False, (5, 2))": 16,
+    "(False, None)": 24,
+    "(True, (4, 1))": 22,
+    "(True, (4, 2))": 2,
+    "(True, None)": 8
+  },
+  "exposed_by_profile": 331520,
+  "full_labelled_ordered_pairs": 437763136697395052544000000,
+  "residual": 256,
+  "survive": 32,
+  "visible_write_family": 331776
+}

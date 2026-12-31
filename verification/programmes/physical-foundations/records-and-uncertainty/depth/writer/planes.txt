@@ -1,0 +1,7 @@
+orbit 6 {frozenset({0, 8, 4, 12}): '', frozenset({0, 8, 1, 9}): 'H', frozenset({0, 2, 4, 6}): 'J', frozenset({0, 1, 2, 3}): 'HJ', frozenset({0, 3, 12, 15}): 'HC', frozenset({0, 9, 6, 15}): 'HCH'}
+base orbits
+18 1 True
+6 0 False
+9 2 False
+2 3 False
+Counter({(False, 3, 35): 8658, (False, 2, 35): 5128, (False, 4, 35): 3922, (False, 1, 35): 1152, (True, 99, 15): 648, (False, 5, 35): 524, (True, 99, 6): 72, (False, 6, 35): 48, (False, 7, 35): 8}) 0 []

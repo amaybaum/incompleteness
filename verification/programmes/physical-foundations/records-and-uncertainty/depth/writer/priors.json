@@ -1,0 +1,62 @@
+{
+  "exact": true,
+  "stocks": [
+    {
+      "laws": 8,
+      "n": 1,
+      "targets": [
+        {
+          "flats": 1,
+          "k": 1,
+          "partitions": 1,
+          "single_site_affine_success_sets": 3
+        }
+      ],
+      "words_up_to_rows": 2
+    },
+    {
+      "laws": 80,
+      "n": 2,
+      "targets": [
+        {
+          "flats": 6,
+          "k": 1,
+          "partitions": 6,
+          "single_site_affine_success_sets": 11
+        },
+        {
+          "flats": 1,
+          "k": 2,
+          "partitions": 1,
+          "single_site_affine_success_sets": 0
+        }
+      ],
+      "words_up_to_rows": 36
+    },
+    {
+      "laws": 512,
+      "n": 3,
+      "targets": [
+        {
+          "flats": 28,
+          "k": 1,
+          "partitions": 35,
+          "single_site_affine_success_sets": 43
+        },
+        {
+          "flats": 14,
+          "k": 2,
+          "partitions": 14,
+          "single_site_affine_success_sets": 0
+        },
+        {
+          "flats": 1,
+          "k": 3,
+          "partitions": 1,
+          "single_site_affine_success_sets": 0
+        }
+      ],
+      "words_up_to_rows": 5040
+    }
+  ]
+}
