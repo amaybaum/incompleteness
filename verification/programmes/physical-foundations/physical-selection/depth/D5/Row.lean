@@ -481,7 +481,7 @@ theorem attained (m : Nat) (h : 2 ≤ m) : ∃ (u v u' v' : Slice) (S : List Sit
     · rintro (⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨i, hi, rfl, rfl, rfl⟩)
       · right; simp
       · right; simp
-      · left; simp only [and_self, ite_true]; rw [ite_eq_left (by omega)]; omega
+      · left; simp only [and_self, ite_true]; rw [if_pos (by omega)]; omega
     · by_cases hy : y = 0 ∧ z = 0
       · obtain ⟨rfl, rfl⟩ := hy
         simp only [and_self, ite_true, and_true]

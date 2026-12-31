@@ -154,12 +154,12 @@ Records in `depth/`, the coordinator's own programs in `own/`. All files were re
 | classical and readable | defeats "every carrier has exclusive questions", not the limit 2√2 |
 | usable box sector | defeats operational selection |
 
-**D2, composition.** Theorem X of `reviews/XR` stands after a second reading, with a shorter proof, and its finite-dimensional core is now one Lean development (`no_quiet_plane`, `three_numbers`, `ball`).
-- In words: if one gradual undoable contact leaves two sharp states of a cell alone, turns a like cell differently beside each, and leaves a third state quiet, then a cell has exactly three numbers and its states form a ball. Assumed and not derived: a cell in a boundary state is linked to nothing; its laws are rigid turns; a contact with a fresh sharp cell acts as a law of one cell; gradual change; undoing.
-- Composition does *not* give the first of these assumptions, nor complex cells. Real three-level cells and cells made of two separate kinds of quantum bit meet every composition demand that was tested (P, N). Both lie inside quantum mechanics, so quantum-compatible selection is not refuted.
-- One gradual undoable contact between two kinds of quantum bit joins them into one quantum theory (P).
+**D2, composition** (reviewed in `reviews/XD2`). Theorem X of `reviews/XR` stands after a second reading, with a shorter proof, and its finite-dimensional core is now one Lean development (`no_quiet_plane`, `three_numbers`, `ball`).
+- In words: if one gradual undoable contact leaves two sharp states of a cell alone, turns a like cell differently beside each, and leaves a third state quiet, then a cell has exactly three numbers and its states form a ball. Assumed and not derived: a cell in a boundary state is linked to nothing; its laws are rigid turns; a contact with a fresh sharp cell acts as a law of one cell, beside every sharp state; one body and one group for both cells; separate readings multiply; gradual change; undoing. For each of these tested, a world exists that lacks only that one and breaks the conclusion, so none of them can simply be dropped (`reviews/XD2`).
+- Composition does *not* give the first of these assumptions, nor complex cells. Real three-level cells and cells made of two separate kinds of quantum bit meet every composition demand that was tested (P, N; for the second one the question "are the two parts exchanged?" must not count as a question of one cell). Both lie inside quantum mechanics, so quantum-compatible selection is not refuted.
+- One undoable contact between two kinds of quantum bit joins them into one quantum theory, if it leaves two sharp states of one kind alone, turns the other kind differently beside them, and the assumptions above also hold in mixed groups (P). It need not be gradual.
 - Alternatives must cancel if a certain "yes" can be led gradually and undoably to a certain "no", with one state per certain answer (L).
-- *Correction to* `reviews/XR`: its statement on classical worlds with few numbers needs in addition that the complete states can be prepared. So it does not refute OI.
+- *Classical worlds with few numbers.* The statement in `reviews/XR` that gradual contacts exclude them needs one added clause: asking leaves the cell's own complete state alone. Then it holds (P, `reviews/XD2`). A classical world escapes only if asking disturbs that state, and then the used state must stay in a memory nobody reads. The reason given in `depth/D2`, section 5, does not hold: its example fails at the second question.
 
 **D4, one limiting speed** (reviewed in `reviews/XD4`).
 - Waves that turn into each other share one long-wave speed (L for equal inertia). This merges kinds. In a weakly excited ordered classical medium the number of long-wave speeds equals the number of separately conserved charges (P, own check on 400 networks).
@@ -167,19 +167,28 @@ Records in `depth/`, the coordinator's own programs in `own/`. All files were re
 - A quantum vacuum is not sufficient: two kinds of weakly coupled quantum waves keep two speeds for ever (P, perturbative). It is not shown to be necessary either: classical noise with the same action in every mode has the same effect at lowest order. In the simplest exchange laws classical balance cannot keep such noise and quantum balance fixes it at ħ/2 (L for the algebra). This is a link between programmes 1 and 4, in one direction and to lowest order. It selects nothing.
 - For OI one speed for distinct species still needs a symmetry premise, or a strongly coupled vacuum without a scale over many decades. Neither has been shown.
 
-**D5, what a signal costs in empty space.** The owner relayed a result obtained separately by Codex: in empty space a signal over distance D needs between ⌈D/2⌉+1 and 8D+5 occupied sites. Its proof and program were not received; what follows is a separate reconstruction.
-- At least ⌊D/2⌋+2 occupied sites are needed, for every start and every time (L). For odd D this is the same number as Codex's lower bound, for even D one more.
+**D5, what a signal costs in empty space** (reviewed in `reviews/XD2`). The owner relayed a result obtained separately by Codex: in empty space a signal over distance D needs between ⌈D/2⌉+1 and 8D+5 occupied sites. Its proof and program were not received; what follows is a separate reconstruction.
+- At least ⌊D/2⌋+2 occupied sites are needed, for every start and every time (L). For odd D this is the same number as Codex's lower bound, for even D one more. The core is a known bound of bootstrap percolation: with two neighbours needed, N sites fill at most a box with edge sum 2N−2 ([Morris](https://arxiv.org/abs/math/0702370) calls it folklore). New here is that no history of these laws ever leaves such boxes, and the row that reaches the bound.
 - For every even D ≥ 4 exactly D/2+2 sites suffice (L, own check). So the upper bound drops to the lower one. For odd D the same number was enough in every case tried.
-- The lower bound holds for every two-valued counting law in which one lone neighbour never acts (L). Of the 256 pairs of law and uniform history, 96 are of this kind, 96 let one site reach every distance but allow no finite body, and 64 are mixed, mostly classified by computation only.
-- It is a cost of preparing the way through one artificial background. It is not a limit on energy, information or time, and says nothing about a vacuum that already has structure. It selects no law and nothing quantum.
+- The lower bound holds for every two-valued counting law in which one lone neighbour never acts (L). Of the 256 pairs of law and uniform history, 96 are of this kind, 96 let one site reach every distance but allow no finite body, and 64 are mixed. Of those, 60 were still spreading at the end of all runs, up to tick 150; for most of them no proof exists.
+- The way must be there from the start: nothing in such an empty space ever acts outside the boxes of the start, tools and observer included. The statement concerns one artificial background. It is not a limit on energy, information or time, and says nothing about a vacuum that already has structure. It selects no law and nothing quantum.
+
+**D6, joint questions** (opponent at work). *Setting:* a carrier has two averages, the chance p of "yes" to a question and a second average z with |z| ≤ h(p). "Round" means that the outline has no corner where the answer is certain. A reading is *gentle* if states in which its answer is certain stay as they are.
+- *Theorem.* If two alike round carriers allow a gentle reading of "are both answers yes?", then the outline is the circle, and S ≤ 2√2 with any partner (L; two technical conditions in the Lean text are dropped on paper). No joint state space, scalar product, undoing or link is assumed. Assumed: every test that is just possible at the outline exists.
+- *Short proof* (coordinator's own derivation). Read "not both yes". Starts with a certain "no" stay as they are, and roundness removes any z left beside a certain "yes". Test the second carrier with the tangent at the point (q, h(q)). The first then has no weight on "no", so its z must vanish: (1−q)(h − q h′) = k h for one number k. So h is proportional to q^(1−k)(1−q)^k. Exchanging "yes" and "no" gives k = ½, the circle.
+- *The limit is approached.* The same reading links two separate carriers, with values as close to 2√2 as one likes (L). Real quantum bits meet the premises (L).
+- *Where rivals fail:* box and stadium already at single questions; the fourth-power carrier at "both yes"; twin bits at "both yes" for a pair of questions of different kinds.
+- *What it does not do.* Ordinary digits pass too, so it does not select quantum against classical; roundness does, and it is assumed. For round carriers the premise is half of a quantum gate in words. Observers do not need it: they can read each carrier and combine the notes. For carriers with more levels the statement is open (D7).
+- *Literature.* For single carriers with finitely many sharp states, gentle readings of all questions force classical physics: [Pfister and Wehner](https://arxiv.org/abs/1210.0194). For all systems, stronger rules on sequences of readings lead to Jordan algebras ([van de Wetering](https://arxiv.org/abs/1803.11139)), and with composite systems to real or complex quantum theory with classical parts ([same author](https://arxiv.org/abs/1801.05798)). The statement on "both yes" was not found in these papers or in [Chiribella and Yuan](https://arxiv.org/abs/1504.02395); only parts of them were read.
 
 | Line | State |
 |---|---|
-| E1, D1, D4 | finished and reviewed; wording above corrected |
-| D2 | finished; its main theorem has now had two readers |
-| D5 | finished; lower bound and construction in Lean, no separate opponent |
+| E1, D1, D2, D4, D5 | finished and reviewed; wording above corrected |
+| D6 | finished, opponent at work |
 | D3 | running |
-| D6 | new, from D1, D2 and the review of P1B together: *if every sharp question of every accessible carrier can be asked by an undoable contact that leaves the states certain for it alone, do all pair tables obey S ≤ 2√2, without elementary carriers?* A neighbour in the literature is [Chiribella and Yuan](https://arxiv.org/abs/1404.3348) |
+| D7 | new, from D6: does a gentle reading of all joint questions give S ≤ 2√2 for carriers with three levels? |
+
+In `depth/D5/Row.lean` one lemma name was replaced so that the file builds under both Lean versions in use.
 
 ## Relation to published work
 
