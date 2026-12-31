@@ -1,0 +1,9 @@
+'Border.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Border.quiet_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Border.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Border.corner_decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fade.no_universal_state' does not depend on any axioms
+'Fade.μ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fade.lasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fade.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fade.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

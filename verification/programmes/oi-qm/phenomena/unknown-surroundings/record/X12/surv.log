@@ -1,0 +1,31 @@
+survivors of 250 ticks: 363 of 1280, -ln S = 1.26, rho T = 1.00
+  inner 2 columns  start density / rho among survivors:  0.964+-0.038  0.978+-0.037  0.943+-0.025   (heights to T/4, T/2, T)
+  ring of 10       start density / rho among survivors:  0.942+-0.017  0.971+-0.016  1.007+-0.012   (heights to T/4, T/2, T)
+  next layer       start density / rho among survivors:  0.997+-0.013  0.992+-0.012  0.987+-0.009   (heights to T/4, T/2, T)
+  rest             start density / rho among survivors:  0.999+-0.005  0.998+-0.005  0.999+-0.003   (heights to T/4, T/2, T)
+kind 0 dirt 0 rho 0.004 T 250 NX 12 seed 5: q10 10 q25 65 median 133 q75 1000000000  alive at end 363/1280  median*rho 0.53
+survivors of 500 ticks: 158 of 1920, -ln S = 2.50, rho T = 2.00
+  inner 2 columns  start density / rho among survivors:  1.026+-0.041  1.011+-0.040  1.028+-0.029   (heights to T/4, T/2, T)
+  ring of 10       start density / rho among survivors:  0.883+-0.017  0.977+-0.018  1.005+-0.013   (heights to T/4, T/2, T)
+  next layer       start density / rho among survivors:  0.978+-0.013  0.997+-0.013  1.001+-0.009   (heights to T/4, T/2, T)
+  rest             start density / rho among survivors:  1.005+-0.005  1.001+-0.005  1.001+-0.004   (heights to T/4, T/2, T)
+kind 0 dirt 0 rho 0.004 T 500 NX 12 seed 5: q10 1 q25 62 median 130 q75 232  alive at end 158/1920  median*rho 0.52
+survivors of 500 ticks: 146 of 1920, -ln S = 2.58, rho T = 2.00
+  inner 2 columns  start density / rho among survivors:  0.918+-0.040  0.973+-0.041  0.979+-0.029   (heights to T/4, T/2, T)
+  ring of 10       start density / rho among survivors:  0.876+-0.018  0.963+-0.018  0.990+-0.013   (heights to T/4, T/2, T)
+  next layer       start density / rho among survivors:  1.018+-0.014  0.997+-0.014  1.004+-0.010   (heights to T/4, T/2, T)
+  rest             start density / rho among survivors:  0.996+-0.006  0.995+-0.005  0.995+-0.004   (heights to T/4, T/2, T)
+kind 1 dirt 0 rho 0.004 T 500 NX 12 seed 5: q10 1 q25 25 median 83 q75 220  alive at end 146/1920  median*rho 0.33
+survivors of 750 ticks: 46 of 1920, -ln S = 3.73, rho T = 3.00
+  inner 2 columns  start density / rho among survivors:  0.927+-0.059  1.041+-0.061  0.998+-0.043   (heights to T/4, T/2, T)
+  ring of 10       start density / rho among survivors:  0.933+-0.026  0.969+-0.026  0.996+-0.019   (heights to T/4, T/2, T)
+  next layer       start density / rho among survivors:  0.987+-0.020  1.003+-0.020  0.993+-0.014   (heights to T/4, T/2, T)
+  rest             start density / rho among survivors:  1.007+-0.008  1.004+-0.008  0.995+-0.006   (heights to T/4, T/2, T)
+kind 0 dirt 0 rho 0.004 T 750 NX 12 seed 6: q10 10 q25 64 median 128 q75 229  alive at end 46/1920  median*rho 0.51
+survivors of 100 ticks: 1042 of 1280, -ln S = 0.21, rho T = 0.40
+  inner 2 columns  start density / rho among survivors:  0.972+-0.036  0.997+-0.035  1.018+-0.025   (heights to T/4, T/2, T)
+  ring of 10       start density / rho among survivors:  0.945+-0.016  1.022+-0.016  1.005+-0.011   (heights to T/4, T/2, T)
+  next layer       start density / rho among survivors:  1.007+-0.012  0.995+-0.012  0.994+-0.008   (heights to T/4, T/2, T)
+  rest             start density / rho among survivors:  1.008+-0.005  1.000+-0.005  0.998+-0.003   (heights to T/4, T/2, T)
+kind 0 dirt 0 rho 0.004 T 100 NX 12 seed 5: q10 10 q25 1000000000 median 1000000000 q75 1000000000  alive at end 1042/1280  median*rho 4000000.00
+survivors of 1000 ticks: 17 of 1920, -ln S = 4.73, rho T = 4.00

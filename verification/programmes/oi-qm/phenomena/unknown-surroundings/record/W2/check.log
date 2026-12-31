@@ -1,0 +1,100 @@
+ok   counter: all 256 dense words (gap 2, four from each side): height = (from above) - (from below)
+ok   use: the train sent upwards shows height mod 3
+ok   control: up signals in the other class break the law 10 of 32
+ok   control: without the source no core
+ok   random word of 60+60 places 18
+ok   random word of 60+60 places 12
+ok   random word of 60+60 places 8
+ok   random word of 60+60 places 9
+ok   raw rule in 3-D: rod of 12 columns, outside and beyond both ends random (one half): ring exact, height right
+ok   control: 5 % wrong cells in the ring, the ring near the device is spoiled [2, 5, 2, 2]
+ok   extreme cell of a finite set has at most 3 neighbours in it (200 sets)
+'Copies.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.majority_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.eternal_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.source_untouched' depends on axioms: [propext]
+'Gate.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.one_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.and_for_ever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateRod.rod_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateRod.rod_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eternal.lean:146:31: warning: This simp argument is unused:
+  Nat.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.toNat_false, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Eternal.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.eternal_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.source_untouched' depends on axioms: [propext]
+'Eternal.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.one_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+Word.lean:287:0: warning: automatically included section variable(s) unused in theorem `Word.loc_s`:
+  hq
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hq in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Word4.lean:110:45: warning: This simp argument is unused:
+  V2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U2, cs] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Word4.lean:112:67: warning: This simp argument is unused:
+  V2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U2, cs] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Word4.lean:207:56: warning: This simp argument is unused:
+  cs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U2, V2] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Word4.lean:215:48: warning: This simp argument is unused:
+  cs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U2, V2] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Word4.lean:272:0: warning: automatically included section variable(s) unused in theorem `Word.loc_s4`:
+  hca
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hca in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Word.lane_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Endless.lean:16:0: warning: automatically included section variable(s) unused in theorem `Endless.up`:
+  hca
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hca in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Endless.lean:140:35: warning: Variable name `hca` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hca
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Endless.and_all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Armour.armour' depends on axioms: [propext, Quot.sound]
+'Armour.confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Armour.sealed' depends on axioms: [propext, Quot.sound]
+'Armour.peel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line2.two_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndSafe.rod_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndSafe.and_in_any_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ok   Lean: 11 files, no sorry
+all as expected

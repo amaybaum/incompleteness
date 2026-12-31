@@ -1,0 +1,7 @@
+what the observer knows about b at ticks 1,2,3,4 (0 nothing, 1 certain, .5 in between), 6000 random known patterns
+(1, 1, 1, 1) 5674
+(1, 0, 0, 1) 215
+(1, 0, 0, 0.5) 57
+(1, 1, 1, 0.5) 38
+(1, 0, 0, 0) 12
+(1, 1, 1, 0) 4

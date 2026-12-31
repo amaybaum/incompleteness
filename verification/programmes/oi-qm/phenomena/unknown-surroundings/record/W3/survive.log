@@ -1,0 +1,12 @@
+clean ahead: reads on True past returns False
+wrong cells 1 sets 648 | reads on, nothing returns 445 | reads on, past returns 0 | reading spoiled, past returns 160 | reading spoiled, nothing returns 43
+reads on although the past returned, e.g. []
+clean ahead: reads on True past returns False
+wrong cells 2 sets 2500 | reads on, nothing returns 1221 | reads on, past returns 0 | reading spoiled, past returns 1063 | reading spoiled, nothing returns 216
+reads on although the past returned, e.g. []
+clean ahead: reads on True past returns False
+wrong cells 3 sets 2500 | reads on, nothing returns 780 | reads on, past returns 1 | reading spoiled, past returns 1513 | reading spoiled, nothing returns 206
+reads on although the past returned, e.g. [((0, 4, 4, 7), (1, 2, 4, 12), (1, 4, 3, 5))]
+clean ahead: reads on True past returns False
+wrong cells 5 sets 2500 | reads on, nothing returns 295 | reads on, past returns 0 | reading spoiled, past returns 2051 | reading spoiled, nothing returns 154
+reads on although the past returned, e.g. []

@@ -1,0 +1,5 @@
+asked back: nothing | ticks at which bits 0..7 are shown for all 30 words: [[3], [21], [39], [57], [75], [93], [111], [129]] 
+asked back: bit 0 | ticks at which bits 0..7 are shown for all 30 words: [[3, 67], [21], [39], [57], [77], [95], [113], [131]] 
+asked back: bit 1 | ticks at which bits 0..7 are shown for all 30 words: [[3], [21, 85], [39], [57], [75], [95], [113], [131]] 
+asked back: bit 2 | ticks at which bits 0..7 are shown for all 30 words: [[3], [21], [39, 103], [57], [75], [93], [113], [131]] 
+asked back: bit 3 | ticks at which bits 0..7 are shown for all 30 words: [[3], [21], [39], [57, 121], [75], [93], [111], [131]] 

@@ -1,0 +1,23 @@
+ok   the picture used in Turn.lean is this device, period 6
+ok   6-bit words: contact (2,1,0) at tick 12j+4 = not (bit j)
+ok   bit j stands above in column (2,0) at height t-12j-5
+ok   below height 0 nothing but the arriving signals ever depends on the word
+ok   control: one place every 4 ticks is too dense, some bit is misread
+ok   two pasts, same later word: 12 sets of 6 random changes near the device after both have gone: difference never seen again below height 3
+     one wrong cell prepared ahead beside the exit brings the difference back for 1 of 5 places tried
+ok   control: with something prepared ahead the past does come back
+ok   reader alone, 64 words: bit j at the contact at tick 18j+3 and at no other tick
+     bit 0 asked back: ticks [[3, 67], [21], [39], [57], [77], [95]]
+ok   bit 0 is shown again 64 ticks after its reading, all other bits are read at fixed ticks
+     bit 1 asked back: ticks [[3], [21, 85], [39], [57], [75], [95]]
+ok   bit 1 is shown again 64 ticks after its reading, all other bits are read at fixed ticks
+     bit 2 asked back: ticks [[3], [21], [39, 103], [57], [75], [93]]
+ok   bit 2 is shown again 64 ticks after its reading, all other bits are read at fixed ticks
+ok   control: mirror without helpers returns nothing
+ok   control: helpers without mirror return nothing
+ok   control: helpers four ticks late return nothing useful
+     contact ticks: [3, 25, 49, 73, 97, 121, 145, 169, 193, 217, 241]
+ok   two readers face to face: the bit is shown again every 2h+4 = 24 ticks
+     known 0.8575, unknown 0.3777 (unk.cpp: 0.8588, 0.3794)
+ok   same numbers as unk.cpp
+all as expected

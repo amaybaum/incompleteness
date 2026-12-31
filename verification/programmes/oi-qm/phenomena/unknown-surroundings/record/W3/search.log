@@ -1,0 +1,13 @@
+3 1 12 [] vars 1990 clauses 114296 s UNSATISFIABLE
+3 2 12 [] vars 3028 clauses 158708 s UNSATISFIABLE
+4 1 12 [] vars 3551 clauses 201778 s UNSATISFIABLE
+4 2 10 ['noread'] vars 4495 clauses 232247 s SATISFIABLE
+  cells per period 0 5
+4 2 10 [] vars 4495 clauses 232248 s UNSATISFIABLE
+4 2 12 ['max=12'] vars 7495 clauses 285065 s SATISFIABLE
+  cells per period 72 77
+4 2 12 ['max=8'] vars 6855 clauses 283793 s SATISFIABLE
+  cells per period 64 69
+4 2 12 ['bd'] vars 5415 clauses 280962 s UNSATISFIABLE
+4 2 12 ['noread'] vars 5415 clauses 280769 s SATISFIABLE
+  cells per period 0 5

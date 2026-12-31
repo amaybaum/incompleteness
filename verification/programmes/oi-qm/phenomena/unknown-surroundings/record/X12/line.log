@@ -1,0 +1,5 @@
+line rho 0.05 T 10000 GAP 600: q10 175 q25 646 median 1291 [1180,1528] q75 2322 alive 0/192 median*rho 64.5
+line rho 0.02 T 20000 GAP 600: q10 2909 q25 3665 median 4722 [4380,5014] q75 5955 alive 0/128 median*rho 94.4
+line rho 0.02 T 60000 GAP 600: q10 15919 q25 41360 median 59869 [56593,59915] q75 1000000000 alive 20/64 median*rho 1197.4
+line rho 0.05 T 40000 GAP 600: q10 1780 q25 4041 median 7222 [6232,8480] q75 11478 alive 0/128 median*rho 361.1
+line rho 0.03 T 40000 GAP 600: q10 9401 q25 16184 median 34496 [24884,39323] q75 39895 alive 10/64 median*rho 1034.9

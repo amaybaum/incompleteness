@@ -1,0 +1,19 @@
+density 0.05 D 400 src 1 :  0 cores: 330  1 cores: 2087  2 cores: 507  3 cores: 67  4 cores: 8  5 cores: 1
+density 0.05 D 400 src 0 :  0 cores: 2455  1 cores: 441  2 cores: 88  3 cores: 15  4 cores: 1
+density 0.025 D 800 src 1 :  0 cores: 209  1 cores: 2513  2 cores: 250  3 cores: 26  4 cores: 2
+density 0.025 D 800 src 0 :  0 cores: 2835  1 cores: 141  2 cores: 17  3 cores: 5  4 cores: 2
+density 0.0125 D 1600 src 1 :  0 cores: 48  1 cores: 1402  2 cores: 46  3 cores: 4
+density 0.0125 D 1600 src 0 :  0 cores: 1477  1 cores: 20  2 cores: 2  4 cores: 1
+density 0.00625 D 3200 src 1 :  0 cores: 4  1 cores: 291  2 cores: 4  3 cores: 1
+
+real	0m39.240s
+user	0m27.660s
+sys	0m0.028s
+density 0.05 D 1700 src 1 :  0 cores: 5  1 cores: 14  2 cores: 44  3 cores: 59  4 cores: 77  5 cores: 79  6 cores: 64  7 cores: 31  8 cores: 16  9 cores: 8  10 cores: 2  11 cores: 1
+density 0.05 D 1700 src 0 :  0 cores: 4  1 cores: 9  2 cores: 37  3 cores: 66  4 cores: 68  5 cores: 66  6 cores: 65  7 cores: 47  8 cores: 12  9 cores: 18  10 cores: 6  11 cores: 1  13 cores: 1
+density 0.02 D 4260 src 1 :  1 cores: 4  2 cores: 12  3 cores: 12  4 cores: 20  5 cores: 15  6 cores: 16  7 cores: 15  8 cores: 7  9 cores: 5  10 cores: 7  11 cores: 2  12 cores: 2  13 cores: 1  14 cores: 2
+density 0.02 D 4260 src 0 :  0 cores: 1  1 cores: 3  2 cores: 2  3 cores: 4  4 cores: 7  5 cores: 7  6 cores: 7  7 cores: 11  8 cores: 9  9 cores: 11  10 cores: 10  11 cores: 11  12 cores: 10  13 cores: 8  14 cores: 5  15 cores: 1  16 cores: 9  17 cores: 1  18 cores: 2  21 cores: 1
+
+real	0m9.822s
+user	0m9.806s
+sys	0m0.006s

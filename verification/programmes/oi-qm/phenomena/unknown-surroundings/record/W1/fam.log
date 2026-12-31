@@ -1,0 +1,27 @@
+indep    par 0      rate/rho early 4.41+-0.07 late 24.31+-0.54 | never hit by rho t=.02,.05,.1,.2: 0.529 0.195 0.045 0.004 | mover copy z,t: 0.50 side corr 0.014 | count variance/mean 3.68
+    autocorrelation lags 1,2,3,4,6,8,12,24,32,64 early 0.000 0.043 -0.000 0.057 0.058 0.053 0.052 0.045 0.038 0.026 (se<0.010) late -0.002 0.484 -0.002 0.511 0.503 0.477 0.472 0.423 0.397 0.348
+    entropy per tick from 10-tick blocks / entropy of independent errors of the same rate: early 0.97 late 0.67
+pairs    par 0      rate/rho early 4.76+-0.13 late 24.20+-0.91 | never hit by rho t=.02,.05,.1,.2: 0.652 0.345 0.121 0.018 | mover copy z,t: 0.49 side corr 0.033 | count variance/mean 4.71
+    autocorrelation lags 1,2,3,4,6,8,12,24,32,64 early 0.003 0.042 0.004 0.114 0.111 0.051 0.090 0.075 0.042 0.034 (se<0.013) late 0.007 0.356 0.007 0.395 0.518 0.370 0.468 0.414 0.317 0.285
+    entropy per tick from 10-tick blocks / entropy of independent errors of the same rate: early 0.95 late 0.73
+clumps   par 0      rate/rho early 14.38+-0.19 late 65.35+-0.52 | never hit by rho t=.02,.05,.1,.2: 0.868 0.696 0.482 0.231 | mover copy z,t: 0.49 side corr 0.034 | count variance/mean 22.73
+    autocorrelation lags 1,2,3,4,6,8,12,24,32,64 early 0.051 0.128 0.045 0.176 0.676 0.169 0.647 0.590 0.145 0.122 (se<0.007) late 0.053 0.389 0.053 0.420 0.609 0.415 0.563 0.520 0.365 0.336
+    entropy per tick from 10-tick blocks / entropy of independent errors of the same rate: early 0.73 late 0.70
+columns  par 0.1    rate/rho early 4.14+-0.29 late 8.97+-1.16 | never hit by rho t=.02,.05,.1,.2: 0.638 0.478 0.428 0.416 | mover copy z,t: 0.50 side corr 0.018 | count variance/mean 10.46
+    autocorrelation lags 1,2,3,4,6,8,12,24,32,64 early 0.045 0.067 0.043 0.100 0.107 0.096 0.095 0.087 0.080 0.067 (se<0.022) late 0.215 0.310 0.214 0.335 0.394 0.323 0.348 0.318 0.298 0.288
+    entropy per tick from 10-tick blocks / entropy of independent errors of the same rate: early 0.92 late 0.71
+word     par 64     rate/rho early 2.83+-0.74 late 2.73+-0.73 | never hit by rho t=.02,.05,.1,.2: 0.500 0.312 0.312 0.312 | mover copy z,t: 0.47 side corr -0.003 | count variance/mean 5.21
+    autocorrelation lags 1,2,3,4,6,8,12,24,32,64 early -0.003 0.012 -0.003 0.024 0.051 0.018 0.026 0.107 0.013 0.053 (se<0.032) late -0.003 0.009 -0.003 0.029 0.054 0.014 0.031 0.131 0.017 0.045
+    entropy per tick from 10-tick blocks / entropy of independent errors of the same rate: early 0.88 late 0.89
+word     par 256    rate/rho early 4.32+-0.58 late 4.40+-0.75 | never hit by rho t=.02,.05,.1,.2: 0.438 0.125 0.062 0.000 | mover copy z,t: 0.48 side corr -0.004 | count variance/mean 3.13
+    autocorrelation lags 1,2,3,4,6,8,12,24,32,64 early 0.008 0.012 0.016 0.043 0.021 0.010 0.013 0.039 0.008 -0.005 (se<0.019) late -0.004 0.011 0.017 0.008 0.065 0.019 0.044 0.015 0.015 0.028
+    entropy per tick from 10-tick blocks / entropy of independent errors of the same rate: early 0.93 late 0.93
+lattice  par 31     rate/rho early 3.70+-0.07 late 3.62+-0.05 | never hit by rho t=.02,.05,.1,.2: 0.000 0.000 0.000 0.000 | mover copy z,t: 0.48 side corr -0.004 | count variance/mean 9.47
+    autocorrelation lags 1,2,3,4,6,8,12,24,32,64 early 0.099 0.082 0.009 0.034 -0.004 -0.004 -0.004 -0.004 0.108 0.112 (se<0.073) late 0.097 0.119 0.011 0.004 -0.004 -0.004 -0.004 -0.004 0.097 0.160
+    entropy per tick from 10-tick blocks / entropy of independent errors of the same rate: early 0.84 late 0.85
+decay    par 0.5    rate/rho early 1.80+-0.09 late 1.41+-0.32 | never hit by rho t=.02,.05,.1,.2: 0.522 0.262 0.113 0.035 | mover copy z,t: 0.52 side corr 0.015 | count variance/mean 3.42
+    autocorrelation lags 1,2,3,4,6,8,12,24,32,64 early 0.001 0.032 -0.000 0.040 0.043 0.035 0.039 0.033 0.032 0.030 (se<0.031) late -0.001 0.230 0.001 0.237 0.283 0.224 0.287 0.274 0.200 0.189
+    entropy per tick from 10-tick blocks / entropy of independent errors of the same rate: early 0.97 late 0.78
+decay    par 1.5    rate/rho early 0.37+-0.02 late 0.03+-0.00 | never hit by rho t=.02,.05,.1,.2: 0.533 0.369 0.297 0.262 | mover copy z,t: 0.56 side corr 0.001 | count variance/mean 1.08
+    autocorrelation lags 1,2,3,4,6,8,12,24,32,64 early 0.000 0.001 0.000 0.000 0.004 0.002 0.001 0.001 0.003 -0.000 (se<0.003) late -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000 -0.000
+    entropy per tick from 10-tick blocks / entropy of independent errors of the same rate: early 1.00 late 1.00

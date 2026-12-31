@@ -1,0 +1,9 @@
+Fixed before running (W1).
+R1 Rule: raw toggle rule on a 3-D torus; "wrong" = xor with undisturbed background. Torus length Z >= 2T+64, so a site cannot see itself round z. Width L: result accepted only if L and 2L agree within errors.
+R2 Melting time T10 = first tick at which the wrong fraction (mean of two slices) passes 10 %. T5x = first tick where it passes 5 times its value at tick 16. Fit exponent a from log-log slope, seeds >= 4, at least 4 densities.
+   "a compatible with x" only if |a-x| < 2 standard errors and local slopes show no trend beyond errors.
+   Predictions written down before the run: a >= 1 is forced (proof, columns). Mean field: 1. Rare sources that spread sideways: 4/3.
+R3 "Independent errors" is a good description in a window if: site record rate within 10 % of 4 rho, |autocorrelation| at lags 1..40 below 3 standard errors or below 0.01, and first-hit law within 0.03 of exponential.
+R4 Families at equal density: same measures, no re-tuning after seeing results.
+R5 Any favourable statement is re-run with an independent numpy program on the raw rule.
+R6 "Melting absent" may not be claimed from runs; only "none up to tick T, size L".

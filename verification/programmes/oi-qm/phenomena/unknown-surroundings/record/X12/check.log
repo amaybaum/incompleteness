@@ -1,0 +1,20 @@
+ok   random content of a 3x4 rod does not leak into diagonal layers
+ok   control: two columns touching along an edge do leak
+ok   a wrong ring cell stays within 4 cells in layers, runs 80 in stripes
+ok   AND gate without dirt never fails
+   AND medians 47.0 311.0
+ok   AND life falls like 1/rho, not its root (ratio > 4.5 for ten times)
+    kind 0 dirt 1 rho 0.05 T 3000 NX 12 seed 2: q10 2909 q25 1000000000 median 1000000000 q75 1000000000  alive at end 53/64  median*rho 50000000.00
+ok   clean ring, dirty inside, rho 0.05: most sources alive at tick 2,900 (raw 3-D)
+    line rho 0.05 T 10000 GAP 600: q10 102 q25 776 median 1413 [1082,1615] q75 2394 alive 0/128 median*rho 70.7
+    line rho 0.05 T 10000 GAP 600: q10 1420 q25 6058 median 9817 [8894,9899] q75 1000000000 alive 41/128 median*rho 490.9
+ok   the tracker that also asks for a quiet other half-world loses it far earlier
+   all dirty: stripes, layers 319.0 167.0
+ok   dirt in the rod itself: layers outside do not help (within factor 3)
+smallest N(t)+N(t+1), trial, slice t, cell, mean over all cells: (0, 0, 4, [1, 5, 3], np.float64(16.56))
+rho 0.01: that cell wrong with chance [0.00361667 0.01141667] mean of the two slices / rho 0.752 +- 0.025 ; mean over all cells / rho 7.44
+stripes rho 0.01: wrong share after 120 ticks 0.152; read backwards the same rule leads back to 0.0100
+ok   a cell that is cleaner than at the start exists
+ok   reversed history cleans the box
+ok   Lean
+all as expected

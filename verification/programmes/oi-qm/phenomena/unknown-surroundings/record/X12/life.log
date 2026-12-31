@@ -1,0 +1,12 @@
+kind 0 dirt 0 rho 0.005 T 2500 NX 12 seed 1: q10 1 q25 20 median 78 q75 161  alive at end 0/64  median*rho 0.39
+kind 1 dirt 0 rho 0.005 T 2500 NX 12 seed 1: q10 1 q25 20 median 74 q75 188  alive at end 0/64  median*rho 0.37
+kind 0 dirt 0 rho 0.002 T 2500 NX 12 seed 1: q10 110 q25 232 median 357 q75 707  alive at end 1/64  median*rho 0.71
+kind 1 dirt 0 rho 0.002 T 2500 NX 12 seed 1: q10 1 q25 88 median 238 q75 499  alive at end 0/64  median*rho 0.48
+kind 0 dirt 0 rho 0.005 T 2500 NX 12 seed 2: q10 1 q25 46 median 78 q75 164  alive at end 0/64  median*rho 0.39
+kind 1 dirt 0 rho 0.005 T 2500 NX 12 seed 2: q10 1 q25 23 median 41 q75 148  alive at end 0/64  median*rho 0.21
+kind 0 dirt 0 rho 0.002 T 2500 NX 12 seed 2: q10 64 q25 170 median 315 q75 548  alive at end 0/64  median*rho 0.63
+kind 1 dirt 0 rho 0.002 T 2500 NX 12 seed 2: q10 23 q25 67 median 176 q75 454  alive at end 0/64  median*rho 0.35
+kind 0 dirt 0 rho 0.005 T 2500 NX 12 seed 3: q10 23 q25 60 median 98 q75 196  alive at end 0/64  median*rho 0.49
+kind 1 dirt 0 rho 0.005 T 2500 NX 12 seed 3: q10 1 q25 22 median 62 q75 146  alive at end 0/64  median*rho 0.31
+kind 0 dirt 0 rho 0.002 T 2500 NX 12 seed 3: q10 108 q25 190 median 341 q75 992  alive at end 2/64  median*rho 0.68
+kind 1 dirt 0 rho 0.002 T 2500 NX 12 seed 3: q10 29 q25 97 median 278 q75 658  alive at end 1/64  median*rho 0.56

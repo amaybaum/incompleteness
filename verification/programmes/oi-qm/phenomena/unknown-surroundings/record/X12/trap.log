@@ -1,0 +1,24 @@
+kind 1
+ background alone exact: True
+ ring column (-1, -1) reach after 80 ticks / signal of parity 0,1: [(2, 'LOST', 'same'), (1, 'same', 'same'), (2, 'pass', 'same'), (3, 'same', 'pass'), (1, 'same', 'LOST'), (1, 'same', 'same'), (2, 'same', 'pass'), (3, 'pass', 'same')]
+ ring column (-1, 0) reach after 80 ticks / signal of parity 0,1: [(3, 'same', 'LOST'), (3, 'LOST', 'same'), (3, 'same', 'LOST'), (3, 'LOST', 'same'), (3, 'LOST', 'same'), (3, 'same', 'LOST'), (3, 'LOST', 'same'), (3, 'same', 'LOST')]
+ ring column (-1, 1) reach after 80 ticks / signal of parity 0,1: [(0, 'LOST', 'same'), (1, 'same', 'pass'), (4, 'same', 'same'), (3, 'same', 'same'), (0, 'same', 'same'), (1, 'pass', 'same'), (3, 'same', 'same'), (3, 'same', 'same')]
+ ring column (-1, 2) reach after 80 ticks / signal of parity 0,1: [(0, 'same', 'same'), (1, 'same', 'same'), (2, 'same', 'same'), (3, 'same', 'same'), (0, 'same', 'same'), (1, 'same', 'same'), (2, 'same', 'same'), (3, 'same', 'same')]
+ ring column (0, -1) reach after 80 ticks / signal of parity 0,1: [(3, 'same', 'LOST'), (3, 'LOST', 'same'), (3, 'same', 'LOST'), (3, 'LOST', 'same'), (3, 'LOST', 'same'), (3, 'same', 'LOST'), (3, 'LOST', 'same'), (3, 'same', 'LOST')]
+ ring column (0, 2) reach after 80 ticks / signal of parity 0,1: [(1, 'same', 'same'), (1, 'same', 'same'), (5, 'same', 'same'), (4, 'same', 'same'), (1, 'same', 'same'), (1, 'same', 'same'), (5, 'same', 'same'), (4, 'same', 'same')]
+ ring column (1, -1) reach after 80 ticks / signal of parity 0,1: [(0, 'LOST', 'same'), (1, 'same', 'pass'), (2, 'same', 'same'), (3, 'same', 'same'), (0, 'same', 'LOST'), (1, 'pass', 'same'), (2, 'same', 'same'), (3, 'same', 'same')]
+ ring column (1, 0) reach after 80 ticks / signal of parity 0,1: [(2, 'same', 'LOST'), (3, 'LOST', 'same'), (2, 'same', 'LOST'), (3, 'LOST', 'same'), (1, 'LOST', 'same'), (2, 'same', 'LOST'), (2, 'LOST', 'same'), (3, 'same', 'LOST')]
+ ring column (1, 1) reach after 80 ticks / signal of parity 0,1: [(1, 'same', 'same'), (1, 'same', 'pass'), (5, 'same', 'same'), (4, 'same', 'same'), (1, 'same', 'same'), (1, 'pass', 'same'), (5, 'same', 'same'), (4, 'same', 'same')]
+ ring column (1, 2) reach after 80 ticks / signal of parity 0,1: [(0, 'same', 'same'), (1, 'same', 'same'), (2, 'same', 'same'), (5, 'same', 'same'), (0, 'same', 'same'), (1, 'same', 'same'), (2, 'same', 'same'), (4, 'same', 'same')]
+kind 0
+ background alone exact: True
+ ring column (-1, -1) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (81, 'same', 'same')]
+ ring column (-1, 0) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'LOST'), (78, 'LOST', 'same'), (79, 'same', 'LOST'), (80, 'LOST', 'same'), (78, 'LOST', 'same'), (79, 'same', 'LOST'), (80, 'LOST', 'same'), (81, 'same', 'LOST')]
+ ring column (-1, 1) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (81, 'same', 'same')]
+ ring column (-1, 2) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (81, 'same', 'same')]
+ ring column (0, -1) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'LOST'), (78, 'LOST', 'same'), (79, 'same', 'LOST'), (80, 'LOST', 'same'), (78, 'LOST', 'same'), (79, 'same', 'LOST'), (80, 'LOST', 'same'), (81, 'same', 'LOST')]
+ ring column (0, 2) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (81, 'same', 'same')]
+ ring column (1, -1) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (81, 'same', 'same')]
+ ring column (1, 0) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'LOST'), (78, 'LOST', 'same'), (79, 'same', 'LOST'), (80, 'LOST', 'same'), (78, 'LOST', 'same'), (79, 'same', 'LOST'), (80, 'LOST', 'same'), (81, 'same', 'LOST')]
+ ring column (1, 1) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (81, 'same', 'same')]
+ ring column (1, 2) reach after 80 ticks / signal of parity 0,1: [(77, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (78, 'same', 'same'), (79, 'same', 'same'), (80, 'same', 'same'), (81, 'same', 'same')]

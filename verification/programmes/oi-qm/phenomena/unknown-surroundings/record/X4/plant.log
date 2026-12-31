@@ -1,0 +1,8 @@
+kind 0 box  4 worlds 768  half lost at tick 4, nine tenths at 6, last at 11
+kind 0 box  8 worlds 768  half lost at tick 9, nine tenths at 11, last at 15
+kind 0 box 16 worlds 768  half lost at tick 19, nine tenths at 21, last at 26
+kind 0 box 24 worlds 768  half lost at tick 29, nine tenths at 30, last at 38
+kind 1 box  4 worlds 768  half lost at tick 2, nine tenths at 13, last at 60
+kind 1 box  8 worlds 768  half lost at tick 5, nine tenths at 21, last at 60
+kind 1 box 16 worlds 768  half lost at tick 8, nine tenths at 23, last at 60
+kind 1 box 24 worlds 768  half lost at tick 13, nine tenths at 26, last at 60

@@ -1,0 +1,22 @@
+dev 0 rho 0.01 T 900 NX 16 mode 0 D 0 : q10 8 median 25 q90 25  survived 0/256  median*rho 0.250
+dev 0 rho 0.003 T 900 NX 16 mode 0 D 0 : q10 25 median 25 q90 47  survived 0/256  median*rho 0.075
+dev 0 rho 0.001 T 900 NX 16 mode 0 D 0 : q10 25 median 47 q90 113  survived 0/256  median*rho 0.047
+dev 0 rho 0.0003 T 900 NX 16 mode 0 D 0 : q10 25 median 91 q90 311  survived 0/256  median*rho 0.027
+dev 1 rho 0.01 T 600 NX 16 mode 0 D 0 : q10 4 median 43 q90 132  survived 0/192  median*rho 0.430
+dev 1 rho 0.003 T 2000 NX 16 mode 0 D 0 : q10 10 median 217 q90 493  survived 0/192  median*rho 0.651
+dev 1 rho 0.001 T 5000 NX 14 mode 0 D 0 : q10 278 median 761 q90 1686  survived 1/128  median*rho 0.761
+dev 1 rho 0.0003 T 12000 NX 12 mode 0 D 0 : q10 774 median 2473 q90 4543  survived 0/64  median*rho 0.742
+dev 0 rho 0.01 T 400 NX 32 mode 1 D 20 : q10 25 median 31 q90 47  survived 0/64  median*rho 0.310
+dev 0 rho 0.01 T 400 NX 32 mode 1 D 40 : q10 46 median 51 q90 69  survived 0/64  median*rho 0.510
+dev 0 rho 0.01 T 400 NX 32 mode 1 D 80 : q10 86 median 93 q90 113  survived 0/64  median*rho 0.930
+dev 0 rho 0.01 T 280 NX 16 mode 2 D 40 : q10 46 median 51 q90 69  survived 0/128  median*rho 0.510
+dev 0 rho 0.01 T 360 NX 16 mode 2 D 80 : q10 86 median 93 q90 113  survived 0/128  median*rho 0.930
+dev 0 rho 0.01 T 520 NX 16 mode 2 D 160 : q10 174 median 181 q90 201  survived 0/128  median*rho 1.810
+dev 0 rho 0.01 T 840 NX 16 mode 2 D 320 : q10 332 median 355 q90 377  survived 0/128  median*rho 3.550
+dev 0 rho 0.1 T 520 NX 16 mode 2 D 160 : q10 162 median 176 q90 179  survived 0/64  median*rho 17.600
+dev 0 rho 0.5 T 520 NX 16 mode 2 D 160 : q10 162 median 162 q90 170  survived 0/64  median*rho 81.000
+dev 1 rho 0.5 T 520 NX 16 mode 2 D 160 : q10 159 median 159 q90 198  survived 0/64  median*rho 79.500
+
+real	1m51.457s
+user	1m50.735s
+sys	0m0.357s

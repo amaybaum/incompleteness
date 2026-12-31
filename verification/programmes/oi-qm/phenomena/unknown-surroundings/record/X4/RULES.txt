@@ -1,0 +1,6 @@
+Fixed before running (X4).
+R1 Persistence. Uniform start (both slices fair, independent). S(T) = chance that a fixed cell does not leave its zero-toggle history (all tick 1..T without toggle), likewise for a 2x2x2 block and a solid block of quiet neighbours.
+   Hazard h(T) = 1 - S(T+1)/S(T).  Reading: h roughly constant or growing -> data compatible with "some breaking arrival has chance >= eps after every past"; h falling clearly (factor 2 or more over the range with >= 400 survivors) -> uniform eps doubtful for that function.
+   Control: a cell in a rule where the arrivals are fair and fresh must give constant h.
+R2 Shield. SAT: is there a content of an n-box such that the centre has the same history for T ticks under each of K outsides? UNSAT = every content of that box is penetrated within T ticks (finite theorem). SAT with K fixed = nothing shown; test the found content with fresh outsides.
+   Control: T <= distance must be SAT.

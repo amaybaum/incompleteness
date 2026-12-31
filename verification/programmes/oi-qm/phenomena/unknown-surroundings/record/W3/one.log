@@ -1,0 +1,4 @@
+T 8 places 224: one column known 0.1295 unknown 0.0279 ratio 0.22 | nine columns known 0.1295 unknown 0.0818 ratio 0.63
+T 16 places 424: one column known 0.1627 unknown 0.0379 ratio 0.23 | nine columns known 0.1627 unknown 0.1008 ratio 0.62
+T 32 places 824: one column known 0.1808 unknown 0.0424 ratio 0.23 | nine columns known 0.1808 unknown 0.1111 ratio 0.61
+T 48 places 1224: one column known 0.1871 unknown 0.0440 ratio 0.24 | nine columns known 0.1871 unknown 0.1146 ratio 0.61

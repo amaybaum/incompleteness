@@ -1,0 +1,13 @@
+ok   three more ones always reverse the step
+ok   zero wall of two planes holds 60 ticks against random matter on both sides (5 runs)
+ok   control: a wall of one plane does not hold
+ok   random finite regions: the extreme cell steps differently under three outer zeros and three outer ones (50)
+     reversed, right (date,bit), wrong, facts read, longest gap/age: [(True, 209, 0, 20, 0.0925), (True, 819, 0, 40, 0.048125), (True, 3239, 0, 80, 0.02453125)]
+ok   library reader: reversible, every output pair (date, bit) right, facts read keep growing, gap/age falls
+ok   echo word: date = binary clock n+1 without its last 1 and the zeros behind it
+ok   danger 1/(n+2)^2 > 0 at every tick, still intact with chance 1/2 (0.500005)
+ok   persistence of the toggling order agrees with persist.cpp (tick 4 0.4338/0.4340, tick 12 0.1655/0.1651)
+ok   danger for that order falls from 0.219 to 0.079 and flattens (h - 0.37/t: 0.072 0.073 0.073)
+ok   27-cell box: 116 hard contents, all penetrated within 10 ticks (unbroken 0, most tries 20)
+ok   lane above a quiet border: a silent past never excludes an arrival (some start continues with an arrival, some with silence)
+all as expected

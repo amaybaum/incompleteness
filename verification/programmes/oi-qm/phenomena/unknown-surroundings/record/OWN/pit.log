@@ -1,0 +1,6 @@
+pit depth 1 : known patterns tried 1500; bit lost at ticks 2, 3: 11 ; own cell shows b at tick 4 in every run: 313 ; both: 1
+   first of them, 1800 further random outsides: lost True , returned True
+pit depth 2 : known patterns tried 1500; bit lost at ticks 2, 3: 35 ; own cell shows b at tick 4 in every run: 468 ; both: 4
+   first of them, 1800 further random outsides: lost True , returned True
+pit depth 3 : known patterns tried 1500; bit lost at ticks 2, 3: 50 ; own cell shows b at tick 4 in every run: 489 ; both: 1
+   first of them, 1800 further random outsides: lost True , returned True

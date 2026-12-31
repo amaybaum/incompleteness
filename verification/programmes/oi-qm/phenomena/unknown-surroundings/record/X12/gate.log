@@ -1,0 +1,6 @@
+gate rho 0.001 T 600 NX 12 Q 20: q25 25 median 47 [47,47] q75 91 alive 0/384 median*rho 0.0470
+gate rho 0.0003 T 1200 NX 12 Q 20: q25 69 median 135 [113,135] q75 223 alive 0/320 median*rho 0.0405
+gate rho 0.0001 T 3000 NX 12 Q 20: q25 179 median 311 [289,355] q75 553 alive 1/256 median*rho 0.0311
+gate rho 3e-05 T 7000 NX 12 Q 20: q25 509 median 1169 [971,1279] q75 1851 alive 1/128 median*rho 0.0351
+gate rho 0.0003 T 1200 NX 16 Q 20: q25 69 median 135 [113,157] q75 223 alive 0/192 median*rho 0.0405
+gate rho 0.0001 T 3000 NX 12 Q 20: q25 157 median 355 [289,399] q75 619 alive 0/256 median*rho 0.0355

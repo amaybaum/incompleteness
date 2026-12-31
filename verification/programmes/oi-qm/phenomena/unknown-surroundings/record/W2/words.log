@@ -1,0 +1,7 @@
+N 12 Q 2 shift 0 control 0: words 16777216 wrong 0 (core patterns 3)
+
+real	0m4.843s
+user	0m4.831s
+N 9 Q 4 shift 0 control 0: words 262144 wrong 0 (core patterns 3)
+N 9 Q 6 shift 2 control 0: words 262144 wrong 0 (core patterns 3)
+N 9 Q 10 shift 4 control 0: words 262144 wrong 0 (core patterns 3)
