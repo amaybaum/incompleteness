@@ -1,6 +1,6 @@
 # Learning a joint answer and nothing more: complete proof
 
-*Second reading of `depth/D7` by the coordinator, 31 December 2026, with the omitted steps filled in and a weaker premise. Found by the investigators of D6 and D7. Not checked by a human specialist. Nothing is adopted.*
+*Second reading of `depth/D7` by the coordinator, 31 December 2026, with the omitted steps filled in and a weaker premise. Found by the investigators of D6 and D7; attacked line by line in `reviews/XD7`, whose repairs and simplification are built in. Not checked by a human specialist. Nothing is adopted.*
 
 ## Setting
 
@@ -9,9 +9,11 @@ C is the closed, pointed, full cone of weighted states of a carrier, V its finit
 - **T.** Every element of C\* is a test.
 - **E.** Every pure state a is the whole "yes" level F₁ (up to weight) of a question e, with e(a) = 1, 0 ≤ e ≤ u.
 - **R.** For these questions there is no corner: a test that vanishes on F₁ and on F₀ is zero.
-- **G.** Take two alike carriers and the same question e on both. "Are both answers yes?" and "is the first yes and the second no?" can be read gently: mixtures go to mixtures; separate tests afterwards never find negative chances; a start for which the answer is certainly "no" stays as it is. Only the "no" branch N is used: N(x,y)f is what is left on the first carrier if the second is then tested with f. For certain "yes, yes" the branch is 0.
+- **G.** Take two alike carriers and the same question e on both. "Is the first yes and the second no?" can be read gently: mixtures go to mixtures; separate tests afterwards never find negative chances; a start for which the answer is certainly "no" stays as it is. Only the "no" branch N is used: N(x,y)f is what is left on the first carrier if the second is then tested with f. For a certain "yes, no" the branch is 0.
 
-Not assumed: undoing, a scalar product, the joint state space, links, gradual time.
+Exchanging the names of the answers on the second carrier turns this into "are both answers yes?" for e and its negation. Sections 1 and 2 are written in that form, with F₁ and F₀ of the *second* carrier exchanged. The question "both yes" for e itself also suffices, by a longer route (`reviews/XD7`, section 2).
+
+Not assumed, because it comes out: undoing, a scalar product. Not used: the joint state space, links, gradual time.
 
 > **Theorem.** Under T, E, R and G the cone C is self-dual and homogeneous. Hence (Koecher, Vinberg) the carrier is described by a Euclidean Jordan algebra: real, complex or quaternionic quantum theory, a ball, the three-level octonionic cell, or a direct sum of these. Classical digits are the sums of one-level cells. For two ±1 questions on such a carrier and any partner, S ≤ 2√2.
 
@@ -21,7 +23,7 @@ Let f(y) = 0 for a start y ∈ C and a test f. Then N(x,y)f has a certain "yes",
 
 ## 2. Flow (Lean `flow`)
 
-Let z ∈ V\* vanish on V₁ and V₀. Put f(L_{z,x} y) = z(N(x,y)f). Then L_{z,x} = 0 on V₁, L_{z,x} = z(x)·1 on V₀, and f(L_{z,x}y) = 0 whenever f(y) = 0. By the standard criterion for maps tangent to a cone, exp(tL_{z,x}) maps C onto itself for all real t. So all L_{z,x} lie in 𝔤, the Lie algebra of the automorphisms of C. This holds for all x ∈ V by linearity.
+Let z ∈ V\* vanish on V₁ and V₀. Put f(L_{z,x} y) = z(N(x,y)f). Then L_{z,x} = 0 on V₁ (step 1 with the carriers exchanged: what is left on the first is there certainly "no"), L_{z,x} = z(x)·1 on V₀, and f(L_{z,x}y) = 0 whenever f(y) = 0. By the standard criterion for maps tangent to a cone, exp(tL_{z,x}) maps C onto itself for all real t. So all L_{z,x} lie in 𝔤, the Lie algebra of the automorphisms of C. This holds for all x ∈ V by linearity.
 
 ## 3. The factor ½
 
@@ -29,11 +31,11 @@ By R, a mixture of inner points of F₁ and F₀ is an inner point s of C. Eleme
 
 N induces an operator B on Z⊗Z. By step 2, and since L_{z,x} vanishes on V₁ and V₀ if z(x) = 0, all slices of B over the first factor lie in 𝔯 up to multiples of one slice. So B = 1⊗M₂ + terms in gl₀(Z)⊗𝔯, with M₂ the normalised trace over the first factor. The same argument with the carriers exchanged gives B = M₁⊗1 + terms in 𝔯⊗gl₀(Z). Taking the normalised trace over the first factor in both forms: M₂ = k·1 with k = tr M₁/dim Z. In the same way M₁ = k·1.
 
-So 𝔤 contains, for each of the two carriers, a flow with factors (0, k, 1) on (V₁, Z, V₀). The question "first yes, second no" gives (0, k′, 1) for the first carrier and (1, k′, 0) for the second. The difference on the first carrier is (0, k−k′, 0); its trace is 0, so k = k′. The sum on the second minus the identity is (0, 2k−1, 0), so k = ½. Hence V = V₁ ⊕ Z ⊕ V₀ and
+So the first carrier has a flow with factors (0, k, 1) on (V₁, Z, V₀). On the second the roles of V₁ and V₀ are exchanged, so its flow has the factors (1, k, 0). Both lie in the same 𝔤, because the carriers are alike. Their sum minus the identity is (0, 2k−1, 0) (block triangular on V; only the trace matters). Its trace is 0, so k = ½. Hence V = V₁ ⊕ Z ⊕ V₀ and
 
 $$S_e=(1,\tfrac12,0)\in\mathfrak g .$$
 
-If Z = 0 the flow (1, 0) is the slice over a start with a certain "yes" on one side, and nothing else is needed. For large times the flow gives the projections P₁ and P₀, both without negative chances.
+If Z = 0, then V₁ is one line and P₁y = e(y)a has no negative chances; f(y) = 0 gives f(P₀y) = 0, so the flow (1, 0) is tangent and lies in 𝔤. For large times the flow gives the projections P₁ and P₀, both without negative chances.
 
 *A remark used below.* If a test f vanishes on V₁ or on V₀, or if f = u or f = e, then f = 0 on Z. *Proof.* f(x) ≥ 0 along the flow gives f(P_Z x) ≥ 0 for all x ∈ C when f vanishes on one level; so f∘P_Z is a test that vanishes on both levels, and R gives 0. For e and u − e this applies directly, hence also for u.
 
@@ -43,7 +45,7 @@ Add a multiple of u so that g > 0 on all states. Let g be largest, on states of 
 
 $$g=\sum\lambda_ie_i,\qquad e_i(a_j)=\delta_{ij},\qquad \sum e_i=u .$$
 
-The last equation holds because g ≥ εu, so the rest of u is 0 when the rest of g is 0. A test has all λᵢ = g(aᵢ) ≥ 0.
+By the remark e₁∘P₀⁽²⁾ = e₁, since e₁(a₂) = 0. The last equation holds because g ≥ εu, so the rest of u is 0 when the rest of g is 0. A test has all λᵢ = g(aᵢ) ≥ 0.
 
 ## 5. Self-dual and homogeneous
 
@@ -69,21 +71,27 @@ Let A₀, A₁ be ±1 questions (A² = 1) and ρ Alice's state. Each question of
 
 ## 7. Corollary: pairs as carriers
 
-**Two more premises.** *P1:* a pair of alike carriers is again a carrier that meets T, E, R and G. *P2:* separate questions fix the joint state (local tomography), and products of pure states are pure.
+**Two more premises.** *P1:* a pair of alike carriers is again a carrier W that meets T, E, R and G; separate tests are tests of W, and u ⊗ u is its total chance. *P2:* separate questions fix the joint state (local tomography), and products of pure states are pure.
 
 > **Corollary.** Then every carrier is a direct sum of complex quantum systems (one-level cells included, so classical digits remain).
 
-*Proof.* By the theorem the pair is a Jordan cell or a sum of such. Take an irreducible cell of rank r ≥ 2 in the carrier and a like copy. Its pure states form a connected set, so the products lie in one summand of the pair, and by P2 they span the space of dimension d². So that summand has dimension d². The products of the r sharp answers add up to u ⊗ u, and each belongs to one pure state, so its rank is r². A simple cell of rank r and type b has dimension d = r + b·r(r−1)/2, with b ∈ {1, 2, 4} for r ≥ 4, also 8 for r = 3, and any b ≥ 1 for r = 2.
+*Proof.* By the theorem W is a Jordan cell or a sum of such. Let a₁ … a_R be sharp states of the carrier with Σe_k = u, and p_kl the question of the pure state a_k ⊗ a_l in W.
+- *Product answers are the sharp ones.* e_k ⊗ e_l has its largest value 1 at a_k ⊗ a_l, so p_kl ≤ e_k ⊗ e_l by section 4. For fixed y, x ↦ p_kl(x ⊗ y) lies below a multiple of e_k. The ray of e_k is extreme, so it is a multiple of e_k; the same holds in y. With P2, p_kl = e_k ⊗ e_l.
+- *The corner of one cell.* Take a simple cell of rank r ≥ 2 and dimension d with total u_i, and let W_i be the states of W with u_i ⊗ u_i certain. This is the corner of a sum of r² sharp answers. A test of the form h ⊗ g with h zero on the cell vanishes there, so W_i lies in V_i ⊗ V_i. It contains the products of the cell's pure states, which are connected and span. So W_i is one simple cell of rank r² and dimension d².
+
+A simple cell of rank r and type b has dimension d = r + b·r(r−1)/2, with b ∈ {1, 2, 4} for r ≥ 4, also 8 for r = 3, and any b ≥ 1 for r = 2.
 - r = 2: (2+b)² = 4 + 6b′ with b′ ∈ {1, 2, 4} has only the solution b = b′ = 2.
 - r ≥ 3, b = 1: r + 3 = 2b′(r+1) has no solution. b = 4: 8r = b′(r+1) has none with b′ ∈ {1, 2, 4}. b = 8, r = 3: 729 = 9 + 36b′ gives 20. b = 2: b′ = 2 fits for every r. ∎
 
 `own/dims_own.py` confirms the count for alike cells up to rank 59. For unlike cells some other numbers fit by accident, so the statement is made for alike ones. Results of this kind are known under other premises ([Barnum and Wilce](https://arxiv.org/abs/1202.4513), [van de Wetering](https://arxiv.org/abs/1801.05798)).
 
-A shorter hint in the same direction comes from the review of D6: a state left after "not both yes" is itself certain for "not both yes", so a second reading must change nothing. With P2 this already excludes real two-level cells (`reviews/XD6`, Lean `not_separate`).
+A shorter hint in the same direction comes from the review of D6: a state left after "not both yes" is itself certain for "not both yes", so a second reading must change nothing. With P2 this already excludes real two-level cells (`reviews/XD6`, Lean `not_separate`), but not quaternionic ones, so it does not replace P1.
 
 ## What it says and what it does not
 
-- *In words:* if of two alike carriers one can learn a joint answer and nothing more, for the question belonging to each pure state, then the carriers are of quantum type or classical, and correlations stay at or below the quantum limit.
+- *In words:* suppose every pure state has a sharp question without corners, all tests exist, and for each such question one can learn from two alike carriers whether "first yes, second no" holds, and nothing more. Then the carriers are of quantum type or classical, and correlations stay at or below the quantum limit.
+- *The converse holds* (paper and numbers, `reviews/XD7`): every cell of the list passes, as far as separate starts and separate tests see. So, given T, E and R, premise G says the same as "every such question has a flow with the factors 1, ½, 0 that keeps the state space". Such filters are the usual way to Jordan algebras. The new part is only that G yields them.
+- *Each premise is needed for the full conclusion.* Without G: two discs glued at a point. Without R: a box with a blunted question, S = 4 possible. Without E: a digit value beside a box, S = 4 possible. Without T: a hexagon with the disc's tests, not self-dual, though S ≤ 2√2.
 - It is a condition on **every** carrier. No need of observers for it is known: they can read each carrier and combine the notes.
 - The theorem does not separate quantum from classical, nor complex quantum theory from the other cells of the list. With P1 and P2 only complex quantum theory and classical parts remain.
 - E, R, T and finite dimension are extra assumptions.
