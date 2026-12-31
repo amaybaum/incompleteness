@@ -1,0 +1,7 @@
+Window size 1 cycle vertices 35 retained words 11677
+Window size 2 cycle vertices 991 retained words 76905
+Window size 3 cycle vertices 2949 retained words 62965
+Window size 4 cycle vertices 14827 retained words 248787
+Exceptional SCC sizes [8, 8, 20, 20, 20, 20]
+period-8 exception count 2
+PASS

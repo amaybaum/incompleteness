@@ -1,0 +1,22 @@
+Local cases: 2097152 and 128 matched feedback comparisons
+All substitutions on 3 of 7 copies and 1 of 3 copies preserve triple
+Substochastic counts /64: [[32, 32], [32, 31]] E time upper bounds 130,128
+All 2^25 initial field patches. Served by tick 1: 1731175/33554432 centre born at tick 2: 63/8192
+48^3 periodic dormant tick, active, served, total sites 110592
+0 0 0
+1 839 5540
+2 1754 11346
+16 10271 56688
+64 21843 93387
+128 27500 103146
+256 31782 108402
+512 33591 110295
+48^3 periodic full tick, active, served, total sites 110592
+0 83189 110585
+1 21 147
+2 849 5612
+16 9743 54512
+64 21658 92790
+128 27375 102808
+256 31716 108247
+512 33681 110307

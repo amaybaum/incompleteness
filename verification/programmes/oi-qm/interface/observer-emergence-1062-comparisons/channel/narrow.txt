@@ -1,0 +1,13 @@
+3 x 4
+length 1 edges 890 -> 197
+length 2 edges 11417 -> 10115 -> 9609 -> 9247 -> 8951 -> 8671
+length 3 edges 71617 -> 13393 -> 9633 -> 8109 -> 7677 -> 7501 -> 7285 -> 6605 -> 6573
+length 4 edges 32655 -> 31767 -> 31479
+four-slice states 14827, components 7569, regular 7563, eight-cycles 2, full-band 4 ( 2 2 )
+3 x 5
+length 1 edges 8538 -> 1213
+length 2 edges 307901 -> 294581 -> 293093
+length 3 edges 5043517 -> 291433 -> 110709 -> 72233 -> 61377 -> 58617 -> 55905 -> 54769 -> 54313 -> 54105 -> 53689 -> 51113 -> 51097
+length 4 edges 386797 -> 373133 -> 350969 -> 350153
+four-slice states 174877, components 90073, regular 90063, eight-cycles 4, full-band 6 ( 2 2 2 )
+PASS

@@ -1,0 +1,6 @@
+Five ticks: 8192 cases, 2304 healed, 5888 cut.
+Left: states, edges, max residual length 137 274 9
+Potential span 43
+Right: states, max residual length 56 6
+Isolated fragments 53 max length 4
+PASS

@@ -1,0 +1,16 @@
+All four adjacent word pairs advance and invert.
+Receiver core patterns passing the C interface: 112
+Required receiver sites (y,z): [(0, 1), (0, 2), (1, 0), (1, 3), (2, 0), (2, 3), (3, 1), (3, 2)]
+b,c,d=1,0,0 first blank after 6 updates from fault, at [-4, -3]
+b,c,d=1,0,1 first blank after 6 updates from fault, at [-3]
+b,c,d=1,1,0 first blank after 5 updates from fault, at [-3]
+b,c,d=1,1,1 first blank after 5 updates from fault, at [-3]
+Fault (0, 1) on bit 1 loses face 1, leaves CC00.
+Fault (0, 2) on bit 0 loses face 4, leaves 3300.
+Fault (1, 0) on bit 1 loses face 1, leaves CC00.
+Fault (1, 3) on bit 0 loses face 4, leaves 3300.
+Fault (2, 0) on bit 0 loses face 64, leaves 00CC.
+Fault (2, 3) on bit 1 loses face 256, leaves 0033.
+Fault (3, 1) on bit 0 loses face 64, leaves 00CC.
+Fault (3, 2) on bit 1 loses face 256, leaves 0033.
+PASS

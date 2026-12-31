@@ -1,0 +1,12 @@
+W 132 histories, both implementations agree, all actions correct
+single outer site faults at ticks 0..3 with duplicated input 768
+failing (local bit, duplicated payload) on each D [(2, 1), (7, 1), (8, 1), (13, 1)]
+failing (local bit, duplicated payload) on each M [(1, 1), (2, 1), (3, 1), (6, 1), (9, 1), (12, 1), (13, 1), (14, 1)]
+tag 132 histories, both implementations agree, all actions correct
+first fixed tick histogram [(3, 55), (4, 73), (5, 4)] fixed states 16
+exact one-step returns 2504 of 2560 changed action after step 28
+single outer site faults at ticks 0..3 with duplicated input 768
+late 132 histories, both implementations agree, all actions correct
+marker transplants reversing action: 32
+first fixed tick histogram [(3, 61), (4, 71)] fixed states 8
+exact one-step returns 1024 of 1024 changed action after step 0

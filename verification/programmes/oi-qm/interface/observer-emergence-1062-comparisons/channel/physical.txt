@@ -1,0 +1,11 @@
+Physical 3 x 4 periods 4, 8, 12 verified.
+All four block pairs shift one slice and invert the data.
+Finite 44-slice sample at x=20, ticks 0..20 verified.
+Blank right end of zero train: last masks after four ticks = 16 0 0 16.
+Single flip. Columns: repaired at 1, first cut at 2, 3, 4.
+A 192 64 160 96
+B 256 0 192 64
+C 0 256 256 0
+D 128 0 224 160
+Every one of 32 contexts gives 18 repairs and 46 permanent cuts out of 64.
+PASS

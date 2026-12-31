@@ -1,0 +1,15 @@
+0001 writes 1
+0010 writes 1
+0110 writes 0
+0111 writes 0
+1000 writes 0
+1001 writes 0
+1101 writes 1
+1110 writes 1
+8-packet traces: 256. Post-write single-site checks: 224.
+0110 disturbed slices at ticks 1 through 9: 1 2 3 4 5 6 7 7 7
+0001 disturbed slices at ticks 1 through 9: 1 2 3 4 5 5 6 7 7
+Input 0 0 fault at 3 (-19, 0, 3) writes 0 1
+Input 0 1 fault at 0 (-26, 0, 1) writes 0 0
+Two record histories collide. Majority of three works if one lane is faulty.
+PASS

@@ -1,0 +1,4 @@
+Maximum physical distances 3 direct, 2 relayed. All 48 symmetries preserve routes
+Direct, 48 ticks: 3/7 of physical sites overwritten each tick. Decoded sites tested 131712
+Relayed, 50 ticks: 1/7 of physical sites overwritten each tick. Recurrences tested 131712
+Overload attacks passed: 4 altered physical sites direct, 2 relayed

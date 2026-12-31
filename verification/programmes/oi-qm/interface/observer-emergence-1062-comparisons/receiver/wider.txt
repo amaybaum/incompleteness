@@ -1,0 +1,10 @@
+512 masks. Candidates 3 2 9
+Future rows 9, starts 2
+Past tuples 84, joined 2, next starts 2
+84 186 495 341 257 68 273 84
+273 186 495 341 257 68 273 84
+4096 masks. Candidates 19 4 49
+Future rows 50, starts 2
+Past tuples 630, joined 2, next starts 2
+84 186 495 341 257 68 273 84
+273 186 495 341 257 68 273 84

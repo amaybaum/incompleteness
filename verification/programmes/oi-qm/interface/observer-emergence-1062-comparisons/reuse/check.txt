@@ -1,0 +1,47 @@
+W tick 3: central cut after 0 67 all healthy entrances cut after 1 65
+tag tick 3: central cut after 0 67 all healthy entrances cut after 1 65
+late tick 3: central cut after 0 67 all healthy entrances cut after 1 65
+independent closure (17, 53226, 29856, 0)
+mirrored closure (9, 10048, 5862, 1366)
+relay ready CC33 35AC 33CC CC33 CA53 33CC
+arms 0 0
+  tick 1 CA53 35AC 33CC CC33 CA53 35AC 1
+  tick 2 A5A5 5A5A 33CC CC33 A5A5 5A5A 1
+  tick 3 9669 A3C5 35AC CA53 5C3A 9669 1
+  tick 4 CC33 33CC 6996 6996 CC33 33CC 0
+  tick 5 CC33 35AC 33CC CC33 CA53 33CC 1
+arms 0 1
+  tick 1 CA53 35AC 33CC CC33 CA53 33CC 1
+  tick 2 A5A5 5A5A 33CC CC33 CA53 33CC 1
+  tick 3 9669 A3C5 35AC CC33 CA53 33CC 0
+  tick 4 CC33 33CC 0660 CA53 CA53 33CC 1
+  tick 5 CC33 0000 0000 0660 0000 33CC 0
+arms 1 0
+  tick 1 CC33 35AC 33CC CC33 CA53 35AC 1
+  tick 2 CC33 35AC 33CC CC33 A5A5 5A5A 1
+  tick 3 CC33 35AC 33CC CA53 5C3A 9669 0
+  tick 4 CC33 35AC 35AC 0660 CC33 33CC 1
+  tick 5 CC33 0000 0660 0000 0000 33CC 0
+arms 1 1
+  tick 1 CC33 35AC 33CC CC33 CA53 33CC 1
+  tick 2 CC33 35AC 33CC CC33 CA53 33CC 1
+  tick 3 CC33 35AC 33CC CC33 CA53 33CC 1
+  tick 4 CC33 35AC 33CC CC33 CA53 33CC 1
+  tick 5 CC33 35AC 33CC CC33 CA53 33CC 1
+two bit replay 0 0 exact return
+two bit replay 0 1 exact return
+two bit replay 1 0 exact return
+two bit replay 1 1 exact return
+relay header flips passing both bits and exact return 10 / 32
+synchronized all 289 header pairs by tick 2
+robust start reaches six-slice relay state by tick 6
+one-site input 0 0 out 0 return True
+one-site input 0 1 out 0 return False
+one-site input 1 0 out 0 return False
+one-site input 1 1 out 1 return True
+packet ready 5353 0CF3 3FC0 3535
+packet 0 0 out 0 return True
+packet 0 1 out 0 return False
+packet 1 0 out 0 return False
+packet 1 1 out 1 return True
+all four two-packet histories passed
