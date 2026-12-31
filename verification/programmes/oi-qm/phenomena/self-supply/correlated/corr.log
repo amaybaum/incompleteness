@@ -1,0 +1,4 @@
+source kept and two exact clones at tick 4: 64 of 64; whole world back at tick 12: 64 of 64
+each apparatus cell takes its four states equally often over the 16 preparations: True
+control, uncorrelated flips of the auxiliary slots: copying fails in 39 of 64
+all as expected
