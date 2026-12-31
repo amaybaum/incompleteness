@@ -1,0 +1,256 @@
+T=- bg=0 silent
+T=- bg=10 silent
+T=- bg=1 silent
+T=0 bg=010 mixed acts 0:123456 1:6 reach60=20 single ph0 s1 r20=7 r40=14
+T=0 bg=1 silent
+T=1 bg=0 loud
+T=1 bg=10 mixed acts 0:1 1:5 reach60=4 seed6 ph1 r20=4 r40=4
+T=1 bg=1 silent
+T=01 bg=010 silent
+T=01 bg=1 silent
+T=2 bg=0 silent
+T=2 bg=10 silent
+T=2 bg=1 silent
+T=02 bg=010 mixed acts 0:13456 1:46 reach60=22 seed2 ph0 r20=9 r40=16
+T=02 bg=1 silent
+T=12 bg=0 loud
+T=12 bg=10 mixed acts 0:12 1:45 reach60=6 seed8 ph1 r20=5 r40=6
+T=12 bg=1 silent
+T=012 bg=010 silent
+T=012 bg=1 silent
+T=3 bg=0 silent
+T=3 bg=10 silent
+T=3 bg=1 silent
+T=03 bg=010 mixed acts 0:12456 1:36 reach60=35 single ph1 s0 r20=12 r40=25
+T=03 bg=1 silent
+T=13 bg=0 loud
+T=13 bg=10 mixed acts 0:13 1:35 reach60=21 seed6 ph0 r20=9 r40=14
+T=13 bg=1 silent
+T=013 bg=010 silent
+T=013 bg=1 silent
+T=23 bg=0 silent
+T=23 bg=10 silent
+T=23 bg=1 silent
+T=023 bg=010 mixed acts 0:1456 1:346 reach60=28 seed4 ph1 r20=10 r40=19
+T=023 bg=1 silent
+T=123 bg=0 loud
+T=123 bg=10 mixed acts 0:123 1:345 reach60=21 seed8 ph1 r20=8 r40=13
+T=123 bg=1 silent
+T=0123 bg=010 silent
+T=0123 bg=1 silent
+T=4 bg=0 silent
+T=4 bg=10 silent
+T=4 bg=1 silent
+T=04 bg=010 mixed acts 0:12356 1:26 reach60=40 single ph0 s1 r20=13 r40=27
+T=04 bg=1 silent
+T=14 bg=0 loud
+T=14 bg=10 mixed acts 0:14 1:25 reach60=30 single ph0 s0 r20=10 r40=20
+T=14 bg=1 silent
+T=014 bg=010 silent
+T=014 bg=1 silent
+T=24 bg=0 silent
+T=24 bg=10 silent
+T=24 bg=1 silent
+T=024 bg=010 mixed acts 0:1356 1:246 reach60=38 single ph0 s1 r20=11 r40=25
+T=024 bg=1 silent
+T=124 bg=0 loud
+T=124 bg=10 mixed acts 0:124 1:245 reach60=30 single ph0 s0 r20=10 r40=20
+T=124 bg=1 silent
+T=0124 bg=010 silent
+T=0124 bg=1 silent
+T=34 bg=0 silent
+T=34 bg=10 silent
+T=34 bg=1 silent
+T=034 bg=010 mixed acts 0:1256 1:236 reach60=40 single ph0 s1 r20=13 r40=27
+T=034 bg=1 silent
+T=134 bg=0 loud
+T=134 bg=10 mixed acts 0:134 1:235 reach60=30 single ph0 s0 r20=10 r40=20
+T=134 bg=1 silent
+T=0134 bg=010 silent
+T=0134 bg=1 silent
+T=234 bg=0 silent
+T=234 bg=10 silent
+T=234 bg=1 silent
+T=0234 bg=010 mixed acts 0:156 1:2346 reach60=40 single ph0 s1 r20=13 r40=27
+T=0234 bg=1 silent
+T=1234 bg=0 loud
+T=1234 bg=10 mixed acts 0:1234 1:2345 reach60=30 single ph0 s0 r20=10 r40=20
+T=1234 bg=1 silent
+T=01234 bg=010 silent
+T=01234 bg=1 silent
+T=5 bg=0 silent
+T=5 bg=10 mixed acts 0:5 1:1 reach60=4 seed4 ph0 r20=4 r40=4
+T=5 bg=1 loud
+T=05 bg=010 loud
+T=05 bg=1 loud
+T=15 bg=0 loud
+T=15 bg=10 loud
+T=15 bg=1 loud
+T=015 bg=010 mixed acts 0:2346 1:156 reach60=20 single ph0 s0 r20=7 r40=13
+T=015 bg=1 loud
+T=25 bg=0 silent
+T=25 bg=10 mixed acts 0:25 1:14 reach60=30 single ph0 s1 r20=10 r40=20
+T=25 bg=1 loud
+T=025 bg=010 loud
+T=025 bg=1 loud
+T=125 bg=0 loud
+T=125 bg=10 loud
+T=125 bg=1 loud
+T=0125 bg=010 mixed acts 0:346 1:1456 reach60=20 single ph0 s0 r20=7 r40=13
+T=0125 bg=1 loud
+T=35 bg=0 silent
+T=35 bg=10 mixed acts 0:35 1:13 reach60=22 seed9 ph0 r20=10 r40=15
+T=35 bg=1 loud
+T=035 bg=010 loud
+T=035 bg=1 loud
+T=135 bg=0 loud
+T=135 bg=10 loud
+T=135 bg=1 loud
+T=0135 bg=010 mixed acts 0:246 1:1356 reach60=23 seed9 ph1 r20=10 r40=17
+T=0135 bg=1 loud
+T=235 bg=0 silent
+T=235 bg=10 mixed acts 0:235 1:134 reach60=30 single ph0 s1 r20=10 r40=20
+T=235 bg=1 loud
+T=0235 bg=010 loud
+T=0235 bg=1 loud
+T=1235 bg=0 loud
+T=1235 bg=10 loud
+T=1235 bg=1 loud
+T=01235 bg=010 mixed acts 0:46 1:13456 reach60=20 single ph0 s0 r20=7 r40=13
+T=01235 bg=1 loud
+T=45 bg=0 silent
+T=45 bg=10 mixed acts 0:45 1:12 reach60=5 seed8 ph1 r20=5 r40=5
+T=45 bg=1 loud
+T=045 bg=010 loud
+T=045 bg=1 loud
+T=145 bg=0 loud
+T=145 bg=10 loud
+T=145 bg=1 loud
+T=0145 bg=010 mixed acts 0:236 1:1256 reach60=20 single ph0 s0 r20=7 r40=13
+T=0145 bg=1 loud
+T=245 bg=0 silent
+T=245 bg=10 mixed acts 0:245 1:124 reach60=30 single ph0 s1 r20=10 r40=20
+T=245 bg=1 loud
+T=0245 bg=010 loud
+T=0245 bg=1 loud
+T=1245 bg=0 loud
+T=1245 bg=10 loud
+T=1245 bg=1 loud
+T=01245 bg=010 mixed acts 0:36 1:12456 reach60=20 single ph0 s0 r20=7 r40=13
+T=01245 bg=1 loud
+T=345 bg=0 silent
+T=345 bg=10 mixed acts 0:345 1:123 reach60=22 seed9 ph0 r20=10 r40=15
+T=345 bg=1 loud
+T=0345 bg=010 loud
+T=0345 bg=1 loud
+T=1345 bg=0 loud
+T=1345 bg=10 loud
+T=1345 bg=1 loud
+T=01345 bg=010 mixed acts 0:26 1:12356 reach60=20 single ph0 s0 r20=7 r40=13
+T=01345 bg=1 loud
+T=2345 bg=0 silent
+T=2345 bg=10 mixed acts 0:2345 1:1234 reach60=30 single ph0 s1 r20=10 r40=20
+T=2345 bg=1 loud
+T=02345 bg=010 loud
+T=02345 bg=1 loud
+T=12345 bg=0 loud
+T=12345 bg=10 loud
+T=12345 bg=1 loud
+T=012345 bg=010 mixed acts 0:6 1:123456 reach60=20 single ph0 s0 r20=7 r40=13
+T=012345 bg=1 loud
+T=6 bg=0 silent
+T=6 bg=110 mixed acts 0:6 1:123456 reach60=20 single ph0 s0 r20=7 r40=13
+T=06 bg=0110 loud
+T=16 bg=0 loud
+T=16 bg=110 loud
+T=016 bg=0110 mixed acts 0:2345 1:1234 reach60=30 single ph0 s0 r20=10 r40=20
+T=26 bg=0 silent
+T=26 bg=110 mixed acts 0:26 1:12356 reach60=40 single ph0 s1 r20=14 r40=27
+T=026 bg=0110 loud
+T=126 bg=0 loud
+T=126 bg=110 loud
+T=0126 bg=0110 mixed acts 0:345 1:123 reach60=30 single ph0 s0 r20=10 r40=20
+T=36 bg=0 silent
+T=36 bg=110 mixed acts 0:36 1:12456 reach60=35 single ph0 s1 r20=13 r40=25
+T=036 bg=0110 loud
+T=136 bg=0 loud
+T=136 bg=110 loud
+T=0136 bg=0110 mixed acts 0:245 1:124 reach60=30 single ph0 s0 r20=10 r40=20
+T=236 bg=0 silent
+T=236 bg=110 mixed acts 0:236 1:1256 reach60=40 single ph0 s1 r20=14 r40=27
+T=0236 bg=0110 loud
+T=1236 bg=0 loud
+T=1236 bg=110 loud
+T=01236 bg=0110 mixed acts 0:45 1:12 reach60=30 single ph0 s0 r20=10 r40=20
+T=46 bg=0 silent
+T=46 bg=110 mixed acts 0:46 1:13456 reach60=22 seed2 ph2 r20=8 r40=15
+T=046 bg=0110 loud
+T=146 bg=0 loud
+T=146 bg=110 loud
+T=0146 bg=0110 mixed acts 0:235 1:134 reach60=30 single ph0 s0 r20=10 r40=20
+T=246 bg=0 silent
+T=246 bg=110 mixed acts 0:246 1:1356 reach60=38 single ph1 s1 r20=11 r40=25
+T=0246 bg=0110 loud
+T=1246 bg=0 loud
+T=1246 bg=110 loud
+T=01246 bg=0110 mixed acts 0:35 1:13 reach60=30 single ph0 s0 r20=10 r40=20
+T=346 bg=0 silent
+T=346 bg=110 mixed acts 0:346 1:1456 reach60=27 seed8 ph1 r20=10 r40=19
+T=0346 bg=0110 loud
+T=1346 bg=0 loud
+T=1346 bg=110 loud
+T=01346 bg=0110 mixed acts 0:25 1:14 reach60=30 single ph0 s0 r20=10 r40=20
+T=2346 bg=0 silent
+T=2346 bg=110 mixed acts 0:2346 1:156 reach60=40 single ph1 s1 r20=13 r40=27
+T=02346 bg=0110 loud
+T=12346 bg=0 loud
+T=12346 bg=110 loud
+T=012346 bg=0110 mixed acts 0:5 1:1 reach60=30 single ph0 s0 r20=10 r40=20
+T=56 bg=0 silent
+T=56 bg=110 silent
+T=056 bg=0110 mixed acts 0:1234 1:2345 reach60=30 single ph0 s1 r20=10 r40=20
+T=156 bg=0 loud
+T=156 bg=110 mixed acts 0:156 1:2346 reach60=20 single ph0 s1 r20=6 r40=13
+T=0156 bg=0110 silent
+T=256 bg=0 silent
+T=256 bg=110 silent
+T=0256 bg=0110 mixed acts 0:134 1:235 reach60=30 single ph0 s1 r20=10 r40=20
+T=1256 bg=0 loud
+T=1256 bg=110 mixed acts 0:1256 1:236 reach60=20 single ph0 s1 r20=6 r40=13
+T=01256 bg=0110 silent
+T=356 bg=0 silent
+T=356 bg=110 silent
+T=0356 bg=0110 mixed acts 0:124 1:245 reach60=30 single ph1 s1 r20=10 r40=20
+T=1356 bg=0 loud
+T=1356 bg=110 mixed acts 0:1356 1:246 reach60=23 seed6 ph2 r20=10 r40=17
+T=01356 bg=0110 silent
+T=2356 bg=0 silent
+T=2356 bg=110 silent
+T=02356 bg=0110 mixed acts 0:14 1:25 reach60=30 single ph1 s1 r20=10 r40=20
+T=12356 bg=0 loud
+T=12356 bg=110 mixed acts 0:12356 1:26 reach60=20 single ph0 s1 r20=6 r40=13
+T=012356 bg=0110 silent
+T=456 bg=0 silent
+T=456 bg=110 silent
+T=0456 bg=0110 mixed acts 0:123 1:345 reach60=30 single ph0 s1 r20=10 r40=20
+T=1456 bg=0 loud
+T=1456 bg=110 mixed acts 0:1456 1:346 reach60=20 single ph0 s1 r20=6 r40=13
+T=01456 bg=0110 silent
+T=2456 bg=0 silent
+T=2456 bg=110 silent
+T=02456 bg=0110 mixed acts 0:13 1:35 reach60=30 single ph0 s1 r20=10 r40=20
+T=12456 bg=0 loud
+T=12456 bg=110 mixed acts 0:12456 1:36 reach60=20 single ph0 s1 r20=6 r40=13
+T=012456 bg=0110 silent
+T=3456 bg=0 silent
+T=3456 bg=110 silent
+T=03456 bg=0110 mixed acts 0:12 1:45 reach60=30 single ph0 s1 r20=10 r40=20
+T=13456 bg=0 loud
+T=13456 bg=110 mixed acts 0:13456 1:46 reach60=20 single ph0 s1 r20=6 r40=13
+T=013456 bg=0110 silent
+T=23456 bg=0 silent
+T=23456 bg=110 silent
+T=023456 bg=0110 mixed acts 0:1 1:5 reach60=30 single ph0 s1 r20=10 r40=20
+T=123456 bg=0 loud
+T=123456 bg=110 mixed acts 0:123456 1:6 reach60=20 single ph0 s1 r20=6 r40=13
+T=0123456 bg=0110 silent

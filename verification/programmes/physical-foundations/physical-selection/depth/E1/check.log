@@ -1,0 +1,22 @@
+ok   a1 Tsirelson point goes exactly to the classical bound 
+ok   a2 beyond 2sqrt2 stays above 2, box point is fixed 
+ok   a3 repeated signs end at S=0 from E=.999 
+ok   a4 vector (quantum) tables always land inside S<=2 
+ok   b1 wiring maps e to (3e-e^2)/2 (degree-2 identity, checked at 4 points, exact) 
+ok   b2 noise of shared-coin type 1/10: end value e* S=3.556
+ok   b2 noise of shared-coin type 2/5: end value e* S=2.000
+ok   b3 white noise .001 per step: rises beyond 2sqrt2, then ends classical max 3.616
+ok   d1 box world, Gaussian weights, 3000 questions: S near pi/sqrt2 2.2208 vs 2.2214
+ok   d2 grouping sharp questions k=1,2,3,4,8,16,30: S from 4 to pi/sqrt2 4.000 2.222 2.640 2.263 2.261 2.249 2.239
+ok   d3 heavy tails: S(alpha) >= 4^(1/alpha); above 2sqrt2 at 4/3 2.00:2.221 1.70:2.401 1.50:2.607 1.33:2.876 1.20:3.194 1.05:3.746
+ok   d4 three sides, box world: Mermin value (pi/2)^2 > 2 2.466
+ok   d5 quantum carriers with 60 levels, two random observables a side: no S above 2 2.000 1.964 1.871 1.755 1.643
+ok   d6 classical simplex through two mean numbers: rounder, rim states rarer 1.58/0.2500 1.16/0.0073 1.22/0.0009
+ok   d7 pairs: round cells 3, two-bit boxes (1+sqrt2)^2-1 
+ok   d8 all 24 corners and 16 faces of the two-box body: ratio 2+2sqrt2 is reached 4.8284
+ok   d9 quantum states with 2 levels: ratio 1 
+ok   d9 quantum states with 4 levels: ratio 3 
+ok   d9 quantum states with 8 levels: ratio 7 
+ok   d10 200 random lossy contacts, five numbers: one number is left 
+time 5 s
+all as expected

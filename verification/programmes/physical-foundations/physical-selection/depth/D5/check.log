@@ -1,0 +1,37 @@
+ok   even D=4..60: N=D/2+2 sites carry the difference by tick 3D-7
+ok   D=2, N=3
+ok   D=1, N=2
+ok   D=3, N=3
+ok   odd D=9..61, 101, 201: N=(D+3)/2
+ok   D=7, N=5
+ok   D=5, sender on the axis: no signal with 4 sites
+ok   control: same search finds D=3 (3 sites) and D=7 (5 sites)
+ok   D=5, sender on the axis: 5 sites suffice
+ok   D=5, sender beside the axis: 4 sites suffice
+ok   row carries for exactly the 16 of 32 sets that contain 2
+ok   acting (5,): row with 3 full rods
+ok   acting (5, 6): row with 3 full rods
+ok   acting (6,): row with 4 full rods
+ok   acting (3,): 1 site per cell of way carries over 24
+ok   acting (4,): 2 sites per cell of way carry over 24
+ok   acting (3, 4): 1 site per cell of way carries over 24
+ok   acting (3, 5): 1 site per cell of way carries over 24
+ok   acting (3, 6): 1 site per cell of way carries over 24
+ok   acting (4, 5): 2 sites per cell of way carry over 24
+ok   acting (4, 6): 2 sites per cell of way carry over 24
+ok   acting (3, 4, 5): 1 site per cell of way carries over 24
+ok   acting (3, 4, 6): 1 site per cell of way carries over 24
+ok   acting (3, 5, 6): 1 site per cell of way carries over 24
+ok   acting (4, 5, 6): 2 sites per cell of way carry over 24
+ok   acting (3, 4, 5, 6): 1 site per cell of way carries over 24
+ok   256 pairs: 96 silent, 96 loud, 64 mixed
+ok   4 silent pairs are inert
+ok   mixed and confined: {1},{1,2},{5},{4,5} in 0,1
+ok   they stay in the octahedron
+ok   loud: front on the axis after 5 ticks, 96 pairs
+     spoiling places for D=20,30,40: [224, 358, 468]
+ok   spoiling places grow in proportion to D
+ok   4000 random starts: no violation, 1164 times the bound is reached
+ok   Lean: Row.lean, standard axioms only
+26 s
+all as expected

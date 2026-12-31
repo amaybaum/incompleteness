@@ -127,6 +127,50 @@ Support: **L** machine-checked in Lean, **P** proof on paper, **F** complete fin
 - Rounded rule as the law of light, cell entropy ln q, one dispersion coefficient and the recorded limit from cosmic rays cannot all hold together (depends on an extrapolated simulation law).
 - Possible test: a maximal size of quantum computers (D4).
 
+## Depth stage: results
+
+Records in `depth/`, the coordinator's own programs in `own/`. All files were rebuilt or rerun by the coordinator. Opponents of E1, D1 and D4 are at work, so the wording may still change.
+
+**E1, universality.** Five large-scale limits were tested: many copies read by their sign, noise with wiring, the central limit, few typical numbers of a big carrier, and a deterministic law with ignorance.
+- None of the five has quantum mechanics as its only attracting end. Local coarse-graining never leads out of classical physics (P, known).
+- One half survives. Observers who reach only a few *typical* numbers of a carrier see a nearly round carrier, and then two-sided comparisons stay at or below 2√2. This is known ([Kleinmann and others](https://arxiv.org/abs/1205.3358)), who also show that three sides can exceed quantum tables.
+- The value reached depends on the start. A box world gives π/√2 ≈ 2.22, not 2√2 (P, own check). Heavy-tailed instruments give rivals with larger values (P, core L).
+- A carrier that stores N distinguishable states has an outer to inner radius of at least N−1 (L; known in a related form, [Matsumoto and Kimura](https://arxiv.org/abs/1802.01162)). For a pair, 1+λ is at least the product of the two values 1+λ (P, last step L, own check for five pairs). So a pair of carriers is never round, and "few typical numbers" cannot explain one carrier and the pair together.
+- *Present reading:* in these flows universality can explain why nature is not *more* than quantum, not why it is more than classical.
+
+**D1, disturbance.** The proposition is false as stated: reversible digits copy and decide without any reaction.
+- It becomes true with one property of the world: two mixtures with the same averages of x and z are alike for every possible apparatus. Then keeping one answer costs the other, whatever helpers are used (L). This is close to the known limit on joint measurements. No observer need for the property was found.
+- Definite digits together with a ban on knowing both do not survive undoable copying and deciding: either the ban fails directly, or both digits of a note are known with chance at least 3/5 (L, class of two digits per carrier).
+- The open hypothesis of the review has a counterexample if "indivisible" only means "does not split into labelled kinds": a quantum bit with an idle box part (P). Repair: a certain x leaves exactly one state.
+- In a finite classical ring, gradual steps, few numbers and undoing do not appear together. Few numbers and full disturbance appear up to a vanishing error as long as the old carrier never returns (N).
+- *Sectors* (P): one that never acts back and cannot be read defeats only the uniqueness of the underlying law. A readable classical sector defeats "every carrier has exclusive questions", but not the limit 2√2. A usable box sector defeats operational selection.
+
+**D2, composition.** Theorem X of `reviews/XR` stands after a second reading, with a shorter proof, and its finite-dimensional core is now one Lean development (`no_quiet_plane`, `three_numbers`, `ball`).
+- In words: if one gradual undoable contact leaves two sharp states of a cell alone, turns a like cell differently beside each, and leaves a third state quiet, then a cell has exactly three numbers and its states form a ball. Assumed and not derived: a cell in a boundary state is linked to nothing; its laws are rigid turns; a contact with a fresh sharp cell acts as a law of one cell; gradual change; undoing.
+- Composition does *not* give the first of these assumptions, nor complex cells. Real three-level cells and cells made of two separate kinds of quantum bit meet every composition demand that was tested (P, N). Both lie inside quantum mechanics, so quantum-compatible selection is not refuted.
+- One gradual undoable contact between two kinds of quantum bit joins them into one quantum theory (P).
+- Alternatives must cancel if a certain "yes" can be led gradually and undoably to a certain "no", with one state per certain answer (L).
+- *Correction to* `reviews/XR`: its statement on classical worlds with few numbers needs in addition that the complete states can be prepared. So it does not refute OI.
+
+**D4, one limiting speed.** Both a mechanism and its limit were found, in classical models only.
+- Waves that turn into each other share one long-wave speed (L for equal inertia). A mixture with only one conserved flow has one sound speed (L).
+- The number of long-wave speeds equals the number of separately conserved charges (P, own check on 400 networks). So this merges kinds; it does not give one speed to kinds that stay distinct by a conserved label.
+- Outside this test: quantum vacuum fluctuations are known to draw the speeds of distinct species together, slowly ([Anber and Donoghue](https://arxiv.org/abs/1102.0789)). Whether a classical vacuum can do so is under review.
+
+**D5, what a signal costs in empty space.** The owner relayed a result obtained separately by Codex: in empty space a signal over distance D needs between ⌈D/2⌉+1 and 8D+5 occupied sites. Its proof and program were not received; what follows is a separate reconstruction.
+- At least ⌊D/2⌋+2 occupied sites are needed, for every start and every time (L). For odd D this is the same number as Codex's lower bound, for even D one more.
+- For every even D ≥ 4 exactly D/2+2 sites suffice (L, own check). So the upper bound drops to the lower one. For odd D the same number was enough in every case tried.
+- The lower bound holds for every two-valued counting law in which one lone neighbour never acts (L). Of the 256 pairs of law and uniform history, 96 are of this kind, 96 let one site reach every distance but allow no finite body, and 64 are mixed, mostly classified by computation only.
+- It is a cost of preparing the way through one artificial background. It is not a limit on energy, information or time, and says nothing about a vacuum that already has structure. It selects no law and nothing quantum.
+
+| Line | State |
+|---|---|
+| E1, D1, D4 | finished, opponents at work |
+| D2 | finished; its main theorem has now had two readers |
+| D5 | finished; lower bound and construction in Lean, no separate opponent |
+| D3 | running |
+| D6 | new, from D1, D2 and the review of P1B together: *if every sharp question of every accessible carrier can be asked by an undoable contact that leaves the states certain for it alone, do all pair tables obey S ≤ 2√2, without elementary carriers?* A neighbour in the literature is [Chiribella and Yuan](https://arxiv.org/abs/1404.3348) |
+
 ## Relation to published work
 
 Looked up on 31 December 2026; not a complete survey.
@@ -137,3 +181,5 @@ Looked up on 31 December 2026; not a complete survey.
 - That real quantum theory needs one extra real bit for general changes: [Belenchia, D'Ariano, Perinotti](https://arxiv.org/abs/1212.2648).
 - That the threshold rule {3} conserves the Ising energy: known as Q2R, [example](https://arxiv.org/abs/1703.10527).
 - That strictly reversible lattice gases separate into phases only for a short time: noted by [Yepez](https://arxiv.org/abs/comp-gas/9403004).
+- That uncertainty between two questions limits the Bell value: [Oppenheim and Wehner](https://arxiv.org/abs/1004.2507), with steering as a second factor; [Tomamichel and Hänggi](https://arxiv.org/abs/1108.5349) give explicit formulas inside quantum theory. [Saha and others](https://arxiv.org/abs/1809.03475) (section X.E) express the largest Bell value through the four corner distances of the set of possible answer pairs, for sets with a diagonal symmetry and with no-signalling only; the quantum shape of the set is put in to get 2√2. So the step from the shape of the set to the Bell value is known in that form. Not found there: a derivation of the shape from a contact that copies one answer, or a bound for contacts with small errors. Only parts of these papers were read.
+- That quantum dynamics can appear at the boundary of a local classical lattice: [Slagle and Preskill](https://arxiv.org/abs/2207.09465). Their model needs exponentially many layers, fast hidden influences and random permutations; the Born rule is not derived and observers are not modelled. They leave open whether such behaviour is a stable large-scale limit of many classical models.
