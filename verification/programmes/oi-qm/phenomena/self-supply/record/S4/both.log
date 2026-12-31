@@ -1,0 +1,12 @@
+L10 w20001 T2 seed0 raw rule: part1 c 14.8 p 171.0 | part2 c 9.6 p 124.3 || predicted [ 15.2 173.7] [ 10.5 121.1]  signal sd 2887 sg 5774
+L10 w20001 T2 seed1 raw rule: part1 c 46.0 p 72.2 | part2 c 23.7 p 46.6 || predicted [41.  72.7] [25.2 46.7]  signal sd 2887 sg 5774
+L10 w20001 T3 seed0 raw rule: part1 c 17.6 p 159.1 | part2 c 15.0 p 146.3 || predicted [ 17.7 155.7] [ 15.3 133.9]  signal sd 2887 sg 5774
+L10 w20001 T3 seed1 raw rule: part1 c 7.7 p 124.5 | part2 c 19.6 p 266.1 || predicted [  8.4 119. ] [ 19.7 276.2]  signal sd 2887 sg 5774
+L10 w1 T2 seed0 raw rule: part1 c 0.8 p 0.6 | part2 c 0.3 p 0.0 || predicted [0.5 0.7] [0.3 0.3]  signal sd 2887 sg 0
+L10 w1 T3 seed0 raw rule: part1 c 0.6 p 0.5 | part2 c 0.4 p 0.3 || predicted [0.4 0.6] [0.5 0.4]  signal sd 2887 sg 0
+L14 w20001 T2 seed0 raw rule: part1 c 13.0 p 124.5 | part2 c 16.0 p 154.8 || predicted [ 12.6 118.2] [ 15.6 148. ]  signal sd 2887 sg 5774
+L10 w1001 T1 seed0 raw rule: part1 c 1.2 p 1162.0 | part2 c 0.0 p 70.5 || predicted [1.2e+00 1.0e+07] [ 0.  68.2]  signal sd 1155 sg 289
+L10 w1001 T2 seed0 raw rule: part1 c 10.5 p 20.8 | part2 c 4.4 p 8.1 || predicted [10.2 18.1] [5.1 9.1]  signal sd 1155 sg 289
+L10 w1001 T3 seed0 raw rule: part1 c 11.0 p 7.8 | part2 c 14.0 p 10.1 || predicted [11.4  8.3] [14.4 10.3]  signal sd 1155 sg 289
+L10 w1001 T4 seed0 raw rule: part1 c 9.9 p 14.7 | part2 c 9.5 p 12.7 || predicted [ 9.9 14.4] [ 9.3 13.4]  signal sd 1155 sg 289
+L10 w1001 T6 seed0 raw rule: part1 c 6.4 p 15.7 | part2 c 10.8 p 24.1 || predicted [ 6.5 15.4] [10.4 24.4]  signal sd 1155 sg 289

@@ -1,0 +1,5 @@
+one unknown cell in each quarter column, slightly different heights: last wrong tick within 6 cells of the middle: 9 ; wrong cells in the other columns: 0
+L 4 unknown cells per column: last wrong tick in the window 11 ; other columns 0
+L 8 unknown cells per column: last wrong tick in the window 17 ; other columns 0
+L 12 unknown cells per column: last wrong tick in the window 22 ; other columns 0
+control, two adjacent unknown columns (3 cells each): still wrong at the end in 35 of 60

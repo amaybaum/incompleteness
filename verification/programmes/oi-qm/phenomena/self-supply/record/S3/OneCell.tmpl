@@ -1,0 +1,213 @@
+/-! One known cell is enough. Rounded rule, q = 2, the whole infinite Z^3. Core Lean 4.37.1. File written by gen2.py.
+    Apparatus: the six cells x = 0, y = 0,1,2, z = 0,1. Source: S = (-1,1,0). Everything else is 0.
+    At tick -11 exactly ONE apparatus cell, (0,0,0), is known: both slots are 1. The other five cells are ARBITRARY (ten unknown bits).
+    The apparatus runs alone for 11 ticks, then S is loaded with an unknown state (older p, newer c), then two more ticks.
+    `pointer`: at that time c = OR of the older slots, p = OR of the newer slots, of the two cells (-1,0,0) and (-1,1,1).
+    `rest`   : all other cells together also determine (p,c). So the complete state is held by two disjoint parts.
+    With a seed of known slots in quiet surroundings two known slots are the least: without a known 1 in a parity world that world may be empty. -/
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+namespace OneCell
+abbrev Sl := Int → Int → Int → Bool
+def fire (n : Nat) : Bool := decide (2 ≤ n) && decide (n ≤ 4)
+def cnt (C : Sl) (x y z : Int) : Nat :=
+  (C (x+1) y z).toNat + (C (x-1) y z).toNat + (C x (y+1) z).toNat + (C x (y-1) z).toNat + (C x y (z+1)).toNat + (C x y (z-1)).toNat
+def step (P C : Sl) : Sl := fun x y z => xor (P x y z) (fire (cnt C x y z))
+/-- (older slice, newer slice) after n ticks -/
+def run (P C : Sl) : Nat → Sl × Sl
+  | 0 => (P, C)
+  | n+1 => ((run P C n).2, step (run P C n).1 (run P C n).2)
+def load (s : Bool) (A : Sl) : Sl := fun x y z => if x = -1 ∧ y = 1 ∧ z = 0 then s else A x y z
+
+def In (x y z : Int) : Prop := -1 ≤ x ∧ x ≤ 0 ∧ 0 ≤ y ∧ y ≤ 2 ∧ 0 ≤ z ∧ z ≤ 1
+instance (x y z : Int) : Decidable (In x y z) := by unfold In; infer_instance
+def emb (n : Nat) : Sl := fun x y z => if In x y z then n.testBit (6*(x+1)+2*y+z).toNat else false
+theorem emb_out (n : Nat) {x y z : Int} (h : ¬ In x y z) : emb n x y z = false := if_neg h
+theorem toNat_le (b : Bool) : b.toNat ≤ 1 := by cases b <;> decide
+theorem confined (n : Nat) {x y z : Int} (h : ¬ In x y z) : fire (cnt (emb n) x y z) = false := by
+  have k : cnt (emb n) x y z ≤ 1 := by
+    unfold cnt
+    have e1 := toNat_le (emb n (x+1) y z); have e2 := toNat_le (emb n (x-1) y z); have e3 := toNat_le (emb n x (y+1) z)
+    have e4 := toNat_le (emb n x (y-1) z); have e5 := toNat_le (emb n x y (z+1)); have e6 := toNat_le (emb n x y (z-1))
+    have o : ∀ {a b c : Int}, ¬ In a b c → (emb n a b c).toNat = 0 := fun h => by rw [emb_out n h]; rfl
+    by_cases h1 : In (x+1) y z
+    · rw [o (a := x-1) (by unfold In at *; omega), o (a := x) (b := y+1) (by unfold In at *; omega), o (a := x) (b := y-1) (by unfold In at *; omega),
+        o (a := x) (c := z+1) (by unfold In at *; omega), o (a := x) (c := z-1) (by unfold In at *; omega)]; omega
+    by_cases h2 : In (x-1) y z
+    · rw [o h1, o (a := x) (b := y+1) (by unfold In at *; omega), o (a := x) (b := y-1) (by unfold In at *; omega),
+        o (a := x) (c := z+1) (by unfold In at *; omega), o (a := x) (c := z-1) (by unfold In at *; omega)]; omega
+    by_cases h3 : In x (y+1) z
+    · rw [o h1, o h2, o (a := x) (b := y-1) (by unfold In at *; omega),
+        o (a := x) (c := z+1) (by unfold In at *; omega), o (a := x) (c := z-1) (by unfold In at *; omega)]; omega
+    by_cases h4 : In x (y-1) z
+    · rw [o h1, o h2, o h3, o (a := x) (c := z+1) (by unfold In at *; omega), o (a := x) (c := z-1) (by unfold In at *; omega)]; omega
+    by_cases h5 : In x y (z+1)
+    · rw [o h1, o h2, o h3, o h4, o (a := x) (c := z-1) (by unfold In at *; omega)]; omega
+    rw [o h1, o h2, o h3, o h4, o h5]; omega
+  unfold fire; rw [decide_eq_false (by omega)]; rfl
+def bt (n i : Nat) : Nat := (n.testBit i).toNat
+def nbs (n : Nat) : List Nat := [@NBS]
+/-- table of the toggles, 12 bits for each of the 4096 contents of the box; checked in `tab_ok` -/
+def T : Nat := @T
+def tab (b : Nat) : Nat := (T >>> (12*b)) % 4096
+set_option maxRecDepth 100000 in
+theorem tab_ok : ((List.range 4096).all fun b => (List.range 12).all fun i => (tab b).testBit i == fire ((nbs b).getD i 0)) = true := by decide +kernel
+theorem cells {x y z : Int} (h : In x y z) : @IDX := by unfold In at h; omega
+theorem xorswap (a b : Nat) : a + b = a + b := rfl
+theorem step_emb (a : Nat) {b : Nat} (hb : b < 4096) : step (emb a) (emb b) = emb (a ^^^ tab b) := by
+  funext x y z
+  by_cases i : In x y z
+  · have g : ∀ j, j < 12 → (a ^^^ tab b).testBit j = xor (a.testBit j) (fire ((nbs b).getD j 0)) := fun j hj => by
+      have := List.all_eq_true.1 (List.all_eq_true.1 tab_ok b (List.mem_range.2 hb)) j (List.mem_range.2 hj)
+      rw [Nat.testBit_xor]; congr 1; simpa using this
+    rcases cells i with @PAT
+@INCELL
+  · show xor (emb a x y z) (fire (cnt (emb b) x y z)) = _
+    rw [confined b i, emb_out a i, emb_out _ i]; rfl
+def nxt (s : Nat × Nat) : Nat × Nat := (s.2, s.1 ^^^ tab s.2)
+/-- kernel friendly iteration -/
+def it : Nat → Nat → Nat → Nat × Nat
+  | 0, a, b => (a, b)
+  | n+1, a, b => it n b (a ^^^ tab b)
+theorem tab_lt (b : Nat) : tab b < 4096 := Nat.mod_lt _ (by decide)
+theorem run_head (P C : Sl) : ∀ n, run P C (n+1) = run C (step P C) n
+  | 0 => rfl
+  | n+1 => by rw [run, run_head P C n]; rfl
+theorem run_emb : ∀ (n : Nat) {a b : Nat}, a < 4096 → b < 4096 → run (emb a) (emb b) n = (emb (it n a b).1, emb (it n a b).2)
+  | 0, _, _, _, _ => rfl
+  | n+1, a, b, ha, hb => by
+    rw [run_head, step_emb a hb]; exact run_emb n hb (Nat.xor_lt_two_pow (n := 12) ha (tab_lt b))
+
+/-! ### preparations: any slices that are 0 outside the six cells -/
+def Only (P : Sl) : Prop := ∀ x y z, ¬ (x = 0 ∧ 0 ≤ y ∧ y ≤ 2 ∧ 0 ≤ z ∧ z ≤ 1) → P x y z = false
+def code (k : Nat) : Nat := 64 + 128*k
+theorem coded {P : Sl} (h : Only P) (one : P 0 0 0 = true) : ∃ k, k < 32 ∧ P = emb (code k) := by
+  refine ⟨(P 0 0 1).toNat + 2*(P 0 1 0).toNat + 4*(P 0 1 1).toNat + 8*(P 0 2 0).toNat + 16*(P 0 2 1).toNat, ?_, ?_⟩
+  · have := toNat_le (P 0 0 1); have := toNat_le (P 0 1 0); have := toNat_le (P 0 1 1); have := toNat_le (P 0 2 0); have := toNat_le (P 0 2 1); omega
+  · funext x y z
+    by_cases i : In x y z
+    · rcases cells i with @PAT
+      iterate 6 (rw [h _ _ _ (by omega)]; generalize P 0 0 1 = a1; generalize P 0 1 0 = a2; generalize P 0 1 1 = a3; generalize P 0 2 0 = a4; generalize P 0 2 1 = a5; revert a1 a2 a3 a4 a5; decide)
+      · rw [one]; generalize P 0 0 1 = a1; generalize P 0 1 0 = a2; generalize P 0 1 1 = a3; generalize P 0 2 0 = a4; generalize P 0 2 1 = a5; revert a1 a2 a3 a4 a5; decide
+      all_goals (generalize P 0 0 1 = a1; generalize P 0 1 0 = a2; generalize P 0 1 1 = a3; generalize P 0 2 0 = a4; generalize P 0 2 1 = a5; revert a1 a2 a3 a4 a5; decide)
+    · rw [emb_out _ i]; exact h _ _ _ (by unfold In at i; omega)
+/-- the experiment: prepare, 11 ticks alone, load the source, 2 ticks -/
+def exper (P C : Sl) (p c : Bool) : Sl × Sl := run (load p (run P C 11).1) (load c (run P C 11).2) 2
+def s0 (k l : Nat) : Nat × Nat := it 11 (code k) (code l)
+def s1 (k l : Nat) (p c : Bool) : Nat × Nat := it 2 ((s0 k l).1 + 4*p.toNat) ((s0 k l).2 + 4*c.toNat)
+/-- what the rest (all cells of the box except the two pointer cells) shows, separately for the two parity worlds -/
+def vc (s : Nat × Nat) : Nat := ((s.2 &&& @EV) ||| (s.1 &&& @OD)) &&& @REST
+def vp (s : Nat × Nat) : Nat := ((s.1 &&& @EV) ||| (s.2 &&& @OD)) &&& @REST
+def DC : Nat := @DC
+def DP : Nat := @DP
+def good (k l : Nat) (p c : Bool) : Bool :=
+  let s := s1 k l p c
+  Nat.beq ((s0 k l).1 % 64) 0 && Nat.beq ((s0 k l).2 % 64) 0 && Nat.blt (s0 k l).1 4096 && Nat.blt (s0 k l).2 4096 &&
+  ((s.1.testBit 0 || s.1.testBit 3) == c) && ((s.2.testBit 0 || s.2.testBit 3) == p) && (DC.testBit (vc s) == c) && (DP.testBit (vp s) == p)
+set_option maxRecDepth 100000 in
+theorem all_good : ((List.range 32).all fun k => (List.range 32).all fun l => [false,true].all fun p => [false,true].all fun c => good k l p c) = true := by decide +kernel
+theorem use {k l : Nat} (hk : k < 32) (hl : l < 32) (p c : Bool) : good k l p c = true := by
+  have a := List.all_eq_true.1 (List.all_eq_true.1 all_good k (List.mem_range.2 hk)) l (List.mem_range.2 hl)
+  have b := List.all_eq_true.1 a p (by cases p <;> decide)
+  exact List.all_eq_true.1 b c (by cases c <;> decide)
+theorem load_emb (s : Bool) {n : Nat} (h : n % 64 = 0) : load s (emb n) = emb (n + 4*s.toNat) := by
+  have z : ∀ j, j < 6 → n.testBit j = false := fun j hj => by
+    have := Nat.testBit_mod_two_pow n 6 j; rw [show 2^6 = 64 from rfl, h] at this; simpa [hj] using this.symm
+  have e : ∀ j, (n + 4*s.toNat).testBit j = if j = 2 then s else n.testBit j := fun j => by
+    cases s
+    · simp only [Bool.toNat_false, Nat.mul_zero, Nat.add_zero]; split
+      · next q => rw [q]; exact z 2 (by decide)
+      · rfl
+    · have o : n + 4*true.toNat = n ^^^ 4 := by
+        have : n = 64*(n/64) := by omega
+        have l : (2^6*(n/64)) + 4 = (2^6*(n/64)) ||| 4 := Nat.two_pow_add_eq_or_of_lt (by decide) _
+        have m : n ||| 4 = n ^^^ 4 := by
+          apply Nat.eq_of_testBit_eq; intro j; rw [Nat.testBit_or, Nat.testBit_xor]
+          by_cases q : j = 2
+          · subst q; rw [z 2 (by decide)]; rfl
+          · have : Nat.testBit 4 j = false := by rw [show 4 = 2^2 from rfl, Nat.testBit_two_pow]; exact decide_eq_false (fun h => q h.symm)
+            rw [this]; simp
+        rw [← m]; show n + 4 = _; rw [show (2^6 : Nat) = 64 from rfl, ← this] at l; exact l
+      rw [o, Nat.testBit_xor, show 4 = 2^2 from rfl, Nat.testBit_two_pow]
+      split
+      · next q => subst q; rw [z 2 (by decide)]; rfl
+      · next q => rw [decide_eq_false (fun h => q h.symm)]; simp
+  funext x y z'; unfold load
+  by_cases k : x = -1 ∧ y = 1 ∧ z' = 0
+  · obtain ⟨rfl, rfl, rfl⟩ := k; simp [emb, In, e]
+  · rw [if_neg k]; unfold emb
+    by_cases i : In x y z'
+    · rw [if_pos i, if_pos i, e, if_neg (by unfold In at i; omega)]
+    · rw [if_neg i, if_neg i]
+theorem exper_eq {P C : Sl} (hP : Only P) (hC : Only C) (oP : P 0 0 0 = true) (oC : C 0 0 0 = true) :
+    ∃ k l, k < 32 ∧ l < 32 ∧ ∀ p c, exper P C p c = (emb (s1 k l p c).1, emb (s1 k l p c).2) := by
+  obtain ⟨k, hk, rfl⟩ := coded hP oP; obtain ⟨l, hl, rfl⟩ := coded hC oC
+  refine ⟨k, l, hk, hl, fun p c => ?_⟩
+  have g := use hk hl p c
+  simp only [good, Bool.and_eq_true] at g
+  obtain ⟨⟨⟨⟨⟨⟨⟨g1, g2⟩, g3⟩, g4⟩, _⟩, _⟩, _⟩, _⟩ := g
+  have g1 := Nat.eq_of_beq_eq_true g1; have g2 := Nat.eq_of_beq_eq_true g2
+  have g3 : (s0 k l).1 < 4096 := by simpa using g3
+  have g4 : (s0 k l).2 < 4096 := by simpa using g4
+  have bp := toNat_le p; have bc := toNat_le c
+  unfold exper; rw [run_emb 11 (by unfold code; omega) (by unfold code; omega)]
+  show run (load p (emb (s0 k l).1)) (load c (emb (s0 k l).2)) 2 = _
+  rw [load_emb p g1, load_emb c g2, run_emb 2 (by omega) (by omega)]; rfl
+/-- **Pointer.** Two cells that were empty show the complete state, by an OR of raw slot values, whatever the ten unknown bits are. -/
+theorem pointer {P C : Sl} (hP : Only P) (hC : Only C) (oP : P 0 0 0 = true) (oC : C 0 0 0 = true) (p c : Bool) :
+    ((exper P C p c).1 (-1) 0 0 || (exper P C p c).1 (-1) 1 1) = c ∧ ((exper P C p c).2 (-1) 0 0 || (exper P C p c).2 (-1) 1 1) = p := by
+  obtain ⟨k, l, hk, hl, e⟩ := exper_eq hP hC oP oC
+  have g := use hk hl p c
+  simp only [good, Bool.and_eq_true] at g
+  obtain ⟨⟨⟨⟨_, g5⟩, g6⟩, _⟩, _⟩ := g
+  rw [e]; exact ⟨by simpa [emb, In] using g5, by simpa [emb, In] using g6⟩
+/-- the cells of the second part: everything except the two pointer cells -/
+def Rest (x y z : Int) : Prop := ¬ (x = -1 ∧ y = 0 ∧ z = 0) ∧ ¬ (x = -1 ∧ y = 1 ∧ z = 1)
+theorem emb_bit (n : Nat) : n.testBit 1 = emb n (-1) 0 1 ∧ n.testBit 2 = emb n (-1) 1 0 ∧ n.testBit 4 = emb n (-1) 2 0 ∧ n.testBit 5 = emb n (-1) 2 1 ∧
+    n.testBit 6 = emb n 0 0 0 ∧ n.testBit 7 = emb n 0 0 1 ∧ n.testBit 8 = emb n 0 1 0 ∧ n.testBit 9 = emb n 0 1 1 ∧ n.testBit 10 = emb n 0 2 0 ∧ n.testBit 11 = emb n 0 2 1 := by
+  simp [emb, In]
+theorem same_bits {n m : Nat} (h : ∀ x y z, Rest x y z → emb n x y z = emb m x y z) : n &&& @REST = m &&& @REST := by
+  have a := emb_bit n; have b := emb_bit m
+  rw [h _ _ _ (by unfold Rest; omega), h _ _ _ (by unfold Rest; omega), h _ _ _ (by unfold Rest; omega), h _ _ _ (by unfold Rest; omega), h _ _ _ (by unfold Rest; omega),
+    h _ _ _ (by unfold Rest; omega), h _ _ _ (by unfold Rest; omega), h _ _ _ (by unfold Rest; omega), h _ _ _ (by unfold Rest; omega), h _ _ _ (by unfold Rest; omega)] at a
+  apply Nat.eq_of_testBit_eq; intro j; rw [Nat.testBit_and, Nat.testBit_and]
+  by_cases hj : j < 12
+  · have : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 ∨ j = 8 ∨ j = 9 ∨ j = 10 ∨ j = 11 := by omega
+    obtain ⟨a1, a2, a4, a5, a6, a7, a8, a9, a10, a11⟩ := a; obtain ⟨b1, b2, b4, b5, b6, b7, b8, b9, b10, b11⟩ := b
+    rcases this with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · simp [show Nat.testBit @REST 0 = false by decide]
+    · rw [a1, b1]
+    · rw [a2, b2]
+    · simp [show Nat.testBit @REST 3 = false by decide]
+    · rw [a4, b4]
+    · rw [a5, b5]
+    · rw [a6, b6]
+    · rw [a7, b7]
+    · rw [a8, b8]
+    · rw [a9, b9]
+    · rw [a10, b10]
+    · rw [a11, b11]
+  · have : Nat.testBit @REST j = false := Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (show @REST < 2^12 by decide) (Nat.pow_le_pow_right (by decide) (by omega)))
+    simp [this]
+theorem mask (a b e o r : Nat) : ((a &&& e) ||| (b &&& o)) &&& r = (((a &&& r) &&& e) ||| ((b &&& r) &&& o)) := by
+  apply Nat.eq_of_testBit_eq; intro j; simp only [Nat.testBit_and, Nat.testBit_or]
+  cases a.testBit j <;> cases b.testBit j <;> cases e.testBit j <;> cases o.testBit j <;> cases r.testBit j <;> rfl
+/-- **The rest.** If two experiments, with any preparations and any sources, look the same on all cells except the two pointer cells, the sources were the same. -/
+theorem rest {P C P' C' : Sl} (hP : Only P) (hC : Only C) (oP : P 0 0 0 = true) (oC : C 0 0 0 = true)
+    (hP' : Only P') (hC' : Only C') (oP' : P' 0 0 0 = true) (oC' : C' 0 0 0 = true) (p c p' c' : Bool)
+    (same : ∀ x y z, Rest x y z → (exper P C p c).1 x y z = (exper P' C' p' c').1 x y z ∧ (exper P C p c).2 x y z = (exper P' C' p' c').2 x y z) :
+    p = p' ∧ c = c' := by
+  obtain ⟨k, l, hk, hl, e⟩ := exper_eq hP hC oP oC
+  obtain ⟨k', l', hk', hl', e'⟩ := exper_eq hP' hC' oP' oC'
+  have g := use hk hl p c; have g' := use hk' hl' p' c'
+  rw [e, e'] at same
+  have s1' := same_bits fun x y z h => (same x y z h).1
+  have s2' := same_bits fun x y z h => (same x y z h).2
+  simp only [good, Bool.and_eq_true, beq_iff_eq] at g g'
+  obtain ⟨⟨_, gc⟩, gp⟩ := g; obtain ⟨⟨_, gc'⟩, gp'⟩ := g'
+  have ec : vc (s1 k l p c) = vc (s1 k' l' p' c') := by unfold vc; rw [mask, mask, s1', s2']
+  have ep : vp (s1 k l p c) = vp (s1 k' l' p' c') := by unfold vp; rw [mask, mask, s1', s2']
+  exact ⟨by rw [← gp, ← gp', ep], by rw [← gc, ← gc', ec]⟩
+end OneCell
+#print axioms OneCell.pointer
+#print axioms OneCell.rest

@@ -1,6 +1,6 @@
 # Can an observer supply, know and use its own resources?
 
-**Status: work in progress.** Plan and first result. Research record only. No premise, manuscript or status change. A1 stays retired.
+**Status: work in progress.** The three lines and the side test have reported. Three opponents are checking them, so their reports in `record/` are first versions and may still be corrected. Research record only. No premise, manuscript or status change. A1 stays retired.
 
 Goal link (§A.47): #1210 and #1973. This continues #2143 (fresh signals for repeated voting), #2144 (copying and its cost) and #2142 (detectors that renew themselves).
 
@@ -41,3 +41,14 @@ The relations between the cells are the resource. So a proof that no single cell
 | S4 | Many values, weak signals (bounded side test) | Returns: the rounded rule obeys the linear trade-off in a stated regime, with a reason. Broken: an explicit apparatus that beats it |
 
 Separate opponents review the results. Counterexamples and negative results are kept.
+
+## First reports, before the opponents
+
+| Record | Main result | Support |
+|---|---|---|
+| [`S1`](record/S1/REPORT.md) | Three wrong cells on a regular rod read and copy an arbitrary incoming column for ever, without any prepared helper signals. Repeated logic with two fresh inputs and self-repair were not reached | Lean; own program |
+| [`S2`](record/S2/REPORT.md) | No limit on self-knowledge by kind was found, only limits of amount. Unknown cells in a quarter of the stripe columns become exactly known by themselves. Steady unbiased noise in every cell of the world would erase all knowledge | Lean, except the noise theorem and the general cleaning proof, which are on paper; own program for the cleaning |
+| [`S3`](record/S3/REPORT.md) | One known cell among six is enough to copy a complete state after 11 ticks alone, in quiet surroundings. No tested condition of sustained operation forces a limit by kind | Lean; own program |
+| [`S4`](record/S4/REPORT.md) | At many values per cell and with weak signals there is no ban on copying, only a limit on precision that depends on the unknown values | Lean for the linear trade-off, numerical for the rounded rule; own program |
+
+`record/OWN/` holds the separately written programs `reader.py`, `clean.py`, `onecell.py` and `weak.py` with their output.

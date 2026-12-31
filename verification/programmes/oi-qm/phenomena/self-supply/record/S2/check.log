@@ -1,0 +1,18 @@
+ok   q=2: neighbour relabellings that keep the law: identity and reflection only [(0, 1), (1, 0)]
+ok   q=3: neighbour relabellings that keep the law: identity and reflection only [(0, 1, 2), (2, 1, 0)]
+ok   q=4: relabelling two of the neighbours never works, 576 pairs 
+ok   q=5: relabelling two of the neighbours never works, 14400 pairs 
+ok   q=3: reflecting one half-world commutes with 20 ticks 
+ok   control: shifting the values by 1 does not 
+ok   stripes, 16 columns x 8 cells unknown on both slices: all known again at tick 18, other columns never touched (wrong at start 593, wrong far away 1359)
+ok   control: an unknown 2x2x2 block does not clean itself 
+ok   column: longest waiting time over all contents 
+ok   number of signals (pairs 11 + 2 x single 1) conserved, all rings of 12 
+ok   quiet box: all 256 states stay different at every tick (nothing lost) 
+ok   quiet box: resets of a cell exist but none is permanent (48 of 128 surroundings)
+ok   quiet box wholly unknown but for one parity of 2 or more slots: never a raw value, 240 ticks 
+ok   noise on every newly written cell: deficit after two ticks <= (1-2 eps) x deficit (largest ratio 0.634, bound 0.860)
+ok   noise 0.2% per tick everywhere: half of all cells wrong on quiet, stripes, 8x8 [0.5, 0.501, 0.5]
+     bg 1 mode 1 2^-6: t=16:0.028/0.028(other cols 0) t=64:0.029/0.029(other cols 0) t=256:0.026/0.027(other cols 0) t=1024:0.030/0.029(other cols 0)
+ok   noise 1.6% on a quarter of the columns of stripes: steady, other columns exact 
+all as expected

@@ -1,0 +1,9 @@
+T=1 samples 4000 not copied 4000 fraction 1.00000
+T=2 samples 4000 not copied 3354 fraction 0.83850
+T=3 samples 4000 not copied 2562 fraction 0.64050
+T=4 samples 4000 not copied 1902 fraction 0.47550
+T=5 samples 4000 not copied 1319 fraction 0.32975
+T=6 samples 6000 not copied 1373 fraction 0.22883
+T=8 samples 6000 not copied 615 fraction 0.10250
+T=10 samples 4123 not copied 192 fraction 0.04657
+needed for k-wise uniform preparations (1/(4 e^2k)): k=2 0.0046, k=4 0.000084

@@ -1,0 +1,5 @@
+one known cell, 1024 unknown contents x 4 source states: two pointer cells right in 4096 of 4096; clashes for the rest of the world: 0
+states of the six apparatus cells when the source is loaded (each count of 1024): [{(0, 0): 12, (0, 1): 180, (1, 0): 52, (1, 1): 780}, {(0, 0): 256, (0, 1): 256, (1, 0): 256, (1, 1): 256}, {(0, 0): 256, (0, 1): 256, (1, 0): 256, (1, 1): 256}]
+control, used at once: 552 of 588
+control, known cell 0: 326 of 588
+control, 10 ticks alone: 550 of 588
