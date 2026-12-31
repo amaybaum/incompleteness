@@ -46,7 +46,7 @@ Codex records are read, credited and not changed. A separate draft is opened whe
 
 ## First round
 
-Five investigators work without seeing each other's results: P1A (assumptions of the reconstruction), P1B (classical, quantum and beyond-quantum worlds with the same observers), P2A (classes of laws), P2B (what the rounded rule can and cannot do, and why), P4A (speed, gravity, tests).
+Five investigators worked without seeing each other's results (records in `first-round/`, published as returned; in three check scripts only spaces were added around the matrix product sign): P1A (assumptions of the reconstruction), P1B (classical, quantum and beyond-quantum worlds with the same observers), P2A (classes of laws), P2B (what the rounded rule can and cannot do, and why), P4A (speed, gravity, tests).
 
 | Decision expected from this round | What decides it |
 |---|---|
@@ -68,6 +68,60 @@ After that at most five lines are taken into depth. Each states its proposition,
 | P2 | P4 | laws with a local energy and with one common speed |
 | P1, P2, P3 | synthesis | whether all conditions hold in one law with one preparation |
 
+## Depth stage
+
+Chosen after all five first returns were fixed. Each line states its proposition, its counterexample search and its stopping rule first.
+
+| Line | Programme | Proposition to prove or refute | Decision served | Stops when |
+|---|---|---|---|---|
+| D1 | P1, P3 | If observers and everything they meet are made of one kind of matter with undoable contacts, then beyond-quantum carriers are excluded, and some need of observers forces the quantum side | Can the integrated hypothesis be saved in a universal form? | a proof in a stated class, or a classical rival for every candidate |
+| D2 | P1 | One gradual contact with a quiet third state fixes the shape of a quantum bit (second reading of the review's theorem). Then: can "a fully known part is linked to nothing" be replaced by something weaker? | Which assumptions of the reconstruction are really needed? | a verdict and one decided variant |
+| D3 | P2 | There is a simple classical reversible law with energy, sound, and records that can be written, read and used in gates at a fixed density of errors | Do observer capabilities exclude classical laws? | one working device with controls, or an impossibility proof in a class |
+| D4 | P4 | Finite cells limit the size of quantum computers. A static far force needs starts that obey a constraint out to infinity | Is there an empirical difference? What extra premise does gravity need? | the count of stored answers is settled; one theorem and one example |
+| D5 | P2 | An exact positive local energy excludes moving bodies, or undamped long waves, for one field | Which feature must a microscopic law have? | a proof, a counterexample, or a complete finite range |
+
 ## Results so far
 
-None yet from this initiative. The results of #2147 are listed in its own README.
+Support: **L** machine-checked in Lean, **P** proof on paper, **F** complete finite check, **N** simulation. Every listed item was recompiled or rerun by the coordinator. Independent opponents: P1A reviewed (`reviews/XR`), P1B under review, the others not yet.
+
+**1. Existence of observers alone cannot select quantum mechanics.** Three investigators found this separately.
+- A service that an observer can check in its own record holds in every world exactly if it works for every sequence of inputs (L, P1B).
+- Any statement "there is a body, a signal, a reader", made about cell contents, holds for a reversible classical law exactly if it holds for its quantised copy (P, P2A).
+- To any law with observers a further kind of matter with another speed can be added without changing the old histories (L, P4A). So existence conditions never force a property that *all* kinds must share, such as one speed, gravity or a quantum limit.
+- One local law and the same two toy observers show Bell values 2, 14/5 or 4, depending only on a prepared table (F, P1B).
+- *Consequence:* only a prohibition ("nobody can ever …") or a condition on *every* carrier can select. The integrated hypothesis has to be stated in such a universal form.
+
+**2. How little physics is enough for a quantum bit?** Conditional results.
+- Two questions, the second certain in one way only, and a contact that copies the first while the old second answer returns in a comparison: the states form exactly a circle and the Bell value is at most 2√2 (L for shape and bound, P for the pair; P1B). Exact version only.
+- The review of P1A corrects its headline. "What is read acts back" does *not* replace three of five conditions: gradual growth, undoing and the quiet start are already in its wording. It must say "every *boundary* state", else three-level cells are a counterexample.
+- The review gives a stronger theorem with fewer assumptions: one gradual undoable contact, two sharp states of the cell left alone, one third quiet state of the recorder (P, core L). A second reader is at work (D2).
+- Assumptions that nothing has removed: a part in a boundary state is linked to nothing; finitely many numbers per cell; undoing; gradual time; laws act alike in company.
+- A clean divide between classical and quantum (P): under gradual contacts, "each part has its own complete state that fixes its answers" and "finitely many accessible numbers" exclude each other.
+
+**3. The space of laws.** 128 three-dimensional laws with two values per cell, rounded rule included (P2A).
+- If a lone excited cell always excites its neighbour, there are no bodies. If it never does, nothing travels in uniform surroundings (L). The rounded rule is of the second kind.
+- Two values are enough for bodies and messengers if the uniform background ticks (F). This limits an earlier statement (#2097), which holds for resting backgrounds.
+- No law tested has bodies, messengers, a conserved quantity and calm surroundings together.
+
+**4. The rounded rule** (P2B). No background has all twelve capabilities.
+- Its main defect is the missing conserved energy, not the number of values. With the threshold set {3} instead of {2,3,4} an exact energy exists (L), records survive 15 to 19 % wrong cells and order forms by itself (N).
+- "Gates need few values, waves need many" is not a law: at 128 values and more one background carries waves and an AND gate (N). Memory is not shown there.
+- A simple classical law with eight bits per cell combines isotropic sound, exact conservation, a record at 10 % errors and repeated reading (N). Writing and gates are not shown (D3).
+- Recommendation for later decision: keep the rounded rule as a test bed, not as the favoured candidate.
+
+**5. Speed, gravity, tests** (P4A). No derivation of one common speed or of gravity.
+- Counting all states equally gives no attraction, for any reversible law (L). An entropic force needs an energy shell or special starts.
+- In one detector setting separated bodies never influence each other (L). Simple detectors need no gravity.
+- Rounded rule as the law of light, cell entropy ln q, one dispersion coefficient and the recorded limit from cosmic rays cannot all hold together (depends on an extrapolated simulation law).
+- Possible test: a maximal size of quantum computers (D4).
+
+## Relation to published work
+
+Looked up on 31 December 2026; not a complete survey.
+- That observability of energy leads to complex quantum theory, given other postulates: [Barnum, Müller, Ududec](https://arxiv.org/abs/1403.4147).
+- That interaction singles out three dimensions for ball-shaped cells: [Masanes and others](https://arxiv.org/abs/1111.4060). They assume the ball and that local readings fix the pair.
+- That undoable changes of box carriers are trivial, for the largest joint state space: [Gross and others](https://arxiv.org/abs/0910.1840), [Al-Safi and Richens](https://arxiv.org/abs/1508.03491).
+- That a classical system cannot read a non-classical one reversibly: [Galley, Giacomini, Selby](https://arxiv.org/abs/2301.10261).
+- That real quantum theory needs one extra real bit for general changes: [Belenchia, D'Ariano, Perinotti](https://arxiv.org/abs/1212.2648).
+- That the threshold rule {3} conserves the Ising energy: known as Q2R, [example](https://arxiv.org/abs/1703.10527).
+- That strictly reversible lattice gases separate into phases only for a short time: noted by [Yepez](https://arxiv.org/abs/comp-gas/9403004).

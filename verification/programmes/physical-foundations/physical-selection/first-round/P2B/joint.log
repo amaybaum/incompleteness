@@ -1,0 +1,5 @@
+sound in the joint law, spin errors 10 %: speed*sqrt3, damping, spin order
+(1, 0, 0) (np.float64(0.996), np.float64(0.01), np.float64(0.778))
+(1, 1, 0) (np.float64(1.01), np.float64(0.005), np.float64(0.785))
+age 0 share of a gas front after 32 cells: record 0 [np.float64(0.03), np.float64(0.058), np.float64(0.04), np.float64(0.016)] record 1 [np.float64(0.635), np.float64(0.657), np.float64(0.659), np.float64(0.655)]
+age 300 share of a gas front after 32 cells: record 0 [np.float64(0.007), np.float64(0.023), np.float64(0.024), np.float64(0.041)] record 1 [np.float64(0.665), np.float64(0.66), np.float64(0.667), np.float64(0.634)]

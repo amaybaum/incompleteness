@@ -1,0 +1,5 @@
+mode (3, 0, 0) wavelength 16.0 speed*sqrt3 0.917 damping/tick 0.06 periods to 1/e 0.55
+mode (2, 0, 0) wavelength 24.0 speed*sqrt3 0.996 damping/tick 0.038 periods to 1/e 0.63
+mode (2, 2, 0) wavelength 17.0 speed*sqrt3 1.028 damping/tick 0.016 periods to 1/e 2.19
+mode (1, 1, 1) wavelength 27.7 speed*sqrt3 0.999 damping/tick 0.0 periods to 1/e 20805819.13
+mode (1, 0, 0) wavelength 48.0 speed*sqrt3 0.996 damping/tick 0.009 periods to 1/e 1.33

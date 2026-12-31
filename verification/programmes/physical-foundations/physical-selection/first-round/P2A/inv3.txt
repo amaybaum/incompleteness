@@ -1,0 +1,15 @@
+S [] invariants 224
+S [0] invariants 120
+S [1] invariants 1
+S [2] invariants 1
+S [3] invariants 1
+S [1, 2, 3, 4, 5] invariants 5
+S [0, 1, 2, 3, 4, 5] invariants 5
+S [0, 6] invariants 17
+S [0, 1, 2, 4, 5, 6] invariants 1
+S [0, 1, 2, 3, 4, 5, 6] invariants 108
+done
+
+real	0m35.854s
+user	0m24.899s
+sys	0m0.107s

@@ -1,0 +1,16 @@
+{} backgrounds 2208  every error stays 2208  some leave 0  some leave none grows 0  all leave 0 
+{0} backgrounds 1500  every error stays 1471  some leave 10  some leave none grows 0  all leave 0 
+{1} backgrounds 1477  every error stays 945  some leave 6  some leave none grows 0  all leave 0 
+{01} backgrounds 1019  every error stays 823  some leave 68  some leave none grows 42  all leave 0 
+{2} backgrounds 844  every error stays 400  some leave 6  some leave none grows 0  all leave 0 
+{02} backgrounds 516  every error stays 288  some leave 6  some leave none grows 0  all leave 0 
+{12} backgrounds 615  every error stays 305  some leave 43  some leave none grows 0  all leave 0 
+{012} backgrounds 399  every error stays 275  some leave 31  some leave none grows 0  all leave 0 
+{3} backgrounds 1434  every error stays 243  some leave 0  some leave none grows 0  all leave 0 
+{03} backgrounds 862  every error stays 97  some leave 11  some leave none grows 0  all leave 0 
+{13} backgrounds 1109  every error stays 72  some leave 2  some leave none grows 0  all leave 0 
+{013} backgrounds 685  every error stays 73  some leave 0  some leave none grows 0  all leave 0 
+{23} backgrounds 613  every error stays 70  some leave 12  some leave none grows 0  all leave 0 
+{023} backgrounds 323  every error stays 65  some leave 10  some leave none grows 0  all leave 0 
+{123} backgrounds 424  every error stays 58  some leave 26  some leave none grows 0  all leave 0 
+{0123} backgrounds 250  every error stays 63  some leave 10  some leave none grows 0  all leave 0 
