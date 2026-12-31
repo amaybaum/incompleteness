@@ -1,0 +1,15 @@
+ok   two pasts with equal qJ + ones: window |z| <= 3 identical from slice 2E+3R-1 on (3 pairs, all still different outside: True); unequal: different
+ok   above the device: every bit read, at height n - 2E(j), nothing else in the lane
+ok   source phase against arrival: pasts with 0,2,4 ones look alike, with 1,3 ones alike, the two classes differ
+     pasts 01 and 10, then ones: last seen at slice 12; one cell changed at slice 75: seen again from slice 155 (21 slices up to 175)
+ok   fetched back by one cell; not without it; not if the stream is silent afterwards
+     returned to the window: 0.10417 bit if the wrong cell's place is known, 0.04069 bit if not
+ok   same numbers as info.cpp
+     new bits, reversible           own history 6 bit, whole outside tells 5, outside without the pad tells 5
+     new bits, overwriting          own history 6 bit, whole outside tells 0, outside without the pad tells 0
+     periodic input                 own history 1 bit, whole outside tells 1, outside without the pad tells 1
+     known input                    own history -0 bit, whole outside tells 0, outside without the pad tells 0
+     new bits, outside holds a pad  own history 6 bit, whole outside tells 5, outside without the pad tells 0
+ok   table
+ok   cell on a face, its four neighbours in the layer and the region's cell at 0: the one outer neighbour cannot make it change
+all as expected

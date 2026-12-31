@@ -1,0 +1,102 @@
+## one extra cell, all 360, q=2 later by 0
+mode 0 q 2: window |z|<=2 equal from slice 13 on; action at slices 14,15
+  no action: hit 0
+  caught at slice 20, 214 slices: (s0 2 0 -2)
+  caught at slice 16, 219 slices: (s1 2 1 -2)
+  caught at slice 20, 214 slices: (s0 3 1 -2)
+  caught at slice 40, 195 slices: (s1 -1 2 -2)
+  caught at slice 16, 219 slices: (s1 1 2 -2)
+  caught at slice 18, 182 slices: (s0 2 2 -2)
+  22 of 361 actions bring the difference back
+mode 1 q 2: window |z|<=2 equal from slice 11 on; action at slices 12,13
+  no action: hit 0
+  caught at slice 141, 92 slices: (s1 1 0 -2)
+  caught at slice 17, 155 slices: (s1 2 1 -2)
+  caught at slice 20, 40 slices: (s1 1 2 -2)
+  caught at slice 16, 152 slices: (s0 2 2 -2)
+  caught at slice 16, 152 slices: (s1 3 2 -2)
+  caught at slice 20, 213 slices: (s0 1 3 -2)
+  18 of 361 actions bring the difference back
+mode 2 q 2: window |z|<=2 equal from slice 11 on; action at slices 12,13
+  no action: hit 0
+  0 of 361 actions bring the difference back
+## one extra cell, all 360, q=2 later by 60
+mode 0 q 2: window |z|<=2 equal from slice 13 on; action at slices 74,75
+  no action: hit 0
+  caught at slice 172, 119 slices: (s0 2 0 -2)
+  caught at slice 172, 119 slices: (s0 3 1 -2)
+  caught at slice 155, 137 slices: (s1 -1 2 -2)
+  caught at slice 155, 137 slices: (s1 0 3 -2)
+  caught at slice 159, 136 slices: (s0 1 3 -2)
+  caught at slice 142, 129 slices: (s1 2 0 -1)
+  16 of 361 actions bring the difference back
+mode 1 q 2: window |z|<=2 equal from slice 11 on; action at slices 72,73
+  no action: hit 0
+  0 of 361 actions bring the difference back
+mode 2 q 2: window |z|<=2 equal from slice 11 on; action at slices 72,73
+  no action: hit 0
+  0 of 361 actions bring the difference back
+## one extra cell, all 360, q=2 later by 140
+mode 0 q 2: window |z|<=2 equal from slice 13 on; action at slices 154,155
+  no action: hit 0
+  caught at slice 368, 6 slices: (s1 -1 2 -2)
+  caught at slice 368, 6 slices: (s1 0 3 -2)
+  caught at slice 326, 47 slices: (s0 1 3 -2)
+  caught at slice 362, 13 slices: (s1 1 3 -1)
+  caught at slice 360, 14 slices: (s0 1 3 0)
+  caught at slice 333, 19 slices: (s1 1 3 1)
+  9 of 361 actions bring the difference back
+mode 1 q 2: window |z|<=2 equal from slice 11 on; action at slices 152,153
+  no action: hit 0
+  0 of 361 actions bring the difference back
+mode 2 q 2: window |z|<=2 equal from slice 11 on; action at slices 152,153
+  no action: hit 0
+  0 of 361 actions bring the difference back
+## one extra cell, all 360, q=3 later by 0
+mode 0 q 3: window |z|<=2 equal from slice 13 on; action at slices 14,15
+  no action: hit 0
+  caught at slice 28, 206 slices: (s0 2 0 -2)
+  caught at slice 46, 179 slices: (s1 0 1 -2)
+  caught at slice 16, 218 slices: (s1 2 1 -2)
+  caught at slice 28, 206 slices: (s0 3 1 -2)
+  caught at slice 39, 191 slices: (s1 -1 2 -2)
+  caught at slice 16, 218 slices: (s1 1 2 -2)
+  23 of 361 actions bring the difference back
+mode 1 q 3: window |z|<=2 equal from slice 13 on; action at slices 14,15
+  no action: hit 0
+  caught at slice 28, 207 slices: (s0 2 0 -2)
+  caught at slice 102, 120 slices: (s1 0 1 -2)
+  caught at slice 28, 207 slices: (s0 3 1 -2)
+  caught at slice 79, 29 slices: (s1 -1 2 -2)
+  caught at slice 27, 137 slices: (s1 3 2 -2)
+  caught at slice 79, 29 slices: (s1 0 3 -2)
+  21 of 361 actions bring the difference back
+mode 2 q 3: window |z|<=2 equal from slice 13 on; action at slices 14,15
+  no action: hit 0
+  0 of 361 actions bring the difference back
+## one extra cell, all 360, q=3 later by 60
+mode 0 q 3: window |z|<=2 equal from slice 13 on; action at slices 74,75
+  no action: hit 0
+  caught at slice 290, 4 slices: (s0 2 0 -2)
+  caught at slice 290, 4 slices: (s0 3 1 -2)
+  caught at slice 269, 26 slices: (s0 1 3 -2)
+  caught at slice 280, 10 slices: (s1 2 0 -1)
+  caught at slice 280, 10 slices: (s1 3 1 -1)
+  caught at slice 277, 18 slices: (s0 -1 2 -1)
+  9 of 361 actions bring the difference back
+mode 1 q 3: window |z|<=2 equal from slice 13 on; action at slices 74,75
+  no action: hit 0
+  0 of 361 actions bring the difference back
+mode 2 q 3: window |z|<=2 equal from slice 13 on; action at slices 74,75
+  no action: hit 0
+  0 of 361 actions bring the difference back
+## one extra cell, all 360, q=3 later by 140
+mode 0 q 3: window |z|<=2 equal from slice 13 on; action at slices 154,155
+  no action: hit 0
+  0 of 361 actions bring the difference back
+mode 1 q 3: window |z|<=2 equal from slice 13 on; action at slices 154,155
+  no action: hit 0
+  0 of 361 actions bring the difference back
+mode 2 q 3: window |z|<=2 equal from slice 13 on; action at slices 154,155
+  no action: hit 0
+  0 of 361 actions bring the difference back

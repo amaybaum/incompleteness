@@ -1,0 +1,16 @@
+D8_3_H64.bg d=1e-05 e/d=0 bit0 live 312 quiet 4168 | T*d >4.000 (T=400000) bound live 8.9, all cells 11.6 | at the end wrong share live 0.005 quiet 0.0000
+D8_3_H64.bg d=1e-05 e/d=0 bit1 live 312 quiet 4168 | T*d 2.819 (T=281867) bound live 8.9, all cells 11.6 | at the end wrong share live 0.139 quiet 0.0000
+D8_3_H64.bg d=1e-05 e/d=0.001 bit0 live 312 quiet 4168 | T*d 1.998 (T=199833) bound live 8.9, all cells 11.6 | at the end wrong share live 0.092 quiet 0.0601
+D8_3_H64.bg d=1e-05 e/d=0.001 bit1 live 312 quiet 4168 | T*d >4.000 (T=400000) bound live 8.9, all cells 11.6 | at the end wrong share live 0.243 quiet 0.1288
+D8_3_H64.bg d=1e-05 e/d=0.003 bit0 live 312 quiet 4168 | T*d 0.733 (T=73333) bound live 8.9, all cells 11.6 | at the end wrong share live 0.085 quiet 0.0519
+D8_3_H64.bg d=1e-05 e/d=0.003 bit1 live 312 quiet 4168 | T*d >4.000 (T=400000) bound live 8.9, all cells 11.6 | at the end wrong share live 0.413 quiet 0.3201
+D8_3_H64.bg d=1e-05 e/d=0.01 bit0 live 312 quiet 4168 | T*d 0.333 (T=33255) bound live 8.9, all cells 11.6 | at the end wrong share live 0.088 quiet 0.0673
+D8_3_H64.bg d=1e-05 e/d=0.01 bit1 live 312 quiet 4168 | T*d >4.000 (T=400000) bound live 8.9, all cells 11.6 | at the end wrong share live 0.498 quiet 0.4907
+D8_3_H64.bg d=1e-05 e/d=0.03 bit0 live 312 quiet 4168 | T*d 0.161 (T=16115) bound live 8.9, all cells 11.6 | at the end wrong share live 0.100 quiet 0.0824
+D8_3_H64.bg d=1e-05 e/d=0.03 bit1 live 312 quiet 4168 | T*d >4.000 (T=400000) bound live 8.9, all cells 11.6 | at the end wrong share live 0.500 quiet 0.4997
+D8_3_H64.bg d=1e-05 e/d=0.1 bit0 live 312 quiet 4168 | T*d 0.073 (T=7280) bound live 8.9, all cells 11.6 | at the end wrong share live 0.108 quiet 0.0950
+D8_3_H64.bg d=1e-05 e/d=0.1 bit1 live 312 quiet 4168 | T*d >4.000 (T=400000) bound live 8.9, all cells 11.6 | at the end wrong share live 0.500 quiet 0.5005
+D8_3_H64.bg d=1e-05 e/d=1 bit0 live 312 quiet 4168 | T*d 0.015 (T=1538) bound live 8.9, all cells 11.6 | at the end wrong share live 0.110 quiet 0.1288
+D8_3_H64.bg d=1e-05 e/d=1 bit1 live 312 quiet 4168 | T*d >4.000 (T=400000) bound live 8.9, all cells 11.6 | at the end wrong share live 0.498 quiet 0.5000
+D8_3_H64.bg d=1e-05 e/d=0.01 bit0 live 312 quiet 4168 | T*d 0.331 (T=33083) bound live 8.9, all cells 11.6 | at the end wrong share live 0.088 quiet 0.0673
+done

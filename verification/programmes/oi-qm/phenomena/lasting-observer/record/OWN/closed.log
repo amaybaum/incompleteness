@@ -1,0 +1,9 @@
+own history: 48 worlds; bound clearly positive in 48 ; violated in 0 ; smallest slack -0.0
+control, irreversible steps: violated in 15 of 40
+signal + one wrong cell: height -7 is hit at 12, 18, 24, ... up to tick 120: True
+wrong cell alone, last tick with anything within 3 cells: 5 ; signal alone: 4
+all as expected
+
+real	0m0.302s
+user	0m0.520s
+sys	0m0.016s

@@ -1,0 +1,8 @@
+64 pasts of 6 bits: the slab shows from slice 46 on 7 different histories; they depend on the number of ones and nothing else: True
+equal already from slice 2E + 3R - 1: True ; pasts of equal E do differ before: last difference at slice 2E + -1 (the theorem allows up to 2E + 7 )
+pasts 01 and 10, dense stream: with one cell changed at slice 75 the slab |z| <= 2 differs again from slice 155 ; without the change: []
+all as expected
+
+real	0m1.311s
+user	0m1.381s
+sys	0m0.008s

@@ -1,0 +1,15 @@
+ok   each outgoing record leaves exactly |O| starts; I(own history; out) >= H(history)-ln|O| (smallest slack 0.000)
+ok   fair signal, v = u xor o: observer unharmed, v independent of o
+ok   2x2x2 region with fair neighbours: knowledge 16 bits -> 1.0e-11, loss <= 24 bits per tick, monotone
+ok   known block, half-size 6, random outside: centre exact for 5 ticks, spoiled after 7
+ok   one signal + one wrong cell beside it: closed formula = raw rule, 60 ticks
+ok   control, the wrong cell alone: two signals, slab clean
+ok   outgoing train unchanged iff the record is free: 35 free, 25 not
+ok   three marks at one height: [120, 128] wrong cells, packet thickness 50, constant from tick 60
+ok   three waiting cells: alone (6, 5) wrong cells at 150/300, last hit of |z|<=3 at 12; after one signal has passed (335, 678), last hit 300
+ok   separate groups of columns do not influence each other
+all as expected
+
+real	0m0.901s
+user	0m1.033s
+sys	0m0.103s

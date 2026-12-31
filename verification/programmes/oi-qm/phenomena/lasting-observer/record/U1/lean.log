@@ -1,0 +1,4 @@
+'Shield.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shield.background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outflow.outflow' depends on axioms: [propext]
+'Outflow.load' depends on axioms: [propext]
