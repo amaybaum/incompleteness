@@ -1,0 +1,8 @@
+random laws and outsides: 360 comparisons, above the bound: 0, largest share of the bound 0.47
+control without errors: knowledge can stay at 5.55, bound for d = 0.5 would be 0.93: control fails as it should: True
+pipe (one lane, one border cell, L cells deep): kept knowledge / (border cells * ln2 / d)
+  d 0.1 L=10: 0.302 L=100: 0.340 L=1000: 0.340 L=3000: 0.340
+  d 0.03 L=10: 0.189 L=100: 0.385 L=1000: 0.386 L=3000: 0.386
+  d 0.01 L=10: 0.083 L=100: 0.352 L=1000: 0.400 L=3000: 0.400
+  d 0.003 L=10: 0.028 L=100: 0.197 L=1000: 0.404 L=3000: 0.405
+all as expected
