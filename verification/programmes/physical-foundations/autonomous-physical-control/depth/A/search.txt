@@ -1,0 +1,11 @@
+completed layer 0 1 new 7 total 8
+completed layer 1 1 new 7 total 8
+completed layer 0 2 new 44 total 52
+completed layer 1 2 new 42 total 50
+completed layer 0 3 new 215 total 267
+completed layer 1 3 new 194 total 244
+completed layer 0 4 new 945 total 1212
+completed layer 1 4 new 806 total 1050
+first meeting at total depth 9 TE ET TB ET TE - ET TB ET
+0 84214 84254 5128d a1257 a4256 a4216 a4216 152af 85215 84214
+1 1428d c4211 152c9 e5213 142eb a4217 142af 1e2ae 1e28e 86217

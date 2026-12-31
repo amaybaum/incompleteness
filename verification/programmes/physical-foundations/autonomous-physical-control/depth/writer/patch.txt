@@ -1,0 +1,4 @@
+3-by-3 enabled subsets per timing 4096
+strict rank gains [((0, 0, 0), 0), ((0, 0, 1), 994), ((0, 1, 0), 994), ((0, 1, 1), 994), ((1, 0, 0), 994), ((1, 0, 1), 994), ((1, 1, 0), 994), ((1, 1, 1), 994)]
+square, correct rows out of 1024, number of layouts [(((1, 1, 1), 256), 11), (((1, 1, 1), 512), 4), (((1, 1, 1), 1024), 1), (((2, 2, 2), 0), 8), (((2, 2, 2), 256), 6), (((2, 2, 2), 512), 2)]
+two crossings, shared three auxiliaries, all correct 131072

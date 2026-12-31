@@ -1,0 +1,11 @@
+cyclic height 1..6, rows per period 2048
+permanent receiver, periods 4, 6, 8, rows per period 2048
+m 1 first pairs in order of increasing reentries 1
+m 2 first pairs in order of increasing reentries 1 2
+m 3 first pairs in order of increasing reentries 1 3 4
+m 4 first pairs in order of increasing reentries 1 4 7 8
+m 5 first pairs in order of increasing reentries 1 5 12 15 16
+m 6 first pairs in order of increasing reentries 1 6 20 28 31 32
+m 7 first pairs in order of increasing reentries 1 7 33 52 60 63 64
+m 8 first pairs in order of increasing reentries 1 8 54 96 116 124 127 128
+at most one reentry, compact codes checked at m=1..33

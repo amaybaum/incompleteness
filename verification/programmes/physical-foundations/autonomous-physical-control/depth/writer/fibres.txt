@@ -1,0 +1,3 @@
+((period group size, protected tables per label), Boolean maps) [((1, 24), 8), ((2, 36), 6), ((4, 256), 2)]
+assignments 1048576 protected 143456 witnessed 905120
+physical direction checks including orientations 6144

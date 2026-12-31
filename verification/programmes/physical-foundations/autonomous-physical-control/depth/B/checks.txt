@@ -1,0 +1,18 @@
+writable counts protected, intermediate, universal 65536 196608 69632
+immutable table deterministic column runs 2048
+writable deterministic column, all inputs in one block 16384
+writable deterministic double block 256
+immutable mixed column, each rigid row 4096
+writable one sample varying 11 inputs 2048
+N, (flag,exact) counts 1 [((0, 0), 4), ((0, 1), 4), ((1, 1), 8)]
+N, (flag,exact) counts 2 [((0, 0), 4), ((0, 1), 4), ((1, 1), 24)]
+N, (flag,exact) counts 3 [((0, 0), 4), ((0, 1), 4), ((1, 1), 56)]
+N, (flag,exact) counts 4 [((0, 0), 4), ((0, 1), 4), ((1, 1), 120)]
+N, (flag,exact) counts 5 [((0, 0), 4), ((0, 1), 4), ((1, 1), 248)]
+two successive two-sample blocks 256
+all immutable responses, four coflow visits 4096
+all two-control permutation choices per input digit, 24 visits 4608
+forced replay, both directions all hidden inputs 128
+400 nonlinear tables by number of stable labels incl. empty [(0, 182), (1, 136), (2, 82)]
+three stations, one rigid row, first delivery 1,2,3 or none 512 256 128 64 64
+no intermediate reset after a miss at digit 1, missed the 0 case
