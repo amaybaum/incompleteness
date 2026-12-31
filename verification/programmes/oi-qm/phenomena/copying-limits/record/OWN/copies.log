@@ -1,0 +1,4 @@
+one auxiliary cell, tick 3 - clones exact and whole world back at tick 12: True | (state, source cell then): [((0, 0), (0, 0)), ((0, 1), (0, 0)), ((1, 0), (0, 0)), ((1, 1), (0, 0))]
+two auxiliary cells, tick 4, original kept - clones exact and whole world back at tick 12: True | (state, source cell then): [((0, 0), (0, 0)), ((0, 1), (0, 1)), ((1, 0), (1, 0)), ((1, 1), (1, 1))]
+plane reader: random patterns on random rectangles, random world outside the slab: failures 0 of 800 readings
+all as expected

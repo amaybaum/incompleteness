@@ -1,6 +1,6 @@
 # Readable but uncopyable records
 
-**Status: work in progress.** Lines B and C and their opponent (X1) have reported. The corrected wording is in section 5 of `record/X1/REPORT.md`, and it replaces the wider statements in B and C. Line A is running. Research record only. No premise, manuscript or status change.
+**Status: work in progress.** Lines B and C and their opponent (X1) have reported. The corrected wording is in section 5 of `record/X1/REPORT.md`, and it replaces the wider statements in B and C. Line A has reported and its opponent (X2) is at work. Research record only. No premise, manuscript or status change.
 
 Goal link (§A.47): #1210 (which limits on copying follow from the dynamics) and #1973.
 
@@ -38,6 +38,8 @@ Separate opponents review all three lines. A search that finds nothing is report
 
 ## First results
 
+- **With exactly known surroundings complete states can be copied** (two values per cell). Two auxiliary cells keep a cell's complete state and make two exact clones of it at tick 4; the whole world returns at tick 12 (Lean: `record/A/Plane.lean`, `keep`; second program `record/OWN/copies.py`). One fixed layered apparatus lets two disjoint parts determine every pattern on a rectangle of any size at tick 3, whatever the rest of the world does (Lean: `plane`, `determined`). For three or more values per cell, two disjoint parts determine one cell's complete state at tick 2 (Lean: `AnyQ.lean`).
+- Thick blocks: one fixed apparatus is reported to work for all states of a 3×3×3 block (one program, under review). A proof for blocks of every thickness is open.
 - **The restriction of COPY-1 does not carry over to the rounded rule** (two values per cell). Let every apparatus cell have at most one known slot, and let all other slots of the world be arbitrary. Then the complete state of a cell, both time slices, is held by two disjoint pairs of cells at one tick (Lean: `record/C/Half.lean`, `record/B/HalfKnown.lean`, found independently). With the same preparation the additive rule fails. The restriction of COPY-1 stands for its own rule.
 - **One budget for reading, copying and repair** (Lean: `record/C/Info.lean`, `Budget.lean`). For reversible dynamics it limits how much is held in separate places. It is necessary, not sufficient.
 - **The two time slices of a cell are paid for separately** (Lean: `record/X1/Types.lean`, `splits`; the price on paper). They lie in two halves of the lattice that never influence each other. If the halves are prepared independently, copying the comparison of the two slices costs as much as copying both.
