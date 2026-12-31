@@ -4,11 +4,11 @@ Tags [Lean] [proof] [finite] [numerical] [reading]. U universal, C construction,
 Not reviewed here: the gatecheck adapter and the Bell control.
 
 ## 1. Answer
-1. **All four arguments are right.** I found no false statement and no circular test. Two printed margins in the tile text are off by one tick, without effect (section 3).
+1. **I found no error in the four arguments** and no circular test. Two printed margins in the tile text are off by one tick, without effect (section 3).
 2. **New in them against our records:** a timed OR and NOR next to the AND at one contact; the sharp speed (q−1)/(q+1) of forgetting; a certified return from a plain empty box, without any order outside. The signal bound is the same kind of statement as ours.
 3. **Question 1: yes, for a chain of two gates.** The timed output of the reader's contact drives a second gate in the same rod. That gate shows x AND y AND c in every round, and nothing is read out or timed from outside in between [finite, C]. It needs another input code than Codex's.
-4. **Question 2: yes, for every q ≥ 2 and p ≥ 1, limiting ray included** [Lean]. The bound itself can be made shorter, and I give what looks like the exact time.
-5. **Question 3: only partly.** Unknown surroundings leave a weak trace of the prefix. In the contact history it is paid for by wrong readings [proof]. No local device that decodes was found.
+4. **Question 2: yes, for every q ≥ 2 and p ≥ 1, the limiting ray itself for p = 1, just inside it for p > 1** [Lean]. The bound itself can be made shorter, and I give what looks like the exact time.
+5. **Question 3: only partly.** Unknown surroundings leave at most a small trace of the prefix [numerical upper limit]. In the contact history it is paid for by wrong readings [proof]. No local device that decodes was found.
 6. **#2147 is not contradicted.** Three passages should be refined (section 5).
 
 ## 2. Table
@@ -17,7 +17,7 @@ Not reviewed here: the gatecheck adapter and the Bell control.
 | AND at tick 31+100j, OR at 29+100j, all rounds, Q = 96 | correct | tile proof read line by line; own reduced law, all words of 6 pairs [finite]; own raw 3-D runs, 10 to 20 random rounds [finite] | #2146 `and_all_words`, #2147 `and_in_any_world` already give AND for all words from spacing 4, other code, six marks | new: OR, NOR and both complements at one contact, with three marks. Q = 96 is far from least: 20 works, 18 fails (words of 6 pairs) |
 | Bound B(R) on forgetting | correct | proof read; stronger bound in Lean | #2146 `fresh`, `amnesia`: 2E+3R−1, any two pasts with equal E | for q ≥ 3 and large R Codex's is better, for q = 2 ours. New bound beats both |
 | Speed (q−1)/(q+1) sharp | correct | [Lean] `cone`, `sharp` | ours only gave 1/3 for every q | new statement; can be used as Lean now |
-| State at 3 independent of b, certificate at 4 with chance 1/256, right for every outside | correct | [Lean] `lost_and_certified`; exact count 4 of 1024; 44,000 raw worlds | #2147 W6 R5 found the same mechanism with chance 3/16 from a prepared box | agrees. 1/256 is not the best: 3/256 with a shorter certificate |
+| State at 3 independent of b, certificate at 4 with chance 1/256, right for every outside | correct | [Lean] `lost_and_certified` for pairing and correctness; [finite] exact count 4 of 1024; 44,000 raw worlds | #2147 W6 R5 found the same mechanism with chance 3/16 from a prepared box | agrees. 1/256 is not the best: 3/256 with a shorter certificate |
 | 1 − (255/256)^m for m copies in one box | correct for copies 12 apart | [proof] the certificates use disjoint fair cells | #2147: "right only if … independent" | the condition is met |
 | D ≤ 2(N−1) | correct, and **attained** | own runs: diagonal rows to D = 40, winding rows to 28 [finite]; 4,000 random starts | #2148 `cost`: N ≥ ⌊D/2⌋+2 | both hold: different distance (section 6) |
 | 8D+5 sites suffice, speed 1 | correct | proof read | D/2+2 for even D [Lean], speed 1/3 | ours is cheaper, theirs is faster |
@@ -57,7 +57,7 @@ E = p + qN + w is half the tick at which the next bit is read; m = ⌊R/(q−1)�
 
 ## 5. Certified return
 **Proof check** [Lean, own proof, core Lean]. For every outside: each start has a partner with the other bit; all of space is the same on slice 2, and the whole observer on slices 2 and 3. The partner of the partner is the start. So with fair cells outside the observer's state at 3 carries nothing about b. Where the certificate shows, slice 4 of the marked cell is 1−b. The counting measure is kept, since the partner map changes slice 0 by a function of slice 1 [proof].
-**Better certificate, same preparation** [finite, exact count]. Of slice 3 only five cells are needed: the marked cell and its four neighbours on the face, with a 1 at one of them ((0,−1,0)) only. Then slice 4 decides, never wrong, with chance **3/256**. A device that also keeps slice 2 of four cells gets at least 9/256. W6 reaches 3/16 with a prepared pattern.
+**Better certificate, same preparation** [finite, exact count]. Of slice 3 only five cells are needed: the marked cell and its four neighbours on the face, with a 1 at one of them ((0,−1,0)) only. Then slice 4 decides, never wrong, with chance **3/256**. A device that also keeps slice 2 of four cells gets exactly 9/256 with these nine cells. W6 reaches 3/16 with a prepared pattern.
 **Against #2147.** Agreement: W6 guessed that 1/256 is the price of "a fixed pattern of eight fair bits"; that is exactly right.
 | Passage of #2147 | Refinement |
 |---|---|

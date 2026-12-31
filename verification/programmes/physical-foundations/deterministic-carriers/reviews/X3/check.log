@@ -1,0 +1,23 @@
+ok   clock 12: 1,1,1,1/2, uniform marginals, smallest matched share 4/5
+ok     at eta = 4/5 the limit 4/eta-2 is 3, so this table does not reach it (the usual four settings do)
+ok   clock 8: S = 4 = 4/eta-2 with eta = 2/3
+ok   clock 16: S = 8/3 = 4/eta-2 with eta = 6/7
+ok   clock 24: S = 12/5 = 4/eta-2 with eta = 10/11
+ok   S <= 4/eta-2 in 20000 random models, limit reached
+ok   waiting carriers: every carrier clicks once, own partner, settings free, S = 4 for every phase; the only trace is the time difference [-1, 0, 1]
+ok   six directions: a loading detector that fills with |cos| gives the cosine exactly; with energy cos^2 it gives 2/3 at 60 deg
+ok     both sides loading with |cos|: 3/5 at 60 deg, stronger than quantum
+ok     acceptance p: stronger than quantum for p<1/2, quantum and not classical for 1/2<=p<1, classical at p=1
+ok     the same for K = 10, 14, 34, 102 (no border ties): cosine for all angles
+ok     roles exchanged at random, six directions: matched share is 4/5 (2/3 belongs to directions in space)
+ok   n = 2: third sets that can share a full start with two given ones, by distance; B7's bound holds {1: ([15], 60), 2: ([14], 60)}
+ok   n = 3: third sets that can share a full start with two given ones, by distance; B7's bound holds {1: ([135], 540), 2: ([126], 540), 3: ([93], 384)}
+ok   n = 2: at most 5 sets share a full start (two questions suffice), the published value 5*3^(n-2)
+ok   naming a stabiliser preparation needs more than n(n+3)/2 bits, n(n+3)/2+2 suffice
+ok   lift count adds up
+ok   bits needed (n, B7, two-question bound of X3, published) [(20, 53, 76, 200), (60, 363, 751, 1797), (100, 960, 2167, 4994)]
+ok   certificate: exactly 1/256 per value of b, shorter one 3/256, never wrong
+ok     slices 2 and 3 of these face cells have the same law for b = 0 and 1
+ok     a device that keeps slices 2 and 3 of nine face cells and slice 4 of the marked cell is sure with chance [Fraction(9, 256), Fraction(9, 256)]
+ok   best success - 1/2 = half the distance <= mean chance of a wrong reading
+all as expected
