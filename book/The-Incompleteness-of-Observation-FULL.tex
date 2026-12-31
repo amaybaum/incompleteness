@@ -1558,6 +1558,20 @@ mode the horizon area per mode is \(4\ell_P^2\), and with the
 single-link coupling and the area-averaged count on a large spherical
 horizon in the lattice frame the lattice spacing is \(\sqrt6\,\ell_P\).
 
+A limit on energy does not by itself supply this capacity ({[}Main
+§4.3{]}). Suppose a recorder can place one pulse of fixed energy in any
+of \(n\) equivalent channels. Each position is then a different record,
+the energy is the same for all of them, and nothing in the energy limits
+\(n\); the channels can be read and reused in this way as often as
+desired. In a model with a price per channel and a fixed reading error,
+the number of reliably distinguishable signals of bounded energy is
+finite if and only if the prices of all but finitely many channels
+exceed, by a fixed margin, a threshold set by the energy and the error.
+A finite capacity therefore needs a further ingredient, for example a
+sufficiently high price of additional channels or a cost of the
+equipment. The framework does not derive one; the finite capacity
+remains part of the definition of the observer.
+
 \textbf{Lemma 2 (Causal partition).} \emph{The product model uses
 \(\Gamma = \Gamma_V \times \Gamma_H\) and
 \(H_{\text{tot}} = H_V + H_H + H_{\text{int}}\). Cross-partition
@@ -1942,6 +1956,44 @@ mixing flow never again returns a whole visible cell at once at late
 times. The extension therefore holds for flows with such a common return
 and is open for general Hamiltonian flows ({[}Main §2.3{]}).
 
+The hidden sector need not be finite for the return, provided that the
+visible results have a finite description ({[}Main §2.3{]}). Let the
+state fix the result of every test, a test being a list of actions
+followed by a reading. A description with \(k\) values that predicts all
+results of all tests exists if and only if any at most \(k\) tests with
+fewer than \(k\) actions each give at most \(k\) different lists of
+results over all states. The visible value then returns after \(k!\)
+steps of any action that reaches every state, for all states at once and
+for a hidden sector of any size. The condition has to hold for all
+states, not for those that happen to be sampled, and it is not derived
+for the substratum. It cannot hold for the two settings of one wing of a
+Bell experiment with a CHSH value above \(2\) if one law of starting
+states serves all settings and, for each starting state, the far result
+does not depend on the setting chosen here. The absence of observable
+signals alone does not exclude it. Conversely, memory that is read back
+at every tick does not force a return when the hidden sector is
+infinite: {[}Main §2.3{]} gives a reversible local example whose visible
+one-time laws are even from the first tick onwards although each past
+sample can be recovered.
+
+What a finite observer cannot know has two parts that should be kept
+apart ({[}Main §2.3{]}). Suppose \(N\) independent bits are recorded
+somewhere in a reversible world and the observer has room for \(M<N\) of
+them. Then at every moment at least \(N-M\) bits are not fixed by what
+the observer holds, and they can still be recovered from the outside
+together with what the observer holds. This follows by counting. The
+count does not say which bits these are. If each bit sits in a store of
+its own, there is for every choice of \(M\) bits a rearrangement of the
+stores that puts exactly these within reach. Separate stores are an
+extra assumption, since a record may hold the bits only jointly, and
+nothing here says that the dynamics carries out the rearrangement. A
+stronger statement is that one particular bit is out of reach for ever.
+It follows if every signal that enters the observer is used up by a
+reading and the observer's present content together with all these
+readings is independent of that bit; one spare bit of inflow is enough
+to undo it. The framework does not derive this second condition for an
+observer in the substratum.
+
 \emph{Corollary (near-return).} \emph{Let \(\mathcal{C}_V\) be finite
 with \(|\mathcal{C}_V| \geq 2\), let \(\rho\) be a probability on a
 measurable space \(H\), shared by every root, let \(F\) be a measurable
@@ -2318,6 +2370,49 @@ In a deterministic completion above the ceiling, no-signaling is
 moreover a property of the prepared ensemble, not of the dynamics alone:
 demanded of every hidden starting state it would remove the remote
 dependence and return the ceiling \(2\) (Main §3.3).
+
+One further restriction concerns many pairs from a common preparation
+(Main §3.3). Suppose any two halves on one side can be compared by a
+measurement with two results, one for each setting of that side. Each
+result is correlated with the product of the two far results exactly as
+in runs in which that setting is measured on all halves of the side. The
+mean of the product of the two results does not depend on the far
+settings, which is again weaker than no-signaling for the whole
+comparison. Average the CHSH value of each pair over uniform,
+independent far settings on the other pairs. Then at most one pair can
+lie above \(3\), and the mean over \(N\) pairs is at most
+\(\sqrt{8+8/N}\), which falls to the quantum value \(2\sqrt2\) only as
+\(N\) grows without limit. The pairs need not be alike or independent.
+The result assumes that such comparisons exist; whether the substratum's
+dynamics allows them is open.
+
+A related restriction concerns a record that is kept while the same
+system is used again (Main §3.3). Let one wing retain a first result and
+then obtain a second one from a complementary measurement. Let \(G\) be
+the strength of the correlation of the retained result with the far
+result, and \(V\) the fraction of the quantum correlations that the
+second result still shows, both between \(0\) and \(1\). If the
+frequency with which the two near results differ does not depend on the
+far setting, \(G^2+V^2\le1\). This is less than full no-signaling, which
+would also require that neither near result alone shows the far setting.
+A second result with undiminished correlations leaves a retained record
+that says nothing about the far result, and a record that is right in
+\(75\%\) of the runs leaves at most \(\sqrt3/2\) of the later
+correlations. The proof uses the two correlation laws as inputs and no
+quantum formalism. Deriving these laws from the substratum's dynamics is
+open.
+
+A last restriction counts hidden data (Main §3.3). Suppose that one
+hidden configuration, with one probability law for all settings, fixes
+the outcomes of a whole series of Bell tests, and that in each test
+neither wing can read the other's setting from its outcome, even when it
+knows the earlier records of both wings. A test with CHSH value \(S\)
+then uses at least \((S-2)/2\) bits of hidden randomness, on average
+over the earlier records. At the quantum value \(2\sqrt2\) this is about
+\(0.41\) bits per test, so a hidden store of a fixed number of bits
+supports only a limited number of such tests. Fresh hidden data in
+unlimited supply would remove the limit, and the framework has not shown
+which of the two holds.
 
 \hypertarget{the-characterization-theorem}{%
 \subsection{1.8 The characterization
@@ -7213,6 +7308,74 @@ recurrence-cycle theorem the P-indivisibility, independently of center
 independence (SM §4.3). The Higgs mechanism developed in Chapter 6,
 which gives masses to fermions in the emergent description, operates on
 the chiral fermions of the center-free branch.
+
+\textbf{What the rounded update can do.} The finite linear rule has
+integer coefficients and its waves are not the smooth waves of the
+isotropic equation. A second reversible rule divides the neighbour sum
+by three and rounds, \(x(t+1)=\lfloor(\sum x(t)+1)/3\rfloor-x(t-1)\)
+modulo \(q\). For it the following statements hold ({[}SM §4.2{]}), each
+for the initial data named; those that rest on a computation are marked
+as such.
+
+If the values of one initial slice are independent and uniform on
+\(3^N\) consecutive integers, and no reduction modulo \(q\) occurs, the
+mean effect of any change at finitely many cells obeys the lattice wave
+equation with coefficient \(1/3\) exactly for the first \(N\) steps.
+This equation is isotropic at long wavelength, and its coefficient is an
+average over the rounding errors. In a flat background without noise,
+away from the ends of the alphabet, a unit change at one cell does not
+move at all. In a computation at \(q=48\) in which a weak noise first
+develops for \(200\) steps, the wave is lost about \(770\) steps after
+the noise was prepared, that is, about \(0.33\,q^2\). In the state in
+which all configurations are equally likely, a signal that is added to a
+cell leaves the probabilities of all later observations unchanged. Only
+a comparison with what was observed before the addition can show it.
+Light-like waves and the equal weighting of all configurations therefore
+refer to different states.
+
+In an exactly flat background a prepared device of four oscillators
+compares two pulses, keeps the result, lets a later pulse leave at a
+time that depends on it, and returns exactly to its initial state. This
+works for every launch time, because the message is in the distance
+between the two pulses and the signal thus carries its own clock. After
+the cycle the device holds no trace of the message. The message is in
+the pulses that leave.
+
+Two results limit this. For \(q\ge4\) no finite region can keep an exact
+record of any non-constant property of its earlier content for all
+surroundings and all contents beyond a time set by its size. In the most
+disordered state information that has been erased from a small region
+can return to it a few steps later, as shown for \(q=2\) and \(q=6\);
+the linear rule excludes this for convex regions. An empty memory is
+thus no proof that the information has gone for good.
+
+A computation shows a further difficulty. In a flat background two
+errors of one unit, of equal sign and two steps apart along an axis,
+start a growing disorder at \(q=8\) and at \(q=1000\). The other close
+pairs that were tested at \(q=8\) stay bounded for ever. If errors of
+one unit are put on \(1\%\) of the cells at \(q=8\), the fraction of
+cells that differ from the background by two units or more rises to
+\(62.6\%\) after \(150\) steps. In the state in which all configurations
+are equally likely it is \(62.5\%\). The agreement of this one number
+does not show that the two states agree in other respects.
+
+One background recovers from a single error. For \(q=2\) let every cell
+run through \(0,0,1,1\), with neighbouring columns opposite to each
+other: \(\lfloor t/2\rfloor+x+y\) modulo \(2\). Each column along \(z\)
+carries signals at one cell per step. A single wrong cell becomes two
+wrong cells that run away along the column in opposite directions, and
+the region between them is exactly restored ({[}SM §4.2{]}). This is
+recovery from an isolated error and not general protection. The
+background recovers, not the message, and a wrong cell close to a signal
+can start damage that keeps growing over the times computed. Stable
+matter, lasting memory, undisturbed waves and continued observation
+would all need a background that carries signals and also recovers from
+errors that meet; none is known for this rule.
+
+The device, the background and the signal have to be prepared, a single
+wrong value can spoil the cycle, and the device is not finite in all
+directions. The wave is a single scalar field. Neither electromagnetism
+nor a quantum law follows from these statements.
 
 \textbf{Multi-component dynamics with \(K\) internal components.} The
 wave equation as written above is a single-component dynamics --- one
@@ -21518,6 +21681,25 @@ Model are three projections of the one equivalence class
 of scope; the question of §19.3.6 is whether the third class has content
 independent of the inputs.
 
+\textbf{Stability of backgrounds.} The rounded cubic rule permits a
+prepared observation cycle, guided signals and, on average over suitable
+initial data, a scalar wave (§5.4 and {[}SM §4.2{]}). All of these need
+a background that is either exact or suitably noisy. In computations one
+kind of close pair of unit errors in a flat background starts a growing
+disorder, sparse random unit errors do so as well, and a noisy
+background heats up until the wave is lost. For \(q\ge4\) no finite
+region keeps an exact record of its earlier content in arbitrary
+surroundings beyond a time set by its size. This leaves open whether
+physically admissible surroundings, restricted by a preparation or by
+the dynamics itself, permit lasting records. For \(q=2\) one prepared
+background carries signals along one direction and recovers from every
+isolated error, but errors that meet each other or a signal can start
+growing damage. The question common to stable matter, memory, wave
+propagation and continued observation is whether one background of the
+rule permits propagation and interaction and also contains or repairs
+errors that interact, together with the information carried by the
+signals. Neither an example nor a general exclusion is known.
+
 \textbf{Low-energy questions about coarse-graining.} Rotational
 protection, the boundary spectral weight and the stability of the
 general-graph mode count each depend on properties of the low-energy
@@ -27787,4 +27969,4 @@ convergence in proteins. In: V. Bryson \& H. J. Vogel (eds.),
 {[}Origin of the molecular clock hypothesis.{]}
 
 \end{document}
-% source-sha256: ed0daf26c53884a749ffc223fd177ecbf3fb98b393aaeea7412c2ef374de3504
+% source-sha256: 6a73f03ca9149650fec7bfd0056c3cb9877288eb49f75eaf116f923d30b8e5f3

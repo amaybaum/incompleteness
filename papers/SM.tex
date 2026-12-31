@@ -2007,10 +2007,15 @@ finite regions are independent as soon as twice their time difference
 exceeds the sum of their widths (§4.1.2, \emph{Theorem (independence of
 two regions at two moments)}), so correlations between fixed finite
 regions at two moments carry no long-time propagation from which that
-map could be read. The normalized operator and H-weight (§3.1) are
-alternative observer-level assumptions: on the infinite lattice the
-update of Theorem 1 does not reproduce the frequencies of a free
-finite-range weight (§3.1, Proposition).
+map could be read. For the rounded rule of §4.2 without reduction modulo
+\(q\) the equation with coefficient \(1/3\) holds for the mean effect of
+a finite change of the initial data, for a limited time and for initial
+data with a prescribed noise (\emph{Theorem (mean wave law for the
+rounded rule)}); this is an average over preparations, not the map from
+\(\varphi\) to \(L_{\rm obs}\). The normalized operator and H-weight
+(§3.1) are alternative observer-level assumptions: on the infinite
+lattice the update of Theorem 1 does not reproduce the frequencies of a
+free finite-range weight (§3.1, Proposition).
 
 Each requirement has a physical justification.
 
@@ -2506,9 +2511,12 @@ named. Interventions that act outside \(V\) or depend on data other than
 the record of \(V\) are not covered, so it does not exclude that a
 record deliberately stored outside an observer is recovered under
 interventions outside the theorem's scope. Other updates, other initial
-laws and the rounded rule are not covered, and the representation
-theorem of {[}Main §3.4{]} applies to these processes as to every finite
-law.
+laws and the rounded rule are not covered (for the rounded rule see
+\emph{Theorem (no exact record of a finite region under the rounded
+rule)} and \emph{Theorem (return of erased information under the rounded
+rule)} in §4.2; the second shows that the conclusion fails for it), and
+the representation theorem of {[}Main §3.4{]} applies to these processes
+as to every finite law.
 
 \textbf{Theorem (independence of two regions at two moments).} \emph{Let
 \(d\ge2\) and \(q\ge2\), let the selected rule, \(\alpha=1\), act on
@@ -2591,7 +2599,9 @@ every site. For \(d=1\) the statement fails, since
 region and its displaced copy stay dependent for every \(T\). Regions
 with \(W+W'\ge2T\), structured, correlated or small-amplitude initial
 laws, complete records of a region with interventions, and the rounded
-rule of §4.2 are not covered. The route from the selected rule to
+rule of §4.2 are not covered; for the rounded rule on \(\mathbb Z^3\)
+with \(q\ge4\) a weaker statement on exact records holds under the same
+condition \(2T>W+W'\) (§4.2). The route from the selected rule to
 Theorem 1 needs one of these alternatives or further input.
 
 \hypertarget{the-readiness-budget-for-finite-bijections}{%
@@ -2917,6 +2927,420 @@ Theorem 1. The shell argument above needs a real energy. For these two
 rules, in the range of the theorem, it would have to be conserved only
 approximately or on part of the states, or not be a sum of finite-range
 terms.
+
+\textbf{Theorem (no exact record of a finite region under the rounded
+rule).} \emph{Let the rounded rule
+\(x(t+1)=\lfloor(\sum_{\rm nn}x(t)+1)/3\rfloor-x(t-1)\bmod q\),
+evaluated on the representatives \(0,\dots,q-1\), act on
+\(\mathbb Z^3\). The content of a finite set of sites is the pair of
+slices on it.}
+
+\emph{(a) Let \(q\ge4\), let \(B\) and \(B'\) be finite, and suppose
+that along two axes any two sites of \(B\) differ by at most \(W-1\) and
+any two sites of \(B'\) by at most \(W'-1\). If a function \(g_0\) of
+the content of \(B\) equals, for every initial configuration, a function
+\(g_1\) of the content of \(B'\) after \(T\) updates, and \(2T>W+W'\),
+then \(g_0\) is constant.}
+
+\emph{(b) Let \(q\ge2\), let \(B\) be finite and \(\tau\ge1\), and let
+\(P\) be a set of contents of \(B\) such that, for every initial
+configuration, the content of \(B\) is in \(P\) if and only if it is in
+\(P\) after \(\tau\) updates. Then \(P\) is empty or contains every
+content.}
+
+\emph{Proof.} Let \(E(p,c)=(c,F(c)-p)\) be the update, \(G\) a function
+of a finite content, \(G_s=G\circ E^s\) for \(s\in\mathbb Z\), and
+\(N_s\) the set of sites on whose newer value \(G_s\) depends. Then
+\(G_s\) depends on the older value at \(r\) if and only if
+\(r\in N_{s-1}\), and \(N_{s+1}\) is contained in \(N_{s-1}\) together
+with the neighbours of \(N_s\). For \(q\ge4\) let \(f=\pm x_i\); in
+general let \(f=\pm(4x_1+2x_2+x_3)\). Let \(e\) be the unit step with
+the largest \(f(e)\). \emph{If \(r\in N_s\) and \(f\le f(r)\) on
+\(N_s\cup N_{s-1}\), then \(r+e\in N_{s+1}\).} Indeed \(G_s\) changes
+for some change \(a\to a+1\) of the newer value at \(r\) and does not
+depend on the older values where \(f>f(r)\). These can be chosen such
+that a change at \(r+e\) raises \(F(r)\) by one. For \(q\ge4\) some
+change \(u\to u+1\) with \(u\le2\) does this whatever the other five
+neighbours hold; for the second choice of \(f\) two further neighbours
+of \(r\) with \(f>f(r)\) are free, their values \(0\) or \(1\) make the
+sum of the five \(\equiv1\pmod3\), and the change \(0\to1\) at \(r+e\)
+then raises \(F(r)\) by one. Let the slice before be such that the newer
+value at \(r\) becomes \(a\). The change at \(r+e\) then turns it into
+\(a+1\) and alters \(F\) elsewhere only where \(f>f(r)\), so it changes
+\(G_{s+1}\). Hence, if \(G\) is not constant, the maximum of \(f\) on
+\(N_s\cup N_{s-1}\) grows by \(f(e)\) at every later step if \(N_s\)
+attains it, and otherwise, since the rule is its own reverse, at every
+step into the past. For (a) take \(G=g_1\). Then
+\(N_0\cup N_{-1}\subset B'\) and \(N_T\cup N_{T-1}\subset B\), and the
+part of the proof of \emph{Theorem (independence of two regions at two
+moments)} (§4.1.2) that follows the statement on the fronts applies to
+these sets and gives \(2T\le W+W'\). For (b) take for \(G\) the
+indicator of \(P\). Then \(N_{n\tau}\cup N_{n\tau-1}\subset B\) for
+every integer \(n\), whereas one maximum grows without bound.
+\(\square\) (kernel: \texttt{rounded\_no\_record},
+\texttt{rounded\_no\_wall} in \texttt{OIBridge/LocalRecord.lean})
+
+\emph{Scope.} ``For every initial configuration'' can be replaced by
+``with probability one'' under any initial law that gives every finite
+pattern positive probability, since the relations concern finitely many
+initial values. More generally, the theorem applies to a class of
+physically admissible initial configurations if every finite pattern
+occurs in the class. If the admissible surroundings are restricted, by a
+preparation or by a law of the state, it gives no conclusion for them.
+For concentric cubes of half-widths \(R\) and \(S\) the bound in (a) is
+attained: at \(T=R+S+1\) the older value at the centre after \(R+1\)
+updates is a non-constant function of either content. Part (a) concerns
+quantities that are defined and recovered for every content of \(B\). It
+does not limit how long two particular contents remain distinguishable:
+for \(q=8\) and a cube of half-width \(4\) whose two slices are
+constant, equal to \(3\) or to \(4\), the present value at the centre
+seven updates later is \(3\) or \(4\) respectively whatever the
+surroundings, beyond the bound in (a) for a record on one site. Neither
+part concerns approximate records or statistical dependence. The
+independence of §4.1.2 does not hold for this rule: with independent
+uniform initial values, \(x_{t+1}\) and \(x_{t-1}\) at one site are
+dependent for every \(q\ge2\), because
+\(\lfloor(\sum_{\rm nn}x+1)/3\rfloor\) is not uniform modulo \(q\). For
+\(q=2,3\) part (a) is not claimed. For \(q\ge4\) a finite memory that is
+exact in all surroundings for longer than the bound in (a) is therefore
+excluded for the rounded rule, as it is for the selected one; a memory
+that holds in a restricted class of surroundings is not, and what
+restricts the surroundings is not derived here.
+
+\textbf{Theorem (return of erased information under the rounded rule).}
+\emph{Let the values of the initial slices \(x_0,x_1\) on
+\(\mathbb Z^3\) be independent and uniform, let \(V\) be a finite
+nonempty set of sites, and let \(X_t\), \(t\ge1\), be the pair of slices
+\(t-1,t\) on \(V\).}
+
+\emph{(a) Let \(q=6\) and let \(p\in V\) have a neighbour outside \(V\).
+The laws of \(X_2\), and likewise those of \(X_3\), given \(x_0(p)\)
+even and given \(x_0(p)\) odd are equal. Those of \(X_4\) are not: the
+mean of \((-1)^{x_0(p)+x_4(p)}\) is
+\(-330530544/(3\cdot6^{19})\approx-1.8\cdot10^{-7}\).}
+
+\emph{(b) Let \(q=2\), \(V=\{0,1\}^3\) and \(x_1=0\) on \(V\), and
+compare two contents, \(x_0=1\) on \(V\) at \((0,0,0)\) alone, and
+\(x_0=1\) on \(V\) at \((0,1,1)\), \((1,0,1)\), \((1,1,0)\) alone. The
+laws of \(X_2\), and likewise those of \(X_3\), are equal, and those of
+\(X_4\) have total-variation distance
+\(18336854655/2^{35}\approx0.534\).}
+
+\emph{(c) Let \(q=2\) and let \(V\) lie in \(x\le0\) and contain all
+sites of \(x\le0\) within distance \(3\) of the site \(0\). There are
+two contents \(X_1\), different in the value \(x_0(0)\) alone, for which
+the laws of \(X_2\), and likewise those of \(X_3\), are equal. With
+probability \(1/32\) the four values of \(x_3\) at \((0,\pm1,0)\) and
+\((0,0,\pm1)\) vanish, and then \(x_4(0)=x_0(0)\) whatever the
+surroundings.}
+
+\emph{Proof.} Any two consecutive slices are independent and uniform;
+take \(x_1\) and \(x_2\) as coordinates. They give \(x_0=R(S_1)-x_2\)
+and \(x_3=R(S_2)-x_1\) modulo \(q\), with \(S_t\) the neighbour sum of
+\(x_t\) and \(R(m)=\lfloor(m+1)/3\rfloor\), so \(x_2\) and the values of
+\(x_1\) on \(V\) determine \(X_2\) and \(X_3\). (a) For \(q=6\) the
+parity of \(R(m)\) depends on \(m\) modulo \(6\) and is balanced over
+the six residues. Given \(x_2\) and \(x_1\) on \(V\), a free neighbour
+of \(p\) makes \(S_1(p)\) uniform modulo \(6\), so the parity of
+\(x_0(p)\) is a fair coin. Moreover \(x_4(p)=R(S_3(p))-x_2(p)\) and
+\(S_3(p)\equiv W-S_1(p)\) with \(W=\sum_nR(S_2(n))\) over the neighbours
+\(n\) of \(p\). The mean sought is therefore that of \(c(W)\), where
+\(c(w)\) is the average of \((-1)^{R(s)+R(w-s)}\) over \(s\) modulo
+\(6\). It involves \(x_2\) at \(19\) sites and not \(V\), and is
+computed exactly. (b) Change \(x_1\) at the \(12\) sites outside \(V\)
+next to the four corners of even coordinate sum, and keep \(x_2\). The
+three outside neighbours of such a corner contribute \(s\) to \(S_1\)
+before and \(3-s\) after the change, and \(R(s)\) and \(R(3-s)\) have
+opposite parity, so the four values of \(x_0\) there are complemented,
+while \(x_0\) at the other corners, \(X_2\) and \(X_3\) are unchanged.
+This gives the equalities. The last number is an exact count. (c) Take
+\(x_1=1\) on \(V\) at \((-1,0,0)\) alone, and \(x_0=1\) on \(V\) at
+\((0,\pm2,0)\) and \((0,0,\pm2)\), with \(x_0(0)\) free and all other
+values \(0\). The change is made at the site \((1,0,0)\) alone. The rest
+is a finite verification. The four values vanish if and only if \(x_2\)
+vanishes at \(0\) and at the four sites \((1,\pm1,0)\) and
+\((1,0,\pm1)\), five independent fair bits. \(\square\) (kernel, for (c)
+without the probability: \texttt{partner\_partner}, \texttt{hidden},
+\texttt{returned} and \texttt{herald\_occurs} in
+\texttt{OIBridge/ErasedReturn.lean}; programs for the counts in (a) and
+(b): \texttt{verification/programmes/gravity/rounded-signals/})
+
+The transition matrix of the content of \(V\) from time \(1\) to time
+\(4\) is thus not the product of the matrix from \(1\) to \(3\) with a
+stochastic matrix, since two laws that agree at time \(3\) differ at
+time \(4\). The content of \(V\) is not a Markov process, and for
+\(q=6\) this holds for every finite region of any shape. For the
+selected rule, in the same state and for every \(q\), \emph{Theorem (no
+return into a convex region)} (§4.1.2) gives the opposite: there the
+content of a convex region is a Markov process. The surroundings are in
+both cases the most disordered state, invariant under the update, so the
+return needs no preparation of the surroundings.
+
+\emph{Scope.} The theorem shows a return, not a useful channel. The
+effect in (a) is far below any practical resolution, the large effect in
+(b) belongs to \(q=2\), and (c) uses a prescribed content near the site.
+Conditional memory and return of distinguishability are different
+properties; the theorem shows the second. P-indivisibility of the
+reduced process is one of the hypotheses used in {[}Main §3{]}; it is
+not quantum theory, and nothing here selects the value of \(q\).
+
+\textbf{Theorem (mean wave law for the rounded rule).} \emph{Let the
+rounded update \(x(t+1)=\lfloor(\sum_{\rm nn}x(t)+1)/3\rfloor-x(t-1)\)
+act on integer configurations of \(\mathbb Z^3\) without reduction
+modulo \(q\). Let \(N\ge1\), let \(x(0)\) be arbitrary, and let the
+values \(x(1)\) at different sites be independent, each uniform on
+\(3^N\) consecutive integers. Change \(x(0)\) and \(x(1)\) by fixed
+integers at finitely many sites, and let \(D_t\) be the mean of the
+difference of the two evolutions at time \(t\). Then at every site and
+for \(0\le t<N\)} \[
+D_{t+2}+D_t=\tfrac13\sum_{\rm nn}D_{t+1}.
+\]
+
+\emph{Proof.} For integers \(S\) and \(m\) the sum of
+\(\lfloor(S+c+m+1)/3\rfloor-\lfloor(S+c+1)/3\rfloor\) over \(c=0,1,2\)
+is \(m\). Let \(u\) be an integer configuration with finite support, and
+let \(A\) denote the sum over the nearest neighbours. Adding \(3^tu\) to
+\(x(1)\) adds \(3^{t+1-s}w_s\) to \(x(s)\) for \(s\le t+1\), with
+\(w_0=0\), \(w_1=u\), \(w_{s+1}=Aw_s-9w_{s-1}\), in both evolutions, by
+induction from \(\lfloor(S+3n+1)/3\rfloor=\lfloor(S+1)/3\rfloor+n\). The
+differences up to time \(t+1\) do not change, and the neighbour sum of
+\(x(t+1)\) at a site \(r\) changes by \((A^{t+1}u)(r)\) modulo \(3\).
+Let \(u\) be \(1\) at the site at distance \(t+1\) from \(r\) along an
+axis and \(0\) elsewhere; there is exactly one walk of \(t+1\) steps
+between them, so \((A^{t+1}u)(r)=1\). The additions of \(0\), \(u3^t\)
+and \(2u3^t\), taken modulo \(3^N\) within the range of \(x(1)\),
+preserve the law of \(x(1)\); the reduction changes \(x(1)\) by
+multiples of \(3^N\) and none of the residues used. The average of the
+update over the three additions is the stated equation. \(\square\)
+(kernel: \texttt{mean\_wave} in \texttt{OIBridge/MeanWave.lean}, for
+every finite lattice with six neighbours per site and a site \(r\) at
+which some \(u\) has \((A^{t+1}u)(r)\equiv1\pmod3\))
+
+\emph{Scope.} On the initial data named, the coefficient \(\alpha=1/3\)
+of §4.1 is an average of the rounded update over initial data; the
+equation is isotropic at long wavelength and needs no smallness,
+smoothness or direction of the change. It is a statement about the mean
+over an ensemble of preparations, not about a single evolution, and it
+is not the trace-out of a hidden sector. The reduced rule agrees with
+the update used here as long as no value leaves \(0,\ldots,q-1\), which
+for the exact statement needs at least \(q\ge2\cdot3^N-1\), since
+\(x(2)\) at one site already takes \(2\cdot3^N-1\) values. Other noise
+also serves numerically. Start from a flat configuration on a torus of
+side \(64\) with independent values \(\pm1\) on \(1\%\) of the sites of
+each slice, and let the rule run for \(200\) updates, after which the
+values have standard deviation about \(3\). A wave of amplitude \(3\)
+and wavelength \(64/3\) along an axis, added then, keeps its amplitude
+within \(4\%\) in one evolution over \(300\) further steps. Its fitted
+phase lags the solution of the wave equation with the same initial
+values by \(0.10\) to \(0.12\) rad. This offset is present in the first
+\(50\) steps, and the fitted phase varies by less than \(0.03\) rad from
+then on. Added without the \(200\) updates, the wave has a fitted
+amplitude of about \(0.8\) of the initial one and a phase lag of about
+\(1.3\) rad. The state does not last at fixed \(q\). The rounding heats
+it, and at \(q=48\) the wave keeps its amplitude within \(4\%\), and its
+fitted phase within \(0.1\) rad of the first fit, up to about \(460\)
+updates after the preparation of the noise, and is lost after about
+\(770\) (about \(0.2q^2\) and \(0.33q^2\)), as values cross the boundary
+of the alphabet. On a flat configuration without noise a change of one
+unit at one site does not propagate. The narrow initial state is thus a
+hypothesis; under the counting measure an added signal changes no later
+law, as the next proposition shows. (programs:
+\texttt{verification/programmes/gravity/rounded-signals/})
+
+\textbf{Proposition (added signals in the uniform state).} \emph{Let the
+rounded rule modulo \(q\), for any \(q\ge2\), act on a finite lattice
+with the uniform law on all pairs of slices. After any number of updates
+add to the present value of one cell an amount that may depend on the
+values of all other cells of both slices and on the older value of this
+cell, but not on its present value. Then every later observation, of any
+set of cells at any set of times, has the same law as without the
+addition.}
+
+\emph{Proof.} The update is a bijection of the pairs of slices. So is
+the addition, since the amount can be computed from what it leaves
+unchanged and subtracted. A bijection preserves the uniform law, and a
+later observation is a function of the state after the addition.
+\(\square\) (kernel: \texttt{pad} in \texttt{OIBridge/MeanWave.lean})
+
+The uniform state acts as the key of a one-time pad. The propagation of
+weak added signals and the counting of all configurations therefore
+refer to different states of the rounded rule. An intervention that sets
+a cell to a prescribed value is not of this kind, since the amount added
+depends on the present value.
+
+\textbf{Proposition (exact signals of the rounded rule).} \emph{(a) Let
+\(q=20\). There are integer functions \(U\) and \(V\) on
+\(\mathbb Z^3\), periodic with period \(4\) in the first two arguments,
+zero when the third exceeds \(27\) in absolute value, with
+\(V(x,y,n)=U(y,1-x,n)\) and \(U(x,y,n)=-V(y,1-x,n)\), such that for all
+\(a,b\in\{-1,0,1\}\)} \[
+x_t(x,y,z)=10+(-1)^t\bigl(a\,U(x,y,3z-t)+b\,V(x,y,3z-t)\bigr)
+\] \emph{is a solution of the rounded rule on \(\mathbb Z^3\), and the
+value at any one cell \((x,y,z)\) at time \(3z\) determines \(a\) and
+\(b\). (b) Let \(q=2\). For every sequence of bits
+\((p_n)_{n\in\mathbb Z}\) the configuration that vanishes off the third
+axis and has on it the value \(1\) where \(z-t\equiv2,3\pmod4\) and
+\(t+p_{z-t}\bmod2\) elsewhere is a solution on \(\mathbb Z^3\).}
+
+\emph{Proof.} (a) Let \(h_{s,w}(j)=\max(0,\min(s,w-|j|))\), let
+\(f_g(2j)=(-1)^jh_{s,w}(j)\) with \((s,w)=(2,6),(3,12),(5,14)\) for
+\(g=2,3,5\), let \(f_g\) vanish at odd arguments, and let
+\(U(x,y,n)=(-1)^yf_{g(x+y)}(n)\) with \(g=2,3,2,5\) for
+\(x+y\equiv0,1,2,3\pmod4\). For \(P=aU+bV\) the rule holds if the sum of
+\(P\) over the four neighbours in the plane, plus
+\(P(n+3)+P(n-3)+3P(n+1)+3P(n-1)\), is at most \(1\) in absolute value.
+The contributions of \(U\) and of \(V\) are at most \(1\) in absolute
+value and are never both nonzero. At \(n=0\) the pair \((|U|,|V|)\) is
+\((2,3)\) or \((2,5)\) in some order, and the nine sums \(aU+bV\) are
+distinct. (b) A cell beside the axis has one neighbour on it, so its
+neighbour sum is \(0\) or \(1\) and rounds to \(0\); on the axis the
+four residue classes of \(z-t\) are checked directly. \(\square\)
+(kernel: \texttt{pair}, \texttt{pair\_read}, \texttt{quarter\_turn},
+\texttt{wire} and \texttt{read} in \texttt{OIBridge/ExactSignals.lean})
+
+\emph{Scope.} The two signals in (a) are exchanged by a quarter-turn
+about the centre of a cell face, up to sign, and carry two independent
+values of three levels each through the same cells with speed \(1/3\).
+They extend over the whole plane and need the exact flat background.
+They are composite patterns of one scalar field, not two modes at one
+wavevector, and no Maxwell field or polarization of light is derived
+from them. The signal in (b) is one cell wide; the column that carries
+it is prepared along its whole length. In neither case does the
+statement give protection against errors in the initial data.
+
+\textbf{Theorem (one observation cycle of the rounded rule).} \emph{Let
+\(q=8\) and the background be \(3\). Put \(r(n)=1,0,-1,0\) for
+\(n\equiv0,1,2,3\pmod4\); \(f(n)=1,-2,2,-1\) for \(n=0,2,4,6\) and
+\(f(n)=0\) otherwise; and \(P_c(w,t)=-(-1)^tf(3w-t+c-2)\), a pulse of
+speed \(1/3\). All configurations have the value \(3+(-1)^yd(z,t)\) on
+the cells with \(x+y=0\) and \(3\) elsewhere. The device is} \[
+\textstyle d^0(w,t)=\sum_{(w_0,s)}s\,[w=w_0]\,\bigl(r(t-w_0)+r(t-w_0-1)\bigr),
+\] \emph{with \((w_0,s)=(0,+),(30,+),(31,-),(35,+)\). The signal
+launched at \(T\in\mathbb Z\) is \(P_0+P_G+P_{500}\) at \((w,t-T)\),
+with \(G=360\) for the message ``same'' and \(G=366\) for ``different''.
+Let the two slices at times \(4\lfloor T/4\rfloor-41\) and
+\(4\lfloor T/4\rfloor-40\) be the sum of device and signal. Then, under
+the rule on \(\mathbb Z^3\), for every \(T\) and both messages:}
+
+\emph{(a) the value at the cell \((0,0,-4)\) differs from \(3\) at time
+\(T+430\) or \(T+431\) if and only if the message is ``different'';}
+
+\emph{(b) at the times \(4\lfloor T/4\rfloor+740\) and
+\(4\lfloor T/4\rfloor+741\) the slices are the sum of the device and
+three pulses \(P_c(-w,t-T)\) that move away from it, with
+\(c=-12,348,488\) (``same'') or \(-12,468,590\) (``different'') if
+\(T\equiv0,1\pmod4\), and \(c=280,374,518\) or \(280,494,620\) if
+\(T\equiv2,3\pmod4\).}
+
+\emph{Proof.} The two neighbours of a cell beside the line that lie on
+it have opposite displacements, so the cell keeps the value \(3\), and
+the rule reduces to
+\(d(w,t+1)=\lfloor(d(w-1,t)+d(w+1,t)+1)/3\rfloor-d(w,t-1)\) as long as
+\(|d|\le3\). The device has period \(4\) in time, so \(T\) can be
+replaced by \(T\bmod4\). The eight remaining cases are evaluated exactly
+over the \(781\) updates. \(\square\) (kernel: \texttt{observer} in
+\texttt{OIBridge/ObservationCycle.lean}; the evaluation is by the kernel
+itself)
+
+One and the same rule thus compares two pulses, holds the result, lets a
+later pulse leave at a time that depends on it, and returns the device
+to its initial state. The time reference is part of the signal. The
+oscillators change sign after two steps and the rule for \(d\) is odd,
+so the run of a single pulse launched two steps later is, up to a shift
+in time, the run of the pulse of opposite sign with all displacements
+reversed. A reading that asks only whether values differ from the
+background therefore cannot recover a message in the sign of a single
+pulse unless the launch time modulo \(4\) is known; it does recover the
+message in the distance between two pulses. After the cycle no trace of
+the message remains in the device; this follows from (b), not from the
+theorem on exact records, which does not concern prepared surroundings.
+The message is in the outgoing pulses: the differences of successive
+\(c\), that is, the time separations of the pulses, \((360,140)\),
+\((94,144)\), \((480,122)\) and \((214,126)\), are different in the four
+cases and determine message and launch class without the launch time. If
+a sender adds each pulse to the line near the layer \(-100\) when it is
+due, and successive launch times differ by at least \(1260\), the cycle
+repeats for every sequence of messages: each pulse is added where the
+field is at rest, the pulses that move away do not return, and the
+device is at rest again before the next pulse arrives.
+
+\emph{Scope.} Device, background and signal are prepared exactly, and a
+single wrong value on or beside the line that carries device and pulses
+can destroy the reset. An error of one unit elsewhere stays at its site
+as long as no pulse and no other error reaches it. An error of three
+units spreads in the flat background and can reach the device from
+outside the line. The device occupies a line that is infinite in the
+direction \((1,-1,0)\) or closed on a torus whose first two sides are
+multiples of \(4\); for a fixed number of updates a finite piece
+suffices, since influence moves at most one cell per update. The message
+is encoded in a time difference. The pulses return to the side of the
+sender, with changed distances, and nothing is transmitted beyond the
+device. The cycle is classical. It gives no quantum law, no reason for
+the preparation, and no statement that such devices are typical.
+
+\emph{Remark (growth of small errors in the flat background;
+computation).} In a flat background of the rounded rule of value \(b\),
+\(1\le b\le q-2\), a change of one unit at one site and one slice stays
+at that site; for \(q\ge3\) and \(b=0\) or \(b=q-1\) it crosses the
+boundary of the alphabet and spreads. A pair of such changes can start
+growth. At \(q=8\) and background \(3\), take all pairs of changes by
+\(\pm1\) at sites at most four steps apart along each axis, on the same
+slice or on successive slices, up to symmetry. All pairs but one return
+exactly to their initial state after \(12\) updates and are thus
+periodic; the only periodic pair that reaches further sites consists of
+equal changes on one slice at two sites displaced by \((1,1,0)\). The
+exception consists of equal changes on one slice at two sites two steps
+apart along an axis. For it the numbers of changed sites after \(20\),
+\(80\) and \(120\) updates are \(42\), \(9410\) and \(44006\), and the
+last lie within distance \(34\) along the axes. For \(q=1000\) and
+background \(500\) the count after \(80\) updates is of the same size.
+With a change of one unit at a fraction \(0.01\) of the sites, the
+fraction of sites at \(q=8\) that differ from the background by two
+units or more, counted around the cycle of values, reaches \(5/8\), the
+value in the uniform state, within about \(150\) updates. These are
+computations of finite duration, not a theorem on all times or all
+backgrounds (program:
+\texttt{verification/programmes/gravity/rounded-signals/check.py}). They
+limit every construction above that uses the exact flat background:
+device, signals and reset need a clean region that grows with the
+duration of their operation. At \(q=2\) a change placed on one side of a
+coordinate plane never crosses it in a flat background, but such a
+background carries no signal across the plane either.
+
+\emph{Remark (a background that carries signals and recovers from an
+isolated error).} Let \(q=2\) and
+\(b_t(x,y,z)=\lfloor t/2\rfloor+x+y\bmod2\). This is a solution of the
+rounded rule: at a site of value \(b\) the two neighbours along \(z\)
+have the value \(b\) and the other four the value \(1-b\), so the
+neighbour sum is \(4-2b\in\{2,4\}\), its rounded third is \(1\), and the
+new value is \(1\) minus the previous one. Let a second solution differ
+from it at two successive times only within one column parallel to
+\(z\). A site of the column with one or two wrong neighbours along \(z\)
+has the sum \(5\) or \(6\) instead of \(4\), or \(1\) or \(0\) instead
+of \(2\), and the rounded third is even. A site of an adjacent column
+has at most one wrong neighbour, its sum is \(3\), and the rounded third
+is still \(1\). The wrong sites therefore stay in the column, and if
+\(w_t(z)\in\{0,1\}\) marks them, then
+\[w_{t+1}(z)=w_{t-1}(z)+\max\big(w_t(z-1),w_t(z+1)\big)\bmod2.\] By
+induction, one wrong site \(z_0\) at time \(t_0\), with none at time
+\(t_0-1\), becomes exactly the two wrong sites \(z_0\pm n\) at time
+\(t_0+n\). Every bounded region thus equals the background again after a
+finite time, while the error itself never vanishes. If \(A\) is a set of
+integers no two of which differ by \(2\), then the wrong sites \(z\)
+with \(z-t\in A\) form a solution, so a pattern of bits runs along the
+column at one site per update, and its mirror image runs the other way.
+
+\emph{Scope.} This is recovery from an isolated error and not tolerance
+of errors in general. What recovers is the background and not the
+information that a signal carries, since an error in the column obeys
+the same equation as a signal. Errors that meet can do lasting damage:
+with a signal of one site and one wrong site in an adjacent column, one
+step ahead of it, the number of wrong sites is \(35\), \(68\) and
+\(135\) after \(50\), \(100\) and \(200\) updates (exact computation;
+same program). The background fills all space and is prepared, signals
+run in one direction only, and no isotropic wave is known in it. Whether
+a background of the rounded rule carries signals and also recovers from
+errors that interact with each other or with the signals is open.
 
 \emph{The two roles of the dynamics, stated explicitly.} The exact
 finite update \(f=\sum_{\mathrm{nn}}x-x(t-1)\) over
@@ -9961,4 +10385,4 @@ double-\(\beta\) decay in \(\mathrm{SU}(2)\times\mathrm{U}(1)\)
 theories,'' \emph{Phys. Rev.~D} \textbf{25}, 2951 (1982).
 
 \end{document}
-% source-sha256: 6efc96f4de02aca55f6308bf4c7def04ff0bc582acd09ae8751575557dfe885e
+% source-sha256: 07f3f9eb14e3c2787663baabc604e7f6d652362c9fae4892f78451c2d89af7a4

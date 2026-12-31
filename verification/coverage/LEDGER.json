@@ -267,7 +267,7 @@
     {
       "id": "MAIN:D-unnamed-7c0166f8",
       "paper": "papers/Main.md",
-      "line": 42,
+      "line": 41,
       "kind": "Definition",
       "label": "",
       "fingerprint": "7c0166f8f003a402",
@@ -281,7 +281,7 @@
     {
       "id": "MAIN:L-1",
       "paper": "papers/Main.md",
-      "line": 48,
+      "line": 47,
       "kind": "Lemma",
       "label": "1",
       "fingerprint": "2f0552ed7e727e5a",
@@ -295,7 +295,7 @@
     {
       "id": "MAIN:L-2",
       "paper": "papers/Main.md",
-      "line": 50,
+      "line": 49,
       "kind": "Lemma",
       "label": "2",
       "fingerprint": "b9ed4a3e353cb018",
@@ -309,7 +309,7 @@
     {
       "id": "MAIN:L-3",
       "paper": "papers/Main.md",
-      "line": 56,
+      "line": 55,
       "kind": "Lemma",
       "label": "3",
       "fingerprint": "7f2d2582e8234e8a",
@@ -336,7 +336,7 @@
     {
       "id": "MAIN:T-statement",
       "paper": "papers/Main.md",
-      "line": 82,
+      "line": 81,
       "kind": "Theorem",
       "label": "statement",
       "fingerprint": "3c67cf474feca971",
@@ -350,7 +350,7 @@
     {
       "id": "MAIN:L-partition-relativity-under-canonical-invariant",
       "paper": "papers/Main.md",
-      "line": 86,
+      "line": 85,
       "kind": "Lemma",
       "label": "(partition-relativity under the canonical invariant measure)",
       "fingerprint": "e30ad837c0f9b34d",
@@ -364,7 +364,7 @@
     {
       "id": "MAIN:T-unnamed-182a6975",
       "paper": "papers/Main.md",
-      "line": 115,
+      "line": 113,
       "kind": "Theorem",
       "label": "",
       "fingerprint": "182a69752a829d2e",
@@ -391,7 +391,7 @@
     {
       "id": "MAIN:L-stochastic-inverse",
       "paper": "papers/Main.md",
-      "line": 135,
+      "line": 133,
       "kind": "Lemma",
       "label": "(stochastic inverse)",
       "fingerprint": "fae6e45fd175f22c",
@@ -426,7 +426,7 @@
     {
       "id": "MAIN:T-history-readback-finite-recurrence-implies",
       "paper": "papers/Main.md",
-      "line": 139,
+      "line": 137,
       "kind": "Theorem",
       "label": "(history readback + finite recurrence implies indivisibility)",
       "fingerprint": "88428cc80fcebe48",
@@ -453,7 +453,7 @@
     {
       "id": "MAIN:T-overlap-return",
       "paper": "papers/Main.md",
-      "line": 145,
+      "line": 143,
       "kind": "Theorem",
       "label": "(overlap and return)",
       "fingerprint": "ab039975db4bdd77",
@@ -477,7 +477,7 @@
     {
       "id": "MAIN:L-fast-bath-erases-readback",
       "paper": "papers/Main.md",
-      "line": 167,
+      "line": 189,
       "kind": "Lemma",
       "label": "(fast bath erases readback)",
       "fingerprint": "78863869e1258fa3",
@@ -498,7 +498,7 @@
     {
       "id": "MAIN:L-accessible-conditional-memory-from-readback",
       "paper": "papers/Main.md",
-      "line": 175,
+      "line": 197,
       "kind": "Lemma",
       "label": "(accessible conditional memory from readback)",
       "fingerprint": "d8219030a30e750e",
@@ -519,7 +519,7 @@
     {
       "id": "MAIN:L-one-step-ancilla-dilation",
       "paper": "papers/Main.md",
-      "line": 214,
+      "line": 236,
       "kind": "Lemma",
       "label": "(one-step ancilla dilation)",
       "fingerprint": "caec1093862d7955",
@@ -562,7 +562,7 @@
     {
       "id": "MAIN:L-phase-locking",
       "paper": "papers/Main.md",
-      "line": 248,
+      "line": 270,
       "kind": "Lemma",
       "label": "(phase-locking)",
       "fingerprint": "803e6124ca9ff030",
@@ -602,7 +602,7 @@
     {
       "id": "MAIN:L-ancilla-marginal-reformulation",
       "paper": "papers/Main.md",
-      "line": 266,
+      "line": 288,
       "kind": "Lemma",
       "label": "(ancilla-marginal reformulation)",
       "fingerprint": "591acbb7bfdf5cd3",
@@ -623,7 +623,7 @@
     {
       "id": "MAIN:T-ancilla-marginal-phase-locking-certified",
       "paper": "papers/Main.md",
-      "line": 270,
+      "line": 292,
       "kind": "Theorem",
       "label": "(ancilla-marginal phase-locking; certified block structures)",
       "fingerprint": "a8bfb64ad16a145c",
@@ -644,7 +644,7 @@
     {
       "id": "MAIN:L-permutation-unitarity",
       "paper": "papers/Main.md",
-      "line": 288,
+      "line": 310,
       "kind": "Lemma",
       "label": "(permutation unitarity)",
       "fingerprint": "d9fa15aa060513b9",
@@ -678,7 +678,7 @@
     {
       "id": "MAIN:L-reverse-direction-scoped",
       "paper": "papers/Main.md",
-      "line": 294,
+      "line": 316,
       "kind": "Lemma",
       "label": "(Reverse direction, scoped)",
       "fingerprint": "fea0497e8ec4dd9c",
@@ -705,7 +705,7 @@
     {
       "id": "MAIN:T-born-form-representation-transition-probabilities",
       "paper": "papers/Main.md",
-      "line": 306,
+      "line": 328,
       "kind": "Theorem",
       "label": "(Born-form representation of the transition probabilities)",
       "fingerprint": "69fb04e6539179c8",
@@ -726,7 +726,7 @@
     {
       "id": "MAIN:L-1-boundary-bound",
       "paper": "papers/Main.md",
-      "line": 318,
+      "line": 340,
       "kind": "Lemma",
       "label": "1 (boundary bound)",
       "fingerprint": "f483bbbc56bff0dc",
@@ -765,7 +765,7 @@
     {
       "id": "MAIN:L-2-channel-normal-form",
       "paper": "papers/Main.md",
-      "line": 324,
+      "line": 346,
       "kind": "Lemma",
       "label": "2 (channel normal form)",
       "fingerprint": "1c9aa2f382bc9e75",
@@ -779,7 +779,7 @@
     {
       "id": "MAIN:T-separability-threshold",
       "paper": "papers/Main.md",
-      "line": 332,
+      "line": 354,
       "kind": "Theorem",
       "label": "(separability threshold)",
       "fingerprint": "0b2eb937cfe2d36b",
@@ -836,7 +836,7 @@
     {
       "id": "MAIN:C-1",
       "paper": "papers/Main.md",
-      "line": 336,
+      "line": 358,
       "kind": "Corollary",
       "label": "1",
       "fingerprint": "292a005a0ee074f5",
@@ -850,7 +850,7 @@
     {
       "id": "MAIN:C-2",
       "paper": "papers/Main.md",
-      "line": 338,
+      "line": 360,
       "kind": "Corollary",
       "label": "2",
       "fingerprint": "c14d367d99ca674a",
@@ -864,7 +864,7 @@
     {
       "id": "MAIN:L-diagonal-preservation",
       "paper": "papers/Main.md",
-      "line": 346,
+      "line": 368,
       "kind": "Lemma",
       "label": "(diagonal preservation)",
       "fingerprint": "b2a12a7e085be817",
@@ -895,7 +895,7 @@
     {
       "id": "MAIN:T-cp-indivisibility-framework-scope",
       "paper": "papers/Main.md",
-      "line": 350,
+      "line": 372,
       "kind": "Theorem",
       "label": "(CP-indivisibility, framework scope)",
       "fingerprint": "b440fd63f2584861",
@@ -916,7 +916,7 @@
     {
       "id": "MAIN:T-qubit-state-spaces-from-reversible",
       "paper": "papers/Main.md",
-      "line": 391,
+      "line": 413,
       "kind": "Theorem",
       "label": "(qubit state spaces from reversible records)",
       "fingerprint": "412409b3eb3a1e3a",
@@ -994,7 +994,7 @@
     {
       "id": "MAIN:C-bell-lattice-obstruction-state-dependent",
       "paper": "papers/Main.md",
-      "line": 453,
+      "line": 475,
       "kind": "Corollary",
       "label": "(Bell–lattice obstruction and state-dependent escape)",
       "fingerprint": "abb09878cda3c205",
@@ -1006,9 +1006,31 @@
       "note": ""
     },
     {
+      "id": "MAIN:T-chsh-values-many-pairs",
+      "paper": "papers/Main.md",
+      "line": 525,
+      "kind": "Theorem",
+      "label": "(CHSH values of many pairs)",
+      "fingerprint": "8cd94eaf767e4e1f",
+      "area": "locality-combs",
+      "assumptions": "one preparation for all runs; joint setting-0 and joint setting-1 runs on all near halves; an available comparison of every two near halves with two outcomes u, v; (i) preservation of the relation of u and v to the product of the two far outcomes; (ii) the mean of uv does not depend on the far settings; far settings on the other pairs uniform and independent in S_i",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/ManyPairCeiling.lean",
+          "names": [
+            "parity_bound"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "The manuscript inequality is parity_bound with T the set of all pairs and d = e = 0. World carries the three kinds of runs as tables of chances for every list of far settings; its record of a comparison holds u, v and the product of the two far outcomes, the only quantities (i) and (ii) use. The kernel form is more general: any subset of the pairs, errors d in (i) and e in (ii). The finite consequences are two_pairs_le_six, at_most_eight_pairs, few_pairs and mean_value_le. Attainment is outside this statement: attained, attained_least and attained_max in OIBridge/ManyPairAttained.lean, for every N."
+    },
+    {
       "id": "MAIN:L-non-permutation-witness",
       "paper": "papers/Main.md",
-      "line": 486,
+      "line": 566,
       "kind": "Lemma",
       "label": "(non-permutation witness)",
       "fingerprint": "03fb0792a2de9627",
@@ -1035,7 +1057,7 @@
     {
       "id": "MAIN:T-c2-necessity-quantitative-mixing-form",
       "paper": "papers/Main.md",
-      "line": 504,
+      "line": 584,
       "kind": "Theorem",
       "label": "(C2 necessity, quantitative mixing form)",
       "fingerprint": "1f167567abfe42c2",
@@ -1056,7 +1078,7 @@
     {
       "id": "MAIN:T-physical-memory-c2-process-form",
       "paper": "papers/Main.md",
-      "line": 518,
+      "line": 598,
       "kind": "Theorem",
       "label": "(physical memory: C2, process form)",
       "fingerprint": "093c9c6326a32f83",
@@ -1077,7 +1099,7 @@
     {
       "id": "MAIN:T-intervention-dilation-finite-classical-action",
       "paper": "papers/Main.md",
-      "line": 532,
+      "line": 612,
       "kind": "Theorem",
       "label": "(intervention dilation: the finite classical action-labelled comb)",
       "fingerprint": "e639740e89f576ed",
@@ -1116,7 +1138,7 @@
     {
       "id": "MAIN:P-no-horizon-independent-intervened-representation",
       "paper": "papers/Main.md",
-      "line": 544,
+      "line": 624,
       "kind": "Proposition",
       "label": "(no horizon-independent intervened representation)",
       "fingerprint": "546efbc4c09ea030",
@@ -1137,7 +1159,7 @@
     {
       "id": "MAIN:T-c3-necessity",
       "paper": "papers/Main.md",
-      "line": 556,
+      "line": 636,
       "kind": "Theorem",
       "label": "(C3 necessity)",
       "fingerprint": "851d788fb738c428",
@@ -1170,7 +1192,7 @@
     {
       "id": "MAIN:C-per-process-capacity-bound",
       "paper": "papers/Main.md",
-      "line": 564,
+      "line": 644,
       "kind": "Corollary",
       "label": "(per-process capacity bound)",
       "fingerprint": "cd4ddb4be1e0ed60",
@@ -1197,7 +1219,7 @@
     {
       "id": "MAIN:T-finite-horizon-process-dilation",
       "paper": "papers/Main.md",
-      "line": 568,
+      "line": 648,
       "kind": "Theorem",
       "label": "(finite-horizon process dilation)",
       "fingerprint": "14ba7415d84378ee",
@@ -1218,7 +1240,7 @@
     {
       "id": "MAIN:D-unitarily-evolving-qm",
       "paper": "papers/Main.md",
-      "line": 576,
+      "line": 656,
       "kind": "Definition",
       "label": "(unitarily evolving QM)",
       "fingerprint": "af4bd6ab0aee86ab",
@@ -1232,7 +1254,7 @@
     {
       "id": "MAIN:L-fixed-hat-h-form-realized",
       "paper": "papers/Main.md",
-      "line": 582,
+      "line": 662,
       "kind": "Lemma",
       "label": "(fixed-$\\hat{H}$ form for realized processes)",
       "fingerprint": "073a270ea5497b99",
@@ -1253,7 +1275,7 @@
     {
       "id": "MAIN:T-finite-horizon-stochastic-reversible-unitary",
       "paper": "papers/Main.md",
-      "line": 598,
+      "line": 678,
       "kind": "Theorem",
       "label": "(finite-horizon stochastic–reversible–unitary equivalence)",
       "fingerprint": "eb7422303f7624ea",
@@ -1292,7 +1314,7 @@
     {
       "id": "MAIN:T-finite-operational-realization-gluing-form",
       "paper": "papers/Main.md",
-      "line": 620,
+      "line": 700,
       "kind": "Theorem",
       "label": "(finite operational realization and gluing — ε-form)",
       "fingerprint": "63d633237a5ff991",
@@ -1313,7 +1335,7 @@
     {
       "id": "MAIN:T-uniform-continuum-realization-mutual-density",
       "paper": "papers/Main.md",
-      "line": 652,
+      "line": 732,
       "kind": "Theorem",
       "label": "(uniform continuum realization — mutual ε-density)",
       "fingerprint": "05c2ed3556fe962c",
@@ -1334,7 +1356,7 @@
     {
       "id": "MAIN:T-unavoidable-hidden-predictive-memory",
       "paper": "papers/Main.md",
-      "line": 660,
+      "line": 740,
       "kind": "Theorem",
       "label": "(unavoidable hidden predictive memory)",
       "fingerprint": "699b41247cfb4d89",
@@ -1382,7 +1404,7 @@
     {
       "id": "MAIN:T-canonical-predictive-quotient-purification-ingredient",
       "paper": "papers/Main.md",
-      "line": 678,
+      "line": 758,
       "kind": "Theorem",
       "label": "(canonical predictive quotient — a purification ingredient, substratum form)",
       "fingerprint": "9f4f8626d7c3bc87",
@@ -1403,7 +1425,7 @@
     {
       "id": "MAIN:L-rest-frame-selection",
       "paper": "papers/Main.md",
-      "line": 722,
+      "line": 802,
       "kind": "Lemma",
       "label": "(rest-frame selection)",
       "fingerprint": "990927d001224c55",
@@ -1417,7 +1439,7 @@
     {
       "id": "MAIN:C-boost-rotation-inequivalence",
       "paper": "papers/Main.md",
-      "line": 726,
+      "line": 806,
       "kind": "Corollary",
       "label": "(boost/rotation inequivalence)",
       "fingerprint": "c43feff7d5263a97",
@@ -1431,7 +1453,7 @@
     {
       "id": "MAIN:T-structural-observer-selection-conditional-em",
       "paper": "papers/Main.md",
-      "line": 815,
+      "line": 909,
       "kind": "Theorem",
       "label": "(structural observer selection — conditional on (EM))",
       "fingerprint": "2e71bd02c3215d6d",
@@ -1445,7 +1467,7 @@
     {
       "id": "MAIN:C-anti-boltzmann-brain",
       "paper": "papers/Main.md",
-      "line": 825,
+      "line": 919,
       "kind": "Corollary",
       "label": "(anti-Boltzmann-brain)",
       "fingerprint": "b1f23d78754ddaf2",
@@ -1459,7 +1481,7 @@
     {
       "id": "MAIN:C-observer-selection-rule-rate-condition",
       "paper": "papers/Main.md",
-      "line": 827,
+      "line": 921,
       "kind": "Corollary",
       "label": "(observer-selection rule, with its rate condition)",
       "fingerprint": "b735ef39a31f6de4",
@@ -1697,7 +1719,7 @@
     {
       "id": "SM:T-3",
       "paper": "papers/SM.md",
-      "line": 372,
+      "line": 439,
       "kind": "Theorem",
       "label": "3",
       "fingerprint": "cc625c5a5b0a4456",
@@ -1744,7 +1766,7 @@
     {
       "id": "SM:T-4-conditional-observer-level-mass-spectrum",
       "paper": "papers/SM.md",
-      "line": 388,
+      "line": 455,
       "kind": "Theorem",
       "label": "4 (conditional observer-level mass spectrum)",
       "fingerprint": "376001be12130aaa",
@@ -1758,7 +1780,7 @@
     {
       "id": "SM:L-4a-one-cone-branch",
       "paper": "papers/SM.md",
-      "line": 398,
+      "line": 465,
       "kind": "Lemma",
       "label": "4a (one cone on the branch)",
       "fingerprint": "a416aa077ae5560b",
@@ -1772,7 +1794,7 @@
     {
       "id": "SM:P-4b-symmetric-point-custodial-scalarity-component",
       "paper": "papers/SM.md",
-      "line": 406,
+      "line": 473,
       "kind": "Proposition",
       "label": "4b (symmetric-point custodial scalarity for a component-complete site observer)",
       "fingerprint": "86bc8969e23c26fd",
@@ -1786,7 +1808,7 @@
     {
       "id": "SM:T-5-condensate-stabilizer-conditional-physical-reading",
       "paper": "papers/SM.md",
-      "line": 412,
+      "line": 479,
       "kind": "Theorem",
       "label": "5 (condensate stabilizer, conditional physical reading)",
       "fingerprint": "835f521e9e456bc2",
@@ -1813,7 +1835,7 @@
     {
       "id": "SM:L-6a-operator-substitution-control",
       "paper": "papers/SM.md",
-      "line": 428,
+      "line": 495,
       "kind": "Lemma",
       "label": "6a (operator-substitution control)",
       "fingerprint": "5ab3090c6e07b225",
@@ -1827,7 +1849,7 @@
     {
       "id": "SM:T-6-conditional-link-carrier-count",
       "paper": "papers/SM.md",
-      "line": 440,
+      "line": 507,
       "kind": "Theorem",
       "label": "6 (conditional link-carrier count)",
       "fingerprint": "e72c821fb1b8238a",
@@ -1841,7 +1863,7 @@
     {
       "id": "SM:T-7-exact-link-representation-physical-reading",
       "paper": "papers/SM.md",
-      "line": 448,
+      "line": 515,
       "kind": "Theorem",
       "label": "7 (exact link representation; physical reading conditional)",
       "fingerprint": "397ea637d6fc9c71",
@@ -1932,7 +1954,7 @@
     {
       "id": "SM:T-7b",
       "paper": "papers/SM.md",
-      "line": 464,
+      "line": 531,
       "kind": "Theorem",
       "label": "7b",
       "fingerprint": "65e3fc77740e5557",
@@ -1946,7 +1968,7 @@
     {
       "id": "SM:T-8",
       "paper": "papers/SM.md",
-      "line": 508,
+      "line": 575,
       "kind": "Theorem",
       "label": "8",
       "fingerprint": "1afd57b3d1a51247",
@@ -1981,7 +2003,7 @@
     {
       "id": "SM:T-8b",
       "paper": "papers/SM.md",
-      "line": 514,
+      "line": 581,
       "kind": "Theorem",
       "label": "8b",
       "fingerprint": "9666e97d071006fe",
@@ -1995,7 +2017,7 @@
     {
       "id": "SM:T-9",
       "paper": "papers/SM.md",
-      "line": 524,
+      "line": 591,
       "kind": "Theorem",
       "label": "9",
       "fingerprint": "5fc2a05ca9c46eb8",
@@ -2034,7 +2056,7 @@
     {
       "id": "SM:C-unnamed-39abc017",
       "paper": "papers/SM.md",
-      "line": 530,
+      "line": 597,
       "kind": "Corollary",
       "label": "",
       "fingerprint": "39abc0175a95fdda",
@@ -2048,7 +2070,7 @@
     {
       "id": "SM:T-10",
       "paper": "papers/SM.md",
-      "line": 534,
+      "line": 601,
       "kind": "Theorem",
       "label": "10",
       "fingerprint": "eb567e8f9ccad00d",
@@ -2062,7 +2084,7 @@
     {
       "id": "SM:T-11",
       "paper": "papers/SM.md",
-      "line": 544,
+      "line": 611,
       "kind": "Theorem",
       "label": "11",
       "fingerprint": "f47488bb1b7cb179",
@@ -2076,7 +2098,7 @@
     {
       "id": "SM:T-12",
       "paper": "papers/SM.md",
-      "line": 615,
+      "line": 682,
       "kind": "Theorem",
       "label": "12",
       "fingerprint": "94fb79de985592e2",
@@ -2097,7 +2119,7 @@
     {
       "id": "SM:T-13",
       "paper": "papers/SM.md",
-      "line": 623,
+      "line": 690,
       "kind": "Theorem",
       "label": "13",
       "fingerprint": "23e91a0f911eabb8",
@@ -2130,7 +2152,7 @@
     {
       "id": "SM:T-14",
       "paper": "papers/SM.md",
-      "line": 655,
+      "line": 722,
       "kind": "Theorem",
       "label": "14",
       "fingerprint": "959d3efbfb7341d9",
@@ -2144,7 +2166,7 @@
     {
       "id": "SM:P-14a",
       "paper": "papers/SM.md",
-      "line": 659,
+      "line": 726,
       "kind": "Proposition",
       "label": "14a",
       "fingerprint": "2288ba1f9977caa4",
@@ -2158,7 +2180,7 @@
     {
       "id": "SM:T-15",
       "paper": "papers/SM.md",
-      "line": 669,
+      "line": 736,
       "kind": "Theorem",
       "label": "15",
       "fingerprint": "2ae4229f337e2d0f",
@@ -2172,7 +2194,7 @@
     {
       "id": "SM:P-15a",
       "paper": "papers/SM.md",
-      "line": 673,
+      "line": 740,
       "kind": "Proposition",
       "label": "15a",
       "fingerprint": "bc386f3bb7a326b0",
@@ -2186,7 +2208,7 @@
     {
       "id": "SM:C-15b",
       "paper": "papers/SM.md",
-      "line": 679,
+      "line": 746,
       "kind": "Corollary",
       "label": "15b",
       "fingerprint": "755d83a4dab284a1",
@@ -2200,7 +2222,7 @@
     {
       "id": "SM:T-16",
       "paper": "papers/SM.md",
-      "line": 683,
+      "line": 750,
       "kind": "Theorem",
       "label": "16",
       "fingerprint": "49edbac40239ee5e",
@@ -2227,7 +2249,7 @@
     {
       "id": "SM:T-17",
       "paper": "papers/SM.md",
-      "line": 705,
+      "line": 772,
       "kind": "Theorem",
       "label": "17",
       "fingerprint": "d4ff945f3de05b59",
@@ -2258,7 +2280,7 @@
     {
       "id": "SM:T-18",
       "paper": "papers/SM.md",
-      "line": 713,
+      "line": 780,
       "kind": "Theorem",
       "label": "18",
       "fingerprint": "f16e5a756dd9aee2",
@@ -2272,7 +2294,7 @@
     {
       "id": "SM:T-19",
       "paper": "papers/SM.md",
-      "line": 721,
+      "line": 788,
       "kind": "Theorem",
       "label": "19",
       "fingerprint": "b499516c259fa512",
@@ -2299,7 +2321,7 @@
     {
       "id": "SM:P-20",
       "paper": "papers/SM.md",
-      "line": 727,
+      "line": 794,
       "kind": "Proposition",
       "label": "20",
       "fingerprint": "0ecbb951f7fb33b7",
@@ -2313,7 +2335,7 @@
     {
       "id": "SM:T-21",
       "paper": "papers/SM.md",
-      "line": 731,
+      "line": 798,
       "kind": "Theorem",
       "label": "21",
       "fingerprint": "f2236da0bec98ef3",
@@ -2327,7 +2349,7 @@
     {
       "id": "SM:T-22",
       "paper": "papers/SM.md",
-      "line": 1470,
+      "line": 1537,
       "kind": "Theorem",
       "label": "22",
       "fingerprint": "9dad101275291ad4",
@@ -2341,7 +2363,7 @@
     {
       "id": "SM:C-unnamed-235f5cba",
       "paper": "papers/SM.md",
-      "line": 1482,
+      "line": 1549,
       "kind": "Corollary",
       "label": "",
       "fingerprint": "235f5cba7fc10e49",
@@ -3111,7 +3133,7 @@
     {
       "id": "MAIN:T-finite-grid-exponent-rigidity-conditional",
       "paper": "papers/Main.md",
-      "line": 232,
+      "line": 254,
       "kind": "Theorem",
       "label": "(finite-grid exponent rigidity, conditional)",
       "fingerprint": "20f458d8f8f858d9",
@@ -3248,6 +3270,295 @@
       "kernel": "K3",
       "delta": "",
       "note": ""
+    },
+    {
+      "id": "MAIN:T-finite-test-finite-summary",
+      "paper": "papers/Main.md",
+      "line": 161,
+      "kind": "Theorem",
+      "label": "(finite test for a finite summary)",
+      "fingerprint": "484361328287586f",
+      "area": "reconstruction",
+      "assumptions": "deterministic actions on a set of states of any cardinality; the condition ranges over all states; visible-value set nonempty",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/FiniteSummary.lean",
+          "names": [
+            "test",
+            "predict",
+            "returnAll"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "No statement that the substratum satisfies the condition; for |S| > 2 it fails for the two settings of one wing (chsh_of_means)."
+    },
+    {
+      "id": "MAIN:T-energy-threshold-finite-capacity",
+      "paper": "papers/Main.md",
+      "line": 856,
+      "kind": "Theorem",
+      "label": "(energy threshold for finite capacity)",
+      "fingerprint": "a6bea7d6dfabbc46",
+      "area": "oi-foundations",
+      "assumptions": "signals real sequences with sum w_i x_i^2 <= E, prices bounded below by a positive number, all signals preparable, reading error of l2 norm at most delta",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/RecordingEnergy.lean",
+          "names": [
+            "finite_iff_liminf",
+            "finite_iff_readable"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "A model statement; neither growing prices nor equipment cost is derived for a physical recorder."
+    },
+    {
+      "id": "MAIN:P-strength-retained-record",
+      "paper": "papers/Main.md",
+      "line": 515,
+      "kind": "Proposition",
+      "label": "(strength of a retained record)",
+      "fingerprint": "af695f13282d4fd4",
+      "area": "oi-foundations",
+      "assumptions": "the two correlation laws at the two far settings; one near procedure for all far settings",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/RetainedStrength.lean",
+          "names": [
+            "two_settings",
+            "near_first",
+            "budget_iff",
+            "table_near_uniform"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "Conditional: the correlation laws are inputs (H-Bell) and the existence of such a procedure for an embedded observer is open."
+    },
+    {
+      "id": "MAIN:P-return-laboratory-that-holds-result",
+      "paper": "papers/Main.md",
+      "line": 840,
+      "kind": "Proposition",
+      "label": "(return of a laboratory that holds a result)",
+      "fingerprint": "4c660ffeffc35e9d",
+      "area": "oi-foundations",
+      "assumptions": "for each value of the incoming data the laboratory evolves by an injective map",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/ReturnNeedsResult.lean",
+          "names": [
+            "result_of_return",
+            "return_le_guess",
+            "return_le_of_independent",
+            "exact_return_iff"
+          ]
+        }
+      ],
+      "kernel": "K2",
+      "delta": "The two probability bounds are proved in the kernel for finite sums; the general case is the paper proof.",
+      "note": ""
+    },
+    {
+      "id": "SM:T-no-exact-record-finite-region",
+      "paper": "papers/SM.md",
+      "line": 368,
+      "kind": "Theorem",
+      "label": "(no exact record of a finite region under the rounded rule)",
+      "fingerprint": "cd5ac469239807d2",
+      "area": "sm",
+      "assumptions": "d = 3; rounded rule on Z^3; relation holds for every initial configuration; q >= 4 for (a), q >= 2 for (b)",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/LocalRecord.lean",
+          "names": [
+            "rounded_no_record",
+            "rounded_no_wall"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "Approximate records, statistical dependence and records of particular contents are not covered."
+    },
+    {
+      "id": "SM:T-return-erased-information-under-rounded",
+      "paper": "papers/SM.md",
+      "line": 378,
+      "kind": "Theorem",
+      "label": "(return of erased information under the rounded rule)",
+      "fingerprint": "582fb19d52b5be83",
+      "area": "sm",
+      "assumptions": "d = 3; independent uniform initial slices; (a) q = 6, any finite region; (b) q = 2, cube of side 2; (c) q = 2, prescribed content near one site",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/ErasedReturn.lean",
+          "names": [
+            "partner_partner",
+            "hidden",
+            "returned",
+            "herald_occurs"
+          ]
+        }
+      ],
+      "kernel": "K2",
+      "delta": "Parts (a) and (b) rest on the paper proof and exact counts by program; in (c) the probability is proved on paper.",
+      "note": "Kernel: part (c) on the half-space, without the probability 1/32."
+    },
+    {
+      "id": "SM:T-mean-wave-law-rounded-rule",
+      "paper": "papers/SM.md",
+      "line": 392,
+      "kind": "Theorem",
+      "label": "(mean wave law for the rounded rule)",
+      "fingerprint": "68858598370a51f3",
+      "area": "sm",
+      "assumptions": "integer configurations without reduction modulo q; one slice independent and uniform on 3^N consecutive integers per site; N updates",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/MeanWave.lean",
+          "names": [
+            "mean_wave"
+          ]
+        }
+      ],
+      "kernel": "K2",
+      "delta": "The kernel statement is for a finite lattice with six neighbours per site and a site with a walk count congruent to 1 modulo 3; the infinite lattice and the existence of such a count are argued on paper.",
+      "note": "A mean over preparations, not a single evolution and not a trace-out."
+    },
+    {
+      "id": "SM:P-added-signals-uniform-state",
+      "paper": "papers/SM.md",
+      "line": 401,
+      "kind": "Proposition",
+      "label": "(added signals in the uniform state)",
+      "fingerprint": "dde5921ec5bdb8a6",
+      "area": "sm",
+      "assumptions": "finite lattice; uniform law on pairs of slices; the added amount does not depend on the present value of the cell",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/MeanWave.lean",
+          "names": [
+            "pad"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "Setting a cell to a prescribed value is not covered."
+    },
+    {
+      "id": "SM:P-exact-signals-rounded-rule",
+      "paper": "papers/SM.md",
+      "line": 407,
+      "kind": "Proposition",
+      "label": "(exact signals of the rounded rule)",
+      "fingerprint": "5e1f2a23f39bb623",
+      "area": "sm",
+      "assumptions": "exact flat background; (a) q = 20, signals infinite in two directions; (b) q = 2, column prepared along its whole length",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/ExactSignals.lean",
+          "names": [
+            "pair",
+            "pair_read",
+            "quarter_turn",
+            "wire",
+            "read"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "No Maxwell field, no protection against errors."
+    },
+    {
+      "id": "SM:T-one-observation-cycle-rounded-rule",
+      "paper": "papers/SM.md",
+      "line": 417,
+      "kind": "Theorem",
+      "label": "(one observation cycle of the rounded rule)",
+      "fingerprint": "51ac9cc10d5b8538",
+      "area": "sm",
+      "assumptions": "q = 8, background 3; device, background and signal prepared exactly; device infinite in one direction",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/ObservationCycle.lean",
+          "names": [
+            "observer"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "The repetition for successive launches and the recovery from the outgoing pulses are paper statements after the theorem."
+    },
+    {
+      "id": "MAIN:P-what-finite-capacity-hides",
+      "paper": "papers/Main.md",
+      "line": 169,
+      "kind": "Proposition",
+      "label": "(what finite capacity hides)",
+      "fingerprint": "d6e0ce720ccbc522",
+      "area": "oi-foundations",
+      "assumptions": "independent fair bits; injective joint record; content with at most 2^M values; (c) every fresh symbol readable for every old content",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/HiddenShare.lean",
+          "names": [
+            "known_le",
+            "hidden_ge",
+            "exterior_keeps",
+            "choose",
+            "saturated",
+            "no_return",
+            "spare_bit"
+          ]
+        }
+      ],
+      "kernel": "K2",
+      "delta": "The inequality for the mutual informations in (a) is proved on paper.",
+      "note": "The condition in (c) is not derived for an observer in the substratum."
+    },
+    {
+      "id": "MAIN:P-hidden-entropy-used-by-repeated",
+      "paper": "papers/Main.md",
+      "line": 498,
+      "kind": "Proposition",
+      "label": "(hidden entropy used by repeated Bell tests)",
+      "fingerprint": "65e9a0c3e193dd35",
+      "area": "reconstruction",
+      "assumptions": "finitely many hidden values; one law for all settings; no signalling given the earlier records of both wings",
+      "checks": [
+        {
+          "kind": "lean",
+          "path": "verification/lean-mathlib/OIBridge/HiddenEntropy.lean",
+          "names": [
+            "hidden_entropy",
+            "hidden_count",
+            "reached"
+          ]
+        }
+      ],
+      "kernel": "K3",
+      "delta": "",
+      "note": "Sharpness for averaged values and the bound 0.736 are paper statements after the proposition."
     }
   ],
   "unattached": [

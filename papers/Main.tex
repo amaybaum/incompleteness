@@ -1351,6 +1351,152 @@ normalized Liouville measure of the cell of \(x_i\), which is less than
 fails at every sufficiently late time. Continuous-time P-indivisibility
 for general Hamiltonian flows is open.
 
+\textbf{Observable return with an infinite hidden sector.} The return
+used above can also follow from a condition on visible results alone.
+Let \(X\) be a set of states, \(A\) a set of actions, each a map
+\(X\to X\), and \(r:X\to V\) the visible value; \(X\), \(A\) and \(V\)
+may be infinite. A \emph{test} is a finite list of actions followed by
+one reading of \(r\). A \emph{summary with \(k\) values} is a map
+\(e:X\to\{1,\ldots,k\}\) whose value determines \(r(x)\) and, for every
+action \(a\), the value \(e(a(x))\); it then determines the result of
+every test of every length.
+
+\textbf{Theorem (finite test for a finite summary).} \emph{For
+\(k\ge1\), a summary with \(k\) values exists if and only if any at most
+\(k\) tests with fewer than \(k\) actions each give at most \(k\)
+different lists of results over all states in \(X\). If it exists and an
+action \(a\) maps \(X\) onto \(X\), then \(r(a^{k!}(x))=r(x)\) for every
+\(x\in X\).}
+
+\emph{Proof.} A summary fixes the results of all tests, which gives
+necessity. For sufficiency call two states \(n\)-equivalent if no test
+with fewer than \(n\) actions separates them. Any \(k+1\) pairwise
+separated states are separated by at most \(k\) of the tests, since one
+new test at a time increases the number of distinguished groups
+{[}97{]}; so the condition leaves at most \(k\) classes of
+\(k\)-equivalence. If \(n\)-equivalence and \((n+1)\)-equivalence
+differ, so do all earlier consecutive ones, and there are at least
+\(n+1\) classes of \(n\)-equivalence {[}96{]}. Hence \(k\)- and
+\((k+1)\)-equivalence agree, every action maps classes to classes, and
+the classes are the values of a summary. For the return, \(a\) acts on
+the values that \(e\) takes as a map onto a finite set of at most \(k\)
+elements, thus as a permutation whose order divides \(k!\). \(\square\)
+(kernel: \texttt{test}, \texttt{predict} and \texttt{returnAll} in
+\texttt{OIBridge/FiniteSummary.lean})
+
+For a bijection \(\varphi\) of \(\mathcal{C}_V\times\mathcal{C}_H\) as
+the only action and \(r=\pi_V\), the condition gives \(\Gamma_{k!}=I\)
+for every hidden prior, whatever the cardinality of \(\mathcal{C}_H\).
+It is a condition on all states, not on a sample of them, and is not
+derived here for the substratum. For tests that use different settings
+it presupposes that one starting state fixes the result of each. In a
+sector with \(|S_{\rm CHSH}|>2\) this fails for the two settings of one
+wing: if one law of starting states serves all settings and the far
+result at a fixed starting state does not depend on the near setting, no
+summary of the wing's own state, of any size, determines the results of
+both settings (compare {[}25{]}; kernel: \texttt{chsh\_of\_means} in the
+same module).
+
+\emph{Example (readback at every tick without return).} On a line, a
+junction receives a pair of bits \((b,u)\) per tick from the left and
+sends one to the right. Its visible bits are a sample \(x\) and a flag
+\(d\); a latch \(h\) is hidden. One tick is \(x'=b\), \(d'=h\oplus x\),
+\(h'=x\), with \((d,u\oplus d)\) sent out. The map is a bijection of the
+configurations of the line and has finite range. The flag compares the
+two preceding samples, \(d_{t+1}=x_{t-1}\oplus x_t\), and acts on the
+bit sent out. With the latch and the incoming bits independent and fair,
+\(\Gamma_t\) has all entries \(\tfrac14\) for every \(t\ge1\) and every
+root, so the rooted family is P-divisible and (NR) fails, whereas, with
+the visible start fair as well, the preceding sample is one full bit of
+conditional memory at every \(t\ge1\): given \((x_t,d_t)\) both values
+of \(x_{t-1}\) are equally likely, and they give opposite flags
+\(d_{t+1}\). (C4), reversibility and finite range together therefore do
+not give return or P-indivisibility when the hidden sector is infinite.
+If the line is closed to a ring, the configuration space is finite and
+the first theorem of this section applies. (kernel: \texttt{undo},
+\texttt{redo}, \texttt{readback}, \texttt{used}, \texttt{rooted\_even},
+\texttt{past\_even} and \texttt{past\_decides} in
+\texttt{OIBridge/SustainedReadback.lean}, for any finite number of
+ticks; the matrix statements follow from these counts on paper)
+
+\textbf{Proposition (what finite capacity hides).} \emph{Let
+\(w_1,\ldots,w_N\) be independent fair bits recorded in a configuration
+\((c,h)\) that is an injective function of them, and let \(c\) take at
+most \(2^M\) values.}
+
+\emph{(a) At most \(M\) of the bits are functions of \(c\), and the
+mutual informations satisfy \(\sum_iI(w_i;c)\le M\). If \(M\le N\), some
+value of \(c\) occurs with at least \(2^{N-M}\) different values of
+\(h\).}
+
+\emph{(b) Suppose in addition that the bits are held one each in \(N\)
+separate two-valued stores, \(M\) of them visible. For every choice of
+\(M\) of the bits there is a permutation of the stores that places these
+bits in the visible part.}
+
+\emph{(c) Let the visible part change by \(c_{t+1}=F(c_t,u_t)\) with an
+inflow \(u_t\) from a finite set \(U\), and let \(r(c_{t+1})\in B\) be a
+reading with \(|B|\ge|U|\) such that for every \(c\) the map
+\(u\mapsto r(F(c,u))\) is onto \(B\). Two histories with the same
+visible value at one time and the same readings afterwards have the same
+visible value at all later times. With one more bit of inflow this
+fails: there is an \(F\) for which every value of the reading can still
+occur and an arbitrary old bit enters the visible part at the same
+time.}
+
+\emph{Proof.} (a) If \(c\) fixes \(K\) of the bits, words that differ on
+them have different \(c\), so \(2^K\le2^M\). For independent bits
+\(\sum_iI(w_i;c)\le I(w;c)\le M\). The \(2^N\) words are distributed
+over at most \(2^M\) values of \(c\), and words with equal \(c\) have
+different \(h\). (b) A bijection between two sets of \(M\) stores
+extends to a permutation of all. (c) A map from \(U\) onto \(B\) with
+\(|B|\ge|U|\) is a bijection, so \(c_t\) and \(r(c_{t+1})\) determine
+\(u_t\) and \(c_{t+1}\). For the last statement let \(F(c,(b,o))=(b,o)\)
+with \(r\) the first bit. \(\square\) (kernel: \texttt{known\_le},
+\texttt{hidden\_ge}, \texttt{exterior\_keeps}, \texttt{choose},
+\texttt{saturated}, \texttt{no\_return} and \texttt{spare\_bit} in
+\texttt{OIBridge/HiddenShare.lean}; the inequality for the mutual
+informations is proved on paper)
+
+Finite capacity and reversibility thus imply that among \(N>M\)
+independent recorded facts some are at every time not determined by the
+observer's content, while content and exterior together still determine
+all of them. The counting does not say which these are. Part (b) shows
+that, for bits in separate stores, capacity and reversibility alone
+favour none of them. Separate stores are an assumption about the
+recording and do not follow from the capacity: the configuration
+\((c,h)\) may hold the bits only jointly. Part (b) is a statement on the
+existence of a permutation. Whether the dynamics carries it out, and
+whether an observer can address the single stores, are further
+questions. That one particular fact is inaccessible for ever is a
+stronger statement. Part (c) gives a sufficient condition: the inflow is
+used up completely by the readings, and the visible value at one time
+together with all later readings is independent of that fact. This
+condition is not derived here for an observer in the substratum. For the
+rounded cubic update of {[}SM §4.2{]} erased information does return to
+a finite region from uniform surroundings, as shown for \(q=2\) and
+\(q=6\), whereas for the selected linear update it does not return to a
+convex one ({[}SM §4.1.2, §4.2{]}). The bound is one of capacity and not
+a balance between what is known and unknown; it equals one half of the
+bits only for \(N=2M\).
+
+\emph{Remark (timing as a resource).} What a region can read depends on
+the timing it has or receives. Let \(\rho(b,T)\) be the reading for the
+bit \(b\) launched at the time \(T\), and suppose that
+\(\rho(b,T)=\rho(1-b,T+s)\) for some \(s\) and all \(T\). Then no
+function of the reading gives \(b\) for every launch time, and if
+\(\rho\) is periodic in \(T\) and \(T\) is independent of \(b\) and
+uniform over a period, the reading and \(b\) are independent. A signal
+that carries its own time reference is not subject to this symmetry.
+Both cases occur in the rounded cubic update: for readings that ask only
+whether values differ from the background and that have no clock in
+phase with the device, a bit in the sign of one pulse is of the first
+kind, and a bit in the distance between two pulses is read for every
+launch time by a device that then returns exactly to its initial state
+({[}SM §4.2{]}, \emph{Theorem (one observation cycle of the rounded
+rule)}). There the bit is afterwards found in the outgoing pulses, as
+the reversibility of the update requires.
+
 The recurrence argument establishes P-indivisibility across the
 recurrence cycle of a finite representative. The readback lemma below
 shows that a readback gap at an accessible order produces conditional
@@ -3355,8 +3501,306 @@ readings, not on \(\varphi\) alone. Valentini {[}78{]} proves the
 related statement that deterministic theories which agree with quantum
 statistics in equilibrium in general permit signals outside it.
 
+\textbf{Proposition (hidden entropy used by repeated Bell tests).}
+\emph{Let \(\Omega\) take finitely many values, with one law for all
+settings, and fix all outcomes of \(m\) successive Bell tests, those of
+round \(t\) being functions \(q_t(a,b,\Omega),r_t(a,b,\Omega)=\pm1\)
+when all earlier rounds are run with the settings \(0,0\). Let \(z_t\)
+be the list of the outcomes of both wings in the rounds before \(t\).
+Suppose that for every \(t\) and every value of \(z_t\) of positive
+probability, given \(z_t\) the law of \(q_t\) does not depend on \(b\)
+and the law of \(r_t\) does not depend on \(a\). Let
+\(S_t=\sum_{a,b}(-1)^{ab}\langle q_tr_t\rangle_{ab}\), averaged over all
+\(z_t\). Then the entropy of \(\Omega\) in bits satisfies} \[
+H(\Omega)\ \ge\ \sum_{t=1}^m\frac{S_t-2}2 .
+\]
+
+\emph{Proof.} Fix \(t\) and a value \(z\) of \(z_t\), write \(E_{ab}\),
+\(\alpha_a\), \(\beta_b\) for the mean product and the means of \(q_t\),
+\(r_t\) given \(z\), and \(S_z\) for the CHSH value given \(z\). For
+signs, \(|q-r|=1-qr\) and \(|q+r|=1+qr\), so
+\(|\alpha_a-\beta_b|\le1-E_{ab}\) and \(|\alpha_a+\beta_b|\le1+E_{ab}\).
+Along \(\alpha_0,\beta_0,\alpha_1,-\beta_1,-\alpha_0\) this gives
+\(2|\alpha_0|\le4-S_z\). The less likely value of \(q_t\) at settings
+\(0,0\) therefore has probability at least \((S_z-2)/4\) given \(z\),
+and since the binary entropy satisfies \(h_2(x)\ge2x\) on
+\([0,\frac12]\), the entropy of \(q_t\) given \(z\) is at least
+\((S_z-2)/2\). Averaging over \(z\) and adding the rounds by the chain
+rule bounds the entropy of the outcomes of the run in which all settings
+are \(0\); these are a function of \(\Omega\). \(\square\) (kernel:
+\texttt{hidden\_entropy}, and \texttt{hidden\_count} for the number of
+values, in \texttt{OIBridge/HiddenEntropy.lean})
+
+\emph{Consequences and scope.} At \(S_t=2\sqrt2\) each round needs at
+least \(\sqrt2-1\approx0.414\) bits, and \(\Omega\) has at least
+\(2^{(\sqrt2-1)m}\) values. A completion in which all data on which the
+outcomes depend are fixed by one of \(N\) initial microstates therefore
+supports at most \(\log_2N/(\sqrt2-1)\) such rounds under these
+hypotheses; an unlimited supply of fresh hidden data removes this bound,
+and nothing here excludes such a supply. The coefficient is the best
+possible for averaged values: in a cycle of \(n\) rounds with uniformly
+random phase let \(k\) rounds be PR boxes, each with a fresh fair sign,
+and the others local with \(S=2\); then \(S_t=2+2k/n\) and
+\(H(\Omega)\le\log_2n+\lceil mk/n\rceil\). If the value is \(2\sqrt2\)
+given every \(z_t\), the bound per round rises to
+\(h_2((\sqrt2-1)/2)\approx0.736\) bits. The hypothesis is no-signaling
+given the earlier records of both wings, which the wings can exchange
+between rounds; it is an unproved physical premise for the substratum
+(H-Bell), as is the one law of \(\Omega\) for all settings. No-signaling
+of each wing's own record alone is weaker. Without the hypothesis the
+bound fails: one fixed hidden sign used in every round gives \(S_t=4\)
+for all \(t\) with \(H(\Omega)=1\), and the earlier outcomes together
+with a new one then show the far setting. The bound counts initial data,
+not energy or dissipation. That no-signaling correlations above \(2\)
+require unpredictable outcomes is known and is used to certify
+randomness {[}101, 102{]}.
+
 This is a necessary condition and supplies no mechanism for
 no-signaling, which belongs to H-Bell.
+
+\emph{Remark (a retained record that disturbs nothing).} Write
+\(S=\sum_{a,b}(-1)^{ab}E_{ab}\) with \(E_{ab}\) the correlator at
+settings \(a,b\in\{0,1\}\), and let the pre-setting microstate \(z\)
+have one law for all settings. Wing \(A\) acts first: it applies \(a\)
+and records \(q_a(z)\), whatever \(B\) does later. Let \(r_b(a,z)\) be
+the outcome of wing \(B\) when it then applies \(b\) alone. Suppose that
+\(B\) can also proceed as follows: apply \(b=0\), retain the outcome
+\(r_0(a,z)\), apply \(b=1\), and obtain the outcome \(r_1(a,z)\) that it
+would have obtained without the first step, so that neither the first
+measurement nor the retained record disturbs the evolution on which the
+second outcome depends. \(B\) can then compare the retained outcome with
+the second one, and \[
+\Pr(r_0\neq r_1\mid a=1)-\Pr(r_0\neq r_1\mid a=0)\;\ge\;\frac{S-2}{2}.
+\] \emph{Proof.}
+\(S=\langle q_0(r_0+r_1)\rangle_{a=0}+\langle q_1(r_0-r_1)\rangle_{a=1}\le2\Pr(r_0=r_1\mid a=0)+2\Pr(r_0\neq r_1\mid a=1)\).
+\(\square\) The bound concerns the outcome of the comparison. Each of
+the two outcomes by itself can be uninformative: for \(z\) a fair sign,
+\(q_a=z\) and \(r_b=(-1)^{ab}z\), \(S=4\) and the difference is \(1\),
+while \(r_0\) and \(r_1\) are fair for both values of \(a\) (kernel:
+\texttt{undisturbed\_record}, for this example \texttt{reached\_signal}
+and \texttt{single\_answers\_even}, and, with terms for the disturbance,
+\texttt{disturb}, in \texttt{OIBridge/RecordDisturbance.lean}). Above
+\(S=2\), operational no-signaling, applied to the whole procedure of
+\(B\), therefore excludes such a record. The order of the acts enters:
+if \(B\) completes the procedure before \(a\) is applied, \(r_0\) and
+\(r_1\) do not depend on \(a\) and the difference is \(0\), whatever the
+value of \(S\). That jointly available outcomes for the two settings of
+one wing and no-signaling give \(|S|\le2\) is known {[}25, 92{]}.
+
+\textbf{Proposition (strength of a retained record).} \emph{Let wing
+\(A\) apply a setting \(\varphi\) and record \(q=\pm1\). In the same run
+wing \(B\) carries out one fixed procedure, the same for all
+\(\varphi\), that retains a sign \(t\) and later yields a sign \(w\).
+Let \(G,V\ge0\), not both \(0\), let
+\((\cos\theta,\sin\theta)=(G,V)/\sqrt{G^2+V^2}\), and suppose that
+\(\langle qt\rangle_\varphi=G\cos\varphi\) and
+\(\langle qw\rangle_\varphi=V\sin\varphi\) for \(\varphi=\theta\) and
+\(\varphi=-\theta\). Then} \[
+\sqrt{G^2+V^2}\le1+D,\qquad D=\Pr(t\ne w\mid-\theta)-\Pr(t\ne w\mid\theta).
+\] \emph{If the probability of \(t\ne w\) is the same for
+\(\varphi=\theta\) and \(\varphi=-\theta\), \(G^2+V^2\le1\). Conversely,
+for \(G^2+V^2\le1\) there are laws of \((q,t,w)\) with these means for
+every \(\varphi\) in which \((t,w)\) is uniformly distributed for every
+\(\varphi\).}
+
+\emph{Proof.} For signs, \(\alpha+\beta\le1+\alpha\beta\). Take
+\(\alpha=qt\), \(\beta=qw\) at \(\theta\) and \(\alpha=qt\),
+\(\beta=-qw\) at \(-\theta\). The sum of the means is
+\(2(G\cos\theta+V\sin\theta)\le2+\langle tw\rangle_\theta-\langle tw\rangle_{-\theta}=2+2D\),
+and \(G\cos\theta+V\sin\theta=\sqrt{G^2+V^2}\). For the converse take
+\(\Pr(q,t,w\mid\varphi)=\tfrac18(1+qt\,G\cos\varphi+qw\,V\sin\varphi)\),
+which is nonnegative because
+\(|G\cos\varphi|+|V\sin\varphi|\le\sqrt{G^2+V^2}\). \(\square\) (kernel:
+\texttt{two\_settings}, \texttt{near\_first}, \texttt{budget\_iff} and
+\texttt{table\_near\_uniform} in
+\texttt{OIBridge/RetainedStrength.lean})
+
+For \(G=V=1\) these are the correlations of a maximally entangled pair
+of qubits. \(G\) is then the strength of the retained record and \(V\)
+the fraction of the correlations of a second, orthogonal measurement
+that survives. Undiminished later correlations, \(V=1\), require
+\(G=0\); a record that agrees with \(q\) in \(75\%\) of the runs at
+\(\varphi=0\), \(G=\tfrac12\), leaves \(V\le\sqrt3/2\). If \(B\)
+completes the procedure before \(A\) applies its setting, and \(t\) and
+\(w\) are functions of a microstate whose law does not depend on that
+setting, then \(D=0\) without a hypothesis on signals. If \(A\) acts
+first, \(D=0\) is a condition on one statistic, the frequency of
+\(t\ne w\) at two settings. Operational no-signaling for the whole
+procedure of \(B\) requires that the joint law of \((t,w)\), that is,
+\(\langle t\rangle_\varphi\), \(\langle w\rangle_\varphi\) and
+\(\langle tw\rangle_\varphi\), does not depend on \(\varphi\). It
+implies \(D=0\), and the converse fails: \(D=0\) does not restrict
+\(\langle t\rangle_\varphi\) and \(\langle w\rangle_\varphi\). The bound
+uses the weaker condition. The two correlation laws are inputs; their
+derivation from the substratum dynamics belongs to H-Bell and is open,
+as is whether an embedded observer can carry out a procedure with given
+\(G\) and \(V\). In quantum mechanics \(G^2+V^2\le1\) is the condition
+for the joint measurability of two unsharp orthogonal spin components
+{[}98{]}; compare {[}25, 92{]}.
+
+\textbf{Theorem (CHSH values of many pairs).} \emph{Let one preparation
+supply \(N\ge2\) pairs, one half of each at wing \(A\) and the other at
+wing \(B\). In every run \(A\) applies a setting \(\sigma_i\in\{0,1\}\)
+to its half of each pair \(i\) and records \(q_i=\pm1\). Runs start from
+the same preparation and are of three kinds: (\(X\)) \(B\) measures
+setting \(0\) on all its halves jointly, with outcomes \(x_i=\pm1\);
+(\(P\)) \(B\) measures setting \(1\) on all its halves jointly, with
+outcomes \(p_i=\pm1\); (\(C_{ij}\)), available for every two halves
+\(i\neq j\) of \(B\), a comparison of these two halves with two outcomes
+\(u,v=\pm1\). Write \(\langle\cdot\rangle_\sigma\) for the mean at the
+list \(\sigma\) of far settings, and suppose that for all \(i\neq j\)
+and all \(\sigma\)}
+
+\emph{(i) (preservation)
+\(\langle u\,q_iq_j\rangle_\sigma=\langle x_ix_j\,q_iq_j\rangle_\sigma\)
+and
+\(\langle v\,q_iq_j\rangle_\sigma=\langle p_ip_j\,q_iq_j\rangle_\sigma\),
+the right-hand sides taken in the runs \(X\) and \(P\);}
+
+\emph{(ii) (silence) \(\langle uv\rangle_\sigma\) does not depend on
+\(\sigma\).}
+
+\emph{Let \(S_i\) be the CHSH value of pair \(i\),
+\(S_i=\sum_{a,b}(-1)^{ab}E^{(i)}_{ab}\), in which the far settings on
+the other pairs are uniform and independent. Then for every integer
+\(m\) with \(N-m\) odd} \[
+m\sum_{i=1}^NS_i\le N^2+N-2+2m^2 .
+\]
+
+\emph{Proof.} Put \(U_i=q_ix_i\), \(V_i=(-1)^{\sigma_i}q_ip_i\) and
+\(w=(-1)^{\sigma_i+\sigma_j}\). For signs \(\alpha,\beta\) one has
+\(\alpha+\beta\le1+\alpha\beta\). With \(\alpha=u\,q_iq_j\) and
+\(\beta=w\,v\,q_iq_j\), (i) gives
+\(\langle U_iU_j\rangle_\sigma+\langle V_iV_j\rangle_\sigma\le1+w\langle uv\rangle_\sigma\),
+and by (ii) the last term averages to \(0\) over uniform \(\sigma\).
+Hence \(M_U=\sum_iU_i\) and \(M_V=\sum_iV_i\) satisfy
+\(\overline{\langle M_U^2\rangle}+\overline{\langle M_V^2\rangle}\le2N+N(N-1)\),
+the bar denoting the average over \(\sigma\). Both sums have the parity
+of \(N\), so \((M_U-m)^2\ge1\) and \((M_V-m)^2\ge1\), that is,
+\(2mM\le M^2+m^2-1\) for each. Since
+\(\sum_iS_i=2\overline{\langle M_U\rangle}+2\overline{\langle M_V\rangle}\),
+adding the two averaged inequalities gives the claim. \(\square\)
+
+\emph{Finite consequences.} The theorem applies to every subset of the
+pairs. For two pairs it gives \(S_i+S_j\le6\), so at most one of the
+\(N\) pairs has \(S_i>3\); at most \(8/(s^2-8)\) have \(S_i\ge s\), for
+each \(s>2\sqrt2\), hence at most eight have \(S_i\ge3\); and \[
+\frac1N\sum_{i=1}^NS_i\le\sqrt{8+\frac8N}.
+\] These bounds lie above \(2\sqrt2\) at every finite \(N\); \(2\sqrt2\)
+is the limit of the bound on the mean as \(N\to\infty\), not a bound on
+a single pair. The pairs may be unlike and dependent, and nothing is
+assumed about hidden variables, the range of influences or the order in
+which the wings act. The averaging in \(S_i\) is part of the statement:
+with the far settings on the other pairs held at one value, two pairs
+that satisfy (i) and (ii) can both have the value \(4\). The inequality
+and its consequences are checked in the kernel (\texttt{parity\_bound}
+and \texttt{few\_pairs}, which also allow errors in (i) and (ii);
+\texttt{two\_pairs\_le\_six}, \texttt{at\_most\_eight\_pairs} and
+\texttt{mean\_value\_le} in \texttt{OIBridge/ManyPairCeiling.lean}, for
+exact (i) and (ii)).
+
+\emph{Attainment.} The bounds are reached for every \(N\ge2\) by
+explicit probability tables. Put \(T=(N^2+N)/2\) and choose \(m\ge1\)
+with \(N-m\) odd and \((m-1)^2\le T\le(m+1)^2\); then \(m+1\le N\). Let
+\(W\) be a random list of \(N\) signs whose sum is \(m+1\) or \(m-1\),
+all lists with the same sum equally likely, and the probability of the
+sum \(m+1\) chosen such that the mean square of the sum is \(T\). By
+symmetry \(\langle W_iW_j\rangle=(T-N)/(N(N-1))=\tfrac12\) for all
+\(i\neq j\). In the runs \(X\) and \(P\) let the \(q_i\) be independent
+fair signs, independent of \(W\), and put \(x_i=q_iW_i\) and
+\(p_i=(-1)^{\sigma_i}q_iW_i\). In a comparison \(C_{ij}\) let \(q_i\)
+and \(q_j\) be independent fair signs, let \((\alpha,\beta)\),
+independent of them, be \((1,1)\), \((1,-1)\), \((-1,1)\) with
+probabilities \(\tfrac12,\tfrac14,\tfrac14\), and put
+\(u=\alpha\,q_iq_j\) and \(v=(-1)^{\sigma_i+\sigma_j}\beta\,q_iq_j\).
+Then (i) holds, since all the means in question are \(\pm\tfrac12\),
+(ii) holds with \(\langle uv\rangle_\sigma=0\), and \[
+S_i=\frac{N^2+N-2+2m^2}{mN}\qquad\text{for every }i,
+\] which is the least of the bounds of the theorem on the mean. This
+number is therefore the largest mean of the \(S_i\) that (i) and (ii)
+allow: \(3\) for \(N\le8\), \(80/27\approx2.963\) for \(N=9\),
+\(357/125=2.856\) for \(N=50\), and above \(2\sqrt2\) for every \(N\).
+In these tables the \(N\) outcomes of a run \(X\) or \(P\) at \(B\) are
+uniformly distributed for every \(\sigma\), and so is the pair
+\((u,v)\), so that no run at \(B\) shows the far settings (kernel:
+\texttt{attained}, \texttt{attained\_least} and \texttt{attained\_max}
+in \texttt{OIBridge/ManyPairAttained.lean}). The tables make outcomes at
+\(B\) depend on the settings at \(A\). No substratum realization of them
+is given. In quantum mechanics, let the pairs be independent and each in
+the state \((|00\rangle+|11\rangle)/\sqrt2\), let the settings \(0\) and
+\(1\) of \(B\) be the Pauli observables \(\hat x\) and \(\hat z\), and
+those of \(A\) be \((\hat x+\hat z)/\sqrt2\) and
+\((\hat x-\hat z)/\sqrt2\). Then (i) and (ii) hold with \(u\) and \(v\)
+the outcomes of the commuting products \(\hat x\otimes\hat x\) and
+\(\hat z\otimes\hat z\) on two halves of \(B\), and every
+\(S_i=2\sqrt2\).
+
+\emph{Scope.} (i), (ii) and the availability of every comparison are
+hypotheses. (ii) concerns the mean of the product \(uv\) only;
+operational no-signaling for the comparison requires that the joint law
+of \((u,v)\) does not depend on \(\sigma\), and is stronger. Without
+(ii), all pairs can have the value \(4\), with \(u=x_ix_j\) and
+\(v=p_ip_j\); without (i), they can with \(u\) and \(v\) independent
+fair signs. Cabello {[}93{]} obtains the bound \(2\sqrt2\), for theories
+with sharp measurements, from the exclusivity principle and two
+assumptions: the CHSH experiments on two equally prepared pairs are
+independent, and the products of one wing's outcomes on the two pairs,
+for its two settings, have a joint distribution. The theorem uses such
+products too, assumes neither independence nor equal preparation, and
+gives a weaker bound for two pairs (\(S_1+S_2\le6\)). It restricts
+correlations from above, does not explain values above \(2\), and is not
+a derivation of \(2\sqrt2\) from the substratum dynamics: whether that
+dynamics admits comparisons with (i) and (ii) is open.
+
+\emph{Remark (how many settings an answer must depend on).} Let \(N\)
+parties share the state fixed by the commuting operators
+\(X_i\prod_{j\neq i}Z_j\), \(i=1,\dots,N\), with eigenvalues
+\((-1)^{c_i}\): the graph state of the complete graph, which local
+changes of basis turn into the \(N\)-party GHZ state. Each party
+measures \(X\) or \(Z\) and records \(\pm1\). Quantum mechanics fixes
+the product of the \(N\) outcomes whenever an odd number of parties
+measures \(X\). Two cases are used here: the product is \((-1)^{c_i}\)
+when party \(i\) alone measures \(X\), and \(-(-1)^{c_i+c_j+c_r}\) when
+exactly the three parties \(i,j,r\) measure \(X\). Let a pre-setting
+microstate with one law for all lists of settings fix all outcomes, and
+let these parities hold with probability \(1\). Almost every microstate
+then satisfies all of them, since they are finitely many. For such a
+microstate and one run, take for each outcome a set of settings that
+fixes it: every list of settings that agrees with the given one on this
+set gives the same outcome. The set contains whatever the outcome
+depends on directly or through anything passed on by other parties, the
+party's own setting not excepted; which settings are read may depend on
+what was read before. If in every run each outcome has such a set with
+at most \(K\) settings, then \[
+N\le12K^2+3
+\] (kernel: \texttt{reach} in \texttt{OIBridge/QuestionReach.lean};
+\texttt{one\_reader} there meets these parities, with all \(c_i=0\), for
+every \(N\) by one outcome that depends on all settings). This bounds
+the dependence accumulated between settings and outcomes, not the
+connections used in one update. Let the settings be applied at one step
+to disjoint regions, and let the new value of each site, in every state,
+be fixed by the values of at most \(b\ge2\) sites, the site itself
+counted when it is read; which sites these are may depend on the state.
+Following the sites read in the run back from the readout shows that an
+outcome read from \(n\) sites \(T\) updates later is fixed by at most
+\(n\,b^T\) settings. The parities for \(N\) parties therefore require
+\(12\,n^2b^{2T}+3\ge N\): for fixed \(n\) and \(b\), \(T\) must grow at
+least logarithmically with \(N\). Bounded local connectivity is
+compatible with every \(N\) when the number of updates may grow in this
+way: along a tree in which each site reads \(b\) others, about
+\(\log_bN\) updates pass on the number of \(X\) settings modulo \(4\)
+and the sum of their \(c_i\) modulo \(2\), which fix one outcome so that
+all these parities hold, the other outcomes being \(+1\). For the
+nearest-neighbour cubic update the number of sites within \(T\) steps
+grows as a power of \(T\), so the required \(T\) grows at least as a
+power of \(N\). For classical circuits with bounded fan-in a depth
+growing logarithmically is necessary for another family of quantum
+correlations, which quantum circuits of constant depth produce {[}94{]}.
+One round of messages between parties adjacent in the graph suffices for
+the outcome products of Pauli measurements on graph states {[}95{]}; in
+the complete graph all parties are adjacent. The remark constrains the
+prepared dependences of option (a) of this section, ontic parameter
+dependence, and does not supply them.
 
 \textbf{Selection principles.} Information causality holds for classical
 and for quantum correlations {[}74{]}. It is therefore a restriction
@@ -5853,6 +6297,54 @@ premises must be assessed separately. Multiple partitions alone neither
 eliminate the joint law above nor establish failure of a
 Frauchiger--Renner premise.
 
+\textbf{Proposition (return of a laboratory that holds a result).}
+\emph{Let the laboratory be a part of the system with states \(L\), of
+any cardinality. At an intermediate time it is in the state
+\(\ell(\omega)\), \(\omega\) the microstate of the whole, and holds a
+result \(y=d(\ell(\omega))\); copies of \(y\) may exist outside. Let
+\(c(\omega)\) consist of the state \(\ell_0\) to be reached and of
+everything outside that acts on the laboratory afterwards, and suppose
+that for each value of \(c\) the later evolution of the laboratory is an
+injective map \(\psi_c\) of \(L\). Then on all runs in which the
+laboratory reaches \(\ell_0\) the result is one fixed function of \(c\).
+The probability of return is at most the largest probability with which
+\(y\) can be named from \(c\), and at most \(\max_y\Pr(y)\) if \(c\) is
+independent of \(y\). For fixed \(\ell_0\), bijections \(\psi_c\) that
+return the laboratory in every run exist if and only if \(\ell(\omega)\)
+is a function of \(c(\omega)\).}
+
+\emph{Proof.} If \(\psi_c(\ell(\omega))=\ell_0\), then \(\ell(\omega)\)
+is the only preimage of \(\ell_0\), fixed by \(c\), and so is \(y\).
+This gives the first two claims and one direction of the last. If
+\(\ell(\omega)=h(c(\omega))\), let \(\psi_c\) exchange \(h(c)\) and
+\(\ell_0\). \(\square\) (kernel: \texttt{result\_of\_return}, for finite
+sums \texttt{return\_le\_guess} and
+\texttt{return\_le\_of\_independent}, and \texttt{exact\_return\_iff},
+in \texttt{OIBridge/ReturnNeedsResult.lean})
+
+If a pointer has copied a known bit with an error of probability
+\(\tfrac14\) and the error is independent of \(c\), the laboratory
+returns with probability at most \(\tfrac34\). If a retained copy of the
+pointer value acts back on the pointer and clears it, return is certain
+and the copy remains (kernel: \texttt{three\_quarters}). Reversible
+dynamics thus allows a measurement to be undone while a record of its
+outcome persists, but the record, or something else that carries the
+outcome, must take part. This is the known condition for clearing a
+register reversibly {[}99, 100{]}. The bound concerns unpredictability
+relative to \(c\), under the law of the microstate \(\omega\), and not
+the ignorance of an observer. In a deterministic substratum every result
+is a function of \(\omega\). A result that no observer can predict may
+still be fixed by the degrees of freedom that act on the laboratory
+later; it is then a function of \(c\), and the proposition does not
+limit the return. The bound below one needs a result that \(c\) leaves
+undetermined, which is a condition on the preparation and on the parts
+that take part in the reset. The injectivity of \(\psi_c\) is a further
+hypothesis: it fails if the laboratory passes the record on to degrees
+of freedom not counted in \(L\), for instance by exchanging it for a
+blank, and the hidden-sector coupling of §1.3 does not exclude this. The
+statement concerns the configuration of the laboratory, not the
+statistics of its later outcomes.
+
 \hypertarget{scope}{%
 \subsubsection{4.2 Scope}\label{scope}}
 
@@ -5889,6 +6381,54 @@ would rest on the holographic input that this layer excludes. In the
 reconstruction direction it is \emph{constructed} rather than assumed
 (§3.2's dilation supplies a finite hidden space). Holographic entropy
 bounds {[}2{]} are not premises of finite representatives.
+
+\textbf{Energy and the number of records.} A bound on energy alone does
+not supply a uniform capacity bound. Let the signals of a recorder be
+the real sequences \(x=(x_i)\) with \(\sum_iw_ix_i^2\le E\), where
+\(E>0\) and the price \(w_i\) of channel \(i\) satisfies
+\(w_i\ge w_0>0\), let all of them be preparable, and let a reading add
+an unknown error of \(\ell^2\) norm at most \(\delta>0\).
+
+\textbf{Theorem (energy threshold for finite capacity).} \emph{The
+number of signals that one decoder reads without error is bounded,
+uniformly over all finite sets of signals, if and only if
+\(\liminf_iw_i>E/(2\delta^2)\).}
+
+\emph{Proof.} A finite set is readable if and only if any two of its
+signals are more than \(2\delta\) apart: otherwise the midpoint is a
+possible reading of both, and if so the nearest signal is the right one.
+Put \(W=E/(2\delta^2)\). If \(\liminf_iw_i\le W\), then for given
+\(k\ge2\) there are \(k\) channels with prices below some \(c\) with
+\(W<c<Wk/(k-1)\). On them the \(k\) signals \(a(e_j-\tfrac1k\sum_le_l)\)
+with \(2\delta^2<a^2\le E/(c(1-1/k))\) are allowed and have squared
+distances \(2a^2>4\delta^2\). If \(\liminf_iw_i>W\), choose \(c>W\) with
+\(w_i\ge c\) for \(i>n\). The part of a signal beyond channel \(n\) has
+squared norm at most \(\rho=E/c<2\delta^2\). Put \(g=2\delta^2-\rho\)
+and divide the bounded range of the first \(n\) coordinates into
+finitely many cells of squared diameter at most \(g\). Two signals in
+one cell have parts \(y,z\) beyond channel \(n\) with
+\(\|y-z\|^2>4\delta^2-g=2\rho+g\), so \(2\langle y,z\rangle<-g\). For
+\(m\) signals in one cell \(0\le\|\sum_jy_j\|^2\le m\rho-m(m-1)g/2\), so
+\(m\le1+2\rho/g\). \(\square\) (kernel: \texttt{finite\_iff\_liminf},
+\texttt{finite\_iff\_readable} in
+\texttt{OIBridge/RecordingEnergy.lean})
+
+The capacity is finite at every accuracy \(\delta\) if and only if
+\(w_i\to\infty\). Reuse does not change this. Three registers with
+parallel binary channels that pass their contents round in a circle
+store any of \(n\) messages as one pulse of energy \(1\), are read at
+every round by three sensors per channel, one of which may be wrong,
+hand the pulse to an actuator, and return to the starting state, for
+every \(n\) (kernel: \texttt{reuse}, \texttt{unitFamily} in the same
+module). In this model empty channels, sensors, addressing and decoding
+cost nothing. With a cost of at least \(\beta>0\) per installed channel
+in addition to the pulse, a total budget \(B\ge1\) allows at most
+\((B-1)/\beta\) channels. In this model a finite capacity at given
+\(\delta\) thus requires channel prices that eventually exceed the
+threshold by a fixed margin, and at every \(\delta\) prices that grow
+without bound; a cost of equipment is another sufficient ingredient.
+Neither is derived here for a physical recorder, and the finite-capacity
+clause of the Definition (§1.2) remains a stipulation.
 
 \hypertarget{relation-to-prior-work}{%
 \subsubsection{4.4 Relation to Prior
@@ -7046,5 +7586,48 @@ rules on information acquisition,'' \emph{Quantum} \textbf{1}, 38
 non-classical theories,'' \emph{Quantum} \textbf{6}, 636 (2022);
 arXiv:2012.06559.
 
+{[}92{]} M. M. Wolf, D. Perez-Garcia, and C. Fernandez, ``Measurements
+incompatible in quantum theory cannot be measured jointly in any other
+no-signaling theory,'' \emph{Phys. Rev.~Lett.} \textbf{103}, 230402
+(2009); arXiv:0905.2998.
+
+{[}93{]} A. Cabello, ``Exclusivity principle and the quantum bound of
+the Bell inequality,'' \emph{Phys. Rev.~A} \textbf{90}, 062125 (2014);
+arXiv:1406.5656.
+
+{[}94{]} S. Bravyi, D. Gosset, and R. König, ``Quantum advantage with
+shallow circuits,'' \emph{Science} \textbf{362}, 308--311 (2018);
+arXiv:1704.00690.
+
+{[}95{]} J. Barrett, C. M. Caves, B. Eastin, M. B. Elliott, and S.
+Pironio, ``Modeling Pauli measurements on graph states with
+nearest-neighbor classical communication,'' \emph{Phys. Rev.~A}
+\textbf{75}, 012103 (2007); arXiv:quant-ph/0603032.
+
+{[}96{]} E. F. Moore, ``Gedanken-experiments on sequential machines,''
+in \emph{Automata Studies}, Annals of Mathematics Studies \textbf{34}
+(Princeton University Press, 1956), pp.~129--153.
+
+{[}97{]} J. A. Bondy, ``Induced subsets,'' \emph{J. Combin. Theory Ser.
+B} \textbf{12}, 201--202 (1972).
+
+{[}98{]} P. Busch, ``Unsharp reality and joint measurements for spin
+observables,'' \emph{Phys. Rev.~D} \textbf{33}, 2253--2261 (1986).
+
+{[}99{]} R. Landauer, ``Irreversibility and heat generation in the
+computing process,'' \emph{IBM J. Res. Dev.} \textbf{5}, 183--191
+(1961).
+
+{[}100{]} C. H. Bennett, ``Logical reversibility of computation,''
+\emph{IBM J. Res. Dev.} \textbf{17}, 525--532 (1973).
+
+{[}101{]} S. Pironio, A. Acín, S. Massar, A. Boyer de la Giroday, D. N.
+Matsukevich, P. Maunz, S. Olmschenk, D. Hayes, L. Luo, T. A. Manning,
+and C. Monroe, ``Random numbers certified by Bell's theorem,''
+\emph{Nature} \textbf{464}, 1021--1024 (2010).
+
+{[}102{]} Ll. Masanes, A. Acín, and N. Gisin, ``General properties of
+nonsignaling theories,'' \emph{Phys. Rev.~A} \textbf{73}, 012112 (2006).
+
 \end{document}
-% source-sha256: 2fa1410fc6ba79251de309e200c3e8c07a8fdfa2f9ab4e1f37ad59663ce9e187
+% source-sha256: 9f9031aaa26ed5cce2570afb2622f226ff285ec4831cc3471f9ab899fb50756b

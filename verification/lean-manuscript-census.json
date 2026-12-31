@@ -1880,6 +1880,237 @@
         }
       ],
       "note": "SM §4.2, cited in Substratum §6.2. In d >= 2 no non-trivial sum of densities with a common finite window and values in a group without q-torsion (on tori: in a field of characteristic zero) is kept exactly by the selected rule (every q) or by the rounded rule with divisor 3 (q >= 5), on Z^d and on tori of side at least 2w + 3, w - 1 the largest coordinate difference in the window along that axis. Not covered: values with q-torsion, such as the invariant E modulo q, approximate or sector-wise conservation, sums that are not local, the rounded rule at q <= 4. Control: in d = 1 the selected rule keeps the number of sites with x_t(n) != x_{t-1}(n-1) (one_dimension_gliders)."
+    },
+    {
+      "name": "CHSH values of many pairs compared without disturbance",
+      "modules": [
+        "ManyPairCeiling",
+        "ManyPairAttained"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "`mean_value_le` in `OIBridge/ManyPairCeiling.lean`"
+        },
+        {
+          "file": "papers/Main.md",
+          "anchor": "(kernel: `attained`, `attained_least` and `attained_max` in `OIBridge/ManyPairAttained.lean`)"
+        },
+        {
+          "file": "book/The-Incompleteness-of-Observation-FULL.md",
+          "anchor": "the mean over $N$ pairs is at most $\\sqrt{8+8/N}$"
+        }
+      ],
+      "note": "Main §3.3, theorem on the CHSH values of many pairs; book §1.7. Conditional: joint all-x and all-p runs from one preparation, every pairwise comparison available, preservation of the relation to the product of the far outcomes, and a mean of the product of the two results that does not depend on the far settings; the far settings on the other pairs are averaged uniformly and independently. Pairs may be unlike and dependent. Kernel: the inequality for every integer m of parity opposite to the number of pairs, with errors d and e, its consequences, and attainment for every N (ManyPairAttained). Not kernel: the quantum example. No statement that the substratum dynamics admits such comparisons."
+    },
+    {
+      "name": "retained record without disturbance",
+      "modules": [
+        "RecordDisturbance"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/RecordDisturbance.lean`"
+        }
+      ],
+      "note": "Main §3.3, remark on a retained record that disturbs nothing. The far wing acts first, one law of microstates for all settings. The bound (S - 2)/2 is on the change with the far setting of the probability that the retained first outcome differs from the second; single outcomes can be fair for both far settings (single_answers_even). disturb carries the terms for a recording that disturbs."
+    },
+    {
+      "name": "settings an outcome must depend on for GHZ-type parities",
+      "modules": [
+        "QuestionReach"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "(kernel: `reach` in `OIBridge/QuestionReach.lean`"
+        },
+        {
+          "file": "papers/Substratum.md",
+          "anchor": "on at least $\\sqrt{(N-3)/12}$ of the settings of the run"
+        }
+      ],
+      "note": "Main §3.3, remark on how many settings an answer must depend on; cited in Substratum §3.3. Parities of the complete graph state with x on one party or on exactly three. The dependence set of an outcome contains the party's own setting and all settings that reach it directly or through anything passed on, and may vary with the run. Bound N <= 12 K^2 + 3. The step from connections per update to K uses the cone bound of the paper and is not in the kernel."
+    },
+    {
+      "name": "finite test for a finite summary of an observer's results",
+      "modules": [
+        "FiniteSummary"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "(kernel: `test`, `predict` and `returnAll` in `OIBridge/FiniteSummary.lean`)"
+        }
+      ],
+      "note": "Main §2.3. States, actions and visible values of any cardinality; the condition ranges over all states. Common visible return at step k! for an action that is onto. chsh_of_means: joint answers to both settings are excluded for |S| > 2."
+    },
+    {
+      "name": "readback at every tick without return",
+      "modules": [
+        "SustainedReadback"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/SustainedReadback.lean`, for any finite number of ticks"
+        }
+      ],
+      "note": "Main §2.3, example. Infinite line, reversible and of finite range; the matrix statements follow from the counts on paper."
+    },
+    {
+      "name": "energy threshold for finite capacity",
+      "modules": [
+        "RecordingEnergy"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "(kernel: `finite_iff_liminf`, `finite_iff_readable` in `OIBridge/RecordingEnergy.lean`)"
+        }
+      ],
+      "note": "Main §4.3. A bound on energy alone gives no uniform capacity bound; both directions in the kernel. Model statement, not a derivation of the finite-capacity clause."
+    },
+    {
+      "name": "strength of a retained record",
+      "modules": [
+        "RetainedStrength"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/RetainedStrength.lean`"
+        }
+      ],
+      "note": "Main §3.3. Extends the remark on a retained record that disturbs nothing (RecordDisturbance) to weak records. The correlation laws are inputs."
+    },
+    {
+      "name": "return of a laboratory that holds a result",
+      "modules": [
+        "ReturnNeedsResult"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/ReturnNeedsResult.lean`"
+        }
+      ],
+      "note": "Main §4.1. Injectivity of the laboratory's evolution for each value of the incoming data is a hypothesis."
+    },
+    {
+      "name": "no exact record of a finite region under the rounded rule",
+      "modules": [
+        "LocalRecord"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "(kernel: `rounded_no_record`, `rounded_no_wall` in `OIBridge/LocalRecord.lean`)"
+        },
+        {
+          "file": "papers/SM.md",
+          "anchor": "(for the rounded rule see *Theorem (no exact record of a finite region under the rounded rule)*"
+        }
+      ],
+      "note": "SM §4.2. Relations required for every initial configuration. Not covered: approximate or statistical records, records of particular contents, part (a) at q = 2, 3."
+    },
+    {
+      "name": "return of erased information under the rounded rule",
+      "modules": [
+        "ErasedReturn"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "in `OIBridge/ErasedReturn.lean`; programs for the counts"
+        }
+      ],
+      "note": "SM §4.2 (c): q = 2, half-space, prescribed content near one site. Parts (a) and (b) are not in the kernel."
+    },
+    {
+      "name": "mean wave law and added signals under the rounded rule",
+      "modules": [
+        "MeanWave"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "(kernel: `mean_wave` in `OIBridge/MeanWave.lean`"
+        },
+        {
+          "file": "papers/SM.md",
+          "anchor": "(kernel: `pad` in `OIBridge/MeanWave.lean`)"
+        }
+      ],
+      "note": "SM §4.2. The mean law needs a noise of 3^N levels and no reduction modulo q; the pad needs the uniform state."
+    },
+    {
+      "name": "exact signals of the rounded rule",
+      "modules": [
+        "ExactSignals"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "in `OIBridge/ExactSignals.lean`)"
+        }
+      ],
+      "note": "SM §4.2. q = 20: two transverse signals. q = 2: a signal one cell wide. Prepared, no error protection."
+    },
+    {
+      "name": "one observation cycle of the rounded rule",
+      "modules": [
+        "ObservationCycle"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/SM.md",
+          "anchor": "(kernel: `observer` in `OIBridge/ObservationCycle.lean`"
+        }
+      ],
+      "note": "SM §4.2, q = 8. Every launch time, both messages; exact preparation."
+    },
+    {
+      "name": "what finite capacity hides",
+      "modules": [
+        "HiddenShare"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/HiddenShare.lean`; the inequality"
+        }
+      ],
+      "note": "Main §2.3. Counting statements; the saturation condition is a hypothesis."
+    },
+    {
+      "name": "hidden entropy used by repeated Bell tests",
+      "modules": [
+        "HiddenEntropy"
+      ],
+      "status": "current",
+      "manuscript": [
+        {
+          "file": "papers/Main.md",
+          "anchor": "in `OIBridge/HiddenEntropy.lean`)"
+        }
+      ],
+      "note": "Main §3.3. No signalling given the earlier records of both wings and one hidden law for all settings are hypotheses."
     }
   ]
 }
