@@ -1,0 +1,12 @@
+gas 0.38 side 4 ticks 400000 reversals, ticks per reversal, mean |m| (385, 1038.9610389610389, 0.268953125) 3
+gas 0.38 side 6 ticks 400000 reversals, ticks per reversal, mean |m| (6, 66666.66666666667, 0.3970405092592592) 15
+gas 0.38 side 8 ticks 400000 reversals, ticks per reversal, mean |m| (4, 100000.0, 0.38288916015625) 26
+gas 0.38 side 10 ticks 400000 reversals, ticks per reversal, mean |m| (0, 400000.0, 0.49963850000000004) 48
+gas 0.36 side 4 ticks 400000 reversals, ticks per reversal, mean |m| (272, 1470.5882352941176, 0.40132421875) 52
+gas 0.36 side 6 ticks 400000 reversals, ticks per reversal, mean |m| (0, 400000.0, 0.6775046296296297) 63
+gas 0.36 side 8 ticks 400000 reversals, ticks per reversal, mean |m| (0, 400000.0, 0.7148447265625) 75
+gas 0.36 side 10 ticks 400000 reversals, ticks per reversal, mean |m| (0, 400000.0, 0.7702350000000001) 97
+gas 0.34 side 4 ticks 400000 reversals, ticks per reversal, mean |m| (96, 4166.666666666667, 0.6030625) 101
+gas 0.34 side 6 ticks 400000 reversals, ticks per reversal, mean |m| (0, 400000.0, 0.8200798611111111) 112
+gas 0.34 side 8 ticks 400000 reversals, ticks per reversal, mean |m| (0, 400000.0, 0.8537763671875) 122
+gas 0.34 side 10 ticks 400000 reversals, ticks per reversal, mean |m| (0, 400000.0, 0.8769110000000001) 145

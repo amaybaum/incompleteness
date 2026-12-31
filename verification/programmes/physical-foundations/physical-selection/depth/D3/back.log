@@ -1,0 +1,12 @@
+start {'share': 0.007, 'size': 14, 'vac': 0.1482, 'mag': -0.143, 'T': 0.726} 
+ formed {'share': 0.674, 'size': 1382, 'vac': 0.065, 'mag': -0.234, 'T': 1.065} 
+ back exactly: equals start True 0.007 0.1482 
+ back with one gas bit wrong {'share': 0.934, 'size': 1914, 'vac': 0.0121, 'mag': -0.077, 'T': 1.092}
+start {'share': 0.009, 'size': 19, 'vac': 0.1494, 'mag': -0.158, 'T': 0.728} 
+ formed {'share': 0.471, 'size': 979, 'vac': 0.1015, 'mag': -0.432, 'T': 1.081} 
+ back exactly: equals start True 0.009 0.1494 
+ back with one gas bit wrong {'share': 0.923, 'size': 1917, 'vac': 0.0155, 'mag': -0.049, 'T': 1.106}
+start {'share': 0.007, 'size': 14, 'vac': 0.1478, 'mag': 0.143, 'T': 0.724} 
+ formed {'share': 0.693, 'size': 1426, 'vac': 0.063, 'mag': 0.265, 'T': 1.079} 
+ back exactly: equals start True 0.007 0.1478 
+ back with one gas bit wrong {'share': 0.695, 'size': 1430, 'vac': 0.0623, 'mag': 0.375, 'T': 1.072}

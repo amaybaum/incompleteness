@@ -1,0 +1,8 @@
+ok   sealed box, 2000 ticks: energy, momentum, colour + spin, matter exact (38908, (87, -99, -4), 5212, 2057)
+ok   run back bit by bit to the start; largest body before going back 0.52 of the matter
+ok   one gas bit changed: the backward run does not find the disorder again, largest body 0.75
+     gas 0.20: (body 0.92, matter outside 0.013, spin 0.94) (body 0.59, matter outside 0.070, spin 0.92) (body 0.49, matter outside 0.084, spin 0.93)
+ok   gas 0.2: 1 of 3 meet all three criteria
+     gas 0.40: (body 0.02, matter outside 0.148, spin 0.30) (body 0.03, matter outside 0.144, spin 0.10) (body 0.03, matter outside 0.149, spin 0.15)
+ok   gas 0.4: 0 of 3 meet all three criteria
+all as expected

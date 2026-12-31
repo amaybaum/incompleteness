@@ -1,0 +1,16 @@
+ok   energy, momentum, colour, matter exact after 300 ticks 0.2
+ok   run back gives the start 0.3
+ok   collision table one-to-one, keeps the number 0.3
+ok   payment tables: inverse of each other, 2k units 0.3
+ok   write, hold, read with rewriting, w=0.0: [8, 8, 8] of 8 3.4
+ok   write, hold, read with rewriting, w=0.15: [8, 8, 8] of 8 7.4
+ok   control: pulse of mixed colours writes nothing 9.3
+ok   AND and OR, w=.05: 8 of 8 11.9
+ok   copy by a pulse of mixed colours through a body 13.6
+ok   closed world: written from 125 to 525 cells away, conserved exactly 20.2
+ok   a body and a cleared vacuum form (matter only; the spin needs up to 20,000 ticks, see formrun.log): {'share': 0.929, 'size': 1934, 'vac': 0.0143, 'mag': -0.162, 'T': 1.086} 23.3
+ok   too much energy, none: {'share': 0.022, 'size': 46, 'vac': 0.1495, 'mag': -0.174, 'T': 2.72} 24.5
+ok   rounded rule from block start: no order (0.008, 0.0, (28, 22, 4), 0.503) 24.9
+ok   T=3 from block start: order (0.008, 0.521, (0, 0, 0), 0.861) 25.5
+ok   Lean: no error, no sorry 35.3
+all as expected
