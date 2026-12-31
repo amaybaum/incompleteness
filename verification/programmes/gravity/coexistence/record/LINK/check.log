@@ -1,0 +1,5 @@
+ok   spacing 16 and 24: undisturbed right; 118592 runs; first vote wrong 12568; second wrong with a clean input 7492; extra failures through linking 1015 [1, 118592, 12568, 7492, 1015] [1, 118592, 12568, 7492, 1015]
+ok   spacing 3: undisturbed right, extra failures too [1, 118592, 13164, 7236, 1105]
+ok   second program (plain numpy) confirms six of them at spacing 12 (first right, linked wrong, clean input right), and all right without the error 6
+ok   in each of 24 sampled cases an extra signal travels beside or behind the message at the same speed 24
+all as expected
