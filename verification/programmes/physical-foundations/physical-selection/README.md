@@ -87,6 +87,8 @@ Postponed, not dropped: a maximal size of quantum computers as a test; where a f
 
 P3 goes on in #2147.
 
+**Combined assessment of all four programmes: `INTEGRATED-ASSESSMENT.md`.**
+
 ## Results so far
 
 Support: **L** machine-checked in Lean, **P** proof on paper, **F** complete finite check, **N** simulation. Every listed item was recompiled or rerun by the coordinator. Independent opponents: P1A reviewed (`reviews/XR`), P1B reviewed (`reviews/XB`), the others not yet.
@@ -192,19 +194,20 @@ Records in `depth/`, the coordinator's own programs in `own/`. All files were re
 - *What it does not do.* Classical digits pass. The premise is a condition on every carrier and close to a defining property of quantum readings; no need of observers for it is known. Round two-level parts alone are not enough: two discs glued at one point give S ≈ 3.05 (N).
 - *Novelty is unsettled.* The same class of carriers, and complex quantum theory once separate questions fix the pair, has been reached from other premises: filters and perfectly correlated partners ([Wilce](https://arxiv.org/abs/1206.2897)), regular sequences of readings ([van de Wetering](https://arxiv.org/abs/1803.11139)), and physical reversal of every process by the rule of Bayes, or a common source for every inner state ([Surace](https://arxiv.org/abs/2612.23175)). The joint question "both yes" was not found in the parts of these papers that were read.
 
-**D3, a vacuum that forms by itself** (opponent at work). One hand-made classical law, "M+", with an exactly conserved positive energy: vacuum, matter with two colours, a gas that stores heat, and coloured signals.
-- From a disordered but *cold* start, bodies and a cleared vacuum form without a prepared pattern: 12 of 20 worlds met three criteria fixed beforehand, most others were still merging (N; own check with fresh starts: 1 of 3, and none from a hot start). Conserved quantities are exact and a run can be reversed bit by bit (own check).
+**D3, a vacuum that forms by itself** (reviewed in `reviews/XD3`). One hand-made classical law, "M+", with an exactly conserved positive energy: vacuum, matter with two colours, a gas that stores heat, and coloured signals.
+- From a disordered but *cold* start, matter gathers and the space between clears, without a prepared pattern, also in a sealed world and in one larger world (N; own check with fresh starts). None forms from a hot start. All conserved quantities are exact and a run can be reversed bit by bit (own check; second program in the review). Box sides must be multiples of four.
+- One stored direction for a whole body appears only if the colours of signals are drawn again at the box face, which is noise from outside. Sealed bodies end with two halves.
 - It is typical at its energy, not an attractor. The cold start replaces a prepared pattern; it is still a special start.
-- In that kind of background signals travel, and records are written, held, read, rewritten and copied, with AND and OR, at 0 to 15 % wrong cells (N). The pulses come from outside. At 15 % the vacuum held more vapour than the limit set beforehand.
-- *Weak points.* Colours outside must be nearly balanced; signals run along six axes only; signals and sound have different speeds; bodies have no inertia; no device supplies itself.
+- *With ordered pulses and fresh balanced surroundings from outside*, bodies formed in this way can be written, read, rewritten and used for AND in one run (N, 24 of 24 for AND in the review). OR, copying, sound and long life were shown in separate runs, on prepared cubes. The wrong cells, up to 15 %, are placed once at the start, not again and again.
+- *Weak points.* Records are lost when 58 to 60 % of the outside signals have the other colour. Signals run along six axes only, and signals and sound have different speeds. Bodies have no inertia. No device supplies itself, and no gate fed a second gate. A closed world that does all this alone was not shown.
 - *Known before.* Reversible lattice worlds in which bodies grow from a gas and give their heat to it: [D'Souza and Margolus](https://arxiv.org/abs/cond-mat/9810258), later also used for digital logic.
-- *Meaning.* Records, gates and a self-formed background under errors are possible in a classical law. So they do not select quantum behaviour, and they do not give one speed.
+- *Meaning.* These services, supplied from outside, are possible in a classical law. So they do not select quantum behaviour, and they do not give one speed.
 
 | Line | State |
 |---|---|
 | E1, D1, D2, D4, D5 | finished and reviewed; wording above corrected |
 | D6 | finished and reviewed |
-| D3 | finished, opponent at work |
+| D3 | finished and reviewed; wording above corrected |
 | D7 | finished and reviewed; Lean proof complete |
 
 From one log in `depth/D3` a local file path was removed. In `depth/D5/Row.lean` one lemma name was replaced so that the file builds under both Lean versions in use.
