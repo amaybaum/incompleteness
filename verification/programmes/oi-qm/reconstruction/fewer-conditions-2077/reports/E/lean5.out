@@ -1,0 +1,3 @@
+'root_sq' does not depend on any axioms
+'no_keeping_root' depends on axioms: [propext]
+[cpu 0.199s rc=0]

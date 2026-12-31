@@ -1,0 +1,34 @@
+== 1 ordered register on a FIXED cut: product space, q=3, N=4 links, d in {0,1}^2
+one-to-one True energy kept True
+Omega_H(E-e_i) [324, 108, 36, 12, 4] = 4*q^n [324, 108, 36, 12, 4]
+visible moves on shell 13 (C1: several per v)
+exchange is its own inverse True
+N_ij [(54, 54), (18, 18), (6, 6), (2, 2)] rate ratio up/down [0.3333333333333333, 0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+== 1c control: same cut, all N links always counted (labels q^N), energy in a plain hidden store g=0..4
+one-to-one True energy True Omega_H by exact count [81, 81, 81, 81, 81]
+== 2 independent switching: Omega(k off)=C(N,k)q^(N-k)
+6 2 k=0..4 [64, 192, 240, 160, 60] max at k= 2 rule N-k>q(k+1): True
+24 2 k=0..4 [16777216, 201326592, 1157627904, 4244635648, 11142168576] max at k= 8 rule N-k>q(k+1): True
+24 30 k=0..4 [282429536481000000000000000000000000, 225943629184800000000000000000000000, 86611724520840000000000000000000000, 21171754882872000000000000000000000, 3705057104502600000000000000000000] max at k= 0 rule N-k>q(k+1): True
+== 3 interacting ring: cells {0,1..q}, E=w*active+J*mismatch, probe levels, gate bits d
+ N 4 q 2 w 2 J 0 sign 1 states 11664 one-to-one True energy True
+  Omega_H [(0, 1), (2, 8), (4, 24), (6, 32), (8, 16)]
+ N 4 q 2 w 2 J 0 sign -1 states 11664 one-to-one True energy True
+  Omega_H [(-8, 16), (-6, 32), (-4, 24), (-2, 8), (0, 1)]
+ N 4 q 2 w 2 J 1 sign 1 states 11664 one-to-one True energy True
+  Omega_H [(0, 1), (4, 8), (6, 16), (8, 56)]
+ N 4 q 2 w 2 J 1 sign -1 states 11664 one-to-one True energy True
+  Omega_H [(-8, 56), (-6, 16), (-4, 8), (0, 1)]
+ N 4 q 2 w 2 J 1 sign 1 states 2592 one-to-one True energy True
+ transfer=enumeration True
+ N=40 J 0 [(20, 27.49, 10.0, 0.88, 1.76), (40, 39.51, 20.0, 0.347, 0.693), (60, 41.35, 30.0, -0.187, -0.374), (70, 37.66, 35.0, -0.588, -1.176)] (E, s, <n>, ds/dE, ds/d<n>)
+ N=40 J 1 [(20, 17.92, 6.05, 0.763, 2.318), (40, 30.97, 13.22, 0.552, 1.453), (60, 39.83, 21.37, 0.315, 0.715), (70, 42.02, 26.01, 0.097, 0.196)] (E, s, <n>, ds/dE, ds/d<n>)
+ N=40 J 2 [(20, 13.31, 4.77, 0.626, 1.888), (40, 24.75, 10.9, 0.522, 1.632), (60, 34.11, 17.62, 0.411, 1.17), (70, 37.87, 21.19, 0.336, 0.935)] (E, s, <n>, ds/dE, ds/d<n>)
+== 4 crossing links
+6N2 check True
+site-centred: smallest nonzero step 24 flat fraction 0.639 mean per unit R^2 18.71 6pi=18.85
+generic centre: steps [(0, 337), (2, 53), (4, 8), (6, 1)] all even True
+R2 36 N 678 1.5A 678.6 shift:(c,N',common links,sites changing side) [((1, 0, 0), 678, 196, 226), ((1, 1, 1), 678, 132, 398), ((3, 0, 0), 678, 80, 662), ((0.5, 0.5, 0.5), 672, 261, 199), ((0.137, 0.291, 0.443), 678, 380, 121)]
+R2 100 N 1902 1.5A 1885.0 shift:(c,N',common links,sites changing side) [((1, 0, 0), 1902, 524, 634), ((1, 1, 1), 1902, 366, 1094), ((3, 0, 0), 1902, 204, 1854), ((0.5, 0.5, 0.5), 1896, 747, 547), ((0.137, 0.291, 0.443), 1890, 1034, 348)]
+R2 196 N 3678 1.5A 3694.5 shift:(c,N',common links,sites changing side) [((1, 0, 0), 3678, 1020, 1226), ((1, 1, 1), 3678, 720, 2138), ((3, 0, 0), 3678, 440, 3662), ((0.5, 0.5, 0.5), 3696, 1461, 1069), ((0.137, 0.291, 0.443), 3704, 2071, 670)]
+[exit 0, 1.38 CPU s; B py used 6.61 of 30]

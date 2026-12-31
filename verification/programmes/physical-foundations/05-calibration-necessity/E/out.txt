@@ -1,0 +1,10 @@
+uniform: max|Tij-Tji| 0.0 col sums [1.0, 1.0, 1.0, 1.0]
+Gibbs prior: ln(Tij/Tji)+b(ej-ei) max 2.220446049250313e-16
+2 eps/lp 1.665 eps_lat/lp 2.039
+3 eps/lp 2.096 eps_lat/lp 2.567
+4 eps/lp 2.355 eps_lat/lp 2.884
+6 eps/lp 2.677 eps_lat/lp 3.279
+
+real	0m0.113s
+user	0m0.005s
+sys	0m0.009s

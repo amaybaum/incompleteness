@@ -90,10 +90,8 @@
           "id": "A-follows-automatically",
           "pattern": "follows automatically",
           "disposition": "clean",
-          "expect": {
-            "papers/GR.md": 1
-          },
-          "why": "[GR] H-energy from H-spectrum, a derived redundancy correctly labelled. Not about hidden memory or the observer distinction."
+          "expect": {},
+          "why": "No manuscript says that hidden memory, the observer distinction or anything else follows automatically. [GR §2.3] states that H-energy needs no condition beside H-slope and that the identification of the transitions is open."
         }
       ]
     },

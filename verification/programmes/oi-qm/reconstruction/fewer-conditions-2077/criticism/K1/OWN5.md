@@ -1,0 +1,13 @@
+# K1 OWN5 (before D/REPORT3, R5; K2's answers not read)
+**Lemma 2.18 TRUE.** Same joint local numbers => rho = psi psi^T + t JxJ. JxJ has eigenvalues -1,-1,1,1; on the 3-dim. complement of psi it takes both signs (each 2-dim. eigenspace meets it) => t=0.
+**2.19 TRUE as worded (with (a): all of SO(4)).** Induct over TIME, not over n: claim: after each word every product reading = |<e1..en|psi>|^2, psi real unit vector. Start: product. Step, law g on 12, sharp e3..en with probability q:
+q>0: allowed pair state with the local numbers of phi=<e3..en|psi>/|.|, a real VECTOR, hence pure => by 2.18 it is phi phi^T exactly. P4: becomes g phi, q unchanged => readings are those of g psi.
+q=0: the joint reading is <= q, before and after; quantum value also 0 since g acts on 12 only. Unsharp results: mixtures of sharp ones; needed only at the end. One-cell laws are contained. Mixing linear.
+SO(4)'s on a connected graph generate SO(2^n), transitive on unit vectors. States not made from products: excluded only by (c); without LT they might carry more, so (c) is a real premise. (c) also means: further numbers are never read otherwise.
+**2.20 REFUTED AS WORDED in the real branch.** The pair premises (balls, NC0, one non-local law) allow ONE-SIDED contacts: turns + XxJ, ZxJ, group U(2), dim 4 of 6. The pair's states are still all real pair states (U(2) transitive on S^3), NC0 holds.
+Three cells, contacts 12: XJI, ZJI and 23: IJX, IJZ (middle always J): all laws commute with J on cell 2, algebra dim 7 of 28, group SU(2)xSU(2)xU(1) on C^2xC^2. Products stay product vectors there. P4, (c), connected graph hold, but the states are NOT all real 8x8 states. Four-cell star: 10 of 120.
+Repair: real branch needs contacts of both kinds, e.g. cells in contact may exchange roles; or (a) of 2.19. (Check: both kinds => 28 of 28.) Complex branch: PU(4) from any non-local gate, no such gap.
+Complex branch induction: same, 2.18 trivial. Mirrored pairs: gauge on a tree; a mirrored extra edge gives a pair state that isn't allowed: P4 excludes. Antiunitary non-local gate on 12: 23 (contact) would get a partial transpose: excluded by P4 for n>=3, allowed for n=2.
+Mixed graphs: impossible, same d. Determinant -1: harmless.
+**Weaker than LT?** Yes: n real bits satisfy NC0 and P4, not LT. In d=3 it is equal a posteriori. But P4 is itself strong: it hands over the pair theory to conditional states and says laws act the same given results elsewhere.
+**2.21 TRUE.** (1+a.b)/2 in (1/4,3/4) <=> |cos|<1/2; three lines in a plane have two at <=60 degrees. One-cell data only, but needs: round cell, sharp questions of the form (1+u.a)/2, state after a sharp answer certain. It is a direct test for a third parameter, i.e. d>=3, not a derivation of it.

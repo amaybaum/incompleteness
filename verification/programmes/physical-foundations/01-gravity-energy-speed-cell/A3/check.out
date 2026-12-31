@@ -1,0 +1,6 @@
+first derivative / beta: 1.0000000510208815   second derivative*E/beta: fixed Lambda -2.000000323419031  (paper's family E=R/G gives +1)
+G in 0.006400080914317202 G out 0.006400080914317201
+G in 0.033916744080123774 G out 0.033916744080123774
+G in 8.120033787316688 G out 8.120033787316688
+control, factor 1/2 instead of 1/4: G out/G in = 2.0
+[exit 0, 0.02 CPU s; A3 py used 0.16 of 10]

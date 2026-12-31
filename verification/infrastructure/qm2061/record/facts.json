@@ -1,0 +1,36 @@
+{
+  "live": {
+    "mode": "neutral",
+    "run": 52129403094,
+    "attempt": 1,
+    "job": 161192439715,
+    "runner": "GitHub Actions 1000158200",
+    "parent": "6020956d82eedad4964a8d22fdd2d97d517e5a71",
+    "base": "c6421e3afbcca482073ad90b1cc3a814cfcc0d55",
+    "event_base": "c6421e3afbcca482073ad90b1cc3a814cfcc0d55",
+    "head": "9bdf31f0f769e52861af516a2c5fbc13e106e0a0",
+    "merge": "665c0d076e7eea7bf72f2b7048c70b7c1fe684ec",
+    "pull": 2071,
+    "branch": "ci/qm-2061-restricted-binding"
+  },
+  "proof": {
+    "jobs": [
+      161192439715
+    ],
+    "verified_run": 52129403094,
+    "parents": [
+      "c6421e3afbcca482073ad90b1cc3a814cfcc0d55",
+      "9bdf31f0f769e52861af516a2c5fbc13e106e0a0"
+    ],
+    "fast_forward_from": "6020956d82eedad4964a8d22fdd2d97d517e5a71",
+    "workflow": "d3f8c3a5cfbc8a17dd5a741d8b489942ea887bac294a5d642557fd0b5046c442",
+    "merge_workflow": "d3f8c3a5cfbc8a17dd5a741d8b489942ea887bac294a5d642557fd0b5046c442",
+    "group": "04ba3991c70093cf3d6b960f113af69601ef302e82a787d01baa0ee9fa9b9b95",
+    "review": "6bde2c6d5068a9550f4dcffd4319d26bde0a0bb9e96c78935b40d4c12d5c1249",
+    "clear": true,
+    "owner_unchanged": true,
+    "owner": 8123073480,
+    "body": "## WP-3 \u00b7 acceptance and final bounded deployment \u00b7 QM-WP3-BIND-20261227-01\n\nOwner amaybaum, coordinating session, instruction received by 2026-12-27 14:47:08 UTC. [Accepted result](https://github.com/amaybaum/incompleteness/issues/2061#issuecomment-8122085348) and [review record](https://github.com/amaybaum/incompleteness/pull/2068#issuecomment-8122083273).\n\n> I accept the verdict of full qualification within the demonstrated restricted five-module synthetic verification scope.\n>\n> I authorise preparation of #2068 for durable repository integration under the standard preservation workflow.\n>\n> I authorise implementation and qualification of the minimum operational changes required to make the accepted verification mechanism usable by the proposed #2061 scientific investigation.\n>\n> Opening one additional guiding draft PR for the bounded deployment is authorised.\n>\n> Final production activation through a protected-main merge remains subject to exact-head approval.\n\nThe two accepted heads are `4d1418d0251f16fcf935f8acd7dbeb69e8b9991a` and `82e6e24580d09b13b433a6428e7f365482e1a6ff`. Preserve the latter and archive digest `4ce686d9ad217837924655683482d042ec01de63152e3cf52f83e2e92175f05e`. Complete raw diagnostic identity is unproved. The retained excerpts agreed after replacing temporary paths. No larger closure, Mathlib or general operator workload is qualified. R1 and the general qualification are concluded. No prior budget carries forward.\n\nCodex is the sole coordinating writer. [Draft #2068](https://github.com/amaybaum/incompleteness/pull/2068) on `ci/qm-r1-metered-verification` preserves the original material and restores the ordinary workflow. Keep the neutral operational candidate separately reviewable on `ci/qm-2061-restricted-binding` from main `c6421e3afbcca482073ad90b1cc3a814cfcc0d55`, following the administrative landing of #2070. Only verification/infrastructure/r1, wp3-qual and qm2061 under verification/infrastructure as applicable and .github/workflows/verify.yml. No other research files. Automatic verify events only. No dispatch, privileged PR events, protected settings or external publication. Exact fresh preflight, scoped fast-forward or new ref, exact read-back and \u00a7\u00a7A.49\u201351 stops apply at every step.\n\nUse the validated gh api Issue/PR comments, drafts and body edits. Prior exact validations include these [Issue](https://github.com/amaybaum/incompleteness/issues/2061#issuecomment-8122085348) and [PR](https://github.com/amaybaum/incompleteness/pull/2068#issuecomment-8122083273) comments, their body update receipts cbf0b1db and 40d6fe69, and #2068 draft creation (0c21e065). Maintain #2061 and #2068, the single deployment PR and only directly relevant administrative updates under #1973 and #1958. The coordinating session retains the board.\n\nCeilings are 90 active minutes, 240 CPU seconds (90 Lean, 150 other), three participants including the writer, peak two. Three ordinary starts plus one only for a diagnosed implementation or integration error within all caps. No paid resources. Preserve twenty minutes for final review, evidence and return. Aim for a 15-minute feasibility decision. One internal non-author preservation review and one independent deployment and readiness review, serial, with corrections and focused reinspection where needed. Stop the affected work for a failed trust, resource or integrity requirement, unavailable prerequisite, exhaustion or applicable governance stop. No automatic escalation.\n\n> No scientific protocol is frozen by this decision.\n>\n> No blind scientific investigator or comparison steward is to be launched during this deployment package.\n\n\u00a7A.47 goal under #1973 M2 is to enable early targeted feedback and protected independent reproduction for #2061, while keeping discovery open. The owner accepts the direction of the v1.2 proposal in principle. This is a tools grant and pre-freeze preparation only. Preserve the six independent first returns and the seventh joint comparison before any eventual disclosure. All existing scientific separation, masking and exclusion boundaries continue. No scientific work, protocol freeze, merge, deployment to main, manuscript change or scientific status change."
+  },
+  "utc": 1798384913
+}

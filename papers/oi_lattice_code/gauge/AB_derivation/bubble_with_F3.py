@@ -1,3 +1,6 @@
+# STATUS: historical calculation, kept unchanged; review pending. It takes A*B = 48 as the expected
+# value. SM.md section 6.2.1 gives no infinite-volume value for A*B, so the output of this program
+# is not evidence for a claim of the papers.
 """
 bubble_with_F3.py — bubble calculation with F³ dim-6 vertex correction.
 

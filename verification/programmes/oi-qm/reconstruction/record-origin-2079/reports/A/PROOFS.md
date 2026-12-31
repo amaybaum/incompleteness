@@ -1,0 +1,50 @@
+# Proofs (investigator A)
+Frame: finitely many numbers per system, compact convex bodies spanning the space, laws linear and mapping the body into itself. "Law" below never includes being one-to-one. No quantum theory, complex numbers or one-to-one world is assumed unless stated.
+
+## T1. What survives repetition
+**Hypotheses.** Ω compact, convex, spans E, dim E finite; g: E→E linear, g(Ω)⊂Ω.
+**Statement.** Some subsequence g^{n_k} tends to P with P²=P, Pg=gP. (i) P(Ω)=∩g^n(Ω), and g maps P(Ω) one-to-one onto itself; the inverse there is a limit of repetitions. (ii) g^n x − g^n y → 0 exactly if Px=Py. (iii) These are equivalent: P=1; g(Ω)=Ω; no distinction between two states of Ω fades. (iv) If product states span E (nothing hidden in the pair), they are also equivalent to "every product of sharp states comes back, as closely as desired, by repeating g".
+*Proof.* Ω spans E, so the powers of g are bounded; the closure of {g^n: n≥1} is a compact commutative semigroup and contains an idempotent P. If P = g^m for some m or a limit, choose n_k→∞ with g^{n_k}→P (if g^m=P take n_k=mk). Pass to a subsequence with g^{n_k−1}→S. Then Sg=gS=P and S(Ω)⊂Ω. On PE, g has the inverse PS, and both map P(Ω) into itself. So P(Ω)=g^n P(Ω)⊂g^n(Ω); conversely x in all g^{n_k}(Ω), x=g^{n_k}x_k, x_k→x' (subsequence) gives x=Px'. (ii) If Px=Py then g^{n_k}(x−y)→0, and boundedness of powers gives g^n(x−y)→0. The converse follows by taking the limit along n_k. (iii) P=1 gives g(Ω)=Ω by (i). If g(Ω)=Ω then ∩g^n(Ω)=Ω=P(Ω), so P=1 on a spanning set. By (ii) no fading means P is injective on Ω; since Px and x have the same image P(Px)=Px, x=Px. (iv) P=1 on a spanning set. ∎
+**Without linearity [Lean: onto_of_nothing_fades].** Ω compact metric, f: Ω→Ω continuous, c>0 with dist(f^n x,f^n y) ≥ c·dist(x,y) for all n, x, y. Then f(Ω)=Ω. *Proof.* f^{φ(k)}x converges along a subsequence, so f^{φ(N)}x and f^{φ(N+1)}x are within cε; then x and f^m x, m=φ(N+1)−φ(N)≥1, are within ε; so x is in the closed set f(Ω). ∎ For linear laws the uniform c follows from "no difference fades" by (iii).
+**P(Ω) need not be a pair.** With nothing hidden, it contains all products only if P=1. Example: classical trits, (x,y)→(x,x): survivors are the mixtures of (0,0),(1,1),(2,2); g is the identity there, but no independent preparation is left and no recorder can be reset.
+
+## T2. e can't come from repetition or from what an observer needs: the measure-and-note world
+Cell body K: ANY centrally symmetric strictly convex compact body in dimension ≥2, centre c. For sharp a let l_a be a supporting functional (|l_a|≤1 on K−c, l_a(a)=1), e_a=(1+l_a)/2. States of n cells: mixtures of products. For sharp r put U_±(y)=c ± l_r(y)(r−c) and
+ g(x⊗y) = e_a(x) a⊗U_+(y) + (1−e_a(x)) a'⊗U_−(y).
+- Principle 1: strict convexity makes a the only state with e_a=1, a' the only one with e_a=0; K isn't a segment.
+- a, b: clear. c: start r ends in r or r', read by e_r. d: dimension ≥2 gives a sharp w with l_r(w)=0; the recorder ends in c for a and a'. Principle 3: a mixture of products with sharp marginal a has a in every term. Principle 5: g is "look, then prepare", so it acts on any larger mixture of products, with the naturality of the frame.
+- e fails (rank 4 of 9 in the plane). Principle 4 for half turns and 6 can't be stated through inverse contacts. For K a ball of any dimension ≥2 one may add free turns of single cells; then 4 and 6 hold for these.
+- **Survivors.** g² = P is the limit projection. P(Ω₂) is the tetrahedron with corners a⊗r, a⊗r', a'⊗r, a'⊗r'; g exchanges the last two. So the survivors are exactly two classical bits with a one-to-one record. The only blank start there is the even mixture: e holds for survivors, d and principle 1 fail. In the full world d holds and e fails. [check.py: K = x⁴+y⁴≤1, a arbitrary]
+- **Observer.** She reads the recorder, copies the answer to fresh recorders (all agree), predicts e_a of the cell with certainty, and goes on with fresh cells.
+Hence e doesn't follow from 1, 2a–d, 3, 5 and working observers, and adding "what survives is reversible" adds nothing.
+
+## T3. The undo test [Lean: undo_test, any World]
+**Hypotheses.** Principles 1 and 3; T a list of sharp states whose products span the pair space (nothing hidden in the pair); g and S map pair states to pair states; after g and then S, the questions e_a and e_b both answer yes with certainty, for all a,b in T.
+**Statement.** Sg=gS=1 and g maps the pair body onto itself.
+*Proof.* e_a certain ⇒ cell marginal is a (1) ⇒ state a⊗y (3); e_b certain ⇒ y=b. So Sg=1 on a spanning set, so gS=1 (finite dimension), so x=g(Sx). ∎ For (dim V)² starts, 16 for three-number cells.
+- Small errors suffice: if for every δ>0 some S_δ passes with failure ≤δ, a limit of the S_δ (they are bounded, since Ω spans) passes exactly, so g is onto.
+- S must be the same for all starts: "prepare a⊗b anew" passes for one start only.
+- **Without "nothing hidden" it is false**: quantum-bit cells, pair states = mixtures of quantum pair states and two extra states with cells at c and hidden number h=±1; g = controlled flip and h→0. Every product comes back under S=g, 1, 2a–d and 3 hold, but g isn't onto. [check.py]
+
+## T4. The inverse is repetition
+**Hypotheses.** g(Ω)=Ω, d = dim E − 1. **Statement.** For every N there is n ≤ N^m, m=⌈d/2⌉, such that g^{n−1} differs from g^{−1} by at most 2π/N in an invariant norm. (For N ≥ 1; if n=1 then g itself is within 2π/N of 1.)
+*Proof.* g preserves Ω, so it is orthogonal in an invariant scalar product, fixes the centre, and has at most m different angles θ_j (−1 counts as one). Dirichlet: some 1≤n≤N^m has every nθ_j within 2π/N of a multiple of 2π. |e^{iφ}−1|≤|φ|. ∎
+So g^{-1} is a limit of repetitions. If limits of laws are laws, "the inverse is a contact" needs no assumption: e reduces to "g is onto". If they aren't, one has the inverse only up to any error. It is exact after finitely many steps iff g has finite order (the controlled flip: g^{-1}=g). For one badly approximable angle the count 1/error can't be improved in order.
+**Isolation.** The same recorder must return each time, and nothing outside may keep a trace (T6). With fresh recorders in r the cell only loses.
+
+## T5. f
+**(a) Hypotheses.** g onto; ext_R linear, maps states of pair+R into states, and cond_r(ext_R z)=g(cond_r z) for local readings r of R (principle 5, one direction only); local readings of R fix states of pair+R (the pair itself may have hidden numbers). **Then** ext_R is onto and its inverse extends g^{-1}.
+*Proof.* Take g^{n_k}→1. Then cond_r(ext^{n_k}z)→cond_r z for all r, so ext^{n_k}→1. A limit S of ext^{n_k−1} maps states to states and S·ext=1. ∎
+**(b) Without that premise, but with "nothing covert for pairs"**: a limit of repetitions of one contact that does nothing to a free pair does nothing to a linked one. *Proof.* Let ext^{n_k}→P, P²=P (T1), and pass to a subsequence with g^{n_k}→p. p is idempotent and invertible, so p=1. By the premise P=1; T1(iii) gives onto. ∎
+**(c) World with e, without f.** Quantum-bit cells; pairs exactly quantum. Three cells may also be in τ_± = c⊗c⊗c ± η⊗η⊗η, where η is seen only by a reading of all three together ((1±1)/2). States of n cells: mixtures of (quantum state of some cells)⊗(τ's of disjoint triples). The contact on cells 1,2 of a larger system first replaces every triple that contains 1 or 2 by c⊗c⊗c, then applies the controlled flip. This maps states to states, and is natural for every reading of the rest, because a pair has no η. On the pair it is the exact controlled flip, so a–e hold; 1 and 3 hold (a cell in a τ has marginal c, not sharp). But τ_+ and τ_− become equal: no undoing, f fails. Observers: as in ordinary quantum theory. It violates (b) by design: twice the contact does nothing to a free pair and erases η.
+
+## T6. A lasting copy forbids undoing [Lean: no_lasting_copy; exact case, principle 1 only]
+**Exact.** F linear from cell states to states of cell+M (any M), F(x) has cell marginal x for every sharp x. Then for sharp a, b with a, b, c independent, no reading q of M distinguishes F(a) from F(b). In dimension ≥2 (principle 1) every two sharp states are joined through a third, so M knows nothing of the cell. Principle 3 is NOT needed.
+*Proof.* cond_q F(x) and cond_{not q} F(x) add up to x, which is the only state with e_x=1, so cond_q F(x)=μ(x)x, μ(x)=probability of q. With a+a'=b+b'=2c: μ(a)a+μ(a')a'=μ(b)b+μ(b')b'. Independence of a,b,c gives μ(a)=μ(a')=μ(b')=μ(b). ∎
+**Exact exception, any cell body K** (F returns every extreme state): then x→cond_q F(x) is a linear map with every extreme state an eigenvector. So μ is constant on each part of the finest splitting of K into a direct sum of bodies, and can differ between parts (look at the part, then note it). What can be copied for good while the original is restored is exactly the classical part. A classical cell (simplex) is all classical part.
+**With errors, round cells, M of any size.** If each sharp x comes back with probability of "no" ≤ε, every reading of M distinguishes opposite states a, a' by at most 8√ε.
+*Proof.* cond_q F(x)=p y, p(1−e_x(y))≤ε, so |y−x|≤2√(ε/p) (unit ball), |p y−p x|≤2√ε. Take b perpendicular to a. The vector parts of cond_q F(a)+cond_q F(a')=cond_q F(b)+cond_q F(b') give |(μ_a−μ_a')a−(μ_b−μ_b')b|≤8√ε; compare the components along a. ∎ The square root is right: a quantum example has difference 2√(ε(1−ε)). [check.py]
+**Consequence.** After a record (c) the recorder distinguishes a from a'. So no law on the cell alone, with fresh cells, brings back all sharp states: the recorder must take part, and every further copy too. An observer who still remembers the answer can't have undone the record. The undo test T3 can only be passed for answers nobody keeps.
+
+## T7. An undoable contact contains no chance
+If g=Σp_i g_i (p_i>0, laws g_i) and g is onto, then all g_i=g. *Proof.* Let x be extreme and x0=g^{-1}x. x=Σp_i g_i(x0), so g_i(x0)=x=g(x0). The x0 are all extreme states, which span. ∎ So in a world with random laws, e says that this contact isn't random.

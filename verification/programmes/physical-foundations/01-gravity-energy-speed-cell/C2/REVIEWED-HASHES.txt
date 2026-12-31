@@ -1,0 +1,5 @@
+d54238c16027ffc6  ../A2/REPORT.md
+6ca39a4a778c77e2  ../A2/PROOFS.md
+bafde798f0e15e33  ../A3/REPORT.md
+97ff3a734b38da3b  ../A3/PROOFS.md
+edbf1fb0c0b3f751  ../A3/graph.csv

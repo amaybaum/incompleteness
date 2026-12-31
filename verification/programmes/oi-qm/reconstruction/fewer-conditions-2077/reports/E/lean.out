@@ -1,0 +1,6 @@
+'no_linear_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'disc_no_energy' does not depend on any axioms
+'ball_energy' depends on axioms: [propext]
+'turns_cannot_see_defect' depends on axioms: [propext, Quot.sound]
+'zero_energy_silent' does not depend on any axioms
+[cpu 0.322s rc=0]

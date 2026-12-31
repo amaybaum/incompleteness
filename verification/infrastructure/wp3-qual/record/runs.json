@@ -1,0 +1,72 @@
+{
+  "admission": {
+    "head": "2264b6b488a562b67c99fbd9fd588ed0f531a855",
+    "parent": "f98e630562edaf81dec7a99050af98ed6d7b5e32",
+    "workflow": "0278df1290e73091e63c21955685c5edc114c18eb21d545a24b03f85f14f129b",
+    "run": 52108345441,
+    "job": 161125302287,
+    "outcome": "failure",
+    "lean": 0,
+    "other": 11,
+    "receipt": "996b500075fca712d3968c94094f4a0caeefc121d7cf77393915af83f9e8d063",
+    "tested_base": "fd12f9fd654b5f058d2cf5cc433230a27fefd774",
+    "merge": "c42136c622a4c16b65aecc611636b49288eac57f",
+    "caller": "6f9ef41f6e72d7f0aa084a0c4240e0dd69824890c815b90f7839709666705e52"
+  },
+  "recovery": {
+    "head": "b06d38c33507b003a350c3bb0d86217748565e5f",
+    "parent": "2264b6b488a562b67c99fbd9fd588ed0f531a855",
+    "workflow": "6adad15089cf9b5ab25292b82a60d938072d7b932937a8e63174f299b3be9ab2",
+    "run": 52109394032,
+    "job": 161128608694,
+    "outcome": "failure",
+    "lean": 0,
+    "other": 13,
+    "receipt": "d458a3e8339048341dd915793a80fe61129135a436976f2f04a9b202577149ad",
+    "tested_base": "fd12f9fd654b5f058d2cf5cc433230a27fefd774",
+    "merge": "241ee63dce3642dfce7ea92977559e58d146b934",
+    "caller": "3342ec8e5a41765bf3cb9aacfce93245a92dc6932ee70bd4d21538f5f11383b1"
+  },
+  "once": {
+    "head": "223fb000b09a22468a4960a9d2f90f27f51498cd",
+    "parent": "b06d38c33507b003a350c3bb0d86217748565e5f",
+    "workflow": "556ef63fd92e3e0dbf7332f32a5c786558c38c1cb06349372fcf48f3f91159b9",
+    "run": 52112666999,
+    "job": 161139054617,
+    "outcome": "success",
+    "lean": 0,
+    "other": 11,
+    "receipt": "a47847f849db88b1bbbf6ade06a529c68a0ceb53cee7226d02e793a2b5e4332c",
+    "tested_base": "eb905de1b1f4b9f4b7da253c313a211e8a36d9c7",
+    "merge": "5a9d61e921df82a5edb92541c02d60be8f80811e",
+    "caller": "e507065c1637ad01b3c3fead7b86c72824b6ef7571f951cbf44772d96266c34c"
+  },
+  "primary": {
+    "head": "4d1418d0251f16fcf935f8acd7dbeb69e8b9991a",
+    "parent": "223fb000b09a22468a4960a9d2f90f27f51498cd",
+    "workflow": "b258dfae3d659daeba0258ca77fe6f6ce594e3667b36c1adb4f4780535f95f26",
+    "run": 52117057058,
+    "job": 161153009395,
+    "outcome": "success",
+    "lean": 43,
+    "other": 17,
+    "receipt": "85e8a7db39b38cc0ba983992c8a0231cead141bd762f777f28ead1a4b8ad23a1",
+    "tested_base": "eb905de1b1f4b9f4b7da253c313a211e8a36d9c7",
+    "merge": "e64e9716cd67222ab9b97944012e60d99a54da2a",
+    "caller": "ca14d737af73692df985c32c55309875df4888260f55bb59aef7076ad7d4702d"
+  },
+  "clean": {
+    "head": "82e6e24580d09b13b433a6428e7f365482e1a6ff",
+    "parent": "4d1418d0251f16fcf935f8acd7dbeb69e8b9991a",
+    "workflow": "2142022eeb92b9dbe6376de3a0aa43b7032a660f3f4e50f0fbe81e62cf4776a1",
+    "run": 52118148015,
+    "job": 161156492759,
+    "outcome": "success",
+    "lean": 37,
+    "other": 19,
+    "receipt": "65213779c5e7fa8ac920dd914f033a6cf8013fda4619f10f70759cd03f93fa4b",
+    "tested_base": "eb905de1b1f4b9f4b7da253c313a211e8a36d9c7",
+    "merge": "9a3be48bcc1dbc9103a8ed04807913b561061fda",
+    "caller": "ca14d737af73692df985c32c55309875df4888260f55bb59aef7076ad7d4702d"
+  }
+}

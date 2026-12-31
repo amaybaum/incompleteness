@@ -1,0 +1,264 @@
+{
+ "lean": "4.33.0",
+ "libraries": "none",
+ "recipe": "lean -j1 lean/<file>",
+ "allowed_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "files": {
+  "NoReturn.lean": {
+   "sha256": "b3a1993d213ca1b81028c722afa77b05f1c2f3e2141de31a371d3159200bf86d",
+   "exit": 0,
+   "axioms": {
+    "MemObs.boundary_shift": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.unif_law": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.law_of_cells": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.conv_sep": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.kern_congr": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.no_return_kernel": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.no_return_markov": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.no_return_independent": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.no_return_independent_two_ell": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.no_return_reading": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.conv_iff_sep": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "MemObs.no_return_Zq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  },
+  "L2_Main46.lean": {
+   "sha256": "7e0017daa50127c83d40c9bf75df651e4b73492ae6d6334cc831456cde0bc2c8",
+   "exit": 0,
+   "axioms": {
+    "Sys.selection": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Sys.tauB_le_tauMix": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Sys.tauMix_gt": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Sys.tauMix_of_rate": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "FinSys.corrected_theorem": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "FinSys.corrected_tauB": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "FinSys.corrected_events": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Ring5.rule": [
+     "propext"
+    ],
+    "Ring5.reached": [
+     "propext"
+    ],
+    "Ring5.printed_theorem_fails": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Ring5.em_instance": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "no_pattern_stays": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Ring5.reached_pair": [
+     "propext"
+    ],
+    "Ring5.reached_back": [
+     "propext"
+    ],
+    "Ring5.tauB_pair": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Line.line_instance": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "Line.hidden_pair": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  },
+  "L3A_HypercubicTensors.lean": {
+   "sha256": "c4e003c4150cd04cdf5c4338c69ca72ce6d040a2060d32a509c557e7917c824b",
+   "exit": 0,
+   "axioms": {
+    "card_G": [],
+    "rank1": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "rank2": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "rank3": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "rank4": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "rank4_antisym": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "form2": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "formF": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "gauge_kinetic": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "e4_antisym": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "scalar_shell": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "gauge_shell": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  },
+  "L3B_SpinorSpeed.lean": {
+   "sha256": "16338b9173b51ea54efdacad7abfed97e32c4b327568996ab8d9360a0dd0c2ec",
+   "exit": 0,
+   "axioms": {
+    "cov1_iff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "cov2_form": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "gam_cliff": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "even_dg": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "dg_gamma5": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "spinor": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "spinor_shell": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  }
+ }
+}

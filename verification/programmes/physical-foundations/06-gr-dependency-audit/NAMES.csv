@@ -1,0 +1,97 @@
+P|Einstein first law|first-law
+P|boundary entropy density sigma/eps^2|count-density
+P|eps := (A/N_modes)^(1/2)|eps-def
+P|density constant as A varies|density-constant
+P|Clausius relation dE=TdS|clausius
+P|H-count:hidden entropy is boundary count up to a constant|HC-entropy
+P|H-count:A is a state property|HC-area-state
+P|H-count:hidden energy is first-law energy|HC-energy
+P|H-count:deep sector takes no energy|HC-silent
+P|H-count:energy clause, first order|HC-energy
+P|H-count:smooth below one mode|HC-smooth
+P|H-count:finite total system|HC-finite
+P|Schwarzschild-de Sitter solution at fixed Lambda|SdS
+P|conserved energy shell|shell
+P|H-slope:value tau_K|slope-value
+P|H-slope:same operational transitions|same-transitions
+P|X-classical-ratio|classical-ratio
+P|emergent state is Gibbs with exponent beta_E a_* Omega|bridge-state
+P|universal a_*|universal-scale
+P|same kappa in first law and period|same-clock
+P|H-frame|H-frame
+P|H-Hawking|H-Hawking
+P|local boost structure|boost
+P|symmetric detailed balance|symmetric-ratio
+P|exact de Sitter|exact-dS
+P|dimensional analysis (Step 3)|dim-check
+P|boundary-only lemma (Step 2)|boundary-check
+P|measured hbar, G, c via l_p|planck-length
+P|S = sigma A/eps^2 with zero constant|count-density
+P|ratio 2pi/8pi of the two normalizations|-
+P|spherical or equal-average link density|equal-density
+P|same eps^2/sigma, c, G at every horizon|common-constants
+P|Killing horizon with one kappa|exact-dS
+P|spherical average of the link density|equal-density
+P|connected accessible sector|connected
+P|s_H linear in exchanged energy|zero-curvature
+P|H-frame, H-Hawking, local boost|H-frame+H-Hawking+boost
+P|C1-C4 of the partition|Main-C1-C4
+P|exact de Sitter or single kappa|exact-dS
+P|C3,C4,C5|C3+C4+C5
+Q|first-law|first-law
+Q|count-density (S = sigma A/eps^2)|count-density
+Q|Clausius relation dE = T dS|clausius
+Q|eps-definition|eps-def
+Q|H-count:boundary count is whole energy-dependent entropy|HC-entropy
+Q|H-count:energy clause, first order|HC-energy
+Q|H-count:deep sector silent|HC-silent
+Q|H-count:area is a property of the state|HC-area-state
+Q|H-count:smooth below one mode|HC-smooth
+Q|H-count:finite total system|HC-finite
+Q|same clock for e and m|same-clock
+Q|XRE (classical rate ratio)|classical-ratio
+Q|H-slope:value tau_K|slope-value
+Q|H-slope:same transitions|same-transitions
+Q|universal a_*|universal-scale
+Q|local boost structure|boost
+Q|exact de Sitter|exact-dS
+Q|XTmatch (T_cl = T_Q)|-
+Q|XDim (dimensional form)|dim-check
+Q|XBoundary (boundary-only lemma)|boundary-check
+Q|Planck length|planck-length
+Q|equal area-averaged density|equal-density
+Q|common c, G, eps^2/sigma|common-constants
+Q|zero curvature in exchanged energy|zero-curvature
+Q|symmetric rate ratio|symmetric-ratio
+Q|Main C1-C4|Main-C1-C4
+Q|connected accessible sector|connected
+Q|H-count and H-slope at every H|granted-everywhere
+V|X-differential-count|density-constant
+V|X-epsilon-definition|eps-def
+V|sigma|count-density
+V|H-count:entropy-is-boundary-count|HC-entropy
+V|H-count:area-is-state-property|HC-area-state
+V|H-count:deep-sector-silent|HC-silent
+V|H-count:energy-clause-first-order|HC-energy
+V|H-count:smooth-count|HC-smooth
+V|H-count:finite-total-system|HC-finite
+V|X-SdS-at-horizon|SdS
+V|X-classical-rate-ratio|classical-ratio
+V|H-slope:frequency-slope|slope-value
+V|H-slope:same-transitions|same-transitions
+V|X-tau_K|slope-value
+V|X-universal-a|universal-scale
+V|local-boost-structure|boost
+V|symmetric-detailed-balance|symmetric-ratio
+V|X-step3-dimensions|dim-check
+V|X-step2-lemma|boundary-check
+V|X-Planck-length-definition|planck-length
+V|X-measured-hbar-is-calibrated-hbar|universal-scale
+V|X-boundary-entropy-count|count-density
+V|X-spherical-average|equal-density
+V|X-common-epsilon2-over-sigma|common-constants
+V|X-exact-dS-Killing-horizon|exact-dS
+V|H-slope:at-each-horizon|granted-everywhere
+V|X-connected-sector|connected
+V|H-count:energy-clause-second-order|zero-curvature
+V|C4-readback|Main-C1-C4

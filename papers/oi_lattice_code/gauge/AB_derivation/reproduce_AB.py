@@ -3,16 +3,15 @@ reproduce_AB.py — Reproduce the selected finite-lattice A·B extrapolators
                   in the OI induced gauge theory.
 
 This driver reports the selected 1/N²/Shanks estimator spread. It does not
-determine total uncertainty: SM.md §6.2.1 gives approximately 48–62 across
-finite-size models and an inconclusive comparison pending larger lattices
-or a derivation of the leading finite-size power.
+determine an infinite-volume limit: the per-N values grow with N, and the
+comparison neither supports nor contradicts the fit (SM.md §6.2.1).
 
 Runs sequentially:
   --max-N 28: ~15 minutes (initial coarse result)
   --max-N 40: ~45 minutes (selected-estimator spread about 3%)
 
 Steps:
-  1. Reproduce Π_s(0) → 0.308 (verifies 1/α_0 = 23.25)
+  1. Print Π_s(0) at finite N beside its limit 0.3099 (1/α_0 = 23.36)
   2. Run std QCD cross-check (validates conversion formula,
      measures b_0 capture factor at each N)
   3. Compute OI Π_T·Π_s² at multiple N with p²→0 extrapolation per N
@@ -25,7 +24,7 @@ Usage: python3 reproduce_AB.py
        python3 reproduce_AB.py --max-N 40   # full, selected-estimator spread
 
 Key numerical results (from --max-N 40 run):
-  - Π_s(0) at m=0.05, N→∞ ≈ 0.308 ✓
+  - Π_s(0) at m=0.05, N→∞ ≈ 0.3087
   - b_0 capture (m=0.05) goes from 1.87 (N=8) → 0.39 (N=40)
   - A·B(N) goes from 0.8 (N=8) → 41.7 (N=40)
   - 1/N² extrapolation (last 3 points): A·B(∞) = 50.1
@@ -65,13 +64,13 @@ def section(title):
 def main(max_N=40):
     m = 0.05  # fermion mass, matching paper's range
 
-    section("STEP 1: Reproduce Π_s(0) — verifies 1/α_0 = 23.25 convention")
+    section("STEP 1: Π_s(0) at finite N — convention 1/α_0 = 24π·Π_s(0)")
     print(f'{"N":>4}  {"Π_s(0)":>10}  {"1/α_0 = 6·Π_s·4π":>20}')
     for N in [12, 16, 20, 24]:
         ps = compute_pi_s(N, m)
         alpha0_inv = 6 * ps * 4 * np.pi
         print(f'{N:>4}  {ps:>10.4f}  {alpha0_inv:>20.3f}')
-    print('Paper target (N→∞): Π_s(0) = 0.3084, 1/α_0 = 23.25')
+    print('Limit in the paper (N→∞, m→0): Π_s(0) = 0.3099, 1/α_0 = 23.36')
 
     section("STEP 2: Per-N A·B computation (direct method)")
     print('At each N, we compute A·B(N) directly using that N\'s own Π_s(N)')

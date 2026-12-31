@@ -1,0 +1,9 @@
+# K1, sheet 6 (own work first in OWN6.md; then QG/R7/PROOF.md; then VERDICT6.md). At most 11 minutes, 5 s Lean, 5 s other. This may become the headline: try hard to break it.
+Cell: compact convex body K, finite dimension, not a segment.
+(Q) For every boundary state a there is an opposite boundary state a' and an outcome e_a with e_a=1 only at a and e_a=0 only at a'. The fair mixture of a sharp state and its opposite is the same state c for all a.
+(Rec) For every a a contact g_a of the cell with a like partner cell, affine on pair states: (off) for some sharp partner state w the cell comes out unchanged, for every x; (record) for some sharp partner state r, and for its opposite r', a yes/no reading on the partner afterwards agrees with certainty with e_a read on the cell afterwards, and the statistics of e_a are unchanged, for every x.
+**1.21** => K is a ball and all turns SO(d) of the cell can be carried out by such contacts. (Reversibility of g_a, continuity, turning, roundness, local tomography not assumed.)
+**1.22** If moreover the g_a are reversible, pairs are fixed by joint local readings, and a pair stays an ordinary pair whatever is read elsewhere (your sheet 5, P4), all states and laws being made of cells, contacts and products => for n>=3 exactly n complex quantum bits. So neither "free turning" nor three numbers nor any continuity is a premise.
+**1.23** With "nothing covert" (NC0) in place of "pairs are fixed by joint local readings": n real or n complex quantum bits; does Rec for every question on every pair in contact close your gap (both kinds of coupling in the real case)?
+**1.24** Which parts of (Q) and (Rec) follow from the others or can be weakened (the common midpoint c; r and r'; "off")? One world violating only (Rec), one violating only (Q).
+**Judge**: is free turning smuggled in? What is known (Alfsen-Shultz; Niestegge; Barnum-Mueller-Ududec; Masanes-Mueller)? Exact wording.

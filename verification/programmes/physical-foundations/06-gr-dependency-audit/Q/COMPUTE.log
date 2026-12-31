@@ -1,0 +1,2 @@
+Program 1: short script checking that each quote in deps.csv is on its cited line, has <=15 words, and each row has 7 fields. Run twice, <1 s each. First run found one quote containing the separator; replaced; second run clean. Script then removed.
+Program 2: none. (Small text-replacement scripts edited deps.csv and RETURN.md; no computing.)

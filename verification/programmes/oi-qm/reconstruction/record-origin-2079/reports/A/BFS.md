@@ -1,0 +1,7 @@
+# BFS (written before any computation)
+1. Recurrence: powers of a self-map T of a compact body have a limit P with P^2=P; T is one-to-one on P(body). Expect: true, survivors reversible for free. Cheapest refutation of its USE: survivors may be classical bits (principle 1 lost) or contain no products.
+2. Measure-and-note world: contacts look at e_a and then act on the recorder; pairs only mixtures of products. Expect: a, b, c, d, 1, 3 hold for ANY symmetric strictly convex body, e fails. Refutation: d might fail for lack of a blank sharp start (try maps that flatten the recorder).
+3. Uniform undo test: one procedure S that brings back every sharp pair a x b, tested by the questions e_a, e_b only. Expect: gives e if local readings fix states. Refutation: hidden numbers.
+4. Inverse by repetition (Dirichlet count). Expect: inverse is a limit of repetitions, so "the inverse is a contact" is free once g is onto. Refutation: g with fading; exactness needs "limits of laws are laws".
+5. f from e: with nothing hidden, repeat the extended contact. Expect true. With hidden numbers: a three-cell number that the contact erases; refutation: principle 3 or 4 may forbid it.
+6. Lasting copy: a restored cell is sharp, so product by principle 3; linearity forces the copy to be constant unless the body splits into classical sectors. Expect true, exception exactly classical sectors. Refutation: central symmetry might leave v x Lv constant (true only in dimension 1).

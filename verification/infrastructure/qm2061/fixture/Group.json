@@ -1,0 +1,28 @@
+{
+  "graph": {
+    "QmQuota": [
+      "Std"
+    ],
+    "QmClose": [
+      "QmQuota"
+    ]
+  },
+  "source": {
+    "QmQuota": "5006bdf2c63843f9d39bbbcb971a79b2d9ba8020e064a2641e3bc01eb1e67458",
+    "QmClose": "9f21f04d2bb45c25e8fa33fe1937b4a3686ba21ef1c7eaee9982d784b56e7e38"
+  },
+  "targets": {
+    "QmDemo.bound": {
+      "module": "QmQuota",
+      "statement": "∀ (a b : Nat) (h : a ≤ b), a ≤ b",
+      "axioms": []
+    },
+    "QmDemo.extend": {
+      "module": "QmClose",
+      "statement": "∀ (a b c : Nat) (h : a ≤ b) (k : b ≤ c), a ≤ c",
+      "axioms": []
+    }
+  },
+  "revision": "initial",
+  "inventory": "5e6e23c2924244ad63df9df2e72a5a974af90d47f4f8c83583f3db8d7465a129"
+}

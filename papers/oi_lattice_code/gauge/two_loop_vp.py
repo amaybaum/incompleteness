@@ -1,5 +1,10 @@
+# STATUS: historical calculation, kept unchanged; review pending. It uses an earlier input for the
+# integral of SM.md section 6.1 (23.36). Its output is not evidence for a claim of the papers.
 """
 Two-loop VP v3: extrapolation, momentum-dependent Π_s, missing diagrams.
+
+Superseded; see AB_derivation/README.md and SM.md §6.2. The factor 23.25 is the
+input of this calculation; the integral of SM.md §6.1 is 23.36.
 """
 import numpy as np
 import time
