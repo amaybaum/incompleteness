@@ -1,0 +1,5 @@
+# Focused preparation-geometry runner
+
+The local metadata check at 20:59:07 UTC confirmed Lean v4.33.0 at `d8b18978322de05a8f3dba51ef03cf5461676c17`, Lake `5.0.0-src+d8b1897`, and the Mathlib checkout at `db584cd6d46c92f209a44c0f1c829460d327499d`. The existing Lake manifest had SHA-256 `acec4a1429929bed7c968ff5bd83ebfbe7bcc65d4d155bc84c56f923d3e1bd53`. The same manifest hash was read after checking. [Pinned environment record](https://github.com/amaybaum/incompleteness/blob/de98d7b60ba524affe7728696becbaa49a9aa816/verification/programmes/oi-qm/born/born-geom-full-history-lean-1059-20261210/RUNNER-PREFLIGHT.md#L1)
+
+The three cached imports were `Mathlib.LinearAlgebra.Isomorphisms`, `Mathlib.LinearAlgebra.Dual.Lemmas` and `Mathlib.Data.Fintype.Card`. The preparation-geometry source was checked directly from its separate result directory using the existing project for import resolution. The cache, project and toolchain were used as provided. The focused check passed. [Exact kernel output](KERNEL-CHECK.txt)
