@@ -11,20 +11,20 @@ P0=np.diag([1.,0]);P1=np.diag([0.,1]);Pp=(I+X)/2;Pm=(I-X)/2
 def g(t): return k3(P0,I,I)+k3(P1,Pp,I)+k3(P1,Pm,R(t))
 CX=np.kron(P0,I)+np.kron(P1,X)
 ts=np.linspace(0,np.pi,41)
-T('helper path: real, orthogonal, commutes with the question',all(np.allclose(g(t)@g(t).T,np.eye(8)) and np.allclose(g(t)@k3(Z,I,I),k3(Z,I,I)@g(t)) for t in ts))
+T('helper path: real, orthogonal, commutes with the question',all(np.allclose(g(t) @ g(t).T,np.eye(8)) and np.allclose(g(t) @ k3(Z,I,I),k3(Z,I,I) @ g(t)) for t in ts))
 T('helper path: starts at nothing, ends at flip x (helper untouched)',np.allclose(g(0),np.eye(8)) and np.allclose(g(np.pi),np.kron(CX,I)))
 plus=np.array([1,1])/2**.5
-T('helper path: quiet start |+> is quiet all the way',all(np.allclose(g(t)@np.kron(np.kron(c,plus),h),np.kron(np.kron(c,plus),h)) for t in ts for c in np.eye(2) for h in np.eye(2)))
+T('helper path: quiet start |+> is quiet all the way',all(np.allclose(g(t) @ np.kron(np.kron(c,plus),h),np.kron(np.kron(c,plus),h)) for t in ts for c in np.eye(2) for h in np.eye(2)))
 T('bare pair: the flip has det -1, so no real path from nothing (exact)',round(np.linalg.det(CX))==-1)
-T('real pair: one hidden number Y*Y (no single-cell reading shows it)',np.allclose(np.kron(Y,Y).imag,0) and all(abs(np.trace(np.kron(Y,Y)@np.kron(a,b)))<1e-12 for a in(I,X,Z) for b in(I,X,Z)))
+T('real pair: one hidden number Y*Y (no single-cell reading shows it)',np.allclose(np.kron(Y,Y).imag,0) and all(abs(np.trace(np.kron(Y,Y) @ np.kron(a,b)))<1e-12 for a in(I,X,Z) for b in(I,X,Z)))
 # 2. qubits meet reciprocity: generator i[f*h/2, .]
 S=[X.astype(complex),Y,Z.astype(complex)]
 def obs(v): return v[0]*I+sum(v[i+1]*S[i] for i in range(3))
-br=lambda a,b:0.5j*(a@b-b@a)
+br=lambda a,b:0.5j*(a @ b-b @ a)
 c=True
 for _ in range(50):
     f,h,k,fp=[obs(rng.normal(size=4)) for _ in range(4)]
-    L=lambda q:0.5j*(np.kron(f,h)@q-q@np.kron(f,h))
+    L=lambda q:0.5j*(np.kron(f,h) @ q-q @ np.kron(f,h))
     c&=np.allclose(L(np.kron(I,k)),np.kron(f,br(h,k))) and np.allclose(L(np.kron(fp,I)),np.kron(br(f,fp),h)) and np.allclose(br(f,f),0)
 T('quantum bits meet reciprocity (50 random contacts)',c)
 # 3. record built from reciprocity: cell z, recorder axis x
@@ -33,9 +33,9 @@ def U(t):
 y0=np.array([1,1j])/2**.5
 rho=lambda v:np.outer(v,v.conj())
 def rec(c,t,r): 
-    v=U(t)@np.kron(c,r); return rho(v).reshape(2,2,2,2).trace(axis1=0,axis2=2)
+    v=U(t) @ np.kron(c,r); return rho(v).reshape(2,2,2,2).trace(axis1=0,axis2=2)
 r0,r1=rec(np.eye(2)[0],np.pi/2,y0),rec(np.eye(2)[1],np.pi/2,y0)
-T('reciprocal contact gives a perfect record, and |+> stays quiet',abs(np.trace(r0@r1))<1e-12 and all(np.allclose(rec(c,t,plus),rho(plus)) for c in np.eye(2) for t in ts))
+T('reciprocal contact gives a perfect record, and |+> stays quiet',abs(np.trace(r0 @ r1))<1e-12 and all(np.allclose(rec(c,t,plus),rho(plus)) for c in np.eye(2) for t in ts))
 # 4. forms: M_f g = -M_g f and M skew => a 3-form. kernel size by number of numbers m
 def ker(w):
     m=w.shape[0]; out=set()
@@ -60,7 +60,7 @@ def add(v):
     if np.linalg.matrix_rank(np.array(s),tol=1e-8)>n: span=s
 for a in gens: add(a)
 for a in gens:
-    for b in gens: add(a@b-b@a)
+    for b in gens: add(a @ b-b @ a)
 T('m=7: the turns generate all 21 turns of so(7), so a record with 5 quiet directions exists',len(span)==21)
 # 5. classical mechanics meets reciprocity: Poisson bracket of f(q,p) h(Q,P), exact polynomials with integers
 from collections import defaultdict
@@ -118,13 +118,13 @@ def so(n):
         for j in range(i): m=np.zeros((n,n));m[i,j]=1;m[j,i]=-1;B.append(m)
     return B
 def curv(B):
-    n=len(B); G=np.array([[-np.trace(a@b)/2 for b in B] for a in B]).real
-    com=lambda a,b:a@b-b@a; rows=[];rhs=[]
+    n=len(B); G=np.array([[-np.trace(a @ b)/2 for b in B] for a in B]).real
+    com=lambda a,b:a @ b-b @ a; rows=[];rhs=[]
     for a in B:
         for b in B:
             for c_ in B:
-                rows.append((( -np.trace(b@c_)/2)*a-(-np.trace(a@c_)/2)*b).ravel()); rhs.append(com(com(a,b),c_).ravel())
-    A=np.array(rows).ravel();y=np.array(rhs).ravel();l=(A@y)/(A@A); return np.linalg.norm(y-l*A)
+                rows.append((( -np.trace(b @ c_)/2)*a-(-np.trace(a @ c_)/2)*b).ravel()); rhs.append(com(com(a,b),c_).ravel())
+    A=np.array(rows).ravel();y=np.array(rhs).ravel();l=(A @ y)/(A @ A); return np.linalg.norm(y-l*A)
 T('composition test: so(3) passes, so(4), so(5), so(6) fail',curv(so(3))<1e-9 and min(curv(so(n)) for n in(4,5,6))>.5)
 # 9. cooling: which one-cell spectra are closed under all undoable laws of 3 cells (exact)
 def best(l,k,n):  # largest eigenvalue of one cell reachable from k copies
@@ -140,15 +140,15 @@ T('histories: probabilities themselves obey series and parallel rules',all((a+b)
 # 12. a hidden hand (cell 2 mirrored) can't obey reciprocity: the two reactions get opposite relative sign
 def PT(q): return q.reshape(2,2,2,2).transpose(0,3,2,1).reshape(4,4)
 Hzx=np.kron(Z,X).astype(complex)
-L=lambda q:0.5j*(Hzx@q-q@Hzx); Lm=lambda q:PT(L(PT(q)))
-sg=lambda A,q,t:np.trace(A(q)@t).real/4
+L=lambda q:0.5j*(Hzx @ q-q @ Hzx); Lm=lambda q:PT(L(PT(q)))
+sg=lambda A,q,t:np.trace(A(q) @ t).real/4
 a=(sg(L,np.kron(I,Y),np.kron(Z,Z)),sg(L,np.kron(Y,I),np.kron(X,X))); b=(sg(Lm,np.kron(I,Y),np.kron(Z,Z)),sg(Lm,np.kron(Y,I),np.kron(X,X)))
 T('hidden hand: relative sign of the two reactions flips, so no common reciprocal law',abs(a[0]*a[1]+b[0]*b[1])<1e-12 and abs(a[0]*a[1])>.9)
 # 13. three-level cells (condition 1 dropped) meet reciprocity too
 c=True
 for _ in range(20):
     f,h,k,fp=[(lambda m:m+m.conj().T)(rng.normal(size=(3,3))+1j*rng.normal(size=(3,3))) for _ in range(4)]
-    H=np.kron(f,h); L3=lambda q:0.5j*(H@q-q@H); e3=np.eye(3)
+    H=np.kron(f,h); L3=lambda q:0.5j*(H @ q-q @ H); e3=np.eye(3)
     c&=np.allclose(L3(np.kron(e3,k)),np.kron(f,br(h,k))) and np.allclose(L3(np.kron(fp,e3)),np.kron(br(f,fp),h))
 T('three-level quantum cells meet reciprocity',c)
 print('all as expected' if all(ok) else 'NOT as expected')

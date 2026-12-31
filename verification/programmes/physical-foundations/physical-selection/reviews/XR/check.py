@@ -4,14 +4,14 @@ rng=np.random.default_rng(7); ok=[]
 def T(n,c): ok.append(bool(c)); print(('ok   ' if c else 'FAIL ')+n)
 I=np.eye(2,dtype=complex); X=np.array([[0,1],[1,0]],complex); Y=np.array([[0,-1j],[1j,0]]); Z=np.diag([1,-1]).astype(complex)
 P=[I,X,Y,Z]; kr=np.kron; tr=np.trace
-br=lambda a,b:0.5j*(a@b-b@a)
+br=lambda a,b:0.5j*(a @ b-b @ a)
 def herm(n): m=rng.normal(size=(n,n))+1j*rng.normal(size=(n,n)); return m+m.conj().T
-def expm(H,t): w,v=np.linalg.eigh(H); return (v*np.exp(-1j*t*w))@v.conj().T
+def expm(H,t): w,v=np.linalg.eigh(H); return (v*np.exp(-1j*t*w)) @ v.conj().T
 
 # 1. "Fully known" must mean "on the boundary". Three-level cells: pure states have no memory, exact question, (R) for all f,h
 c=True
 for _ in range(20):
-    f,h,k,g=[herm(3) for _ in range(4)]; e3=np.eye(3); L=lambda q:0.5j*(kr(f,h)@q-q@kr(f,h))
+    f,h,k,g=[herm(3) for _ in range(4)]; e3=np.eye(3); L=lambda q:0.5j*(kr(f,h) @ q-q @ kr(f,h))
     c&=np.allclose(L(kr(e3,k)),kr(f,br(h,k))) and np.allclose(L(kr(g,e3)),kr(br(f,g),h)) and np.allclose(br(f,f),0)
 v=np.zeros(9); v[0]=v[4]=2**-.5; rho=np.outer(v,v); m1=rho.reshape(3,3,3,3).trace(axis1=1,axis2=3)
 T('three-level cells: (R) for every pair of questions',c)
@@ -28,27 +28,27 @@ Mz=np.zeros((6,6));
 for j in (2,4): Mz[j+1,j]=1; Mz[j,j+1]=-1          # times i on c1, c2
 E=np.zeros((6,6)); E[0,1]=E[1,0]=1                    # multiplication by Z on the pair {1,Z}
 Pi=np.diag([1,1,0,0,0,0.])
-Lgen=kr(E,Mz)+kr(Mz,E)                               # n@1->Z-linked etc., as a map of states
+Lgen=kr(E,Mz)+kr(Mz,E)                               # n @ 1->Z-linked etc., as a map of states
 def U(t): return expm(kr(Z,Z)/2,t)
-def rnd2(): w=rng.normal(size=(4,4))+1j*rng.normal(size=(4,4)); r=w@w.conj().T; return r/tr(r).real
-def tab(r): return np.array([[tr(r@kr(a,b)).real for b in P] for a in P])
+def rnd2(): w=rng.normal(size=(4,4))+1j*rng.normal(size=(4,4)); r=w @ w.conj().T; return r/tr(r).real
+def tab(r): return np.array([[tr(r @ kr(a,b)).real for b in P] for a in P])
 def ex(A,t): 
-    w,V=np.linalg.eig(A); return ((V*np.exp(w*t))@np.linalg.inv(V)).real
+    w,V=np.linalg.eig(A); return ((V*np.exp(w*t)) @ np.linalg.inv(V)).real
 c=True; t=.7; F=ex(Lgen,t)
 for _ in range(40):
     a,b=[(lambda q:q/np.linalg.norm(q))(rng.normal(size=2)+1j*rng.normal(size=2)) for _ in range(2)]
-    r=rnd2(); s=(J(a)@tab(r)@J(b).T).ravel(); s2=(J(a)@tab(U(t)@r@U(t).conj().T)@J(b).T).ravel()
-    c&=np.allclose(F@s,s2)
+    r=rnd2(); s=(J(a) @ tab(r) @ J(b).T).ravel(); s2=(J(a) @ tab(U(t) @ r @ U(t).conj().T) @ J(b).T).ravel()
+    c&=np.allclose(F @ s,s2)
 T('shared-axis world, m=5: one linear contact for all choices of lines (40 random pairs)',c)
 T('shared-axis world: the contact has rates f*M_h, M_f*h with f=h=axis; M_f fixes the axis only; yet m=5 (exact)',
-  np.array_equal(Lgen.T@kr([1,0,0,0,0,0],[0,0,1,0,0,0]),kr([0,1,0,0,0,0],Mz.T@np.array([0,0,1,0,0,0.]))) and np.linalg.matrix_rank(Mz)==4)
+  np.array_equal(Lgen.T @ kr([1,0,0,0,0,0],[0,0,1,0,0,0]),kr([0,1,0,0,0,0],Mz.T @ np.array([0,0,1,0,0,0.]))) and np.linalg.matrix_rank(Mz)==4)
 q=lambda n:(np.abs(n[0])**4+np.abs(n[1])**4)**.25
 T('shared-axis world: body with fourth-power norm is no ellipsoid (parallelogram rule fails)',
   abs(q([1,1])**2+q([1,-1])**2-2*q([1,0])**2-2*q([0,1])**2)>.5)
 
 # 3. Quiet-plane theorem on quantum bits: half turn about w after "yes": quiet starts are w,w' only, and they turn the cell oppositely
 Cn=kr((I+Z)/2,I)+kr((I-Z)/2,X); B={}
-ap=lambda r:Cn@r@Cn.conj().T
+ap=lambda r:Cn @ r @ Cn.conj().T
 def part(r,k): r=r.reshape(2,2,2,2); return r.trace(axis1=1,axis2=3) if k==0 else r.trace(axis1=0,axis2=2)
 c=True
 for s in (1,-1):
@@ -80,15 +80,15 @@ T('speed f^3 instead of f: two mixtures of the centre would drive the recorder d
 
 # 7. smaller and larger joint state sets for quantum-bit cells
 PT=lambda r:r.reshape(2,2,2,2).transpose(0,3,2,1).reshape(4,4)
-p=(I+X)/2; V=expm(kr(Z,Z)/2,np.pi/2); r=V@kr(p,p)@V.conj().T
+p=(I+X)/2; V=expm(kr(Z,Z)/2,np.pi/2); r=V @ kr(p,p) @ V.conj().T
 T('only unlinked mixtures allowed: the contact leaves them (negative partial transpose)',np.linalg.eigvalsh(PT(r)).min()<-.4)
-W=PT(r).astype(complex); W2=V@W@V.conj().T; worst=9.
-W3=V.conj().T@W@V; best=9.
+W=PT(r).astype(complex); W2=V @ W @ V.conj().T; worst=9.
+W3=V.conj().T @ W @ V; best=9.
 for R in (W2,W3):
     for _ in range(4000):
         a,b=[(lambda q:q/np.linalg.norm(q))(rng.normal(size=2)+1j*rng.normal(size=2)) for _ in range(2)]
-        best=min(best,(kr(a,b).conj()@R@kr(a,b)).real)
-lo=min((kr(a,b).conj()@W@kr(a,b)).real for a,b in [[(lambda q:q/np.linalg.norm(q))(rng.normal(size=2)+1j*rng.normal(size=2)) for _ in range(2)] for _ in range(4000)])
+        best=min(best,(kr(a,b).conj() @ R @ kr(a,b)).real)
+lo=min((kr(a,b).conj() @ W @ kr(a,b)).real for a,b in [[(lambda q:q/np.linalg.norm(q))(rng.normal(size=2)+1j*rng.normal(size=2)) for _ in range(2)] for _ in range(4000)])
 T('all tables with chances >= 0 allowed: the contact makes a negative chance',lo>-1e-9 and best<-.1)
 
 # 8. classical spins: readings of the recorder after the contact are new readings of the cell

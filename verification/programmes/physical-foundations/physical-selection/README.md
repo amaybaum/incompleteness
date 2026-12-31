@@ -70,15 +70,22 @@ After that at most five lines are taken into depth. Each states its proposition,
 
 ## Depth stage
 
-Chosen after all five first returns were fixed. Each line states its proposition, its counterexample search and its stopping rule first.
+Chosen after all five first returns were fixed, then reordered by the owner on 31 December 2026 (received by 11:31 UTC). Extract, verbatim:
 
-| Line | Programme | Proposition to prove or refute | Decision served | Stops when |
-|---|---|---|---|---|
-| D1 | P1, P3 | If observers and everything they meet are made of one kind of matter with undoable contacts, then beyond-quantum carriers are excluded, and some need of observers forces the quantum side | Can the integrated hypothesis be saved in a universal form? | a proof in a stated class, or a classical rival for every candidate |
-| D2 | P1 | One gradual contact with a quiet third state fixes the shape of a quantum bit (second reading of the review's theorem). Then: can "a fully known part is linked to nothing" be replaced by something weaker? | Which assumptions of the reconstruction are really needed? | a verdict and one decided variant |
-| D3 | P2 | There is a simple classical reversible law with energy, sound, and records that can be written, read and used in gates at a fixed density of errors | Do observer capabilities exclude classical laws? | one working device with controls, or an impossibility proof in a class |
-| D4 | P4 | Finite cells limit the size of quantum computers. A static far force needs starts that obey a constraint out to infinity | Is there an empirical difference? What extra premise does gravity need? | the count of stored answers is settled; one theorem and one example |
-| D5 | P2 | An exact positive local energy excludes moving bodies, or undamped long waves, for one field | Which feature must a microscopic law have? | a proof, a counterexample, or a complete finite range |
+> I want the depth investigations to distinguish the selection of a unique microscopic law from the selection of a universal effective physical theory. Multiple underlying laws producing the same quantum-compatible observable physics would be a successful outcome for OI.
+
+| Line | Priority set by the owner | Proposition to prove or refute | Stops when |
+|---|---|---|---|
+| E1 | 1 Quantum universality | Some physically justified large-scale limit, averaging or repeated composition drives different theories towards the quantum structure, and not towards a classical or beyond-quantum one | each of five flows has a verdict, and the best one an exact theorem or a counterexample |
+| D1 | 2 Unavoidable measurement disturbance | Where every contact is an undoable law of one kind of carrier, more information always costs a named capability, whatever apparatus is added | a proof in a stated class, a counterexample, or the smallest extra premise |
+| D2 | 3 Physical composition | First a second reading of the review's contact theorem. Then: composition alone gives "a part in a boundary state is linked to nothing", or complex cells | a verdict and one decided variant |
+| D3 | 4 Natural vacuum and propagation | A simple reversible law has an ordered background that forms by itself, survives a fixed density of errors and carries signals much farther than any prepared structure | one law with controls, or an obstruction in a class |
+| D4 | 5 Common limiting speed | Two interacting species in one candidate law get the same limiting speed by a common mechanism | an exact example, or a counterexample to each mechanism |
+| D5 | check of a separate result | The cost of a signal through empty space under the rounded rule grows in proportion to the distance (statement obtained separately by Codex, relayed by the owner; its proof and program were not available here) | a Lean lower bound, one checked construction, and the 128 laws classified |
+
+Postponed, not dropped: a maximal size of quantum computers as a test; where a far force must come from; energy against motion for one field.
+
+P3 goes on in #2147.
 
 ## Results so far
 
@@ -89,7 +96,8 @@ Support: **L** machine-checked in Lean, **P** proof on paper, **F** complete fin
 - Any statement "there is a body, a signal, a reader", made about cell contents, holds for a reversible classical law exactly if it holds for its quantised copy (P, P2A).
 - To any law with observers a further kind of matter with another speed can be added without changing the old histories (L, P4A). So existence conditions never force a property that *all* kinds must share, such as one speed, gravity or a quantum limit.
 - One local law and the same two toy observers show Bell values 2, 14/5 or 4, depending only on a prepared table (F, P1B).
-- *Consequence:* only a prohibition ("nobody can ever …") or a condition on *every* carrier can select. The integrated hypothesis has to be stated in such a universal form.
+- *Consequence:* a list of things that exist cannot select. What can select is a prohibition, or a condition on *every* carrier the observer can use: a symmetry, a rule of composition, a requirement of stability. A large-scale limit shared by many laws is a further way, and it needs no unique law. Each has to separate quantum behaviour from its rivals.
+- *Open:* whether sectors that observers cannot reach matter for what they observe, or only for the question which law is true (D1).
 
 **2. How little physics is enough for a quantum bit?** Conditional results.
 - Two questions, the second certain in one way only, and a contact that copies the first while the old second answer returns in a comparison: the states form exactly a circle and the Bell value is at most 2√2 (L for shape and bound, P for the pair; P1B). Exact version only.

@@ -76,7 +76,7 @@ say("twelve rounds on one device: every round recorded, scratch renewed, one dig
 rows=[p for p in it.product(pm,repeat=3) if p[0]*p[1]*p[2]==1]; cols=[p for p in it.product(pm,repeat=3) if p[0]*p[1]*p[2]==-1]
 best=max(sum(R[r][c]==C[c][r] for r in range(3) for c in range(3)) for R in it.product(rows,repeat=3) for C in it.product(cols,repeat=3))
 say("square task (always win): definite answers win at most 8 of 9",best==8)
-X=np.array([[0,1],[1,0]],complex);Z=np.diag([1,-1]).astype(complex);Y=1j*X@Z;I=np.eye(2)
+X=np.array([[0,1],[1,0]],complex);Z=np.diag([1,-1]).astype(complex);Y=1j*X @ Z;I=np.eye(2)
 sq=[[np.kron(X,I),np.kron(I,X),np.kron(X,X)],[np.kron(I,Z),np.kron(Z,I),np.kron(Z,Z)],[np.kron(X,Z),np.kron(Z,X),np.kron(Y,Y)]]
 eq=lambda a,b:np.array_equal(a,b); I4=np.eye(4)
 okm=all(eq(sq[r][0] @ sq[r][1] @ sq[r][2],I4) for r in range(3)) and all(eq(sq[0][c] @ sq[1][c] @ sq[2][c],(-I4 if c==2 else I4)) for c in range(3))
@@ -87,7 +87,7 @@ for s in it.product(pm,repeat=9):
     if all(s[r].prod()==1 for r in range(3)) and [s[:,c].prod() for c in range(3)]==[-1,-1,1]: flip=s;break
 comm=all(eq(sq[r][c] @ sq[r][d],sq[r][d] @ sq[r][c]) and eq(sq[c][r] @ sq[d][r],sq[d][r] @ sq[c][r]) for r in range(3) for c in range(3) for d in range(3))
 bell=np.eye(4).reshape(-1)/2
-agree=all(abs(bell@np.kron(sq[r][c],sq[r][c].T)@bell-1)<1e-12 for r in range(3) for c in range(3))
+agree=all(abs(bell @ np.kron(sq[r][c],sq[r][c].T) @ bell-1)<1e-12 for r in range(3) for c in range(3))
 say("square task: quantum pair always wins (exact Pauli products, equal results on a linked pair)",okm and flip is not None and comm and agree)
 # one use of a box a xor b = x and y (values 0/1); find a wiring for the square task
 def wiring():
@@ -136,9 +136,9 @@ def auts(G):
             if x not in im and all(G[x,im[t]]==G[base[k],base[t]] for t in range(k)): rec(im+[x])
     rec([]); return out
 for ms,n in (((2,),8),((2,2),128),((1,1),24)):
-    V=verts(ms); say(f"questions per carrier {ms}: frame balanced, {n} undoable changes",(V.T@V==len(V)*np.eye(V.shape[1])).all() and len(auts(V@V.T))==n)
+    V=verts(ms); say(f"questions per carrier {ms}: frame balanced, {n} undoable changes",(V.T @ V==len(V)*np.eye(V.shape[1])).all() and len(auts(V @ V.T))==n)
 bits=list(it.product(pm,repeat=4))
-P=auts(verts((2,2))@verts((2,2)).T)
+P=auts(verts((2,2)) @ verts((2,2)).T)
 inter=0
 for p in P:
     f=lambda v:bits[p[v]]
@@ -147,10 +147,10 @@ for p in P:
         src={i//2 for i in range(4) if dep(o,i)}
         inter+=len(src)>1
 say("two box carriers: in all 128 no new answer depends on both old carriers",inter==0)
-V=verts((1,2)); G=V@V.T; b3=list(it.product(pm,repeat=3)); A=auts(G)
+V=verts((1,2)); G=V @ V.T; b3=list(it.product(pm,repeat=3)); A=auts(G)
 say(f"classical note with a box carrier: {len(A)} changes, the note never depends on the carrier",
     len(A)==128 and all(len({b3[p[v]][0] for v in range(8) if b3[v][0]==c})==1 for p in A for c in pm))
-V=verts((1,1)); A=auts(V@V.T); b2=list(it.product(pm,repeat=2))
+V=verts((1,1)); A=auts(V @ V.T); b2=list(it.product(pm,repeat=2))
 say("control: two classical bits do have a reading change",any(all(b2[p[v]]==(b2[v][0],b2[v][0]*b2[v][1]) for v in range(4)) for p in A))
 def vec(p):   # p[x,y]: list of (a,b,weight); coordinates (1,s1,s2) x (1,t1,t2)
     M=np.zeros((3,3)); M[0,0]=1
@@ -166,8 +166,8 @@ say("squared length: definite product 9, linked box pair 5, so no undoable chang
 CN=np.array([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]],complex)
 Pl=[I,X,Y,Z]
 def read(v):   # v=(x,y,z) carrier, z is the read question; note starts at +
-    r=sum(c*p for c,p in zip((1,)+tuple(v),Pl))/2; q=np.kron(r,np.diag([1,0])); q=CN@q@CN.T
-    return np.array([[np.trace(q@np.kron(a,b)).real for b in Pl] for a in Pl])
+    r=sum(c*p for c,p in zip((1,)+tuple(v),Pl))/2; q=np.kron(r,np.diag([1,0])); q=CN @ q @ CN.T
+    return np.array([[np.trace(q @ np.kron(a,b)).real for b in Pl] for a in Pl])
 base=[read(v)-read((0,0,0)) for v in ((1,0,0),(0,1,0),(0,0,1))]
 say("control: quantum contact reads z and loses nothing (rank 3)",np.linalg.matrix_rank(np.array([b.ravel() for b in base]))==3 and read((0,0,1))[0,3]==1 and read((0,0,-1))[0,3]==-1)
 # plain note, box corners: conditional weights g, h with g*m+ = h*m- force g=h=0
