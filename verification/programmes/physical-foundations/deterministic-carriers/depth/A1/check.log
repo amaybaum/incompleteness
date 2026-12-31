@@ -1,0 +1,31 @@
+   values per cell : 85 
+   contact is one to one : 64 
+law L: class | number of experiments | attainable by one device | (classes, dimension)
+   no probe : (1, '', (1, 0)) 
+   blind, <=2 probes (u,v never known) : (7, 'h', (2, 1)) 
+   one known probe : (9, 'h x p', (8, 5)) 
+   one probe, v unknown : (5, 'h x p', (8, 5)) 
+   two known probes : (61, 'h x p (x,p) x+p', (8, 7)) 
+   two probes, v unknown : (19, 'h x p (x,p) x+p', (8, 7)) 
+   (x,p): each pair of cases separable with one probe / one device : (True, False) 
+   kind 1: g changes the chances of any experiment, any class : False 
+   kind 2: x changes what a definite probe carries away : True 
+           yet no chance of any blind experiment depends on x : False 
+   kind 4: h is read by every one-probe experiment, together with x or with p : True 
+   kind 3: with one probe no device gives x and also p : False 
+   kind 5: two probes give both : True 
+   variant 'v used up': both known / v unknown, up to 6 probes : ([False, True], [False, False, False, False, False, False]) 
+   record x=0,h=0: possible contents, classes for kit {second probe later by one}, {by two}, {none} : [(4, 2), (4, 1), (4, 1)] 
+   square value for b=1/2, 7/10, 1 : [(True, Fraction(2, 1)), (True, Fraction(14, 5)), (True, Fraction(4, 1))] 
+   the law gives these means : True 
+   ordinary description for b=1/2: all weights (1+sx+tp)/4 >= 0 : 0 
+   two-level quantum states at b=1/sqrt2: smallest eigenvalue 0, value 2 sqrt2 : (True, True) 
+   400 random reversible contacts: always one experiment tells all classes; with hidden classes too : (True, True) 
+   loss-free per packet, silent copies: classes, single experiment : (4, None) 
+   256 rules, room 3, deadline <=3: (all separable, one device, simplex) : {(False, True, True): 40, (False, False, True): 16, (True, True, True): 160, (True, False, False): 4, (True, False, True): 36} 
+   not a simplex : [10, 80, 175, 245] 
+   rule 10, deadline <=4: classes, one device, simplex; dimension : ((8, False, False), 6) 
+   rule 10 by deadline 1..5: (classes, one device, simplex) : [(4, True, True), (8, False, False), (8, False, False), (8, False, False), (8, True, True)] 
+   rule 10: the one relation (contents 110+101 against 100+111, cells left to right) : True 
+   16 rules with always readable outward influence: one quiet device suffices : (16, True) 
+all as expected

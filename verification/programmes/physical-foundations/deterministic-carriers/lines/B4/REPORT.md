@@ -6,8 +6,8 @@
 
 1. **A local deterministic law with finitely many values can show S > 2 without signals if observers come in copies.** The smallest example made here has 8 layers and gives S = 5/2 with a truly quantum table. The avoided Bell assumption is only (1), the single record.
 2. **The same law shows the forbidden table just as well.** The negative control, also S = 5/2, needs the same 8 layers and a different matching table. The value 4 needs 2 layers. Nothing found in this road selects quantum values.
-3. **Copies are too expensive (exclusion).** If each copy is a pattern of its own and notebooks must agree when compared as wholes, the number of copies must grow exponentially with the number of rounds. In bounded or even steadily growing space this fails after finitely many rounds.
-4. **Leaving the copies implicit does not help either (exclusion).** If the contents of the carriers fix the frequencies seen in a run, carriers of v cells with b bits each can be freely linked only up to n = 2vb + 1. Quantum theory has no such limit.
+3. **Copies that never end and split equally are too expensive (exclusion).** If copies may end, four are enough for ever, but then assumption (4) is given up too (`reviews/X2`). If each copy is a pattern of its own and notebooks must agree when compared as wholes, the number of copies must grow exponentially with the number of rounds. In bounded or even steadily growing space this fails after finitely many rounds.
+4. **Leaving the copies implicit does not help either (exclusion).** If the contents of the carriers fix the frequencies seen in a run, carriers of v cells with b bits each can be freely linked only up to n = 2vb + 1. Quantum theory has no such limit. This assumes that no chance enters through the start, that all links are free and that the medium between the carriers holds nothing.
 5. **Linear laws over a finite field split observers by themselves, but without new records.** All copies carry the same record, and no pattern can choose a question. The different theory with one amplitude for each joint configuration goes beyond quantum theory: its linked pair allows no probabilities at all, or the value 4.
 
 So this is a credible mechanism for S > 2, not a credible origin of quantum matter.
@@ -95,6 +95,6 @@ In all rows (2) free settings, (3) no influence in time and (4) all runs counted
 
 ## 8. Recommendation
 
-Stop this road as an origin of quantum matter: it needs unjustified fine-tuning (matching table, counting rule) and fails for growing size. Keep the two theorems as scoped exclusions. If depth is wanted, one proposition: *the price of copies holds with a positive rate also when copies split unequally and are re-sorted later.* Smallest case: two rounds, one copy splitting into two and another not splitting. Stop at a proof from the parallel-repetition theorem or at a law with polynomially many copies.
+Stop this road as an origin of quantum matter: it needs unjustified fine-tuning (matching table, counting rule) and fails for growing size. Keep the two theorems as scoped exclusions. If depth is wanted, one proposition: *the price of copies holds with a positive rate also when copies split unequally and are re-sorted later, if no copy ends and all copies are satisfied.* Without these two conditions it is false (`reviews/X2`). Smallest case: two rounds, one copy splitting into two and another not splitting. Stop at a proof from the parallel-repetition theorem or at a law with polynomially many copies.
 
 Files: `Copies.lean` (Mathlib, no sorry, standard axioms), `check.py` (about 2 s), `modal.py`, `work/` (table search). Checked by its author only.

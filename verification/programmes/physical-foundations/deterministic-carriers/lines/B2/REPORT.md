@@ -1,14 +1,14 @@
 # B2: one carrier and small groups in one place
 
-*Research record by one AI participant, no second reader. Nothing adopted; no premise or status changes.* Tags: [Lean] [proof] = on paper, by me; [finite] complete check; [numerical]; [memory] known result, not looked up. U universal, C construction, O open.
+*Research record by one AI participant, no second reader. Corrected after opponent review X2. Nothing adopted; no premise or status changes.* Tags: [Lean] [proof] = on paper, by me; [finite] complete check; [numerical]; [memory] known result, not looked up. U universal, C construction, O open.
 
 **Fixed before computing.** *Proposition:* a finite deterministic carrier that meets T, E, R, G of #2148 D7 is a digit; with known equipment its questions never exclude each other. *Smallest example sought:* one two-valued carrier with three exclusive questions, or a pair with the Peres–Mermin square, under one lattice law and every equipment pattern. *Smallest counterexample sought:* a finite carrier that meets all four premises and is no digit. *Stop:* proof, construction, or a reason why one place cannot decide the owner's question.
 
 ## 1. Answer
-1. **Exclusion.** Finitely many contents and T, E, R, G exactly: the carrier is a digit [Lean, U]. Growing equipment does not help.
+1. **Exclusion.** Finitely many contents and T give finitely many pure states [Lean, `reviews/X2`, U]. With E, R and G as well the carrier is a digit [Lean, U]. The step between the two theorems is on paper. Growing equipment does not help.
 2. **Copying.** If contacts lose nothing and equipment is known, one experiment answers all questions [Lean, U]. Exclusive questions then need loss, unknown surroundings, or both.
-3. **A construction exists, and it proves too much.** Law W (section 4) gives pairs that behave exactly like two quantum bits under all Pauli questions, the square included, for every visible pattern [proof, C; tested exactly]. But the quantum table is written into the law by hand. The same recipe carries non-quantum carriers equally well.
-4. **One place cannot decide the central question.** In one place *every* carrier with finitely many contents has an exact Hilbert-space description, and every one is a digit with limited access (section 5). Only parted wings discriminate, and there the known limit S ≤ 2 holds for such laws.
+3. **A construction exists, and it proves too much.** Law W (section 4) gives single cells that behave exactly like one four-level carrier under all Pauli questions, the square included, for every visible pattern [proof, C; tested exactly]. Carriers in different cells never interact, so composition isn't covered. And the quantum table is written into the law by hand. The same recipe carries non-quantum carriers equally well.
+4. **One group of fixed size in one place cannot decide the central question.** There *every* carrier with finitely many contents has an exact Hilbert-space description, and every one is a digit with limited access (section 5). Two things discriminate: parted wings, where the known limit S ≤ 2 holds for such laws, and growing groups with a fixed number of cells per carrier, where the memory needed grows like the square of the number (Karanjai, Wallman and Bartlett, arXiv 1802.07744; `lines/B3`).
 
 **So this line has no candidate for the owner's question.** W is an existence statement about access, not naturally occurring quantum matter.
 
@@ -33,7 +33,7 @@
 | Way out | What the law must supply |
 |---|---|
 | Finite set of states, like the 6 or 60 stabiliser labels: E and R hold, T and G fail [finite] | It must refuse some tests that would have proper chances, and the joint question "not both". So such matter lacks the very feature that forced quantum behaviour in D7 |
-| E fails | No state is ever certain of its own question |
+| E and R fail together | Some pure state has no question without a corner. With T a certain question always exists (`reviews/X2`) |
 | Unlimited contents | A carrier without fixed size |
 | Approximation with error e | Few contents, see A3. The real cost lies in access, not in number |
 
@@ -41,7 +41,7 @@
 
 ## 3. When can a restriction protect itself?
 **C1. Copying** [Lean `one_experiment_tells_all`, U]. *A room holds contents S. Known, definite equipment is sent in, in any order; what leaves is read. (a) What stays and what leaves together determine what was there. (b) Any two contents can be told apart by some equipment. Then one fixed experiment tells all contents apart.*
-- (a) follows from a reversible law if everything that leaves is read. (b) costs nothing: contents that nothing tells apart have no effect on readers. "Can be sent in, in turn" is extra. A similar statement for reversible automata is known [memory].
+- (a) follows from a reversible law if everything that leaves is read. (b) costs nothing if (a) holds for whole experiments. If contact is loss-free only packet by packet, the difference can pass into a silent copy, and exclusion stays for ever [Lean, `depth/A1`]. "Can be sent in, in turn" is extra. A similar statement for reversible automata is known [memory].
 - *Without (a) it fails:* three contents and two questions that each merge two of them [Lean `loss_excludes`]. This is Moore's effect [memory]. Two contents are not enough [finite: 23 340 machines with two questions, up to three contents].
 - For any law, also an irreversible one: if a corner cell of a carrier influences the outermost site beside it, it is copied there within one tick, as far as it has influence, if all else around that site is known [proof].
 
@@ -49,7 +49,7 @@
 
 **C3. Forgetting needs an irreversible law, or the forgotten acts back** [proof, from Moore's Garden-of-Eden theorem, memory; U]. *Let a law on an infinite lattice be reversible, or only onto. Let the visible part and its supply run without ever noticing a third part, "used-up digits". Then two visible states that differ in finitely many cells never merge.* The visible law is onto, so Moore's theorem applies. Hence no question can make the carrier forget while the waste stays idle for ever. Whether waste that acts back always betrays the forgotten answer when the surroundings are random: O.
 
-**C4. Half-known carriers without loss.** Take two carriers with two digits x, p each, and starts that fix at most a matched half. All contacts that keep the pairing keep the restriction: 60 states, never x and p of one carrier [finite]. *Add one other loss-free contact and both become known.* This assumes that all pairing-keeping contacts are available. All of 200 added contacts did it, 100 of them single exchanges of two contents [numerical]. That it holds for every one rests on the list of permutation groups [memory]. So the restriction needs a law that is linear for this matter. Then it is Spekkens' toy theory (for odd values the stabiliser theory [memory]): explained by ordinary digits, and unable to compute. The rounded law already broke it (#2123).
+**C4. Half-known carriers without loss.** Take two carriers with two digits x, p each, and starts that fix at most a matched half. All contacts that keep the pairing keep the restriction: 60 states, never x and p of one carrier [finite]. *Add one other loss-free contact and both become known.* This assumes that all pairing-keeping contacts are available. All of 200 added contacts did it, 100 of them single exchanges of two contents [numerical]. That it holds for every one rests on the list of permutation groups [memory]. So if all pairing-keeping contacts occur, no other loss-free contact may occur. Then it is Spekkens' toy theory (for odd values the stabiliser theory [memory]): explained by ordinary digits, and unable to compute. The rounded law already broke it (#2123).
 
 ## 4. Law W
 One line of cells, next value from the cell and its two neighbours, 60 labels, irreversible. Three channels per cell:
@@ -75,7 +75,7 @@ If all three meet and the device is unanswered: the answer follows from the labe
 
 ## 5. Why one place is not enough
 **P1** [proof, U]. *Every carrier or group in one place with finitely many contents, any contacts and any independent supply has an exact quantum description: contents = orthogonal vectors, contacts = the matching operations.* The box carrier has one, too. So "one consistent representation" is empty in one place, unless one adds **tightness**: no more levels than one question can tell values apart. W passes; the box fails. Tightness is my addition and motivated only. The mandatory control table is about parted wings; made from joint contents in one place it would also have such a description.
-**P2** [proof, U]. Each such carrier is an ordinary digit with limited access. So "not a restricted digit" can never be met in one place. The strongest sign left is the square, and it shows memory.
+**P2** [proof, U]. Each such carrier is an ordinary digit with limited access. So "not a restricted digit" can never be met in one place by a group of fixed size. The strongest sign left is the square, and it shows memory.
 
 ## 6. Mechanisms
 The Bell assumptions compare parted wings. In one place none is avoided and none is tested.
@@ -87,7 +87,7 @@ The Bell assumptions compare parted wings. In one place none is avoided and none
 | Law that merges, known equipment | yes | exclusion possible, at most log₂N open answers | C2 |
 | Unknown surroundings for ever | supply assumed fair; use from the law | needed for endless questions | exact fairness |
 | Unreadable hidden part that acts back, reversible | restriction holds only for linear contacts | toy theory | C4 |
-| Hidden part that takes the waste and stays idle | impossible in a reversible law | dead | C3 |
+| Hidden part that takes the waste and stays idle | exact for all patterns: impossible in a reversible law. For up to M meetings of a used digit: possible, at log₂M bits per cell (`reviews/X2`) | limited range only | C3 |
 | Patterns whose equipment is of the same matter | C1 if the equipment is known, C4 if half known | nothing new | C1, C4 |
 | Loss plus supply (W) | only because the table was written in | exact, not natural | section 4 |
 

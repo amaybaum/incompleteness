@@ -4,8 +4,8 @@ Research only. Bell assumption avoided in this line: (3), "the far question has 
 Files: `Sym.lean`, `Extra.lean` (Mathlib, no gaps, standard axioms), `census.py`, `lattice.py`, `check.py` (10 s, all as expected).
 
 ## Answer
-**A symmetry is a natural reason for silence, but only for one question to one pair. It does not lead to quantum values.**
-1. If a sign symmetry is the *only* protection, each fully specified preparation of a pair has S <= 2 or S = 4. Nothing lies between [Lean]. For two wings with one two-valued mark per question, such a preparation is ordinary or stronger than quantum, for any number of questions [proof].
+**A symmetry is a natural reason for silence, but only for one question to one pair. For two wings it does not lead to quantum values above 2. For three wings with one mark per question it can lead to the GHZ table (`reviews/X2`).**
+1. If a sign symmetry is the *only* protection, each fully specified preparation of a pair has S <= 2 or S = 4, if the sign rule of a mark depends on its own question only [Lean]. Otherwise 3 occurs too [Lean, `reviews/X2`]. All silent values above 2 are beyond quantum theory. For two wings with one two-valued mark per question, such a preparation is ordinary or stronger than quantum, for any number of questions [proof].
 2. The symmetry hides the sign of one charge, not the *relative* sign of two charges of one kind. If the relative sign of two carriers can be fixed, silence forces S <= 2, already with separate questions and ordinary notes [Lean].
 3. With joint questions that agree with separate ones (the premises of #2118), the class falls to 2, not to 2 sqrt 2 [Lean, given #2118].
 4. The smallest explicit law reaches S = 4 silently, but five prohibitions and a fair, fresh, independent sign per pair are put in by hand. Removing any one gives signals.
@@ -93,7 +93,7 @@ In all 32 the question takes the whole charge away. So the second question is ex
 ## 7. Strongest objections to these results
 1. **"Every neutral fact can be prepared" is a strong premise.** Without it the theorems say nothing. A law might hide neutral facts too. But then the symmetry is not the reason, and a second reason is needed.
 2. The relative-sign theorem needs a comparison that leaves the link intact. A comparison that disturbs escapes it. The disturbance then needs its own hidden sign, and the question returns one level down.
-3. The class does not cover several marks per answer or three wings. There quantum-compatible and nonclassical behaviour protected by signs exists, but only with the quantum sign written in.
+3. The class does not cover several marks per answer or three wings. There quantum-compatible and nonclassical behaviour protected by signs exists, and in the examples of two wings the sign was written in. For GHZ triples every silent choice of signs is ordinary or quantum (`reviews/X2`).
 4. The grid law has roles (A's half, B's half) written in and is not reversible.
 5. That silence needs fine-tuning is known in general (Valentini; Wood and Spekkens) [memory]. We found no source for "two or four" in our records; novelty was not checked.
 
