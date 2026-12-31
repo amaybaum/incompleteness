@@ -6,7 +6,7 @@
 
 ## Authorization
 
-Owner (`amaybaum`), coordinating Claude session, 31 December 2026, received between 14:42 and 14:55 UTC. Extracts, verbatim:
+Owner (`amaybaum`), coordinating Claude session, 31 December 2026, received after 14:41 and before 14:48 UTC. Extracts, verbatim:
 
 > I authorise immediate execution of two parallel BFS–DFS–Lean investigations within one coordinated research round.
 
@@ -53,17 +53,38 @@ Not opened or used: #2061 and #2073, #2064, the blind part of #2067, neutrino ma
 
 **Controls.** Negative: the silent table 1, 1, 1, ½, which no quantum system produces. Positive: the silent three-laboratory table of #2149 (review X2), which is exactly quantum.
 
-## First lines (independent of each other)
+## First stage: seven independent lines
 
-| Line | Question |
-|---|---|
-| S1 | exclusion: two pairs, three readers; must every hidden trace of the far act become visible? |
-| S2 | construction: a law whose secrets are spread over the whole world, so that a reader who is only a part of it lacks them |
-| S3 | which preparations embedded observers can reach: span, conditioning, composition, balance kept by the law |
-| S4 | quantum compatibility: can a law make and keep the secret signs, for three laboratories and for two pairs with joint tests? |
-| S5 | attack: a general recipe for sending messages through links without a speed limit, and what knowledge it needs |
-| H1 | the half-step from microscopic motion: duration, repetition, handedness, controller |
-| H2 | the sign-free world: does it meet every physically justified condition? |
+Each line worked without the others' results. The coordinating session rebuilt every check script and proof file. All Lean files compile without gaps on the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). **These are first returns.** They haven't been reviewed by a separate opponent yet, and later stages may correct them. No common mechanism was looked for at this stage.
+
+### A. Silent links between far places
+
+| Line | First result | Limits |
+|---|---|---|
+| [S1](lines/S1/REPORT.md) exclusion | Silence alone doesn't force one of two pairs down to 2: a world with S = 4 in both is silent for every plan. If comparisons of two halves are *right* (they agree with the separate answers), S > 2 is excluded exactly when certain starts lie in the span of what readers can prepare. With one half free of hidden marks, (S₁ − 2)(S₂ − 2) ≤ 2 × signal [Lean]. | "Right comparisons" is an extra demand; no law must provide it. |
+| [S2](lines/S2/REPORT.md) construction | A secret spread over the whole world as a parity: any team with too few places learns nothing, exactly [Lean]. S = 4 in both pairs. It works for questions in the same tick. For late questions: if every place can be read or reset by somebody, S ≤ 2 + 4η + ε, where η and ε are the traces left [Lean]. | Uses run out with the unknown digits. Shared secret, partner rule and common tick are written in. |
+| [S3](lines/S3/REPORT.md) reachable preparations | S ≤ 2 + 2 × the chance of contents outside the span of attainable preparations. A balance (*veil*) that one step of the law preserves is never pierced by any record, plan or equipment [Lean, any deterministic law, links of any range]. A small world with S = 4 in both pairs uses it. | That the balance lasts is derived. That it holds at the start isn't. In a finite one-to-one world such a veil leaves no chance events [Lean]. |
+| [S4](lines/S4/REPORT.md) quantum compatibility | **World W**: one deterministic law, finitely many values per site, links of any length. S = 14/5 for each of two independent pairs, again after crossing partners, silent for every reader made of its visible cells, and one Hilbert-space description of all its tests. | The chance table is quantum theory entered by hand. An equally silent twin has S = 4. No contact reaches the waiting digits, by the author's rule. |
+| [S5](lines/S5/REPORT.md) attack | If S > 2 stays silent after every history, n runs need at least 2ⁿ hidden starts [Lean]. Known, reused or closed supplies give a message; so does a touchable far cell that decides who is linked with whom. | A world built to block all of these survives, with six written-in features. |
+
+**The five achievements in W:** a far dependence exists: yes. It changes a microscopic state: yes. It changes observable frequencies: no. A reader can send a message: no, unless someone knows a waiting digit. One quantum description: yes.
+
+### B. The half-step
+
+| Line | First result | Limits |
+|---|---|---|
+| [H1](lines/H1/REPORT.md) origin | A push that turns a small body in equal ticks has a half-step: stop it half-way. But that world is ordinary, so **the half-step alone doesn't give the quantum sign.** Together with a second demand it does, already for two carriers: *the product sign belongs to the question, never to the carriers or their past* [Lean]. | The second demand isn't derived from motion. |
+| [H2](lines/H2/REPORT.md) sign-free opponent | A sign-free world with three digits per carrier has an exact half-step. The second demand in plain words: *two joint answers fix the third.* Each demand alone is met by a sign-free world, both together by none with stored answers [Lean]. Three ordinary questions with one helper already make the exchange, so the half-step reads the sign and doesn't explain it. | The table of questions that exclude each other is supplied. |
+
+**Correction to #2149.** Its sentence that one demand on one carrier would decide holds only inside its own family, where the sign depends on the tests alone. Outside it, H1 and H2 found counterexamples independently.
+
+## Known work found so far
+
+See [`literature/notes.md`](literature/notes.md). Closest to A: Dürr, Goldstein and Zanghì, *absolute uncertainty*; Bendersky and others, who show that computable outputs give a signal; Wood and Spekkens on fine-tuning. Closest to B: Coecke, Edwards and Spekkens, whose group with four elements against its rival with two times two is nearly our half-step against the unsigned exchange. Credit for these ideas is theirs.
+
+## Running it
+
+Each folder has a `check.py` (Python 3 with NumPy, S1 also SciPy) that ends with "all as expected". `control/qcompat.py` is the quantum test used by S4. Lean files need Lean 4 with Mathlib unless they have no import; `S3/World.lean` also imports `S3/Veil.lean`.
 
 ---
 _Generated by [Claude Code](https://claude.ai/code)_

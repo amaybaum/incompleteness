@@ -1,0 +1,25 @@
+ok   both pairs, one start, 20000 ticks, settings from dust: S1, S2 (4.0, 4.0)
+ok   B-team (y1,b1,y2,b2) for each far (x1,x2): largest deviation from 1/16 0.0074
+ok   A turns the address of its half away: B's share of ones 0.48775
+ok   law runs backwards to the start 
+ok   ring of 13: cells needed with 1, 2, 3 uses in one tick [7, 6, 3]
+ok   ring of 29: cells needed with 1, 2, 3 uses in one tick [15, 14, 9]
+ok   ring of 101: cells needed with 1, 2, 3 uses in one tick [51, 50, 41]
+ok   ring of 13: distance (uses + cells) 
+ok   ring of 13: 3 uses, all sets of 2 known cells: even 
+ok   ring of 13: 3 uses and the right 3 cells: signal [1, 6, 9]
+ok   plain parity, two pairs, one tick: b1+b2 = x1+x2 always (y=1) 
+ok   linear dust, 4 uses (s,t±k),(s±k,t), k=1,2,4,8: mean sign [1. 1. 1. 1.]
+ok   nonlinear dust, 4 uses (s,t±k),(s±k,t), k=1,2,4,8: mean sign [0.0023 0.0016 0.0008 0.0025]
+ok   ring of 5: rectangle of 4 uses, mean sign 1/8 = 2^-3 
+ok   ... with one of the 3 cells known: 1/4 
+ok   ring of 5: up to 3 uses in 3 ticks 0.125
+ok   ring of 13, 14 ticks: largest mean sign of 2 and 3 uses (noise about 0.02) (0.0165, 0.0185)
+ok   a secret kept after its note has arrived: C's flip is read with certainty 
+ok   uncertain start, mean sign .9 per cell: 1 use, 51 unknown cells 0.00464
+ok   line: the datum flips the new secret, none earlier, not the other link's, and nothing in B's past 
+ok   ring of 5 (20 unknown digits): after 40 uses with y=0 B reads A's setting (1.0, 'secrets known after about', 20.0, 'uses')
+ok   register: asks outside the reader's past never show, up to 3 asks a side, all orders 30465
+ok   register: A first or B first, S = 4 
+ok   seven cells hold one digit: 2 readers learn nothing, 1 reset does nothing, 3 readers can learn 
+all as expected

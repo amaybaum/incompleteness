@@ -1,0 +1,39 @@
+== 1 closed box source: ring of m two-valued cells, second order, unread; one pair every 3 ticks
+   every single run silent for an even start, S = {(1, 1, np.float64(3.0))} 
+   sampled: 60 unread starts, 2^14 candidates; most wrong tables 13, last at run 21; after run 45: 1366 bits named, 0 wrong
+   bits wrong after calibration = 0 
+   mistakes within 4*2m = True 
+== 2 OI's explicit rule (SM 3.1), ring of L, q values
+   wrong readings of a site by its right neighbour = 0 
+   cases 55940
+   patch of 4 known cells in even surroundings (ring of 9): cells still certain after 0..5 ticks: [4, 2, 0, 0, 0, 0]
+   nothing certain once t >= 4; boundary cell exactly even = (0, True) 
+== 3 which laws let a laboratory close itself: next = f(left, right) - before, two values
+   patterns up to 6 cells that stay certain for ever, whatever is outside (rule, width): [(0, 1), (1, 2), (2, 2), (4, 2), (8, 2), (15, 1)]
+   closing patterns: the four rules 'read one side only if the other shows a given value' and the two constant ones = [0, 1, 2, 4, 8, 15] 
+== 4 additive law with even surroundings: independent digits of a patch of w cells still known after t ticks
+   known digits, w=8, t=0..9 = [16, 14, 12, 10, 8, 6, 4, 2, 0, 0] 
+   clean radius 0: unknown start digits in the secret after 1..8 ticks: [6, 6, 36, 12, 42, 42, 216, 48]
+   clean radius 2: unknown start digits in the secret after 1..8 ticks: [0, 0, 30, 6, 36, 36, 210, 42]
+   clean radius 4: unknown start digits in the secret after 1..8 ticks: [0, 0, 0, 0, 30, 30, 180, 36]
+   clean radius 6: unknown start digits in the secret after 1..8 ticks: [0, 0, 0, 0, 0, 0, 126, 6]
+   clean radius D: known for D ticks = True 
+== 5 dust lane: digits stream past the link head from outside; an upstream head of the same kind is used first
+   copy: difference for the receiver without / with upstream head = (Fraction(0, 1), Fraction(1, 1)) 
+   swap: difference for the receiver without / with upstream head = (Fraction(0, 1), Fraction(1, 1)) 
+   mark: difference for the receiver without / with upstream head = (Fraction(0, 1), Fraction(0, 1)) 
+== 6 threads: the partner is found by following marked cells; the holder of BOTH ends sees a far cut
+   S whole, S cut, change of the holder's joint chances = (Fraction(4, 1), Fraction(0, 1), Fraction(1, 2)) 
+   each answer alone still even = True 
+   diagonal ends: only the straight line = [(-3, -3), (-2, -2), (-1, -1), (0, 0), (1, 1), (2, 2), (3, 3)] 
+   ends along an axis: cells allowed 25 = a thin diamond True
+== 7 addresses: halves name each other's place (handshake), spent dust marked, each half asked once
+   largest signal over 125 near plans and 49 far plans = 0 
+   S of both pairs, far side first / second = [Fraction(4, 1), Fraction(4, 1), Fraction(4, 1), Fraction(4, 1)] 
+   if only the first question of a pair burns a digit, looking at one's own lane shows = 1 
+   a contact that shows both digits of a half = 1 
+   one true comparison of two halves = 1 
+   without handshake: a far device with the same address, holder of both halves sees = 1/2 
+== 8 numbers at S = 2*sqrt 2
+   unknown digits per run (mean S) >= (S-2)/2 = 0.414 bit; best live question >= (S-2)/8 = 0.104; twins for 1% error: 43; cut runs for 1%: 859
+all as expected

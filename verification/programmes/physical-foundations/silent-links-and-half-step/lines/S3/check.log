@@ -1,0 +1,29 @@
+ok   largest silent S for blocks of 1..5 equal contents: ['2', '4', '10/3', '4', '18/5']
+ok   S of pair 1 and pair 2, opened together / first one / other first: {'11/4'}
+ok   readers (0, 2) against far (1, 3), 2 ticks, 2401 pairs of plans: signals: 0
+ok   readers (0, 3) against far (1, 2), 2 ticks, 2401 pairs of plans: signals: 0
+ok   readers (1, 3) against far (0, 2), 2 ticks, 2401 pairs of plans: signals: 0
+ok   readers (0, 1) against far (2, 3), 2 ticks, 2401 pairs of plans: signals: 0
+ok   readers (0,) against far (1,), 3 ticks, 49 pairs of plans: signals: 0
+ok   readers (1,) against far (0,), 3 ticks, 49 pairs of plans: signals: 0
+ok   three places against one, 81 pairs of plans: signals: 0
+     time 1.1
+ok   a second copy of the same sealed digit (old record): signal: 1
+ok   a second link onto one half (0 -> 3 while 2 -> 3): signal: 1
+ok   the same readers with one partner each: signal: 0
+ok   sealed digit with chance 1/2+1/10: signal 1/5, knowledge bound 0.20068 holds and is nearly reached: (True, True)
+ok   sealed digit with chance 1/2+1/100: signal 1/50, knowledge bound 0.02000 holds and is nearly reached: (True, True)
+ok   both comparisons true: product of notes shows sum of the two far settings: ['0', '1', '1', '0']
+ok   one-to-one contact: every sealed state comes back while its digit is noted: True
+ok   copy into an unknown cell: joint counts (note, hidden): [1, 1, 1, 1]
+ok   copy into a known blank: note = hidden: True
+ok   possible visible histories with k = 1, 2, 3 sealed digits after 6 ticks: [2, 4, 8]
+ok   share of the pure linked pair needed <= 1: True
+     share 0.9723 S = 2.7500000000000004
+     counting, sample of 200000 laws with 4 contents and no seal: S>2 in 52425, silent (3 questions) in 5346, both in 0
+ok   S>2 is common, silence is rare: (True, True)
+     rules left: 16 of 390625 
+ok   in all of them both questions on a fresh half break the seal: True
+ok   silent rules among 5^8 (S = 4 for all): some, below 1 in 1000: True
+time 5.1
+all as expected

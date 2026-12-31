@@ -1,0 +1,35 @@
+ok   T1 quarter turn keeps the asked answer, twice = kick, four times = nothing
+ok   T1 quarter turn flips the handedness x+y+z, a kick keeps it
+ok   T1 the quarter turn moves the token to a neighbouring place of the 2x2x2 block, the kick to the opposite place of its ring
+ok   T1 pushes generate 24 motions; the silent mirror X<->Z is not among them
+ok   T1 plain digit pair (4 contents, y=x+z): the kick has no root that keeps y; with y free to change it has
+ok   T1 6 contents in one Y class: no root (needs a multiple of 4)
+ok   T1 opponent: plain pair, controller with a phase: every tick keeps y, two ticks = kick, phase back; half-way = silent mirror, phase changed
+ok   T2 token world n=2: 90 ordered compatible pairs: a two-tick question keeps compatible answers; product sign = sum of stored handednesses
+ok   T2 token world n=3: 1890 ordered compatible pairs: a two-tick question keeps compatible answers; product sign = sum of stored handednesses
+ok   T2 half-step on carrier 1 maps every joint test to a joint test with the stated sign, others untouched (n=2 all contents, n=3 sample)
+ok   T2 classical: lines XX,ZZ,YY and ZX,XZ,YY always have the same sign (quantum: opposite); one half-step flips both
+ok   T3 local law: speed 1 touches two ticks (kick), speed 2 one tick (half-step), at any start parity; two alike fast movers = kick; controller content never changes
+ok   T3 same law, two carriers: half-step, then XX, ZZ, YY by one mover each: stored signs come out
+ok   T3 pair opposite on all axes (as a quantum singlet), half-step on carrier 1, then XX, ZZ, YY: token world sum 0 in every run, quantum rule sum 1
+ok   T4 drive digit 0/1 fair: two ticks 1/2, ONE tick 3/4 while y is read: gentler than quantum theory allows
+ok   T4 drive digit 0..3 fair: 1,2,3 ticks give 1/2; four ticks read nothing and do nothing
+ok   T5 unknown drives, any durations, every mover touches the carrier once, copies allowed: exclusiveness kept (3/4), 310 random programs
+ok   T5 unknown drives, two-tick questions only, any re-use: 3/4, 300 random programs
+ok   T5 plus a known pusher (drive 1, dial unknown) with any duration, re-used, copies: still 3/4, 120 random programs
+ok   T5 ATTACK: two movers with unknown drives, re-used unread with different durations, five contacts: two excluded answers both certain
+ok   T5 smallest leak found: one mover, X Y X one tick each: names both excluded first answers with chance 5/8 instead of 1/2
+ok   T5 two carriers in the path of straight-flying movers, one or two ticks, unread between them: still 3/4 for carrier 1, 80 random programs (sample)
+ok   T6 quantum rule, n=2: half-steps about every test keep the product rule for all 675 cases (step, compatible pair), and twice = kick
+ok   T6 quantum rule, n=3: half-steps about every test keep the product rule for all 59535 cases (step, compatible pair), and twice = kick
+ok   T6 room n=1: 1500 random programs of 12 questions (one or two ticks, drive digit unknown) and known half-steps: all records exactly as in quantum theory
+ok   T6 room n=2: 1500 random programs of 14 questions (one or two ticks, drive digit unknown) and known half-steps: all records exactly as in quantum theory
+ok   T6 room n=3: 250 random programs of 16 questions (one or two ticks, drive digit unknown) and known half-steps: all records exactly as in quantum theory
+ok   T6 token pair with repair (6 digits and the set line): 4000 random programs of 14 questions and half-steps on either carrier: exactly quantum theory
+ok   T6 the same, all programs ask-step-ask-step-ask with half-steps on single carriers (121500)
+ok   T6 the same without repair (token world) fails
+ok   T6 room n=2: all 50625 programs ask-step-ask-step-ask
+ok   T6 line ZX,XZ,YY after a half-step from XX,ZZ,YY against asked afresh: same sign with the quantum rule, opposite with the rule without sign
+ok   T7 ring of 4N places: N small steps are an exact half-step; one small step makes new tests, 2N up to sign
+seconds 12.7
+all as expected

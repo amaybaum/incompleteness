@@ -1,0 +1,18 @@
+'H2.stored_no_half_step' does not depend on any axioms
+'H2.determined_lines' depends on axioms: [propext]
+'H2.no_immune_lines' does not depend on any axioms
+'H2.stored_twice_nothing' depends on axioms: [propext]
+'H2.E_has_half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.E_has_immune_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.scrambled_not_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.T_lines' does not depend on any axioms
+'H2.T_kicks' does not depend on any axioms
+'H2.T_no_immune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.T_has_mirror' does not depend on any axioms
+'H2.asking_gives_mirror' does not depend on any axioms
+'H2.eight_states' does not depend on any axioms
+'H2.toy_no_half_step' does not depend on any axioms
+'H2.one_carrier_blind' depends on axioms: [propext, Classical.choice]
+'H2.three_questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.opposite_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2.both_occur' depends on axioms: [propext, Classical.choice]
