@@ -1,0 +1,12 @@
+NAND pairs 256, source and request cases 2048 joint losses 0
+Compatible trit tables with separate early winners, late gap 0
+early gap 0 pairs 721
+early gap 1/2 pairs 216
+Three-bit menu minima K=1..8 1/2 3/14 1/7 1/14 3/56 1/28 1/56 0
+One-bit encodings 256 minimum 3/14
+prefix 0 cut 1/2 reopened 0
+prefix 1 cut 3/14 reopened 0
+prefix 2 cut 1/14 reopened 0
+prefix 3 cut 0 reopened 0
+Binary splits checked through K=128
+Opposed prediction settings, four output pairs, one error per pair
