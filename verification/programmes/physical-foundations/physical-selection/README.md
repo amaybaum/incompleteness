@@ -46,7 +46,7 @@ Codex records are read, credited and not changed. A separate draft is opened whe
 
 ## First round
 
-Five investigators worked without seeing each other's results (records in `first-round/`, published as returned; in three check scripts only spaces were added around the matrix product sign): P1A (assumptions of the reconstruction), P1B (classical, quantum and beyond-quantum worlds with the same observers), P2A (classes of laws), P2B (what the rounded rule can and cannot do, and why), P4A (speed, gravity, tests).
+Five investigators worked without seeing each other's results (records in `first-round/`, published as returned; in the check scripts only spaces were added around the matrix product sign): P1A (assumptions of the reconstruction), P1B (classical, quantum and beyond-quantum worlds with the same observers), P2A (classes of laws), P2B (what the rounded rule can and cannot do, and why), P4A (speed, gravity, tests).
 
 | Decision expected from this round | What decides it |
 |---|---|
@@ -89,18 +89,22 @@ P3 goes on in #2147.
 
 ## Results so far
 
-Support: **L** machine-checked in Lean, **P** proof on paper, **F** complete finite check, **N** simulation. Every listed item was recompiled or rerun by the coordinator. Independent opponents: P1A reviewed (`reviews/XR`), P1B under review, the others not yet.
+Support: **L** machine-checked in Lean, **P** proof on paper, **F** complete finite check, **N** simulation. Every listed item was recompiled or rerun by the coordinator. Independent opponents: P1A reviewed (`reviews/XR`), P1B reviewed (`reviews/XB`), the others not yet.
 
 **1. Existence of observers alone cannot select quantum mechanics.** Three investigators found this separately.
 - A service that an observer can check in its own record holds in every world exactly if it works for every sequence of inputs (L, P1B).
 - Any statement "there is a body, a signal, a reader", made about cell contents, holds for a reversible classical law exactly if it holds for its quantised copy (P, P2A).
 - To any law with observers a further kind of matter with another speed can be added without changing the old histories (L, P4A). So existence conditions never force a property that *all* kinds must share, such as one speed, gravity or a quantum limit.
 - One local law and the same two toy observers show Bell values 2, 14/5 or 4, depending only on a prepared table (F, P1B).
-- *Consequence:* a list of things that exist cannot select. What can select is a prohibition, or a condition on *every* carrier the observer can use: a symmetry, a rule of composition, a requirement of stability. A large-scale limit shared by many laws is a further way, and it needs no unique law. Each has to separate quantum behaviour from its rivals.
+- *Corrections by the review of P1B.* The first statement assumes that the observer's machine works in every world compared; a world made only of box carriers has no such machine. It covers "nothing goes wrong", not "something goes on". A list of abilities can separate quantum matter from purely classical and purely box-like matter; what it cannot exclude is a world that contains quantum matter and something else. The three worlds in the table differ in one visible way as first built, the waiting time; a repaired version has none (F).
+- *Consequence:* a list of things that exist cannot select against mixed worlds. What can select is a prohibition, or a condition on *every* carrier the observer can use: a symmetry, a rule of composition, a requirement of stability. A large-scale limit shared by many laws is a further way, and it needs no unique law. Each has to separate quantum behaviour from its rivals.
+- *Strongest version still open* (`reviews/XB`): if observers, stores and tools consist of one indivisible kind of carrier, whose separate questions fix joint states, and all changes can be undone, then the ability to copy and to decide implies a Bell value of at most 2√2. This would be compatibility with quantum mechanics, not its selection: classical matter passes too.
 - *Open:* whether sectors that observers cannot reach matter for what they observe, or only for the question which law is true (D1).
 
 **2. How little physics is enough for a quantum bit?** Conditional results.
-- Two questions, the second certain in one way only, and a contact that copies the first while the old second answer returns in a comparison: the states form exactly a circle and the Bell value is at most 2√2 (L for shape and bound, P for the pair; P1B). Exact version only.
+- Two questions x and z on one carrier; z can be certain, and then x is completely open; a contact copies x while the old z returns in a comparison; all possible tests exist. Then the states form exactly a circle and the Bell value is at most 2√2 (L for shape and bound, P for the pair; P1B, in the repaired wording of `reviews/XB`). The first wording, "certain in one way only", has a counterexample (L).
+- The exclusion between x and z does the quantitative work. With the exact contact alone, carriers with any largest Bell value from 2√2 to 4 exist (P). With a strength κ of the exclusion and a loss η, the value is at most 2√2 + O(√(ηκ) + η) (P, core L); the square root cannot be improved (sketch, N). The loss alone gives no bound.
+- Exchanging two box carriers is an undoable reading. What is excluded is reading *while keeping the answer*.
 - The review of P1A corrects its headline. "What is read acts back" does *not* replace three of five conditions: gradual growth, undoing and the quiet start are already in its wording. It must say "every *boundary* state", else three-level cells are a counterexample.
 - The review gives a stronger theorem with fewer assumptions: one gradual undoable contact, two sharp states of the cell left alone, one third quiet state of the recorder (P, core L). A second reader is at work (D2).
 - Assumptions that nothing has removed: a part in a boundary state is linked to nothing; finitely many numbers per cell; undoing; gradual time; laws act alike in company.
