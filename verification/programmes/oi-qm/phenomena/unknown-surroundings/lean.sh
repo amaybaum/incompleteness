@@ -13,5 +13,7 @@ math() { for f in W1/Never W4/Recover X4/Fade W6/Overlap; do one "$MATH" "$MPATH
 count() { cd "$W"; for f in Field StepOut; do one "$CORE" "$W" W5/lean/$f; done
   for p in "0 1" "2 3" "4 5" "6 7"; do for i in $p; do one "$CORE" "$W" W5/lean/StepMid$i & done; wait; done
   for f in Step Law Use Rod; do one "$CORE" "$W" W5/lean/$f; done; }
+review() { for f in W7/lean/Waves X568/Bounded X568/Inert X568/Trivial; do one "$CORE" "$W" $f; done; }
 old & small & math & wait
+review
 count

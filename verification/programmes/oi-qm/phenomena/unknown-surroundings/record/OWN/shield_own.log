@@ -1,0 +1,6 @@
+(2, 2, 2) contents 3000 latest entry anywhere 3 mean 2.0 corner latest 3
+(2, 2, 4) contents 3000 latest entry anywhere 4 mean 2.18 corner latest 3
+(2, 2, 8) contents 1500 latest entry anywhere 4 mean 2.28 corner latest 2
+(3, 3, 3) contents 1500 latest entry anywhere 5 mean 2.39 corner latest 2
+(4, 4, 4) contents 700 latest entry anywhere 7 mean 2.67 corner latest 2
+all as expected

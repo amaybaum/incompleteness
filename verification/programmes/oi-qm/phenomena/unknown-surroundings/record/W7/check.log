@@ -1,0 +1,22 @@
+ok   plane waves f(t+-x+-y+-z) with random f are exact, all 8 directions
+ok   they stay exact around a box with random content
+ok   control: a content that is not a box is noticed outside itself
+ok   stacks of independent waves in slabs of thickness >= 2 are exact
+ok   line of three with ends opposite to the wave: middle toggles for ever (200 waves)
+ok   the FIXED content 1?1: not reached by 160 waves that arrive later
+ok   the same content is reached by random outsides (139 of 200)
+     octant depth (0,0,0) par 0 T 2: 4 relevant content cells, 2 outsides | contents that keep the history of c under all listed outsides: 0 of 2^4 | 
+ok   every content is reached: depth (0, 0, 0), tick 2
+     octant depth (0,0,0) par 1 T 3: 10 relevant content cells, 5 outsides | contents that keep the history of c under all listed outsides: 0 of 2^10 | 
+ok   every content is reached: depth (0, 0, 0), tick 3
+     octant depth (0,0,1) par 1 T 3: 13 relevant content cells, 13 outsides | contents that keep the history of c under all listed outsides: 0 of 2^13 | 
+ok   every content is reached: depth (0, 0, 1), tick 3
+     octant depth (0,0,1) par 0 T 4: 26 relevant content cells, 27 outsides | contents that keep the history of c under all listed outsides: 0 of 2^26 | 
+ok   every content is reached: depth (0, 0, 1), tick 4
+ok   SAT: depth (0, 0, 1) tick 4 UNSAT
+ok   SAT: depth (0, 0, 2) tick 4 UNSAT
+ok   SAT: depth (0, 0, 2) tick 5 UNSAT
+ok   SAT: depth (0, 0, 3) tick 5 UNSAT
+ok   control: depth (0,0,1) is NOT always reached at tick 2: SAT
+ok   Lean: 5 theorems, standard axioms only
+all as expected

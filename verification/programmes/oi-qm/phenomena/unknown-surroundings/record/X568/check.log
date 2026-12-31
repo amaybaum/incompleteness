@@ -1,0 +1,13 @@
+ok   W5 device right with both copies
+ok   copy of bit 8 reversed: answers 1..9 right (so the PLACE keeps bit 8), 10.. wrong in 0.55 of the words for ever
+ok   second word independent of the first: wrong in 0.45
+ok   one supply: flash number n of cell 3 comes at tick 3 + 3(n+1) + F(n) for 300 random words
+ok   one supply: the source stands at minus the number of ones
+ok   W6: the stored bit reversed: no other cell of space differs in 200 ticks
+ok   W6: hidden cells one with chance 0.500: b still shown at tick 2 in 0.495
+ok   W6: hidden cells one with chance 0.050: b still shown at tick 2 in 0.954
+ok   W6: hidden cells one with chance 0.004: b still shown at tick 2 in 0.997
+ok   W8: burnt region: the twins differ at the reader in 0.50 of the cells, but the ones are 0.500 and 0.499
+ok   Lean Bounded.leaves
+1 s
+all as expected
