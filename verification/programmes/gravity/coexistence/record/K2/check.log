@@ -1,0 +1,17 @@
+ok   stripes: solves the rule, period 4, neighbour sums 2..4 share of cells that react to one neighbour 1.000
+ok   sheets: solves the rule, period 4, neighbour sums 2..4 share of cells that react to one neighbour 0.333
+ok   tiles: solves the rule, period 4, neighbour sums 2..4 share of cells that react to one neighbour 0.556
+ok   control: 3-D checkerboard (sums 0 and 6) does not run 0,0,1,1
+ok   irregular walls (no two adjacent) give backgrounds as well
+ok   stripes: every single error keeps at most 3 wrong cells per slice (wrong cells, still in window): count {(2, False): 8}
+ok   sheets: every single error keeps at most 3 wrong cells per slice (wrong cells, still in window): count {(2, False): 8, (1, True): 16}
+ok   tiles: every single error keeps at most 3 wrong cells per slice (wrong cells, still in window): count {(2, False): 4, (2, True): 16, (1, True): 16}
+ok   sheets: pair (signal cell, inert side cell two ticks later) = the formula of inert_pair_grows, 98 ticks wrong cells at ticks 24,48,96: [13, 25, 49]
+ok   stripes: signal + one wrong cell beside it = the formula of signal_and_error_grow, 100 ticks [17, 33, 65]
+ok   stripes: two single errors, the second two ticks later beside the runner, also make a source 67
+ok   control: the same pair at another height stays small 3
+ok   tiles: random errors on every marked line at once: window clean, other cells untouched errors about 203 last tick 24
+ok   sheets: random errors on every marked line at once: window clean, other cells untouched errors about 316 last tick 23
+ok   tiles: errors filling one 3x3 tube never leave it wrong cells at ticks 50, 99: [(54, 68), (69, 81), (53, 85), (36, 39)]
+ok   sheets: errors in a rectangle of columns never leave it
+all as expected

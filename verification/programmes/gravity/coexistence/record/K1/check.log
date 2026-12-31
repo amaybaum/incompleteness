@@ -1,0 +1,15 @@
+ok   displacement on the exact lattice wave: (tick, error eps, lower bound, true weight) [(20, np.float64(0.026), np.float64(0.66), np.float64(88.8)), (30, np.float64(0.04), np.float64(1.04), np.float64(160.1)), (40, np.float64(0.056), np.float64(1.38), np.float64(243.5))]
+ok   kick: total weight equals t [(10, np.float64(10.0)), (30, np.float64(30.0))]
+ok   control: two runners (stripes) fail the hypothesis in 3-D (eps>=1/2), but are an exact wave in 1-D 1.06
+ok   crossed background solves the raw rule on all cells, period 4
+ok   all 80 classes of one-cell errors: at most 2 cells; runners along x, y, z [16, 32, 16, 16]
+ok   second moments of the mean response are 0.4 times the unit matrix [0.4 0.4 0.4]
+ok   moving part (cos kx t+cos ky t+cos kz t)/3 leaves cos(kt/sqrt3) by 0.1 on an axis at kt= 1.8900000000000001 on the diagonal it never leaves
+ok   4960 close pairs, none grows pairs 4960 {'at most 8 places at the end': 3872, 'at most 4 places at the end': 1088}
+ok   control: groups of ten in a 3x3x3 box mostly grow 54 of 60
+ok   no one-class pattern with tracks along x, y and z, periods dividing 6 (SAT)
+ok   control: the same program finds x- and z-tracks together [700, 0, 100, 200]
+ok   scan q=2, six phases: in every background where all single errors leave there is one axis only 12
+ok   two gliders in contact: share that ends in more than 150 cells 308 of 317
+ok   q=2 random state forgets at the same rate for wavelength 12 and for k=0 (no conserved density) 0.554 0.186 0.078 0.586 0.209 0.092
+all as expected

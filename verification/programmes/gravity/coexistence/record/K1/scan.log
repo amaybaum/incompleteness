@@ -1,0 +1,223 @@
+== s_2_10.txt
+q=2 N=10 backgrounds 860000
+  contained: max 1 cells, 0 runner directions, some stay       40151
+  contained: max 2 cells, 0 runner directions, some stay       499
+  contained: max 2 cells, 2 runner directions, ALL LEAVE       7
+  contained: max 2 cells, 2 runner directions, some stay       31
+  contained: max 2 cells, 4 runner directions, some stay       1
+  contained: max 20 cells, 0 runner directions, some stay      4508
+  contained: max 20 cells, 1 runner directions, some stay      85
+  contained: max 20 cells, 2 runner directions, some stay      167
+  contained: max 20 cells, 4 runner directions, some stay      9
+  contained: max 40 cells, 0 runner directions, some stay      2326
+  contained: max 40 cells, 1 runner directions, some stay      198
+  contained: max 40 cells, 2 runner directions, some stay      594
+  contained: max 40 cells, 3 runner directions, some stay      104
+  contained: max 40 cells, 4 runner directions, some stay      1413
+  contained: max 40 cells, 6 runner directions, some stay      24
+  contained: max 40 cells, 8 runner directions, some stay      108
+  contained: max 60 cells, 0 runner directions, some stay      342
+  contained: max 60 cells, 1 runner directions, some stay      203
+  contained: max 60 cells, 11 runner directions, some stay     32
+  contained: max 60 cells, 2 runner directions, some stay      1013
+  contained: max 60 cells, 3 runner directions, some stay      108
+  contained: max 60 cells, 4 runner directions, some stay      412
+  contained: max 60 cells, 5 runner directions, some stay      39
+  contained: max 60 cells, 6 runner directions, some stay      228
+  contained: max 60 cells, 8 runner directions, some stay      38
+  contained: max 60 cells, 9 runner directions, some stay      12
+  contained: max 8 cells, 0 runner directions, some stay       8766
+  contained: max 8 cells, 2 runner directions, some stay       73
+  period>400                                                   17596
+  some error > cap                                             780913
+q2 N10 a=(0,1,3) P=4 g0=1001110001 g1=1001110001 max=2 some-stay dirs (00-1)(001)
+q2 N10 a=(0,1,3) P=4 g0=0101011010 g1=1010100101 max=2 some-stay dirs (0-10)(010)
+q2 N10 a=(0,1,4) P=4 g0=1001011010 g1=1001011010 max=2 some-stay dirs (-100)(100)
+q2 N10 a=(0,1,5) P=4 g0=1010101010 g1=1010101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N10 a=(0,1,5) P=4 g0=0000111110 g1=0011111000 max=2 some-stay dirs (00-1)(001)
+q2 N10 a=(0,2,3) P=4 g0=1001001101 g1=1001001101 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N10 a=(0,2,5) P=4 g0=0010011011 g1=0110010011 max=2 some-stay dirs (-100)(100)
+q2 N10 a=(0,2,5) P=4 g0=0111110000 g1=1000001111 max=2 some-stay dirs (00-1)(001)
+q2 N10 a=(0,3,5) P=4 g0=1010001011 g1=1100100110 max=2 some-stay dirs (00-1)(001)
+q2 N10 a=(0,3,5) P=4 g0=0011111000 g1=1010101010 max=2 some-stay dirs (-100)(100)
+q2 N10 a=(0,3,5) P=4 g0=0010111010 g1=1101000101 max=2 some-stay dirs (-100)(00-1)(001)(100)
+q2 N10 a=(0,4,5) P=4 g0=0001111100 g1=1101000101 max=2 some-stay dirs (-100)(100)
+q2 N10 a=(0,4,5) P=4 g0=0101010101 g1=0110010011 max=2 some-stay dirs (00-1)(001)
+q2 N10 a=(1,2,2) P=4 g0=0101010101 g1=0101010101 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N10 a=(1,4,5) P=4 g0=0011111000 g1=0011111000 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N10 a=(1,4,5) P=4 g0=0101110100 g1=1010001011 max=2 ALL-LEAVE dirs (-110)(1-10)
+q2 N10 a=(2,3,5) P=4 g0=0110011100 g1=1001100011 max=2 some-stay dirs (00-1)(001)
+q2 N10 a=(2,4,5) P=4 g0=1010110100 g1=1010010101 max=2 some-stay dirs (0-10)(010)
+== s_2_12.txt
+q=2 N=12 backgrounds 464000
+  contained: max 1 cells, 0 runner directions, some stay       16121
+  contained: max 2 cells, 0 runner directions, some stay       112
+  contained: max 2 cells, 2 runner directions, some stay       2
+  contained: max 20 cells, 0 runner directions, some stay      2180
+  contained: max 20 cells, 1 runner directions, some stay      26
+  contained: max 20 cells, 2 runner directions, some stay      21
+  contained: max 20 cells, 3 runner directions, some stay      3
+  contained: max 20 cells, 4 runner directions, some stay      2
+  contained: max 20 cells, 6 runner directions, some stay      2
+  contained: max 40 cells, 0 runner directions, some stay      1175
+  contained: max 40 cells, 1 runner directions, some stay      186
+  contained: max 40 cells, 2 runner directions, some stay      239
+  contained: max 40 cells, 3 runner directions, some stay      57
+  contained: max 40 cells, 4 runner directions, some stay      66
+  contained: max 40 cells, 5 runner directions, some stay      2
+  contained: max 40 cells, 6 runner directions, some stay      18
+  contained: max 40 cells, 7 runner directions, some stay      6
+  contained: max 60 cells, 0 runner directions, some stay      258
+  contained: max 60 cells, 1 runner directions, some stay      210
+  contained: max 60 cells, 10 runner directions, some stay     33
+  contained: max 60 cells, 12 runner directions, some stay     6
+  contained: max 60 cells, 2 runner directions, some stay      375
+  contained: max 60 cells, 3 runner directions, some stay      143
+  contained: max 60 cells, 4 runner directions, some stay      641
+  contained: max 60 cells, 5 runner directions, some stay      26
+  contained: max 60 cells, 6 runner directions, some stay      419
+  contained: max 60 cells, 7 runner directions, some stay      18
+  contained: max 60 cells, 8 runner directions, some stay      46
+  contained: max 60 cells, 9 runner directions, some stay      27
+  contained: max 8 cells, 0 runner directions, some stay       1745
+  contained: max 8 cells, 2 runner directions, some stay       1
+  contained: max 8 cells, 4 runner directions, some stay       1
+  period>400                                                   54449
+  some error > cap                                             385384
+q2 N12 a=(0,1,6) P=4 g0=110000001111 g1=000011111100 max=2 some-stay dirs (00-1)(001)
+q2 N12 a=(2,3,4) P=4 g0=001101011001 g1=101011001001 max=2 some-stay dirs (0-10)(010)
+== s_2_5.txt
+q=2 N=5 backgrounds 1224
+  contained: max 1 cells, 0 runner directions, some stay       300
+  contained: max 40 cells, 4 runner directions, some stay      8
+  contained: max 60 cells, 2 runner directions, some stay      8
+  contained: max 8 cells, 0 runner directions, some stay       104
+  some error > cap                                             804
+== s_2_6.txt
+q=2 N=6 backgrounds 5590
+  contained: max 1 cells, 0 runner directions, some stay       550
+  contained: max 2 cells, 0 runner directions, some stay       88
+  contained: max 2 cells, 2 runner directions, ALL LEAVE       24
+  contained: max 2 cells, 2 runner directions, some stay       4
+  contained: max 20 cells, 0 runner directions, some stay      40
+  contained: max 40 cells, 0 runner directions, some stay      112
+  contained: max 40 cells, 2 runner directions, some stay      24
+  contained: max 60 cells, 2 runner directions, some stay      56
+  contained: max 60 cells, 4 runner directions, some stay      4
+  contained: max 8 cells, 0 runner directions, some stay       64
+  some error > cap                                             4624
+q2 N6 a=(0,0,1) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N6 a=(0,1,1) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N6 a=(0,1,2) P=4 g0=111000 g1=111000 max=2 ALL-LEAVE dirs (0-11)(01-1)
+q2 N6 a=(0,1,2) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N6 a=(0,1,3) P=4 g0=111000 g1=111000 max=2 some-stay dirs (00-1)(001)
+q2 N6 a=(0,1,3) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N6 a=(0,2,3) P=4 g0=111000 g1=111000 max=2 some-stay dirs (-100)(100)
+q2 N6 a=(0,2,3) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N6 a=(1,1,2) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N6 a=(1,2,2) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N6 a=(1,2,3) P=4 g0=111000 g1=111000 max=2 ALL-LEAVE dirs (-110)(1-10)
+q2 N6 a=(1,2,3) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N6 a=(2,2,3) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N6 a=(2,3,3) P=4 g0=101010 g1=101010 max=2 ALL-LEAVE dirs (-100)(100)
+== s_2_7.txt
+q=2 N=7 backgrounds 24700
+  contained: max 1 cells, 0 runner directions, some stay       3964
+  contained: max 2 cells, 0 runner directions, some stay       72
+  contained: max 20 cells, 0 runner directions, some stay      180
+  contained: max 20 cells, 2 runner directions, some stay      24
+  contained: max 40 cells, 0 runner directions, some stay      72
+  contained: max 40 cells, 2 runner directions, some stay      48
+  contained: max 60 cells, 2 runner directions, some stay      24
+  contained: max 8 cells, 0 runner directions, some stay       636
+  some error > cap                                             19680
+== s_2_8.txt
+q=2 N=8 backgrounds 110875
+  contained: max 1 cells, 0 runner directions, some stay       9488
+  contained: max 2 cells, 0 runner directions, some stay       696
+  contained: max 2 cells, 2 runner directions, ALL LEAVE       68
+  contained: max 2 cells, 2 runner directions, some stay       32
+  contained: max 20 cells, 0 runner directions, some stay      728
+  contained: max 20 cells, 1 runner directions, some stay      32
+  contained: max 20 cells, 2 runner directions, some stay      104
+  contained: max 40 cells, 0 runner directions, some stay      240
+  contained: max 40 cells, 1 runner directions, some stay      128
+  contained: max 40 cells, 2 runner directions, some stay      176
+  contained: max 60 cells, 2 runner directions, some stay      280
+  contained: max 60 cells, 3 runner directions, some stay      32
+  contained: max 60 cells, 4 runner directions, some stay      80
+  contained: max 8 cells, 0 runner directions, some stay       1096
+  contained: max 8 cells, 2 runner directions, some stay       36
+  some error > cap                                             97659
+q2 N8 a=(0,0,1) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N8 a=(0,0,3) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N8 a=(0,1,1) P=4 g0=11001100 g1=11001100 max=2 ALL-LEAVE dirs (0-11)(01-1)
+q2 N8 a=(0,1,1) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N8 a=(0,1,2) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N8 a=(0,1,3) P=4 g0=11110000 g1=11110000 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N8 a=(0,1,3) P=4 g0=11011000 g1=11011000 max=2 some-stay dirs (0-1-1)(011)
+q2 N8 a=(0,1,3) P=4 g0=10110100 g1=10110100 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N8 a=(0,1,3) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N8 a=(0,1,4) P=4 g0=11110000 g1=11110000 max=2 some-stay dirs (00-1)(001)
+q2 N8 a=(0,1,4) P=4 g0=10110100 g1=10110100 max=2 some-stay dirs (-100)(100)
+q2 N8 a=(0,1,4) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N8 a=(0,2,3) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N8 a=(0,3,3) P=4 g0=11001100 g1=11001100 max=2 ALL-LEAVE dirs (0-11)(01-1)
+q2 N8 a=(0,3,3) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N8 a=(0,3,4) P=4 g0=11110000 g1=11110000 max=2 some-stay dirs (-100)(100)
+q2 N8 a=(0,3,4) P=4 g0=10110100 g1=10110100 max=2 some-stay dirs (00-1)(001)
+q2 N8 a=(0,3,4) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N8 a=(1,1,2) P=4 g0=11001100 g1=11001100 max=2 ALL-LEAVE dirs (-110)(1-10)
+q2 N8 a=(1,1,2) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N8 a=(1,1,4) P=4 g0=11001100 g1=11001100 max=2 ALL-LEAVE dirs (-110)(1-10)
+q2 N8 a=(1,1,4) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N8 a=(1,2,2) P=4 g0=10010110 g1=11110000 max=2 some-stay dirs (0-11)(01-1)
+q2 N8 a=(1,2,2) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N8 a=(1,2,3) P=4 g0=11001100 g1=11001100 max=2 ALL-LEAVE dirs (-10-1)(101)
+q2 N8 a=(1,2,3) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N8 a=(1,2,4) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N8 a=(1,3,4) P=4 g0=11110000 g1=11110000 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N8 a=(1,3,4) P=4 g0=01110010 g1=11011000 max=2 some-stay dirs (-1-10)(110)
+q2 N8 a=(1,3,4) P=4 g0=10110100 g1=10110100 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N8 a=(1,3,4) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N8 a=(1,4,4) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N8 a=(2,2,3) P=4 g0=10010110 g1=11110000 max=2 some-stay dirs (-110)(1-10)
+q2 N8 a=(2,2,3) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N8 a=(2,3,3) P=4 g0=11001100 g1=11001100 max=2 ALL-LEAVE dirs (0-11)(01-1)
+q2 N8 a=(2,3,3) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (-100)(100)
+q2 N8 a=(2,3,4) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (0-10)(010)
+q2 N8 a=(3,3,4) P=4 g0=11001100 g1=11001100 max=2 ALL-LEAVE dirs (-110)(1-10)
+q2 N8 a=(3,3,4) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (00-1)(001)
+q2 N8 a=(3,4,4) P=4 g0=10101010 g1=10101010 max=2 ALL-LEAVE dirs (-100)(100)
+== s_3_4.txt
+q=3 N=4 backgrounds 6210
+  contained: max 1 cells, 0 runner directions, some stay       14
+  contained: max 2 cells, 0 runner directions, some stay       2
+  contained: max 20 cells, 2 runner directions, some stay      12
+  contained: max 8 cells, 0 runner directions, some stay       6
+  some error > cap                                             6176
+== s_3_5.txt
+q=3 N=5 backgrounds 56457
+  contained: max 1 cells, 0 runner directions, some stay       9
+  contained: max 40 cells, 0 runner directions, some stay      4
+  period>400                                                   4748
+  some error > cap                                             51696
+== s_3_6.txt
+q=3 N=6 backgrounds 520000
+  contained: max 1 cells, 0 runner directions, some stay       2
+  contained: max 8 cells, 0 runner directions, some stay       9
+  period>400                                                   121035
+  some error > cap                                             398954
+== s_4_4.txt
+q=4 N=4 backgrounds 55896
+  period>400                                                   1896
+  some error > cap                                             54000
+== s_4_5.txt
+q=4 N=5 backgrounds 360000
+  period>400                                                   190214
+  some error > cap                                             169786
+== s_5_4.txt
+q=5 N=4 backgrounds 240000
+  contained: max 20 cells, 0 runner directions, some stay      1
+  period>400                                                   41148
+  some error > cap                                             198851

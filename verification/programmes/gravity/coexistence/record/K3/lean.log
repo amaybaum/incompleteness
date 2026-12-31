@@ -1,0 +1,25 @@
+== Copies
+'Copies.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.majority_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+== OneLine
+OneLine.lean:64:31: warning: This simp argument is unused:
+  q2
+Hint: Omit it from the simp argument list.
+  [apply] simp only [q1, q4, q5, p2, p3, r3, r4, r5, r6, if_true, if_false]
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OneLine.one_flip_inserts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLine.one_insertion_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLine.code_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Message3D
+'Message3D.message_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Message3D.never_restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Vote
+'Vote.vote_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vote.majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vote.copy_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Memory
+'Memory.far_apart' does not depend on any axioms
+'Memory.no_slow_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Memory.outside_remembers' does not depend on any axioms

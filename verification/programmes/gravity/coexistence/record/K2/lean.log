@@ -1,0 +1,5 @@
+'Freeze.inert_pair_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Freeze.balanced_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Freeze.signal_and_error_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Freeze.stripes_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Freeze.sheets_source' depends on axioms: [propext, Classical.choice, Quot.sound]
