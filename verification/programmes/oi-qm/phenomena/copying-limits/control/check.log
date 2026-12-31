@@ -1,0 +1,7 @@
+devices found by the search: 2549
+fixed excitations: older slice [(-2, 0, 0), (-1, -1, 0)] newer slice [(-1, -1, 0), (-1, 1, 0)] | input (0,0,0) newer slice | pointers (0, -1, 0) (0, 1, 0) | targets (-1, -1, 0) (-1, 1, 0)
+input 0 pointers at tick 1: (0, 0) targets at tick 2 for pointer values 00,01,10,11: [(1, 1), (1, 0), (0, 1), (0, 0)]
+   whole world restored at tick 12: True
+input 1 pointers at tick 1: (1, 1) targets at tick 2 for pointer values 00,01,10,11: [(1, 1), (1, 0), (0, 1), (0, 0)]
+   whole world restored at tick 12: True
+all as expected
