@@ -1,0 +1,14 @@
+front samples 396
+shared coin least summed loss 1/2 best perfect yield 1/2
+right keeps Y least summed loss 1/2 best perfect yield 1/2
+shared noisy Y least summed loss 1/3 best perfect yield 2/3
+masked target least summed loss 0 best perfect yield 1
+three thresholds, 129 votes, summed loss [282461, 282462) / 1000000
+grid 8 pair cap 16 reuse False summed loss [518572, 518573) / 1000000
+grid 8 pair cap 16 reuse True summed loss [565088, 565089) / 1000000
+grid 16 pair cap 64 reuse False summed loss [488959, 488960) / 1000000
+grid 16 pair cap 64 reuse True summed loss [392686, 392687) / 1000000
+grid 32 pair cap 160 reuse False summed loss [489361, 489362) / 1000000
+grid 32 pair cap 160 reuse True summed loss [248451, 248452) / 1000000
+grid 64 pair cap 512 reuse False summed loss [493422, 493423) / 1000000
+grid 64 pair cap 512 reuse True summed loss [138774, 138775) / 1000000

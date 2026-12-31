@@ -1,0 +1,11 @@
+depth 5 equal hazards True actions 82 weights 1 1 minimum 1/3
+depth 5 equal hazards True actions 82 weights 5 8 minimum 13/6
+depth 5 equal hazards True actions 82 weights 8 5 minimum 13/6
+depth 4 equal hazards False actions 694 weights 1 4 minimum 1/2
+depth 4 equal hazards False actions 694 weights 1 1 minimum 7/48
+three thresholds, loss floor in millionths 282461
+disclosure 3/8 budget 1/5 loss floor in millionths 65140 call cap 1536
+disclosure 7/8 budget 3/20 loss floor in millionths 59182 call cap 330
+disclosure 1/4 budget 3/16 loss floor in millionths 55436 call cap 4608
+noisy-address lists 255 positive 189
+two-message tables 4096 positive 3696
