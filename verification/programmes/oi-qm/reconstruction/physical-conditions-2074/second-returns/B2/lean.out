@@ -1,0 +1,4 @@
+'between_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_local_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cell_undo' does not depend on any axioms
+[cpu 0.856s rc=0]

@@ -1,0 +1,4 @@
+'additive_of_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'joint_record' does not depend on any axioms
+'hexagon' depends on axioms: [propext]
+[cpu 0.293s rc=0]

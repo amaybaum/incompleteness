@@ -1,0 +1,32 @@
+# Setting
+mu_ab = distribution of the WHOLE world (system, devices, memories, environment) at the moment before the choice of device, given the bits (a,b). D = mu_00+mu_11-mu_01-mu_10 (signed measure). A law/device step = any Markov kernel, possibly split in branches T_r by a retained record r. Kernels act linearly on distributions whatever the microscopic law is: no microscopic linearity is assumed. Advantage = 2*Pr(guess)-1; a, b, c for A, B, C=A xor B. "Hidden" = no attainable complete record has c>0. Choice independence is assumed: mu_ab does not depend on the later choice.
+
+## T1 (relation bound). a+b <= 1+c_world, where a, b belong to two ALTERNATIVE devices and c_world is the advantage about C of someone who sees the whole world state.
+At world state w let x,y,z be the posterior means of (-1)^A,(-1)^B,(-1)^C. Posteriors are (1+sx+ty+stz)/4 >= 0. With s=-sgn x, t=-sgn y: |x|+|y| <= 1+|z|. Average over w. Any device record is a stochastic function of w, so a<=E|x|, b<=E|y|; c_world=E|z|. Tight: posterior ((1+c)/2,(1-c)/4,(1-c)/4,0), symmetrised. QED (Lean: relation_bound, finite lists of any length.)
+Corollary. (i) D=0 => hidden under EVERY law (0 is mapped to 0), but then a+b<=1 already for alternatives. (ii) If a+b>1 for alternatives, C is written in the world with advantage >= a+b-1, for the value a+b=sqrt2 at least 0.414, and only the law/access keeps it unread.
+
+## T2 (necessary and sufficient, general). Hidden <=> D lies in a subspace N of signed measures, invariant under all branches T_r, on which every record probability vanishes.
+<= clear. => take N = span of all T_w D over words w; hidden means each record probability vanishes on it. QED. (Lean: invariant_survives, one direction.) This is the "unobservable subspace" of control theory.
+
+## T3 (copy and undo). World law contains reversible steps g_A, g_B; some power of g_A inverts it (true for a finite world); a blank protected cell can receive a copy of the record leaving the rest unchanged. Then alternatives (a,b) are also attained jointly.
+g_A, copy, g_A^{n-1}, then g_B. The world returns exactly to its start before g_B, so both records have their old laws. QED (Lean: copy_undo.) With G4: hidden => a+b<=1.
+Hence a+b>1 with C hidden needs at least one of: irreversible law; world whose motion cannot be undone from inside (infinite); no blank cell which is copied into without back-action.
+
+## T4 (known devices are not fatal).
+(a) Irreversible: reading A sends (a,b)->(0,0) with record a; same for B. Deterministic, all devices perfectly known, a=b=1, C hidden: before the first read the pair is only exchanged/flipped; the first read destroys the other bit.
+(b) Reversible, infinite: U:(a,b,m,tape)->(m, incoming cell, a, tape shifted with b inserted on the outgoing side) is a bijection. All cells known 0 at start. a=b=1; b leaves and no later step touches it. (Search to depth 9: only (1,0,0),(0,1,0),(0,0,0).) Closing the tape to a 2-cell ring gives c=1 and a=b=1 jointly, as T3 says.
+
+## T5 (cells with interaction). Cell = 4 states (x,p), y=x+p, q(v)=sum x_i p_i on characters chi_v of n cells. V_n = span{chi_v: q(v)=0}, U_n = span{chi_v: q(v)=1}.
+Available: on each cell exchange x<->p and flips; exchange of cells; records are functions of the x's of all cells; and one reversible two-cell law that is not a composition of these local ones, on every pair. System cell carries (a,b)=(x,p).
+Step 1. If C stays hidden the two-cell law is affine and keeps q(difference). The functions generated from records span an invariant space V containing K9=span{1,x,p}⊗{1,x,p}. Flips split V into characters. Hidden excludes y1⊗{1,x2,p2} and the exchanged ones (six characters), leaving V=K9 or V_2=K9+y1y2 (device start: x known, p uniform). A bijection f preserving V commutes with the orthogonal projector on V, whose kernel depends on z=difference: for V_2 it is (4 delta_z + (-1)^{q(z)})/8, for K9 the product of cell kernels with values 3/4,1/4,1/4,-1/4. In both the sign is (-1)^{q(z)}. So q(f(u)-f(v))=q(u-v). By step 2 f is affine.
+Step 2 (linearity lemma). f onto, f(0)=0, q(f(u)+f(v))=q(u+v). Then q(f u)=q(u), so the polar form B is kept; B(f(u+v)+f(u)+f(v), f(w))=0 for all w; f onto and B non-degenerate => f(u+v)=f(u)+f(v). QED (Lean: additive_of_q, any size, no axioms.)
+Step 3. Local laws + any one such law generate all 1152 allowed two-cell bijections (computed for every one of the 1024). Hence V=V_n for n cells: a character with an even number of y's is reduced pairwise to a single x, one with an odd number to a single y; so V is V_n or everything, and "everything" shows C.
+Step 4 (criterion for every further law, random or irreversible). T on n cells can be added with C hidden, for arbitrary further cells, <=> every branch satisfies T*V_n in V_n and T*U_n in U_n. Because V_{n+m}=V_n⊗V_m + U_n⊗U_m, and one spectator already forces both blocks.
+Step 5 (reversibility). If T is a deterministic map f, f* commutes with the projector P on V_n, kernel K(z)=(4^n d_z+2^n(-1)^{q(z)})/(2*4^n). So K(f(x)-y)=sum over z in f^{-1}(y) of K(x-z). If y differs from f(x), x is not in the fibre, the left side is ±1/(2*2^n) and each term on the right is ±1/(2*2^n): the fibre is non-empty. So f is onto, hence bijective; f preserves V_n, and Steps 1-2 give affine. QED
+Check by complete enumeration: 1 cell: 8 of 256 maps (36 if no interaction exists); 2 cells: exactly 1152 of 16^16, all bijective and affine.
+
+## T6 (start and resets). Device start rho is admissible <=> E_rho[chi_w]=0 for every w with q(w)=1. Same condition for a reset to rho, taken on the cells it resets.
+D⊗rho paired with chi_{(1,1),w} is 4E_rho[chi_w] and that character is readable iff q(w)=1. For the reset use Step 4: T*chi_w = E_rho[chi_w]*1, which must lie in U_n. QED
+So reset to "x known, p uniform" is allowed; reset to a fully known cell is not. One fully known cell gives a=b=c=1 jointly (computed).
+Amplification: k independent device cells with E[y_i]=d_i, |d_i|>=d>0. Characters y_s+y_i (i=1..k) have q=0 and are mutually orthogonal, and so are all their sums (q of a sum of k' of them: k' + k' mod 2 = 0). By Witt extension they can be moved to k x-values and read together: k independent noisy readings of C; weighted majority errs <= exp(-k d^2/2). So with unlimited size any fixed bias, however small, destroys hiding.
+Source of the start: a step that re-randomises p of a device cell (T*p=T*y=0) turns any start into an admissible one; no reversible law can do it exactly (distinct distributions stay distinct; D is never lost, T1).

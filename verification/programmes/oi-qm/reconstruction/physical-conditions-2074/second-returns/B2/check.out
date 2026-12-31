@@ -1,0 +1,16 @@
+PASS direction s=t/2 beats 1: excess t^2/2/(1+t^2/4)
+PASS tau=1 gives 2 sqrt2
+PASS cell law is its own inverse
+PASS cells: faithful xx=1
+PASS cells: visible, pp=+1/-1
+PASS cells: CHSH with x,p readings = 2
+PASS example: R sends products into the disc
+PASS example: V=1 with tau=1/2
+PASS ...killed by a local turn: value 3/2>1
+PASS shear: F phi F phi = 1
+PASS shear: powers never return
+d=3 V=1.00: CHSH>2 forced for eps<0.00294 ; at eps=0 CHSH>=2.8284
+d=3 V=0.99: CHSH>2 forced for eps<0.00288 ; at eps=0 CHSH>=2.8006
+d=3 V=0.90: CHSH>2 forced for eps<0.00239 ; at eps=0 CHSH>=2.5841
+d=3 V=0.50: CHSH>2 forced for eps<0.00074 ; at eps=0 CHSH>=2.1082
+[cpu 0.281s rc=0]

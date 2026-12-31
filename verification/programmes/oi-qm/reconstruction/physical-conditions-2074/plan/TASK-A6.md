@@ -1,0 +1,7 @@
+# A6 (last stage). What separates three numbers from two? A physical selector
+Your X4 leaves d=2 (real) and d=3 (complex). Proposal: **E: every continuous motion of a single cell that insiders can switch on or wait for has a readable conserved quantity (its energy): a non-constant reading unchanged by that motion.** A disc's turning has none; in a 3-ball every motion has exactly one (the axis).
+1. Exact statement: A5's premises + E => complex pair. For which d does E hold for ALL one-parameter turns (odd d only?), with "exactly one" => d=3 without the literature theorem? What then remains of the use of that theorem?
+2. Does E (or energy readable AND conserved in the pair under contact) imply or replace C*, sharpness, or the reversibility of the contact? In particular: contact whose own energy is readable from joint local readings. Real pair: generator of the contact is antisymmetric, so no reading at all; is "every law's energy is readable" alone enough to give local tomography?
+3. Does lasting sharpness + waiting already give E, or contradict it (R1's disc: waiting has no energy inside the disc, so E says the cell has a third number that waiting never shows)? Consequence for the "two numbers" premise of C4: with E ordinary matter must have three.
+4. Known: Barnum, Mueller, Ududec (higher-order interference and single-system postulates; energy observability): from memory, what is theirs, what is new?
+Return as before, into QF/A6 (meter letter A6; 5 s Lean, 8 s other). 7 minutes at most, short files. Final message at most 150 words.

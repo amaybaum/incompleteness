@@ -1,0 +1,6 @@
+# B. Can two systems interact as quantum systems do if the basic law isn't reversible?
+See G3. Take the three classes G3 leaves out: (i) irreversible maps, (ii) random maps (Markov kernels), (iii) shared/holistic carriers (the pair has hidden variables that belong to neither).
+- "Interaction": afterwards the readings of one system depend on the other's earlier state, or a joint preparation has correlations that aren't mixtures of products. "Intact": each single system still has exactly the statistics of a qubit (all readings affine in the Bloch vector, the whole ball attainable, both alternative readings still available), before and after, also for later uses.
+- First test: the smallest random or irreversible coupling that keeps both single systems intact. For example a kernel S^2 x S^2 -> S^2 x S^2 preserving multi-affine functions: which bilinear/affine maps of the joint expectation data are possible with a POSITIVE kernel? Can such a kernel map product data to a correlation tensor outside the separable set? (Mixtures of product hidden states only give separable states.)
+- Success: one explicit coupling giving entangling behaviour, or a proof that excludes one class. For (iii): what minimal extra shared structure is needed, and what physical statement would it be?
+- Stop: the coupling works only by naming quantum states or amplitudes in the law; say so.

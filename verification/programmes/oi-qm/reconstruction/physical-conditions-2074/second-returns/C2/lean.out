@@ -1,0 +1,5 @@
+'ten_thirds_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ten_thirds_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sequential' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.423s rc=0]

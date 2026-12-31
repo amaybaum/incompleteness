@@ -1,0 +1,11 @@
+record of c=(cz,cx): ZZ,XX,Z1,1Z,X1,1X,ZX,XZ = [1, cx, cz, cz, 0, 0, 0, 0]
+undo well defined, disc-valued (Z1,XX anticommute, square 1): True True True
+undone CNOT^-1 = same:  [cz, cx]
+YY of the record (not visible to disc x disc readings): cx  undoing uses no YY
+steered device state (z,x): [cos(t), sin(t)]
+V=3/4: CHSH = 5/2 = 2sqrt(1+V^2) = 5/2
+eps,delta,V 0 0 1 CHSH>= 2.8284
+eps,delta,V 0.01 0.005 0.99 CHSH>= 2.6476
+eps,delta,V 0.02 0.02 0.9 CHSH>= 2.3762
+eps,delta,V 0.05 0.05 0.8 CHSH>= 2.0436
+[cpu 0.386s rc=0]

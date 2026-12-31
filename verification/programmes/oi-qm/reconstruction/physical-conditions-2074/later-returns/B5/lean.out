@@ -1,0 +1,3 @@
+'cone' depends on axioms: [propext, Quot.sound]
+'disc_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.673s rc=0]

@@ -1,0 +1,9 @@
+# Routes and expectations (written before any computation; some paper reasoning already done)
+R1 Joint consistency: look for ONE non-quantum world meeting all eight conditions. Expect: yes - Bloch balls of any dimension d, joint states only mixtures of products. Cheapest refutation: (8) or (6) fails for joint readings.
+R2 Source of (3): accessible reversibility from an irreversible/random law. Expect: reversibility of ONE autonomous motion is cheap (what survives moves reversibly), continuity is impossible for a finite hidden set. Refutation: a finite stochastic matrix with peripheral eigenvalue that is no root of unity.
+R3 Pairs: extend G3 to random/irreversible laws and all state spaces by a volume argument. Expect: no continuous interaction on a divided carrier unless one side has classical sectors. Refutation: square x square has a non-local symmetry (expect exactly 8*8*2=128 symmetries); triangle control must show many more.
+R4 Source of (2): congruence by definition (coarsest equivalence under all later contacts) versus immediate equality. Expect: free for the first, extra for the second; a 3-state world refutes the second.
+R5 Quantitative: finite hidden set => lower bound on decoherence of any accessible oscillation. Expect gamma >= omega tan(pi/n), saturated by the one-way ring.
+R6 Escape hunting for R3: congruence only on the prepared set. Expect an escape with noisy states, closed by sharp preparations.
+R7 (added 20:24, before its check) Pair world with a hidden holistic label h=psi and local vectors (a,b) redrawn from the Husimi distribution. Expect: accessible = two-qubit quantum motion with every local reading weakened by exactly 1/3; Bell-local.
+R8 (added 20:28, before its check) Attack on world E: with fresh carriers, CNOT copies the reading direction and a majority vote sharpens weak readings. Expect about 17 carriers per side at sharpness 1/3 to restore CHSH>2, so E cannot be extended to two separated labs.

@@ -1,0 +1,5 @@
+'table_bound' does not depend on any axioms
+'pr_law' does not depend on any axioms
+'corr_marg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.508s rc=0]

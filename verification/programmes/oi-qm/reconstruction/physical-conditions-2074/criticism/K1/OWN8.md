@@ -1,0 +1,8 @@
+# OWN8 (written before opening B5 and D5)
+K1.44 TRUE. For record k: input x± gives A-vector r_k^± with weight w_k^±, |r|<=w. Equal mixtures (jointly with k): w^+ + w^- = P+Q, r^+ + r^- = (P-Q)z because extreme a1,a2 factorise from k. x-parts opposite: rho_k, V=sum rho_k. Minkowski: sqrt(4rho^2+(P-Q)^2)<=P+Q => rho<=sqrt(PQ). V^2+D^2<=1 by Cauchy-Schwarz. Products multiply.
+ Used: ball for the RETURNED A given k; reading k doesn't influence A.
+K1.45 TRUE. Perfect copy: P,Q disjoint => V=0. Spoiling at (t>=T/2, distance t) can't reach the inside before 2t>=T; so inside statistics equal those of a world where the copy is read at T/2. Needs private noise and no influence of that reading. Inside = near the origin.
+K1.46 TRUE from the ball alone. c_y=E[b a], d=E[h a], jointly given (b,h): |c+d|+|c-d|<=2 => c in an ellipsoid with axes 1 (along d), sqrt(1-|d|^2). S<=|c0+c1|+|c0-c1|<=2sqrt(1+1-|d|^2). |d|>=D. Reached: (|00>|e0>+|11>|e1>)/sqrt2. Quantum version follows from Toner-Verstraete. B and E must be readable jointly.
+K1.47 TRUE (one-time pad): key alone shows nothing, inside block alone is uniform: V=0, D=0. So K1.44 is only an upper bound.
+K1.48 TRUE: power of a permutation; exponent the same for all values. The number of repetitions and the switch leave no trace dependent on the value; block incl. device closed; no copy survives inside either.
+K1.49 TRUE. y_j=x_{T-j pi/w}-c=(-1)^j q^j y_0, q=e^{g pi/w}. Range of y_0 >=2(1-e), of y_m <=2 => q^m<=1/(1-e). Body: farthest point p at R; U_sK in K over one turn puts points in every direction at radius >=R q^-2, fixed point o in K => disc R q^-2 in K. q^-2>=(1-e)^(2/m). Assumes 0<=e<1 and complex eigenvalues (oscillation).

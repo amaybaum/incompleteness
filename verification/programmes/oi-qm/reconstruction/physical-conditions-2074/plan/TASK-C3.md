@@ -1,0 +1,7 @@
+# C3 (third stage). One principle behind "one run, one click" and silence?
+Correction from a critic, please adopt: your entropy budget must read "given all earlier outcomes AND settings". Counterexample to the old wording: a one-state start in which later rounds use old settings as the hidden bit; S=4 and silent given outcomes only, for ever. (Your proof with fixed settings is right.)
+You may also read QF/H2/PROOFS.md and QF/D2/PROOFS.md.
+Question. In C2 the quantum limit needs two premises which conserved clicks don't supply: (a) one run yields one click, i.e. ensembles with the same quadratic averages can't be told apart; (b) no reading built from products of Bob's effects reveals x. Is there ONE condition on what records an observer inside the world can ever have, from which both follow?
+Test candidates: (i) a record can be undone or repeated, but nothing beyond one quadratic reading per run can be recorded; (ii) hidden data of higher order are erased by the world's own law (stretching, relaxation) before any record forms; (iii) if some finer reading existed, it would signal (so silence implies (a)?). For (iii): prove or refute "silence for every remote preparation implies that Bob's readings depend only on quadratic averages". What does Alice need to be able to prepare for that?
+State clearly whether the principle is derived, assumed, or merely re-labelled. Attack your result; literature from memory.
+Same rules and return format, into QF/C3 (meter letter C3; 25 s Lean, 25 s other). 15 minutes at most. Final message at most 250 words.

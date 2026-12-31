@@ -1,0 +1,12 @@
+PASS Z5 contact: 4 further contacts undo it
+PASS pad: outside and inside each independent of the input
+PASS switched contact one-to-one
+PASS switched contact NOT affine
+PASS ellipse lemma, 3000 exact rational cases
+PASS S^2+4D^2<=8 in 40000 random trials, largest 8.0000
+copies 1 strength 0.2 V<=0.9798
+copies 5 strength 0.2 V<=0.9030
+copies 20 strength 0.2 V<=0.6648
+copies 100 strength 0.2 V<=0.1299
+copies 3 strength 0.9 V<=0.0828
+[cpu 0.303s rc=0]

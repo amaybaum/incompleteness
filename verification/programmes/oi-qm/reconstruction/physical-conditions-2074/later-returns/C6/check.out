@@ -1,0 +1,4 @@
+prob of every outcome in witness: cos(a - b)/2 + 1 /4 (min 1/8)
+witness is a mixture of four products: True
+pair correlations of any laws' product state (ZZ,XX,ZX,XZ): [cos(a)*cos(b), sin(a)*sin(b), sin(b)*cos(a), sin(a)*cos(b)]  independent of t; Z1: cos(a)*cos(t)
+[cpu 1.896s rc=0]

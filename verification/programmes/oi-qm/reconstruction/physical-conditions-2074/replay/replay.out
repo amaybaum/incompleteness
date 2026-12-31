@@ -1,0 +1,22 @@
+PASS pair rule: square law gives 0
+PASS integer merger conserves clicks
+PASS integer merger: third-order term 4 for three unit sources
+PASS fourth-power law fails the pair rule (countercontrol)
+PASS no darkness: (a^2-b^2)^2+2a^2b^2=a^4+b^4 conserved, term 36
+PASS memory law: third-order term -(72k+18)e^4
+PASS integer fields: S=10/3 and three readings silent
+PASS integer fields: bound |f0+-f1|<=5/3+-f1/3 for |a|,|b|<=60
+PASS delta=1/4 gives S=3 with both readings silent
+PASS four beams: silent, S=4, product reading betrays x
+PASS two cells: 72 linear x 16 shifts = 1152
+PASS AND law keeps the hidden relation: images have p=0
+PASS record law is its own inverse
+PASS none of the 36 product blocks fits inside
+PASS ring n=3: damping = frequency x tan(pi/n)
+PASS ring n=4: damping = frequency x tan(pi/n)
+PASS ring n=6: damping = frequency x tan(pi/n)
+PASS 99% after 1 and 10 cycles: 1965 and 19641 states (FLOAT)
+PASS start entropy 1.6009 bits per round at 2sqrt2 (FLOAT)
+PASS nonlinear area-preserving law: covariance determinant 108 -> 0
+20 of 20
+[cpu 0.795s rc=0]

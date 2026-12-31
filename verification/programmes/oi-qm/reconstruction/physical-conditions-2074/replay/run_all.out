@@ -1,0 +1,83 @@
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+ok  ./coordinator-R1/check.py  
+ok  ./criticism/K1/chk.py  
+ok  ./criticism/K1/chk2.py  
+ok  ./criticism/K1/chk3.py  
+ok  ./criticism/K1/chk4.py  
+ok  ./criticism/K1/chk5.py  
+ok  ./criticism/K1/chk6.py  
+ok  ./criticism/K1/chk7.py  
+ok  ./criticism/K1/chk8.py  
+ok  ./criticism/K1/chk8b.py  
+ok  ./criticism/K2/A4cover.lean  axioms: propext
+ok  ./criticism/K2/General.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./criticism/K2/Step3.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./criticism/K2/chk.py  
+ok  ./criticism/K2/chk10.py  
+ok  ./criticism/K2/chk11.py  
+ok  ./criticism/K2/chk12.py  
+ok  ./criticism/K2/chk3.py  
+ok  ./criticism/K2/chk4.py  
+ok  ./criticism/K2/chk5.py  
+ok  ./criticism/K2/chk6.py  
+ok  ./criticism/K2/chk7.py  
+ok  ./criticism/K2/chk8.py  
+ok  ./criticism/K2/chk9.py  
+ok  ./first-returns/A/A.lean  axioms: Quot.sound,propext
+ok  ./first-returns/A/B.lean  axioms: not printed or none
+ok  ./first-returns/A/check.py  
+ok  ./first-returns/A/rigid.py  
+ok  ./first-returns/A/shift.py  
+ok  ./first-returns/B/Core.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./first-returns/B/check.py  
+ok  ./first-returns/B/gate.py  
+ok  ./first-returns/B/gate_mc.py  
+ok  ./first-returns/C/C.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./first-returns/C/check.py  
+ok  ./first-returns/D/Core.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./first-returns/D/check.py  
+ok  ./first-returns/D/check2.py  
+ok  ./first-returns/D/check3.py  
+ok  ./first-returns/H/H.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./first-returns/H/check.py  
+ok  ./later-returns/A5/A5.lean  axioms: Quot.sound,propext
+ok  ./later-returns/A5/a5.py  
+ok  ./later-returns/A6/A6.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./later-returns/A6/a6.py  
+ok  ./later-returns/B5/Core.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./later-returns/B5/check.py  
+ok  ./later-returns/C5/C5.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./later-returns/C5/check.py  
+ok  ./later-returns/C6/check.py  
+ok  ./later-returns/D5/check.py  
+ok  ./later-returns/D5/check2.py  
+ok  ./replay/Gen.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./replay/replay.py  
+ok  ./replay/replay2.py  
+ok  ./replay/replay3.py  
+ok  ./second-returns/A2/A2.lean  axioms: Quot.sound,propext
+ok  ./second-returns/A2/a2.py  
+ok  ./second-returns/B2/Core.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./second-returns/B2/check.py  
+ok  ./second-returns/C2/C2.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./second-returns/C2/check.py  
+ok  ./second-returns/C2/lp.py  
+ok  ./second-returns/D2/Core.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./second-returns/D2/check.py  
+ok  ./second-returns/H2/H2.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./second-returns/H2/check.py  
+ok  ./third-returns/A3/A3.lean  axioms: Quot.sound,propext
+ok  ./third-returns/A3/a3.py  
+ok  ./third-returns/A4/A4.lean  axioms: not printed or none
+ok  ./third-returns/A4/a4.py  
+ok  ./third-returns/A4/mk.py  
+ok  ./third-returns/C3/C3.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./third-returns/C3/check.py  
+ok  ./third-returns/C4/C4.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./third-returns/C4/check.py  
+ok  ./third-returns/D3/Core.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./third-returns/D3/check.py  
+ok  ./third-returns/D3/check2.py  
+ok  ./third-returns/H3/H3.lean  axioms: Classical.choice,Quot.sound,propext
+ok  ./third-returns/H3/check.py  
+files: 81  not ok: 0

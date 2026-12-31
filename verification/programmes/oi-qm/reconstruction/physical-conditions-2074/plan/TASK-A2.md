@@ -1,0 +1,7 @@
+# A2 (deeper stage). Hidden relation + interaction => reversible and linear: how general?
+Your R5 is the strongest result so far on the physical side: it derives reversibility and linearity instead of assuming them. Now:
+1. Continuous version. Replace four-state cells by continuous (x,p) cells (or discrete cells with d states; prime d first). Requirement: a restriction on attainable distributions (hidden relation, or an uncertainty restriction) holds for every attainable device, also for cells correlated with a bystander. Which deterministic laws keep it? Conjecture to test: noise-free laws must be affine and area preserving (symplectic); a linear law x->Tx with noise covariance N is allowed iff N + i(W - T W T^t) >= 0, i.e. loss of information is allowed only with a minimum amount of randomness. Prove, refute or restrict; give the exact hypotheses. In particular: is a NONLINEAR area-preserving law excluded?
+2. Does it survive unsharp alternatives (1 < a+b < 2) and "nearly hidden" relations (advantage <= eps)? A robust version, or a counterexample, is worth more than an extra special case.
+3. Attack: is there a law with interaction, C hidden, a+b>1, that is NOT reversible/affine once the convenience hypotheses (available swap, flips) are weakened? Say which hypothesis is really needed.
+4. Source: is there any mechanism making a relation unreadable without putting it in by hand?
+Same rules and return format as before, into QF/A2 (REPORT.md, PROOFS.md, programs, Lean). 17 minutes at most.

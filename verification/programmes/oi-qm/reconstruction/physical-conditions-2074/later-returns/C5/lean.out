@@ -1,0 +1,2 @@
+'certain_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.293s rc=0]

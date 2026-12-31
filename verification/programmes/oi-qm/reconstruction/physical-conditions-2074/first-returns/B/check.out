@@ -1,0 +1,23 @@
+PASS T1 no antisymmetric orthogonal 3x3 (Groebner basis = 1)
+PASS T1 d=4 quaternion product is unit-length
+PASS T1 d=2 complex product
+PASS T2 weights sum to 1
+PASS T2 local vectors (0,0,C/3)
+PASS T2 tensor diag(S,-S,1)/3
+PASS T2 Bloch data of the Schmidt vector
+PASS T2 overlap 1/2 iff p=1/3
+PASS T2 CNOT (x,z) -> Bell vector
+PASS CNOT: X_A pulls back to X_A X_B (control dephased unless b=x)
+PASS T4 correlation = -(1/2) cos g
+PASS T4 trace -3/2 below separable floor -1
+PASS T4 KS normalisation
+PASS copying law gives 2/3
+PASS T4 KS reading = cos g: (pi/2 + (pi/2)cos g)/pi*2-1
+PASS smooth kernel positivity identity
+PASS read-and-flip kernel multi-affine
+   b' = [bx, az*by, az*bz]  a'= [0, 0, az]
+PASS T5 broadcast identity
+PASS T5 countercontrol: perturbed identity rejected
+PASS T5 cone: mean z/sqrt3, second moments I/3
+PASS T5 countercontrol: quantum 2/3 each breaks the bound
+[cpu 0.511s rc=0]
