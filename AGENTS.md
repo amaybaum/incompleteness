@@ -13,6 +13,13 @@ is the document an agent loads at the start of a session. Keep it free of journa
 work-plan detail, per-cluster confidence figures, and engagement strategy: the repo is public, so
 anything added here is published whether or not it is typeset.
 
+Before drafting or reviewing a research plan, follow the accountable Issue's links to dependency
+indexes and planning guides. Also search this repository for `is:issue is:open in:title "planning guide"`.
+Use each applicable guide's stated scope to identify prior results, check the evidence and explain
+what changes the proposed test. If no guide applies, continue from the accountable Issue and its
+sources. After acceptance, the designated writer updates the relevant guides and checks whether a
+synthesis is due. A guide grants no execution or merge authority (§§A.45, A.47, A.50).
+
 The build has one entry point — `sh ./build.sh <papers…|--book>` — detailed in the build
 recipe below; dropped glyphs are a hard failure. There is no other build step.
 
@@ -1353,8 +1360,17 @@ distinct from the queue labels P0–P3 of the frozen `verification/ROADMAP.md`.
 
 **Where things live.**
 - The Issues hold each question, its scope, its quoted status and its planning-status block.
-- #914 holds the OI ↔ QM dependency edges; its L-edges are the prerequisite source for the OI ↔ QM
-  programme.
+- [OI ↔ QM obligations](verification/programmes/oi-qm/OBLIGATIONS.md) holds the prerequisite
+  matrix and logical (L) edges. Amend it by reviewed PR. Preserve #914 as decision history.
+  Use #1958 for methods and synthesis and #1973 for milestones. Record each new decision on
+  the accountable Issue and link affected Issues. A programme-wide decision belongs on its
+  relevant guide or milestone Issue with links back to the investigations.
+- Track each distinct investigation directly. Reuse an existing Issue when possible. A parent
+  is optional. Use native dependencies for actual work blockers, not every research link.
+  On [Activity](https://github.com/users/amaybaum/projects/3/views/2), set Programme to the
+  primary question's area and keep its filtered view in sync. The Project README lists the
+  areas. Programme is independent of §A.53 workstreams. At each transition verify both the
+  card and native Issue status against the decision. Closing an index retires no obligation.
 - The GitHub Project *OI Research Programme* shows administrative activity on Issues only, including
   which items are active; a pull request is tracked through its accountable Issue (§A.43), not as a
   card of its own. Project Status grants no authorization and confers no scientific status.

@@ -1,0 +1,6 @@
+3 cells, pairs [(0, 1), (1, 2)] : complex 63 of 63 ; real 28 of 28
+3 cells, pairs [(0, 1), (1, 2), (0, 2)] : complex 63 of 63 ; real 28 of 28
+4 cells, pairs [(0, 1), (1, 2), (2, 3)] : complex 255 of 255 ; real 120 of 120
+real numbers 36 ; z-odd made by XXX z: 16 all with odd y: True
+after pair laws: 28  of them visible in local xz-readings: 0
+[cpu 0.069s rc=0]

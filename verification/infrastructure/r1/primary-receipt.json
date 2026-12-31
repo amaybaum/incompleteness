@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "start": "2026-12-27T07:45:59.312143+00:00",
+  "result": "fail",
+  "jobs": [
+    {
+      "id": "deny",
+      "group": "other",
+      "cpu_hard_s": 1,
+      "reserved_s": 2,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 0.75,
+      "wall_s": 0.021080263999976978,
+      "user_s": 0.012447999999999999,
+      "system_s": 0.0062239999999999995,
+      "cpu_s": 0.018671999999999998,
+      "output_sha256": "77c2ca150b61c7330da139378ffd3940d093f1bd74a1294689345d27e15b5124",
+      "reaped": true,
+      "argv": [
+        "/usr/bin/python3",
+        "-I"
+      ]
+    },
+    {
+      "id": "overflow",
+      "group": "other",
+      "cpu_hard_s": 1,
+      "reserved_s": 2,
+      "exit": -27,
+      "reason": "",
+      "soft_cpu_s": 0.75,
+      "wall_s": 0.759735223000007,
+      "user_s": 0.7482139999999999,
+      "system_s": 0.004001,
+      "cpu_s": 0.752215,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reaped": true,
+      "argv": [
+        "/usr/bin/python3",
+        "-I"
+      ]
+    },
+    {
+      "id": "cancel",
+      "group": "other",
+      "cpu_hard_s": 1,
+      "reserved_s": 2,
+      "exit": -9,
+      "reason": "cancel",
+      "soft_cpu_s": 0.75,
+      "wall_s": 0.12313514099997747,
+      "user_s": 0.004063,
+      "system_s": 0.007110999999999999,
+      "cpu_s": 0.011174,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reaped": true,
+      "argv": [
+        "/usr/bin/python3",
+        "-I"
+      ]
+    },
+    {
+      "id": "version",
+      "group": "lean",
+      "cpu_hard_s": 1,
+      "reserved_s": 2,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 0.75,
+      "wall_s": 0.041280835999998544,
+      "user_s": 0.032929,
+      "system_s": 0.006984,
+      "cpu_s": 0.039913,
+      "output_sha256": "64f534c7cd1d0dbe701f44b4da6679d120b63f0f9f3bfab60540a07af143f1f2",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "--version"
+      ]
+    },
+    {
+      "id": "build-R1Debit",
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.4277296210000259,
+      "user_s": 0.248795,
+      "system_s": 0.17185799999999998,
+      "cpu_s": 0.42065299999999994,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "-j1",
+        "-R",
+        "/tmp/tmpsf3hq_61/src",
+        "-o",
+        "R1Debit.olean",
+        "/tmp/tmpsf3hq_61/src/R1Debit.lean"
+      ]
+    },
+    {
+      "id": "check-R1Debit",
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.526016803999994,
+      "user_s": 0.192125,
+      "system_s": 0.330496,
+      "cpu_s": 0.522621,
+      "output_sha256": "1dc29e19e944ab9fa2a4d5cf9eb84978a84671877dd5ac22edbf8c5d4614e9d4",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/leanchecker",
+        "-v",
+        "R1Debit"
+      ]
+    },
+    {
+      "id": "build-R1Pair",
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.4260358700000211,
+      "user_s": 0.242225,
+      "system_s": 0.17316099999999998,
+      "cpu_s": 0.415386,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "-j1",
+        "-R",
+        "/tmp/tmpsf3hq_61/src",
+        "-o",
+        "R1Pair.olean",
+        "/tmp/tmpsf3hq_61/src/R1Pair.lean"
+      ]
+    },
+    {
+      "id": "check-R1Pair",
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.5078273579999859,
+      "user_s": 0.204262,
+      "system_s": 0.295931,
+      "cpu_s": 0.500193,
+      "output_sha256": "920ef1483fad07710d48fe380685b9e91cf4d315c3d198828c606162b251d8f8",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/leanchecker",
+        "-v",
+        "R1Pair"
+      ]
+    },
+    {
+      "id": "inventory",
+      "group": "lean",
+      "cpu_hard_s": 4,
+      "reserved_s": 5,
+      "exit": 125,
+      "reason": "",
+      "soft_cpu_s": 3.0,
+      "wall_s": 0.010922370999992381,
+      "user_s": 0.0,
+      "system_s": 0.0013989999999999999,
+      "cpu_s": 0.0013989999999999999,
+      "output_sha256": "d69d05111dc7780da3440154b3e707a2755011d69e88cf70a2cf2ff3dd185dd9",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "-j1",
+        "-R",
+        "/tmp/tmpsf3hq_61/src",
+        "/tmp/tmpsf3hq_61/src/Inventory.lean"
+      ]
+    }
+  ],
+  "host": {
+    "RUN_ID": "52076122222",
+    "RUN_ATTEMPT": "1",
+    "SHA": "e8fbe29c4206311a59ddcc98233851b4d67e05a1",
+    "JOB": "bridge",
+    "EVENT_NAME": "pull_request",
+    "WORKFLOW_SHA": "e8fbe29c4206311a59ddcc98233851b4d67e05a1"
+  },
+  "phase": "primary",
+  "prior": "none",
+  "ticket": "primary 9dddd49742d76290523112e0dec4d75ca5ff51fa ead90b20138fae75d6d9cca25fef6313ae5e9315daf6c3b3785383d1c6cb42b5 1798359600 none",
+  "head": "9dddd49742d76290523112e0dec4d75ca5ff51fa",
+  "base": "e32ddbdb21bfc13af19d3c0856761958b3ad71fc",
+  "pins": {
+    "R1Debit.lean": "eb38e22a301ac70d50d9a18e24c71698ac7fd6b67c534c5adf6fd5e90e9af39f",
+    "R1Pair.lean": "d31ef19b0b7ac313f60c3a5a01680f4015664e7b33b09847025b8492cae1e2d7",
+    "Inventory.lean": "09a8949a6358d8adc43b6326e6936516d502deeffca57311de76979cefb725e6",
+    "guard.py": "fec377a4681cb6833c5267955bd2170de26a32ee671407652e44e5f392826db2",
+    "control.py": "79f77d7c35c332364d9c476b4a0d6ef88ef4aba5f4fe4df4b412c3bda4e1b143",
+    "probe.py": "4b9819a52d63bb9021cc06ac73d2b6f3ecb1e9e014dc18ed5fdf747186020dbd",
+    "Toolchain.sha256": "93b9d53d27d1d1d8f3588fd7c8619356821fddd63615da1937c9af5409629f54",
+    "verify.yml": "23946b74adab80ad4aaf9b16194f96d60f943a0ac2ea0ab4f4cbb16be2517170"
+  },
+  "toolchain": {
+    "bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "bin/leanchecker": "ed46f21c763051c26f89481096cbaaf5db9665d674d602e3daf3391613ba0e6a",
+    "lib/lean/Std.olean": "bd7dd991679db475b373dde6a810bec0c216fa058b4401bf206ca3fdfefad077",
+    "lib/lean/Init.olean": "26523a3af45a445bdbae0b9070334c12856c650808276348189e2999fa1d07aa",
+    "lib/lean/Lean.olean": "1e79a51242350790fcd4bf5a5d1af5802a53a81ebda214cddd4c78e812a77ced",
+    "lib/lean/libleanshared.so": "f2a36d5e56b936afc07bdbea18542de0bce6a9977ebc325915272c300d992d42"
+  },
+  "replayed": [
+    "R1Debit",
+    "R1Pair"
+  ],
+  "diagnostics": {
+    "version": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)\n",
+    "build-R1Debit": "",
+    "check-R1Debit": "replaying R1Debit\n",
+    "build-R1Pair": "",
+    "check-R1Pair": "replaying R1Pair\n",
+    "inventory": "DENIED ValueError('not allowed to raise maximum limit')\n"
+  },
+  "object_sha256": {
+    "R1Debit": "46759f94ccb5c80d55f099fc8eebb01dd2e7c07810cc4a981df01b4925589dbf",
+    "R1Pair": "5d078839653433a38c4aeaa2f0825060cdfdc1798c4767a90125aee9f4feeb9a"
+  },
+  "kernel": "Lean v4.33.0",
+  "pilot_only": true,
+  "admission_controls": "pass",
+  "distribution_check": "pass",
+  "worker_controls": "pass",
+  "failure": "inventory",
+  "end": "2026-12-27T07:46:02.326377+00:00",
+  "wall_s": 3.014279005999981,
+  "supervisor_user": 0.19633699999999998,
+  "supervisor_system": 0.038234,
+  "unallocated": {
+    "lean": 0,
+    "other": 0
+  }
+}

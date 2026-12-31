@@ -1,0 +1,21 @@
+Input blobs PASS: 4eb5adef8f4b5b6f5e57eddaf10d6ccc54f7fef3 17e61a03ea87ebcbad334f09de2568419936f049
+Complete-word row order: 0000 0001 0010 0011 0100 0101 0110 0111 1000 1001 1010 1011 1100 1101 1110 1111
+S_row coefficients are alpha,beta in S=alpha*u+beta*mean(p).
+Controls PASS: singleton recovery and opposite-zero event gap 1/2 with equal adjacent laws.
+(2, 3) N=(3,2) m=(5/6,3/4) S=(0,0) D=(0,0) S_row=(0,0) preserve
+(24, 5) N=(3,2) m=(5/6,3/4) S=(0,0) D=(0,0) S_row=(0,0) preserve
+(74, 3) N=(3,2) m=(5/6,3/4) S=(0,0) D=(0,0) S_row=(0,0) preserve
+(2, 5) N=(3,2) m=(5/6,3/4) S=(0,0) D=(0,0) S_row=(0,0) preserve
+(24, 3) N=(3,2) m=(5/6,3/4) S=(0,0) D=(0,0) S_row=(0,0) preserve
+(74, 5) N=(3,2) m=(5/6,3/4) S=(0,0) D=(0,0) S_row=(0,0) preserve
+(34, 3) N=(3,4) m=(5/6,5/8) S=(0,1/2) D=(0,0) S_row=(2,-12/5) preserve
+(56, 5) N=(3,4) m=(5/6,5/8) S=(0,1/2) D=(0,0) S_row=(2,-12/5) preserve
+(34, 5) N=(3,4) m=(5/6,5/8) S=(0,1/2) D=(0,0) S_row=(2,-12/5) preserve
+(56, 3) N=(3,4) m=(5/6,5/8) S=(0,1/2) D=(0,0) S_row=(2,-12/5) preserve
+(130, 3) N=(4,2) m=(5/8,3/4) S=(1/2,0) D=(0,0) S_row=(3,-4) preserve
+(152, 5) N=(4,2) m=(5/8,3/4) S=(1/2,0) D=(0,0) S_row=(3,-4) preserve
+(130, 5) N=(4,2) m=(5/8,3/4) S=(1/2,0) D=(0,0) S_row=(3,-4) preserve
+(152, 3) N=(4,2) m=(5/8,3/4) S=(1/2,0) D=(0,0) S_row=(3,-4) preserve
+All 14 keys PASS input support, alignment, shifts, factor rows, reconstruction and witness checks.
+Preserve: 14. Split: 0.
+Process CPU seconds: 0.013635

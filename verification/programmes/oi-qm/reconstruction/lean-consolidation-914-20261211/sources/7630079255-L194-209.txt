@@ -1,0 +1,16 @@
+- **Symmetry fixes the weighting within a reference class on a finite torus.**
+  - The rule commutes with lattice translations and with time translation.
+  - On a finite torus the invariant weighting over sites is the uniform one. Over ticks, the only
+    invariant weighting on an orbit is uniform on its cycle (μ-O; Main:62).
+  - On ℤ^d uniform weighting exists only as a density. It is well defined for configurations whose
+    frequencies converge, and otherwise depends on the averaging sequence.
+- **What symmetry does not fix.**
+  1. *The reference class.* Which space-time locations count as an instance of "an observer with
+     these records". OI's observer definition (C1–C4, records) and Main §4.6's structural exclusion
+     are the natural inputs. No record turns them into a counting rule for located instances.
+  2. *The weighting unit.* Per site and tick, or per observer instance.
+  3. *Space against time.* μ_x (spatial) and μ-O (temporal) differ in general, and on ℤ^d the
+     space-time averaging sequence is a further choice (§3, item 3).
+  4. *The self-location principle itself.* The rule that an observer should reason as a uniformly
+     weighted member of its reference class is an indexical principle. On the three levels it is:
+     mathematical, consistent; physical, no independent motivation on `main`; empirical, none.

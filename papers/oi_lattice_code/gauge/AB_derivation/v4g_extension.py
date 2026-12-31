@@ -1,3 +1,6 @@
+# STATUS: historical calculation, kept unchanged; review pending. It takes A*B = 48 as the expected
+# value. SM.md section 6.2.1 gives no infinite-volume value for A*B, so the output of this program
+# is not evidence for a claim of the papers.
 """
 V_4g tadpole: J(N) extension and propagation through A·B.
 
@@ -9,6 +12,9 @@ extrapolation.
 
 Tadpole formula:
     Π_T^tad·Π_s² / C_2 = -(Π_s/4) · ⟨cos(k_μ)/k̂²⟩
+
+The continuum estimate uses the input Π_s = 0.3084; the integral of SM.md §6.1
+is 0.3099.
 """
 import numpy as np
 import time, json, os, sys

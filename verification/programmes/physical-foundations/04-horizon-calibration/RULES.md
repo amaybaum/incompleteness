@@ -1,0 +1,8 @@
+# Sealed definitions and criteria
+**Question.** Do the counted energy, the horizon geometry and the first law refer to ONE system and ONE change of it?
+**Five energies, never to be mixed:** (E1) energy argument of Omega_H (GR.md:58); (E2) conserved energy of the complete system; (E3) energy exchanged in observer-accessible transitions; (E4) dE of dE = c^2 kappa dA/(8 pi G); (E5) matter energy on each side.
+**Changes, never to be mixed:** (F) one system, Lambda fixed, matter moved; (L) Lambda or de Sitter radius changed; (O) observer or cut moved; (N) number of cells / state space changed.
+**Labels for each of the five results** (hbar calibration; common hbar; the 1/4; discreteness scale; wider programme): *consistent* = follows, all identifications proved from GR's stated conditions. *valid under named conditions* = follows once listed conditions, including any not yet named by GR, are granted, and these are jointly satisfiable as far as shown. *justification missing* = a step is asserted without argument and we couldn't supply one. *contradiction* = derivation from GR's OWN stated conditions that they can't hold together; needs author + critic + coordinator. A missing argument is never a contradiction.
+**Stops.** 10 min: no single-system change gives the slope -> stop looking, go to consequences. 10 min: small-scale sign settled -> 2c-2d short. At once: needs a new law, new data or closed content.
+**Controls:** SdS formulas must return de Sitter and Schwarzschild limits; a wrong-sign variant must fail; counting programs must reproduce a fixed-cut control with no area change. Failed control = no verdict.
+**Repairs:** only the weakest change of wording or assumption and its price for the other four results. Nothing adopted.

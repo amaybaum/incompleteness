@@ -1,0 +1,8 @@
+A law j on the pair: {'1': '+', 'x1': '+', 'z1': '+', 'y1': '-', 'x2': '+', 'z2': '+', 'y2': '-'}
+  half way y1 -> hidden e1 k
+  singlet on 13: before 0  after the law on 12: -1/2
+B units of different pairs commute, tr(J12 J13)=0: True
+  square -1, skew: True
+  hidden numbers of r12 x c3 seen by pair 13: 0
+  pair numbers R,C,H: [10, 16, 28]  law dimensions: [6, 16, 36]
+[cpu 0.166s rc=0]

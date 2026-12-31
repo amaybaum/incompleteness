@@ -2,7 +2,7 @@
 ### From Chemistry to Evolution
 
 **Author:** Alex Maybaum  
-**Date:** April 2026  
+**Date:** December 2026  
 **Status:** DRAFT PRE-PRINT  
 **Classification:** Theoretical Physics / Foundations / Astrobiology
 
@@ -24,9 +24,9 @@ The finite-horizon readback result applies when the chosen observable has a next
 
 The fine-tuning problem in physics rests on a counterfactual: if the laws of physics or the values of fundamental constants were different, the universe would not permit complex structures, and we would not exist to observe it. The anthropic principle elevates this observation into an explanatory principle — our existence selects the laws from an ensemble of possibilities.
 
-The OI framework [1, 2] challenges the premise. The companion papers prove that an embedded observer in a deterministic system with conditions C1–C4 (coupling, record persistence, sufficient capacity, history readback) has a visible-sector description with positive conditional memory at an accessible order, and that this description, like every finite observable law, admits an exact fixed-basis unitary representation [1], and that, under the hypotheses stated there, the dynamics whose form the framework's additional structural requirements fix up to one coefficient determines the Standard Model's complete structure [2]. If the laws are derived rather than contingent, the largest source of anthropic variation — the structure of the laws themselves — is eliminated.
+The OI framework [1, 2] challenges the premise. The companion papers prove that an embedded observer in a deterministic system with conditions C1–C4 (coupling, record persistence, sufficient capacity, history readback) has a visible-sector description with positive conditional memory at an accessible order, and that this description, like every finite observable law, admits an exact fixed-basis unitary representation [1], and that, under the hypotheses stated there, the cubic-lattice construction gives the Standard Model's gauge algebra and, for a supplied chiral family, its hypercharges [2]. If the laws are derived rather than contingent, the largest source of anthropic variation — the structure of the laws themselves — is eliminated.
 
-This paper traces the consequences. §2 establishes the structural chain from (S, φ) to the full preconditions for organic chemistry — orbital structure, the periodic table, carbon's bonding geometry, the nuclear-atomic scale hierarchy given the coupling values and masses, water's solvent properties, and the conditions for a thermal window for dynamic chemistry. §3 estimates the viable fraction of the parameter space using existing literature. §4 traces the chirality chain from the electroweak sector to biological homochirality, its first link conditional on the framework's open hypothesis H-χ' [2, §4.8]. §5 extends the chain through autocatalytic networks, template replication, the origin of life (heredity in a template replicator as molecular C1–C4 memory), and Darwinian evolution — closing with a forward-pointer to the companion paper [38] that continues the chain through general intelligence, AI, and the BQP characterization for embedded observers. §6 addresses the existence question. §7 applies C1–C4 to biological systems, predicting non-Markovian enzyme kinetics with implications for drug design. §8 identifies where OI corrections reach engineering relevance — quantum computing, quantum sensing, and precision metrology — and proposes three engineering frontiers: engineered partitions (the bath as programmable memory), non-Markovian quantum computation (P-indivisible gate sequences), and quantum materials with designed C1–C4 architectures.
+This paper traces the consequences. §2 traces the structural chain from (S, φ), conditional on the lattice, continuum, spin, statistics, atomic and molecular inputs stated there, to preconditions for organic chemistry — orbital structure, the periodic table, carbon's bonding geometry, the nuclear-atomic scale hierarchy given the coupling values and masses, water's solvent properties, and the conditions for a thermal window for dynamic chemistry. §3 estimates the viable fraction of the parameter space using existing literature. §4 traces the chirality chain from the electroweak sector to biological homochirality, its first link conditional on the framework's open hypothesis H-χ' [2, §4.8]. §5 extends the chain through autocatalytic networks, template replication, the origin of life (heredity in a template replicator as molecular C1–C4 memory), and Darwinian evolution — closing with a forward-pointer to the companion paper [38] that continues the chain through general intelligence, AI, and a conditional BQP characterization for embedded observers. §6 addresses the existence question. §7 applies C1–C4 to biological systems, predicting non-Markovian enzyme kinetics with implications for drug design. §8 identifies where OI corrections reach engineering relevance — quantum computing, quantum sensing, and precision metrology — and proposes three engineering frontiers: engineered partitions (the bath as programmable memory), non-Markovian quantum computation (P-indivisible gate sequences), and quantum materials with designed C1–C4 architectures.
 
 ***
 
@@ -70,11 +70,11 @@ Four additional structural results extend the chain beyond orbital chemistry.
 
 ### 2.5 The scale hierarchy
 
-The framework derives two independent gauge groups — SU(3) and U(1) — with independent coupling strengths [2, §6]. Given their values and the masses, the two couplings set two widely separated energy scales:
+Under the hypotheses of [2, §4] the framework contains SU(3) and U(1) factors with different couplings at accessible energies [2, §6]. Given their values and the masses, the two couplings set two widely separated energy scales:
 
 $$E_{\text{nuclear}} \sim \Lambda_{\text{QCD}} \sim \text{MeV}, \qquad E_{\text{atomic}} \sim \alpha^2 m_e c^2 \sim \text{eV}$$
 
-The ratio $E_{\text{nuclear}} / E_{\text{atomic}} \sim 10^6$ is parametric: the two independent gauge groups supply two independent couplings, and the separation of the resulting scales rests on the couplings' and masses' values. The universal induced coupling $1/\alpha_0 = 23.25$ at the matching scale $\mu = M_{\text{Pl}}$ is itself structural — determined by $N_f = 6$ and the Dynkin index (ambient coefficient; for hypercharge under H-observer-bundle and H-Y-vertex, [SM §6.5]) — and the framework reproduces all three SM gauge couplings at $M_Z$ through non-perturbative gauge self-energy corrections and RG running, with three threshold parameters fitted to the three observed couplings [2, §6.3]. This separation has a consequence: nuclei are stable against chemical reactions. Chemistry rearranges electrons (eV) without touching nuclei (MeV). Atoms are permanent building blocks that can be assembled, disassembled, and reassembled without being destroyed.
+The ratio $E_{\text{nuclear}} / E_{\text{atomic}} \sim 10^6$ is parametric: the two gauge factors have different couplings at accessible energies, and the separation of the resulting scales rests on the couplings' and masses' values. The universal induced coupling at the matching scale $\mu = M_{\text{Pl}}$, assigned the value $1/\alpha_0 = 23.36$ under the identification of [SM §6.2], is determined, under H-link and the hop-matrix hypotheses of [2, §4.4], by $N_f = 6$ and the Dynkin index (ambient coefficient; for hypercharge under H-observer-bundle and H-Y-vertex, [SM §6.5]) — and the framework reproduces all three SM gauge couplings at $M_Z$ through non-perturbative gauge self-energy corrections and RG running, with three threshold parameters fitted to the three observed couplings [2, §6.3]. This separation has a consequence: nuclei are stable against chemical reactions. Chemistry rearranges electrons (eV) without touching nuclei (MeV). Atoms are permanent building blocks that can be assembled, disassembled, and reassembled without being destroyed.
 
 ### 2.6 Water
 
@@ -209,7 +209,7 @@ The representative freedoms in [33, §4, Theorem 24] preserve specified data at 
 
 The anthropic principle assumes there is an ensemble of possible universes from which observation selects. Under the empirical and structural inputs of [33, §3], including A4's lattice premise and the stated continuum and nearest-neighbor conditions, the reconstruction fixes the local lattice/gauge residue, unique up to gauge within that class [33, Theorem 23]; it does not show that embedded observation alone uniquely determines all physical implementations or eliminates structural alternatives outside that class. The preconditions for organic chemistry — atoms, carbon bonding geometry, the scale hierarchy, water, the thermal window and chiral selection — retain the additional conditions of §2. The $\mathcal{O}(10\%)$ viable parameter fraction is conditional on the ranges and weighting of §3.
 
-A closely related concern — the Boltzmann-brain problem, where thermal fluctuations in a long-lived finite universe should overwhelmingly produce observers with random memories — is also dissolved, for a finite bijective model, at the framework level, with C2 read in its timescale form, by a theorem rather than by an anthropic filter. The structural observer-selection theorem [1, §4.6] shows, under its effective-mixing hypothesis, for sufficiently fast-mixing equilibria ($\tau_{\rm mix} \ll \tau_S$) and for the coarse-grained description generated by iterating the one-step effective channel, that C1–C4-satisfying observers, with C2 read in its timescale form, cannot exist in regions whose effective channel mixes in a time short compared with $\tau_S$: the hidden-sector correlation time $\tau_B$ is bounded by the local mixing time on equilibrium microstates, so C2 fails there in its timescale form, record persistence being degraded rather than shown to fail, and — by the fast-bath erasure lemma [Main §2.3] — the readback gap of C4, the condition the characterization requires, is suppressed exponentially in $\tau_S/\tau_B$ at every order $k \geq 2$. Boltzmann brains are by construction local fluctuations in a thermally equilibrated environment, so their $\tau_B$ is bounded by local thermal decorrelation and is at least six orders of magnitude too short for C2's timescale form when the bath's correlation time is set by the thermal scale — at most $\sim 10^{-12}$ s at temperatures warm enough to support structured matter, against $\tau_S \gtrsim 10^{-6}$ s for any currently envisioned brain-like observer [Main §4.6]; the estimate fails for protected slow modes. In that description their readback is at most exponentially suppressed at orders $k \geq 2$, and they are not observers in the sense of C1–C4 with C2 read in its timescale form. Whether the same theorem replaces the "past hypothesis" of low initial entropy — usually imported as a separate axiom to explain why we observe a low-entropy universe — in its role of selecting observer-compatible configurations is open, since the theorem selects regions rather than global configurations; on an infinite carrier an invariant law can also carry a low-entropy stream entering from spatial infinity, and whether such an incoming supply is excluded is not settled.
+A closely related concern — the Boltzmann-brain problem, where thermal fluctuations in a long-lived finite universe should overwhelmingly produce observers with random memories — is addressed in part, for a finite bijective model and with C2 read in its timescale form, by a theorem on fast-mixing regions; the suppression of readback in a fluctuation that retains a record rests on the uniform-erosion hypothesis of [Main §2.3], which the mixing rate does not supply. The structural observer-selection theorem [1, §4.6] shows, under its effective-mixing hypothesis, for sufficiently fast-mixing equilibria ($\tau_{\rm mix} \ll \tau_S$) and for the coarse-grained description generated by iterating the one-step effective channel, that C1–C4-satisfying observers, with C2 read in its timescale form, cannot exist in regions whose effective channel mixes in a time short compared with $\tau_S$: the hidden-sector correlation time $\tau_B$ is bounded by the mixing time of a fixed local region, on average over the equilibrium law, so C2 fails there in its timescale form, record persistence being degraded rather than shown to fail, and — by the fast-bath erasure lemma [Main §2.3] — the readback gap of C4, the condition the characterization requires, is suppressed exponentially in $\tau_S/\tau_B$ at every order $k \geq 2$. Boltzmann brains are by construction local fluctuations in a thermally equilibrated environment, so their $\tau_B$ is bounded by local thermal decorrelation and is at least six orders of magnitude too short for C2's timescale form when the bath's correlation time is set by the thermal scale — at most $\sim 10^{-12}$ s at temperatures warm enough to support structured matter, against $\tau_S \gtrsim 10^{-6}$ s for any currently envisioned brain-like observer [Main §4.6]; the estimate fails for protected slow modes. In that description their readback is at most exponentially suppressed at orders $k \geq 2$, and they are not observers in the sense of C1–C4 with C2 read in its timescale form. Whether the same theorem replaces the "past hypothesis" of low initial entropy — usually imported as a separate axiom to explain why we observe a low-entropy universe — in its role of selecting observer-compatible configurations is open, since the theorem selects regions rather than global configurations; on an infinite carrier an invariant law can also carry a low-entropy stream entering from spatial infinity, and whether such an incoming supply is excluded is not settled.
 
 The transformations exhibited in [33, §4, Theorem 24] preserve only the observation data stated for each fixed interface and preparation. Whether additional measurements or different interfaces distinguish further implementations, and whether the physically admissible equivalences are exhaustively classified, remain open. The chemical preconditions in §2 are conditional consequences of the selected structural and matter premises, not an all-observations gauge-classification theorem.
 
@@ -295,7 +295,7 @@ At any scale, a C4 readback witness establishes conditional memory for the speci
 
 ### 5.7 From evolution onward: companion to *Computation.md*
 
-The structural chain established through §5.6 reaches biological evolution as a natural terminus. The next link — from evolved biological observers to information-processing systems, neural computation, semiconductor-based universal computation, and the embedded-computation theory that follows — is the subject of the companion paper *Embedded Computation in the Incompleteness of Observation Framework* [38]. There, the chain is continued through general intelligence, AI as embedded-observer construction, the Gödel-Turing-OI incompleteness family applied recursively, the BQP characterization theorem for embedded observers, and the framework's position on the P vs NP question. The dividing line between this paper and the companion reflects the qualitative shift from *material-structural* consequence-tracing (chemistry-biology) to *informational-structural* consequence-tracing (computation-complexity).
+The structural chain established through §5.6 reaches biological evolution as a natural terminus. The next link — from evolved biological observers to information-processing systems, neural computation, semiconductor-based universal computation, and the embedded-computation theory that follows — is the subject of the companion paper *Embedded Computation in the Incompleteness of Observation Framework* [38]. There, the chain is continued through general intelligence, AI as embedded-observer construction, the Gödel-Turing-OI incompleteness family applied recursively, the conditional BQP model theorem for embedded observers, and the framework's position on the P vs NP question. The dividing line between this paper and the companion reflects the qualitative shift from *material-structural* consequence-tracing (chemistry-biology) to *informational-structural* consequence-tracing (computation-complexity).
 
 ***
 
@@ -307,17 +307,17 @@ The preceding sections trace conditional links from $(S, \varphi)$ to chemistry 
 
 $$\text{Observed physics} \quad \longleftrightarrow \quad [(S, \varphi)] / \sim$$
 
-This is conditional: *if* observation exists, *then* (S, φ) exists. The question is whether the framework can say anything unconditional about *why* (S, φ) exists at all.
+This is conditional: *if* observation exists and those inputs hold, *then* (S, φ) exists. The question is whether the framework can say anything unconditional about *why* (S, φ) exists at all.
 
 ### 6.2 Mathematical existence
 
-(S, φ) is a set and a bijection. This is a mathematical object — a structure in the space of logical possibilities. It requires no physical substrate, no creator, and no cause. It exists in the same sense that the integers exist or that the permutation group $S_n$ exists: as a logically consistent structure that cannot fail to be well-defined.
+(S, φ) is a set and a map of that set to itself. This is a mathematical object — a structure in the space of logical possibilities. It requires no physical substrate, no creator, and no cause. It exists in the same sense that the integers exist or that the permutation group $S_n$ exists: as a logically consistent structure that cannot fail to be well-defined.
 
 If mathematical structures are taken as necessarily existent — the Platonic position — then (S, φ) *necessarily* exists. Not "happens to exist" or "was created" but cannot fail to exist, because there is no logical contradiction in its definition. On this reading, "why is there something rather than nothing?" dissolves: the question assumes non-existence is the default and existence requires explanation. For mathematical structures, existence is the default. Non-existence would require a logical inconsistency, and (S, φ) has none.
 
 ### 6.3 Observable mathematics
 
-The framework makes this sharper than generic Platonism. Tegmark's Mathematical Universe Hypothesis [7] asserts that all consistent mathematical structures are equally real. The OI framework says something more specific: among all mathematical structures, only those containing embedded observers are *observable from within*. The characterization theorem [1, §3.4] identifies which structures contain embedded observers: exactly those of the form (S, φ) with conditions C1–C4. The reconstruction theorem [33, §3] fixes the local lattice/gauge residue of the framework's physics under its stated inputs; it does not select a unique Bell-inclusive completion.
+The framework makes this sharper than generic Platonism. Tegmark's Mathematical Universe Hypothesis [7] asserts that all consistent mathematical structures are equally real. The OI framework says something more specific: among all mathematical structures, only those containing embedded observers are *observable from within*. The C1–C4 selection condition [1, §1.2], a structural commitment of the framework, takes the structures containing embedded observers to be those (S, φ) that satisfy C1–C4 for some partition. The reconstruction theorem [33, §3] fixes the local lattice/gauge residue of the framework's physics under its stated inputs; it does not select a unique Bell-inclusive completion.
 
 At the level Theorem 23 actually controls, the structural inputs, within the nearest-neighbor class, select one local lattice/gauge residue. This does not imply one unique Bell-inclusive substratum: preparation-indexed Bell-composite structure remains underdetermined even when H-Bell compatibility holds. The framework's mathematical-existence discussion therefore concerns the existence of admissible deterministic structures, not uniqueness of the full ontology.
 
@@ -387,7 +387,7 @@ If a conformational record persists and influences later turnovers at fixed pres
 
 **Dispersed kinetics.** Stretched-exponential waits and lag correlations can arise by projection or mixing of Markov states with different rates [35]. Establishing C4 for a specified readout requires the conditional contrast of §7.3.
 
-**Photosynthetic energy transfer.** Engel et al. [23] reported oscillations in two-dimensional spectra of the FMO complex. Duan et al. [36] reported short electronic coherence in their spectroscopy. Cao and Plenio [37] study vibronic effects in a model. These results motivate separating electronic and vibrational contributions to the signals. The matched-present history contrast and its role in transport remain open.
+**Photosynthetic energy transfer.** Engel et al. [23] reported oscillations in two-dimensional spectra of the FMO complex. Duan et al. [36] reported short electronic coherence in their spectroscopy. Lorenzoni et al. [37] report, from simulations of a microscopic model with its vibrational environment, excitonic coherences that persist on picosecond timescales. These results motivate separating electronic and vibrational contributions to the signals. The matched-present history contrast and its role in transport remain open.
 
 **Cryptochrome radical-pair magnetoreception.** Behavioral responses to radiofrequency fields and long-lived radical pairs in cryptochrome preparations motivate a radical-pair mechanism [39, 40]. The measurements of Xu et al. [43] show magnetic sensitivity in vitro for European robin cryptochrome 4. The responsible receptor in vivo, the relevant coherence lifetime and a matched-present readback witness remain separate questions.
 
@@ -514,7 +514,7 @@ Device applications require a measured or modeled C4 contrast for accessible mem
 
 The cited device and enzyme experiments report system-specific observations about temporal correlations. The conditional implication is that a matched-present readback gap gives positive conditional mutual information on the accessible window [1, §2.3]. The observed correlations motivate this diagnostic and an attribution test.
 
-**Superconducting qubits.** Agarwal et al. [26] compare a TLS model with Markovian noise models for driven devices. White et al. [27] studied multi-time processes on superconducting processors. The cited QAOA and recovery studies [28, 41, 42] assess particular noise models, controls or recovery methods. Their comparisons support studying those methods under the reported conditions. The carrier and expected device gain need independent characterization in each application.
+**Superconducting qubits.** Agarwal et al. [26] compare a TLS model with Markovian noise models for driven devices. Giarmatzi et al. [27] characterised multi-time processes on superconducting processors. The cited QAOA and recovery studies [28, 41, 42] assess particular noise models, controls or recovery methods. Their comparisons support studying those methods under the reported conditions. The carrier and expected device gain need independent characterization in each application.
 
 **Single-molecule enzymology.** Edman and Rigler [29] report temporal structure in individual horseradish peroxidase molecules. Kou and Xie [30] describe turnover correlations in a model with slow conformational interconversion. This evidence motivates a conditional readback test at fixed present measured state.
 
@@ -569,13 +569,13 @@ AI assistance in preparing this work is disclosed at\
 
 [8] F. C. Adams, "The degree of fine-tuning in our universe — and others," *Phys. Rep.* **807**, 1 (2019).
 
-[9] A. Jaffe, R. L. Jaffe, and F. Wilczek, "Quark masses: an environmental impact statement," *Phys. Rev. D* **79**, 065014 (2009).
+[9] R. L. Jaffe, A. Jenkins, and I. Kimchi, "Quark masses: an environmental impact statement," *Phys. Rev. D* **79**, 065014 (2009).
 
 [10] E. Epelbaum, H. Krebs, T. A. Lähde, D. Lee, and U.-G. Meißner, "Viability of carbon-based life as a function of the light quark mass," *Phys. Rev. Lett.* **110**, 112502 (2013).
 
 [11] M. Quack, "How important is parity violation for molecular and biomolecular chirality?" *Angew. Chem. Int. Ed.* **41**, 4618 (2002).
 
-[12] P. Schwerdtfeger, "The search for parity violation in chiral molecules," in *Relativistic Methods for Chemists* (Springer, 2010).
+[12] P. Schwerdtfeger, "The search for parity violation in chiral molecules," in *Computational Spectroscopy* (Wiley-VCH, 2010), pp. 201–221.
 
 [13] K. Soai, T. Shibata, H. Morioka, and K. Choji, "Asymmetric autocatalysis and amplification of enantiomeric excess of a chiral molecule," *Nature* **378**, 767 (1995).
 
@@ -599,15 +599,15 @@ AI assistance in preparing this work is disclosed at\
 
 [23] G. S. Engel, T. R. Calhoun, E. L. Read, T.-K. Ahn, T. Mančal, Y.-C. Cheng, R. E. Blankenship, and G. R. Fleming, "Evidence for wavelike energy transfer through quantum coherence in photosynthetic systems," *Nature* **446**, 782 (2007).
 
-[24] J. P. Klinman, "An integrated model for enzyme catalysis," *FEBS Letters* **589**, 467 (2015).
+[24] J. P. Klinman, "An integrated model for enzyme catalysis emerges from studies of hydrogen tunneling," *Chem. Phys. Lett.* **471**, 179 (2009).
 
 [25] P. Roushan et al., "Spectroscopic signatures of localization with interacting photons in superconducting qubits," *Science* **358**, 1175 (2017).
 
-[26] A. Agarwal, L. P. Lindoy, D. Rocchetto, M. Sherbert, and I. Rungger, "Modelling non-Markovian noise in driven superconducting qubits," arXiv:2306.13021 (2023).
+[26] A. Agarwal, L. P. Lindoy, D. Lall, F. Jamet, and I. Rungger, "Modelling non-Markovian noise in driven superconducting qubits," arXiv:2306.13021 (2023).
 
-[27] G. A. L. White, C. D. Hill, F. A. Pollock, L. C. L. Hollenberg, and K. Modi, "Multi-time quantum process tomography of a superconducting qubit," arXiv:2308.00750 (2023).
+[27] C. Giarmatzi, T. Jones, A. Gilchrist, P. Pakkiam, A. Fedorov, and F. Costa, "Multi-time quantum process tomography on a superconducting qubit," *Quantum* **9**, 1952 (2025); arXiv:2308.00750.
 
-[28] J. Beinert, F. Burkard, J. Olle, D. S. Wang, and F. K. Wilhelm, "Ability of error correlations to improve the performance of variational quantum algorithms," *Phys. Rev. A* **107**, 042426 (2023).
+[28] J. Kattemölle and G. Burkard, "Ability of error correlations to improve the performance of variational quantum algorithms," *Phys. Rev. A* **107**, 042426 (2023).
 
 [29] L. Edman and R. Rigler, "Memory landscapes of single-enzyme molecules," *Proc. Natl. Acad. Sci. USA* **97**, 8266 (2000).
 
@@ -615,16 +615,16 @@ AI assistance in preparing this work is disclosed at\
 
 [31] D. C. Johnston, "Stretched exponential relaxation arising from a continuous sum of exponential decays," *Phys. Rev. B* **74**, 184430 (2006).
 
-[32] M. Mojzsis, G. Arrhenius, K. D. McKeegan, T. M. Harrison, A. P. Nutman, and C. R. L. Friend, "Evidence for life on Earth before 3,800 million years ago," *Nature* **384**, 55 (1996).
+[32] S. J. Mojzsis, G. Arrhenius, K. D. McKeegan, T. M. Harrison, A. P. Nutman, and C. R. L. Friend, "Evidence for life on Earth before 3,800 million years ago," *Nature* **384**, 55 (1996).
 [33] A. Maybaum, "The Substratum Construction: Reconstruction, the Substratum Gauge Group, and the Synthesis of Quantum Mechanics with General Relativity," (2026).
 
 [34] H. Sanabria et al., "Resolving dynamics and function of transient states in single enzyme molecules," *Nature Communications* **11**, 1231 (2020).
 
-[35] A. M. Berezhkovskii and D. E. Makarov, "Memory effects and static disorder reduce information in single-molecule signals," bioRxiv 2022.01.13.476256 (2022).
+[35] K. Song, D. E. Makarov, and E. Vouga, "Memory effects and static disorder reduce information in single-molecule signals," bioRxiv 2022.01.13.476256 (2022).
 
 [36] H.-G. Duan et al., "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer," *Proc. Natl. Acad. Sci. USA* **114**, 8493 (2017).
 
-[37] E. Cao and M. B. Plenio, "Full microscopic simulations uncover persistent quantum effects in primary photosynthesis," *Science Advances* (2025). doi:10.1126/sciadv.ady6751.
+[37] N. Lorenzoni et al., "Full microscopic simulations uncover persistent quantum effects in primary photosynthesis," *Science Advances* **11**, eady6751 (2025). doi:10.1126/sciadv.ady6751.
 
 [38] A. Maybaum, "Embedded Computation in the Incompleteness of Observation Framework: From Evolution to BQP and the P vs NP Question," (2026).
 

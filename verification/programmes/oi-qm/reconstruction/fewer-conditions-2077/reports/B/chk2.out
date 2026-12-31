@@ -1,0 +1,7 @@
+dim M 36 dim E (skew x skew) 100 together 136 = dim Sym_16 = 136
+fixed by turns of cell 1: 6  cell 2: 6  both: 1  (1+5, 1+5, 1)
+M + one law step spans 136
+product A^T=A True A^2=4A True rank 4
+linked A^T=A True A^2=4A True rank 4
+correlations of linked state [[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+[cpu 1.42s rc=0]

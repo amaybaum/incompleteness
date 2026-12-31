@@ -1,0 +1,4 @@
+'C.disc_pages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C.no_shrink' depends on axioms: [propext, Quot.sound]
+'C.no_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.73s rc=0]

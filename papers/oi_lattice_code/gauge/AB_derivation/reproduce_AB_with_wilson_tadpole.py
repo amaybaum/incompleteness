@@ -1,3 +1,6 @@
+# STATUS: historical calculation, kept unchanged; review pending. It prints the fitted A*B = 46.4 as
+# a target and an earlier estimate 48.0 beside its result. SM.md section 6.2.1 gives no infinite-volume value for A*B, so the output of this program
+# is not evidence for a claim of the papers.
 """
 reproduce_AB_with_wilson_tadpole.py — A·B driver INCLUDING the derived
 Wilson V_4g tadpole contribution.

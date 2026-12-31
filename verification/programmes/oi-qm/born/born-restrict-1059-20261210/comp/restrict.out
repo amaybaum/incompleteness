@@ -1,0 +1,222 @@
+BORN-RESTRICT exact run
+C-replay: pass
+C-shift: pass
+C-pair+: pass
+C-zero-: pass (constructed at 14 keys; not constructible: [])
+C-qubit: pass {'half_turn_lift': True, 'reflection_lift': False, 'pass': True}
+C-rebit: pass {'rebit_certificate': True, 'rebit_open_dimensions': [2], 'square_rank': 3, 'square_open_dimensions': [], 'pass': True}
+C-rank5: pass {'rank': 5, 'orbit0_general_position': True, 'plus_incidence': True, 'plus_m3_relation': True, 'minus_excluded': True, 'pass': True}
+m=3 lemma: {'cases': 24, 'all_hold': True, 'countercontrol_ii_fails': True}
+
+key ('R4', '2', 'C4', 2, 'E', 3)
+  S_0 states [0, 2, 4] patterns ['1111', '1011', '1101'] g [0, 1, -1]
+  S_1 states [1, 8] patterns ['0111', '1110'] g [-1, 1]
+  dim Pi 3; A nonempty True; dim A 1; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 1/12
+  zero sets [[], [], [], [], [], [1, 4, 6, 7], [3, 4, 5, 6], [2, 3, 5, 8], [1, 2, 7, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 8], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 3, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 1) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '24', 'C4', 2, 'E', 5)
+  S_0 states [0, 4, 8] patterns ['1111', '1101', '1011'] g [0, -1, 1]
+  S_1 states [1, 2] patterns ['0111', '1110'] g [-1, 1]
+  dim Pi 3; A nonempty True; dim A 1; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 1/12
+  zero sets [[], [], [], [], [], [1, 4, 6, 7], [3, 4, 5, 6], [2, 3, 5, 8], [1, 2, 7, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 2], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 3, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 1) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '74', 'C4', 2, 'E', 3)
+  S_0 states [0, 2, 4] patterns ['1111', '1011', '1101'] g [0, 1, -1]
+  S_1 states [1, 8] patterns ['0111', '1110'] g [-1, 1]
+  dim Pi 3; A nonempty True; dim A 1; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 1/12
+  zero sets [[], [], [], [], [], [1, 4, 6, 7], [3, 4, 5, 6], [2, 3, 5, 8], [1, 2, 7, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 8], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 3, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 1) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '2', 'C4', 2, 'E', 5)
+  S_0 states [0, 4, 8] patterns ['1111', '1101', '1110'] g [0, -1, 1]
+  S_1 states [1, 2] patterns ['0111', '1011'] g [-1, 1]
+  dim Pi 3; A nonempty True; dim A 1; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 1/12
+  zero sets [[], [], [], [], [], [1, 2, 7, 8], [1, 4, 6, 7], [3, 4, 5, 6], [2, 3, 5, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 8], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 0, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 1) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '24', 'C4', 2, 'E', 3)
+  S_0 states [0, 2, 4] patterns ['1111', '1110', '1101'] g [0, 1, -1]
+  S_1 states [1, 8] patterns ['0111', '1011'] g [-1, 1]
+  dim Pi 3; A nonempty True; dim A 1; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 1/12
+  zero sets [[], [], [], [], [], [1, 2, 7, 8], [1, 4, 6, 7], [3, 4, 5, 6], [2, 3, 5, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 2], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 0, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 1) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '74', 'C4', 2, 'E', 5)
+  S_0 states [0, 4, 8] patterns ['1111', '1101', '1110'] g [0, -1, 1]
+  S_1 states [1, 2] patterns ['0111', '1011'] g [-1, 1]
+  dim Pi 3; A nonempty True; dim A 1; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 1/12
+  zero sets [[], [], [], [], [], [1, 2, 7, 8], [1, 4, 6, 7], [3, 4, 5, 6], [2, 3, 5, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 8], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 0, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 1) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '34', 'C4', 2, 'E', 3)
+  S_0 states [0, 2, 4] patterns ['1111', '1011', '1101'] g [0, 1, -1]
+  S_1 states [1, 5, 8, 10] patterns ['0111', '0101', '1110', '1010'] g [-1, -2, 1, 2]
+  dim Pi 5; A nonempty True; dim A 3; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 5/24
+  zero sets [[], [], [], [], [], [1, 4], [3, 4], [2, 3], [1, 2]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 8], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 3, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 3) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '56', 'C4', 2, 'E', 5)
+  S_0 states [0, 4, 8] patterns ['1111', '1101', '1011'] g [0, -1, 1]
+  S_1 states [1, 2, 5, 10] patterns ['0111', '1110', '0101', '1010'] g [-1, 1, -2, 2]
+  dim Pi 5; A nonempty True; dim A 3; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 5/24
+  zero sets [[], [], [], [], [], [1, 4], [3, 4], [2, 3], [1, 2]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 2], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 3, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 3) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '34', 'C4', 2, 'E', 5)
+  S_0 states [0, 4, 8] patterns ['1111', '1101', '1110'] g [0, -1, 1]
+  S_1 states [1, 2, 5, 10] patterns ['0111', '1011', '0101', '1010'] g [-1, 1, -2, 2]
+  dim Pi 5; A nonempty True; dim A 3; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 5/24
+  zero sets [[], [], [], [], [], [1, 2], [1, 4], [3, 4], [2, 3]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 8], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 0, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 3) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '56', 'C4', 2, 'E', 3)
+  S_0 states [0, 2, 4] patterns ['1111', '1110', '1101'] g [0, 1, -1]
+  S_1 states [1, 5, 8, 10] patterns ['0111', '0101', '1011', '1010'] g [-1, -2, 1, 2]
+  dim Pi 5; A nonempty True; dim A 3; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty False point None; m0 - m1 at uniform 5/24
+  zero sets [[], [], [], [], [], [1, 2], [1, 4], [3, 4], [2, 3]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 2], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 0, 'tau0': 0, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 3) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '130', 'C4', 2, 'E', 3)
+  S_0 states [0, 2, 4, 15] patterns ['1111', '1011', '1101', '0000'] g [0, 1, -1, 0]
+  S_1 states [1, 8] patterns ['0111', '1110'] g [-1, 1]
+  dim Pi 4; A nonempty True; dim A 2; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty True point [['3/8', '1/4', '1/4', '1/8'], ['1/2', '1/2']]; m0 - m1 at uniform -1/8
+  zero sets [[], [], [], [], [], [6, 7], [5, 6], [5, 8], [7, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 8], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0, 15], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 1, 'tau0': 1, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 2) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '152', 'C4', 2, 'E', 5)
+  S_0 states [0, 4, 8, 15] patterns ['1111', '1101', '1011', '0000'] g [0, -1, 1, 0]
+  S_1 states [1, 2] patterns ['0111', '1110'] g [-1, 1]
+  dim Pi 4; A nonempty True; dim A 2; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty True point [['3/8', '1/4', '1/4', '1/8'], ['1/2', '1/2']]; m0 - m1 at uniform -1/8
+  zero sets [[], [], [], [], [], [6, 7], [5, 6], [5, 8], [7, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 2], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0, 15], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 1, 'tau0': 1, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 2) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '130', 'C4', 2, 'E', 5)
+  S_0 states [0, 4, 8, 15] patterns ['1111', '1101', '1110', '0000'] g [0, -1, 1, 0]
+  S_1 states [1, 2] patterns ['0111', '1011'] g [-1, 1]
+  dim Pi 4; A nonempty True; dim A 2; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty True point [['3/8', '1/4', '1/4', '1/8'], ['1/2', '1/2']]; m0 - m1 at uniform -1/8
+  zero sets [[], [], [], [], [], [7, 8], [6, 7], [5, 6], [5, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 8], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0, 15], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 1, 'tau0': 2, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 2) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+key ('R4', '152', 'C4', 2, 'E', 3)
+  S_0 states [0, 2, 4, 15] patterns ['1111', '1110', '1101', '0000'] g [0, 1, -1, 0]
+  S_1 states [1, 8] patterns ['0111', '1011'] g [-1, 1]
+  dim Pi 4; A nonempty True; dim A 2; A a point False; uniform in A True
+  exceptional set A cap (m0 = m1): nonempty True point [['3/8', '1/4', '1/4', '1/8'], ['1/2', '1/2']]; m0 - m1 at uniform -1/8
+  zero sets [[], [], [], [], [], [7, 8], [6, 7], [5, 6], [5, 8]] match stored True; effect 6 positive on ray 3 on Pi True
+  detector {'C-shift': True, 'C-pair+': {'support': [1, 2], 'uniform_average': '0', 'test': 'fails', 'pass': True}, 'C-zero-': {'support': [0, 15], 'test': 'holds', 'pass': True}}
+  ray pairs checked 28; eight distinct rays on Pi True; consecutive orbit {'orbit': 1, 'tau0': 2, 'effects_ok': True, 'N_formula_on_vertices': True}
+  Fourier identity True; rank formula check True; uniform rank 4
+  generic engine open m: rank 5 [3, 4], rank 4 [3]
+  Stage A: ROUTE-CONDITIONAL
+    BORN-GEOM's four-dimensional theorem applies on A (dimension 2) off the stated exceptional set; it does not apply on Pi \ A, where N_c != 0.
+  Stage B (R): EXCLUSION-SURVIVES
+  Stage B (C): EXCLUSION-SURVIVES
+
+SUMMARY {"('R4', '130', 'C4', 2, 'E', 3)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '130', 'C4', 2, 'E', 5)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '152', 'C4', 2, 'E', 3)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '152', 'C4', 2, 'E', 5)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '2', 'C4', 2, 'E', 3)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '2', 'C4', 2, 'E', 5)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '24', 'C4', 2, 'E', 3)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '24', 'C4', 2, 'E', 5)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '34', 'C4', 2, 'E', 3)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '34', 'C4', 2, 'E', 5)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '56', 'C4', 2, 'E', 3)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '56', 'C4', 2, 'E', 5)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '74', 'C4', 2, 'E', 3)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"], "('R4', '74', 'C4', 2, 'E', 5)": ["ROUTE-CONDITIONAL", "EXCLUSION-SURVIVES", "EXCLUSION-SURVIVES"]}
+no float in computed quantities: True

@@ -1,0 +1,8 @@
+# Corrections to PROOFS.md and PROOFS-2.md after the reviews (the originals stay unchanged)
+1. **X1.** Holds for a true two-state probe. Rates need positive weights of both states; Lean proves equal *flows* only. A cut "level u against all others" balances the sum over the others, not one pair. The rest must be in equilibrium with the horizon if it holds other matter.
+2. **X2 (ii), "one background".** At one mass a shared probe gives only s'(A_b) = s'(A_c). Counterexample (Y/chk2.py): an s' that depends on the mass alone. Constancy needs the probe's ratio to stay the same across masses too. The black-hole part also needs one speed cone for all species (record 01, A3). Slopes at both horizons are assumed per direction, not read from one mixed signal.
+3. **X2, "the area law is forced".** An exchange of premises: H-slope and the energy clause are then needed at every horizon of the family. Not a net saving by itself.
+4. **X2, portability.** Once the slopes are matched at each horizon, portability and equal hbar are equivalent. It has content of its own only as a statement about matter away from horizons: one energy-per-frequency ratio.
+5. **X6.** The algebra holds. It concerns a cut that moves with the horizon and exchanges that deform it.
+6. **X7.** The thermal response used is H-slope *plus* "equal rates at omega = n Omega"; the step l = a n rests on that. Equal eta was put in; with three rotation rates it isn't needed (D/Rot.lean, three_rotations). Take the large horizon first.
+7. Lean: X2 (iv) has two of its three directions in Lean; no function s(A) and no integration there.

@@ -1,0 +1,6 @@
+# D, last task: critic of E's fourth stage (at most 8 minutes; 3 s Lean, 10 s other; VERDICT-E.md, at most 25 lines)
+Own attempt first (OWN-E.md), then QG/E/REPORT4.md, check4.py.
+**e1** A cell has n hidden states; each half turn acts on them as a fixed table of chances; the visible state is a linear function of the hidden distribution; what looks alike stays alike. If two half turns combine to a turn by 2πk/N in lowest terms, then n >= N. So no finite n allows an irrational angle.
+**e2** Toy bits (4 hidden states (x,z), questions x, z, x+z, observer knows at most one; contact x2+=x1, z1+=z2 and its turned versions) meet principles 2 to 6 of QG/OUT/THEOREM.md (undoable records with a perfect and a neutral start state; a sharp cell is linked to nothing; nothing covert for half turns; a pair stays a pair, given results on a third cell; halving) and fail principle 1 only in "every boundary state", not for the six sharp states. Check with an own program (pairs: 60 pure states; at least principle 3, 5 on triples by sampling or fully).
+**e3** Given the six-principle theorem: no world whose cells carry their own hidden states, with contacts acting only on the cells touched and free settings, meets all six (S <= 2 against 2 sqrt 2). Is the wording right?
+Verdict per item: confirmed / with change / refuted; exact wording for a summary.

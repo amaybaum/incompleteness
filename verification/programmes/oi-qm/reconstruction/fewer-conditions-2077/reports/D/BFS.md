@@ -1,0 +1,7 @@
+# D: BFS (written before any computation of mine)
+1. **Orientation signs.** Reflecting cell k flips s_ij on both pairs containing k, so s12 s23 s13 is invariant; two classes. Expectation: product -1 is impossible, since three pair laws in a row already give a negative probability. Cheapest refutation: Bell state on 13, mirrored exchange on 12, undo on 23, count one product reading.
+2. **No further number for n cells.** (a) C*_n + T18's second-order argument with symmetry types S subset {1..n}; (b) without C*: span of products is kept by pair laws if composition is independent. Refutation: a private-label world whose contact needs three cells (labels z1 z2 z3).
+3. **C*_3 against d=2.** Real bits have the triple number Y12.x3, changed by a turn of cell 3. Expectation: C* for three already kills d=2, i.e. C* for all n = local tomography. Refutation: write the mixture with +c / -c explicitly.
+4. **Bodies between smallest and largest.** Witness 1/2-|GHZ><GHZ| passes all pair tests. Expected remover: two overlapping pair laws in a row. Refutation: a smaller law set that already removes it.
+5. **Two Bell violations.** Expect: excluded once all three cells are balls (linear correlation matrix), with no law and no quantum triple; round 1's world must use partners that aren't balls. Refutation: check K1's example's partners.
+6. **d=2, 63 signs.** Expect: "36 numbers suffice" stays needed. Low priority.

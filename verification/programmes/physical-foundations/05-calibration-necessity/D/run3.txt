@@ -1,0 +1,7 @@
+Sun Dec 27 04:56:17 UTC 2026 | lean Rot.lean
+'three_rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'two_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m0.658s
+user	0m1.081s
+sys	0m0.065s

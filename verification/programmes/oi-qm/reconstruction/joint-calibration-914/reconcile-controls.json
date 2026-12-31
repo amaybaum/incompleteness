@@ -1,0 +1,24 @@
+{
+  "empty_equal": true,
+  "index_round_trips": [
+    0,
+    1,
+    1953124
+  ],
+  "passed": true,
+  "unequal_first": {
+    "left": true,
+    "right": false,
+    "row": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}

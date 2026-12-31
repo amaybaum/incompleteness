@@ -1,0 +1,4 @@
+d=3: g*g=1; 1500 exact random probabilities all >=0 (smallest 1.82e-04); Bell state: two largest squared singular values [np.float64(1.0), np.float64(1.0)], CHSH=2.8284; with turns that mix z and x or break J: lowest probability -0.0000
+d=5: g*g=1; 1500 exact random probabilities all >=0 (smallest 1.56e-02); Bell state: two largest squared singular values [np.float64(1.0), np.float64(1.0)], CHSH=2.8284; with turns that mix z and x or break J: lowest probability -0.5000
+d=7: g*g=1; 1500 exact random probabilities all >=0 (smallest 2.19e-02); Bell state: two largest squared singular values [np.float64(1.0), np.float64(1.0)], CHSH=2.8284; with turns that mix z and x or break J: lowest probability -0.5000
+[cpu 1.49s rc=0]

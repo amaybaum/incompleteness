@@ -1,0 +1,7 @@
+'papers_no_loop' depends on axioms: [propext]
+'sizes_loop' depends on axioms: [propext, Quot.sound]
+'sizes_cut' depends on axioms: [propext]
+'suspected' depends on axioms: [propext, Quot.sound]
+'combined_cut' depends on axioms: [propext]
+'combined_needs_two' depends on axioms: [propext, Quot.sound]
+[exit 0, 1.88 CPU s; A3 lean used 3.6 of 20]

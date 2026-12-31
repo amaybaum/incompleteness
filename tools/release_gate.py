@@ -32,6 +32,10 @@ another. Each exists because a real defect shipped past the others:
                        This check reads `#print axioms` -- the kernel's own report
                        -- and fails on the literal token sorryAx regardless of how
                        the surrounding diagnostics are laid out.
+  archive_records_check
+                       releases went out without research records that the papers
+                       cite: the list in .gitattributes is written by hand, and
+                       nothing compared it with the citations.
   coverage_check       theorems accumulated in the papers with no executable or
                        kernel coverage and nothing noticed, because every other
                        check compares artifacts to sources and none of them asks
@@ -129,6 +133,10 @@ def main():
         # particular layout, so it holds across the migration too.
         ("manifest-drift",
                       [sys.executable, "tools/build_migration_manifest.py", "--check"]),
+        # archive-records: every research record the manuscripts cite is in the archive that
+        # `git archive` writes. Fails when a citation is added without its .gitattributes line.
+        ("archive-records",
+                      [sys.executable, "tools/archive_records_check.py"]),
         ("claims",    [sys.executable, "tools/claims_check.py"]),
         # claims-controls and claims-r4-report: the redesigned withdrawn-claim checker,
         # tools/claims_check_r4.py (Issue #1565, DESIGN-r3 as amended by DESIGN-r4), beside the

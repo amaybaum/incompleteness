@@ -1,0 +1,7 @@
+# Exposure of the first pair of readers
+27 December 2026, 05:22 UTC. Readers P and Q both declared it, and the start of both transcripts confirms it: the system attached the owner's latest message to each new worker automatically. That message lists the accepted findings of round 1 and the questions for the time after the freeze. The coordinator didn't foresee this. The neutral brief didn't contain any of it.
+**Consequence:** the returns of P and Q are kept unchanged, but they aren't blind evidence. The owner asked for replacement of affected readers where the resources allow it.
+**Repair:** two fresh readers with the same brief and the same text, started by a route on which the message isn't attached; each start is checked in the transcript before the return is used. P and Q, whose own blindness is spent, take the roles of critic and final reader, which don't need it. The number of participants stays at five.
+**Round 1:** its workers got the owner's message of that round in the same way. It contained questions, no results.
+
+**What happened next.** One replacement (U) was started the same way, got the message too, and was stopped before it returned anything. P and Q can't start workers. V was then started as a separate session on a branch that holds only the text and the brief (`reader/gr-text-1067-20261227`). The first events of its transcript contain neither the owner's message nor any word on round 1. With V the limit of five participants was reached, so only one reading is blind.

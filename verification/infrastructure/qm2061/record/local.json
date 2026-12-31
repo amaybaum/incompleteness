@@ -1,0 +1,1 @@
+{"end": 1798384268.4945686, "hard": 2, "pass": true, "result": {"affinity_count": 1, "cap": [2, 2], "denied": ["fork", "socket"]}, "slot": "949b7af9f7c777ba0e46987455f8cdd70744fba51d86ca1c3b176ce90baada73", "started": 1798384268.4879925, "system": 0.011592, "task": "591a63366bca0e15ddab67a0e932591d5b62397f37c0848143c4a57b623d7a56", "user": 0.024317}

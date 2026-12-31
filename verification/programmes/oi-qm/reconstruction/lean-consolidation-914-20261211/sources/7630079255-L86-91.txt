@@ -1,0 +1,6 @@
+**Reduction (paper, this record).** All four reduce to one object, a weighting over space-time
+locations, restricted to a reference class (the locations that count as "an observer with these
+records"), together with coarse maps. Under that reading no distribution over initial states is
+supplied separately. Its role passes to the seed's own location-frequency law (§3, item 1), so the
+content moves into the seed. The open choices are the weighting, the reference class and the seed.
+The reduction is a reformulation under that reading and adds no physics.

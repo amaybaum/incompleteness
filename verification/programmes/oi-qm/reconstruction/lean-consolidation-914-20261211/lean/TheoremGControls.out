@@ -1,0 +1,7 @@
+'TheoremG.Controls.h2_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoremG.Controls.h3_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoremG.Controls.reciprocity_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoremG.Controls.branch_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoremG.Controls.commuting_record_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoremG.Controls.diagonal_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TheoremG.Controls.bound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

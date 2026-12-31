@@ -1,0 +1,7 @@
+'C2.reflection' depends on axioms: [propext]
+'C2.pure_forces_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C2.gate_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C2.gate_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.9s rc=0]
+'C2.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.367s rc=0]

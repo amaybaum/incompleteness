@@ -7,7 +7,7 @@ This repository develops the **Observational Incompleteness (OI)** framework, a 
 
 The framework is inspired by the same broad kind of self-reference constraint that appears in Gödel and Turing: an embedded system cannot, in general, obtain complete access to itself. OI studies the physical consequences of that limitation.
 
-> **Scope note.** Throughout the project, “derived” means derived **relative to the named structural and empirical premises**. The framework is best read as a compression of physics onto a small set of commitments, not as a derivation of known physics from the bare fact of observation alone. See the book §4.7 and `SM` §8.3.
+> **Scope note.** Throughout the project, “derived” means derived **relative to the named structural and empirical premises**. OI begins from two axioms (registered differentiation occurs, and it recurs), a definition of the observer and the further premises listed in `Main` §4.5, and studies the consequences of embedded observation. Recovering the specific physical structure of our universe requires additional assumptions, whose necessity, independence and physical origins remain under investigation. See the book §4.7 and `SM` §8.3.
 
 ## Start here
 
@@ -34,9 +34,30 @@ flowchart LR
     D <==> Q
 ```
 
-The representation equivalence is universal at this finite-record level. The specifically OI content is the embedded-observer structure: coupling, hidden capacity, persistence and history readback constrain what a faithful realization must contain.
+Every stochastic law on a finite alphabet over a finite observation window has both representations. This includes the statistics of a finite quantum experiment once its probabilities are supplied. Because every such law has them, the representations do not single out quantum statistics. The Born rule enters the fixed-basis representation through the definition of its probabilities.
 
-`Main` develops this finite-horizon correspondence together with the hidden-memory and recurrence results. Later operational/composite refinements, Bell questions and physics-layer bridges are tracked separately rather than folded into the base theorem; their planning is tracked in the research backlog (GitHub Issues), and their status in the papers and verification records that state them.
+Predictive memory is conditional. History readback (C4) is an additional condition: two observed histories ending in the same present can give different predictions. The other hidden-sector conditions do not imply it. Where it holds, every faithful deterministic realization must retain predictive information about the past.
+
+### Three questions about quantum mechanics
+
+| Question | Verdict |
+| --- | --- |
+| Can deterministic OI realizations represent quantum statistics? | **Yes**, within the scope of the finite-horizon representation theorem ([Main §3.4](papers/Main.md#34-the-characterization-theorem-necessity-of-the-conditions)). |
+| Do the basic OI assumptions (the two axioms, the definition of the observer and C1–C4) uniquely select operational quantum mechanics? | **No**, by formal counterexamples on a qubit that realize the finite OI core ([formal results](verification/README.md#the-flagship-result)). |
+| Does the complete physical proposal, with all its additional conditions, uniquely select quantum mechanics? | **Unresolved.** |
+
+### Which experiments can an observer perform?
+
+Reproducing a table of probabilities leaves open which preparations, measurements and combinations of systems the dynamics makes available.
+
+- **The finite OI core does not uniquely select quantum mechanics.** Take complex matrix kinematics as given, tensor-product composites included. Within that setting, five conditions together characterize exact finite operational quantum mechanics. For each condition there is a qubit example with the same finite OI process that satisfies the other four and fails that one. The characterization does not show that the physical dynamics supplies the conditions. Part of the matrix kinematics has a conditional derivation of its own: for groups of identical smallest systems (cells), six hypotheses on exact questions and reversible records, which mention no complex numbers, imply that the states are those of $n$ qubits and that readings made cell by cell follow the quantum rule ([Main §3.2](papers/Main.md#32-independent-derivation-via-stinespring-dilation), checked in Lean). These hypotheses are additional to OI's own assumptions ([Main §4.5](papers/Main.md#45-assumptions-limitations-and-falsifiability)) and have not been derived from them. See [GR §3.3](papers/GR.md#33-gauge-fixing-and-the-dimensional-obstruction) and [Main §3.4](papers/Main.md#34-the-characterization-theorem-necessity-of-the-conditions).
+- **The full physical proposal remains unresolved.** One spatial case is settled. Let the deterministic nearest-neighbour cubic update govern everything relevant to a Bell experiment, in every state. Let the settings act at one step on two disjoint finite regions, each reading and changing only its own, and let the settings be independent of the underlying data that fix the responses. Let each wing record an outcome $\pm1$ in every run, read from a finite region that the opposite setting cannot yet have influenced. Then the CHSH value satisfies $|S| \le 2$. Quantum mechanics reaches $2\sqrt{2}$, so the proposal needs more than this fixed graph; H-Bell, below, names what is open. See [Main §3.3](papers/Main.md#33-bell-inequality-violations).
+- **Two limits of the selected microscopic rule.** Take that rule on the infinite lattice in two or more dimensions. With independent, uniform initial values, the contents of two finite regions at two moments are exactly independent once the time between them exceeds a bound set by the regions' sizes ([SM §4.1.2](papers/SM.md#412-preparation-recording-and-readiness-in-the-wave-rule-model)). Neither that rule nor, for alphabets of at least five values, its rounded version exactly conserves a nonconstant sum of local terms with real values ([SM §4.2](papers/SM.md#42-factorization-into-dirac-operators)). Both statements are checked in Lean. Other initial laws, more than two moments, approximate energies and other rules remain open.
+- **What the rounded microscopic rule permits and excludes.** For alphabets of at least four values, no finite region keeps an exact record of its earlier content in arbitrary surroundings beyond a time set by its size. A prepared device in an exact flat background can compare two pulses, store and use the result, and return exactly to its initial state; the message is then in the outgoing pulses. Information erased from a region can return to it from uniform surroundings, shown for two and six values. For suitable noisy initial data the mean effect of a change obeys a scalar lattice wave equation for a limited time ([SM §4.2](papers/SM.md#42-factorization-into-dirac-operators)). Computations show that sparse unit errors in a flat background, and already one kind of close pair of them, start a growing disorder. For two values one background carries signals and recovers from every isolated wrong cell, which leaves it as two outgoing signals; errors that meet each other or a signal can still start growing damage. A background that carries signals and also recovers from such interacting errors is not known, and no electromagnetic field or quantum law follows from these results.
+
+The central open question has two sides: can the physical conditions that make embedded observation possible simultaneously enforce the information restrictions and enable the nonclassical correlations characteristic of quantum mechanics? An answer must establish why correlations can exceed the classical bound $2$ and why they remain within the quantum bound $2\sqrt{2}$. A microscopic law, a small number of independently justified physical principles, or a combination of these might supply the missing structure.
+
+[Main](papers/Main.md) also gives the recurrence results and their hypotheses. Research priorities are tracked in [GitHub Issues](https://github.com/amaybaum/incompleteness/issues).
 
 ## What is core, conditional, and conjectural
 
@@ -44,7 +65,7 @@ The repository deliberately separates three levels of claim.
 
 ### 1. Core mathematical and physical programme
 
-The physics core is developed in `Main`, `SM`, `GR`, `Substratum`, `Structure`, `Methodology`, and the focused `Juno` paper. Formal and computational certificates live under [`verification/`](verification/).
+The physics core is developed in `Main`, `SM`, `GR`, `Substratum`, `Structure`, `Methodology`, and the focused `Juno` paper. Formal and computational certificates live under [`verification/`](verification/). The finite-horizon correspondence is a theorem and is not itself tested by experiment; [`Substratum` §6.4](papers/Substratum.md) lists observations that would count against parts of the physics programme.
 
 ### 2. Conditional bridges
 
@@ -53,6 +74,7 @@ Several later physics conclusions require explicitly named hypotheses or bridge 
 - **H-link** — identifies the exact six-link cubic representation with a physical gauge carrier; the single-copy clause gives the $K=6$ reading.
 - **H-cust** — the custodial kinetic/condensate premise used by the stabilizer route.
 - **H-Bell** — the open compatibility requirement that preparation-indexed graphs (i) supply the required ontic parameter dependence, (ii) preserve operational no-signaling, and (iii) preserve the metric/Ollivier--Ricci structure strongly enough for the continuum-curvature step.
+- **Starting states and apparatus** — supplied initial distributions, ordered environments, prepared apparatus and independent settings are assumptions wherever a result uses them. A physical source for preparation, readiness and measurement has not been established.
 - other manuscript-specific bridge hypotheses and obligations recorded in the papers and the verification records.
 
 ### 3. Conjectural extensions
@@ -71,7 +93,7 @@ Each extension should be judged on its own test-or-break conditions.
 
 | Work | Role |
 | --- | --- |
-| [`Main`](papers/Main.md) | Finite embedded observers, hidden memory, the finite-horizon $S \iff D \iff Q_{\mathrm{fb}}$ correspondence, and falsification conditions. |
+| [`Main`](papers/Main.md) | Finite embedded observers, hidden memory, the finite-horizon $S \iff D \iff Q_{\mathrm{fb}}$ correspondence, and what a test of the ontology would require. |
 | [`SM`](papers/SM.md) | The $d=3$ simple-cubic branch, exact lattice/representation results, and the Standard-Model phenomenology with its named bridge assumptions. |
 | [`GR`](papers/GR.md) | The cosmological-horizon route to the gravitational and dark-sector programme, with assumptions and open calculations stated where they enter. |
 | [`Substratum`](papers/Substratum.md) | Reconstruction and substratum gauge structure; the proved converse is scoped to the local propagating lattice/gauge residue under its stated hypotheses. Bell-inclusive existence is conditional on H-Bell; its uniqueness is open. |
@@ -87,7 +109,7 @@ $$
 \sin^2\theta_{12}=\frac13-\frac{1}{4\pi^2}\approx0.308003.
 $$
 
-The value was derived after JUNO's first measurement, so the existing agreement is a **retrodiction**, not a prediction made in advance. Future measurements can test specified flavor models with their higher-order remainder accounted for. Full numerical and classification details are in the `Juno` paper and the relevant physics papers rather than being duplicated here.
+The calculation followed JUNO's first measurement, so the agreement is a **retrodiction**. More precise data can test this fixed numerical value. Testing the underlying flavor model also requires an independently justified range for higher-order corrections. The [Juno paper](papers/Juno.md) gives the numerical comparison and the assumptions of the flavor models.
 
 ## Verification
 
@@ -96,6 +118,8 @@ The verification suite is the authoritative place for machine-checked status. It
 - [`verification/lean/`](verification/lean/) — dependency-free Lean 4 kernels plus concrete numerical probes;
 - [`verification/lean-mathlib/`](verification/lean-mathlib/) — the Mathlib-based `OIBridge` theorem programme;
 - [`verification/coverage/`](verification/coverage/) — the manuscript-to-certificate coverage ledger.
+
+Two bodies of formal work are kept apart. **Manuscript verification** covers statements in the papers: the certificates are in the layers above or in a research record that the paper or the ledger cites. **Supplementary formal research** is the set of 17 records of December 2026 with standalone Lean proofs on preparation, measurement, disturbance, access and composition. No paper cites them, their theorems hold under operational hypotheses that OI does not derive, and they change no manuscript status; see [the index](verification/README.md#supplementary-conditional-proofs-december-2026).
 
 CI checks the proof layers, probes, coverage and governed receipts. Exact theorem counts and current obligations change as the programme advances, so this README intentionally does **not** hard-code those counts.
 
@@ -142,7 +166,7 @@ The reader's guide is `book/README.md` (linked under *Start here*); the compiled
 
 ## Citation and archive
 
-The repository is archived on Zenodo under concept DOI **10.5281/zenodo.19060318**, which resolves to the latest version. For a claim tied to a particular release, cite that release's version DOI.
+The repository is archived on Zenodo under concept DOI **10.5281/zenodo.19060318**, which resolves to the latest version. For a claim tied to a particular release, cite that release's version DOI. The release archive contains every research record that the papers or the book cite, and the seventeen [supplementary records](verification/README.md#supplementary-conditional-proofs-december-2026) of December 2026. The other records under `verification/programmes/` and `verification/audits/` are kept in this repository.
 
 > Maybaum, A. (2026). *The Observational Incompleteness Framework*. Zenodo. https://doi.org/10.5281/zenodo.19060318
 

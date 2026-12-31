@@ -1,0 +1,26 @@
+**Review status.** Three model reviews, each by a non-author reviewer:
+
+- Revision 0, reviewer A: REVISE AND RE-REVIEW (11 required changes). Reviewer A also proposed the parity lemma now in §3.
+- Revision 1, reviewer A (delta): REVISE AND RE-REVIEW (10 required changes). This round withdrew the over-broad verdict built on the parity lemma.
+- Revision 2, reviewer B: ACCEPT WITH REQUIRED CHANGES (R1–R8). Reviewer B proposed none of the mathematics. B checked the parity lemma and the exact excited-sector cases by hand and found them correct, and corrected the revival statement for odd p. B stated that no further re-review is needed if R1–R8 are applied as written.
+
+**Revision 3, below, and what in it is unreviewed.**
+
+- R1, R2 and R4–R8 are applied as written. B's optional points O1–O8 are applied.
+- R3 is not applied as written. Its "otherwise it needs a nonlinear F" was replaced, at the owner's instruction ("do not conclude that nonlinear dynamics are necessary … unless the relevant linear alternatives have been excluded"), by the §3 bullet beginning "Nonlinear dynamics are not shown to be necessary". The §4 sentence follows R3's text with "the checks above" changed to "these".
+- The following were added after B's review, at the owner's instruction, and are unreviewed:
+  - the owner quotes in §0 "On interpretation";
+  - §1a;
+  - the observation-map bullet of the parity lemma, and "coarser finite-resolution observation maps" in the §3 classification;
+  - the phrases "The pattern is a plain checkerboard" and "The pattern is self-similar";
+  - the §3a bullet "Equilibrium is not the only target";
+  - the third open question in §4;
+  - the restructuring of §5.
+- §0 says the B0-FIX result is "not yet posted". It has since been posted as #914 comment 7628745171; the assessment text is left as reviewed.
+
+**Evidence layers.**
+
+- The parity lemma and the exact excited-sector cases are paper arguments, hand-checked in a model review. This is not independent mathematical verification, and none is kernel-checked.
+- The revival statements are from a record that is itself paper and unreviewed (REPORT-r3:292).
+- The substate results in §2 carry the statuses stated in its table. Some are author-reported or model-reviewed only, so using them as premises would need independent validation.
+- The standard results cited (algorithmic complexity, Christol-type theorems, automatic sequences, Bennett) are cited, not checked first-hand.

@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "start": "2026-12-27T07:59:35.137645+00:00",
+  "result": "pass",
+  "jobs": [
+    {
+      "id": "deny",
+      "utc_epoch": 1798358375.284408,
+      "group": "other",
+      "cpu_hard_s": 1,
+      "reserved_s": 2,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 0.75,
+      "wall_s": 0.02093336600000839,
+      "user_s": 0.010229,
+      "system_s": 0.0046489999999999995,
+      "cpu_s": 0.014877999999999999,
+      "output_sha256": "77c2ca150b61c7330da139378ffd3940d093f1bd74a1294689345d27e15b5124",
+      "reaped": true,
+      "argv": [
+        "/usr/bin/python3",
+        "-I"
+      ]
+    },
+    {
+      "id": "overflow",
+      "utc_epoch": 1798358375.3056376,
+      "group": "other",
+      "cpu_hard_s": 1,
+      "reserved_s": 2,
+      "exit": -27,
+      "reason": "",
+      "soft_cpu_s": 0.75,
+      "wall_s": 0.7562831660000029,
+      "user_s": 0.748597,
+      "system_s": 0.002998,
+      "cpu_s": 0.7515949999999999,
+      "output_sha256": "a101ccf92a2351e12ac18be9b2168f8f4a4732cbedaa815dbe4a35eda0be8d89",
+      "reaped": true,
+      "argv": [
+        "/usr/bin/python3",
+        "-I"
+      ]
+    },
+    {
+      "id": "cancel",
+      "utc_epoch": 1798358376.0622337,
+      "group": "other",
+      "cpu_hard_s": 1,
+      "reserved_s": 2,
+      "exit": -9,
+      "reason": "cancel",
+      "soft_cpu_s": 0.75,
+      "wall_s": 0.12231240999994952,
+      "user_s": 0.003792,
+      "system_s": 0.004739999999999999,
+      "cpu_s": 0.008532,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reaped": true,
+      "argv": [
+        "/usr/bin/python3",
+        "-I"
+      ]
+    },
+    {
+      "id": "first-version",
+      "utc_epoch": 1798358376.1850164,
+      "group": "lean",
+      "cpu_hard_s": 1,
+      "reserved_s": 2,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 0.75,
+      "wall_s": 0.05122533100001192,
+      "user_s": 0.034352,
+      "system_s": 0.009093,
+      "cpu_s": 0.043445,
+      "output_sha256": "64f534c7cd1d0dbe701f44b4da6679d120b63f0f9f3bfab60540a07af143f1f2",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "--version"
+      ]
+    },
+    {
+      "id": "first-build-R1Debit",
+      "utc_epoch": 1798358376.2366529,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.29343625299998166,
+      "user_s": 0.198233,
+      "system_s": 0.091107,
+      "cpu_s": 0.28934,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "-j1",
+        "-R",
+        "/tmp/tmp1c96veja/src",
+        "-o",
+        "R1Debit.olean",
+        "/tmp/tmp1c96veja/src/R1Debit.lean"
+      ]
+    },
+    {
+      "id": "first-check-R1Debit",
+      "utc_epoch": 1798358376.5305195,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.3133224370000107,
+      "user_s": 0.151419,
+      "system_s": 0.153411,
+      "cpu_s": 0.30483,
+      "output_sha256": "1dc29e19e944ab9fa2a4d5cf9eb84978a84671877dd5ac22edbf8c5d4614e9d4",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/leanchecker",
+        "-v",
+        "R1Debit"
+      ]
+    },
+    {
+      "id": "first-build-R1Pair",
+      "utc_epoch": 1798358376.8442197,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.2941864960000089,
+      "user_s": 0.199243,
+      "system_s": 0.091111,
+      "cpu_s": 0.290354,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "-j1",
+        "-R",
+        "/tmp/tmp1c96veja/src",
+        "-o",
+        "R1Pair.olean",
+        "/tmp/tmp1c96veja/src/R1Pair.lean"
+      ]
+    },
+    {
+      "id": "first-check-R1Pair",
+      "utc_epoch": 1798358377.1388152,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.2933898840000211,
+      "user_s": 0.13400499999999999,
+      "system_s": 0.151005,
+      "cpu_s": 0.28501,
+      "output_sha256": "920ef1483fad07710d48fe380685b9e91cf4d315c3d198828c606162b251d8f8",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/leanchecker",
+        "-v",
+        "R1Pair"
+      ]
+    },
+    {
+      "id": "first-inventory",
+      "utc_epoch": 1798358377.4326365,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.6979093980000357,
+      "user_s": 0.49410299999999996,
+      "system_s": 0.200042,
+      "cpu_s": 0.694145,
+      "output_sha256": "2524e62c8d8df69ff0a2a2f1a38d09dc84dc4f1843137856b5a8a24b33d02b89",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "-j1",
+        "-R",
+        "/tmp/tmp1c96veja/src",
+        "/tmp/tmp1c96veja/src/Inventory.lean"
+      ]
+    },
+    {
+      "id": "fresh-version",
+      "utc_epoch": 1798358378.1324332,
+      "group": "lean",
+      "cpu_hard_s": 1,
+      "reserved_s": 2,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 0.75,
+      "wall_s": 0.041091406000020925,
+      "user_s": 0.021169999999999998,
+      "system_s": 0.012097,
+      "cpu_s": 0.033267,
+      "output_sha256": "64f534c7cd1d0dbe701f44b4da6679d120b63f0f9f3bfab60540a07af143f1f2",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "--version"
+      ]
+    },
+    {
+      "id": "fresh-build-R1Debit",
+      "utc_epoch": 1798358378.1738958,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.29370058300003166,
+      "user_s": 0.194926,
+      "system_s": 0.09196499999999999,
+      "cpu_s": 0.286891,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "-j1",
+        "-R",
+        "/tmp/tmpj0lxbhao/src",
+        "-o",
+        "R1Debit.olean",
+        "/tmp/tmpj0lxbhao/src/R1Debit.lean"
+      ]
+    },
+    {
+      "id": "fresh-check-R1Debit",
+      "utc_epoch": 1798358378.4680219,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.29349864199997455,
+      "user_s": 0.134653,
+      "system_s": 0.154602,
+      "cpu_s": 0.289255,
+      "output_sha256": "1dc29e19e944ab9fa2a4d5cf9eb84978a84671877dd5ac22edbf8c5d4614e9d4",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/leanchecker",
+        "-v",
+        "R1Debit"
+      ]
+    },
+    {
+      "id": "fresh-build-R1Pair",
+      "utc_epoch": 1798358378.7619176,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.3039813130000084,
+      "user_s": 0.202537,
+      "system_s": 0.099772,
+      "cpu_s": 0.302309,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "-j1",
+        "-R",
+        "/tmp/tmpj0lxbhao/src",
+        "-o",
+        "R1Pair.olean",
+        "/tmp/tmpj0lxbhao/src/R1Pair.lean"
+      ]
+    },
+    {
+      "id": "fresh-check-R1Pair",
+      "utc_epoch": 1798358379.0663378,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.3029921919999765,
+      "user_s": 0.164813,
+      "system_s": 0.134847,
+      "cpu_s": 0.29966,
+      "output_sha256": "920ef1483fad07710d48fe380685b9e91cf4d315c3d198828c606162b251d8f8",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/leanchecker",
+        "-v",
+        "R1Pair"
+      ]
+    },
+    {
+      "id": "fresh-inventory",
+      "utc_epoch": 1798358379.369725,
+      "group": "lean",
+      "cpu_hard_s": 2,
+      "reserved_s": 3,
+      "exit": 0,
+      "reason": "",
+      "soft_cpu_s": 1.5,
+      "wall_s": 0.7162356320000072,
+      "user_s": 0.49634,
+      "system_s": 0.209721,
+      "cpu_s": 0.706061,
+      "output_sha256": "2524e62c8d8df69ff0a2a2f1a38d09dc84dc4f1843137856b5a8a24b33d02b89",
+      "reaped": true,
+      "argv": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lean",
+        "-j1",
+        "-R",
+        "/tmp/tmpj0lxbhao/src",
+        "/tmp/tmpj0lxbhao/src/Inventory.lean"
+      ]
+    }
+  ],
+  "host": {
+    "RUN_ID": "52077688368",
+    "RUN_ATTEMPT": "1",
+    "SHA": "7b6f6c13f0fb2ca6a2d4207cedd03443ca53178d",
+    "JOB": "bridge",
+    "EVENT_NAME": "pull_request",
+    "WORKFLOW_SHA": "7b6f6c13f0fb2ca6a2d4207cedd03443ca53178d"
+  },
+  "phase": "clean",
+  "prior": "7577d191d64c214db0fe18f1592e145168cf03b679d2792b7285ace9b586d5a5",
+  "ticket": "clean f98e630562edaf81dec7a99050af98ed6d7b5e32 778ddee0d91e8ab94ade893cda0b4ad74064ab888dac5afffd392acb0daee336 1798359600 7577d191d64c214db0fe18f1592e145168cf03b679d2792b7285ace9b586d5a5",
+  "head": "f98e630562edaf81dec7a99050af98ed6d7b5e32",
+  "base": "e32ddbdb21bfc13af19d3c0856761958b3ad71fc",
+  "pins": {
+    "R1Debit.lean": "eb38e22a301ac70d50d9a18e24c71698ac7fd6b67c534c5adf6fd5e90e9af39f",
+    "R1Pair.lean": "d31ef19b0b7ac313f60c3a5a01680f4015664e7b33b09847025b8492cae1e2d7",
+    "Inventory.lean": "09a8949a6358d8adc43b6326e6936516d502deeffca57311de76979cefb725e6",
+    "guard.py": "523f52071f2cc550ead6e9ed5a6ec15c28bb3e206c2dd920ff618f8f4687b8c9",
+    "control.py": "1e84b1713af4359e9a1a966c3aafea558538f1b4eb8e9646b6ecec6b8d4ff143",
+    "probe.py": "7938fe9fd4c57a58647c2faab3beed647e17fbe80041905d8488f76ae7f0105a",
+    "Toolchain.sha256": "93b9d53d27d1d1d8f3588fd7c8619356821fddd63615da1937c9af5409629f54",
+    "verify.yml": "23946b74adab80ad4aaf9b16194f96d60f943a0ac2ea0ab4f4cbb16be2517170"
+  },
+  "toolchain": {
+    "bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "bin/leanchecker": "ed46f21c763051c26f89481096cbaaf5db9665d674d602e3daf3391613ba0e6a",
+    "lib/lean/Std.olean": "bd7dd991679db475b373dde6a810bec0c216fa058b4401bf206ca3fdfefad077",
+    "lib/lean/Init.olean": "26523a3af45a445bdbae0b9070334c12856c650808276348189e2999fa1d07aa",
+    "lib/lean/Lean.olean": "1e79a51242350790fcd4bf5a5d1af5802a53a81ebda214cddd4c78e812a77ced",
+    "lib/lean/libleanshared.so": "f2a36d5e56b936afc07bdbea18542de0bce6a9977ebc325915272c300d992d42"
+  },
+  "replayed": [
+    "R1Debit",
+    "R1Pair"
+  ],
+  "diagnostics": {},
+  "object_sha256": {
+    "R1Debit": "46759f94ccb5c80d55f099fc8eebb01dd2e7c07810cc4a981df01b4925589dbf",
+    "R1Pair": "5d078839653433a38c4aeaa2f0825060cdfdc1798c4767a90125aee9f4feeb9a"
+  },
+  "kernel": "Lean v4.33.0",
+  "pilot_only": true,
+  "admission_controls": "pass",
+  "distribution_check": "pass",
+  "run_author": "amaybaum",
+  "event_sender": "amaybaum",
+  "workflow_ref": "amaybaum/incompleteness/.github/workflows/verify.yml@refs/pull/2068/merge",
+  "nonce": "clean:f98e630562edaf81dec7a99050af98ed6d7b5e32",
+  "parent": "9dddd49742d76290523112e0dec4d75ca5ff51fa",
+  "pull": 2068,
+  "actions_ref": "refs/pull/2068/merge",
+  "checkout": "7b6f6c13f0fb2ca6a2d4207cedd03443ca53178d",
+  "grant": {
+    "lean": 34,
+    "other_workers": 6,
+    "parent": 3
+  },
+  "checkouts": [
+    {
+      "tag": "first",
+      "replayed": [
+        "R1Debit",
+        "R1Pair"
+      ],
+      "diagnostics": {
+        "version": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)\n",
+        "build-R1Debit": "",
+        "check-R1Debit": "replaying R1Debit\n",
+        "build-R1Pair": "",
+        "check-R1Pair": "replaying R1Pair\n",
+        "inventory": "R1|R1Debit|R1.debit|\"forall (paid : Nat) (left : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) paid left) cap) -> (LE.le.{0} Nat instLENat paid cap)\"\nR1|R1Debit|R1.combine|\"forall (a : Nat) (b : Nat) (u : Nat) (v : Nat), (LE.le.{0} Nat instLENat a u) -> (LE.le.{0} Nat instLENat b v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v))\"\nR1|R1Pair|R1.allocation|\"forall (a : Nat) (b : Nat) (ra : Nat) (rb : Nat) (u : Nat) (v : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a ra) u) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) b rb) v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v) cap) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) cap)\"\n'R1.debit' does not depend on any axioms\n'R1.combine' does not depend on any axioms\n'R1.allocation' does not depend on any axioms\n"
+      },
+      "object_sha256": {
+        "R1Debit": "46759f94ccb5c80d55f099fc8eebb01dd2e7c07810cc4a981df01b4925589dbf",
+        "R1Pair": "5d078839653433a38c4aeaa2f0825060cdfdc1798c4767a90125aee9f4feeb9a"
+      },
+      "worker_controls": "pass",
+      "inventory": {
+        "R1.debit": {
+          "module": "R1Debit",
+          "type": "forall (paid : Nat) (left : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) paid left) cap) -> (LE.le.{0} Nat instLENat paid cap)",
+          "type_sha256": "3d088bb7d76913f4e6db692d2a07cb634eacb9feaed82044bc5dbc699aac6e7c",
+          "axioms": []
+        },
+        "R1.combine": {
+          "module": "R1Debit",
+          "type": "forall (a : Nat) (b : Nat) (u : Nat) (v : Nat), (LE.le.{0} Nat instLENat a u) -> (LE.le.{0} Nat instLENat b v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v))",
+          "type_sha256": "557b17490b08f3868968aea6bfc8f8af03150410c60873535596222282ade742",
+          "axioms": []
+        },
+        "R1.allocation": {
+          "module": "R1Pair",
+          "type": "forall (a : Nat) (b : Nat) (ra : Nat) (rb : Nat) (u : Nat) (v : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a ra) u) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) b rb) v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v) cap) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) cap)",
+          "type_sha256": "39eef87af2c5b9d8811e94acfa7258ed2d01a75860614e97e6d469373afb509b",
+          "axioms": []
+        }
+      },
+      "axiom_control": "pass"
+    },
+    {
+      "tag": "fresh",
+      "replayed": [
+        "R1Debit",
+        "R1Pair"
+      ],
+      "diagnostics": {
+        "version": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)\n",
+        "build-R1Debit": "",
+        "check-R1Debit": "replaying R1Debit\n",
+        "build-R1Pair": "",
+        "check-R1Pair": "replaying R1Pair\n",
+        "inventory": "R1|R1Debit|R1.debit|\"forall (paid : Nat) (left : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) paid left) cap) -> (LE.le.{0} Nat instLENat paid cap)\"\nR1|R1Debit|R1.combine|\"forall (a : Nat) (b : Nat) (u : Nat) (v : Nat), (LE.le.{0} Nat instLENat a u) -> (LE.le.{0} Nat instLENat b v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v))\"\nR1|R1Pair|R1.allocation|\"forall (a : Nat) (b : Nat) (ra : Nat) (rb : Nat) (u : Nat) (v : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a ra) u) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) b rb) v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v) cap) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) cap)\"\n'R1.debit' does not depend on any axioms\n'R1.combine' does not depend on any axioms\n'R1.allocation' does not depend on any axioms\n"
+      },
+      "object_sha256": {
+        "R1Debit": "46759f94ccb5c80d55f099fc8eebb01dd2e7c07810cc4a981df01b4925589dbf",
+        "R1Pair": "5d078839653433a38c4aeaa2f0825060cdfdc1798c4767a90125aee9f4feeb9a"
+      },
+      "inventory": {
+        "R1.debit": {
+          "module": "R1Debit",
+          "type": "forall (paid : Nat) (left : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) paid left) cap) -> (LE.le.{0} Nat instLENat paid cap)",
+          "type_sha256": "3d088bb7d76913f4e6db692d2a07cb634eacb9feaed82044bc5dbc699aac6e7c",
+          "axioms": []
+        },
+        "R1.combine": {
+          "module": "R1Debit",
+          "type": "forall (a : Nat) (b : Nat) (u : Nat) (v : Nat), (LE.le.{0} Nat instLENat a u) -> (LE.le.{0} Nat instLENat b v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v))",
+          "type_sha256": "557b17490b08f3868968aea6bfc8f8af03150410c60873535596222282ade742",
+          "axioms": []
+        },
+        "R1.allocation": {
+          "module": "R1Pair",
+          "type": "forall (a : Nat) (b : Nat) (ra : Nat) (rb : Nat) (u : Nat) (v : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a ra) u) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) b rb) v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v) cap) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) cap)",
+          "type_sha256": "39eef87af2c5b9d8811e94acfa7258ed2d01a75860614e97e6d469373afb509b",
+          "axioms": []
+        }
+      },
+      "axiom_control": "pass"
+    }
+  ],
+  "inventory": {
+    "R1.debit": {
+      "module": "R1Debit",
+      "type": "forall (paid : Nat) (left : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) paid left) cap) -> (LE.le.{0} Nat instLENat paid cap)",
+      "type_sha256": "3d088bb7d76913f4e6db692d2a07cb634eacb9feaed82044bc5dbc699aac6e7c",
+      "axioms": []
+    },
+    "R1.combine": {
+      "module": "R1Debit",
+      "type": "forall (a : Nat) (b : Nat) (u : Nat) (v : Nat), (LE.le.{0} Nat instLENat a u) -> (LE.le.{0} Nat instLENat b v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v))",
+      "type_sha256": "557b17490b08f3868968aea6bfc8f8af03150410c60873535596222282ade742",
+      "axioms": []
+    },
+    "R1.allocation": {
+      "module": "R1Pair",
+      "type": "forall (a : Nat) (b : Nat) (ra : Nat) (rb : Nat) (u : Nat) (v : Nat) (cap : Nat), (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a ra) u) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) b rb) v) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) u v) cap) -> (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) a b) cap)",
+      "type_sha256": "39eef87af2c5b9d8811e94acfa7258ed2d01a75860614e97e6d469373afb509b",
+      "axioms": []
+    }
+  },
+  "axiom_control": "pass",
+  "worker_controls": "pass",
+  "end": "2026-12-27T07:59:40.087388+00:00",
+  "wall_s": 4.949781191,
+  "supervisor_user": 0.16713799999999998,
+  "supervisor_system": 0.043066,
+  "unallocated": {
+    "lean": 0,
+    "other": 0
+  }
+}

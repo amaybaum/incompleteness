@@ -1,0 +1,18 @@
+**Review status.** One non-author reviewer (a model review), two rounds:
+
+- revision 0: REVISE AND RE-REVIEW (RC-1 to RC-10 required; O-1 to O-8 optional);
+- revision 1: ACCEPT WITH REQUIRED CHANGES (D-1 to D-3).
+
+D-1 to D-3 were applied in the reviewer's wording to give revision 2, below. For D-3, the quoted standing instruction is dated by the §0 authority line. The reviewer stated that no re-review is needed if they are applied as worded.
+
+The reviewer's optional points P-1 to P-4 were also applied and are unreviewed:
+- "with the condition that would fix it" in S-1;
+- "a conserved fine-grained deficit" in place of "persistent order" in §3 item 4;
+- the third S-1/S-2/S-3 control, relabelled "Recorded for D1, not run here";
+- "on `main`" in §5.
+
+**Evidence layers.**
+
+- §1 and §3 items 1 and 3 are paper arguments of this record, checked by hand in a model review. They are not independently verified, and none is kernel-checked.
+- §3 items 2 and 4 cite records on `main` that are model-written with model review.
+- No computation was run.

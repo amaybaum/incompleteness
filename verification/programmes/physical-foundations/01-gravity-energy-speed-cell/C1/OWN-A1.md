@@ -1,0 +1,13 @@
+# C1's own attempt at A1 (only A1/REPORT.md read; PROOFS.md, programs, Lean unopened)
+e >= 0 energy per cell, region V, S its surface.
+1. **Free contents, one time (a):** two contents, same surface, different energy: excluded. Trivial.
+2. **Total (a),(d):** link flux h, div h = e. Swap of neighbours with h -> h + (e_x - e_y), refused if |h| > K: an involution, keeps the constraint. Conversion inside a cell at fixed e. Fine.
+3. **Centre:** needs e = C K with C* killing affine functions, e.g. C = Ax - By, Ax = X+X^-1, By = Y^2+Y^-2. A (speed 1 along x) obeys T+T^-1 = Ax, B (speed 2 along y) T+T^-1 = By. Put (T+T^-1-Ax)K = -s. Then C kept iff s = (e_B before + e_B after contact)/2. A+A <-> B+B head-on: s = 1 at the contact. Whole numbers. So F2 is right by my own derivation. Exact centre readable, two speeds.
+   *Finitely many contacts for finitely many bodies:* suppose infinitely many. Contacts stay in the box of the start. Take the highest row with infinitely many contacts. Each contact there sends a B up or absorbs one from above. Above there are only finitely many contacts and starts. Contradiction. K <= const x (bodies + contacts).
+4. **d = 1:** e = K'' gives slope change = energy, so K unbounded: only e = 0.
+5. **Residual.** Let R = CK - e. In F2's law R(t+1) = Ax R(t) - R(t-1) when contacts are the same. So a violation is a wave. It keeps for ever in the whole space, but it **leaves** a finite region at speed 1. A start outside the class then reads exactly inside a region after the violation has left. "The class can't be entered" is true for the whole finite system, not for a region in open space.
+   General infinite systems: right- and left-moving marks; class "all right-movers to the right of all left-movers" is kept, not full, and entered under a one-to-one local law.
+6. **Fluctuations:** bump f of size R: sum f e = sum (C*f)K <= c K R (3 dims), random part sigma R^(3/2). So R <= c K^2/sigma^2. Also a mean density eps: eps R^3 <= c K R, so R <= c sqrt(K/eps). Total energy alone: K R^2 against R^(3/2): no conflict.
+7. **(b)** Total: history of the outflow gives E(t) - E(t0). Centre: needs flow conserved with a local second flow, and total flow known once. **(c)** resting body: fails. **(e)** possible locally by 5 if violations are finite and radiate; not from generic free starts.
+**Computed (a1.py), before opening PROOFS.md:** law 1 by my own program: 12 starts, 19 contacts, 864 readings of E, D_x, D_y: 0 wrong. With a compact violation put in: 72 wrong, none after tick 18, when it has left the region.
+**After opening PROOFS.md (a1b.py):** bounded registers, e >= 0, no background: sum phi e <= const K in the plane for every region size. So the whole plane holds at most const*K energy.

@@ -1,0 +1,8 @@
+# C, second stage (up to 13 minutes; 40 s Lean, 10 s other; REPORT2.md at most 60 lines, C2.lean, lean2.out). First-stage files stay unchanged.
+Lean 4 without Mathlib, exact rationals, no sorry, print axioms of every theorem. Priorities:
+1. **One pure cell forces a product** (your L1), in ANY dimension: abstract vectors with a bilinear form over Rat (take the algebraic facts you need as hypotheses in a structure, e.g. a module with a symmetric positive form), rational points on the circle in place of angles. State exactly which facts are assumed. Conclusion: X^T a = beta and X v parallel to a, so the state is the product.
+2. **The gate keeps the ball or it isn't local** (your L2, third part): a linear map that keeps V1+V2 and maps balls onto balls sends products to states with two pure cells, hence (with 1) to products.
+3. **Persistent sharpness => no eigenvalue below 1 in size** complete from "for every N the image after N steps contains B/(d+2)" to "|lambda| >= 1", including (d+2)^(-1/N) in the form |lambda|^N >= 1/(d+2), and the inclusion B/(d+2) in the hull of products for general d if feasible (else d=3).
+4. **Reflection step** (real pair): X x J and 1 x J in a group give X x 1; it acts on the nine joint readings as a reflection of cell 1 alone and flips the hidden number (small integer matrices, `decide`).
+For each: say in one line what is and isn't covered. If you find an error in your first-stage proofs while formalising, say so first.
+Also (paper, only if time remains): can premise "the same contact at every step" be weakened to "a fixed list of contacts used in any order"?

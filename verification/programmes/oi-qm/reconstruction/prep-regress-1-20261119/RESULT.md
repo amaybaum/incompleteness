@@ -33,7 +33,7 @@ are included as controls (§9).
 | [K] | Lean statement on `main`, cited by its record; nothing built here |
 | [P] | manuscript statement |
 | [R] | research record on `main`, not independently established |
-| [W] | derivation in this record; not independently reviewed; not kernel-checked |
+| [W] | derivation in this record; non-author review as recorded under Standing; not kernel-checked |
 | [EC] | exact finite check in `checks/prep_regress_checks.py` (exact rational and `log2 3` arithmetic) |
 | [LIT2] | literature cited from memory, not re-read for this record; no result depends on it |
 

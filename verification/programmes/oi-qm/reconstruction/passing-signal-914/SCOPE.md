@@ -1,0 +1,17 @@
+# A passing disturbance, a persistent mark and a later physical action
+
+**Registration · WP-2 · #914, #1723, #1913.** [Authority, deadlines, exact plan and independent review digests](https://github.com/amaybaum/incompleteness/issues/914#issuecomment-7728942565) · [Planning guide](https://github.com/amaybaum/incompleteness/issues/1958) · baseline `a568a11c6baf2297adc56b6e7ff1ed2aaedbee44`. Time zero 15 December 2026 08:46 UTC. No results assumed. The private plan remains with the owner.
+
+**Goal link (§A.47).** As an embedded observer changes through its own observations, what necessary restrictions govern which distinctions it can acquire, retain, combine and use together in subsequent physical actions? F1 has first priority. Can a fixed receiver on blank rounded Q acquire either sign, distinguish absence and act after local passage? Independently justify one physical preparation first. A missing producer or law stops physical attribution. The conditional test is still permitted. No probability law follows from counting starts.
+
+## Decision fixed before trials
+
+Use two opposed finite loads and a stationary receiver with two mirror channels. No imposed travelling signal, timed command or sign-dependent receiving stock. All 24 designs face both signs and absence. Check an actual source front through ticks 1 to 3, joint contact, local clearance and memory through 7 to 9, an exclusive matching bridge at 10 and actuator at 11, no earlier or additional act through 13. Require a clock-free mark and timely causal inputs. Account for the earlier opportunity at 7. Distinguish free-field clearance from the live inlet. Test removals, retention without the reader, erasure, transfer, substitution and sham under the prescribed applicability rules. The wider isolation match is a separate claim. Keep wrong, late and silent responses.
+
+One design must pass every mandatory test for the whole triplet. A checked violation excludes only that design under the stated contract. Exclusion needs checked coverage of the family. Stop a dependent test on failure. Keep weaker findings. Test residual access, predict two preparation challenges before inspecting them and compare a matched classical relay on the prescribed ranked design. These diagnostics cannot rescue a failed design. Link measurements to the actual source before claiming a physical implementation. Mathematical interventions alone cannot establish access.
+
+## Limits
+
+Ten minutes for admission, controls through minute 25, author stop at minute 60. The 90-minute envelope reserves 30 minutes for independent unsigned replay, one bounded correction and focused recheck. Limit 180 elapsed computation seconds including failures and replay, 90 each, serial, 512 MiB peak and 64 MiB scratch. Up to 429 budgeted histories within 512, no substitution. No Lean or Lake. Preserve reconstructible histories, support, costs, checks and all failures. Failed controls, missing checks or incomplete review leave dependent conclusions open.
+
+#1958 keeps the Feynman question distinct from consistency across possible answers. This test establishes neither path amplitudes nor a Born law. Preserve OI-superset and require agreement with performed experiments within uncertainty. No native Bell claim, publication, premise adoption or integration. Physical measurement sourcing remains **NOT PASSED**. P-C remains unresolved. Claude remains suspended. All unrelated scientific, operational and publication restrictions remain in force.
