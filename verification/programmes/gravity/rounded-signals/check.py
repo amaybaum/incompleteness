@@ -3,7 +3,7 @@
 
 x(t+1) = floor((sum of six neighbours of x(t) + 1) / 3) - x(t-1)  (mod q)
 
-Exact: records, two signals, observation cycle.  Sampling or measurement: mean wave law, wave in thin noise.
+Exact: records, two signals, observation cycle, single errors in the striped background.  Sampling or measurement: mean wave law, wave in thin noise.
 Each check has a control that must fail.  Exit code 0 only if everything is as expected.
 """
 import sys
@@ -397,6 +397,34 @@ for _ in range(200):
     a, b = b, (R(sum(np.roll(b, k, ax) for ax in (1, 2) for k in (1, -1)) + np.pad(b, ((1, 1), (0, 0), (0, 0)))[2:] + np.pad(b, ((1, 1), (0, 0), (0, 0)))[:-2]) - a) % 2
     ok &= not b[12:].any()
 report('q = 2, flat background 0: disorder behind a plane stays behind it', ok and b.any())
+
+# 11. q = 2, striped background floor(t/2) + x + y mod 2: single errors leave, some groups of errors grow
+def stripes(err, n, size=(12, 12, 460)):
+    """wrong cells after 1..n updates; err: list of (slice 0 or 1, x, y, z), positions counted from the centre"""
+    x, y, z = np.indices(size)
+    bg = [((s // 2 + x + y) % 2).astype(np.int8) for s in range(4)]
+    a, b = bg[0].copy(), bg[1].copy()
+    for s, i, j, k in err:
+        (b if s else a)[size[0] // 2 + i, size[1] // 2 + j, size[2] // 2 + k] ^= 1
+    out = []
+    for t in range(2, n + 2):
+        a, b = b, ((R(nb(b)) - a) % 2).astype(np.int8)
+        out.append(b != bg[t % 4])
+    return out
+
+
+ok = True
+for i in (0, 1):
+    w = stripes([(1, i, 0, 0)], 60, (12, 12, 140))
+    ok &= all(d.sum() == 2 and d[6 + i, 6, 70 + n] and d[6 + i, 6, 70 - n] for n, d in enumerate(w, 1))
+w = stripes([(s, 0, 0, z + s) for z in (0, 1, 4, 5, 12) for s in (0, 1)], 60, (12, 12, 160))
+ok &= all(set(np.argwhere(d)[:, 2] - 80 - n - 1) == {0, 1, 4, 5, 12} and d.sum() == 5 for n, d in enumerate(w, 1))
+report('q = 2, stripes: one wrong cell becomes two that run apart; a pattern of bits runs unchanged', ok)
+at = lambda w: [int(w[n - 1].sum()) for n in (50, 100, 200)]
+near = at(stripes([(0, 0, 0, 0), (1, 0, 0, 1), (0, 0, 1, 1)], 200))
+far = at(stripes([(0, 0, 0, 0), (1, 0, 0, 1), (0, 0, 1, 9)], 200))
+report('control: one wrong cell beside a signal, one step ahead of it, starts growing damage; nine steps ahead it does not',
+       near[0] < near[1] < near[2] and max(far) <= 6, (near, far))
 
 print('all as expected' if not bad else f'{bad} FAILED')
 sys.exit(bool(bad))
