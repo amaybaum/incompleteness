@@ -1,0 +1,19 @@
+t 1 q exact [11] single block X,Y [(0, 'q0'), (11, 'q0')]
+    0=q11+p0 1=q0+p1 2=p2 3=p3 4=p4 5=p5 6=p6 7=p7 8=p8 9=p9 10=q11+p10 11=q0
+t 2 q exact [] single block X,Y [(11, 'q0')]
+    0=q0+p1 1=q11+p0+p2 2=q0+p1+p3 3=p2+p4 4=p3+p5 5=p4+p6 6=p5+p7 7=p6+p8 8=p7+p9 9=q11+p8+p10 10=q0+p9 11=q11+p0+p10
+t 3 q exact [] single block X,Y []
+    0=q11+p0+p2+p10 1=q0+p1+p3 2=q11+p0+p2+p4 3=q0+p1+p3+p5 4=p2+p4+p6 5=p3+p5+p7 6=p4+p6+p8 7=p5+p7+p9 8=q11+p6+p8+p10 9=q0+p7+p9 10=q11+p0+p8+p10 11=q0+p1+p9
+t 4 q exact [] single block X,Y []
+    0=q0+p1+p3+p9 1=q11+p0+p2+p4+p10 2=q0+p1+p3+p5 3=q11+p0+p2+p4+p6 4=q0+p1+p3+p5+p7 5=p2+p4+p6+p8 6=p3+p5+p7+p9 7=q11+p4+p6+p8+p10 8=q0+p5+p7+p9 9=q11+p0+p6+p8+p10 10=q0+p1+p7+p9 11=q11+p0+p2+p8+p10
+t 5 q exact [] single block X,Y []
+    0=q11+p0+p2+p4+p8+p10 1=q0+p1+p3+p5+p9 2=q11+p0+p2+p4+p6+p10 3=q0+p1+p3+p5+p7 4=q11+p0+p2+p4+p6+p8 5=q0+p1+p3+p5+p7+p9 6=q11+p2+p4+p6+p8+p10 7=q0+p3+p5+p7+p9 8=q11+p0+p4+p6+p8+p10 9=q0+p1+p5+p7+p9 10=q11+p0+p2+p6+p8+p10 11=q0+p1+p3+p7+p9
+t 6 q exact [] single block X,Y []
+    0=q0+p1+p3+p5+p7+p9 1=q11+p0+p2+p4+p6+p8+p10 2=q0+p1+p3+p5+p7+p9 3=q11+p0+p2+p4+p6+p8+p10 4=q0+p1+p3+p5+p7+p9 5=p0+p2+p4+p6+p8+p10 6=p1+p3+p5+p7+p9 7=q11+p0+p2+p4+p6+p8+p10 8=q0+p1+p3+p5+p7+p9 9=q11+p0+p2+p4+p6+p8+p10 10=q0+p1+p3+p5+p7+p9 11=q11+p0+p2+p4+p6+p8+p10
+t 7 q exact [] single block X,Y []
+    0=q11+p0+p2+p4+p8+p10 1=q0+p1+p3+p5+p9 2=q11+p0+p2+p4+p6+p10 3=q0+p1+p3+p5+p7 4=p0+p2+p4+p6+p8 5=p1+p3+p5+p7+p9 6=p2+p4+p6+p8+p10 7=p3+p5+p7+p9 8=q11+p0+p4+p6+p8+p10 9=q0+p1+p5+p7+p9 10=q11+p0+p2+p6+p8+p10 11=q0+p1+p3+p7+p9
+t 8 q exact [] single block X,Y []
+t 9 q exact [] single block X,Y []
+t 10 q exact [] single block X,Y []
+t 11 q exact [0] single block X,Y [(0, 'p0')]
+t 12 q exact [0] single block X,Y [(0, 'q0'), (0, 'p0')]
