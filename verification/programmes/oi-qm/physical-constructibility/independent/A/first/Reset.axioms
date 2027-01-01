@@ -1,0 +1,11 @@
+'PC.Reset.split' does not depend on any axioms
+'PC.Reset.zero_sum' depends on axioms: [propext]
+'PC.Reset.swap' depends on axioms: [propext]
+'PC.Reset.superpose' depends on axioms: [propext, Quot.sound]
+'PC.Reset.no_idle_erase' depends on axioms: [propext, Quot.sound]
+'PC.Reset.unit_symm' depends on axioms: [propext]
+'PC.Reset.formula' depends on axioms: [propext, Quot.sound]
+'PC.Reset.response_swap' depends on axioms: [propext, Quot.sound]
+'PC.Reset.flip' depends on axioms: [propext, Quot.sound]
+'PC.Reset.reset_dichotomy' depends on axioms: [propext, Quot.sound]
+'PC.Reset.baseline' does not depend on any axioms

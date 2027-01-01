@@ -1,0 +1,5 @@
+'PC.Capacity.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC.Capacity.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC.Capacity.transparent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC.Capacity.conserves' depends on axioms: [propext, Quot.sound]
+'PC.Capacity.installed' depends on axioms: [propext, Classical.choice, Quot.sound]

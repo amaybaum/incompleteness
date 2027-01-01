@@ -1,0 +1,281 @@
+{
+  "direct_trials_per_query": 8192,
+  "results": {
+    "adjacent": [
+      8192,
+      1,
+      1
+    ],
+    "adjacent_visible_cut": {
+      "9": [
+        4096,
+        2,
+        2
+      ],
+      "10": [
+        8192,
+        1,
+        1
+      ]
+    },
+    "badload_first_t": 5,
+    "byQuery": [
+      {
+        "by_xy": [
+          [
+            0,
+            0,
+            2048,
+            2048
+          ],
+          [
+            0,
+            1,
+            2048,
+            2048
+          ],
+          [
+            1,
+            0,
+            2048,
+            2048
+          ],
+          [
+            1,
+            1,
+            2048,
+            2048
+          ]
+        ],
+        "j": 0,
+        "ok": 8192
+      },
+      {
+        "by_xy": [
+          [
+            0,
+            0,
+            2048,
+            0
+          ],
+          [
+            0,
+            1,
+            2048,
+            2048
+          ],
+          [
+            1,
+            0,
+            2048,
+            2048
+          ],
+          [
+            1,
+            1,
+            2048,
+            0
+          ]
+        ],
+        "j": 1,
+        "ok": 4096
+      }
+    ],
+    "first_wide_fail_local_index_basis": {
+      "adjacentX": [
+        [
+          0,
+          6
+        ]
+      ],
+      "adjacentY": [
+        [
+          0,
+          1
+        ]
+      ],
+      "static": [
+        [
+          0,
+          7
+        ]
+      ],
+      "synthetic": [
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    "graphs": {
+      "adjacent": {
+        "edges": 512,
+        "maxdegree": 8,
+        "vertices": 484
+      },
+      "synthetic": {
+        "edges": 688,
+        "maxdegree": 20,
+        "vertices": 640
+      }
+    },
+    "late_weight_sum": 12288,
+    "logs": {
+      "flip": {
+        "counts": [
+          [
+            256,
+            32,
+            32
+          ],
+          [
+            256,
+            32,
+            32
+          ],
+          [
+            512,
+            16,
+            16
+          ],
+          [
+            512,
+            16,
+            16
+          ]
+        ],
+        "order": "log,log+X,log+Y,log+X+Y"
+      },
+      "ideal0": {
+        "counts": [
+          [
+            256,
+            32,
+            32
+          ],
+          [
+            256,
+            32,
+            32
+          ],
+          [
+            256,
+            32,
+            32
+          ],
+          [
+            256,
+            32,
+            32
+          ]
+        ],
+        "order": "log,log+X,log+Y,log+X+Y"
+      },
+      "passive": {
+        "counts": [
+          [
+            256,
+            32,
+            32
+          ],
+          [
+            256,
+            32,
+            32
+          ],
+          [
+            512,
+            16,
+            16
+          ],
+          [
+            512,
+            16,
+            16
+          ]
+        ],
+        "order": "log,log+X,log+Y,log+X+Y"
+      }
+    },
+    "p8_flip_first_aux_tick2_sites": [
+      74,
+      105,
+      136,
+      167
+    ],
+    "paired_entry_scripts_equal_to_30": 4,
+    "replacement_blocks": 8,
+    "resetPair": [
+      [
+        8192,
+        1,
+        1
+      ],
+      [
+        4,
+        2048,
+        2048
+      ]
+    ],
+    "secondary": [
+      [
+        8192,
+        8192,
+        8192
+      ],
+      [
+        8192,
+        0,
+        0
+      ],
+      [
+        0,
+        8192,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "static": {
+      "classes_0_30": [
+        [
+          2048,
+          4,
+          4
+        ],
+        [
+          2048,
+          4,
+          4
+        ],
+        [
+          4096,
+          2,
+          2
+        ],
+        [
+          4096,
+          2,
+          2
+        ]
+      ],
+      "d_mismatch_q10": 4096,
+      "graph": {
+        "edges": 15,
+        "maxdegree": 3,
+        "vertices": 13
+      },
+      "weight_4_y": 4096,
+      "weights_3_9_x": 4096
+    },
+    "synthetic_secondary_marginals": [
+      8192,
+      8192
+    ]
+  },
+  "status": "checked",
+  "wider_basis": 24
+}

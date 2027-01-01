@@ -1,0 +1,301 @@
+{
+  "-0": {
+    "both8192": [
+      8192,
+      8192,
+      8192
+    ],
+    "correctPer2048_xyJ": [
+      2048,
+      0,
+      2048,
+      2048,
+      0,
+      0,
+      0,
+      2048
+    ],
+    "firstArm": null,
+    "firstRing": null,
+    "late8192": [
+      4096,
+      4096
+    ],
+    "ready": {
+      "degree": 8,
+      "edges": 654,
+      "periodBound": 4896,
+      "vertices": 631
+    }
+  },
+  "-1": {
+    "both8192": [
+      8192,
+      8192,
+      8192
+    ],
+    "correctPer2048_xyJ": [
+      0,
+      2048,
+      0,
+      0,
+      2048,
+      2048,
+      2048,
+      0
+    ],
+    "firstArm": null,
+    "firstRing": null,
+    "late8192": [
+      4096,
+      4096
+    ],
+    "ready": {
+      "degree": 8,
+      "edges": 654,
+      "periodBound": 4896,
+      "vertices": 631
+    }
+  },
+  "classesAndFiber8192": {
+    "9": [
+      256,
+      [
+        32
+      ]
+    ],
+    "9+8": [
+      8192,
+      [
+        1
+      ]
+    ],
+    "9+8tick3": [
+      512,
+      [
+        16
+      ]
+    ],
+    "9+z": [
+      256,
+      [
+        32
+      ]
+    ],
+    "delivery": [
+      4,
+      [
+        2048
+      ]
+    ]
+  },
+  "faults": {
+    "all8": {
+      "both8192": [
+        8192,
+        4096,
+        4096
+      ],
+      "firstArm": null,
+      "firstRing": null,
+      "late8192": [
+        4096,
+        4096
+      ]
+    },
+    "badBlank": {
+      "both8192": [
+        8192,
+        8192,
+        8192
+      ],
+      "firstArm": null,
+      "firstRing": 1,
+      "late8192": [
+        4096,
+        8192
+      ]
+    },
+    "early": {
+      "both8192": [
+        4096,
+        4096,
+        2048
+      ],
+      "firstArm": null,
+      "firstRing": null,
+      "late8192": [
+        8192,
+        4096
+      ]
+    },
+    "late": {
+      "both8192": [
+        4096,
+        4096,
+        2048
+      ],
+      "firstArm": null,
+      "firstRing": null,
+      "late8192": [
+        4096,
+        4096
+      ]
+    },
+    "lateJ": {
+      "both8192": [
+        8192,
+        8192,
+        8192
+      ],
+      "firstArm": null,
+      "firstRing": null,
+      "late8192": [
+        4096,
+        0
+      ]
+    },
+    "noecho": {
+      "both8192": [
+        4096,
+        4096,
+        2048
+      ],
+      "firstArm": null,
+      "firstRing": null,
+      "late8192": [
+        4096,
+        4096
+      ]
+    },
+    "one": {
+      "both8192": [
+        8192,
+        4096,
+        4096
+      ],
+      "firstArm": 25,
+      "firstRing": 26,
+      "late8192": [
+        4096,
+        4096
+      ]
+    }
+  },
+  "x0": {
+    "both8192": [
+      8192,
+      8192,
+      8192
+    ],
+    "correctPer2048_xyJ": [
+      2048,
+      0,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      0
+    ],
+    "firstArm": null,
+    "firstRing": null,
+    "late8192": [
+      8192,
+      4096
+    ],
+    "ready": {
+      "degree": 8,
+      "edges": 662,
+      "periodBound": 4896,
+      "vertices": 631
+    }
+  },
+  "x1": {
+    "both8192": [
+      8192,
+      8192,
+      8192
+    ],
+    "correctPer2048_xyJ": [
+      0,
+      2048,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2048
+    ],
+    "firstArm": null,
+    "firstRing": null,
+    "late8192": [
+      0,
+      4096
+    ],
+    "ready": {
+      "degree": 8,
+      "edges": 662,
+      "periodBound": 4896,
+      "vertices": 631
+    }
+  },
+  "y0": {
+    "both8192": [
+      8192,
+      8192,
+      8192
+    ],
+    "correctPer2048_xyJ": [
+      2048,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2048,
+      0
+    ],
+    "firstArm": null,
+    "firstRing": null,
+    "late8192": [
+      4096,
+      0
+    ],
+    "ready": {
+      "degree": 8,
+      "edges": 662,
+      "periodBound": 4896,
+      "vertices": 631
+    }
+  },
+  "y1": {
+    "both8192": [
+      8192,
+      8192,
+      8192
+    ],
+    "correctPer2048_xyJ": [
+      0,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      0,
+      2048
+    ],
+    "firstArm": null,
+    "firstRing": null,
+    "late8192": [
+      4096,
+      8192
+    ],
+    "ready": {
+      "degree": 8,
+      "edges": 662,
+      "periodBound": 4896,
+      "vertices": 631
+    }
+  }
+}

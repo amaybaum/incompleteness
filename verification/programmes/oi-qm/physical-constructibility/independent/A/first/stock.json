@@ -1,0 +1,215 @@
+{
+  "region": [
+    {
+      "rank": 0,
+      "choices": [],
+      "labels": [],
+      "numerators": [
+        2,
+        2,
+        1
+      ],
+      "den": 4
+    },
+    {
+      "rank": 2,
+      "choices": [
+        0
+      ],
+      "labels": [
+        0
+      ],
+      "numerators": [
+        2,
+        1,
+        1
+      ],
+      "den": 2
+    },
+    {
+      "rank": 2,
+      "choices": [
+        0
+      ],
+      "labels": [
+        1
+      ],
+      "numerators": [
+        0,
+        1,
+        0
+      ],
+      "den": 2
+    },
+    {
+      "rank": 2,
+      "choices": [
+        1
+      ],
+      "labels": [
+        0
+      ],
+      "numerators": [
+        1,
+        2,
+        1
+      ],
+      "den": 2
+    },
+    {
+      "rank": 2,
+      "choices": [
+        1
+      ],
+      "labels": [
+        1
+      ],
+      "numerators": [
+        1,
+        0,
+        0
+      ],
+      "den": 2
+    },
+    {
+      "rank": 2,
+      "choices": [
+        2
+      ],
+      "labels": [
+        0
+      ],
+      "numerators": [
+        1,
+        1,
+        1
+      ],
+      "den": 2
+    },
+    {
+      "rank": 2,
+      "choices": [
+        2
+      ],
+      "labels": [
+        1
+      ],
+      "numerators": [
+        1,
+        1,
+        0
+      ],
+      "den": 2
+    },
+    {
+      "rank": 4,
+      "choices": [
+        0,
+        1
+      ],
+      "labels": [
+        0,
+        0
+      ],
+      "numerators": [
+        1,
+        1,
+        1
+      ],
+      "den": 1
+    },
+    {
+      "rank": 4,
+      "choices": [
+        0,
+        1
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "numerators": [
+        1,
+        0,
+        0
+      ],
+      "den": 1
+    },
+    {
+      "rank": 4,
+      "choices": [
+        0,
+        1
+      ],
+      "labels": [
+        1,
+        0
+      ],
+      "numerators": [
+        0,
+        1,
+        0
+      ],
+      "den": 1
+    },
+    {
+      "rank": 4,
+      "choices": [
+        0,
+        1
+      ],
+      "labels": [
+        1,
+        1
+      ],
+      "numerators": [
+        0,
+        0,
+        0
+      ],
+      "den": 1
+    }
+  ],
+  "status": "checked",
+  "equal_pairs": 191,
+  "gram_rows_low_column_first": [
+    8,
+    4,
+    10,
+    5
+  ],
+  "calibration": [
+    {
+      "auxiliary_constraints": 382,
+      "test_rows": 0,
+      "pairing_rank": 0
+    },
+    {
+      "auxiliary_constraints": 383,
+      "test_rows": 1,
+      "pairing_rank": 2
+    },
+    {
+      "auxiliary_constraints": 384,
+      "test_rows": 2,
+      "pairing_rank": 4
+    },
+    {
+      "auxiliary_constraints": 385,
+      "test_rows": 3,
+      "pairing_rank": 6
+    },
+    {
+      "auxiliary_constraints": 386,
+      "test_rows": 4,
+      "pairing_rank": 8
+    }
+  ],
+  "aux_row_weights": [
+    85,
+    107,
+    195,
+    113
+  ],
+  "postcut_ring_slices_tested": 29
+}
