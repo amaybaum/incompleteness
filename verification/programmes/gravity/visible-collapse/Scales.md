@@ -28,6 +28,8 @@ Research draft for #2168. The test is to rule out a specific feature of the prop
 
 A sufficient microscopic condition would be a whole state relevant to the emitter with finite accumulated path length L in a specified metric, and a time-independent Lipschitz decoding of the clipped invariant with constant G. Include clocks, switches and changes of input location in that state. Summing the Lipschitz bound gives B ≤ GL even if updates overlap. More generally an integrable bound on aggregate output rate suffices. A bound on each processor separately with unrestricted parallelism does not supply it.
 
+For qualitative exclusion a Cauchy tail of the relevant states is enough if states decoding to y ≥ r and y ≤ −r have a positive minimum separation in the sense of a uniform lower bound d > 0 on distance. Uniform continuity of the decoder suffices. A Cauchy tail cannot keep crossing d, and a path of length L permits at most floor(L/d) switches. This argument needs neither a time derivative nor a limiting state inside the state space.
+
 If this restriction holds for the **geometry itself**, the model cannot reproduce even the threshold signs in Theorem A(2) at nonvanishing margin, therefore cannot reproduce that entire example. If it holds only for a **detector**, it limits the detector alone. The geometric result does not supply a physical transmitter delivering the value of K or its sign to a receiver. An exclusion of this example would leave other forms of censorship failure open. The microscopic budget and the stable decoding are additional hypotheses whose physical origin is unresolved. No minimum length, action quantum or restriction on the vacuum equations has been derived.
 
 ## Proof scope

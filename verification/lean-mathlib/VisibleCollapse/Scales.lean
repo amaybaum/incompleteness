@@ -34,10 +34,12 @@ theorem capacity_iff {p m : ℕ → ℝ} (hp : Alternates p)
   · intro h
     refine ⟨fun i => p i * m i, ?_, ?_⟩
     · intro i
+      change |p i * m i - p i| ≤ 1 - m i
       apply abs_le.mpr
       obtain ⟨_, a⟩ := hm i
       rcases hp i with ⟨u, _⟩ | ⟨u, _⟩ <;> rw [u] <;> constructor <;> linarith
     · intro i
+      change |p (i+1) * m (i+1) - p i * m i| ≤ capacity i
       apply abs_le.mpr
       have a := (hm i).1
       have b := (hm (i+1)).1
