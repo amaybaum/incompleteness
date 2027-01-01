@@ -1,0 +1,4 @@
+'PC.Correlation.splitFold' depends on axioms: [propext]
+'PC.Correlation.splitPair' depends on axioms: [propext]
+'PC.Correlation.equalFold' does not depend on any axioms
+'PC.Correlation.exportGram' depends on axioms: [propext, Quot.sound]

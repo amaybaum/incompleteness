@@ -1,0 +1,27 @@
+{
+  "late_requests": 2,
+  "menus": 4,
+  "observed_reply_offsets": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "retained_pair_unchanged": true,
+  "ring_equal_through": 7,
+  "ring_starts": 8192,
+  "tail_pairs": 4,
+  "trials": 262144
+}

@@ -1,0 +1,213 @@
+{
+  "B": {
+    "a": {
+      "R_row": 27136,
+      "clock_through_35": [
+        16,
+        18
+      ],
+      "scores_per_8192": [
+        [
+          4096,
+          4096
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "size": [
+        631,
+        658,
+        8
+      ]
+    },
+    "b": {
+      "R_row": 24834,
+      "clock_through_35": [
+        16,
+        18
+      ],
+      "scores_per_8192": [
+        [
+          4096,
+          4096
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "size": [
+        631,
+        658,
+        8
+      ]
+    },
+    "n": {
+      "R_row": 24576,
+      "clock_through_35": [
+        16,
+        18
+      ],
+      "scores_per_8192": [
+        [
+          4096,
+          4096
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "size": [
+        631,
+        654,
+        8
+      ]
+    },
+    "x": {
+      "R_row": 24577,
+      "clock_through_35": [
+        16,
+        18
+      ],
+      "scores_per_8192": [
+        [
+          8192,
+          4096
+        ],
+        [
+          0,
+          4096
+        ]
+      ],
+      "size": [
+        631,
+        662,
+        8
+      ]
+    },
+    "y": {
+      "R_row": 24578,
+      "clock_through_35": [
+        16,
+        18
+      ],
+      "scores_per_8192": [
+        [
+          4096,
+          0
+        ],
+        [
+          4096,
+          8192
+        ]
+      ],
+      "size": [
+        631,
+        662,
+        8
+      ]
+    }
+  },
+  "C": {
+    "receiver_ranks": [
+      4,
+      6,
+      8
+    ],
+    "size": [
+      54,
+      62,
+      6
+    ]
+  },
+  "C_late_single_write": {
+    "receiver_ranks": [
+      4,
+      6,
+      8
+    ],
+    "size": [
+      54,
+      62,
+      6
+    ]
+  },
+  "log_ranks": [
+    8,
+    9,
+    13
+  ],
+  "synthesis": [
+    {
+      "H_tail_sign_changes_reply": true,
+      "first_ring_discrepancy": 9,
+      "recoverable_dimensions": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "size": [
+        77,
+        80,
+        4
+      ],
+      "with_A_next": 3
+    },
+    {
+      "H_tail_sign_changes_reply": true,
+      "first_ring_discrepancy": 9,
+      "recoverable_dimensions": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "size": [
+        77,
+        82,
+        6
+      ],
+      "with_A_next": 3
+    },
+    {
+      "H_tail_sign_changes_reply": true,
+      "first_ring_discrepancy": 9,
+      "recoverable_dimensions": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "size": [
+        77,
+        82,
+        6
+      ],
+      "with_A_next": 3
+    },
+    {
+      "H_tail_sign_changes_reply": true,
+      "first_ring_discrepancy": 9,
+      "recoverable_dimensions": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "size": [
+        77,
+        84,
+        6
+      ],
+      "with_A_next": 3
+    }
+  ]
+}

@@ -93,3 +93,15 @@ synthesis/Delivered.lean	'PC.Delivered.perform' depends on axioms: [propext, Quo
 synthesis/Delivered.lean	'PC.Delivered.select_identity' does not depend on any axioms
 synthesis/Delivered.lean	'PC.Delivered.no_switch' depends on axioms: [propext]
 synthesis/Delivered.lean	'PC.Delivered.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+review/Pairs.lean	'PC.Pairs.pair_exists' depends on axioms: [propext, Quot.sound]
+review/Pairs.lean	'PC.Pairs.double' depends on axioms: [propext, Quot.sound]
+review/Pairs.lean	'PC.Pairs.same_response' does not depend on any axioms
+review/Pairs.lean	'PC.Pairs.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+review/Correlation.lean	'PC.Correlation.splitFold' depends on axioms: [propext]
+review/Correlation.lean	'PC.Correlation.splitPair' depends on axioms: [propext]
+review/Correlation.lean	'PC.Correlation.equalFold' does not depend on any axioms
+review/Correlation.lean	'PC.Correlation.exportGram' depends on axioms: [propext, Quot.sound]
+review/R3/Boundary.lean	'R3.two_slots' depends on axioms: [propext, Quot.sound]
+review/R3/Boundary.lean	'R3.slot_choice' depends on axioms: [propext, Quot.sound]
+review/R3/Boundary.lean	'R3.later_read' does not depend on any axioms
+review/R3/Boundary.lean	'R3.same_sensitivity' depends on axioms: [Quot.sound]

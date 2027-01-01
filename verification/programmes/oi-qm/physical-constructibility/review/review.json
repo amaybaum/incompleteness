@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "source": "../independent/C/first/Graph.lean",
+      "exit": 0,
+      "sha256": "ff9fae21d26394c6f8ddf5ba2606923ae21f18bac2dbcd0ab60ced7e8904830c"
+    },
+    {
+      "source": "../receiver/Capacity.lean",
+      "exit": 0,
+      "sha256": "15489a6cd0dfb8e85564b1815b8b931521c9387613ef801082fd01e2ec786e04"
+    },
+    {
+      "source": "Pairs.lean",
+      "exit": 0,
+      "sha256": "b5b1a7f69689b7fb774643b1e24f3ec935acec66dd4a8213f554994ec9063b40"
+    },
+    {
+      "source": "Correlation.lean",
+      "exit": 0,
+      "sha256": "1789883275e6df99f355c3c43f2754d56e780ef408eb12c7067d4a89644e8299"
+    },
+    {
+      "source": "R3/Boundary.lean",
+      "exit": 0,
+      "sha256": "04fece99344880046674262c3ff44d77f4c0fec4c7d9983927aa7588e2a0b84e"
+    },
+    {
+      "source": "errors.py",
+      "exit": 0,
+      "sha256": "c725959e7d63ee5dacb74076321c1b8e49e546fde8b01d1cb4f4c74cab687c8e"
+    },
+    {
+      "source": "R1/attack.py",
+      "exit": 0,
+      "sha256": "9df22a7e111f9d354a04de7d874748fed95e634b8d153b72ad73f9e081ff45bf"
+    },
+    {
+      "source": "R1/support.py",
+      "exit": 0,
+      "sha256": "315c1600aec40c5165e845e95458a67502573cab2671128a4900b92511365c48"
+    },
+    {
+      "source": "R1/actuator.py",
+      "exit": 0,
+      "sha256": "9d49c759432574e06725ca7ea84d39e90f4aea720adf8b6da7f881daf5895365"
+    },
+    {
+      "source": "R2/return_check.py",
+      "exit": 0,
+      "sha256": "71485da986267ffb3c9bda5864c18d5b10dc6e3703ef3ce1694b9bdfaea3f122"
+    },
+    {
+      "source": "R2/routing.py",
+      "exit": 0,
+      "sha256": "721b9d5051a54cc90187a9c9b1993651b5148fe5a7ef60b57ca5678b82c34718"
+    },
+    {
+      "source": "R2/adjacent.py",
+      "exit": 0,
+      "sha256": "274783834e4d7ad05a01c592cba8962f0e3672bb02b6124cae44364f9c9e88fb"
+    },
+    {
+      "source": "R3/attacks.py",
+      "exit": 0,
+      "sha256": "6af8943ca05c35e1371a2bb18113dee8a1377e549e41fadfab5fbe83b326f14f"
+    },
+    {
+      "source": "R3/networks.py",
+      "exit": 0,
+      "sha256": "732d15ce17d21c0f1d7ab9c961011fb1d66278623013c47428a6fede0704696a"
+    },
+    {
+      "source": "R3/proofs.py",
+      "exit": 0,
+      "sha256": "fef3f35972e5656505c50f2ae02b65c6e66bf030119c33aafec5541e158f0d9a"
+    }
+  ],
+  "lean_inventory": "exact bytes",
+  "python_output": "sorted compact JSON"
+}
