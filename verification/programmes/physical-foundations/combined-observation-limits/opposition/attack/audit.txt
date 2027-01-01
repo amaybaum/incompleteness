@@ -1,0 +1,26 @@
+Twelve sites, both addresses on schedule, same-time control 32768 8192
+Disturbed affine copy, invertible starts and supported deliveries 16 8
+Late controlled exchange, distinct outputs and two-port hits 128 32
+Six mixed points of zero binary sum, polar ranks [(4, 27776)]
+Seven digits, counts on the high side of all first tests [(26, 2), (27, 1), (28, 15), (29, 7), (30, 18), (31, 33), (33, 21), (34, 9), (35, 2), (36, 12), (38, 7)]
+Seven digits, total, fixed units, first best shift, adaptive loss, bad line 64 15 9 1/64 [78, 110]
+Seven digits, total, fixed units, first best shift, adaptive loss, bad line 90 15 11 1/90 [78, 110]
+Markov size, fixed paired loss and first disturbance loss 2 1/4 1/4
+Markov size, fixed paired loss and first disturbance loss 4 5/32 1/4
+Markov size, fixed paired loss and first disturbance loss 6 53/512 1/4
+Markov size, fixed paired loss and first disturbance loss 8 289/4096 1/4
+Available effects, best exclusive wins of eight 16 6
+Available effects, best exclusive wins of eight 32 6
+Perfect tables 16 whole pattern majority wins 8
+Affine action and relay, T 32 all 16 signed tables
+Four slots and five latch reads 0 0 0 1/8
+Four slots and five latch reads 0 0 1 53/1024
+Four slots and five latch reads 0 1 0 1/32
+Four slots and five latch reads 0 1 1 53/4096
+Four slots and five latch reads 1 0 0 0
+Four slots and five latch reads 1 0 1 0
+Four slots and five latch reads 1 1 0 0
+Four slots and five latch reads 1 1 1 0
+Stationary mixed return, opportunities and optimal loss 2 7/18
+Stationary mixed return, opportunities and optimal loss 3 5/18
+Stationary mixed return, opportunities and optimal loss 4 1/6

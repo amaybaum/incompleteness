@@ -258,5 +258,33 @@
     "exit": 0,
     "stdout_sha256": "c2eb3fc724dc5ad904e195646ef51a5b5030f0c04d802b1ae1cc38797d2ec777",
     "matched": "exploration/C/check.txt"
+  },
+  {
+    "source": "opposition/attack/audit.py",
+    "sha256": "e7c89455ed57c5863884218d201b641eca41dee13241cace7ba7d802bc613588",
+    "exit": 0,
+    "stdout_sha256": "46fc2961b1cb665d47063a0349bae536ed93e16c7700356d80be8c3b4406ec72",
+    "matched": "opposition/attack/audit.txt"
+  },
+  {
+    "source": "opposition/math/audit.py",
+    "sha256": "0ef76bbde140dea1ca17077e2598c9117a53702ab4dc30b809d21a4312a3ab58",
+    "exit": 0,
+    "stdout_sha256": "c478fe5ec359ce6789fefcc0d12382fa75b600c96cef0143e4268aa976530298",
+    "matched": "opposition/math/audit.txt"
+  },
+  {
+    "source": "opposition/physics/audit.py",
+    "sha256": "c9790ad7b256a85c1f0aee4d2bee3dc8d691a5e1d64e8c0ff417b2479a7d88b9",
+    "exit": 0,
+    "stdout_sha256": "3598ebea5b59cce105de48063f34055bc2b513e7281e95e183b841860ae1805e",
+    "matched": "opposition/physics/audit.txt"
+  },
+  {
+    "source": "opposition/timing.py",
+    "sha256": "0f12b82927817e085e9c124fd6e10d2429a6ae33f66b43ff2cd30d86bf540a94",
+    "exit": 0,
+    "stdout_sha256": "bcdd6e7cdf7a702146c7be85c94a398c1b8610b241446eaf8608388c0b4ca3e2",
+    "matched": "opposition/timing.txt"
   }
 ]
