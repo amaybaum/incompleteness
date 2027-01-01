@@ -1,0 +1,118 @@
+[
+  {
+    "launches": 8,
+    "mode": "full",
+    "peak": 3,
+    "reads": [
+      4,
+      8,
+      8,
+      8
+    ],
+    "scores": {
+      "aligned": [
+        32,
+        32
+      ],
+      "independent": [
+        48,
+        48
+      ],
+      "inverted": [
+        16,
+        16
+      ],
+      "noProbe": [
+        24,
+        24
+      ]
+    },
+    "spacing": 0
+  },
+  {
+    "launches": 8,
+    "mode": "noSource",
+    "peak": 2,
+    "reads": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "scores": {
+      "aligned": [
+        24,
+        24
+      ],
+      "independent": [
+        48,
+        48
+      ],
+      "inverted": [
+        24,
+        24
+      ],
+      "noProbe": [
+        24,
+        24
+      ]
+    },
+    "spacing": 0
+  },
+  {
+    "launches": 8,
+    "mode": "noMirror",
+    "peak": 3,
+    "reads": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "scores": {
+      "aligned": [
+        24,
+        24
+      ],
+      "independent": [
+        48,
+        48
+      ],
+      "inverted": [
+        24,
+        24
+      ],
+      "noProbe": [
+        24,
+        24
+      ]
+    },
+    "spacing": 0
+  },
+  {
+    "launches": 16,
+    "mode": "full",
+    "peak": 3,
+    "reads": [
+      16,
+      32,
+      32,
+      32
+    ],
+    "scores": null,
+    "spacing": 201
+  },
+  {
+    "launches": 16,
+    "mode": "full",
+    "peak": 3,
+    "reads": [
+      16,
+      32,
+      32,
+      32
+    ],
+    "scores": null,
+    "spacing": 1857
+  }
+]
