@@ -1,0 +1,31 @@
+# Independent opposition and correction notice
+
+**Scope for #2166 under #1973 M1–M4.** Which limits still apply after an observer improves its instruments? These corrections govern the decision. Original accounts remain frozen. They include hypotheses and exploratory language that should be read with the changes below.
+
+Three fresh nonauthor AI reviewers received separate briefs, checked the same read-only [author revision](https://github.com/amaybaum/incompleteness/commit/ba7ebbcb2f0d46e5e49dcd35644278cbad727d30) and wrote initial expectations before reading derivations. The SHA-256 of the 102-file manifest was 5b5da7f0dadfc32198ddd46ff0e840b4e11af2da073bb95ad02ca7ec6d3c6c86. Each reviewer tested a different obligation. The writer checked the delivery seals and is responsible for the corrections. No external review, owner replay or acceptance is implied.
+
+## 1. Formation, supply and attribution
+
+[Expectation](1/FIRST.md) · [Review](1/REVIEW.md). Conditional formation and the probability bracket survive. A's same-amplitude control matches total entropy on the torus. Inside the accessible cone the working layout had one more bit of preparation than the rearranged layout. Moving all three remote supplies into the active cone as in [samecone](1/samecone.py) matches local entropy and amplitudes as well. The 16/16 and 13/16 contrast per question remains. Fixing only the original sensor to 3 or 4 gives 14/16 in that layout. These are different interventions.
+
+The reviewer found a layout in which the original sensor carries no defect information. Two other sites sense the defect and do the job. The writer verified [all 256 cases](alternative.py) with the independently implemented forward recurrence on the entire side-16 torus, including the second supply. Thus the named reader is dispensable. No experiment identifies an unconditional value of one bit of information or the effect of rearranging otherwise unavailable material. Only the reply is required in the tighter 692-bit sufficient cone in [FRONT](../synthesis/FRONT.md). The 1,079-bit figure charges both complete balls. Restricting the perturbation study to the active parity gives 235/595 and 573/1,022 perfectly working changes.
+
+## 2. Communication, timing and erasure
+
+[Expectation](2/FIRST.md) · [Review](2/REVIEW.md). **Withdraw the claim of joint idle in all hybrid runs** in the paragraph beginning “At 740,741” of [B's frozen report](../independent/B/REPORT.md). Its hybrid.py uses idle(), which checks only the mirror. Ticks 2000 and 2001 jointly pass for 14/16 diagnostic hybrids. Receiver alone passes 16/16. With (m,n)=(1,0) and T=0 or 1 the sender is disturbed. For example at T=0 the excess at −12 and −10 is −1 and +1 on tick 2000, and at −11 is −2 on 2001. See the writer's [both-window assertions](hybrid_windows.py). This qualification does not change the three hybrid readouts, the probe, or the undisturbed pair's verified idle windows. The third emitted lag controls the tested responses **with the first two pulses present**. Sending only the third fails. The hybrid is a diagnostic intervention.
+
+Also correct the explanation of the oscillator at B=(1,1,0). Four neighbors have x+y equal to 1 or 3 and the two axial neighbors have x+y=2. The latter see an isolated unit, rounded to zero before the data. Early cuts that isolate the emitted message apply to the unprobed installation or fixed h. Comparing m=h launches also changes a prepared oscillator. At spacing 1,857 the earlier idle check is on the **unforced** continuation at 1816 and 1817. Loading the next wave can already alter the nominal idle region.
+
+The moving selector's readout can influence the next answer, but has two ticks too few to choose any later request. [BRIDGE](../synthesis/BRIDGE.md) gives the distance. Its adaptive test trees bound a wider hypothetical interface. They are not demonstrations of adaptive construction. Earlier waste must respect **both** specified slices of the cut. Changing a later slice can preserve one answer while changing the next.
+
+## 3. Cost, repeated trials and predictive replacement
+
+[Expectation](3/FIRST.md) · [Review](3/REVIEW.md) · [Focused recheck](3/RECHECK.md). The author extension to lossy maps in [LIMITS](../synthesis/LIMITS.md) §2 had the wrong sign. Add H(E given S,T,Z). It combines with H(T given S,Z) into H(E given S,Z) by determinism. The terms cannot cancel. Erasing an independent fair bit already refutes the earlier version. Critic 3 found 288 failures among 1,024 exact tests of the earlier formula and none for the correction. The injective result stands.
+
+Section 3 also requires a bound on the union of acquired images. Appending the entire data pair for free would otherwise achieve two perfect replies from uniform stock. Apply the acquired-to-input capacity ratio or assume it is at most one. General repeated-use reasoning still needs independent fresh bits, charged capacity, injection and a closed suffix. The alphabet factor refines the mean in the specified balanced class. It need not refine each tail.
+
+The extra pilot port splits the deterministic h alternatives whenever at least one of X,Y is one. It cannot separate them on 00. Two extra joint masses may be needed for general preparations, while independent fresh data with an initial passive reference require only the additional h-reference statistic. Critic 3 verified the revised decision and three derivations in a separate read-only packet. The review retained mathematical proof obligations for physical transport, probabilities, finite-to-real conversions and reachability.
+
+## Remaining objections and decision boundary
+
+These tests establish useful operations with supplied preparations. A working family, detection of one defect and conditional control do not provide an internal source of uniform blanks, a clock, a general test for good material or a recurring return path for the old specimen. The repeated-stock result does not constrain a laboratory that may acquire free organized material or reopen the input. The new Lean results certify statements about these models. No inference identifies the law of nature, a preferred quantum state space, or a supply physically available to every embedded observer. See [DECISION](../DECISION.md) and [reproduction](../REPRODUCE.md).

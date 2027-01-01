@@ -12,6 +12,15 @@ For one pass run python3 -IB replay.py. The checks run in fresh child processes.
 
 The first and depth reports refer to the original local packet layout, raw outputs, signatures where used and attempts including failed code. The owner archive preserves those packets. Those historical commands, in particular the nested A and B replay helpers that compare private diagnostic files, are for their original directories. Use the two commands above for this tree. The branch does not rely on diagnostic logs. The archive includes the mapping of packet sources to this tree. Publication removed local paths where necessary by omission, excluded obsolete probes and build products, and normalized trailing whitespace. No change to prior research records. Inputs on the two pinned revisions are enumerated separately in SOURCES.tsv. To inspect any cited source use git show with its commit and path from that table in a clone containing that revision.
 
+## Opposing tests and corrections
+
+Read [the correction notice](review/CORRECTIONS.md) before interpreting the original tables, especially the mirror-only hybrid diagnostic, sensor attribution and common capacity. Each [formation](review/1/RECHECK.md), [relay](review/2/RECHECK.md) and [limits](review/3/RECHECK.md) reviewer rechecked their own objections on an independently delivered correction packet. The writer executed two additional checks on the objections. From this same directory run
+
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+    python3 -IB review/replay_review.py
+
+This separate suite runs 15 probe invocations, including two modes of a bounded search, the reviewer independent programs and the writer's [joint-window](review/hybrid_windows.py) and [second-layout](review/alternative.py) checks. See [opposition outcomes](review/outcomes.json). Reproducing a counterexample is a successful test. The formation search tries 18 possible old drivers and triples of 45 possible current sites, i.e. 255,420 cases if run to exhaustion. The relaxed run stops at a witness. Its stricter mode also requires all new currents in its specified ancestral region to be independent of the defect. Failure in this finite class implies no general necessity claim. Both the reviewer checks and the main replay retain the original input conventions. Where diagnostic output includes clock times, compare the mathematical counts and verdicts only.
+
 ## Verification boundaries
 
 - [Declaration and axiom inventory](INVENTORY.tsv) lists 60 explicit axiom queries, by module and direct source imports. All 12 standalone modules compile. Transitive axiom lists are empty or subsets of propext, Classical.choice, Quot.sound. The inventory concerns the named declarations. No Mathlib project build, no pre-existing proof replay by implication and no physical experiment.
