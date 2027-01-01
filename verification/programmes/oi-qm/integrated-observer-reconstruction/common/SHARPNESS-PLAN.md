@@ -1,0 +1,3 @@
+# Dropping a marginal constraint
+
+The ordinary-marginal-matched frontier predicts 4ε+2δ≥4/25. Challenge equal ordinary marginals. The cell selecting U=0,V=1 has a lower bound in the X context from the difference of the two local positive probabilities intersected with W positive, and an upper bound in the Z context by two disagreement events. Predict 8ε+2δ≥4/25 without the ordinary marginal constraint. Perturb these four outcome bins inside their remote strata to try to attain the factor-eight bound. Test intermediate tolerances by mixture and check the single-run scoring formulation.

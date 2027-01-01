@@ -1,0 +1,3 @@
+# Additional B test before computation
+
+For a putative two-question physical replacement retain two comparable answers at one side. Attack the premise that it must reproduce every microscopic detail. Compare the parity of the two answers between the remote settings. Predict a universal upper bound of 2 plus twice the parity bias change and twice the sum of four errors in the target pair laws. Check sharpness through binary conditional couplings given the remote answer and by exact enumeration on a finite grid. A common physical protocol and a physically reportable parity are obligations. No use of unpublished comparison material or claim about the exact hypotheses of any external proof.

@@ -1,0 +1,3 @@
+# One defect or one controllable site?
+
+Four-arm signed search gives OR and AND at the ordinary code and aperture. The first full modular search found no literal parity command with single stripe commands at tick 0 on up to the four arms plus center. Next test a single independent addition modulo eight on top of one ordinary late request, including an omitted physical contact. Include the control time and track all label cases. Constrain location to the backward cone and require the original level and deadline. Separate an intentionally changeable launch from a possible but fixed hardware defect. Where a last read is improved, challenge repeatability by running the next actual cycles.

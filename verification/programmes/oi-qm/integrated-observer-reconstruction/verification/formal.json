@@ -1,0 +1,163 @@
+{
+  "B/depth/Balanced.lean": {
+    "checked": {
+      "Integrated.mean_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Integrated.repeated_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "exit": 0,
+    "imports": [
+      "Repeated"
+    ],
+    "sha256": "11fe1a838ed150263f7d5f28edf01cf6bcb6b93c154ddf5705f673a256d0d520",
+    "warning_lines": []
+  },
+  "B/depth/Budget.lean": {
+    "checked": {
+      "Integrated.observation_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "exit": 0,
+    "imports": [
+      "Coding"
+    ],
+    "sha256": "3507e53d1a21a92f358b50437c9b89e885223de242ab620566aa0f015364a2af",
+    "warning_lines": []
+  },
+  "B/depth/Coding.lean": {
+    "checked": {
+      "Integrated.coding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "sha256": "42ae67681cd6c524f167abb789f9d747704a8fcbaf6eb4645ad35e2c6a5aec69",
+    "warning_lines": []
+  },
+  "B/depth/Fresh.lean": {
+    "checked": {
+      "Integrated.fresh_balanced": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Integrated.fresh_scores": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "exit": 0,
+    "imports": [
+      "Balanced"
+    ],
+    "sha256": "651a142692d3f0aac1f2ff56ffb5ac734aea3a3d9e14fc87e5b9306261770a40",
+    "warning_lines": []
+  },
+  "B/depth/Parity.lean": {
+    "checked": {
+      "Integrated.Replacement.parity_price": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "sha256": "404cd2331bc0deb08eb312cb7ac25f4e028f85d435a555cf5efd42df19115f18",
+    "warning_lines": []
+  },
+  "B/depth/Repeated.lean": {
+    "checked": {
+      "Integrated.balanced_gains": [
+        "propext"
+      ],
+      "Integrated.clipped": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Integrated.repeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "exit": 0,
+    "imports": [
+      "Budget"
+    ],
+    "sha256": "ceb9769888e851948915662697bbeaa062c95f130b6b4feae2ac44eda8cc634c",
+    "warning_lines": []
+  },
+  "common/Junction.lean": {
+    "checked": {
+      "Junction.complete_cone": [],
+      "Junction.outputs": []
+    },
+    "exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "sha256": "92f0b750b548453033ad9f79f572880ebf05f4d5f3b0992e57c657d0328b1de2",
+    "warning_lines": []
+  },
+  "common/PortBudget.lean": {
+    "checked": {
+      "Junction.flag_bit": [],
+      "Junction.port_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Junction.serial_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "exit": 0,
+    "imports": [
+      "Junction",
+      "Parity"
+    ],
+    "sha256": "f6064da9323c96bcf1a79517009f27e1b7ba445124b066c5c9960962e32b95ea",
+    "warning_lines": []
+  },
+  "common/SixCells.lean": {
+    "checked": {
+      "Junction.robust_cells": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Junction.six_cells": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "exit": 0,
+    "imports": [
+      "PortBudget"
+    ],
+    "sha256": "daaa16dac71c9a215f7eb3ee88e40106bda195201273d6660f911820f68864c4",
+    "warning_lines": []
+  }
+}
