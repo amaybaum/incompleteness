@@ -1,0 +1,35 @@
+# Uniformity, enlargement and checks on any proposed mechanism
+
+## Four different ways a positive loss can disappear
+
+**1. One blind spot per installation.** Wolpert's setup and binary conclusion define a device on possible histories. The probe opposing the device's own answer cannot have a setup giving guaranteed success. The ordinary experiment here has two fixed compatible targets independent of that answer. Neither a common failing question nor a probability margin follows. For instance every finite reader on an independent infinite tape can miss some cells. With independent request probabilities $2^{-j}$, storing the first m cells and guessing on the tail gives loss $2^{-m-1}$. That is enough to rule out any size-independent positive lower bound. A finite closed record also cannot guarantee all requests, since more than m fair cells cannot be injected into $2^m$ messages. For the actual two-bit experiment simply store both labels. The finite controls in A and C cover three and four cells respectively. No arbitrary-length optimal coding formula is required here.
+
+**2. Every finite controller has an error, without a common margin.** In the paired model a fully supported, independently biased supply gives exactly this result. Every finite record with nonzero weight has a competing start. A majority comparison still drives the loss to zero. Even all single-site marginals can be fair, as in the [Markov example](depth/writer/STOCK.md). Positive probability of a recognized success flag and unconditional high performance are different properties. Rejecting a trial loses both late scores.
+
+**3. A record can be inaccessible solely because the response is hard to implement.** A common readable classical record with laws $P_i$ for the four inputs i has unrestricted optimum loss
+$$
+L=\tfrac14\int \bigl[\min(p_{00}+p_{01},p_{10}+p_{11})+\min(p_{00}+p_{10},p_{01}+p_{11})\bigr]\,d\lambda ,
+$$
+where $\lambda=\sum_iP_i$ and the p's are densities. Choose the larger class at every record for each requested bit. Put $m=\max_{i\ne j}\int\min(p_i,p_j)\,d\lambda$. Then
+$$
+m/4\le L\le2m .
+$$
+Each differing pair forces one error on its common part. In the other direction charge each bit's minority mass to cross-class pair overlaps. At each record a smaller row mass can be split over the larger column masses, so each transfer is bounded by the minimum of its row and column. The four adjacent pairs occur once and the two diagonal pairs twice. [A](exploration/A/FIRST.md) gives equality controls. For a deterministic table with no unobserved auxiliary randomness, any collision costs at least $1/4$. For a sequence of stochastic tables, the maximum overlap must stay bounded away from zero *uniformly* across the whole physically allowed family. The pair witnessing it can change with the installation.
+
+With freely implementable or sufficiently approximable decoders this is an equivalence for the infimum over producers. With restricted decoders a positive lower bound still transfers, but vanishing overlap alone need not buy an implementable answer. Compare the switch in B, and [RecordUse](https://github.com/amaybaum/incompleteness/blob/0fb48b8664a1da60236bcd62d9f8c5cc694d6cfc/verification/programmes/oi-qm/reconstruction/record-use-914/RecordUse.lean#L39-L76). With one binary decision on a specified view, each unavailable action, incompatible pair or collision forbids corresponding choices. If a common table avoids all clashes, the sampled label on every observed value is unique, so it defines a common mathematical decoder. The premise fixes the holder, reachable views, commands and uses. Neither that lemma nor such an abstract decoder produces a physical table for arbitrary equipment.
+
+**4. Repeated small imperfections.** Suppose every allowed implementation can be matched to one ideal paired strategy. If the two complete input-answer laws at the two requests differ from their ideal laws by at most $\delta_X,\delta_Y$ in total variation, then
+$$
+A+B\le 3/2+\delta_X+\delta_Y.
+$$
+For a common classical decoder pair we can do better when *one* coupling protects the whole retained record including truth. If the joint laws differ by at most $\delta$, the ideal event of at least one wrong answer has probability at least $1/2$. The real event costs at least $1/2-\delta$ in summed loss. This uses that the ideal common record obeys the paired ambiguity theorem. A bound on the sum alone would not prove that event estimate. With private late coins, give both decoders independent random seeds and compare the augmented records. There is no corresponding coupling claim for an unmodelled late intervention.
+
+Here is a sharp physical failure of uniformity. In A's reciprocal architecture add an attempted contact with a fresh independent permission flag. With probability $1-p$ it acts as the identity and produces a miss flag. With probability p it copies the current to a ready receiver without the paired return and reports a hit. The pure reference operation idles with a miss. This is an extra contact, real classical flags and an independent supply. A deterministic implementation can preload the flags in a private shift track. A controller may see them at the contact, with no other access to the track. A clock and a latch stop attempts at the first hit. A hit leaves X on the receiver and the original Y intact. Exchange the source slots to read Y. On n misses copy X conventionally and guess Y. All branches are counted. No nominal miss consults hidden data. Against any strategy with at most n such attempts, preassign n flags. Conditional on all misses the original theorem applies, and even perfect performance on the other branches cannot give a smaller loss than
+$$
+G_n=\tfrac12(1-p)^n.
+$$
+The data-control law for one attempt is within p of the reference on every input, including the flag. A first-hit coupling gives the exact common-record discrepancy $1-(1-p)^n$ for the displayed strategy including attempted-hit history. The loss is half the surviving ideal probability. Equivalently this saturates the bound obtained by conditioning on an independent undamaged component. The additive TV bound can be looser. If every attempt reuses **one** unchanging private flag, loss instead stays at $(1-p)/2$ for any positive n. That model only matches the one-use marginal. It lacks fresh conditional flags.
+
+Without a hidden independent-component interpretation the additive joint bound is also sharp as a statement about probability laws. With ideal record X and guess zero for Y, move mass $\delta\le1/2$ from wrong trials into an additional record flag certifying Y is one. The additional flag must be distributed as part of the altered physical channel. It gives summed loss $1/2-\delta$ and joint TV exactly $\delta$.
+
+Consequently testing a fixed number of small interactions or just single-use behaviour cannot demonstrate a universal physical limitation. A separation theorem must address the actual reachable family, including correlated returns. This is a warning about the extra physics in the examples, not an allegation of an observed fault.

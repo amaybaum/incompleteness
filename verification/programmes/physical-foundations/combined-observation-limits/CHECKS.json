@@ -1,9 +1,140 @@
 [
   {
-    "source": "depth/writer/Joint.lean",
-    "sha256": "a83e665f5c4642c7aebdd7eba6a9c13fce6e9e47367bbd2aad52835e5a9d5663",
+    "source": "depth/A/Survey.lean",
+    "sha256": "894588ae117f685915777ea270b62611a2e551b6943c02b665e9d77b9c7f2a07",
     "exit": 0,
-    "stdout_sha256": "38cad51a5d713f560c96a7a8adfcb1c8cc6da958d0dab30475b7be1d34a269b4",
+    "stdout_sha256": "75f4d4a5c71b802637e219309f40c0ff056325af89db02541bc1b03e91caaff5",
+    "printed": [
+      "StockSurvey.Survey.bound",
+      "StockSurvey.Survey.sharp_iff",
+      "StockSurvey.Survey.compare",
+      "StockSurvey.in_range",
+      "StockSurvey.unequal",
+      "StockSurvey.obstructed",
+      "StockSurvey.same_support",
+      "StockSurvey.best_fixed",
+      "StockSurvey.achieved",
+      "StockSurvey.fair_stock",
+      "StockSurvey.fair_program"
+    ],
+    "inventory": [
+      "'StockSurvey.Survey.bound' depends on axioms: [propext, Quot.sound]",
+      "'StockSurvey.Survey.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'StockSurvey.Survey.compare' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'StockSurvey.in_range' does not depend on any axioms",
+      "'StockSurvey.unequal' depends on axioms: [propext]",
+      "'StockSurvey.obstructed' depends on axioms: [propext, Quot.sound]",
+      "'StockSurvey.same_support' depends on axioms: [propext]",
+      "'StockSurvey.best_fixed' depends on axioms: [propext]",
+      "'StockSurvey.achieved' depends on axioms: [propext]",
+      "'StockSurvey.fair_stock' depends on axioms: [propext]",
+      "'StockSurvey.fair_program' depends on axioms: [propext]"
+    ]
+  },
+  {
+    "source": "depth/A/survey.py",
+    "sha256": "833d4e25073512fd04afb9c6f377691824f23ad8049c8d31cc7f2d10dcfbcdca",
+    "exit": 0,
+    "stdout_sha256": "6ab40e403b5ce3ec2930c337d2bf2b60892279f30059570e3950f9c9bccbdc98",
+    "matched": "depth/A/survey.txt"
+  },
+  {
+    "source": "depth/B/Actuate.lean",
+    "sha256": "44ca1834cd2e7cf41137a48b086301b7fde57c14b1b5fdf0b59b2189a0998ae1",
+    "exit": 0,
+    "stdout_sha256": "7ba745bccd71fbe485864f81d1db6b96db1cf373d1052b7ed53cf580a4972660",
+    "printed": [
+      "Actuate.separate",
+      "Actuate.runEven",
+      "Actuate.activeWave",
+      "Actuate.perfectEven",
+      "Actuate.perfectCriterion",
+      "Actuate.exclusiveAffine",
+      "Actuate.bound",
+      "Actuate.thresholdBound",
+      "Actuate.bothRows",
+      "Actuate.validVotes",
+      "Actuate.exactThree"
+    ],
+    "inventory": [
+      "'Actuate.separate' does not depend on any axioms",
+      "'Actuate.runEven' does not depend on any axioms",
+      "'Actuate.activeWave' does not depend on any axioms",
+      "'Actuate.perfectEven' depends on axioms: [propext]",
+      "'Actuate.perfectCriterion' depends on axioms: [propext]",
+      "'Actuate.exclusiveAffine' depends on axioms: [propext]",
+      "'Actuate.bound' depends on axioms: [propext]",
+      "'Actuate.thresholdBound' depends on axioms: [propext, Quot.sound]",
+      "'Actuate.bothRows' depends on axioms: [propext, Quot.sound]",
+      "'Actuate.validVotes' depends on axioms: [propext]",
+      "'Actuate.exactThree' does not depend on any axioms"
+    ]
+  },
+  {
+    "source": "depth/B/selector.py",
+    "sha256": "f3662ffc132408af9c503e5be44224e736464d0a2a60d1814d04f0be819c7879",
+    "exit": 0,
+    "stdout_sha256": "4c1558c2920214bad1477b18c154ec9a70673cec0917ad7544aa14a08139b619",
+    "matched": "depth/B/selector.txt"
+  },
+  {
+    "source": "depth/C/FirstContact.lean",
+    "sha256": "43a2e23fcab37d93044fb72b010a3bb857c47331d45459fdd07071fa2fc26456",
+    "exit": 0,
+    "stdout_sha256": "d1ade90278c17e26d7ccd73ca474bd8095396602090de6554e82245f52f1141b",
+    "printed": [
+      "FirstContact.kick_pair",
+      "FirstContact.bilateral",
+      "FirstContact.same_trace",
+      "FirstContact.loss_pair",
+      "FirstContact.fibre_lower",
+      "FirstContact.corrected",
+      "FirstContact.fibre_attained",
+      "FirstContact.finite_optimum",
+      "FirstContact.shot_counts",
+      "FirstContact.protected_loss",
+      "FirstContact.undo",
+      "FirstContact.recover_tail",
+      "FirstContact.alternating",
+      "FirstContact.twice_product",
+      "FirstContact.twice_root",
+      "FirstContact.combine",
+      "FirstContact.list_estimates",
+      "FirstContact.affinity_bounds"
+    ],
+    "inventory": [
+      "'FirstContact.kick_pair' does not depend on any axioms",
+      "'FirstContact.bilateral' does not depend on any axioms",
+      "'FirstContact.same_trace' does not depend on any axioms",
+      "'FirstContact.loss_pair' depends on axioms: [propext, Quot.sound]",
+      "'FirstContact.fibre_lower' depends on axioms: [propext, Quot.sound]",
+      "'FirstContact.corrected' does not depend on any axioms",
+      "'FirstContact.fibre_attained' depends on axioms: [propext, Quot.sound]",
+      "'FirstContact.finite_optimum' depends on axioms: [propext, Quot.sound]",
+      "'FirstContact.shot_counts' does not depend on any axioms",
+      "'FirstContact.protected_loss' depends on axioms: [propext, Quot.sound]",
+      "'FirstContact.undo' does not depend on any axioms",
+      "'FirstContact.recover_tail' does not depend on any axioms",
+      "'FirstContact.alternating' depends on axioms: [propext]",
+      "'FirstContact.twice_product' depends on axioms: [propext, Quot.sound]",
+      "'FirstContact.twice_root' depends on axioms: [propext, Quot.sound]",
+      "'FirstContact.combine' depends on axioms: [propext, Quot.sound]",
+      "'FirstContact.list_estimates' depends on axioms: [propext, Quot.sound]",
+      "'FirstContact.affinity_bounds' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/C/access.py",
+    "sha256": "3a311915caf9b40084fb131fc7e31e97c5febcfce9c13176f7d589b1644df79b",
+    "exit": 0,
+    "stdout_sha256": "91e0b2524cefd95118cdca706fb0cfd92fe7a3dc9c6f3af484829470584f5d58",
+    "matched": "depth/C/access.txt"
+  },
+  {
+    "source": "depth/writer/Joint.lean",
+    "sha256": "73bf4cc3a08f0757e08b6d0d2f0229891408c2e951d63c56fd56f43e1158b44d",
+    "exit": 0,
+    "stdout_sha256": "1a910f074ab7c42228c401d02294374486b2a8344bd497553257f9d0c6f73d63",
     "printed": [
       "fixedAcross",
       "oneLost",
@@ -12,7 +143,8 @@
       "leaf",
       "combine",
       "localLaws",
-      "reciprocal_iff"
+      "reciprocal_iff",
+      "lateAddress"
     ],
     "inventory": [
       "'JointAccess.fixedAcross' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -22,7 +154,30 @@
       "'JointAccess.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'JointAccess.combine' depends on axioms: [propext, Quot.sound]",
       "'JointAccess.localLaws' depends on axioms: [propext, Quot.sound]",
-      "'JointAccess.reciprocal_iff' depends on axioms: [propext, Quot.sound]"
+      "'JointAccess.reciprocal_iff' depends on axioms: [propext, Quot.sound]",
+      "'JointAccess.lateAddress' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/writer/Recovery.lean",
+    "sha256": "cd610a334bad9bb797eafd779db8eceb53340b98739f8f147170df73313d66b6",
+    "exit": 0,
+    "stdout_sha256": "5bf1d103dc6f7aa624d569408ba73bc0f220183c8fce793bbadc44a6f502b758",
+    "printed": [
+      "injective",
+      "changed",
+      "back",
+      "forward",
+      "both",
+      "weaken"
+    ],
+    "inventory": [
+      "'JointRecovery.injective' depends on axioms: [propext, Quot.sound]",
+      "'JointRecovery.changed' depends on axioms: [propext, Quot.sound]",
+      "'JointRecovery.back' depends on axioms: [propext]",
+      "'JointRecovery.forward' depends on axioms: [propext, Quot.sound]",
+      "'JointRecovery.both' depends on axioms: [propext, Quot.sound]",
+      "'JointRecovery.weaken' does not depend on any axioms"
     ]
   },
   {
@@ -40,6 +195,20 @@
       "'CommonRing.conserve' depends on axioms: [propext, Quot.sound]",
       "'CommonRing.allTimes' depends on axioms: [propext, Quot.sound]"
     ]
+  },
+  {
+    "source": "depth/writer/address.py",
+    "sha256": "ec54e780c588dfe0e1423ac3b8fe092701ce05a12cbf06061f578d03461c72bc",
+    "exit": 0,
+    "stdout_sha256": "c111aef38b604fff703d64d74afe3e08a6bc62f912b4be0ee3453c214780fb93",
+    "matched": "depth/writer/address.txt"
+  },
+  {
+    "source": "depth/writer/comparison.py",
+    "sha256": "d5b288e81c0168725e7ec492181b52e8fdd39a05b954d62b282bcb71d2d0b8c2",
+    "exit": 0,
+    "stdout_sha256": "6e4af130481c2cbd309f31b51051ff535c06c910a70ad7d8b52e49b7be29b003",
+    "matched": "depth/writer/comparison.txt"
   },
   {
     "source": "depth/writer/joint.py",
@@ -61,6 +230,13 @@
     "exit": 0,
     "stdout_sha256": "21dff282e2d315af1d9e3f49feabac3e00101c3b2960dadf2593d6cd188079a7",
     "matched": "depth/writer/probe.txt"
+  },
+  {
+    "source": "depth/writer/subsets.py",
+    "sha256": "d936fcb2c21897513fe4cada180d0576b50919a04c12ecb36258841786621d8b",
+    "exit": 0,
+    "stdout_sha256": "3a7fb4fb551ddcb0a3c7ac00db5740430a1ddf2ac7cda4bcf7e19625cc2a3fd5",
+    "matched": "depth/writer/subsets.txt"
   },
   {
     "source": "exploration/A/check.py",

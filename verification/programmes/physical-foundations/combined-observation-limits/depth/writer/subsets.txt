@@ -1,0 +1,32 @@
+Required,control,A_alone,B_alone,A_same,B_same,enlargement_needed,positive_gap_forced
+R1,two_contacts,1,1,1,1,no,no
+R2,two_contacts,1,1,1,1,no,no
+R3,two_contacts,1,1,1,1,no,no
+R4,two_contacts,1,1,1,1,no,no
+R5,two_contacts,1,1,1,1,no,no
+R1 R2,two_contacts,1,1,1,1,no,no
+R1 R3,two_contacts,1,1,1,1,no,no
+R1 R4,two_contacts,1,1,1,1,no,no
+R1 R5,two_contacts,1,1,1,1,no,no
+R2 R3,two_contacts,1,1,1,1,no,no
+R2 R4,two_contacts,1,1,1,1,no,no
+R2 R5,two_contacts,1,1,1,1,no,no
+R3 R4,two_contacts,1,1,1,1,no,no
+R3 R5,two_contacts,1,1,1,1,no,no
+R4 R5,two_contacts,1,1,1,1,no,no
+R1 R2 R3,two_contacts,1,1,1,1,no,no
+R1 R2 R4,two_contacts,1,1,1,1,no,no
+R1 R2 R5,two_contacts,1,1,1,1,no,no
+R1 R3 R4,two_contacts,1,1,1,1,no,no
+R1 R3 R5,two_contacts,1,1,1,1,no,no
+R1 R4 R5,two_contacts,1,1,1,1,no,no
+R2 R3 R4,two_contacts,1,1,1,1,no,no
+R2 R3 R5,two_contacts,1,1,1,1,no,no
+R2 R4 R5,two_contacts,1,1,1,1,no,no
+R3 R4 R5,two_contacts,1,1,1,1,no,no
+R1 R2 R3 R4,two_contacts,1,1,1,1,no,no
+R1 R2 R3 R5,two_contacts,1,1,1,1,no,no
+R1 R2 R4 R5,two_contacts,1,1,1,1,no,no
+R1 R3 R4 R5,two_contacts,1,1,1,1,no,no
+R2 R3 R4 R5,two_contacts,1,1,1,1,no,no
+R1 R2 R3 R4 R5,two_contacts,1,1,1,1,no,no

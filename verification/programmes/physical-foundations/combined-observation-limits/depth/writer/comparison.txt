@@ -1,0 +1,10 @@
+Markov displacement tests 5060
+n, paired loss, track loss 2 1/4 1/4
+n, paired loss, track loss 4 5/32 1/4
+n, paired loss, track loss 6 53/512 1/4
+n, paired loss, track loss 8 289/4096 1/4
+n, paired loss, track loss 10 6413/131072 1/4
+n, paired loss, track loss 20 611828695/68719476736 1/4
+n, paired loss, track loss 40 14115818193907387787/37778931862957161709568 1/4
+Support split, fixed and adaptive 1/8 0 states 291
+Mixture finite identities 72

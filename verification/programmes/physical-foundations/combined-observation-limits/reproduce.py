@@ -33,7 +33,7 @@ def run(path, lean):
         lines = child.stdout.decode().splitlines()
         requests = re.findall(r"^#print axioms (.+)$", source.decode(), flags=re.M)
         if (not requests or any(x in child.stdout for x in
-                [b"warning:", b"sorryAx", b"ofReduceBool", b"ofReduceNat"])):
+                [b"_native", b"warning:", b"sorryAx", b"ofReduceBool", b"ofReduceNat"])):
             raise ValueError((rel, lines))
         row.update(printed=requests, inventory=lines)
     else:

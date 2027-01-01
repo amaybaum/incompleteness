@@ -1,0 +1,13 @@
+Four fair marginals, lower half 0, adaptive 0, fixed 1/10
+A fifth independent fair digit leaves both optimal fractions unchanged
+Through six digits, final arithmetic candidate (13,2,24) requires rank 2, exhibits 4
+Seven digits, all 127 first tests fail to split support evenly
+Uniform support, lower half 0, adaptive 1/64, fixed 15/64
+Fair marginals, lower half 0, adaptive 1/90, fixed 15/90
+Command rows with unused index zero
+0 65 1 9 6 8 6 3 8 2 2 18 17 2 16 1
+16 16 24 24 20 16 4 2 2 1 16 16 5 4 4 20
+2 32 32 2 32 8 32 8 32 4 4 32 2 32 4 32
+32 1 32 2 32 1 32 1 32 1 32 1 16 16 32 4
+Position-dependent independent bias, prefix formulas checked at lengths 1 to 9
+Five controllers with shared or independent supply regimes 1/4 53/512

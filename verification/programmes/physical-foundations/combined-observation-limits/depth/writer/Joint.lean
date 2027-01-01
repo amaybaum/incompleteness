@@ -287,4 +287,36 @@ theorem reciprocal_iff (f r : Bool) :
 #print axioms localLaws
 #print axioms reciprocal_iff
 
+
+/-- One query only. The four functions may include different programmed
+    translations in the final blocks. No joint execution of the four reads
+    is assumed. Equal, independent address weights. -/
+theorem lateAddress (I L M : List V) (gs : List (Gate s)) (u : Weights s I)
+    (hi : joint s I) (lm : across s L M) (x y : V)
+    (xi : free s I x) (yi : free s I y) (xy : s.b x y = true)
+    (a b c d : List Bool → Bool) :
+    let countX := fun l z => u.count (hit s (l.map (through s gs)) x z)
+    let countY := fun l z => u.count (hit s (l.map (through s gs)) y z)
+    countX L a + countX M b + countY L c + countY M d ≤
+      3 * u.count (fun _ => 1) := by
+  have ml : across s M L := by
+    intro i ie j je
+    exact (s.sym j i).trans (lm j je i ie)
+  have first := twoPorts s I L M gs u hi lm x y xi yi xy a d
+  have second := twoPorts s I M L gs u hi ml x y xi yi xy b c
+  have atMost (Q : List V) (q : V) (z : List Bool → Bool) :
+      u.count (hit s (Q.map (through s gs)) q z) ≤ u.count (fun _ => 1) := by
+    apply u.le
+    intro v
+    unfold hit
+    split <;> decide
+  have ax := atMost L x a
+  have bx := atMost M x b
+  have cy := atMost L y c
+  have dy := atMost M y d
+  dsimp only
+  omega
+
+#print axioms lateAddress
+
 end JointAccess
