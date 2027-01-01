@@ -1,0 +1,19 @@
+V D | GHZ maxTV | serial(c=4/5) maxTV maxTV_pairs
+1 0 | 0 0 | 8/5 0 0
+12/13 5/13 | 20/13 0 | 134/65 1/130 1/65
+15/17 8/17 | 32/17 0 | 184/85 7/340 7/170
+4/5 3/5 | 12/5 1/20 | 58/25 1/25 2/25
+3/5 4/5 | 16/5 3/20 | 64/25 7/100 7/50
+0 1 | 4 1/4 | 14/5 1/10 1/5
+communicating sampler seed sizes (2, 50, 82)
+all exact checks passed
+mixed GHZ boundary V=5/6 D=1/2, all 27 settings exact
+timing controls 30 prefix checks 72 shared history checks 48
+100 blocks p 79/100 threshold 78 TV lower bound floor in millionths 364820
+100 blocks p 17/20 threshold 81 TV lower bound floor in millionths 793925
+q 2 16 launches, pointwise score 2, original slice recovered
+q 8 16 launches, pointwise score 2, original slice recovered
+phase band 0 message 0 outgoing spacing 140
+phase band 0 message 1 outgoing spacing 122
+phase band 1 message 0 outgoing spacing 144
+phase band 1 message 1 outgoing spacing 126

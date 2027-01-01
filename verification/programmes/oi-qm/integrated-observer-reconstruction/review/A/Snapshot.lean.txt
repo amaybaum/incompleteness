@@ -1,0 +1,79 @@
+import Renewal
+
+namespace Audit
+open Renewal
+
+theorem away (x : Bool) (t : Int) (ht : -1 ≤ t) : shape x t (-3) = 0 := by
+  by_cases e : shape x t (-3) = 0
+  · exact e
+  have := shape_support e
+  omega
+
+theorem center (d : Shot) (t : Int) :
+    shot d t 0 = if t < -1 then 0 else shape (target d false) t 3 := by
+  split
+  · unfold shot marker arm
+    simp
+    repeat' first | split | omega
+  rw [free _ _ _ (by omega)]
+  obtain ⟨x,y,q⟩ := d
+  cases q
+  · change shape x t 3 + shape y t (-3) = shape x t 3
+    rw [away y t (by omega),Int.add_zero]
+  · change shape x t (-3) + shape y t 3 = shape y t 3
+    rw [away x t (by omega),Int.zero_add]
+
+def answers (ds : List Shot) := ds.map (fun d => target d false)
+
+theorem same_row {a b : List Shot} (eq : answers a = answers b) (t : Int) :
+    row a t 0 = row b t 0 := by
+  unfold answers at eq
+  induction a generalizing b t with
+  | nil => cases b <;> simp_all [row]
+  | cons d ds ih =>
+    cases b with
+    | nil => simp at eq
+    | cons e es =>
+      simp only [List.map_cons, List.cons.injEq] at eq
+      rw [row,row,center,center,eq.1,ih eq.2]
+
+/-- On ordinary launches every origin sample depends only on the answer list. -/
+theorem origin {a b : List Shot} {z u : Field} (hz : Launch a z) (hu : Launch b u)
+    (eq : answers a = answers b) (t : Int) (ht : -6 ≤ t) : z t 0 0 0 = u t 0 0 0 := by
+  rw [unique hz _ ht, unique hu _ ht]
+  unfold field
+  rw [same_row eq t]
+
+/-- The question can be disambiguated at the same instant as both records. -/
+theorem flag {z : Field} (p : List Shot) (d : Shot) (s : List Shot)
+    (hz : Launch (p++d::s) z) (h : Nat) :
+    z (48*(p.length:Int)+(48*(h:Int)+4)) 0 0 (16*(h:Int)+4) =
+      if d.q then 3 else 2-bit d.y := by
+  rw [unique hz _ (by omega)]
+  unfold field
+  rw [prefix_out _ _ _ _ (by omega) (by omega),row]
+  have clear : row s (48*(h:Int)+4-48) (16*(h:Int)+4) = 0 := by
+    by_cases e : row s (48*(h:Int)+4-48) (16*(h:Int)+4) = 0
+    · exact e
+    have := row_upper e
+    omega
+  rw [clear,Int.add_zero,free _ _ _ (by omega),show sign 0 0=1 from rfl, Int.one_mul]
+  have gone (x : Bool) (a : Int) (ha : a ≤ 3) :
+      wave true x a (48*(h:Int)+4) (16*(h:Int)+4) = 0 := by
+    by_cases e : wave true x a (48*(h:Int)+4) (16*(h:Int)+4) = 0
+    · exact e
+    have := shape_support e
+    simp only [axis,if_true] at this
+    omega
+  obtain ⟨x,y,q⟩ := d
+  unfold pair
+  cases q
+  · change 3 + (wave false x (-3) _ _ + wave false y 3 _ _) = 2-bit y
+    rw [show 16*(h:Int)+4 = 4+axis false (16*(h:Int)) by simp [axis,Int.add_comm],
+        wave_shift,wave_shift]
+    cases x <;> cases y <;> decide
+  · simp [gone x (-3) (by decide),gone y 3 (by decide)]
+
+#print axioms origin
+#print axioms flag
+end Audit

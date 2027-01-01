@@ -1,0 +1,1 @@
+{"geometry": {"all_joint": 192, "latch_positions": [0, 12, 16], "latch_times": [-44, -8, 4], "ordinary": 128, "probe": 64}, "next": {"ordinary": {"by_prior": [8, 8, 8, 8], "denominator": 32, "quiet": 32, "recovered": 32}, "probe": {"by_prior": [3, 6, 0, 2], "denominator": 32, "quiet": 0, "recovered": 11}}}

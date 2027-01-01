@@ -1,0 +1,17 @@
+four rational states, determinant 1/200, each joint event 17/40 or 3/40
+binary orientations 4
+expanded centre readings 32
+rounded ternary-function settings 18
+separated pairs of ternary-function settings 324
+two profiles of parity pulses with / without pilot stock 16
+valid binary and matched additive controls 8
+all 81 local strategies, (active, winning) over four settings [(0, 0), (1, 0), (1, 1), (2, 0), (2, 1), (2, 2), (4, 1), (4, 3)]
+direct one-port parity TV 0 on each setting, simultaneous table and parity TV 2/5
+three fixed-port accuracies 17/20 17/20 7/10, squared biases 57/50
+local detection mimic completion 5/7 per setting, conditional win 17/20
+binary orientation cost bits 0.299895817815
+mean side TV 0 cross-context TV 1/5 cost bits 0.118709100769
+mean side TV 1/15 cross-context TV 1/6 cost bits 0.060714185386
+mean side TV 2/15 cross-context TV 2/15 cost bits 0.042941569671
+checked 21 points of the exact side-TV trade. All assertions passed.
+zero-side-TV crossover: exact Q(sqrt(2)), 16 low and 12 high cases including both formulas at equality

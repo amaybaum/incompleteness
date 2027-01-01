@@ -1,0 +1,7 @@
+# Before testing · B
+
+Coordinator exposure includes the adopted questions, #2167 assessment and corrections, its inverse and counting argument, the entropy statement and the prescribed balanced target. This is an extension with independent opposition pending. No other new first return consulted.
+
+Work from retrieval back to the need for one accessible stock at the cut and from the physical law forward to the maps on that stock. Compare a global code for backwards identification, local conditional entropy balance, reachable event closure, and an unrestricted reversible coding apparatus as a possible sharp control. Expect the usual sum for uniform data and independent requests, including misses. Test whether every excess can be charged exactly to a change of capacity, correlation, loss or later access. Try to break it by using a fair stock that conceals fresh data, rereading the source, recycling discarded material, and conditioning on formation or success. A device unable to read an existing distinction does not establish an invariant.
+
+Decisive checks will compare launched entropy against a product code over finite rows, including a biased binary mask that should attain equality. A second calculation will vary the rank of the available tests and reference access. Seek finite Lean proofs without an entropy axiom, then state all remaining real-logarithmic and physical obligations. A complete qubit requires more than a budget or a table of hits.

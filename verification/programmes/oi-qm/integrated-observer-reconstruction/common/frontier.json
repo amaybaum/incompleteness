@@ -1,0 +1,132 @@
+{
+  "operational": [
+    {
+      "extra_distance": "0",
+      "probe": [
+        "7/50",
+        "7/50"
+      ],
+      "raw_error": "1/25",
+      "script_distance": "0",
+      "seed_slots": 200,
+      "t": "0"
+    },
+    {
+      "extra_distance": "1/100",
+      "probe": [
+        "27/200",
+        "29/200"
+      ],
+      "raw_error": "7/200",
+      "script_distance": "1/50",
+      "seed_slots": 21600,
+      "t": "1/8"
+    },
+    {
+      "extra_distance": "1/50",
+      "probe": [
+        "13/100",
+        "3/20"
+      ],
+      "raw_error": "3/100",
+      "script_distance": "1/25",
+      "seed_slots": 5200,
+      "t": "1/4"
+    },
+    {
+      "extra_distance": "3/100",
+      "probe": [
+        "1/8",
+        "31/200"
+      ],
+      "raw_error": "1/40",
+      "script_distance": "3/50",
+      "seed_slots": 20000,
+      "t": "3/8"
+    },
+    {
+      "extra_distance": "1/25",
+      "probe": [
+        "3/25",
+        "4/25"
+      ],
+      "raw_error": "1/50",
+      "script_distance": "2/25",
+      "seed_slots": 600,
+      "t": "1/2"
+    },
+    {
+      "extra_distance": "1/20",
+      "probe": [
+        "23/200",
+        "33/200"
+      ],
+      "raw_error": "3/200",
+      "script_distance": "1/10",
+      "seed_slots": 18400,
+      "t": "5/8"
+    },
+    {
+      "extra_distance": "3/50",
+      "probe": [
+        "11/100",
+        "17/100"
+      ],
+      "raw_error": "1/100",
+      "script_distance": "3/25",
+      "seed_slots": 4400,
+      "t": "3/4"
+    },
+    {
+      "extra_distance": "7/100",
+      "probe": [
+        "21/200",
+        "7/40"
+      ],
+      "raw_error": "1/200",
+      "script_distance": "7/50",
+      "seed_slots": 2400,
+      "t": "7/8"
+    },
+    {
+      "extra_distance": "2/25",
+      "probe": [
+        "1/10",
+        "9/50"
+      ],
+      "raw_error": "0",
+      "script_distance": "4/25",
+      "seed_slots": 1000,
+      "t": "1"
+    }
+  ],
+  "single": [
+    {
+      "hits": [
+        "17/20",
+        "17/20",
+        "3/5"
+      ],
+      "shared": "0",
+      "squared_bias": "51/50"
+    },
+    {
+      "hits": [
+        "17/20",
+        "17/20",
+        "3/4"
+      ],
+      "shared": "3/20",
+      "squared_bias": "123/100"
+    },
+    {
+      "hits": [
+        "17/20",
+        "17/20",
+        "249/400"
+      ],
+      "shared": "9/400",
+      "squared_bias": "41601/40000"
+    }
+  ]
+}

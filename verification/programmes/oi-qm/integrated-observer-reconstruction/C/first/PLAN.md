@@ -1,0 +1,16 @@
+# C · Independent plan, before tests
+
+## Exposure
+
+I read the common protocol, C brief, the pinned CellsTwo, PairFlowEquivalence, DenseInstrumentBridge, and the previous decision and correction notice. I inspected the pinned SM extract, with some terminal truncation. The supplied checksum verification succeeded. I have no independent agent results. This is a mathematical investigation of possible links to physical access. No native scientific status is implied.
+
+## Working alternatives
+
+1. Three real numbers, individual rotations, calibrated readings and irreversible records might already protect a qubit. Try an explicit deterministic imitation. Look for density versus exactness, old inputs, residual access and coherent control that split the imitation. Ask which extra premises source the three numbers, probabilities, updates, and measurements on a partner.
+2. One finite witness may exclude qubits even with unrestricted classical computation, arbitrary response laws and arbitrarily good finite approximants. Try a two-bit random access code in a single carrier. Its parity mixtures are operationally identical in a qubit. Turn deterministic counterfactual replies into a physical parity attack **only** if a fork, undo with records, emulation or sufficient access really exists. Independent spare preparations are a negative control. Quantify robustness against imperfect forks, failures and conditional reuse.
+3. Port the same four preparations to a pair by remote steering. Two settings at each end and simultaneous records outside the opposing control cones should obstruct even the approximate complete operational claim under suitable launch independence. Try to isolate how much setting dependence, cross influence or selection is needed. Attack with deterministic, non-signalling but setting-dependent data, communication in a delayed experiment and cooperative agents. Where possible bound the cumulative cost for adaptive trials without assuming memoryless devices. Local computation is unrestricted in these tests.
+4. Compare with a deliberately engineered protected simulator as a consistency check. Demand every accessible improvement, reference and timing observable be included. If the protection, geometry, probabilities, interfaces or construction are simply supplied, classify this as conditional consistency. Probe why less protected deterministic models fail.
+
+## Predictions and possible failure
+
+Expect a fork of both replies to leak parity, a four-setting causal contradiction for separated partners, no contradiction from the unextended menus alone, and no spontaneous selection of the qubit. Seek exact rational axes with strict slack, tight finite witnesses or countercontrols, and an explanatory derivation of the obstruction. Enumerate small deterministic functions, exact mixture and branch laws, as relevant. No large campaign. Reject any purported bound violated by a valid witness, any inference from mathematical response tables to physical copying, and any application to the two lattice candidates requiring unsupported launch, geometry or reachability. Distinguish one-use, repeated, tensor, and all-continuation quantifiers. Preserve unsuccessful attempts and outstanding assumptions. Propose a small Lean target and a depth direction after the tests.

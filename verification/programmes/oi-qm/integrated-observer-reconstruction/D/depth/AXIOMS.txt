@@ -1,0 +1,63 @@
+'Serial.one' does not depend on any axioms
+'Serial.completion' does not depend on any axioms
+'Serial.four' does not depend on any axioms
+'Serial.reduced' depends on axioms: [propext]
+'Serial.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.audit' depends on axioms: [propext, Quot.sound]
+'Serial.withAudit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.causality' depends on axioms: [propext, Quot.sound]
+'Serial.slab' depends on axioms: [propext, Quot.sound]
+'Serial.undoDigit' depends on axioms: [propext, Quot.sound]
+'Serial.normal' does not depend on any axioms
+'Serial.rewind' depends on axioms: [propext, Quot.sound]
+'Serial.agree' depends on axioms: [propext, Quot.sound]
+'Serial.factor' depends on axioms: [propext, Quot.sound]
+'Serial.noChanges' depends on axioms: [propext, Quot.sound]
+'Serial.driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.protectedRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.keep_le' depends on axioms: [propext, Quot.sound]
+'Serial.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.launchCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.launchTV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.allCells' does not depend on any axioms
+'Serial.achieved' does not depend on any axioms
+'Serial.unaffected' depends on axioms: [propext, Quot.sound]
+'Serial.separated' depends on axioms: [propext, Quot.sound]
+'Serial.archiveFixed' depends on axioms: [propext, Quot.sound]
+'Serial.layoutBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.layoutOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.switchCount' does not depend on any axioms
+'Serial.quietCount' does not depend on any axioms
+'Serial.alterCount' does not depend on any axioms
+'Serial.earlyCount' does not depend on any axioms
+'Serial.earlyDisjoint' does not depend on any axioms
+'Serial.batchSizes' depends on axioms: [propext, Quot.sound]
+'Serial.construct' depends on axioms: [propext, Quot.sound]
+'Serial.addEight' depends on axioms: [propext, Quot.sound]
+'Serial.favorable' depends on axioms: [propext, Quot.sound]
+'Serial.cellChange' depends on axioms: [propext, Quot.sound]
+'Serial.attain' depends on axioms: [propext, Quot.sound]
+'Serial.rowMass' depends on axioms: [propext, Quot.sound]
+'Serial.rawWins' depends on axioms: [propext, Quot.sound]
+'Serial.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Serial.labelFault' depends on axioms: [propext]
+'Serial.groupFault' does not depend on any axioms
+'Serial.fourMass' depends on axioms: [propext, Quot.sound]
+'Serial.sampleMass' depends on axioms: [propext, Quot.sound]
+'Serial.byGroup' depends on axioms: [propext, Quot.sound]
+'Serial.fourShared' depends on axioms: [propext, Quot.sound]
+'Serial.plusOverlap' depends on axioms: [propext]
+'Serial.sampleOverlap' depends on axioms: [propext, Quot.sound]
+'Serial.scaled' depends on axioms: [propext]
+'Serial.batchCells' depends on axioms: [propext]
+'Serial.appendLaw' depends on axioms: [propext]
+'Serial.generated' depends on axioms: [propext, Quot.sound]
+'Serial.keepPlus' depends on axioms: [propext]
+'Serial.bits' does not depend on any axioms
+'Serial.single' depends on axioms: [propext, Quot.sound]
+'Serial.reconstruct' depends on axioms: [propext, Quot.sound]
+'Serial.compiler' depends on axioms: [propext, Quot.sound]
+'Serial.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

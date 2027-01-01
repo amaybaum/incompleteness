@@ -1,0 +1,21 @@
+alphabet 8 B choice 49 launches 256 early 256 idle 256 replay 256 all six 256 words with four wins using late address 4 full inverse and omitted-drive controls passed
+alphabet 8 B choice 53 launches 256 early 256 idle 256 replay 256 all six 256 words with four wins using late address 4 full inverse and omitted-drive controls passed
+alphabet 2 B choice 49 launches 256 early 128 idle 128 replay 256 all six 0 words with four wins using late address 0 full inverse and omitted-drive controls passed
+alphabet 2 B choice 53 launches 256 early 128 idle 128 replay 256 all six 0 words with four wins using late address 0 full inverse and omitted-drive controls passed
+one sector throughout, B at 73 or 257
+64 post-click two-block schedules, both archives, all labels and full inverse passed
+cap_latch cap_launch | TV TV_pairs | designated addressed audited discordant_X
+0 0 | 1/25 2/25 | 3/4 3/4 3/4 0
+2/25 0 | 1/50 1/25 | 3/4 77/100 3/4 1/50
+0 2/25 | 1/50 1/25 | 77/100 77/100 77/100 0
+2/25 2/25 | 0 0 | 77/100 79/100 77/100 1/50
+4/25 0 | 0 0 | 3/4 79/100 3/4 1/25
+0 4/25 | 0 0 | 79/100 79/100 79/100 0
+exact grid checks 800
+N p0_percent k alpha_ceiling_ppm power_79_floor_ppm power_78_floor_ppm
+4096 75 3158 929 998543 920220
+4096 76 3198 900 928756 462024
+8192 75 6265 991 999999 999544
+8192 76 6346 925 999657 880904
+16384 75 12460 944 999999 999999
+16384 76 12621 971 999999 998583

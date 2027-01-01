@@ -1,0 +1,5 @@
+Alphabet 8 remote command 49 cases 256 quiet at 42,43 256 archive recovered
+Alphabet 8 remote command 53 cases 256 quiet at 42,43 256 archive recovered
+No drives after 53. Same site w=16 at 100 for opposite x 4 3
+Alphabet 2 remote command 49 cases 256 quiet at 42,43 128 archive recovered
+Alphabet 2 remote command 53 cases 256 quiet at 42,43 128 archive recovered
