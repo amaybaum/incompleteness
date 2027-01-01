@@ -1,0 +1,3 @@
+'Delayed.admissible' depends on axioms: [propext, Quot.sound]
+'Delayed.involution' depends on axioms: [propext, Quot.sound]
+'Delayed.reappears' depends on axioms: [propext, Quot.sound]

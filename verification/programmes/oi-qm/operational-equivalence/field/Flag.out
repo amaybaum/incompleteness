@@ -1,0 +1,2 @@
+'Delayed.switches' depends on axioms: [propext, Quot.sound]
+'Delayed.erased' depends on axioms: [propext, Quot.sound]

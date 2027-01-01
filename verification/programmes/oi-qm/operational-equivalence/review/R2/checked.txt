@@ -1,0 +1,6 @@
+H partition: 8 x 1024, A1 cells 128, old sites fail, q8 sufficient
+V exterior: rank 13 -> 14, minima w/Y/p2 = 3/3/2, site 8 requires before and after
+Reset q8(3) to 0: site 9 reads Y at 4 and X by XOR of 3,9
+One port: site 9 rank 8, all exterior Y blind, adjacent rank 13. No simultaneous disjoint X,Y among 4096 masks
+H: incident timeout 1/5, XYZ+ = 37/250,1/10,17/125, hidden dump+ Y+ = 9/100 vs 1/100
+Equal ports given two clicks: i,i 41/50, i,-i 9/50. Reflected second column, all one-slot rays matched: i,i 1/2

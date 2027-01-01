@@ -1,0 +1,3 @@
+# Independent design review for the public #1995 slice
+
+**Approve the design for this scoped substitution comparison only.** A common preparation, fixed detector and loss law, one calibrated contact, withheld phase and second use of the same unreset marker meet the public minimum. Record-preserving identity cuts, sorting with unsorted totals and matched-access competitors address obligations 1, 2, the two-path part of 4 and 5. The phase origin is supplied. Phase generation and scale, three-path tests, Born selection and the private comparison remain open. Keep detector events and joint records separate from fringe fits, and distinguish assumptions from deductions. This is an AI design review only. It neither activates #1995 nor confers owner authorization.

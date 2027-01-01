@@ -1,0 +1,21 @@
+{
+  "dump_plus_Yplus": [
+    "9/100",
+    "1/100"
+  ],
+  "reset_incident_same": "8/25",
+  "reuse": {
+    "-1": {
+      "same_both_incident": "72/625",
+      "same_given_two_clicks": "9/50"
+    },
+    "1": {
+      "same_both_incident": "328/625",
+      "same_given_two_clicks": "41/50"
+    }
+  },
+  "signed_origin": [
+    "16/25",
+    "4/25"
+  ]
+}

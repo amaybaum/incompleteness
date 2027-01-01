@@ -1,0 +1,56 @@
+review/R2/Overwrite.lean:6:namespace Overwrite
+review/R2/Overwrite.lean:9:def clear8 (s : State) : State :=
+review/R2/Overwrite.lean:12:theorem one (s : State) (i : Site) :
+review/R2/Overwrite.lean:19:theorem shift3 (s : State) (i : Site) : ray (run 3 s) i = ray s (i+3) := by
+review/R2/Overwrite.lean:23:theorem three (s : State) (i : Site) :
+review/R2/Overwrite.lean:31:theorem one_sensor (s : State) (stock : Stock s) :
+review/R2/Overwrite.lean:55:end Overwrite
+review/R2/Overwrite.lean:57:#print axioms Overwrite.one_sensor
+review/R2/Scope.lean:7:namespace Scope
+review/R2/Scope.lean:10:abbrev M := Model Bool Unit Unit Unit Unit Bool
+review/R2/Scope.lean:12:def singleton : Alphabet Unit := ⟨[()],by decide,by intro a; cases a; decide⟩
+review/R2/Scope.lean:17:def device (attack : Bool) : M where
+review/R2/Scope.lean:30:def survey (a : Bool) : Survey Unit Unit Unit Unit Unit Unit Qi where
+review/R2/Scope.lean:51:def Y (a : Bool) : Remote.Mat (Unit × Unit) Qi := fun _ _ => if a then 1 else 0
+review/R2/Scope.lean:55:def run : Scoring Bool Unit Unit Unit Bool
+review/R2/Scope.lean:60:theorem real : Realizes (device a) (run a) where
+review/R2/Scope.lean:68:theorem comp : Composition (device a) where
+review/R2/Scope.lean:72:theorem bal : Balance (device a) where
+review/R2/Scope.lean:84:theorem closed : Closed (device a) := by
+review/R2/Scope.lean:91:theorem menus : Menu (device a) :=
+review/R2/Scope.lean:94:theorem stable : Branch (device a) :=
+review/R2/Scope.lean:97:theorem calibrated : (survey a).Calibration (device a) (run a) true () () := by
+review/R2/Scope.lean:104:theorem represented :
+review/R2/Scope.lean:109:theorem survey_passes :
+review/R2/Scope.lean:118:theorem deficit :
+review/R2/Scope.lean:123:theorem disagreement :
+review/R2/Scope.lean:128:end Scope
+review/R2/Scope.lean:129:#print axioms Scope.survey_passes
+review/R2/Scope.lean:130:#print axioms Scope.deficit
+review/R2/Scope.lean:131:#print axioms Scope.disagreement
+review/amendments/Adjacent.lean:3:namespace OE.Native
+review/amendments/Adjacent.lean:5:private theorem future {u : Field} (w : Wave u) (t i : Int) :
+review/amendments/Adjacent.lean:13:theorem adjacent_preset {u v : Field} (a : Wave u) (b : Wave v)
+review/amendments/Adjacent.lean:47:end OE.Native
+review/amendments/Adjacent.lean:48:#print axioms OE.Native.adjacent_preset
+review/amendments/Flank.lean:3:namespace OE.Native
+review/amendments/Flank.lean:8:theorem one_more_sample {u : Field} (w : Wave u) (per : ∀ t i, u t (i+12) = u t i)
+review/amendments/Flank.lean:34:theorem local_repair {u : Field} (w : Wave u) :
+review/amendments/Flank.lean:39:end OE.Native
+review/amendments/Flank.lean:40:#print axioms OE.Native.one_more_sample
+review/amendments/Flank.lean:41:#print axioms OE.Native.local_repair
+review/amendments/Mass.lean:6:namespace Joined.Survey
+review/amendments/Mass.lean:14:theorem trace_of_pair {x : P} {Y : Mat (I × R) C}
+review/amendments/Mass.lean:25:end Joined.Survey
+review/amendments/Mass.lean:27:namespace FilterCase
+review/amendments/Mass.lean:34:theorem checked_mass (σ τ : Bool) (X : Mat (Bool × Unit) Qi)
+review/amendments/Mass.lean:49:theorem timeout_mass :
+review/amendments/Mass.lean:53:end FilterCase
+review/amendments/Mass.lean:54:#print axioms Joined.Survey.trace_of_pair
+review/amendments/Mass.lean:55:#print axioms FilterCase.checked_mass
+review/amendments/Mass.lean:56:#print axioms FilterCase.timeout_mass
+review/amendments/Overwrite.lean:3:namespace OE.Native
+review/amendments/Overwrite.lean:5:private theorem through (u : Field) (w : Wave u) (t i : Int) :
+review/amendments/Overwrite.lean:15:theorem overwrite {u v : Field} (a : Wave u) (b : Wave v)
+review/amendments/Overwrite.lean:52:end OE.Native
+review/amendments/Overwrite.lean:53:#print axioms OE.Native.overwrite

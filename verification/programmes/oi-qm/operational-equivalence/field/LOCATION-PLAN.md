@@ -1,0 +1,3 @@
+### Location corollary to check after the 9/8 control
+
+For each fixed exterior site j use the same stock, free timing and fixed-port permissions. Mirror pairing suggests Y remains masked at every such single site, and X at the antipode as well. Test that prediction at all twelve sites including the source as a positive control. A randomly chosen site must be chosen independently before the run and stay fixed. Reusing an accessible reference correlated with the mask or moving the reader is a different experiment. This is an extension of the declared location test following the site-9 calculation, with no independent discovery claim.

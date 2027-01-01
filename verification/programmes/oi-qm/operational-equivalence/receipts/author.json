@@ -1,0 +1,151 @@
+{
+  "all_expected_outputs_match": true,
+  "checks": [
+    {
+      "exit": 0,
+      "sha256": "b51b4bc0f4479bf9fd778412f03a5dc60cd1f4d393fec75d00ab24b1a1600e33",
+      "source": "independent/A/first/rows.py",
+      "stdout": "b39f6b28b169f49741840395f239c2be3a477f9886da35e3365d36899d0a494d"
+    },
+    {
+      "exit": 0,
+      "sha256": "37f69914f5b801ec1061a1027228cc9436122bbad94a593eeb6b9d1be9bd1190",
+      "source": "independent/A/first/repairs.py",
+      "stdout": "f135e36c13b4caad9f4470cc8e211cd25483f378f99739830986412e8caf52d3"
+    },
+    {
+      "exit": 0,
+      "sha256": "1af66e576d205d840be82a51d4a8cfcbfbc8de6211e64d4cb3eb7337ad1ecf44",
+      "source": "independent/A/first/trials.py",
+      "stdout": "60267aac416aa65be04476faf0b5e5998d355bb9245c2e7ee0cc774f168f19f1"
+    },
+    {
+      "exit": 0,
+      "sha256": "9f05d9f23b988973c7f6129e5db8f980bf988b850de0d1a7f92b150d34d76641",
+      "source": "independent/B/first/check.py",
+      "stdout": "4db65f049a6dd50ad3914778d5cc2acaed0b18dfefa329a331e20d6574071901"
+    },
+    {
+      "exit": 0,
+      "sha256": "f4c66dea85a450a185f3957f25c5254490be3f3ca23912f300b95e55dcfd0563",
+      "source": "independent/C/first/check.py",
+      "stdout": "80aa1dc8b66a73f51a97124fca00d245148e581e5a2991ae52877a4ac4ae05d4"
+    },
+    {
+      "exit": 0,
+      "sha256": "5664ab640bc8e3857a55400ea262695e8832abd4d042b23baceb3b22560912dd",
+      "source": "independent/D/first/controls.py",
+      "stdout": "db801a355d31fe47d6892045728402eb4a8c1184511920e06d5d3a1fa96066e8"
+    },
+    {
+      "exit": 0,
+      "sha256": "d5fc6f602525dd460cebc4e4bf9405651d8d5093588ff7596768312878faa455",
+      "source": "depth/A/activation.py",
+      "stdout": "f377aa185214de0036088908b6f1940ebb0136bcbd443c84ecd2e96296f0113f"
+    },
+    {
+      "exit": 0,
+      "sha256": "ec9b5af712db02e268f3238e257329e255c6b995f670df5e062297ccc5549906",
+      "source": "field/ports.py",
+      "stdout": "75d0aa7ff4ff2383f6cb7a1c9f1e6c8b05348382795adf580b9bbce28e440940"
+    },
+    {
+      "exit": 0,
+      "sha256": "de74379af9cc57a86d1ba229ec87bb6fe0cfabef0063bd10e50f0e14b8a24bd3",
+      "source": "field/location.py",
+      "stdout": "7db03c63872ef11a3662438f97886c43701406b4331093a5a69e3bba88a56dff"
+    },
+    {
+      "exit": 0,
+      "sha256": "6161c630607c1dcb182a31aa01a26ce028916182ee21ace8892bcb6bb0a9a3c2",
+      "source": "field/join.py",
+      "stdout": "f71b147fa4a0d0ba624da3f39ab40d03fbe867ee1410069606788371ebd49b9d"
+    },
+    {
+      "exit": 0,
+      "sha256": "3ce026d60c9c8b3704c8545dea82f658d6f287fb919b1bf919f89897cc90ccd3",
+      "source": "field/coherence.py",
+      "stdout": "d9ed65312cc7b9b6d1bd9fe8253cffc3b3075d413edd65e80bb87dcba095d475"
+    },
+    {
+      "exit": 0,
+      "sha256": "e350d7207ce763a2b14ee798a0deef98728d1744ae7354730cd009276010efdc",
+      "source": "independent/A/first/Recorder.lean",
+      "stdout": "ecc3434dd22727ba3dbd2ae26db4a216bc17a3b5c55e4e5cdccce311a1d7e432"
+    },
+    {
+      "exit": 0,
+      "sha256": "a7fb345c8f76177539d5b87b5b0a1d19924bd36ebc3fde8585f5dfbb571b70ba",
+      "source": "independent/A/first/Return.lean",
+      "stdout": "7d3b645f01673aae236eae47084a2a9d403809a374fd11d631b3c2d917e5346d"
+    },
+    {
+      "exit": 0,
+      "sha256": "302aefb215be847cdcb7c6778d095765fe05c9adf10bf4037a94071960e2749d",
+      "source": "independent/B/first/Reachable.lean",
+      "stdout": "c33d585d4131c0970bdb0c4b7aa3f6b2adbd8ecb7a14b2eab6b97d549dd700d6"
+    },
+    {
+      "exit": 0,
+      "sha256": "a54a2b295ac189e685ebceaa5ba6e2a7f5e17ae3f483dba05205d7fbfc09b6f0",
+      "source": "independent/D/first/Remote.lean",
+      "stdout": "3ac3d47fd554f7304f9185715c31fc6225f579c88a451189e0a1ca1fb9f4e75a"
+    },
+    {
+      "exit": 0,
+      "sha256": "dbece2c30d4aa31656098c3cdcc317dad52490224508a7a24243274a9a264d3c",
+      "source": "field/Native.lean",
+      "stdout": "f86949d6c6fc1096703ee1aeb56374c8b88becdd76c4ed7f835ce92ec1937afd"
+    },
+    {
+      "exit": 0,
+      "sha256": "e28e51ab6ccf905f18283a33658eca0cd1bfe66edec06eec0a5d70a984d12675",
+      "source": "field/Flag.lean",
+      "stdout": "30dcaa93781fc65df194b443036d1e04c511abff87e5a1d8a958120d8ce76515"
+    },
+    {
+      "exit": 0,
+      "sha256": "788e7788f9e1df4621e8cb2777d4be9b8546a22879429151e74c3443483ebaf1",
+      "source": "depth/B/Connected.lean",
+      "stdout": "2f8462340f678658531aab45fce19f679f6726373923a41400c52b44391ba182"
+    },
+    {
+      "exit": 0,
+      "sha256": "6baf851204bab91466c493c153079e3ea3c9ec8aa84948eebc9a98f0f1597234",
+      "source": "depth/B/Selection.lean",
+      "stdout": "a067e1768c85b1798dbfc55bfee2b63e2a95b7f01336c649f298e6a61386bfbf"
+    },
+    {
+      "exit": 0,
+      "sha256": "398e07e79889e3ea4f3c934ae8953c55a8e31942d99943e788d3b999fd164c96",
+      "source": "depth/B/Stock.lean",
+      "stdout": "9a5e10843ede7caa65815b7501bc034bc00657c06043040a524ab768aa4b543f"
+    },
+    {
+      "exit": 0,
+      "sha256": "baf4053d887ea92acc626a97cd89d06fbe2e0bbbbb257f0b832c5c01c928c980",
+      "source": "depth/D/Link.lean",
+      "stdout": "2cba4bdd05312c665129a1b8dc9cc23a91d4e0a423993b15af174017d767f190"
+    },
+    {
+      "exit": 0,
+      "sha256": "f7e124fda814824259a8f18041787fa0f9663e908d6c043cb81c8e7e5b78ba52",
+      "source": "depth/D/Filter.lean",
+      "stdout": "1cb8ffc8dd722f57bf2e101f5f8b4158dba97cb2b6fc04c6920c74043f2506d9"
+    },
+    {
+      "exit": 0,
+      "sha256": "acc34c2991c30bdc987798887f87e1b1b473515619d51db5573cdf19a4e99c2f",
+      "source": "depth/D/Exact.lean",
+      "stdout": "b315c4053caaddee244d367a2a52d7ea3d92ed1fad5580ec19e3365d946e12af"
+    },
+    {
+      "exit": 0,
+      "sha256": "e6f2439d4e399d085188ad97a3353d03293307a67323c22a62573cc37e546dce",
+      "source": "depth/D/Timeout.lean",
+      "stdout": "36fa2458099f3583772cf52c729a62b6afe4a1b7a263877c4ab5f00f510c4c5f"
+    }
+  ],
+  "lean": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "python": "3.12.14"
+}

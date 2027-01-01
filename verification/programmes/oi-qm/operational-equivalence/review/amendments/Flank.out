@@ -1,0 +1,2 @@
+'OE.Native.one_more_sample' depends on axioms: [propext, Quot.sound]
+'OE.Native.local_repair' does not depend on any axioms

@@ -1,0 +1,9 @@
+One-site class counts [256, 256, 256, 256, 256, 128, 128, 256, 256, 256, 256, 128] adjacent 8192
+Single unannounced phase optimum over exterior addresses, X and w 13/24, Y 1/2
+V hidden shift 12310 at 2 and 3, exterior 4 distances 3,3,2
+H diagnostic tree each positive branch 512, 0 on inconsistent repeat
+Timed site 8 pairs retain H000/H100 match, earlier p8(3) breaks it
+Complement allocations [(('-', 'XY'), 1955), (('X', 'X'), 126), (('XY', '-'), 1955), (('Y', 'Y'), 60)]
+24 loading faults, bypass, 4 absolute clamps, literal hold cost and affine selector pass
+Absolute p0 overwrite unmasked X,Y at site 9 on direct for both constants
+All 256 repeated source settings preserved both early blocks

@@ -1,0 +1,8 @@
+A1 rank 5 q9,q10,q11 at 3 predicted [False, True, False]
+A2 rank 6 q9,q10,q11 at 3 predicted [True, True, False]
+exterior rank 13 q1 at 4 predicted False
+A3 rank 14 q1 at 4 predicted True
+best affine selector 6 / 8
+original pair reused for a fresh independent pair 4 / 16
+q9 at 3 flips D6 alone among the two target rays
+q6 at 6 flips D5 alone among the two target rays

@@ -1,0 +1,30 @@
+{
+  "binary_joint_weights": 864,
+  "candidate_weights_per_input": 64,
+  "direct_vs_filtered_success": [
+    "1",
+    "1/2"
+  ],
+  "distinct_inputs": 4,
+  "exact": true,
+  "hidden_latch_same": true,
+  "logical_plus_off_diagonal_after": "-1/2",
+  "repeat_luders_vs_flipped": [
+    "1",
+    "0"
+  ],
+  "right_vs_left": [
+    "1",
+    "0"
+  ],
+  "third_differs": true,
+  "y_joint_correct_vs_transposed": [
+    "0",
+    "1/2"
+  ],
+  "z_joint_positive_vs_anticorrelated": [
+    "1/2",
+    "0"
+  ],
+  "zero_branch_matrix": true
+}

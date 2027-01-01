@@ -1,0 +1,42 @@
+{
+  "p0 set 0": {
+    "best_Y_hits": 8192,
+    "logs": 512,
+    "starts": 8192
+  },
+  "p0 set 1": {
+    "best_Y_hits": 8192,
+    "logs": 512,
+    "starts": 8192
+  },
+  "p0 xor 0": {
+    "best_Y_hits": 4096,
+    "logs": 256,
+    "starts": 8192
+  },
+  "p0 xor 1": {
+    "best_Y_hits": 4096,
+    "logs": 256,
+    "starts": 8192
+  },
+  "q8 set 0": {
+    "best_Y_hits": 8192,
+    "logs": 512,
+    "starts": 8192
+  },
+  "q8 set 1": {
+    "best_Y_hits": 8192,
+    "logs": 512,
+    "starts": 8192
+  },
+  "q8 xor 0": {
+    "best_Y_hits": 4096,
+    "logs": 256,
+    "starts": 8192
+  },
+  "q8 xor 1": {
+    "best_Y_hits": 4096,
+    "logs": 256,
+    "starts": 8192
+  }
+}

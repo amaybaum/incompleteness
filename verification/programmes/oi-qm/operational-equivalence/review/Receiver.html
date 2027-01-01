@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One receiver, two ways to write · OE / 2162</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f7f6f0;color:#122e39;font:17px/1.48 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:5vw 4vw} h1,h2,p{margin:0 0 14px}h1{font:500 clamp(30px,5vw,52px)/1.08 Georgia,serif;letter-spacing:-1px}
+h2{font-size:20px} small,.k{font-size:13px;letter-spacing:.02em}.k{color:#14625b;text-transform:uppercase;letter-spacing:.16em;font-weight:750}
+section{margin:24px 0;padding:22px;border:1px solid #cedad3;border-radius:16px;background:#fff}
+button{cursor:pointer;padding:10px 13px;border-radius:8px;border:1px solid #94ada5;font:600 15px system-ui;color:#14343d;background:white}
+button:hover{border-color:#035852}button[aria-pressed=true]{color:white;background:#005f58}button:focus-visible{outline:3px solid #d26e3c}
+.rows{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.grid{display:grid;grid-template-columns:68px repeat(12,1fr);gap:4px;align-items:center}
+.cell{display:flex;justify-content:center;align-items:center;border-radius:5px;background:#e9efec;font:700 16px monospace;min-height:2.35em}
+.hit{background:#ab481d;color:white}.time{text-align:center;font:12px monospace}.label{font-size:14px;font-weight:650}
+.result{margin-top:14px;border-top:1px solid #d8dfdf;padding:17px 0 0}.em{font-weight:730;color:#a24118}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.metrics div{border-top:2px solid #267068;padding-top:8px;font-size:14px}
+b.n{display:block;font:500 clamp(24px,4vw,36px) Georgia,serif;margin-bottom:5px}
+@media(max-width:600px){section{padding:12px}.grid{gap:2px;grid-template-columns:50px repeat(12,1fr)}.cell{font-size:14px}.label{font-size:11px}.time{font-size:10px}.metrics div{font-size:12px}}
+.block{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.choice{font-size:14px}.vote{font-variant-numeric:tabular-nums}.hint{font-size:15px;color:#405960}.large{font:500 24px Georgia,serif}.scroll{overflow-x:auto}.grid{min-width:610px}.cell.marked{outline:2px solid #14776a;background:#d9eee5;color:#122e39}.cell.hot{outline:3px solid #a24118;background:#f9e5d8}.comparison{font-size:14px}.circle{display:inline-block;border-radius:20px;color:#fff;background:#005f58;padding:.1em .7em}#modes button[aria-pressed=true]{border-color:#005f58}#reveal{font-size:14px}summary{cursor:pointer;color:#005f58;font-weight:600}.metric{border-top:2px solid #005f58;padding:12px 0 0;font-size:15px}.frame{display:flex;gap:12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}a{color:#005f58}.call{background:#122e39;color:white;padding:20px;border-radius:9px;font-size:18px}@media(max-width:600px){.block{grid-template-columns:1fr}.grid{min-width:470px}.metric{display:flex;align-items:baseline;justify-content:space-between;gap:4px}.large{font-size:19px}}
+</style>
+<main>
+<p class="k">WP-2 &nbsp; / &nbsp; Operational equivalence &nbsp; / &nbsp; Draft 2163</p>
+<h1>One receiver, two ways to write</h1>
+<p>A ring of twelve sites carries two fair bits, X and Y. A receiver logs the current at site 9. Can it recover both bits if it can send just one fixed command to site 8?</p>
+<section>
+<h2>Choose a command at tick 3</h2>
+<div id="modes" class="rows">
+<button id="leave">Leave alone</button><button id="flip">Flip</button><button id="zero">Set to 0</button><button id="one">Set to 1</button>
+</div>
+<div class="block" aria-live="polite">
+<div class="metric">Best Y accuracy<div id="acc" class="large"></div></div>
+<div class="metric">Different site 9 logs<div id="num" class="large"></div></div>
+<div class="metric">Starts per log<div id="group" class="large"></div></div>
+</div>
+<p class="result hint" id="explain"></p>
+</section>
+<section>
+<div class="frame"><h2>Try a pair of starts</h2><button id="reset">Reset example</button></div>
+<p>Start A is adjustable. Start B always flips Y and the previous bit at site 6 relative to A. This pairing conceals the change in Y during passive observation. The same command acts on both starts.</p>
+<div id="switches" class="rows"></div>
+<p class="hint">A pressed button sets that input in A to one. The other positions are fixed by the preparation.</p>
+<div class="scroll"><div id="field" class="grid comparison"></div></div>
+<p id="reply" class="result" aria-live="polite"></p>
+<details><summary>Why these two starts behave this way</summary>
+<p>Site 9 initially receives the two changes symmetrically. Its update adds its neighbouring currents and previous bit modulo two. The two changes cancel, even if we flip the site 8 current on both trials. Setting that current to a fixed value removes one of the two changes, so the inputs no longer cancel.</p>
+<p>At tick 4 the site 9 current is Y plus the current at site 8 at tick 3. When the preset is k, add k to the reading to recover Y. In all four cases, add the site 9 readings at 3 and 9 to recover X. All sums use exclusive OR.</p>
+</details>
+</section>
+<div class="call"><strong>Physical limit of this example</strong><br>A preset is a mathematical intervention. A real device must be able to carry it out at the right time, handle the previous value and retain a readable log. The bare update rule does not supply this apparatus.</div>
+<p class="hint" style="margin-top:22px">Computed locally for every one of 8,192 allowed starts under each command. The probabilities refer to the specified uniform preparation. The preset still leaves many microscopic starts indistinguishable.</p>
+<small><a href="https://github.com/amaybaum/incompleteness/issues/2162">Study 2162</a> &nbsp; / &nbsp; <a href="https://github.com/amaybaum/incompleteness/pull/2163">Evidence draft</a> &nbsp; / &nbsp; Conditional predictions, no experimental data</small>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function run(a,op){
+  let q=Array(12).fill(0), p=Array(12).fill(0);
+  q[0]=a&1; p[0]=(a>>1)&1; q[11]=(a>>2)&1;
+  for(let j=1;j<=10;++j)p[j]=(a>>(j+2))&1;
+  const result=[];
+  for(let t=0;t<15;++t){
+    if(t===3 && op!==0)q[8]=(op===1 ? q[8]^1 : op-2);
+    result.push({q,p});
+    [q,p]=[q.map((_,i)=>p[i]^q[(i+1)%12]^q[(i+11)%12]),q];
+  }
+  return result;
+}
+
+function log(a,op){return run(a,op).slice(3).map(s=>s.q[9])}
+function compute(op){
+  const groups=new Map(), states=new Set();
+  for(let a=0;a<8192;a++){
+    const t=run(a,op);
+    states.add(t[3].q.join("")+t[3].p.join(""));
+    const key=t.slice(3).map(s=>s.q[9]).join(""), y=(a>>1)&1;
+    if(!groups.has(key))groups.set(key,[0,0]);
+    groups.get(key)[y]++;
+    if((t[3].q[9]^t[9].q[9])!==(a&1) || (op>=2 && (t[4].q[9]^(op-2))!==y))throw Error("decoding failed");
+  }
+  let good=0;
+  for(const [l,r] of groups.values()){
+    if((l+r)*groups.size!==8192)throw Error("log sizes differ");
+    good+=Math.max(l,r);
+  }
+  if(good!==(op<2?4096:8192)||states.size!==8192)throw Error("stock invariant");
+  return [good,groups.size,8192/groups.size];
+}
+const results=[0,1,2,3].map(compute);
+let input=0, op=0;
+const modes=["leave","flip","zero","one"].map((m,j)=>{
+  const v=$(m);v.onclick=()=>{op=j;paint(input)};return v;
+});
+const buttons=["X","Y","q11",...Array.from({length:10},(_,k)=>"p"+(k+1))].map((name,i)=>{
+  const b=document.createElement("button");b.onclick=()=>paint(input^(1<<i));b.textContent=name;
+  $("switches").appendChild(b);return b;
+});
+function paint(a){
+  input=a;buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(Boolean((a>>i)&1))));
+  modes.forEach((b,i)=>b.setAttribute("aria-pressed",String(op===i)));
+  const [hits,size,count]=results[op];
+  $("acc").textContent=100*hits/8192+"%";
+  $("num").textContent=size;
+  $("group").textContent=count;
+  $("explain").textContent=op<2 ? "Each log arises equally often for Y = 0 and Y = 1. An arbitrary decoder can only guess." : "Every log now identifies Y. The observer can recover both source bits while still missing other details of the start.";
+  const u=log(a,op),v=log(a^258,op),f=$("field");f.replaceChildren();
+  function add(t,cl){const y=document.createElement("div");y.className=cl;y.textContent=t;f.appendChild(y)}
+  add("Tick","label");for(let j=3;j<15;j++)add(j,"time");
+  for(const [tag,seq] of [["A",u],["B",v]]){
+    add(tag,"label");
+    seq.forEach((e,i)=>add(e,"cell"+(u[i]!==v[i]?" hit":i===0||i===6?" marked":"")));
+  }
+  $("reply").textContent="The green readings at ticks 3 and 9 give X = "+(u[0]^u[6])+" on both starts. "+(op<2?"Every reading agrees, although the two Y inputs differ.":"Rust shows different readings. At tick 4, adding "+(op-2)+" to the reading gives Y = "+(u[1]^(op-2))+" in A and "+(v[1]^(op-2))+" in B.");
+}
+$("reset").onclick=()=>paint(0);paint(0);
+</script></html>

@@ -1,0 +1,193 @@
+{
+  "joint_model": {
+    "J0": {
+      "distinct_pairs": 128,
+      "gaps_by_pair": {
+        "adaptive": 32,
+        "branch": 32,
+        "terminal": 32
+      }
+    },
+    "J1": {
+      "distinct_pairs": 96,
+      "gaps_by_pair": {
+        "adaptive": 0,
+        "branch": 0,
+        "terminal": 0
+      }
+    },
+    "adaptive_copied": [
+      {
+        "mass": "0",
+        "record": [
+          [
+            "X",
+            0
+          ],
+          [
+            "R",
+            0
+          ]
+        ]
+      },
+      {
+        "mass": "1/2",
+        "record": [
+          [
+            "X",
+            0
+          ],
+          [
+            "R",
+            1
+          ]
+        ]
+      },
+      {
+        "mass": "0",
+        "record": [
+          [
+            "X",
+            1
+          ],
+          [
+            "coin",
+            0
+          ],
+          [
+            "11",
+            0
+          ]
+        ]
+      },
+      {
+        "mass": "1/4",
+        "record": [
+          [
+            "X",
+            1
+          ],
+          [
+            "coin",
+            0
+          ],
+          [
+            "11",
+            1
+          ]
+        ]
+      },
+      {
+        "mass": "0",
+        "record": [
+          [
+            "X",
+            1
+          ],
+          [
+            "coin",
+            1
+          ],
+          [
+            "X",
+            0
+          ]
+        ]
+      },
+      {
+        "mass": "1/4",
+        "record": [
+          [
+            "X",
+            1
+          ],
+          [
+            "coin",
+            1
+          ],
+          [
+            "X",
+            1
+          ]
+        ]
+      }
+    ],
+    "coincidence": [
+      "1/2",
+      "0"
+    ],
+    "normalized": 36,
+    "one_step_updates": 876,
+    "positive": 424,
+    "read_X1_then_R0": [
+      "1/2",
+      "0"
+    ],
+    "return_H1": [
+      "0",
+      "1"
+    ],
+    "weighted": 73
+  },
+  "separate_controls": {
+    "absent_mix_f_g": [
+      "1/2",
+      "0"
+    ],
+    "joint_11_fixed_marginals": [
+      "1/2",
+      "0"
+    ],
+    "joint_uv_legal": [
+      true,
+      false
+    ],
+    "menu": [
+      [
+        "idle"
+      ],
+      [
+        "idle",
+        "unlock"
+      ]
+    ],
+    "off_domain_H1": [
+      0,
+      1
+    ],
+    "report_one": [
+      "1/4",
+      "3/4"
+    ],
+    "restricted_points_f_g": [
+      [
+        "1/4",
+        "0"
+      ],
+      [
+        "1/4",
+        "0"
+      ],
+      [
+        "1/2",
+        "1"
+      ],
+      [
+        "1/2",
+        "1"
+      ],
+      [
+        "3/4",
+        "0"
+      ],
+      [
+        "3/4",
+        "0"
+      ]
+    ],
+    "terminal_H1": [
+      0,
+      1
+    ]
+  }
+}

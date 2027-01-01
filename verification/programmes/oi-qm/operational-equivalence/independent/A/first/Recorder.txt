@@ -1,0 +1,8 @@
+'RingRead.propagate' depends on axioms: [propext]
+'RingRead.linear' depends on axioms: [propext, Quot.sound]
+'RingRead.deltaStep' depends on axioms: [propext, Quot.sound]
+'RingRead.shift' depends on axioms: [propext, Quot.sound]
+'RingRead.atSix' depends on axioms: [propext, Quot.sound]
+'RingRead.admissible' depends on axioms: [propext, Quot.sound]
+'RingRead.involution' depends on axioms: [propext, Quot.sound]
+'RingRead.opposite' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,185 @@
+{
+  "Y_balanced_given_trace9": true,
+  "controls": {
+    "change_X": {
+      "pair3": [
+        1,
+        0
+      ],
+      "pair4": [
+        0,
+        1
+      ],
+      "trace8": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace9": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": "1/8192"
+    },
+    "change_Y": {
+      "pair3": [
+        0,
+        0
+      ],
+      "pair4": [
+        1,
+        0
+      ],
+      "trace8": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace9": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": "1/8192"
+    },
+    "change_pair": {
+      "pair3": [
+        0,
+        0
+      ],
+      "pair4": [
+        0,
+        0
+      ],
+      "trace8": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace9": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": "1/8192"
+    },
+    "origin": {
+      "pair3": [
+        0,
+        0
+      ],
+      "pair4": [
+        0,
+        0
+      ],
+      "trace8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "trace9": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": "1/8192"
+    }
+  },
+  "each_instant_pair_independent_of_XY": true,
+  "each_next_type_count": 1024,
+  "matched_trace9_types": 256,
+  "pair3_and_increasing_current_prefix_types": [
+    4,
+    8,
+    16,
+    32,
+    32,
+    32,
+    64,
+    128,
+    256,
+    256,
+    256,
+    256
+  ],
+  "pair3_and_next_types": 8,
+  "pair3_types": 4,
+  "per_pair_shells": 64,
+  "shell_types": 256,
+  "starts_per_shell": 32,
+  "stock": 8192,
+  "two_port_trace_types": 8192
+}

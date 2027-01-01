@@ -1,0 +1,5 @@
+# C · Additional checks specified after the first grid
+
+The first exact grid passed. The two-shot opposite-port branch with a delayed X read gives a useful challenge beyond the path histogram. Keep all original checks. Now test an explicit non-coordinate identity resolution, a common spectator label, retained versus fresh, and a more specific information-loss witness under the planned loss and sign controls.
+
+H is a paid preparation filter. Keep the marker only on the first timeout at i, report both rejected ports and terminate those branches. Compare opposite arm implementations confined to the preparation slot. The sign is not a reported setting. Require the second use to have exactly the same available actions and hardware for both inputs. Expect the discarded port and marker Y correlation at timeout to differ despite equal retained evidence. Test the boundary by allowing the implementation sign to recur and by allowing continuation after recorded clicks. This is a conditional preparation comparison, not an experimental claim about hiding hardware changes.
