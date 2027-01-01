@@ -1,0 +1,5 @@
+'PC.Delivered.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC.Delivered.perform' depends on axioms: [propext, Quot.sound]
+'PC.Delivered.select_identity' does not depend on any axioms
+'PC.Delivered.no_switch' depends on axioms: [propext]
+'PC.Delivered.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]

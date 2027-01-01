@@ -1,0 +1,8 @@
+'Joint.normalized_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.valid_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.reachable_joint_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.recover_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.realize_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.realized_scores' depends on axioms: [propext, Classical.choice, Quot.sound]

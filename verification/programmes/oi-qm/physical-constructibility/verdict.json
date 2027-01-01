@@ -1,0 +1,113 @@
+{
+  "verified": [
+    {
+      "source": "independent/A/first/Reset.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "dc272d20bd8d8d7e317599c542b9cb1de272da87412e6d8a85555eb47252470b"
+    },
+    {
+      "source": "independent/A/first/Pulse.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "4f5a4553e26541d962f8d150ed9e0b14dc30323cd750a25b2b4a258f72eaceb2"
+    },
+    {
+      "source": "independent/A/first/Calibration.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "e209a15563d9b5ad30dfce9733640705ef4dc61b436585ff593b7d9d6dc39e81"
+    },
+    {
+      "source": "independent/A/first/apparatus.py",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "31db1f9db91107c2b914de5fe33310e9ee03336209f05fc5e6926f7f29fc6cd1"
+    },
+    {
+      "source": "independent/A/first/stock.py",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "4fd68e9f45355ba4f6ffa319d7948e96e43ce2a43c11ce07a5ffc96b5a5c8ac4"
+    },
+    {
+      "source": "independent/B/first/Access.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "68eaaba3e79bcc54122beddec17d64f3b429809307e3c9c249765eee60a30dda"
+    },
+    {
+      "source": "independent/B/first/test.py",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "28fe1b7f0efe6ad1ef30e2bfcd287ab38c54707746ccf3eab81cf1f8183a8468"
+    },
+    {
+      "source": "independent/C/first/Graph.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "ff9fae21d26394c6f8ddf5ba2606923ae21f18bac2dbcd0ab60ced7e8904830c"
+    },
+    {
+      "source": "independent/C/first/controls.py",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "e0848341203342fe61c4eda85555afa795474b4c6a3e9fea6298c38ace063d20"
+    },
+    {
+      "source": "synthesis/Partner.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "cf7bb555fde5aa0162371de5dfc0250f830e13d61e2d24dc9d113373c1d24060"
+    },
+    {
+      "source": "receiver/waves.py",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "ca41cc61bb0abb79443828c2169b577b9f4c2d79af63a1904de55fff9225a7f3"
+    },
+    {
+      "source": "receiver/Capacity.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "15489a6cd0dfb8e85564b1815b8b931521c9387613ef801082fd01e2ec786e04"
+    },
+    {
+      "source": "synthesis/Paid.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "2198a3d611d3f5a5f0818eaf442b2ffb36b8cc09b12bfc9d6cb524670c0fd7d3"
+    },
+    {
+      "source": "synthesis/Reachable.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "c33d585d4131c0970bdb0c4b7aa3f6b2adbd8ecb7a14b2eab6b97d549dd700d6"
+    },
+    {
+      "source": "synthesis/Delivered.lean",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "9c78616d90fc4473c343d0fdcb7920795042805fe87213d5446af426bc941ceb"
+    },
+    {
+      "source": "synthesis/device.py",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "7d80fd58b7d78bf0af7ba3653b6c9add9b410d9fceb347059286707af4d36dc6"
+    },
+    {
+      "source": "synthesis/horizon.py",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "0c0cbf60384a7dd8668d0ad907ec7ecddaf2580d757220dfd2c7352f94a2c8c0"
+    },
+    {
+      "source": "synthesis/returns.py",
+      "exit": 0,
+      "byte_equal": true,
+      "sha256": "440a1d732f5f85cc8a16fa112d3cc2fb677c00a153cba779e796da8292221ffe"
+    }
+  ],
+  "matched_return_horizons": 716
+}

@@ -1,0 +1,4 @@
+'PC.Paid.weight' depends on axioms: [propext, Quot.sound]
+'PC.Paid.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC.Paid.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC.Paid.projection' depends on axioms: [propext, Classical.choice, Quot.sound]

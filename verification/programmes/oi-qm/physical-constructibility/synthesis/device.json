@@ -1,0 +1,485 @@
+{
+  "cases": [
+    {
+      "menu": 0,
+      "full": false,
+      "vertices": 77,
+      "edges": 80,
+      "degree": 4,
+      "checks": [
+        "0x3e3e0150000800000003e3e00500008000",
+        "0x3c3c00a0001000000003c3c00a00010000"
+      ],
+      "rank": [
+        0,
+        4
+      ],
+      "first_change": [
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tables": [
+        {
+          "err": [
+            0,
+            0
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            2048,
+            2048,
+            0,
+            0,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 2048
+        },
+        {
+          "err": [
+            0,
+            1
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            2048,
+            2048,
+            0,
+            0,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        },
+        {
+          "err": [
+            1,
+            0
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            2048,
+            2048,
+            0,
+            0,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        },
+        {
+          "err": [
+            1,
+            1
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            2048,
+            2048,
+            0,
+            0,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        }
+      ]
+    },
+    {
+      "menu": 1,
+      "full": false,
+      "vertices": 77,
+      "edges": 82,
+      "degree": 6,
+      "checks": [
+        "0x2a2a3e3e015000080002a2a3e3e00500008000",
+        "0x14143c3c00a0001000014143c3c00a00010000"
+      ],
+      "rank": [
+        0,
+        4
+      ],
+      "first_change": [
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tables": [
+        {
+          "err": [
+            0,
+            0
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            2048,
+            2048,
+            2048,
+            2048,
+            2048,
+            0
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 2048
+        },
+        {
+          "err": [
+            0,
+            1
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            2048,
+            2048,
+            2048,
+            2048,
+            2048,
+            0
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        },
+        {
+          "err": [
+            1,
+            0
+          ],
+          "hits_per_2048": [
+            0,
+            2048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        },
+        {
+          "err": [
+            1,
+            1
+          ],
+          "hits_per_2048": [
+            0,
+            2048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        }
+      ]
+    },
+    {
+      "menu": 2,
+      "full": false,
+      "vertices": 77,
+      "edges": 82,
+      "degree": 6,
+      "checks": [
+        "0x14143e3e0150000800014143e3e00500008000",
+        "0x28283c3c00a0001000028283c3c00a00010000"
+      ],
+      "rank": [
+        0,
+        4
+      ],
+      "first_change": [
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tables": [
+        {
+          "err": [
+            0,
+            0
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2048,
+            0
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 2048
+        },
+        {
+          "err": [
+            0,
+            1
+          ],
+          "hits_per_2048": [
+            0,
+            2048,
+            2048,
+            2048,
+            2048,
+            2048,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        },
+        {
+          "err": [
+            1,
+            0
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2048,
+            0
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        },
+        {
+          "err": [
+            1,
+            1
+          ],
+          "hits_per_2048": [
+            0,
+            2048,
+            2048,
+            2048,
+            2048,
+            2048,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        }
+      ]
+    },
+    {
+      "menu": 3,
+      "full": false,
+      "vertices": 77,
+      "edges": 84,
+      "degree": 6,
+      "checks": [
+        "0x3e3e3e3e015000080003e3e3e3e00500008000",
+        "0x3c3c3c3c00a000100003c3c3c3c00a00010000"
+      ],
+      "rank": [
+        0,
+        4
+      ],
+      "first_change": [
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tables": [
+        {
+          "err": [
+            0,
+            0
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            0,
+            0,
+            2048,
+            2048,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 2048
+        },
+        {
+          "err": [
+            0,
+            1
+          ],
+          "hits_per_2048": [
+            0,
+            2048,
+            2048,
+            2048,
+            0,
+            0,
+            2048,
+            0
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        },
+        {
+          "err": [
+            1,
+            0
+          ],
+          "hits_per_2048": [
+            0,
+            2048,
+            2048,
+            2048,
+            0,
+            0,
+            2048,
+            0
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        },
+        {
+          "err": [
+            1,
+            1
+          ],
+          "hits_per_2048": [
+            2048,
+            0,
+            0,
+            0,
+            2048,
+            2048,
+            0,
+            2048
+          ],
+          "misses": 0,
+          "joint_correct_per_2048": 0
+        }
+      ]
+    },
+    {
+      "menu": 0,
+      "full": true,
+      "vertices": 77,
+      "edges": 80,
+      "degree": 4,
+      "checks": [
+        "0x3e3e0150000800000003e3e00500008000",
+        "0x3c3c00a0001000000003c3c00a00010000"
+      ],
+      "rank": [
+        4,
+        8
+      ],
+      "first_change": [
+        null,
+        null
+      ],
+      "tables": []
+    },
+    {
+      "menu": 1,
+      "full": true,
+      "vertices": 77,
+      "edges": 82,
+      "degree": 6,
+      "checks": [
+        "0x2a2a3e3e015000080002a2a3e3e00500008000",
+        "0x14143c3c00a0001000014143c3c00a00010000"
+      ],
+      "rank": [
+        4,
+        8
+      ],
+      "first_change": [
+        null,
+        null
+      ],
+      "tables": []
+    },
+    {
+      "menu": 2,
+      "full": true,
+      "vertices": 77,
+      "edges": 82,
+      "degree": 6,
+      "checks": [
+        "0x14143e3e0150000800014143e3e00500008000",
+        "0x28283c3c00a0001000028283c3c00a00010000"
+      ],
+      "rank": [
+        4,
+        8
+      ],
+      "first_change": [
+        null,
+        null
+      ],
+      "tables": []
+    },
+    {
+      "menu": 3,
+      "full": true,
+      "vertices": 77,
+      "edges": 84,
+      "degree": 6,
+      "checks": [
+        "0x3e3e3e3e015000080003e3e3e3e00500008000",
+        "0x3c3c3c3c00a000100003c3c3c3c00a00010000"
+      ],
+      "rank": [
+        4,
+        8
+      ],
+      "first_change": [
+        null,
+        null
+      ],
+      "tables": []
+    }
+  ],
+  "grid": {
+    "last_denominator": 18,
+    "quadruples": 7314,
+    "cap_tests": 36099
+  }
+}
