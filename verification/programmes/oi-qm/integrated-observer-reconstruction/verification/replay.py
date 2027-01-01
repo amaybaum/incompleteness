@@ -4,6 +4,22 @@ root=Path(__file__).resolve().parents[1]
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
+def declarations(body):
+    # ALL authored theorem commands in this package are one per source line
+    # in named namespaces. Check each full name inside Lean in its own file.
+    stack=[]
+    req={}
+    for i,line in enumerate(body.splitlines(),1):
+        if line.startswith('namespace '):stack.append(line.split()[1])
+        if line.startswith('end '):assert stack.pop()==line.split()[1],i
+        m=re.match(r'^(private )?theorem ([^\s(]+)',line)
+        if m:
+            key='.'.join(stack+[m.group(2)])
+            assert key not in req
+            req[key]=dict(line=i,private=bool(m.group(1)))
+    assert not stack
+    return req
+
 def formal(lean):
     version=subprocess.check_output([lean,'--version'],text=True).strip()
     assert 'version 4.33.0,' in version,version
@@ -20,7 +36,11 @@ def formal(lean):
                 deps=re.findall(r'^import\s+([A-Za-z.0-9_]+)',body,re.M)
                 if any(d in pending for d in deps):continue
                 if any(d not in ['Std','Init','Lean'] and not (tmp/(d+'.olean')).is_file() for d in deps):raise ValueError(deps)
-                shutil.copyfile(p,tmp/p.name)
+                req=declarations(body)
+                extra='\n'.join('#print axioms '+q for q in req)
+                start=len(body.splitlines())+1
+                (tmp/p.name).write_text(body.rstrip('\n')+'\n'*(1+len(body.splitlines())-len(body.rstrip('\n').splitlines()))+extra+'\n')
+                declared={}
                 r=subprocess.run([lean,'--json','-j1','-o',k+'.olean',p.name],text=True,env=env,cwd=tmp,capture_output=True)
                 if r.returncode: raise ValueError([k,r.stdout,r.stderr])
                 checked={}
@@ -34,9 +54,15 @@ def formal(lean):
                     name,ax=match.groups()
                     axioms=sorted(ax.split(', ')) if ax else []
                     assert set(axioms)<={'Classical.choice','propext','Quot.sound'}
-                    checked[name]=axioms
+                    if x['pos']['line']>=start:
+                        key=list(req)[x['pos']['line']-start]
+                        assert name==key or (req[key]['private'] and name.endswith('.'+key)),(key,name)
+                        declared[key]={**req[key],'axioms':axioms}
+                    else:
+                        checked[name]=axioms
+                assert declared.keys()==req.keys()
                 if len(checked)!=body.count('#print axioms '):raise ValueError((k,len(checked),body.count('#print axioms ')))
-                results[str(p.relative_to(root))]=dict(sha256=digest(p),imports=deps,checked=checked,warning_lines=warnings,exit=r.returncode)
+                results[str(p.relative_to(root))]=dict(sha256=digest(p),imports=deps,checked=checked,declarations=declared,warning_lines=warnings,exit=r.returncode)
                 ready.append(k)
             assert ready
             for k in ready:del pending[k]
@@ -68,6 +94,20 @@ def tests():
     for p in ['B/depth/check','B/depth/parity','common/bench','common/search','common/frontier','common/cells']:
         d,f=p.rsplit('/',1)
         answers[p]=runrel(d,[f+'.py'],f+'.json')
+    for a in 'ACD':
+        sub=root/a/'depth'
+        for line in (sub/'SHA256SUMS').read_text().splitlines():
+            h,f=line.split('  ',1)
+            assert digest(sub/f)==h,f
+        answers[a+'/depth/seal']='pass'
+    for p in ['common/price','common/rates']:
+        d,f=p.rsplit('/',1)
+        answers[p]=runrel(d,[f+'.py'],f+'.json')
+    acheck=subprocess.check_output([sys.executable,'-B','-c','import reproduce,sys; sys.stdout.buffer.write(reproduce.controls())'],cwd=root/'A'/'depth')
+    assert acheck==(root/'A'/'depth'/'RESULTS.txt').read_bytes()
+    answers['A/depth']='pass'
+    answers['C/depth']=runrel('C/depth',['station.py','access.py'],'RESULTS.txt')
+    answers['D/depth']=runrel('D/depth',['cylinder.py','trade.py','threshold.py'],'RESULTS.txt')
     return answers
 
 if __name__=='__main__':
@@ -81,4 +121,6 @@ if __name__=='__main__':
         else:
             assert sys.argv[1:]==[]
             assert r==json.loads((root/'verification'/'formal.json').read_text())
-            print(json.dumps(dict(files=len(r),axiom_checks=sum(len(x['checked']) for x in r.values()),tests=tests()),sort_keys=True))
+            cases=tests()
+            assert cases==json.loads((root/'verification'/'cases.json').read_text())
+            print(json.dumps(dict(files=len(r),declared=sum(len(x['declarations']) for x in r.values()),explicit=sum(len(x['checked']) for x in r.values()),tests=cases),sort_keys=True))

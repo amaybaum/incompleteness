@@ -1,0 +1,3 @@
+# Test synchronization from the incoming material itself
+
+Run the prepared stream freely starting by tick −38. Test the raw value −2 relative to baseline at the two launch centers −3 and −9. If the data packets mark their own arrival, the marks should distinguish legitimate first-turn times with bounded local memory. Forecast that on lane −3 a mark occurs at age −1 with no mark 18 ticks earlier. On lane −9, require a mark 18 ticks earlier but none 36 ticks earlier. Try every launch arm and inter-launch phase, including immediately following reversals. Instantaneous detection alone may refire on a returning pulse. Keep conditional external controls distinct from manufacture of their local comparators and delay registers.
