@@ -1,0 +1,3 @@
+'Joined.Survey.trace_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCase.checked_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCase.timeout_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

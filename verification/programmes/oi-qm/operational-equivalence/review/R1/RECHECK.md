@@ -1,0 +1,11 @@
+# R1 · Focused recheck · #2162 → #1973 M1–M4
+
+OE-WP2-20270101-01 v1, 1 January 2027. I verified the correction manifest digest `36c6148f5588bc8cb91ca6478fc83d2437abc35874bfb9f5bee6de66f543c9ac` and all entries. Scope was DECISION's physical response to my review, Flank, Overwrite, Adjacent and the preset calculation. I inspected Lean source without rebuilding. No broader assessment or scientific acceptance.
+
+**Original objections addressed.** The common additive feedback limit now excludes absolute presets. JOIN's extra location requirement is explicitly for raw slots at tick 2. The alternative net tap and the timing of the copy are correct. The recommendation separates actuation from reading, includes loading, failure, displaced state and reuse, and retains the early versus late H control. One preset is minimal by count of added operations against the stated additive class for perfect Y. Hardware cost is unresolved.
+
+**Both preset tests pass.** The source setting gives $q_9(2)+q_9(10)+k=Y+w$, hence Y on direct stock. Backward continuation is mathematical. Setting only the current $q_8(3)=k$ preserves the old previous slice. The update gives $q_9(4)+k=q_{10}(3)+p_9(3)=Y$ on direct stock. This current disturbance stays on the even sublattice after six steps, preserving $q_9(3)+q_9(9)=X$. State “current disturbance” in the parity argument, since a previous-slot fault has different timing.
+
+**Remaining scope caution.** A bare preset is many-to-one on the unrestricted ring. Both tested presets are **injective on the reachable direct stock**. The full exterior at 2 already separates direct starts before setting $p_0$. For the other preset, a collision would require a pure $q_8(3)$ difference. Three inverse steps give nonzero launch currents at 7 and 9, forbidden on direct stock. The site-9 records still compress the starts. This distinction leaves the preset formulas and nonavailability of native actuators intact.
+
+**Receipt.** At 09:36 UTC, presets.py reproduced presets.json byte-for-byte. I reused the original packed tables in memory for both constants and both operations at each location. The counts were 256 logs under common XOR and 512 under absolute setting, with 8,192 distinct full ring states in each case. Measured check jobs used 0.38 CPU seconds combined. Allow 2 CPU seconds including shell overhead, one worker.

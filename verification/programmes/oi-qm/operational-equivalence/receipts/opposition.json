@@ -1,0 +1,109 @@
+{
+  "all_expected_outputs_match": true,
+  "checks": [
+    {
+      "exit": 0,
+      "sha256": "12156fb4980811add8ca60b32c5129b02638e99a9f0d6b3b8fec2e064407439d",
+      "source": "review/R1/check.py",
+      "stdout": "5f9e5c5e6a22b647c86b5700cb1e8115db61d8619c588c7a12953232026be62f"
+    },
+    {
+      "exit": 0,
+      "sha256": "8ac7d70244d76442079bd9250718700f9ed6b7ab616c65813ea4c55cdd4e9d45",
+      "source": "review/R2/check.py",
+      "stdout": "319008a4830552d82be23d91ab51e90c1698c5cbfac631a0c0ca5e8c4270f6d2"
+    },
+    {
+      "exit": 0,
+      "sha256": "a484f0b857910fddf52611459a440b55ae81c3435601f9489ad2ac851d92d0eb",
+      "source": "review/amendments/presets.py",
+      "stdout": "9a49565f842c5c62fd0fef46e99ee98be279b5aa7f188e4935099f43a0f91e45"
+    },
+    {
+      "exit": 0,
+      "sha256": "e350d7207ce763a2b14ee798a0deef98728d1744ae7354730cd009276010efdc",
+      "source": "independent/A/first/Recorder.lean",
+      "stdout": "ecc3434dd22727ba3dbd2ae26db4a216bc17a3b5c55e4e5cdccce311a1d7e432"
+    },
+    {
+      "exit": 0,
+      "sha256": "302aefb215be847cdcb7c6778d095765fe05c9adf10bf4037a94071960e2749d",
+      "source": "independent/B/first/Reachable.lean",
+      "stdout": "c33d585d4131c0970bdb0c4b7aa3f6b2adbd8ecb7a14b2eab6b97d549dd700d6"
+    },
+    {
+      "exit": 0,
+      "sha256": "a54a2b295ac189e685ebceaa5ba6e2a7f5e17ae3f483dba05205d7fbfc09b6f0",
+      "source": "independent/D/first/Remote.lean",
+      "stdout": "3ac3d47fd554f7304f9185715c31fc6225f579c88a451189e0a1ca1fb9f4e75a"
+    },
+    {
+      "exit": 0,
+      "sha256": "baf4053d887ea92acc626a97cd89d06fbe2e0bbbbb257f0b832c5c01c928c980",
+      "source": "depth/D/Link.lean",
+      "stdout": "2cba4bdd05312c665129a1b8dc9cc23a91d4e0a423993b15af174017d767f190"
+    },
+    {
+      "exit": 0,
+      "sha256": "acc34c2991c30bdc987798887f87e1b1b473515619d51db5573cdf19a4e99c2f",
+      "source": "depth/D/Exact.lean",
+      "stdout": "b315c4053caaddee244d367a2a52d7ea3d92ed1fad5580ec19e3365d946e12af"
+    },
+    {
+      "exit": 0,
+      "sha256": "4d3892f156ec390f97d515f871ec57d0235df967d3bd3352265b61d67d64f75d",
+      "source": "review/R2/Scope.lean",
+      "stdout": "ee89d44238e1b835cbf8ef0f9aedc59d2de0742b87ba304e4944196e291bfb4b"
+    },
+    {
+      "exit": 0,
+      "sha256": "1b756afb44daf0b569b9dff7261a4a78a1b3014b1d5b7ff4b7cf121eaf3a9dd4",
+      "source": "review/R2/Overwrite.lean",
+      "stdout": "ddde8de002c64ecd2b1fe0b8dc443796349d7014964482a3e47109f5b039aa98"
+    },
+    {
+      "exit": 0,
+      "sha256": "f7e124fda814824259a8f18041787fa0f9663e908d6c043cb81c8e7e5b78ba52",
+      "source": "depth/D/Filter.lean",
+      "stdout": "1cb8ffc8dd722f57bf2e101f5f8b4158dba97cb2b6fc04c6920c74043f2506d9"
+    },
+    {
+      "exit": 0,
+      "sha256": "e6f2439d4e399d085188ad97a3353d03293307a67323c22a62573cc37e546dce",
+      "source": "depth/D/Timeout.lean",
+      "stdout": "36fa2458099f3583772cf52c729a62b6afe4a1b7a263877c4ab5f00f510c4c5f"
+    },
+    {
+      "exit": 0,
+      "sha256": "dbece2c30d4aa31656098c3cdcc317dad52490224508a7a24243274a9a264d3c",
+      "source": "field/Native.lean",
+      "stdout": "f86949d6c6fc1096703ee1aeb56374c8b88becdd76c4ed7f835ce92ec1937afd"
+    },
+    {
+      "exit": 0,
+      "sha256": "619ff91f20aa8305bcdf27d700aba608056cf8e70cc911e6e32c9722735aca0d",
+      "source": "review/amendments/Flank.lean",
+      "stdout": "9bacaa78c55105dc3090958ec2f6a4cde19d4717b916f5a9f15f5475d4e7e90f"
+    },
+    {
+      "exit": 0,
+      "sha256": "8c46bcf55e032d11f6a1bc0a390b4d0ba812a9c09bfdbbdafb9d45a44f8d34bd",
+      "source": "review/amendments/Adjacent.lean",
+      "stdout": "da9a43be5655bd72740d7b4ba8e93d07bc5b688a4ed051bfcea46e720cb6d2ec"
+    },
+    {
+      "exit": 0,
+      "sha256": "dd6992532f3b2937399947cc52c621df423f2f2673c65967cb079c74825d392c",
+      "source": "review/amendments/Overwrite.lean",
+      "stdout": "45928480eb4ade3dc41f6ef6bc167bcdc11ef39700a218e3fc7382757302980c"
+    },
+    {
+      "exit": 0,
+      "sha256": "f5bc83aefec78c42ccc9b9466368ef98e258e5b6693f056c1d8fbf7e5275848f",
+      "source": "review/amendments/Mass.lean",
+      "stdout": "870a879798a1aa3da6395dc0ddab899a5dcfc880ea6da0a76c3c9d6a455bc940"
+    }
+  ],
+  "lean": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "python": "3.12.14"
+}
