@@ -1,0 +1,5 @@
+# Independent starts for #2166
+
+These are unreviewed first attempts, preserved before comparison. For the prospective question under #1973 M1–M4 see [the common protocol](../PROTOCOL.md). The letters A, B and C refer to formation, physical control and general limits. The contributors worked in separate sessions with the same public question and task and no contact during their first attempts. They are independent AI investigators within one coordinated study. No external expert review is implied.
+
+Read each REPORT with its PLAN and use the later decision for corrections. The owner archive includes the original briefs, first-return manifests, exact unedited files, local outputs and failed runs. The public selection keeps scientific text, proof and executable sources. Raw logs, local paths, obsolete debugging artifacts, build products and timings belong to the archive. Whitespace at ends of lines may differ. Relative source paths in first attempts refer to the planning extracts. See SOURCES.tsv one level above or the final reproduction directions. No off-main result gains established status here.

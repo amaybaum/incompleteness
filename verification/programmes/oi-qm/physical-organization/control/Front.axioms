@@ -1,0 +1,8 @@
+'Front.raw' depends on axioms: [propext, Quot.sound]
+'Front.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front.train' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front.fromLaunch' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+## Independent adversarial review of information, uniformity and Lean
+
+Goal link #1973 M1–M4 via #2166 and draft #2167. I examined author revision `ba7ebbcb2f0d46e5e49dcd35644278cbad727d30`. I had no prior participation or exposure beyond the assignment, checked the 102-file packet manifest, and wrote independent predictions before reading the derivations.
+
+**Verdict. Two corrections needed.** I have high confidence in the repeated-use and menu results under their stated physical conditions.
+
+1. **LIMITS §2 has the wrong sign for loss.** Determinism gives
+   `H(E|S) = H(Z|S) + H(T|S,Z) + H(E|S,T,Z)`.
+   Both conditional terms therefore enter the mutual-information gain with **plus** signs. Their sum is `H(E|S,Z)`. They cannot cancel. For the stated erasure with independent fair E and equal one-bit capacities the printed right side is −2 while the gain is zero. Correct the sign, cancellation claim and erasure explanation. Among 1,024 exact binary map and law cases, the printed sign failed 288 times. The corrected identity held throughout. The injective result in independent/C survives.
+2. **LIMITS §3 needs an explicit capacity condition.** Require the union of acquired images across data to fit the post-redesign input capacity K. Otherwise even uniform stock s can inject into (s,X,Y) with 4K positions, scoring 2 in sum against a claimed bound of 1. Alternatively scale each profile argument by acquired capacity divided by K. The passive comparison already provides equality of capacities.
+
+**What held up.** My first output-string count was loose. Recovering the two XOR errors at the same acquired state gives the stronger factor 4 per trial for perfect families. Recovery needs a closed continuation. Access after the hit can undo storage. The literal-slot refinement uses balanced fibres and a convex comparison of total hits. Individual tails can exceed the comparator. I checked 134 binary subspace projections and 384 weighted three-step schedules including future-data-dependent permutations. The inverse, conditional sorted recursion and alphabet comparisons passed exactly, and the prefix entropy check passed numerically. Independent counting reproduced both uniform joint tables on the four valid pairs and the one- and four-trial bounds on 1/32 support.
+
+**Scope.** Access.minimal works because the suffix factors through the first reply for the specified drives, retaining joint reference events. In FRONT the extra pulse distinguishes h on 10 and 01 as well as 11. Only 00 stays merged. DECISION should distinguish the two extra statistics for general joint laws from one h-reference statistic for fresh independent data. Unlisted probes and controllers require separate physical arguments. The inspected reconstruction contracts remain open, with the countability obstruction conditional on coverage of all available conjugation rays.
+
+Nine standalone Lean 4.33 modules recompiled with standard reported axioms. Alphabet proves the finite induction. Weight conversion, physical balance, stronger recursion and entropy still need paper arguments. Pinned interfaces were inspected only. No project build, full replay or separate physical construction review. Allow 24 local CPU seconds including wrappers and sealing.

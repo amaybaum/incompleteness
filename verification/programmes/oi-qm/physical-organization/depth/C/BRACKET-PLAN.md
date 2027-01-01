@@ -1,0 +1,5 @@
+# Pretest refinement
+
+Improve A's deliberate one-pair necessary condition by making the other mixed pair impose opposite wrap classes. Work at the 01 launch. In the five noncentral time-zero neighbours of each target arm, each sum at the preceding tick has one private random radius-three digit. When the data are exchanged, the private changes are Bernoulli after conditioning on all other digits. Bound a crossing by maximizing over the endpoint probabilities (and over the shared centre residue). Compress by the noncentral sum and rollover count. This should strictly improve the single-pair upper bound. Attack the proof with both wraps of the incoming data digits.
+
+For a sufficient family require zero movement at time zero under all data, two time-one ports at 3 before data, and a transverse sum 2 mod 3 with matched centre. Pay only for the sum, nonwrapping preinputs and a few threshold residue constraints, using private places at distance two and three. This should give a lower bound many orders larger than the original. Enumerate finite local residue distributions and exact integer recurrences only.

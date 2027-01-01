@@ -1,0 +1,20 @@
+{
+  "completed": 15,
+  "exit_status": {
+    "1/alternatives.py": 0,
+    "1/alternatives.py --allow-other-records": 0,
+    "1/cone.py": 0,
+    "1/faults.py": 0,
+    "1/private.py": 0,
+    "1/samecone.py": 0,
+    "2/hybrid_check.py ../independent/B": 0,
+    "2/omissions.py": 0,
+    "2/relay.py": 0,
+    "2/reuse.py": 0,
+    "2/short.py": 0,
+    "3/audit.py": 0,
+    "3/tables.py": 0,
+    "alternative.py": 0,
+    "hybrid_windows.py": 0
+  }
+}

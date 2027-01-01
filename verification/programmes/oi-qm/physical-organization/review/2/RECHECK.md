@@ -1,0 +1,5 @@
+## Focused recheck of relay corrections
+
+**Goal link** — #1973 M1–M4, #2166 and draft #2167. I verified correction manifest `c1c6c9b48ae25ec72b45375295fd5476cf04cf60044277f77fed9ce82610412b` and its six file hashes. This was one inspection-only recheck of my objections.
+
+**Resolved within scope.** The correction notice explicitly withdraws universal hybrid reset. The writer’s `hybrid_windows.py` advances both launch slices through 2001, checks both complete device intervals at both ticks and asserts the exact four sender discrepancies I obtained independently. The counts are 16/16 for the mirror and 14/16 jointly. The notice corrects the oscillator’s axial neighbors and qualifies the fixed-h comparison. The decision distinguishes the isolated last pulse and the unforced idle check from their loaded counterparts. FRONT requires both ready slices. BRIDGE correctly gives a two-tick shortfall for any later command while allowing the pilot to reach the next output. These corrections preserve the bounded scored results. I did not execute the new script or review unrelated changes. Charge one local CPU second conservatively.
