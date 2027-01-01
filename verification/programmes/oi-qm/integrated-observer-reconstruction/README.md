@@ -1,6 +1,6 @@
 # From autonomous observers to classical and quantum physical regimes
 
-[Decision and answers to the ten questions](synthesis/DECISION.md) · [assumptions and dependency map](synthesis/MAP.md) · [reproduction](REPRODUCE.md) · [#2170](https://github.com/amaybaum/incompleteness/issues/2170) · [draft #2171](https://github.com/amaybaum/incompleteness/pull/2171)
+[Decision and answers to the ten questions](synthesis/DECISION.md) · [assumptions and dependency map](synthesis/MAP.md) · [opposition and corrections](review/RESPONSE.md) · [reproduction](REPRODUCE.md) · [resources](synthesis/RESOURCES.md) · [#2170](https://github.com/amaybaum/incompleteness/issues/2170) · [draft #2171](https://github.com/amaybaum/incompleteness/pull/2171)
 
 The common test is a rounded, spatially periodic, driven instrument. Its output region can clear after each ordinary use even when both physical answers remain in flight. What an inhabitant can build to read those records matters as much as the recurrence that moves them.
 

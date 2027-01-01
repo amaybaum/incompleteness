@@ -1,0 +1,16 @@
+Two-station final controls 1280 three-frame archives 64 ordinary hits following off-diagonal flag 11 / 32
+Off-diagonal mixtures 121, fixed disagreement shifts 101, at shift 1 error 8/25
+Fixed-record win maximum 3 / 4
+Matching separate station laws, exact ordinary targets and U=V
+Double error 0 ordinary sequence price 0.818709
+Double error 9/400 ordinary sequence price 0.780319
+Double error 3/20 ordinary sequence price 1.390160
+Three levels plus every binary question 7/30
+TV 1 0.3500000000
+TV 2 0.4725000000
+TV 10 0.7781552011
+TV 20 0.9204057500
+TV 100 0.9999198336
+Exact fallback laws checked through n = 5
+Sorted mask tails through n = 13, subset mixture through n = 8
+Null binomial tail 0.0009248241

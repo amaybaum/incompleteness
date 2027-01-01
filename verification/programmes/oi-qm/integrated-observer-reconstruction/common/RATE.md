@@ -28,7 +28,7 @@ For each x take as test event the y values from masks of weight above K/4ⁿ. Ea
 
 ## When the two rates agree
 
-For independent common flips of probability p in each frame, let h=h₂(p). The preparation minimum per pair of Task I and the infimum asymptotic log₂ message dimension per pair for vanishing worst-label TV of Task II are **both 2−h**. At any strictly lower fixed rate the TV lower bound tends to one. At p=3/20 this is about 1.390160. Exact simulation instead requires a rate at least 2+log₂(17/20), about 1.765535. This last necessary rate is not claimed sufficient.
+For independent common flips of probability p in each frame, let h=h₂(p). The preparation minimum per pair of Task I and the infimum asymptotic log₂ message dimension per pair for vanishing worst-label TV of Task II are **both 2−h**. At any strictly lower fixed rate the TV lower bound tends to one. At p=3/20 this is about 1.390160. Exact simulation instead requires a rate at least 2+log₂(17/20), about 1.765535. The original derivation stopped at necessity. [Opposition S, §4](../review/S/REVIEW.md) adds a separate exact finite simulator at K=⌈(17/5)ⁿ⌉ for this particular flip law. See [the response](../review/RESPONSE.md) for the scope and verification boundary.
 
 *Lower.* For any η>0, with probability tending to one the mask has weight at least 2^(−n(h+η)), by the weak law on the surprise of one mask symbol. There are at most 2^(n(h+η)) such masks. If K≤2^(n(2−h−2η)), subtracting K/4ⁿ on those atoms costs at most 2^(−nη). For a point mass the calculation is immediate.
 

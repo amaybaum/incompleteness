@@ -3706,6 +3706,42 @@
     "sha256": "a18cf5c078d6fdcd52bf80ebd9a3efcd58beef0070deba2de8a996b2308bef06",
     "warning_lines": []
   },
+  "common/Measured.lean": {
+    "checked": {
+      "Integrated.Replacement.agreement_floor": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Integrated.Replacement.measured_shift": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "declarations": {
+      "Integrated.Replacement.agreement_floor": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 11,
+        "private": false
+      },
+      "Integrated.Replacement.measured_shift": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 26,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Shift"
+    ],
+    "sha256": "4a829986863fc6ff8a9bdfbc7dd1b60990317802538fe8c9b78831fa8969876a",
+    "warning_lines": []
+  },
   "common/PortBudget.lean": {
     "checked": {
       "Junction.flag_bit": [],
@@ -3903,6 +3939,73 @@
       "RegimeBound"
     ],
     "sha256": "83a2ff626fde2863b27dbb0b95e2a8095b16adc886ee36e8d0918ef9003f0265",
+    "warning_lines": []
+  },
+  "review/A/Snapshot.lean.txt": {
+    "checked": {
+      "Audit.flag": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Audit.origin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "declarations": {
+      "Audit.away": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 6,
+        "private": false
+      },
+      "Audit.center": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 12,
+        "private": false
+      },
+      "Audit.flag": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 48,
+        "private": false
+      },
+      "Audit.origin": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 41,
+        "private": false
+      },
+      "Audit.same_row": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 28,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Renewal"
+    ],
+    "sha256": "35e9ba7f81df0117f4d284736914696a09fc62a3eb6501ce6bf3e96bed65635a",
     "warning_lines": []
   }
 }

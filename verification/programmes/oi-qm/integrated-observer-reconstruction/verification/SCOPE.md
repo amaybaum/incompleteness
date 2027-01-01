@@ -1,6 +1,6 @@
 # What the verification covers
 
-The [driver](replay.py) copies the sources to an empty temporary directory, appends inspection commands after the last declaration, invokes Lean 4.33.0 in dependency order with one thread, reads its structured diagnostics, and fails on any unaccounted axiom, missing answer or source mismatch. [formal.json](formal.json) records SHA-256, direct module dependencies, fully qualified theorem names, exact source locations and axioms. It supplies a lookup for the literal theorem statements in the adjacent source tree. Counting by declaration, not by uses of the print command, the author tree contains
+The [driver](replay.py) copies the sources to an empty temporary directory, appends inspection commands after the last declaration, invokes Lean 4.33.0 in dependency order with one thread, reads its structured diagnostics, and fails on any unaccounted axiom, missing answer or source mismatch. [formal.json](formal.json) records SHA-256, direct module dependencies, fully qualified theorem names, exact source locations and axioms. It supplies a lookup for the literal theorem statements in the adjacent source tree. Counting by declaration, not by uses of the print command, the revised tree contains
 
 | Scope | Modules | Named theorems | Of which private helpers |
 |---|---:|---:|---:|
@@ -8,10 +8,11 @@ The [driver](replay.py) copies the sources to an empty temporary directory, appe
 | B | 7 | 47 | 16 |
 | C | 3 | 80 | 2 |
 | D | 1 | 63 | 0 |
-| Common | 7 | 24 | 0 |
-| Total | 20 | 321 | 18 |
+| Common | 8 | 26 | 0 |
+| Opposition A, supplementary | 1 | 5 | 0 |
+| Total | 22 | 328 | 18 |
 
-30 statements report no axioms, 20 only propext, 99 propext and Quot.sound, and 172 those two plus Classical.choice. No other axiom and no compiler warnings in this replay. The author modules supply 244 explicit inspection commands with overlap, including a separate A module that inspects A's declarations. They do not add 244 new proofs. An earlier optional inventory experiment tried to import the Lean server on a partial installation. That auxiliary import failed. The inventory instead asks the same compiler that elaborates the files to report dependencies by name, without any server dependency. The mathematical modules require only the standard library and each other.
+30 statements report no axioms, 20 only propext, 101 propext and Quot.sound, and 177 those two plus Classical.choice. No other axiom and no compiler warnings in this replay. The modules supply 248 explicit inspection commands with overlap, including a separate A module that inspects A's declarations. They do not add 248 new proofs. The opposition checkpoint had 321 named theorems in 20 modules. The two additional count lemmas in Measured.lean check a correction from B and C. Five supplemental lemmas from opposition A are also covered in the revised audit. An earlier optional inventory experiment tried to import the Lean server on a partial installation. That auxiliary import failed. The inventory instead asks the same compiler that elaborates the files to report dependencies by name, without any server dependency. The mathematical modules require only the standard library and each other.
 
 | Formal boundary | Supplied hypotheses or residual paper argument |
 |---|---|

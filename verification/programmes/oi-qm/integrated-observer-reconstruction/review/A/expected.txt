@@ -1,0 +1,16 @@
+Earlier benchmark, reserve 0 hits by request [[4, 4], [16, 16], [40, 40]]
+Earlier benchmark, reserve 1 hits by request [[4, 4], [32, 32], [40, 40]]
+Short 512 triples of launches, 5 final probes x 256 cases
+Origin traces agree within 64 fixed question and answer classes
+Short 4 24 wrap [64, 56]
+Short 4 128 loss [64, 2]
+Short 4 128 pulse [64, 64]
+Short 5 256 odd [32, 10]
+Train 9 intact [64, 64] first 000,000 digits [4, 4]
+Train sense intact [64, 64] first 000,000 digits [4, 4]
+Train blind intact [40, 33] first 000,000 digits [3, 3]
+Train 10 intact [48, 34] first 000,000 digits [3, 1]
+Train None intact [48, 34] first 000,000 digits [3, 1]
+Train 9 disturbed [64, 64] first 000,000 digits [4, 4]
+Train sense disturbed [32, 34] first 000,000 digits [3, 6]
+Train guard disturbed [64, 64] first 000,000 digits [4, 4]

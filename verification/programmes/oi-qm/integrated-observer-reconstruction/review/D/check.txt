@@ -1,0 +1,16 @@
+32 sequential projections, mean wins 79/100 CHSH 58/25
+After SWAP, recontact none signal X mean 4/5
+After SWAP, recontact M signal X mean 16/25
+After SWAP, recontact S signal X mean 1
+f 0 rho 0 TV 1/25 pair TV 2/25 fixed, late, audited 3/4 3/4 3/4
+f 2/25 rho 1/25 TV 1/100 pair TV 1/50 fixed, late, audited 19/25 39/50 19/25
+f 0 rho 4/25 TV 0 pair TV 0 fixed, late, audited 79/100 79/100 79/100
+f 4/25 rho 0 TV 0 pair TV 0 fixed, late, audited 3/4 79/100 3/4
+Exact shift 0 flags Z, X 7/25 7/25 max TV 1/25
+Exact shift 4/25 flags Z, X 1/5 9/25 max TV 0
+Exact shift 9/25 flags Z, X 0 9/25 max TV 0
+Exact shift 1/2 flags Z, X 0 1/2 max TV 7/100
+Exact shift 1 flags Z, X 0 1 max TV 8/25
+101 exact shifts attained. Local-only premise admits exact fit with zero shift.
+8192 trials, threshold 6265 size ceiling and power floors per million 991 999999 999544
+8192 trials, threshold 6346 size ceiling and power floors per million 925 999657 880904
