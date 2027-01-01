@@ -1,0 +1,74 @@
+{
+  "0": {
+    "X": true,
+    "Y": true,
+    "rank": 8,
+    "with_preceding": 13
+  },
+  "1": {
+    "X": true,
+    "Y": false,
+    "rank": 8,
+    "with_preceding": 13
+  },
+  "10": {
+    "X": true,
+    "Y": false,
+    "rank": 8,
+    "with_preceding": 13
+  },
+  "11": {
+    "X": true,
+    "Y": false,
+    "rank": 7,
+    "with_preceding": 13
+  },
+  "2": {
+    "X": true,
+    "Y": false,
+    "rank": 8,
+    "with_preceding": 13
+  },
+  "3": {
+    "X": true,
+    "Y": false,
+    "rank": 8,
+    "with_preceding": 13
+  },
+  "4": {
+    "X": true,
+    "Y": false,
+    "rank": 8,
+    "with_preceding": 13
+  },
+  "5": {
+    "X": true,
+    "Y": false,
+    "rank": 7,
+    "with_preceding": 13
+  },
+  "6": {
+    "X": false,
+    "Y": false,
+    "rank": 7,
+    "with_preceding": 13
+  },
+  "7": {
+    "X": true,
+    "Y": false,
+    "rank": 8,
+    "with_preceding": 13
+  },
+  "8": {
+    "X": true,
+    "Y": false,
+    "rank": 8,
+    "with_preceding": 13
+  },
+  "9": {
+    "X": true,
+    "Y": false,
+    "rank": 8,
+    "with_preceding": 13
+  }
+}

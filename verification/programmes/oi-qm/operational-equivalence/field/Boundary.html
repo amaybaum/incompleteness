@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What reaches the receiver? · OE / 2162</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f7f6f0;color:#122e39;font:17px/1.48 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:5vw 4vw} h1,h2,p{margin:0 0 14px}h1{font:500 clamp(30px,5vw,52px)/1.08 Georgia,serif;letter-spacing:-1px}
+h2{font-size:20px} small,.k{font-size:13px;letter-spacing:.02em}.k{color:#14625b;text-transform:uppercase;letter-spacing:.16em;font-weight:750}
+section{margin:24px 0;padding:22px;border:1px solid #cedad3;border-radius:16px;background:#fff}
+button{cursor:pointer;padding:10px 13px;border-radius:8px;border:1px solid #94ada5;font:600 15px system-ui;color:#14343d;background:white}
+button:hover{border-color:#035852}button[aria-pressed=true]{color:white;background:#005f58}button:focus-visible{outline:3px solid #d26e3c}
+.rows{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.grid{display:grid;grid-template-columns:68px repeat(12,1fr);gap:4px;align-items:center}
+.cell{display:flex;justify-content:center;align-items:center;border-radius:5px;background:#e9efec;font:700 16px monospace;min-height:2.35em}
+.hit{background:#ab481d;color:white}.time{text-align:center;font:12px monospace}.label{font-size:14px;font-weight:650}
+.result{margin-top:14px;border-top:1px solid #d8dfdf;padding:17px 0 0}.em{font-weight:730;color:#a24118}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.metrics div{border-top:2px solid #267068;padding-top:8px;font-size:14px}
+b.n{display:block;font:500 clamp(24px,4vw,36px) Georgia,serif;margin-bottom:5px}
+@media(max-width:600px){section{padding:12px}.grid{gap:2px;grid-template-columns:50px repeat(12,1fr)}.cell{font-size:14px}.label{font-size:11px}.time{font-size:10px}.metrics div{font-size:12px}}
+</style>
+<main>
+<p class="k">Operational equivalence &nbsp; / &nbsp; 2162</p>
+<h1>What reaches the receiver?</h1>
+<p>Two starting configurations evolve under the same binary rule on a ring of 12 sites. Here the first configuration is zero. Choose which starting bits to flip in the second. Compare their raw currents.</p>
+<div class="metrics"><div><b class="n">8,192</b>allowed starts</div><div><b class="n">256</b>different logs at site 9</div><div><b class="n">8,192</b>different joint logs at 8 and 9</div></div>
+<section>
+<h2>Change the starting bits</h2>
+<div class="rows"><button id="pair">Flip Y and its masking bit</button><button id="single">Flip only Y</button><button id="source">Flip only X</button><button id="clear">All zero</button></div>
+<small>Each switch below flips one input. All other slots are fixed to zero.</small>
+<div id="switches" class="rows"></div>
+</section>
+<section>
+<h2>Which changes arrive?</h2>
+<p>Each column is a tick. Rust marks a current that differs from the all-zero run. The two rows are readings at neighbouring sites.</p>
+<div id="field" class="grid"></div>
+<div id="out" class="result" aria-live="polite"></div>
+</section>
+<h2>What the comparison establishes</h2>
+<p>At site 9 the next current is the previous local bit plus the two neighbouring currents, with addition modulo two. Flipping Y and the previous bit at site 6 changes opposite sides equally. Site 9 cannot tell the two histories apart. At site 8 the changes arrive separately.</p>
+<p>The ring here runs freely. Twelve ticks cover a full period. The table grants a perfect clock and a complete external log. An embedded receiver would still need to build and preserve a record. The experiment illustrates a conditional result about this binary ring.</p>
+<small>OE-WP2-20270101-01 · research draft #2163 · formulas and costs in PORTS.md</small>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function run(a){
+  let q=Array(12).fill(0), p=Array(12).fill(0);
+  q[0]=a&1; p[0]=(a>>1)&1; q[11]=(a>>2)&1;
+  for(let j=1;j<=10;++j)p[j]=(a>>(j+2))&1;
+  const result=[];
+  for(let t=0;t<15;++t){
+    result.push({q,p});
+    [q,p]=[q.map((_,i)=>p[i]^q[(i+1)%12]^q[(i+11)%12]),q];
+  }
+  return result;
+}
+let input=0;
+const buttons=["X","Y","q11",...Array.from({length:10},(_,k)=>"p"+(k+1))].map((name,i)=>{
+  const b=document.createElement("button");b.onclick=()=>paint(input^(1<<i));b.textContent=name;
+  $("switches").appendChild(b);return b;
+});
+function paint(a){
+  input=a;buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(Boolean((a>>i)&1))));
+  const t=run(a), f=$("field"); f.replaceChildren();
+  function add(label,cl){let v=document.createElement("div");v.textContent=label;v.className=cl;f.appendChild(v)}
+  add("Tick","label");for(let k=3;k<15;++k)add(k,"time");
+  const s=[];
+  for(const j of [9,8]){
+    add("Site "+j,"label");let first=-1;
+    for(let k=3;k<15;++k){let bit=t[k].q[j];if(bit&&first<0)first=k;add(bit,"cell"+(bit?" hit":""))}
+    s.push("Site "+j+(first<0?" matches throughout.":" first differs at tick "+first+"."));
+  }
+  const z=t[3].q[8]^t[3].q[10];
+  $("out").textContent=s.join(" ")+" At tick 3 the local pair at 9 is ("+t[3].q[9]+", "+t[3].p[9]+"). The combined input is "+z+", giving current "+t[4].q[9]+" at tick 4.";
+}
+$("pair").onclick=()=>paint(258);$("single").onclick=()=>paint(2);$("source").onclick=()=>paint(1);$("clear").onclick=()=>paint(0);paint(258);
+</script></html>

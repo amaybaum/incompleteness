@@ -1,0 +1,522 @@
+./depth/B/Connected.lean:9:namespace Moving
+./depth/B/Connected.lean:12:abbrev Bits := Bool × Bool
+./depth/B/Connected.lean:13:abbrev Row := State × Rat
+./depth/B/Connected.lean:15:def index (start : Site) : Nat → Site
+./depth/B/Connected.lean:19:def pair (t : Nat) (s : State) : Bits :=
+./depth/B/Connected.lean:22:theorem follows (t : Nat) (s : State) :
+./depth/B/Connected.lean:27:theorem transport (n : Nat) (s : State) : pair n (run n s) = pair 0 s := by
+./depth/B/Connected.lean:32:theorem delivered (n : Nat) (s : State) (stock : Stock s) :
+./depth/B/Connected.lean:39:theorem cuts :
+./depth/B/Connected.lean:44:inductive Mode where
+./depth/B/Connected.lean:47:def expose : Mode → Bits → Bits
+./depth/B/Connected.lean:53:def alphabet : Alphabet Bits where
+./depth/B/Connected.lean:60:structure Law where
+./depth/B/Connected.lean:66:abbrev Mask := Nat → Bits → Bool
+./depth/B/Connected.lean:68:def mass (p : Law) : Rat := total p.rows Prod.snd
+./depth/B/Connected.lean:70:def event (p : Law) (g : Mask) : Rat :=
+./depth/B/Connected.lean:73:def cell (p : Law) (z : Bits) : Rat := event p (fun _ k => decide (z = k))
+./depth/B/Connected.lean:75:def read (p : Law) (u : Mode) (b : Bits) : Rat :=
+./depth/B/Connected.lean:78:def move (t : Nat) (u : Mode) (b : Bits) (r : Row) : Row :=
+./depth/B/Connected.lean:81:def update (p : Law) (u : Mode) (b : Bits) : Law :=
+./depth/B/Connected.lean:84:def normalize (p : Law) (_ : 0 < mass p) : Law :=
+./depth/B/Connected.lean:87:def Sound (p : Law) : Prop := (∀ r ∈ p.rows, 0 ≤ r.2) ∧ mass p ≤ 1
+./depth/B/Connected.lean:91:inductive Reach (seed : Law → Prop) : Law → Prop
+./depth/B/Connected.lean:96:abbrev Protocol := Tree Mode Bits Mode
+./depth/B/Connected.lean:98:def model (seed : Law → Prop) : Model Law Mask Mode Bits Mode Bits where
+./depth/B/Connected.lean:111:theorem total_add {X : Type} (l : List X) (f g : X → Rat) :
+./depth/B/Connected.lean:118:theorem swap {X Y : Type} (l : List X) (k : List Y) (f : X → Y → Rat) :
+./depth/B/Connected.lean:127:theorem expand (p : Law) (g : Mask) :
+./depth/B/Connected.lean:144:theorem mass_event (p : Law) : event p (fun _ _ => true) = mass p := by
+./depth/B/Connected.lean:147:theorem same_cells (seed : Law → Prop) {p q : Law} (clock : p.tick = q.tick)
+./depth/B/Connected.lean:156:theorem read_mass (p : Law) (u : Mode) (b : Bits) :
+./depth/B/Connected.lean:162:theorem pull (p : Law) (u : Mode) (b : Bits) (g : Mask) :
+./depth/B/Connected.lean:172:theorem partition (p : Law) (u : Mode) :
+./depth/B/Connected.lean:182:theorem nonneg {X : Type} (l : List X) (f : X → Rat)
+./depth/B/Connected.lean:190:theorem move_nonneg (p : Law) (hp : Sound p) (u : Mode) (b : Bits) :
+./depth/B/Connected.lean:199:theorem zero_div {y : Rat} (h : 0 < y) : 0 / y = 0 := by
+./depth/B/Connected.lean:203:theorem div_add (x z : Rat) {y : Rat} (h : 0 < y) :
+./depth/B/Connected.lean:209:theorem div_pos {x y : Rat} (hx : 0 ≤ x) (hy : 0 < y) : 0 ≤ x/y := by
+./depth/B/Connected.lean:217:theorem divide {X : Type} (l : List X) (f : X → Rat) {r : Rat} (h : 0 < r) :
+./depth/B/Connected.lean:223:theorem normal_mass (p : Law) (h : 0 < mass p) : mass (normalize p h) = 1 := by
+./depth/B/Connected.lean:230:theorem normal_event (p : Law) (h : 0 < mass p) (g : Mask) :
+./depth/B/Connected.lean:244:theorem sound {p : Law} (reach : Reach seed p) : Sound p := by
+./depth/B/Connected.lean:255:theorem menus : Menu (model seed) := by
+./depth/B/Connected.lean:259:theorem composition : Composition (model seed) where
+./depth/B/Connected.lean:263:theorem branches : Branch (model seed) := by
+./depth/B/Connected.lean:273:theorem coverage : Coverage (model seed) := by
+./depth/B/Connected.lean:278:theorem closed : Closed (model seed) := by
+./depth/B/Connected.lean:282:theorem balance : Balance (model seed) where
+./depth/B/Connected.lean:305:theorem difference_records {p q : Law} (hp : Reach seed p) (hq : Reach seed q)
+./depth/B/Connected.lean:314:end Moving
+./depth/B/Connected.lean:316:#print axioms Moving.follows
+./depth/B/Connected.lean:317:#print axioms Moving.delivered
+./depth/B/Connected.lean:318:#print axioms Moving.branches
+./depth/B/Connected.lean:319:#print axioms Moving.closed
+./depth/B/Connected.lean:320:#print axioms Moving.balance
+./depth/B/Connected.lean:321:#print axioms Moving.difference_records
+./depth/B/Connected.lean:323:namespace Moving
+./depth/B/Connected.lean:330:abbrev Log := Joint.Record Mode Bits Mode Bits
+./depth/B/Connected.lean:332:def follow : Protocol → Nat → State → Log
+./depth/B/Connected.lean:338:def direct : Scoring Law Mode Bits Mode Bits :=
+./depth/B/Connected.lean:341:theorem mul_total {X : Type} (l : List X) (m : Rat) (f : X → Rat) :
+./depth/B/Connected.lean:347:theorem unscale (t : Protocol) (p : Law) (pos : 0 < mass p) (f : Log → Rat) :
+./depth/B/Connected.lean:354:theorem empty_score (p : Law) (nn : ∀ r ∈ p.rows, 0 ≤ r.2) (zero : mass p = 0)
+./depth/B/Connected.lean:370:theorem direct_leaf (p : Law) (u : Mode) (f : Log → Rat) :
+./depth/B/Connected.lean:383:theorem direct_step (p : Law) (u : Mode) (next : Bits → Protocol) (f : Log → Rat) :
+./depth/B/Connected.lean:401:theorem executes : Realizes (model seed) direct where
+./depth/B/Connected.lean:422:theorem actual_score {p : Law} (hp : Reach seed p) (t : Protocol) (f : Log → Rat) :
+./depth/B/Connected.lean:427:theorem direct_agreement {p q : Law} (hp : Reach seed p) (hq : Reach seed q)
+./depth/B/Connected.lean:434:end Moving
+./depth/B/Connected.lean:436:#print axioms Moving.executes
+./depth/B/Connected.lean:437:#print axioms Moving.direct_agreement
+./depth/B/Selection.lean:3:namespace Moving
+./depth/B/Selection.lean:10:abbrev Tag := Bool × Bool × Bool
+./depth/B/Selection.lean:12:def tags : List Tag :=
+./depth/B/Selection.lean:16:def load (z : Tag) (s : State) : State :=
+./depth/B/Selection.lean:21:theorem stocked (z : Tag) (s : State) : Stock (load z s) := by
+./depth/B/Selection.lean:26:def signal (s : State) : Tag := (s.p 7,s.p 9,s.p 11)
+./depth/B/Selection.lean:28:theorem header (z : Tag) (s : State) :
+./depth/B/Selection.lean:58:theorem pair_load (z : Tag) (s : State) :
+./depth/B/Selection.lean:64:def H (l : List Row) (z : Tag) : Law :=
+./depth/B/Selection.lean:67:def stock (l : List Row) : List Row :=
+./depth/B/Selection.lean:70:def cut (l : List Row) : Law :=
+./depth/B/Selection.lean:73:theorem bare_cut (l : List Row) :
+./depth/B/Selection.lean:77:def selectTag (p : Law) (z : Tag) : Law :=
+./depth/B/Selection.lean:80:theorem only_block (l : List Row) (z k : Tag) :
+./depth/B/Selection.lean:96:theorem exact_selection (l : List Row) (z : Tag) :
+./depth/B/Selection.lean:107:theorem H_mass (l : List Row) (z : Tag) : mass (H l z) = total l Prod.snd := by
+./depth/B/Selection.lean:110:theorem H_valid {l : List Row} (ok : Valid l (1/8)) (z : Tag) :
+./depth/B/Selection.lean:117:theorem all_trials {l : List Row} (ok : Valid l (1/8)) : Valid (cut l).rows 1 := by
+./depth/B/Selection.lean:125:theorem H_cell (l : List Row) (z : Tag) (k : Bits) :
+./depth/B/Selection.lean:133:def signalSeed (l : List Row) (p : Law) : Prop :=
+./depth/B/Selection.lean:137:theorem H_reach {l : List Row} (ok : Valid l (1/8)) (z : Tag) :
+./depth/B/Selection.lean:145:theorem H_pos {l : List Row} (ok : Valid l (1/8)) (z : Tag) : 0 < mass (H l z) := by
+./depth/B/Selection.lean:149:def conditional {l : List Row} (ok : Valid l (1/8)) (z : Tag) : Law :=
+./depth/B/Selection.lean:152:theorem conditional_reach {l : List Row} (ok : Valid l (1/8)) (z : Tag) :
+./depth/B/Selection.lean:169:theorem H_records {l : List Row} (ok : Valid l (1/8)) (z k : Tag)
+./depth/B/Selection.lean:191:def outside (p : Law) (g : State → Bool) : Rat :=
+./depth/B/Selection.lean:194:theorem fixed_slot {l : List Row} (ok : Valid l (1/8)) (z : Tag)
+./depth/B/Selection.lean:202:abbrev h000 : Tag := (false,false,false)
+./depth/B/Selection.lean:203:abbrev h100 : Tag := (true,false,false)
+./depth/B/Selection.lean:204:abbrev h010 : Tag := (false,true,false)
+./depth/B/Selection.lean:205:abbrev h001 : Tag := (false,false,true)
+./depth/B/Selection.lean:207:theorem lost_and_returned {l : List Row} (ok : Valid l (1/8)) :
+./depth/B/Selection.lean:221:theorem retained {l : List Row} (ok : Valid l (1/8)) :
+./depth/B/Selection.lean:227:end Moving
+./depth/B/Selection.lean:229:#print axioms Moving.header
+./depth/B/Selection.lean:230:#print axioms Moving.bare_cut
+./depth/B/Selection.lean:231:#print axioms Moving.exact_selection
+./depth/B/Selection.lean:232:#print axioms Moving.all_trials
+./depth/B/Selection.lean:233:#print axioms Moving.H_records
+./depth/B/Selection.lean:234:#print axioms Moving.lost_and_returned
+./depth/B/Selection.lean:235:#print axioms Moving.retained
+./depth/B/Stock.lean:3:namespace Moving
+./depth/B/Stock.lean:9:def cube : Nat → List (List Bool)
+./depth/B/Stock.lean:13:def twice : Nat → Rat → Rat
+./depth/B/Stock.lean:17:theorem cube_length (n : Nat) : (cube n).length = 2^n := by
+./depth/B/Stock.lean:23:theorem cube_sum (n : Nat) (x : Rat) :
+./depth/B/Stock.lean:31:def decode (v : List Bool) : State :=
+./depth/B/Stock.lean:37:def fair : List Row := (cube 10).map (fun v => (decode v,1/8192))
+./depth/B/Stock.lean:39:theorem count : fair.length = 1024 ∧ (stock fair).length = 8192 := by
+./depth/B/Stock.lean:46:theorem fair_valid : Valid fair (1/8) := by
+./depth/B/Stock.lean:57:theorem fair_total : Valid (cut fair).rows 1 := all_trials fair_valid
+./depth/B/Stock.lean:59:theorem head_sum (n : Nat) (y : Bool) (x : Rat) :
+./depth/B/Stock.lean:68:theorem half_block : twice 9 (1/8192) = 1/16 := by
+./depth/B/Stock.lean:72:theorem fair_cell (z : Tag) (k : Bits) :
+./depth/B/Stock.lean:83:theorem fair_conditional_cell (z : Tag) (k : Bits) :
+./depth/B/Stock.lean:93:theorem fair_branch (z : Tag) (y : Bool) :
+./depth/B/Stock.lean:108:theorem fair_comparison (t : Protocol) :
+./depth/B/Stock.lean:117:end Moving
+./depth/B/Stock.lean:118:#print axioms Moving.count
+./depth/B/Stock.lean:119:#print axioms Moving.fair_valid
+./depth/B/Stock.lean:120:#print axioms Moving.fair_total
+./depth/B/Stock.lean:121:#print axioms Moving.fair_cell
+./depth/B/Stock.lean:122:#print axioms Moving.fair_conditional_cell
+./depth/B/Stock.lean:123:#print axioms Moving.fair_branch
+./depth/B/Stock.lean:124:#print axioms Moving.fair_comparison
+./depth/B/Stock.lean:126:namespace Moving
+./depth/B/Stock.lean:129:theorem branch_cell (p : Law) (u : Mode) (b z : Bits) :
+./depth/B/Stock.lean:150:theorem selected_pair (z : Tag) (y : Bool) (k : Bits)
+./depth/B/Stock.lean:164:theorem iff_cells (seed : Law → Prop) {p q : Law}
+./depth/B/Stock.lean:174:end Moving
+./depth/B/Stock.lean:176:#print axioms Moving.branch_cell
+./depth/B/Stock.lean:177:#print axioms Moving.selected_pair
+./depth/B/Stock.lean:178:#print axioms Moving.iff_cells
+./depth/B/Stock.lean:179:#print axioms Moving.expand
+./depth/B/Stock.lean:180:#print axioms Moving.pull
+./depth/B/Stock.lean:181:#print axioms Moving.menus
+./depth/B/Stock.lean:182:#print axioms Moving.composition
+./depth/B/Stock.lean:183:#print axioms Moving.coverage
+./depth/B/Stock.lean:184:#print axioms Moving.actual_score
+./depth/B/Stock.lean:185:#print axioms Moving.stocked
+./depth/B/Stock.lean:186:#print axioms Moving.conditional_reach
+./depth/D/Exact.lean:4:namespace Exact
+./depth/D/Exact.lean:5:structure Qi where
+./depth/D/Exact.lean:10:@[ext] theorem ext {x y : Qi} (r : x.re = y.re) (i : x.im = y.im) : x = y := by
+./depth/D/Exact.lean:13:def q (x : Rat) : Qi := ⟨x,0⟩
+./depth/D/Exact.lean:15:def add (x y : Qi) : Qi := ⟨x.re + y.re, x.im + y.im⟩
+./depth/D/Exact.lean:16:def mul (x y : Qi) : Qi := ⟨x.re * y.re - x.im * y.im, x.re * y.im + x.im * y.re⟩
+./depth/D/Exact.lean:18:instance : Remote.Scalars Qi where
+./depth/D/Exact.lean:64:def i : Qi := ⟨0,1⟩
+./depth/D/Exact.lean:65:def half := q (1/2)
+./depth/D/Exact.lean:66:def neg := q (-1)
+./depth/D/Exact.lean:68:def tests := Remote.four half neg i
+./depth/D/Exact.lean:70:theorem frame : ∀ a b, Remote.Span tests (Remote.unit a b) :=
+./depth/D/Exact.lean:73:end Exact
+./depth/D/Exact.lean:75:#print axioms Exact.frame
+./depth/D/Filter.lean:5:namespace FilterCase
+./depth/D/Filter.lean:9:inductive Report where
+./depth/D/Filter.lean:13:inductive Stage where
+./depth/D/Filter.lean:17:abbrev Law := Stage × Bool
+./depth/D/Filter.lean:18:abbrev Key := Sum (Option Report) Probe
+./depth/D/Filter.lean:19:abbrev Stop := Option Probe
+./depth/D/Filter.lean:20:abbrev Protocol := Tree Unit Report Stop
+./depth/D/Filter.lean:21:abbrev Input := Model Law Key Unit Report Stop Bool
+./depth/D/Filter.lean:23:def rate : Report → Rat
+./depth/D/Filter.lean:27:def prob : Probe → Rat
+./depth/D/Filter.lean:33:def amount : Stage → Rat
+./depth/D/Filter.lean:37:def probe : Stage → Probe → Rat
+./depth/D/Filter.lean:41:def flag : Stage → Option Report
+./depth/D/Filter.lean:45:def visibleStage : Option Report → Stage
+./depth/D/Filter.lean:49:def weights (p : Law) : Key → Rat
+./depth/D/Filter.lean:53:def ready : Stage → Prop
+./depth/D/Filter.lean:57:def offered (s : Stage) : Stop → Prop
+./depth/D/Filter.lean:61:def answer : Stop → Bool → Rat
+./depth/D/Filter.lean:67:def legal : Protocol → Stage → Prop
+./depth/D/Filter.lean:71:def M : Input where
+./depth/D/Filter.lean:86:theorem pos (b : Report) : 0 < rate b := by cases b <;> decide +kernel
+./depth/D/Filter.lean:87:theorem nz (b : Report) : rate b ≠ 0 := by cases b <;> decide +kernel
+./depth/D/Filter.lean:89:theorem closed : Closed M := by
+./depth/D/Filter.lean:107:theorem comp : Composition M where
+./depth/D/Filter.lean:115:theorem norm {p : Law} (h : M.reachable p) : M.mass p = 1 := by
+./depth/D/Filter.lean:122:theorem bal : Balance M where
+./depth/D/Filter.lean:142:theorem flag_eq {p : Law} (h : M.reachable p) : visibleStage (flag p.1) = p.1 := by
+./depth/D/Filter.lean:149:theorem stage {p q : Law} (m : Matched M p q) : p.1 = q.1 := by
+./depth/D/Filter.lean:158:theorem menus : Menu M := by
+./depth/D/Filter.lean:164:theorem branches : Branch M := by
+./depth/D/Filter.lean:168:theorem tests : Coverage M := fun _ _ _ _ _ _ _ => rfl
+./depth/D/Filter.lean:172:theorem all_records (t : Protocol) :
+./depth/D/Filter.lean:180:def run : Scoring Law Unit Report Stop Bool
+./depth/D/Filter.lean:185:theorem real : Realizes M run where
+./depth/D/Filter.lean:196:theorem realized_equal (t : Protocol) (leg : M.legal (.source,true) t) :
+./depth/D/Filter.lean:200:end FilterCase
+./depth/D/Filter.lean:201:#print axioms FilterCase.realized_equal
+./depth/D/Filter.lean:202:#print axioms FilterCase.all_records
+./depth/D/Filter.lean:203:#print axioms FilterCase.real
+./depth/D/Link.lean:5:namespace Joined
+./depth/D/Link.lean:12:def finish (u : U) (v : B → V) : Tree U B V := .step u (fun c => .stop (v c))
+./depth/D/Link.lean:14:def event (b : B) (z : Z) (r : Record U B V Z) : Rat :=
+./depth/D/Link.lean:19:theorem recover (closed : Closed M) (comp : Composition M) (bal : Balance M)
+./depth/D/Link.lean:57:end Local
+./depth/D/Link.lean:63:structure Survey (G I R J E H C : Type) [DecidableEq I] [Scalars C] where
+./depth/D/Link.lean:79:namespace Survey
+./depth/D/Link.lean:82:def forecast (e : E) (h : H) : C :=
+./depth/D/Link.lean:86:def Observed (M : Model P G U B V Z) (x : P) (Y : Mat (I × R) C) : Prop :=
+./depth/D/Link.lean:90:def Fit (M : Model P G U B V Z) (x : P) : Prop :=
+./depth/D/Link.lean:96:def Calibration [DecidableEq B] [DecidableEq Z]
+./depth/D/Link.lean:104:theorem fit [DecidableEq B] [DecidableEq Z]
+./depth/D/Link.lean:114:theorem fit_same {x y : P} (eq : Same M x y) (hx : s.Fit M x) : s.Fit M y := by
+./depth/D/Link.lean:121:theorem slices {x : P} {Y : Mat (I × R) C} (hx : s.Fit M x) (hy : s.Observed M x Y)
+./depth/D/Link.lean:130:theorem full [DecidableEq R] (frame : ∀ a b, Remote.Span s.refTest (Remote.unit a b))
+./depth/D/Link.lean:138:theorem matched [DecidableEq B] [DecidableEq Z] [DecidableEq R]
+./depth/D/Link.lean:150:end Survey
+./depth/D/Link.lean:151:end Joined
+./depth/D/Link.lean:152:#print axioms Joined.recover
+./depth/D/Link.lean:153:#print axioms Joined.Survey.fit
+./depth/D/Link.lean:154:#print axioms Joined.Survey.slices
+./depth/D/Link.lean:155:#print axioms Joined.Survey.full
+./depth/D/Link.lean:156:#print axioms Joined.Survey.matched
+./depth/D/Link.lean:158:namespace Joined
+./depth/D/Link.lean:166:def Blocks (Y : Mat (I × R) C) : Prop :=
+./depth/D/Link.lean:169:namespace Survey
+./depth/D/Link.lean:173:theorem blocks_cut (ys : List J) (F : Mat J C) (D : Mat ((I × R) × J) C)
+./depth/D/Link.lean:179:theorem stored [DecidableEq R]
+./depth/D/Link.lean:201:theorem same_of_output {x y : P} {X Y : Mat (I × R) C}
+./depth/D/Link.lean:211:end Survey
+./depth/D/Link.lean:215:theorem stored_insufficient (h n : C) (hne : h ≠ n) (rs : Alphabet Bool) :
+./depth/D/Link.lean:225:end Joined
+./depth/D/Link.lean:226:#print axioms Joined.Survey.stored
+./depth/D/Link.lean:227:#print axioms Joined.Survey.same_of_output
+./depth/D/Link.lean:228:#print axioms Joined.stored_insufficient
+./depth/D/Timeout.lean:4:namespace FilterCase
+./depth/D/Timeout.lean:9:def bits : Alphabet Bool := ⟨[false,true],by decide,by intro a; cases a <;> decide⟩
+./depth/D/Timeout.lean:10:def idle : Alphabet Unit := ⟨[()],by decide,by intro a; cases a; decide⟩
+./depth/D/Timeout.lean:14:def ket (positive : Bool) (k : (Bool × Unit) × Bool) : Qi :=
+./depth/D/Timeout.lean:18:def D (σ : Bool) : Mat ((Bool × Unit) × Bool) Qi :=
+./depth/D/Timeout.lean:21:def timeoutEffect : Mat Bool Qi := Remote.scale (q (1/5)) Remote.ident
+./depth/D/Timeout.lean:23:def portEffect : Report → Mat Bool Qi
+./depth/D/Timeout.lean:29:theorem complete :
+./depth/D/Timeout.lean:35:def incidence (σ : Bool) (b : Report) : Qi :=
+./depth/D/Timeout.lean:39:theorem rates (σ : Bool) (b : Report) : incidence σ b = q (rate b) := by
+./depth/D/Timeout.lean:42:def protocol (σ : Bool) : Survey Key Bool Unit Bool Probe Unit Qi where
+./depth/D/Timeout.lean:57:theorem frame (σ : Bool) : ∀ a b, Remote.Span (protocol σ).refTest (Remote.unit a b) := by
+./depth/D/Timeout.lean:65:def choose (e : Probe) : Report → Stop
+./depth/D/Timeout.lean:69:theorem permitted (σ : Bool) (e : Probe) :
+./depth/D/Timeout.lean:80:theorem calibrated (σ : Bool) :
+./depth/D/Timeout.lean:91:def Y : Mat (Bool × Unit) Qi := fun a b =>
+./depth/D/Timeout.lean:94:theorem readY (σ τ : Bool) :
+./depth/D/Timeout.lean:101:theorem delivery (σ τ : Bool) :
+./depth/D/Timeout.lean:111:theorem unique (σ τ : Bool) (X : Mat (Bool × Unit) Qi)
+./depth/D/Timeout.lean:118:def dump (σ : Bool) : Qi :=
+./depth/D/Timeout.lean:122:theorem contrast : dump true = q (9/100) ∧ dump false = q (1/100) ∧
+./depth/D/Timeout.lean:129:def bypass : Mat (Bool × Bool) Qi :=
+./depth/D/Timeout.lean:134:theorem bypass_test :
+./depth/D/Timeout.lean:139:end FilterCase
+./depth/D/Timeout.lean:140:#print axioms FilterCase.complete
+./depth/D/Timeout.lean:141:#print axioms FilterCase.rates
+./depth/D/Timeout.lean:142:#print axioms FilterCase.bypass_test
+./depth/D/Timeout.lean:143:#print axioms FilterCase.calibrated
+./depth/D/Timeout.lean:144:#print axioms FilterCase.delivery
+./depth/D/Timeout.lean:145:#print axioms FilterCase.unique
+./depth/D/Timeout.lean:146:#print axioms FilterCase.contrast
+./field/Flag.lean:4:namespace Delayed
+./field/Flag.lean:6:def fwd : Nat → State → State
+./field/Flag.lean:10:theorem evolution (n : Nat) (s r : State) :
+./field/Flag.lean:16:def site8 (s : State) := (s.q 8, s.p 8)
+./field/Flag.lean:18:theorem switches (s : State) (ok : Prior s) :
+./field/Flag.lean:34:def setP0 (v : Bool) (s : State) : State :=
+./field/Flag.lean:36:theorem erased (s : State) (v : Bool) (n : Nat) :
+./field/Flag.lean:46:#print axioms switches
+./field/Flag.lean:47:#print axioms erased
+./field/Flag.lean:48:end Delayed
+./field/Native.lean:6:namespace OE.Native
+./field/Native.lean:7:abbrev Field := Int → Int → Bool
+./field/Native.lean:8:def Wave (u : Field) : Prop := ∀ t i : Int,
+./field/Native.lean:11:private theorem cross (a b c d : Bool) :
+./field/Native.lean:15:def temporal (u : Field) (i k t : Int) := u (t+k) i ^^ u (t-k) i
+./field/Native.lean:16:def spatial (u : Field) (i k t : Int) := u t (i+k) ^^ u t (i-k)
+./field/Native.lean:18:private theorem vt (u : Field) (i k t : Int) :
+./field/Native.lean:26:private theorem hs {u : Field} (w : Wave u) (i k t : Int) :
+./field/Native.lean:36:theorem diamond {u : Field} (w : Wave u) (i : Int) (n : Nat) :
+./field/Native.lean:55:theorem recurrence {u : Field} (w : Wave u) (h : Nat)
+./field/Native.lean:67:abbrev Line := Int → Bool
+./field/Native.lean:68:def lumps (i : Int) (x y : Line) : Prop :=
+./field/Native.lean:70:def nbr (x : Line) (j : Int) := x (j+1) ^^ x (j-1)
+./field/Native.lean:71:def plus (x y : Line) : Line := fun j => x j ^^ y j
+./field/Native.lean:73:theorem lumps_add {i : Int} {x y z w : Line} (h : lumps i x y) (g : lumps i z w) :
+./field/Native.lean:81:private theorem shell (x : Line) (i k : Int) :
+./field/Native.lean:89:theorem lumps_nbr {i : Int} {x y : Line} (h : lumps i x y) : lumps i (nbr x) (nbr y) := by
+./field/Native.lean:94:structure State where
+./field/Native.lean:98:def MatchAt (i : Int) (s z : State) := lumps i s.q z.q ∧ lumps i s.p z.p
+./field/Native.lean:99:def ports (i : Int) (s : State) := (s.q i, s.p i, nbr s.q i)
+./field/Native.lean:100:def advance (s kick : State) : State :=
+./field/Native.lean:102:theorem local_eq {i : Int} {s z : State} (h : MatchAt i s z) :
+./field/Native.lean:105:theorem propagated {i : Int} {s z : State} (h : MatchAt i s z) (kick : State) :
+./field/Native.lean:113:def run {M : Type} (i : Int) (ctl : M → Bool × Bool × Bool → M × State) :
+./field/Native.lean:120:theorem all_controls {M : Type} (i : Int) (ctl : M → Bool × Bool × Bool → M × State)
+./field/Native.lean:130:def cut (u : Field) (t : Int) : State := ⟨u t, u (t-1)⟩
+./field/Native.lean:133:theorem from_trace {u v : Field} (a : Wave u) (b : Wave v) (i : Int)
+./field/Native.lean:154:private theorem rightwards {u v : Field} (a : Wave u) (b : Wave v) (i : Int)
+./field/Native.lean:174:theorem adjacent {u v : Field} (a : Wave u) (b : Wave v) (i : Int)
+./field/Native.lean:191:private theorem shifts {P : Int → Prop} (d : Int)
+./field/Native.lean:211:theorem full_window {u v : Field} (a : Wave u) (b : Wave v)
+./field/Native.lean:230:theorem half_force {u : Field} (w : Wave u) (h : Nat)
+./field/Native.lean:243:theorem stock_impacts {u : Field} (w : Wave u)
+./field/Native.lean:258:#print axioms half_force
+./field/Native.lean:259:#print axioms stock_impacts
+./field/Native.lean:260:#print axioms diamond
+./field/Native.lean:261:#print axioms recurrence
+./field/Native.lean:262:#print axioms propagated
+./field/Native.lean:263:#print axioms all_controls
+./field/Native.lean:264:#print axioms from_trace
+./field/Native.lean:265:#print axioms adjacent
+./field/Native.lean:266:#print axioms full_window
+./field/Native.lean:267:end OE.Native
+./independent/A/first/Recorder.lean:3:namespace RingRead
+./independent/A/first/Recorder.lean:4:abbrev Site := Fin 12
+./independent/A/first/Recorder.lean:5:structure State where
+./independent/A/first/Recorder.lean:9:def wave (s : State) : State :=
+./independent/A/first/Recorder.lean:12:def run : Nat → State → State
+./independent/A/first/Recorder.lean:16:def plus (s d : State) : State :=
+./independent/A/first/Recorder.lean:19:def ray (s : State) (i : Site) := s.q i ^^ s.p (i-1)
+./independent/A/first/Recorder.lean:21:def Stock (s : State) : Prop :=
+./independent/A/first/Recorder.lean:24:def delta (i : Site) : State :=
+./independent/A/first/Recorder.lean:27:theorem ext {s t : State} (a : ∀ i, s.q i = t.q i) (b : ∀ i, s.p i = t.p i) :
+./independent/A/first/Recorder.lean:34:theorem propagate (s : State) (i : Site) : ray (wave s) i = ray s (i+1) := by
+./independent/A/first/Recorder.lean:39:theorem linear (s d : State) : wave (plus s d) = plus (wave s) (wave d) := by
+./independent/A/first/Recorder.lean:48:theorem deltaStep (i : Site) : wave (delta i) = delta (i-1) :=
+./independent/A/first/Recorder.lean:52:theorem shift (n : Nat) (s : State) (i : Site) :
+./independent/A/first/Recorder.lean:58:theorem atSix : run 6 (delta 0) = delta 6 := by
+./independent/A/first/Recorder.lean:62:theorem admissible {s : State} (h : Stock s) : Stock (plus s (delta 0)) := by
+./independent/A/first/Recorder.lean:70:theorem involution (s : State) : plus (plus s (delta 0)) (delta 0) = s := by
+./independent/A/first/Recorder.lean:77:def Outside67 (read : State → Bool) : Prop :=
+./independent/A/first/Recorder.lean:81:theorem opposite (s : State) (read : State → Bool) (h : Outside67 read) :
+./independent/A/first/Recorder.lean:94:#print axioms propagate
+./independent/A/first/Recorder.lean:95:#print axioms linear
+./independent/A/first/Recorder.lean:96:#print axioms deltaStep
+./independent/A/first/Recorder.lean:97:#print axioms shift
+./independent/A/first/Recorder.lean:98:#print axioms atSix
+./independent/A/first/Recorder.lean:99:#print axioms admissible
+./independent/A/first/Recorder.lean:100:#print axioms involution
+./independent/A/first/Recorder.lean:101:#print axioms opposite
+./independent/A/first/Recorder.lean:102:end RingRead
+./independent/A/first/Return.lean:2:namespace Delayed
+./independent/A/first/Return.lean:3:abbrev Site := Fin 12
+./independent/A/first/Return.lean:4:structure State where
+./independent/A/first/Return.lean:8:def tick (s : State) : State :=
+./independent/A/first/Return.lean:11:def add (s d : State) : State :=
+./independent/A/first/Return.lean:14:def Prior (s : State) : Prop :=
+./independent/A/first/Return.lean:18:def d : State :=
+./independent/A/first/Return.lean:21:def pOnly : State := ⟨fun _ => false, fun i => decide (i = 0)⟩
+./independent/A/first/Return.lean:22:def qOnly : State := ⟨fun i => decide (i = 0), fun _ => false⟩
+./independent/A/first/Return.lean:24:theorem ext {s t : State} (a : ∀ i, s.q i = t.q i) (b : ∀ i, s.p i = t.p i) :
+./independent/A/first/Return.lean:31:theorem linear (s a : State) : tick (add s a) = add (tick s) (tick a) := by
+./independent/A/first/Return.lean:40:theorem admissible {s : State} (h : Prior s) : Prior (add s d) := by
+./independent/A/first/Return.lean:48:theorem involution (s : State) : add (add s d) d = s := by
+./independent/A/first/Return.lean:55:def exteriorEq (s r : State) : Prop :=
+./independent/A/first/Return.lean:58:theorem reappears (s : State) :
+./independent/A/first/Return.lean:74:#print axioms admissible
+./independent/A/first/Return.lean:75:#print axioms involution
+./independent/A/first/Return.lean:76:#print axioms reappears
+./independent/A/first/Return.lean:78:end Delayed
+./independent/B/first/Reachable.lean:10:namespace Joint
+./independent/B/first/Reachable.lean:12:structure Alphabet (X : Type) where
+./independent/B/first/Reachable.lean:17:inductive Tree (U B V : Type) where
+./independent/B/first/Reachable.lean:21:structure Record (U B V Z : Type) where
+./independent/B/first/Reachable.lean:26:abbrev Table (U B V Z : Type) := List (Record U B V Z × Rat)
+./independent/B/first/Reachable.lean:28:structure Model (P G U B V Z : Type) where
+./independent/B/first/Reachable.lean:43:def Same (p q : P) : Prop :=
+./independent/B/first/Reachable.lean:46:def Matched (p q : P) : Prop :=
+./independent/B/first/Reachable.lean:49:def Menu : Prop :=
+./independent/B/first/Reachable.lean:54:def Branch : Prop :=
+./independent/B/first/Reachable.lean:58:def Coverage : Prop :=
+./independent/B/first/Reachable.lean:62:def Normal (r : P) (h : 0 < M.mass r) : Prop :=
+./independent/B/first/Reachable.lean:67:def Closed : Prop :=
+./independent/B/first/Reachable.lean:73:structure Composition : Prop where
+./independent/B/first/Reachable.lean:80:def tag (u : U) (b : B) (r : Rat) (x : Record U B V Z × Rat) :
+./independent/B/first/Reachable.lean:84:def extend (u : U) (b : B) (r : P) (tail : P → Table U B V Z) : Table U B V Z :=
+./independent/B/first/Reachable.lean:89:def records : Tree U B V → P → Table U B V Z
+./independent/B/first/Reachable.lean:94:theorem normalized_match {p q : P} (same : Same M p q)
+./independent/B/first/Reachable.lean:101:theorem transfer (menus : Menu M) (branches : Branch M)
+./independent/B/first/Reachable.lean:138:def total {X : Type} : List X → (X → Rat) → Rat
+./independent/B/first/Reachable.lean:142:def Valid {X : Type} (l : List (X × Rat)) (r : Rat) : Prop :=
+./independent/B/first/Reachable.lean:146:structure Balance : Prop where
+./independent/B/first/Reachable.lean:154:theorem total_map {X Y : Type} (l : List X) (f : X → Y) (g : Y → Rat) :
+./independent/B/first/Reachable.lean:160:theorem total_append {X : Type} (l k : List X) (g : X → Rat) :
+./independent/B/first/Reachable.lean:166:theorem valid_flat {X Y : Type} (l : List X) (f : X → List (Y × Rat))
+./independent/B/first/Reachable.lean:177:theorem valid_tag (u : U) (b : B) {r : Rat} (hr : 0 ≤ r)
+./independent/B/first/Reachable.lean:191:theorem valid_records (closed : Closed M) (compose : Composition M)
+./independent/B/first/Reachable.lean:222:theorem reachable_joint_records (menus : Menu M) (branches : Branch M)
+./independent/B/first/Reachable.lean:236:end Joint
+./independent/B/first/Reachable.lean:237:#print axioms Joint.normalized_match
+./independent/B/first/Reachable.lean:238:#print axioms Joint.transfer
+./independent/B/first/Reachable.lean:239:#print axioms Joint.valid_records
+./independent/B/first/Reachable.lean:240:#print axioms Joint.reachable_joint_records
+./independent/B/first/Reachable.lean:242:namespace Joint
+./independent/B/first/Reachable.lean:248:def coord (p : P) : Option G → Rat
+./independent/B/first/Reachable.lean:255:structure Access where
+./independent/B/first/Reachable.lean:263:def Equivalent : Prop :=
+./independent/B/first/Reachable.lean:267:theorem total_isolate {X : Type} [DecidableEq X] (a : Alphabet X)
+./independent/B/first/Reachable.lean:283:theorem total_flat {X Y : Type} (l : List X) (f : X → List Y) (g : Y → Rat) :
+./independent/B/first/Reachable.lean:289:theorem total_zero {X : Type} (l : List X) :
+./independent/B/first/Reachable.lean:295:theorem undo {r : P} {pos : 0 < M.mass r} (n : Normal M r pos) (i : Option G) :
+./independent/B/first/Reachable.lean:306:def firstReply (b : B) (z : Z) (x : Record U B V Z × Rat) : Rat :=
+./independent/B/first/Reachable.lean:312:theorem recover_terminal (p : P) (v : V) (z : Z) :
+./independent/B/first/Reachable.lean:318:theorem recover_branch (a : Access M) (closed : Closed M) (bal : Balance M)
+./independent/B/first/Reachable.lean:349:theorem reachable_iff (a : Access M) (closed : Closed M)
+./independent/B/first/Reachable.lean:383:end
+./independent/B/first/Reachable.lean:384:end Joint
+./independent/B/first/Reachable.lean:386:#print axioms Joint.recover_branch
+./independent/B/first/Reachable.lean:387:#print axioms Joint.reachable_iff
+./independent/B/first/Reachable.lean:389:namespace Joint
+./independent/B/first/Reachable.lean:399:abbrev Scoring (P U B V Z : Type) :=
+./independent/B/first/Reachable.lean:402:def prepend (u : U) (b : B) (x : Record U B V Z) : Record U B V Z :=
+./independent/B/first/Reachable.lean:405:def score (l : Table U B V Z) (f : Record U B V Z → Rat) : Rat :=
+./independent/B/first/Reachable.lean:408:structure Realizes (run : Scoring P U B V Z) : Prop where
+./independent/B/first/Reachable.lean:419:theorem score_tag (l : Table U B V Z) (u : U) (b : B) (r : Rat)
+./independent/B/first/Reachable.lean:430:theorem realize_table (closed : Closed M) (compose : Composition M)
+./independent/B/first/Reachable.lean:449:theorem realized_scores (menus : Menu M) (branches : Branch M)
+./independent/B/first/Reachable.lean:460:end Joint
+./independent/B/first/Reachable.lean:462:#print axioms Joint.realize_table
+./independent/B/first/Reachable.lean:463:#print axioms Joint.realized_scores
+./independent/D/first/Remote.lean:6:namespace Remote
+./independent/D/first/Remote.lean:8:class Scalars (C : Type) extends Add C, Mul C, Zero C, One C where
+./independent/D/first/Remote.lean:22:abbrev Mat (I C : Type) := I → I → C
+./independent/D/first/Remote.lean:24:def total : List I → (I → C) → C
+./independent/D/first/Remote.lean:28:theorem sum_eq (xs : List I) {f g : I → C} (h : ∀ a, f a = g a) :
+./independent/D/first/Remote.lean:31:theorem sum_zero (xs : List I) : total xs (fun _ => (0 : C)) = 0 := by
+./independent/D/first/Remote.lean:36:theorem sum_add (xs : List I) (f g : I → C) :
+./independent/D/first/Remote.lean:44:theorem times_sum (xs : List I) (f : I → C) (c : C) :
+./independent/D/first/Remote.lean:50:theorem sum_times (xs : List I) (f : I → C) (c : C) :
+./independent/D/first/Remote.lean:55:theorem swap (xs : List I) (ys : List J) (f : I → J → C) :
+./independent/D/first/Remote.lean:62:def pair (xs : List I) (D E : Mat I C) : C :=
+./independent/D/first/Remote.lean:65:def joint (xs : List I) (ys : List J) (D : Mat (I × J) C) (E : Mat I C) (F : Mat J C) : C :=
+./independent/D/first/Remote.lean:70:def cut (ys : List J) (F : Mat J C) (D : Mat (I × J) C) : Mat I C :=
+./independent/D/first/Remote.lean:73:theorem dual (xs : List I) (ys : List J) (D : Mat (I × J) C) (E : Mat I C) (F : Mat J C) :
+./independent/D/first/Remote.lean:91:inductive Span (E : P → Mat I C) : Mat I C → Prop where
+./independent/D/first/Remote.lean:97:theorem extend (xs : List I) (D D' : Mat I C) (E : P → Mat I C)
+./independent/D/first/Remote.lean:110:theorem extract [DecidableEq I] (xs : List I) (a : I) (v : C) :
+./independent/D/first/Remote.lean:130:def unit [DecidableEq I] (a b : I) : Mat I C :=
+./independent/D/first/Remote.lean:133:theorem unit_read [DecidableEq I] (xs : List I) (hd : xs.Nodup) (hc : ∀ a, a ∈ xs)
+./independent/D/first/Remote.lean:148:theorem separate [DecidableEq I] (xs : List I) (hd : xs.Nodup) (hc : ∀ a, a ∈ xs)
+./independent/D/first/Remote.lean:156:theorem remote [DecidableEq I] (xs : List I) (hd : xs.Nodup) (hc : ∀ a, a ∈ xs)
+./independent/D/first/Remote.lean:167:end Remote
+./independent/D/first/Remote.lean:169:#print axioms Remote.dual
+./independent/D/first/Remote.lean:170:#print axioms Remote.separate
+./independent/D/first/Remote.lean:171:#print axioms Remote.remote
+./independent/D/first/Remote.lean:173:namespace Remote
+./independent/D/first/Remote.lean:177:def tensor (A : Mat I C) (B : Mat J C) : Mat (I × J) C :=
+./independent/D/first/Remote.lean:180:def product (E : P → Mat I C) (F : Q → Mat J C) : P × Q → Mat (I × J) C :=
+./independent/D/first/Remote.lean:183:theorem plus_times (a b c : C) : (a + b) * c = a * c + b * c := by
+./independent/D/first/Remote.lean:186:theorem scale_times (a b c : C) : a * b * c = a * c * b := by
+./independent/D/first/Remote.lean:189:theorem span_product {E : P → Mat I C} {F : Q → Mat J C}
+./independent/D/first/Remote.lean:205:theorem frame_product [DecidableEq I] [DecidableEq J] {E : P → Mat I C} {F : Q → Mat J C}
+./independent/D/first/Remote.lean:216:inductive Probe where
+./independent/D/first/Remote.lean:219:def balanced (h u v : C) : Mat Bool C := fun a b =>
+./independent/D/first/Remote.lean:224:def four (h n t : C) : Probe → Mat Bool C
+./independent/D/first/Remote.lean:230:theorem frame_four (h n t : C) (half : h + h = 1) (neg : h + h * n = 0)
+./independent/D/first/Remote.lean:261:end Remote
+./independent/D/first/Remote.lean:263:#print axioms Remote.frame_four
+./independent/D/first/Remote.lean:264:#print axioms Remote.frame_product
+./independent/D/first/Remote.lean:266:namespace Remote
+./independent/D/first/Remote.lean:270:def ident [DecidableEq I] : Mat I C := fun i j => if i = j then 1 else 0
+./independent/D/first/Remote.lean:271:def trace (xs : List I) (D : Mat I C) := total xs (fun i => D i i)
+./independent/D/first/Remote.lean:272:def plus (A B : Mat I C) : Mat I C := fun i j => A i j + B i j
+./independent/D/first/Remote.lean:273:def scale (p : C) (A : Mat I C) : Mat I C := fun i j => p * A i j
+./independent/D/first/Remote.lean:274:def forget (ys : List J) (D : Mat (I × J) C) : Mat I C :=
+./independent/D/first/Remote.lean:277:theorem trace_pair [DecidableEq I] (xs : List I) (hd : xs.Nodup) (hc : ∀ i, i ∈ xs)
+./independent/D/first/Remote.lean:287:theorem mass [DecidableEq I] (xs : List I) (hd : xs.Nodup) (hc : ∀ i, i ∈ xs)
+./independent/D/first/Remote.lean:292:theorem ignore [DecidableEq J] (ys : List J) (hd : ys.Nodup) (hc : ∀ a, a ∈ ys)
+./independent/D/first/Remote.lean:306:theorem complementary [DecidableEq J] (ys : List J) (hd : ys.Nodup) (hc : ∀ a, a ∈ ys)
+./independent/D/first/Remote.lean:313:theorem total_mass [DecidableEq J] (xs : List I) (ys : List J) (hd : ys.Nodup) (hc : ∀ a, a ∈ ys)
+./independent/D/first/Remote.lean:321:theorem cone_mass (xs : List I) (D A : Mat I C) (p : C) (hd : D = scale p A) (ha : trace xs A = 1) :
+./independent/D/first/Remote.lean:328:theorem cone_zero (xs : List I) (D A : Mat I C) (p : C) (hd : D = scale p A) (ha : trace xs A = 1)
+./independent/D/first/Remote.lean:339:def supported (k : J) (Y : Mat (I × J) C) : Prop :=
+./independent/D/first/Remote.lean:342:def insertAt (k : J) (X : Mat I C) : Mat (I × J) C :=
+./independent/D/first/Remote.lean:345:theorem recover (ys : List J) (hd : ys.Nodup) (hc : ∀ a, a ∈ ys)
+./independent/D/first/Remote.lean:350:theorem supported_unique (ys : List J) (hd : ys.Nodup) (hc : ∀ a, a ∈ ys)
+./independent/D/first/Remote.lean:364:theorem picked (ys : List J) (hd : ys.Nodup) (hc : ∀ a, a ∈ ys)
+./independent/D/first/Remote.lean:384:theorem local_on_products (ys : List J) (hd : ys.Nodup) (hc : ∀ a, a ∈ ys)
+./independent/D/first/Remote.lean:395:theorem reset (ys : List J) (hd : ys.Nodup) (hc : ∀ a, a ∈ ys)
+./independent/D/first/Remote.lean:399:end Measured
+./independent/D/first/Remote.lean:400:end Remote
+./independent/D/first/Remote.lean:401:#print axioms Remote.mass
+./independent/D/first/Remote.lean:402:#print axioms Remote.complementary
+./independent/D/first/Remote.lean:403:#print axioms Remote.total_mass
+./independent/D/first/Remote.lean:404:#print axioms Remote.cone_zero
+./independent/D/first/Remote.lean:405:#print axioms Remote.local_on_products
+./independent/D/first/Remote.lean:406:#print axioms Remote.reset
+./independent/D/first/Remote.lean:408:namespace Remote
+./independent/D/first/Remote.lean:414:def move (D : Mat ((I × R) × J) C) : Mat ((I × J) × R) C :=
+./independent/D/first/Remote.lean:417:theorem swap_blocks (rs : List R) (ys : List J) (f : R → R → J → J → C) :
+./independent/D/first/Remote.lean:434:theorem slices (rs : List R) (ys : List J) (G : Mat R C) (F : Mat J C)
+./independent/D/first/Remote.lean:452:theorem evolved_slices (rs : List R) (ys : List J) (G : Mat R C) (F : Mat J C)
+./independent/D/first/Remote.lean:462:theorem from_slices [DecidableEq R] (rs : List R) (hd : rs.Nodup) (hc : ∀ a, a ∈ rs)
+./independent/D/first/Remote.lean:485:theorem transfer [DecidableEq R] (rs : List R) (hd : rs.Nodup) (hc : ∀ a, a ∈ rs)
+./independent/D/first/Remote.lean:495:end Remote
+./independent/D/first/Remote.lean:496:#print axioms Remote.slices
+./independent/D/first/Remote.lean:497:#print axioms Remote.evolved_slices
+./independent/D/first/Remote.lean:498:#print axioms Remote.from_slices
+./independent/D/first/Remote.lean:499:#print axioms Remote.transfer
+./independent/D/first/Remote.lean:501:namespace Remote
+./independent/D/first/Remote.lean:507:structure Row (xs : List I) (ys : List J) (P Q S Z : Type) (C : Type) [Scalars C] where
+./independent/D/first/Remote.lean:520:theorem Row.condition [DecidableEq I] (M : Row xs ys P Q S Z C)
+./independent/D/first/Remote.lean:528:theorem pair_comm (xs : List I) (D E : Mat I C) : pair xs D E = pair xs E D := by
+./independent/D/first/Remote.lean:539:theorem effect_sum [DecidableEq J] (hd : ys.Nodup) (hc : ∀ i, i ∈ ys)
+./independent/D/first/Remote.lean:548:theorem Row.branches [DecidableEq I] [DecidableEq J] (M : Row xs ys P Q S Z C)
+./independent/D/first/Remote.lean:560:theorem Row.substitute [DecidableEq I] (M : Row xs ys P Q S Z C)
+./independent/D/first/Remote.lean:565:end Remote
+./independent/D/first/Remote.lean:566:#print axioms Remote.Row.condition
+./independent/D/first/Remote.lean:567:#print axioms Remote.effect_sum
+./independent/D/first/Remote.lean:568:#print axioms Remote.Row.branches
+./independent/D/first/Remote.lean:569:#print axioms Remote.Row.substitute
