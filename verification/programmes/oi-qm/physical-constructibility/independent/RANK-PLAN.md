@@ -1,0 +1,5 @@
+# Coordinator addendum before testing
+
+Prior knowledge and independent scope as in WRITER-PLAN.md. Predict a sharp obstruction for a nonloading installed reader on an undirected graph. Given uniform independent apparatus stock on a translate of V, let k be half the rank of the form on the constraint space. At a cut with exact passive source reproduction the whole apparatus can export at most k independent binary labels. Try proving the inequality by counting orthogonal rectangles, using the image of the ready subspace and the image of its radical. Test where source disturbance or biased loading breaks this bound.
+
+Try saturating the cost with the twin delay design already proposed. Impose twin equality but leave both twins unknown, then fix only one or two checks on their common initial values, determined from idle calibration. Predict a single available perfect record with one check, two with two. Compare full blanks and uncalibrated twins. Separate signals seen at the cut, later retention and operative comparison. This extra question arose in the coordinator's development before opening any lead reports.

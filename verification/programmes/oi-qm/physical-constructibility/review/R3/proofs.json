@@ -1,0 +1,20 @@
+{
+  "Access": {
+    "inventory_sha256": "68eaaba3e79bcc54122beddec17d64f3b429809307e3c9c249765eee60a30dda",
+    "printed": 20
+  },
+  "Graph + Boundary": {
+    "inventory_sha256": "09666de9eceff28a607306546918564d35d544a45d101ac915c437f8cfc64835",
+    "printed": 35
+  },
+  "Graph + Partner": {
+    "inventory_sha256": "2718b364b87ceea016114ed41a70b3307e1ce7af9433f6a7b9eb5401dc077072",
+    "printed": 34
+  },
+  "Reachable + Delivered": {
+    "inventory_sha256": "710198a8028e4073c594f4b231b78bbe9b6f6987559191081d82bb3f4c347f29",
+    "printed": 13
+  },
+  "lean": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "python": "3.12.14"
+}

@@ -1,0 +1,4 @@
+'R3.two_slots' depends on axioms: [propext, Quot.sound]
+'R3.slot_choice' depends on axioms: [propext, Quot.sound]
+'R3.later_read' does not depend on any axioms
+'R3.same_sensitivity' depends on axioms: [Quot.sound]

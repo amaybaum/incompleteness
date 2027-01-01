@@ -1,0 +1,139 @@
+[
+  {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "code": 0,
+    "wall": 0.0571,
+    "cpu": 0.1007,
+    "step": "version",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "python3",
+      "test.py"
+    ],
+    "code": 1,
+    "wall": 1.0213,
+    "cpu": 1.0455,
+    "step": "clock hypothesis fails",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "python3",
+      "test.py"
+    ],
+    "code": 0,
+    "wall": 3.0904,
+    "cpu": 3.1151,
+    "step": "base graph",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "lean",
+      "-j1",
+      "Access.lean"
+    ],
+    "code": 0,
+    "wall": 1.0228,
+    "cpu": 1.065,
+    "step": "component lemmas",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "lean",
+      "-j1",
+      "Access.lean"
+    ],
+    "code": 1,
+    "wall": 2.0348,
+    "cpu": 2.0961,
+    "step": "front rewriting fails",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "lean",
+      "-j1",
+      "Access.lean"
+    ],
+    "code": 0,
+    "wall": 2.1247,
+    "cpu": 2.1576,
+    "step": "loaded plant",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "lean",
+      "-j1",
+      "Access.lean"
+    ],
+    "code": 0,
+    "wall": 2.1798,
+    "cpu": 2.2333,
+    "step": "weights",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "python3",
+      "test.py"
+    ],
+    "code": 0,
+    "wall": 5.4325,
+    "cpu": 5.4467,
+    "step": "extra bias",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "python3",
+      "test.py"
+    ],
+    "code": 1,
+    "wall": 5.4235,
+    "cpu": 5.4376,
+    "step": "duplicate tap fails",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "python3",
+      "test.py"
+    ],
+    "code": 0,
+    "wall": 5.5887,
+    "cpu": 5.6542,
+    "step": "tap cancellation",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "lean",
+      "-j1",
+      "Access.lean"
+    ],
+    "code": 0,
+    "wall": 2.4515,
+    "cpu": 2.499,
+    "step": "Lean replay",
+    "timeout": 12
+  },
+  {
+    "command": [
+      "python3",
+      "test.py"
+    ],
+    "code": 0,
+    "wall": 6.4652,
+    "cpu": 6.4777,
+    "step": "graph replay",
+    "timeout": 12
+  }
+]

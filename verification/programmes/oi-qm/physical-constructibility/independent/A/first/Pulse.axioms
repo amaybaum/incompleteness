@@ -1,0 +1,4 @@
+'PC.Pulse.travel' depends on axioms: [propext, Quot.sound]
+'PC.Pulse.sample' depends on axioms: [propext, Quot.sound]
+'PC.Pulse.both' depends on axioms: [propext, Quot.sound]
+'PC.Pulse.use' depends on axioms: [propext, Quot.sound]

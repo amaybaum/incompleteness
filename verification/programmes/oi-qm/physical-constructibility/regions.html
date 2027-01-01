@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two records, one request · physical constructibility</title>
+<style>
+body{margin:auto;max-width:1040px;padding:28px;color:#172f42;background:#f5f5f1;font:16px/1.5 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;line-height:1.1;font-weight:normal}h1{font-size:clamp(32px,5vw,53px);margin:8px 0}h2{font-size:25px;margin:10px 0}.tag{color:#08675f;font-weight:750;letter-spacing:2px;font-size:12px}p{max-width:73ch}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:18px}article,aside,nav{background:white;border:1px solid #d2d9da;border-radius:12px;padding:18px}nav,aside{margin:20px 0}nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}label{font-weight:600}input,select{font:inherit;accent-color:#087767;max-width:100%}input{vertical-align:middle}select{padding:6px}svg{width:100%;height:auto;font:13px system-ui,sans-serif}small,.quiet{color:#476170}strong,output{color:#096b5b}article p{margin:4px 0 8px}output{font-variant-numeric:tabular-nums}#callout{border-left:4px solid #118978;padding-left:14px}.results{background:#e6f3ed;padding:9px 12px}a{color:#096b5b}@media print{body{padding:0}section{grid-template-columns:1fr 1fr}article{break-inside:avoid}}
+</style></head><body>
+<div class="tag">OI RESEARCH &nbsp; / &nbsp; #2164 &nbsp; / &nbsp; CONDITIONAL MODELS</div>
+<h1>Two records, one request</h1>
+<p>How often can the apparatus give the correct X and Y? Every dot is attainable in the indicated supply model. Shaded green shows a continuous region under a separate loading assumption. Blank space inside a plot is excluded for that test. An unspecified apparatus builder remains an open question.</p>
+<nav>
+<label>Axes <select id="zoom"><option value="0">All scores</option><option value="0.5">Chance or better</option></select></label>
+<label><input type="checkbox" id="ref"> Show one-qubit reference</label>
+<label>Supply <select id="kind"><option value="grid">Uniform affine</option><option value="peak">Peak probability</option><option value="avg">Average information</option></select></label>
+<label>Budget <input id="cost" type="range" min="0" max="2" step="1" value="2"> <output id="amount">2</output></label>
+</nav>
+<section>
+<article><div class="tag">01 &nbsp; / &nbsp; RESPONSE</div><h2>A command arrives late</h2><p>One fixed physical answer bit. Compare four prewired layouts, with calibrated offsets or a fair error. No graph switch after launch.</p>
+<svg viewBox="0 0 390 360" id="late" role="img" aria-label="The five-point cross for direct affine late delivery"></svg>
+<p class="results">Best fair-request success <strong>75%</strong>. Balanced accuracy can reach only <strong>50%</strong>.</p>
+<small>Uniform affine supply with sufficient stock. This panel stays fixed. A single prewired layout need not reach both arms of the cross. An arbitrary prepared bias can fill an arm.</small></article>
+<article><div class="tag">02 &nbsp; / &nbsp; STORAGE</div><h2>Both records at the same tick</h2><p>Two currents outside the unchanged source. Vary how the apparatus is supplied. Only this plot uses the budget above.</p>
+<svg viewBox="0 0 390 360" id="joint" role="img" aria-label="Simultaneous record capabilities"></svg>
+<p class="results">Best balanced accuracy <output id="balanced"></output></p><small id="condition"></small></article>
+</section>
+<aside><div class="tag">03 &nbsp; / &nbsp; RETURN PATHS</div><h2>How long must the source remain intact?</h2>
+<p>On the 77-site layout with one input selected by its wiring, keep both records, compare them and deliver the wired response. Change the last tick through which every source slot has to agree with the passive run.</p>
+<label>Tick <input type="range" min="7" max="10" id="time" value="8"> <output id="tick"></output></label>
+<p id="callout"></p><small>The count is the minimum paired preparation budget on that layout. At tick 10 its value is already the all-time minimum. Additional fixed constraints can still be needed. All-time source protection does not mean permanent storage.</small></aside>
+<p class="quiet">Axes are probabilities on all admitted starts. Every physical port always supplies a bit. The dashed arc is the useful-quadrant one-qubit comparison, shown only as a reference. These experiments do not establish a qubit encoding or an origin for the supply. Curves are numerical renderings of the formulas in SUPPLY.md. No data are sent.</p>
+<script>
+const el=id=>document.getElementById(id), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const entropy=x=>x<=0||x>=1?0:-x*Math.log2(x)-(1-x)*Math.log2(1-x);
+function inverse(h){if(h<=0)return 1;if(h>=1)return .5;let l=.5,r=1;for(let i=0;i<55;i++){let m=(l+r)/2;if(entropy(m)>h)l=m;else r=m}return(l+r)/2}
+function upper(x,kind,b){
+ if(kind==='avg'){let f=2-b-entropy(x);return f>1+1e-12?null:inverse(f)}
+ const c=2**(b-2);if(Math.max(x,1-x)>2*c+1e-12)return null;
+ return Math.min(1,2*c,.5+c-Math.abs(x-.5))
+}
+function frame(id,mode,b){
+ let low=Number(el('zoom').value),sc=x=>55+288*(x-low)/(1-low),sy=y=>357-sc(y);
+ const at=(x,y)=>sc(x).toFixed(3)+','+sy(y).toFixed(3);
+ let svg='<rect x="55" y="14" width="288" height="288" fill="#f7f9fa"/>';
+ for(let i=0;i<=4;i++){let a=low+i*(1-low)/4,x=sc(a),y=sy(a);svg+='<path d="M55 '+y+' H343 M'+x+' 14 V302" stroke="#ced9df" fill="none"/><g text-anchor="middle" fill="#36546a"><text x="'+x+'" y="322">'+a+'</text><text x="29" y="'+(y+4)+'">'+a+'</text></g>'}
+ svg+='<text x="199" y="350" text-anchor="middle">A · X accuracy</text><text transform="translate(10 160) rotate(-90)" text-anchor="middle">B · Y accuracy</text>';
+ let dots=[];
+ if(mode==='late'||mode==='grid'||b===0){
+ for(let i of [0,.5,1])for(let j of [0,.5,1]){
+  let d=Number(i!==.5)+Number(j!==.5);
+  if(i>=low&&j>=low&&(mode==='late'?d<=1:d<=b))dots.push([i,j])}
+ }else{
+ let xmax=mode==='avg'?inverse(1-b):Math.min(1,2**(b-1)),x0=Math.max(low,1-xmax);
+ let xs=Array.from({length:501},(_,i)=>x0+(xmax-x0)*i/500);
+ if(mode==='peak'){let c=2**(b-2);for(let v of [.5, .5+c-(xmax-.5), .5-c+(xmax-.5)])if(v>=x0&&v<=xmax)xs.push(v);xs.sort((a,b)=>a-b)}
+ let half=xs.map(x=>[x,upper(x,mode,b)]).filter(t=>t[1]!==null);
+ let pts=half.map(([x,y])=>at(x,y)).concat(half.reverse().map(([x,y])=>at(x,Math.max(low,1-y))));
+ svg+='<polygon points="'+pts.join(' ')+'" stroke="#147366" stroke-width="2" fill="#82cbb8" fill-opacity=".56"/>';
+ }
+ if(el('ref').checked){let pts=Array.from({length:101},(_,i)=>at(.5+.5*Math.cos(i*Math.PI/200),.5+.5*Math.sin(i*Math.PI/200)));svg+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#ad5222" stroke-dasharray="5 4" stroke-width="2"/>'}
+ for(let [x,y] of dots)svg+='<circle cx="'+sc(x)+'" cy="'+sy(y)+'" r="6" fill="#076d60" stroke="#fff" stroke-width="1.5"><title>('+x+', '+y+')</title></circle>';
+ el(id).innerHTML=svg
+}
+function render(){
+ const k=el('kind').value,r=el('cost');r.step=k==='grid'?1:.01;
+ let b=Number(r.value);if(k==='grid'){b=Math.round(b);r.value=b}
+ el('amount').textContent=b.toFixed(2);frame('late','late',2);frame('joint',k,b);
+ let v=k==='grid'?(b===2?1:.5):k==='avg'?inverse(1-b/2):Math.min(1,2**(b-1),.5+2**(b-3));
+ el('balanced').textContent=(100*v).toFixed(2)+'%';
+ el('condition').textContent=k==='grid'?'A uniform binary affine stock. Paired constraints are counted separately from the number of fixed slots.':k==='avg'?'Arbitrary error laws supplied at launch, charged by their Shannon entropy deficit plus paired constraints.':'Arbitrary error laws supplied at launch. Each joint error pattern has probability at most '+(2**(b-2)).toFixed(4)+'.';
+ let t=Number(el('time').value);el('tick').textContent=t;
+ el('callout').textContent=[2,2,3,4][t-7]+' paired units · '+[19,21,23,25][t-7]+' independent apparatus checks. '+(t<9?'No new return mode has reached the source.':t===9?'The first extra return reaches site 9.':'A second independent return is now visible.');
+}
+document.querySelectorAll('select,input').forEach(x=>x.addEventListener('input',render));render();
+</script></body></html>

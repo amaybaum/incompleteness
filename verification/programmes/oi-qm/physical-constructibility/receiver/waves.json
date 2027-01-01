@@ -1,0 +1,231 @@
+{
+  "negative": [
+    {
+      "negative": "single",
+      "first_difference": 3
+    },
+    {
+      "negative": "unequal",
+      "first_difference": 1
+    }
+  ],
+  "calibrated": [
+    {
+      "L": 8,
+      "T": 6,
+      "selected": [],
+      "check_masks": [],
+      "k": 0,
+      "apparatus_sites": 32,
+      "ready_dim": 32,
+      "export_bits": 0,
+      "hits_by_XY": [
+        [
+          1024,
+          1024,
+          512
+        ],
+        [
+          1024,
+          1024,
+          512
+        ],
+        [
+          1024,
+          1024,
+          512
+        ],
+        [
+          1024,
+          1024,
+          512
+        ]
+      ],
+      "missed": 0
+    },
+    {
+      "L": 8,
+      "T": 6,
+      "selected": [
+        0
+      ],
+      "check_masks": [
+        "0x99800060"
+      ],
+      "k": 1,
+      "apparatus_sites": 32,
+      "ready_dim": 31,
+      "export_bits": 1,
+      "hits_by_XY": [
+        [
+          2048,
+          1024,
+          1024
+        ],
+        [
+          2048,
+          1024,
+          1024
+        ],
+        [
+          2048,
+          1024,
+          1024
+        ],
+        [
+          2048,
+          1024,
+          1024
+        ]
+      ],
+      "missed": 0
+    },
+    {
+      "L": 8,
+      "T": 6,
+      "selected": [
+        1
+      ],
+      "check_masks": [
+        "0x66000180"
+      ],
+      "k": 1,
+      "apparatus_sites": 32,
+      "ready_dim": 31,
+      "export_bits": 1,
+      "hits_by_XY": [
+        [
+          1024,
+          2048,
+          1024
+        ],
+        [
+          1024,
+          2048,
+          1024
+        ],
+        [
+          1024,
+          2048,
+          1024
+        ],
+        [
+          1024,
+          2048,
+          1024
+        ]
+      ],
+      "missed": 0
+    },
+    {
+      "L": 8,
+      "T": 6,
+      "selected": [
+        0,
+        1
+      ],
+      "check_masks": [
+        "0x99800060",
+        "0x66000180"
+      ],
+      "k": 2,
+      "apparatus_sites": 32,
+      "ready_dim": 30,
+      "export_bits": 2,
+      "hits_by_XY": [
+        [
+          2048,
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048,
+          2048
+        ]
+      ],
+      "missed": 0
+    }
+  ],
+  "trains": [
+    {
+      "banks": 2,
+      "length": 1,
+      "horizon": 32,
+      "free_bits": 26,
+      "vertices": 569,
+      "max_degree": 5,
+      "deadlines": [
+        8
+      ],
+      "missed": 0,
+      "errors": 0
+    },
+    {
+      "banks": 2,
+      "length": 2,
+      "horizon": 48,
+      "free_bits": 52,
+      "vertices": 1249,
+      "max_degree": 5,
+      "deadlines": [
+        8,
+        24
+      ],
+      "missed": 0,
+      "errors": 0
+    },
+    {
+      "banks": 2,
+      "length": 3,
+      "horizon": 64,
+      "free_bits": 78,
+      "vertices": 2185,
+      "max_degree": 7,
+      "deadlines": [
+        8,
+        24,
+        40
+      ],
+      "missed": 0,
+      "errors": 0
+    },
+    {
+      "banks": 2,
+      "length": 8,
+      "horizon": 144,
+      "free_bits": 208,
+      "vertices": 10705,
+      "max_degree": 17,
+      "deadlines": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88,
+        104,
+        120
+      ],
+      "missed": 0,
+      "errors": 0
+    }
+  ],
+  "density": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ]
+}

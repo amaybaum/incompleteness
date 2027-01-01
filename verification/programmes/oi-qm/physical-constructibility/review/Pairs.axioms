@@ -1,0 +1,4 @@
+'PC.Pairs.pair_exists' depends on axioms: [propext, Quot.sound]
+'PC.Pairs.double' depends on axioms: [propext, Quot.sound]
+'PC.Pairs.same_response' does not depend on any axioms
+'PC.Pairs.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

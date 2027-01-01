@@ -1,0 +1,204 @@
+{
+  "adjacent": {
+    "checks": 382,
+    "error_weights": [
+      85,
+      107
+    ],
+    "first_possible_disturbance": null,
+    "strata": [
+      [
+        0,
+        382,
+        0
+      ],
+      [
+        1,
+        381,
+        1
+      ],
+      [
+        1,
+        381,
+        1
+      ],
+      [
+        1,
+        381,
+        1
+      ],
+      [
+        2,
+        380,
+        2
+      ]
+    ],
+    "vertices": 484
+  },
+  "laws": {
+    "cap_laws": 35959,
+    "cap_points": 8554,
+    "decoder_trials": 379392,
+    "exterior_selection_events": 15,
+    "hidden_selection": [
+      4,
+      16
+    ]
+  },
+  "menus": [
+    {
+      "checks": 59,
+      "error_weights": [
+        27,
+        22
+      ],
+      "first_possible_disturbance": 9,
+      "strata": [
+        [
+          0,
+          59,
+          0
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          2,
+          57,
+          2
+        ]
+      ],
+      "vertices": 77
+    },
+    {
+      "checks": 59,
+      "error_weights": [
+        39,
+        30
+      ],
+      "first_possible_disturbance": 9,
+      "strata": [
+        [
+          0,
+          59,
+          0
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          2,
+          57,
+          2
+        ]
+      ],
+      "vertices": 77
+    },
+    {
+      "checks": 59,
+      "error_weights": [
+        35,
+        30
+      ],
+      "first_possible_disturbance": 9,
+      "strata": [
+        [
+          0,
+          59,
+          0
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          2,
+          57,
+          2
+        ]
+      ],
+      "vertices": 77
+    },
+    {
+      "checks": 59,
+      "error_weights": [
+        47,
+        38
+      ],
+      "first_possible_disturbance": 9,
+      "strata": [
+        [
+          0,
+          59,
+          0
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          1,
+          58,
+          1
+        ],
+        [
+          2,
+          57,
+          2
+        ]
+      ],
+      "vertices": 77
+    }
+  ],
+  "symplectic": {
+    "disturbance_cases": 18000,
+    "half": 8874,
+    "leaks_if_disturbed": 7092,
+    "maps": 720,
+    "only_X": 18,
+    "only_Y": 18,
+    "only_parity": 18,
+    "transparent_cases": 2370
+  }
+}

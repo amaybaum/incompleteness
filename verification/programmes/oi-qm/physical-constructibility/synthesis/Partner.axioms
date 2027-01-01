@@ -1,0 +1,3 @@
+'PC.Partner.difference' depends on axioms: [propext, Quot.sound]
+'PC.Partner.separating' depends on axioms: [propext, Quot.sound]
+'PC.Partner.translated' depends on axioms: [propext, Quot.sound]

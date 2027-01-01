@@ -1,0 +1,10 @@
+{
+  "one_vertex": {
+    "nonconstant": 4095,
+    "raw_zero": 1
+  },
+  "raw_tape_rank": 11,
+  "synthetic_log_length": 12,
+  "synthetic_vertices": 640,
+  "wider_failure_index": 3
+}
