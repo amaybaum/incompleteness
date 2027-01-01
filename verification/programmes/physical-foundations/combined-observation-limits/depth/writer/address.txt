@@ -1,0 +1,4 @@
+Seven-site ring, two ticks, two assigned sites, starts 16384
+X right, X left, Y right, Y left out of 256 [((128, 128, 128, 128), 29), ((128, 128, 128, 256), 3), ((128, 128, 256, 128), 3), ((128, 128, 256, 256), 1), ((128, 256, 128, 128), 12), ((256, 128, 128, 128), 12), ((256, 256, 128, 128), 4)]
+Weighted address comparisons 1476
+Directed two-site starts 8

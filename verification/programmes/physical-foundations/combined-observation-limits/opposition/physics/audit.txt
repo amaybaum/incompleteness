@@ -1,0 +1,12 @@
+Packets    16 starts restored. Ungated zero filler also restores 8 of 16.
+Rings      3 sites restoration and relay. 6 sites Y fair in every offsite current class.
+Ring 7     64 layouts at tick 2. Both ports X in 4, both Y in 1, crossed in 0.
+Time test  1024 starts with substitutions. Both ports X at 4, both Y at 5.
+Cubic      Two independent layouts work on both axial ports. A pooled layout reads XY.
+Effects    Perfect tables 16 affine and 32 separated. Mux at most 6 of 8 in each.
+Silence    52 possible raw affine silence masks. Two misses necessary and sufficient.
+Scalar     Marker, substitution, independent meters and audit on T = 4, 8, 16.
+Tables     All 16 on T = 8, 16, 32. Both rails, first arrivals, last hops and audit.
+Votes      3 arrays. All independent programme coefficients, relays and 4 live votes.
+Timing     First arrival at receptor and relay. Hits X 4/4 and Y 3/4, 32 hop controls.
+Vector     160 launches. Honest replies, flipped inputs, disabled gates, audit and return.

@@ -1,0 +1,14 @@
+Two solvers agree on 728 weighted starts over six worlds, 12 distinct losses.
+2 slots. Pre, post, fixed, latch and parity losses = 1/4, 1/4, 1/4, 1/4, 1/2
+3 slots. Pre, post, fixed, latch and parity losses = 1/8, 1/4, 1/4, 1/4, 0
+4 slots. Pre, post, fixed, latch and parity losses = 1/16, 1/4, 1/4, 1/4, 0
+Shared, announce and renew in binary order 000 to 111. Three slots, three reads = 1/8, 5/64, 1/16, 5/128, 0, 0, 0, 0
+3 slots. Improving latch loss 13/48.
+4 slots. Improving latch loss 23/96.
+Two latch ports separately and together = 1/2, 1/2, 0
+Weak readings 1. All fresh 1/5, gated 3/10, gated affinity 13/15.
+Weak readings 3. All fresh 13/125, gated 59/250, gated affinity 253/375.
+Weak readings 5. All fresh 181/3125, gated 1283/6250, gated affinity 5173/9375.
+Weak readings 7. All fresh 521/15625, gated 5903/31250, gated affinity 110893/234375.
+History-dependent tree through six slots. Loss 1787/16000, affinity 2099/5000.
+Eight pulse slots counting nonarrival. Loss 1/512.

@@ -1,0 +1,7 @@
+10000 four-input ternary channels with row denominator 3 and two sharpness checks
+135 maximal commuting row spaces on three carriers
+2300 adaptive continuation states including empty branches
+80 nonzero stock tables with weights in {0,1,2} checked for both losses
+Two correlated stocks, second with fair marginals, fixed loss 1/8 and adaptive loss 0
+255 nonempty codebooks on three bits with guessed tail 1/2 1/4 3/16 1/8 7/64 3/32 5/64 1/16
+128 six-site starts, six ticks, both decoders and current-only obstruction

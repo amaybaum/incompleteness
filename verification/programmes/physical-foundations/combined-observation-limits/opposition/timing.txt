@@ -1,0 +1,11 @@
+Ring. Both X at four and both Y at five, identities on ten independent rows.
+Twelve sites. X and Y on the first block at 3 and second at 6 across 15 independent rows.
+X Y R, first arrival, relay, correct 0 0 0 14 15 1
+X Y R, first arrival, relay, correct 0 0 1 18 19 1
+X Y R, first arrival, relay, correct 0 1 0 14 15 1
+X Y R, first arrival, relay, correct 0 1 1 16 17 1
+X Y R, first arrival, relay, correct 1 0 0 12 13 1
+X Y R, first arrival, relay, correct 1 0 1 12 13 0
+X Y R, first arrival, relay, correct 1 1 0 12 13 1
+X Y R, first arrival, relay, correct 1 1 1 12 13 1
+At most 7 of 8 under ordered affine first hits. No latch claimed.

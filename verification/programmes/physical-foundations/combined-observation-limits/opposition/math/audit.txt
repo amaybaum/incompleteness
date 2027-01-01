@@ -1,0 +1,11 @@
+Nonsingular alternating matrices on six coordinates 13888 with no cross-site witness 1
+Full recipients and affine starts 30576 histogram of certain arms [(0, 5685), (1, 4470), (2, 20421)]
+Seven-site availability [((0, 0, 0, 0), 29), ((0, 0, 0, 1), 3), ((0, 0, 1, 0), 3), ((0, 0, 1, 1), 1), ((0, 1, 0, 0), 12), ((1, 0, 0, 0), 12), ((1, 1, 0, 0), 4)]
+Six-point zero-sum sets through zero in five dimensions [((4, 4), 5208)]
+Affine adaptive relaxation with the source 258 laws
+Character tables excluding the zero character [[[None, -8, -12, 12], [-8, -4, 4, 8], [-12, 4, 8, -8], [12, 8, -8, -12]], [[10, -2, 6, -6], [-2, -2, 2, 2], [6, 2, 2, -2], [-6, 2, -2, 6]]]
+Complete stock recursion 387859 affine domains and 3343021 distinct bisections
+Independent retirement program across 512 starts positive weighted mistakes by stock label [(45, 4)]
+Raw and fair seven-digit adaptive costs (1, 1) fixed costs 15 15
+Order-two stationary mixture at nine digits paired loss 1313/6144 future loss 1/3
+All sixteen affine actions, both rails and relays at T = 8 and 16

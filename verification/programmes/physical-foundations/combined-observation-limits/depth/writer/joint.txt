@@ -1,0 +1,8 @@
+All invertible binary maps on four coordinates {'safe': 720, 'unsafe': 19440}
+Uniform best hit counts out of eight, multiplicities
+two current bits [((4, 4), 240), ((4, 8), 240), ((8, 4), 240)]
+two disjoint full sites [((4, 4), 144), ((4, 8), 288), ((8, 4), 288)]
+optimum total hits for stock weights [(('shared', (0, 1)), 8), (('shared', (1, 1)), 12), (('shared', (1, 3)), 28), (('split', (0, 1)), 8), (('split', (1, 1)), 12), (('split', (1, 3)), 28)]
+Mask circuits on product weights checked 4340
+Correlated exception, ordered losses 1/6 1/6 1/2
+Sparse finite stock minimum mask loss 1/8

@@ -1,0 +1,9 @@
+all 16 targets | 12 possible unions per group | perfection exactly for even parity
+all 52 affine silence sets | minimum 2 misses for either polarity
+balanced vote counts | N=1..16 | worst hits equal floor(3N/4)
+affine actions | T=8 | all 16 tables times 8 inputs, with relay
+leading path parities | C=4,8,16,32 | scales 1,2,4 | one lane
+four acts | T=8 | 2048 launches to tick 15 | 3 of 4 on every live input
+four acts | T=16 | 2048 launches to tick 23 | 3 of 4 on every live input
+backward vector cones | T=4 | 2048 launches | actuator, copy, audit and return
+backward vector cones | T=8 | 2048 launches | actuator, copy, audit and return
