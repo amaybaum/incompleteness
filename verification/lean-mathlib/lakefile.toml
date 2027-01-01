@@ -1,5 +1,5 @@
 name = "oibridge"
-defaultTargets = ["OIBridge"]
+defaultTargets = ["OIBridge", "VisibleCollapse"]
 
 # Pinned to the Mathlib tag whose own lean-toolchain is exactly the version above.
 [[require]]
@@ -9,3 +9,7 @@ rev = "v4.33.0"
 
 [[lean_lib]]
 name = "OIBridge"
+
+# Research modules for the visible-collapse comparison (#2168).
+[[lean_lib]]
+name = "VisibleCollapse"
