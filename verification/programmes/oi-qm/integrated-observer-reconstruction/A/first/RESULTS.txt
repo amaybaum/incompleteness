@@ -1,0 +1,125 @@
+## scatter.py
+1 Counter({'other': 2, 'left': 2})
+left ((-1,), 2, ('left', [[(-7, 2)], [(-8, 1), (-6, -1)]]))
+other ((-1,), 0, ('other', [[(31, -2)], [(-4, 1), (0, -1), (32, -2)]]))
+2 Counter({'other': 4, 'left': 4})
+left ((-1, -1), 2, ('left', [[(-7, 2)], [(-8, 1), (-6, -1)]]))
+other ((-1, -1), 0, ('other', [[(-3, -1), (1, 1), (31, -2)], [(-4, 1), (0, -1), (32, -2)]]))
+3 Counter({'other': 18, 'left': 6})
+left ((-1, -1, -1), 2, ('left', [[(-7, 2)], [(-8, 1), (-6, -1)]]))
+other ((-1, -1, -1), 0, ('other', [[(-3, -1), (1, 1), (31, -2)], [(-4, 1), (-2, -1), (0, -1), (2, 1), (32, -2)]]))
+4 Counter({'other': 35, 'overflow': 20, 'left': 17})
+left ((-1, -1, -1, -1), 2, ('left', [[(-7, 2)], [(-8, 1), (-6, -1)]]))
+other ((-1, -1, -1, -1), 0, ('other', [[(-3, -1), (-1, 1), (1, 1), (3, -1), (31, -2)], [(-4, 1), (-2, -1), (0, -1), (2, 1), (32, -2)]]))
+overflow ((-1, -1, 1, -1), 0, 'overflow')
+5 Counter({'other': 131, 'left': 48, 'overflow': 37})
+left ((-1, -1, -1, -1, -1), 2, ('left', [[(-7, 2)], [(-8, 1), (-6, -1)]]))
+other ((-1, -1, -1, -1, -1), 0, ('other', [[(-3, -1), (-1, 1), (1, 1), (3, -1), (31, -2)], [(-4, 1), (-2, -1), (2, 1), (4, -1), (32, -2)]]))
+overflow ((-1, -1, -1, -1, 1), 0, 'overflow')
+## cross.py
+0 -1 ((-2, -1), (-2, 1), 2, [[(-15, -2), (15, 2)], [(-16, -2), (16, 2)]])
+0 1 (None, None, 3, [[(-7, -1), (-5, 1), (5, 1), (7, -1)], [(-6, 2), (6, 2)]])
+2 -1 (None, None, 3, [[(-13, -2), (-11, -1), (-9, -1), (-7, -1), (-5, 1), (-3, -1), (-1, 1), (1, -1), (3, 1)], [(-14, -2), (-6, 1), (-4, -1), (-2, 1), (0, -1), (2, 1)]])
+2 1 ((0, 1), (-2, 1), 2, [[(-15, -2), (15, 2)], [(-16, -2), (14, -1), (16, 1)]])
+4 -1 (None, None, 3, [[(-1, -1), (1, 1), (3, -1), (5, 1), (7, -1), (9, -1), (11, -1), (13, -1), (15, 1)], [(-2, 1), (0, -1), (2, 1), (4, -1), (6, 1), (8, -1), (10, -1), (12, -1), (14, -2)]])
+4 1 ((-4, 1), (4, 1), 2, [[(-13, -2), (15, 1), (17, -1)], [(-14, -2), (16, 2)]])
+6 -1 ((-2, -1), (4, 1), 2, [[(-13, -2), (15, 2)], [(-14, -2), (16, 2)]])
+6 1 (None, None, 3, [[(-5, -1), (-3, 1), (5, 1), (7, -1)], [(-4, 2), (6, 2)]])
+8 -1 (None, None, 3, [[(-11, -2), (-9, -1), (-7, -1), (-5, -1), (-3, 1), (-1, -1), (1, 1), (3, -1)], [(-12, -2), (-4, 1), (-2, -1), (0, 1), (2, -1), (4, 1)]])
+8 1 ((0, 1), (4, 1), 2, [[(-13, -2), (15, 2)], [(-14, -2), (14, -1), (16, 1)]])
+10 -1 (None, None, 3, [[(-1, -1), (1, 1), (3, -1), (5, 1), (7, -1), (9, -1), (11, -1), (13, -1), (15, 1)], [(0, -1), (2, 1), (4, -1), (6, 1), (8, -1), (10, -1), (12, -1), (14, -2)]])
+10 1 ((-4, 1), (10, 1), 2, [[(-11, -2), (15, 1), (17, -1)], [(-12, -2), (16, 2)]])
+## phase.py
+(((0, -1), (1, 1)), ((0, -1), (2, 1))) (0, (((0, 1), (0, 1)), (1, 1, 0, 0), -6, [(-3, -1), (-3, -1), (-2, 1), (-2, 1)]), (((1, -1),), (-1, 0, -1, 0), -1, [(-1, -1), (-2, 1), (-1, -1), (-2, 1)]))
+(((0, -1), (2, 1)), ((1, -1), (2, 1))) (0, (((0, 1), (0, 1)), (0, 0, -1, -1), -7, [(-3, -1), (-3, -1), (-4, 1), (-4, 1)]), (((2, -1),), (1, 0, 1, 0), -3, [(0, -1), (1, 1), (0, -1), (1, 1)]))
+pairs 6
+with trailer 0
+## fixed.py
+pairs 0
+with trailer 0
+## trailing.py
+found 0
+## wider.py
+found 0
+## encounter.py
+found 0 distinct codes []
+## optional.py
+found 0 distinct codes []
+## optionalx.py
+found 0 distinct codes []
+## shape.py
+step 1 4
+step 2 13
+step 3 50
+step 4 245
+((-2,), (1, -1))
+((-1,), (0, -2))
+((1,), (-1, 0))
+((1,), (0, 1))
+((), (1,))
+## drain.py
+axial example both bits 1 request x
+-2 [(-3, -1), (3, -1)]
+-1 []
+0 [(-3, 1), (-1, 1), (3, 1), (5, 1)]
+1 [(-2, 1), (4, 1)]
+2 [(-3, -1), (-1, -1), (3, -1), (5, -1)]
+3 [(-4, 1), (-2, -2), (2, 1), (4, -2)]
+4 [(-3, 1), (-1, -1), (3, 1), (5, -1)]
+5 [(-2, 2), (4, 2)]
+6 [(-1, 2), (5, 2)]
+7 [(-2, -1), (0, 1), (4, -1), (6, 1)]
+8 [(-1, -2), (5, -2)]
+9 [(-2, -1), (0, -1), (2, -1), (6, -2)]
+10 [(-1, 1), (1, -1), (5, 1), (7, -1)]
+11 [(0, 2), (6, 2)]
+12 [(1, 2), (7, 2)]
+13 [(0, -1), (2, 1), (6, -1), (8, 1)]
+14 [(1, -2), (7, -2)]
+44 [(11, -2), (17, -2)]
+45 [(12, -2), (18, -2)]
+46 [(11, 1), (13, -1), (17, 1), (19, -1)]
+exhaustive stages 1 hits on last [4, 4] per request out of 4
+exhaustive stages 2 hits on last [32, 32] per request out of 32
+exhaustive stages 3 hits on last [256, 256] per request out of 256
+## controls.py
+prior stationary 8 reserve False intervals [4] [[4, 4], [16, 16]]
+prior stationary 8 reserve False intervals [8] [[4, 4], [7, 7]]
+prior stationary 8 reserve True intervals [5, 5] [[4, 4], [32, 32], [40, 40]]
+prior stationary 8 reserve False intervals [5] [[4, 4], [16, 16]]
+prior calibration 16 reserve 0 interval 4 second per defect [[13, 13], [16, 16]]
+prior calibration 16 reserve 0 interval 8 second per defect [[8, 8], [8, 8]]
+prior calibration 16 reserve 0 interval 5 second per defect [[16, 16], [16, 16]]
+prior calibration 16 reserve 1 interval 5 second per defect [[32, 32], [32, 32]]
+stripe 8 affine False omit () stages 2 first 44422422 all hits [36, 36]
+stripe 8 affine False omit (-2,) stages 1 first 44444444 all hits [2, 2]
+stripe 8 affine False omit (0,) stages 1 first 44444444 all hits [2, 2]
+stripe 8 affine False omit (3,) stages 1 first 44422422 all hits [4, 4]
+stripe 8 affine False omit (4,) stages 1 first 44433433 all hits [2, 2]
+stripe 8 affine False omit (5,) stages 1 first 44433433 all hits [2, 2]
+stripe 8 affine False omit (9,) stages 1 first 33311311 all hits [0, 0]
+stripe 8 affine False omit (0, 3, 4, 5) stages 1 first 44444444 all hits [2, 2]
+stripe 8 affine False omit (9, 11) stages 1 first 33311311 all hits [0, 0]
+stripe 2 affine True omit () stages 2 first 00111100 all hits [18, 18]
+stripe 8 affine True omit () stages 2 first 00777766 all hits [0, 0]
+## leaner.py
+axial q 8 omit () scores /4,32,256 [[4, 4], [32, 32], [256, 256]]
+dense q 8 omit () scores /4,32,256 [[4, 4], [32, 32]]
+dense q 8 omit (-4,) scores /4,32,256 [[2, 2], [18, 18]]
+dense q 8 omit (-3,) scores /4,32,256 [[2, 2], [16, 16]]
+dense q 8 omit (0,) scores /4,32,256 [[2, 2], [16, 16]]
+dense q 2 omit () scores /4,32,256 [[2, 2], [16, 16]]
+## audit.py
+13 local phase identities true, outside [-3,9] zero
+minimum same-launch separation, distinct-centre pulses in lag units 16 interlaunch 28
+short launch bit 0 states in + and - direction [[[(0, -2)], [(1, -2)]], [[(0, -2)], [(-1, -2)]]]
+short launch bit 1 states in + and - direction [[[(0, -2)], [(-1, 1), (1, -1)]], [[(0, -2)], [(-1, -1), (1, 1)]]]
+initial small lag probe, positions -4..4 [(3, 1, [0, 0, 0, 0, 0, -2, 0, 0, 0]), (5, -1, [0, 0, 0, 1, 0, -1, 0, 0, 0])]
+omit None by word (answer,quiet pair) [(True, True), (True, True), (True, True), (True, True), (True, True), (True, True), (True, True), (True, True)]
+omit 3 by word (answer,quiet pair) [(True, False), (True, False), (True, False), (True, False), (True, False), (True, False), (True, False), (True, False)]
+omit 11 by word (answer,quiet pair) [(True, False), (True, False), (True, False), (True, False), (True, False), (True, False), (True, False), (True, False)]
+diagnostic second application to classical register, length 1 all words 8
+diagnostic second application to classical register, length 2 all words 64
+diagnostic second application to classical register, length 4 all words 4096
+## archive.py
+Two pairs read at tick 52, correct digits 256 of 256
