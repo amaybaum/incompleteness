@@ -1,0 +1,10 @@
+scalar T=4 | 128 assignments, checked to tick 8
+nonlinear T=4 | 2048 assignments, checked to tick 6
+scalar T=8 | 128 assignments, checked to tick 16
+nonlinear T=8 | 2048 assignments, checked to tick 10
+scalar T=16 | 128 assignments, checked to tick 32
+nonlinear T=16 | 2048 assignments, checked to tick 18
+one phase pair | 256 affine maps times 16 fixed binary tables
+best hits out of 8 by number of source images {1: 4, 2: 6, 4: 6}
+arbitrary packing | 256 maps times 4 shifts times 16 tables
+best hits out of 8 with arbitrary packing 7

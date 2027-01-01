@@ -1,0 +1,14 @@
+Contact images 128. Installed requests 32 correct, 128 quiet under a single suppression.
+Four ticks, all 255 nonempty uniform supports. Delaying the first contact improves 62 optima.
+2 ticks. G for iid, shared, period 3 and sticky = 1/2, 1/2, 1/2, 1/2
+3 ticks. G for iid, shared, period 3 and sticky = 1/2, 0, 1/2, 1/4
+4 ticks. G for iid, shared, period 3 and sticky = 1/2, 0, 1/2, 1/4
+5 ticks. G for iid, shared, period 3 and sticky = 1/2, 0, 0, 1/4
+6 ticks. G for iid, shared, period 3 and sticky = 1/2, 0, 0, 1/4
+Stationary three-tick certainty flag. 4 of 12 accepted, all correct.
+1 waste readings. Independent noise 1/4, replayed noise 1/4.
+3 waste readings. Independent noise 5/32, replayed noise 1/4.
+5 waste readings. Independent noise 53/512, replayed noise 1/4.
+7 waste readings. Independent noise 289/4096, replayed noise 1/4.
+One to four messages. Optimal losses = 1, 1/2, 1/4, 0
+Four visible tape cells. 65535 codebooks match the prefix optimum at every K from 1 to 16.

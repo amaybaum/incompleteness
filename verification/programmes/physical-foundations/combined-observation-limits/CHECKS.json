@@ -1,0 +1,86 @@
+[
+  {
+    "source": "depth/writer/Joint.lean",
+    "sha256": "a83e665f5c4642c7aebdd7eba6a9c13fce6e9e47367bbd2aad52835e5a9d5663",
+    "exit": 0,
+    "stdout_sha256": "38cad51a5d713f560c96a7a8adfcb1c8cc6da958d0dab30475b7be1d34a269b4",
+    "printed": [
+      "fixedAcross",
+      "oneLost",
+      "twoPorts",
+      "oldPair",
+      "leaf",
+      "combine",
+      "localLaws",
+      "reciprocal_iff"
+    ],
+    "inventory": [
+      "'JointAccess.fixedAcross' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JointAccess.oneLost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JointAccess.twoPorts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JointAccess.oldPair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JointAccess.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JointAccess.combine' depends on axioms: [propext, Quot.sound]",
+      "'JointAccess.localLaws' depends on axioms: [propext, Quot.sound]",
+      "'JointAccess.reciprocal_iff' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/writer/Ring.lean",
+    "sha256": "088087c0d4386554b491f2a0a5fcad3f93b1c6d716fa094b0c9b490740effa06",
+    "exit": 0,
+    "stdout_sha256": "a18efe70064d017b26d11eb4e5359532091909037bb178eaabb09333263d5088",
+    "printed": [
+      "relay",
+      "conserve",
+      "allTimes"
+    ],
+    "inventory": [
+      "'CommonRing.relay' does not depend on any axioms",
+      "'CommonRing.conserve' depends on axioms: [propext, Quot.sound]",
+      "'CommonRing.allTimes' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  {
+    "source": "depth/writer/joint.py",
+    "sha256": "06fa81975efcf2c937295b30f90660c019c6ce3b544d08bbabe67365613f09ba",
+    "exit": 0,
+    "stdout_sha256": "9049dcee27f91228dd32ac2ddd8b8c47f476e69e789b8e6a385bbde927a74866",
+    "matched": "depth/writer/joint.txt"
+  },
+  {
+    "source": "depth/writer/lanes.py",
+    "sha256": "7c809ab02935476254536763cbb0a7bc11ee821d11fce8894cca2704667afa69",
+    "exit": 0,
+    "stdout_sha256": "91b9ec41e56502be828d4f991ab4ca785ac2ea607cec7a0f95b2c556dfbdb2dc",
+    "matched": "depth/writer/lanes.txt"
+  },
+  {
+    "source": "depth/writer/probe.py",
+    "sha256": "5d802c24438738749678670e504a881a9fdb651cc4af41606c1be3520476d746",
+    "exit": 0,
+    "stdout_sha256": "21dff282e2d315af1d9e3f49feabac3e00101c3b2960dadf2593d6cd188079a7",
+    "matched": "depth/writer/probe.txt"
+  },
+  {
+    "source": "exploration/A/check.py",
+    "sha256": "ee5059ee7ba889f70b1663386f0fac87a3915cd54c22f7731c41afc5c76cc4c7",
+    "exit": 0,
+    "stdout_sha256": "33f8dfd3d478d8e9c3ebfb292d7e5a983eb237295912c69d98ddd69009d58ac5",
+    "matched": "exploration/A/check.txt"
+  },
+  {
+    "source": "exploration/B/check.py",
+    "sha256": "105c026e869f1e890507ecdac9c6001d13480f979bc42ee1e2e612cc1819da87",
+    "exit": 0,
+    "stdout_sha256": "eb406f6bc497e0669c84a1794dd572b94419ff78363a3c479b9d3a781573a2df",
+    "matched": "exploration/B/check.txt"
+  },
+  {
+    "source": "exploration/C/check.py",
+    "sha256": "bc6789a830e27ef06e6a91a84fc5fd8063299ce8b85ee85a0ccc31fd5b0b4d6f",
+    "exit": 0,
+    "stdout_sha256": "c2eb3fc724dc5ad904e195646ef51a5b5030f0c04d802b1ae1cc38797d2ec777",
+    "matched": "exploration/C/check.txt"
+  }
+]
