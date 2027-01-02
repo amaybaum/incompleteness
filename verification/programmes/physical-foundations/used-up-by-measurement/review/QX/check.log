@@ -1,0 +1,40 @@
+== python3 qx1.py
+1. ledger rebuilt: 60 complete descriptions
+2. one-to-one contact on carriers (60) x fresh cell (2 x 60), all 15 questions a permutation of 7200: True ; with a blank cell (x = 0) it is the ledger law, both conditions kept
+   the used cell of ONE contact holds the whole old description: starts told apart by reading it: 60
+   cells with unknown content: same question again, same answer? {True: 38880, False: 177120}  -> repetition fails
+   ledger contact at a known push: 60 descriptions -> {0: 12, 1: 12}
+3. known pushes, ADAPTIVE tests: most different records with 1..5 questions: [2, 4, 4, 4, 4] ; kinds of sets met: 395
+4. forbidden fours (no_common_single, any square): 90 , forbidden threes: 20 ; largest set of settlings free of both: 6 number 60
+5. two_boxes constants (far letter X, Z on the copy): 0 0 ; the pair's own two lines through YY: 1  -> four certain comparisons: own sum 1, beside a copy 0: NO such pair in the quantum rule
+6. largest S on a grid of step 1/20 allowed beside an independent copy: 2.8000000000000003 (2 sqrt 2 = 2.8284 )
+7. families of k settlings that one hidden state may share (k: number): {4: 600, 5: 72, 6: 0}
+[cpu 1.39 s; QX so far 245.06 s]
+== QX.lean (imports Copies, Shuffle, Capacity of line Q)
+'QX.no_reversible_without_blanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QX.none_beside_copy' does not depend on any axioms
+'QX.copies_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QX.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.17 s; QX so far 252.23 s]
+== line Q recompiled, files unchanged
+Capacity, Shuffle, Copies: no error, standard axioms (36.1 + 5.7 + 5.5 s)
+'Q.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q.cap_of_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.71 s; QX so far 103.24 s]
+[cpu 26.81 s; QX so far 130.05 s]
+[cpu 21.38 s; QX so far 151.43 s]
+[cpu 20.35 s; QX so far 171.78 s]
+[cpu 21.03 s; QX so far 192.81 s]
+[cpu 22.38 s; QX so far 215.19 s]
+'Q.Box.box_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.02 s; QX so far 221.21 s]
+CapWeak, Bench, family.py, check.py, access.py, boxes.py: read, not rerun
+== native link
+Build, Final, Control recompiled against the supplied modules; Build and Final byte-identical; native, native_plain, common_inhabited, square_in_qubits: standard axioms
+CellsTwo (source blob at 0fb48b86) recompiled: byte-identical under the same file path; CellsLinks recompiled without error; Native.lean equals the blob at 1d6a1c4f
+axioms printed by the reviewer (Control.lean with four print lines added):
+'native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'native_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'common_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'square_in_qubits' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.48 s; QX so far 257.71 s]

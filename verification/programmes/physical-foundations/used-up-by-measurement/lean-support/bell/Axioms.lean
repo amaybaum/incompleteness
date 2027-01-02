@@ -1,9 +1,9 @@
-import Needed
-/-! Collects the axioms of every constant of the four modules and prints the main statements. -/
+import NotEmpty
+/-! Collects the axioms of every constant of the five modules and prints the main statements. -/
 open Lean Elab Command
 run_cmd do
   let env ← getEnv
-  for m in [`ClosedWorld, `Bell, `Rounded, `Needed] do
+  for m in [`ClosedWorld, `Bell, `Rounded, `Needed, `NotEmpty] do
     let some i := env.getModuleIdx? m | throwError m!"no module {m}"
     let names := env.header.moduleData[i.toNat]!.constNames
     let mut thm : Nat := 0; let mut bad := #[]; let mut ax : Nat := 0
@@ -23,3 +23,4 @@ open ClosedWorld
 #print axioms independence_needed
 #print axioms locality_needed
 #print axioms counting_needed
+#print axioms not_empty

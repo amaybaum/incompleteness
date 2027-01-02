@@ -1,0 +1,64 @@
+== t1.py
+one device, 512 histories, stripes : wrong selections 0 wrong record looks 0
+one device, 512 histories, random values outside the rod : wrong selections 0 wrong record looks 0
+all four slots asked: BOTH facts answered in every cycle, 512 of 512
+hand, one device: wrong 0 of 512
+== t2.py rest
+one cycle, all 128: bad 0
+four cycles, raw rule, 512 random histories: bad 0
+two cycles, random values outside 11x5 columns, 512 random histories: bad 0
+supply spacings (240, 240, 240) : bad 512 of 512
+supply spacings (238, 240, 240) : bad 512 of 512
+supply spacings (240, 240, 242) : bad 512 of 512
+== t2.py pairs 0
+two cycles, raw rule: 16384 histories, bad 0
+== t3.py
+equal supply (240, 240, 240) : histories with any answer in cycles 0,1,2: [512, 0, 0]  any act: [512, 136, 112]
+equal supply (240, 240, 242) : histories with any answer in cycles 0,1,2: [512, 0, 0]  any act: [512, 249, 255]
+question by a hand near device 1, two devices, three cycles: bad 297 of 512
+late choice: first flip that differs at slice 259 ; first slice at which the two worlds differ 259 ; answers [[33, 83, 265, 315], [33, 83, 301, 351]] acts [[93, 337], [93, 411]]
+third reader: patterns in the lane 16 ; patterns that leave question or answer open 0
+[((0, 12, 50, 62), [(0, 1)]), ((0, 12, 50, 64), [(0, 1)]), ((0, 12, 52, 64), [(0, 1)]), ((0, 14, 50, 64), [(0, 0)]), ((0, 14, 50, 66), [(0, 0)]), ((0, 14, 52, 64), [(0, 1)]), ((0, 14, 52, 66), [(0, 0)]), ((0, 16, 52, 66), [(0, 0)]), ((24, 36, 74, 86), [(1, 1)]), ((24, 36, 74, 88), [(1, 1)]), ((24, 36, 76, 88), [(1, 1)]), ((24, 38, 74, 88), [(1, 0)]), ((24, 38, 74, 90), [(1, 0)]), ((24, 38, 76, 88), [(1, 1)]), ((24, 38, 76, 90), [(1, 0)]), ((24, 40, 76, 90), [(1, 0)])]
+   first half only: open patterns [((0, 14), [(0, 0), (0, 1)]), ((24, 38), [(1, 0), (1, 1)])]
+120 cycles, 512 random histories, lanes: bad 0 ; shield broken False
+== t4.py
+one device, three cycles, all 512: lead L, wrong answers, histories whose question lane does NOT show question and answer (distance 12 for 1, 14 for 0)
+  L 3 : 0 448
+  L 5 : 0 448
+  L 6 : 0 0
+  L 7 : 0 0
+  L 8 : 0 0
+  L 9 : 0 0
+  L 10 : 0 0
+  L 11 : 0 0
+  L 12 : 0 0
+  L 13 : 64 128
+  L 14 : 64 128
+  L 20 : 192 256
+two devices, three cycles, 512 random histories: lead L, histories with a wrong or missing answer or act
+  L 5 : answers wrong 0  answers or acts wrong 297
+  L 6 : answers wrong 0  answers or acts wrong 0
+  L 7 : answers wrong 0  answers or acts wrong 0
+  L 8 : answers wrong 0  answers or acts wrong 0
+  L 10 : answers wrong 0  answers or acts wrong 0
+  L 12 : answers wrong 0  answers or acts wrong 0
+  L 14 : answers wrong 0  answers or acts wrong 0
+  L 16 : answers wrong 0  answers or acts wrong 0
+  L 18 : answers wrong 19  answers or acts wrong 24
+  L 19 : answers wrong 31  answers or acts wrong 197
+  L 20 : answers wrong 31  answers or acts wrong 197
+  L 24 : answers wrong 512  answers or acts wrong 512
+== t5.py
+question hand 10 below device 1, plan hand 6 above device 2: bad 182 of 512
+question hand 10 below device 1, plan hand 10 above device 2: bad 182 of 512
+question hand 10 below device 1, plan hand 20 above device 2: bad 182 of 512
+question hand 10 below device 1, plan hand 40 above device 2: bad 0 of 512
+question hand 10 below device 1, plan hand 44 above device 2: bad 0 of 512
+question hand 10 below device 1, plan hand 48 above device 2: bad 0 of 512
+question hand 10 below device 1, plan hand 50 above device 2: bad 0 of 512
+question hand 10 below device 1, plan hand 56 above device 2: bad 0 of 512
+question hand 10 below device 1, plan hand 64 above device 2: bad 0 of 512
+question hand 10 below device 1, plan hand 80 above device 2: bad 12 of 512
+predicted for a near plan hand 182 of 512
+both by hand (10, 50), ALL pairs of cycles: bad 0 of 16384
+the same, random values outside 11x5 columns, 512: bad 0

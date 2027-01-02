@@ -1,0 +1,10 @@
+exchange of contacts: cases 34096 , different 0 , chances not adding to 1: 0
+S = 14/5 ; means 4/5 4/5 3/5 -3/5
+both joint answers together have the means c(Z,b)c(Z,d), c(X,b)c(X,d); their own law never depends on the far questions: True
+asked twice, same joint answers: True
+S of the two FAR carriers sorted by the joint answers: 14/5 ; control, joint contact leaves far partners alone: 0
+control, exchange test when the joint contact leaves far partners alone: different cases 384
+hidden direction of the far half after A asks Z or X: {(-5, 0), (5, 0)} {(0, -5), (0, 5)}
+direction (4, 3) : S = 14/5 , smallest joint chance 0
+direction (4, 4) : S = 16/5 , smallest joint chance -7/100
+direction (5, 5) : S = 4 , smallest joint chance -1/4

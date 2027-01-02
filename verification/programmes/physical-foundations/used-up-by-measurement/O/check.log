@@ -79,6 +79,16 @@ one device, choice by hand, raw rule, random outside the rod : bad 0 of 64
 chain, random outside the rod of 11x5 columns: bad 0 of 3
 == far.py
 second device at height 250: bad 0 of 64
+== hands.py
+question hand 10 below device 1, plan hand 50 above device 2, all 16384 pairs: bad 0 shield broken 0
+single cycles, question hand 5 below: bad 32 | plan hand 10 above: bad 16 | 20: 16 | 30: 0 of 128
+one device, hand 5 below: wrong selection 0 , record at height 40 without the right answer 448 of 512
+one device, hand 10 below: wrong selection 0 , record at height 40 without the right answer 0 of 512
+all four slots asked: both facts wrong in 0 of 512
+equal spacings 240: histories with any answer after cycle 0: 0 of 256; with any act after it: 110
+above device 2: smaller distance of the two pairs -> answers {14: {0}, 12: {1}}
+== raw3.py
+two hands, raw rule, random outside the rod: bad 0 of 4
 == faults.py
 one device | question signal missing | cycles 0..3 right/missing/false: [[200, 0, 0], [104, 96, 0], [200, 0, 0], [200, 0, 0]]
 one device | fact signal missing | cycles 0..3 right/missing/false: [[200, 0, 0], [116, 84, 0], [200, 0, 0], [200, 0, 0]]

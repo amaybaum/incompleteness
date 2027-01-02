@@ -17,4 +17,13 @@ Research record for issue #2179. Nothing here is adopted: no manuscript, premise
 
 ## State
 
-First returns of all three lines and of the Lean support are in. **Their separate review is running; treat every statement as provisional until the assessment exists.** The coordinator's own first account for line S (`coordinator/ACCOUNT0.md`, sealed before any return; SHA-256 `b50b72e552faa999fa997a754427f93479152d8692790664b7d3916adf98b979`) is kept as written.
+All lines, their separate criticism, the joint comparison and the final reading are finished. **Read [the assessment](ASSESSMENT.md) first;** it answers the owner's twelve questions and names every condition.
+
+| Folder | Content |
+|---|---|
+| `S/`, `Q/`, `O/` | reports in their corrected form, second and third stages, replies to criticism, programs, Lean |
+| `lean-support/` | Bell's limit for the rounded rule, the native link of #2178, the audit of all Lean statements, the critique of the assessment |
+| `review/` | the three opponents and the final reader |
+| `coordinator/` | the coordinator's own first account, sealed before any return (SHA-256 `b50b72e552faa999fa997a754427f93479152d8692790664b7d3916adf98b979`) |
+
+The first returns, before criticism, are at commit `506e719b71c6d590e7fc9073fea9c40dec01e100`.

@@ -1,0 +1,10 @@
+condition = survivors with H, file 10 : True 1225
+condition = survivors with H, file 11 : True 1225
+contact (q1+q2, p1+p2) on one carrier, 0 on the other: allowed True
+L*, x = 3 , mark "spent" kept: True ; difference of B's lists: 0.0
+L*, x = 3 , mark "spent" kept: False ; difference of B's lists: 0.625
+L*, x = 4 , mark "spent" kept: True ; difference of B's lists: 0.0
+L*, x = 4 , mark "spent" kept: False ; difference of B's lists: 0.75
+noise cell: one-to-one True
+noise cell: S = 4.0 , copies repeatable True , note and cell together show A's setting True
+history: runs 131072 , S = 4.0 , all side conditions right

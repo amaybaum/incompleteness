@@ -1,5 +1,5 @@
 import Rounded
-/-! Which hypotheses of `rounded_bell` are needed: three small worlds of the actual rounded rule (any `q ≥ 2`). -/
+/-! Which hypotheses of `rounded_bell` are needed: two small worlds of the actual rounded rule (any `q ≥ 2`) and one table of counted runs. -/
 open MeasureTheory Set
 open scoped ENNReal
 noncomputable section

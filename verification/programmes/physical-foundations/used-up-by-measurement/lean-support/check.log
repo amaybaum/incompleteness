@@ -18,6 +18,7 @@ ClosedWorld: 151 constants, 84 theorems, axioms declared 0, outside the standard
 Bell: 25 constants, 21 theorems, axioms declared 0, outside the standard three []
 Rounded: 53 constants, 32 theorems, axioms declared 0, outside the standard three []
 Needed: 52 constants, 39 theorems, axioms declared 0, outside the standard three []
+NotEmpty: 4 constants, 3 theorems, axioms declared 0, outside the standard three []
 'ClosedWorld.bell_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedWorld.bell_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedWorld.rounded_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -25,6 +26,8 @@ Needed: 52 constants, 39 theorems, axioms declared 0, outside the standard three
 'ClosedWorld.independence_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedWorld.locality_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClosedWorld.counting_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.not_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+(second run, after NotEmpty.lean was added and a comment in Needed.lean corrected: Needed, NotEmpty and Axioms only)
 
 # Native part: blob comparison of the pinned OIBridge files with commit 0fb48b86
 47 of 47 files equal
@@ -56,3 +59,11 @@ OIBridge.CellsLinksModel: 90 constants, 67 theorems, axioms declared 0, opaque 0
 'native_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'common_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
 'square_in_qubits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# audit/Extra.lean
+'one_to_one_is_not_enough' depends on axioms: [propext, Quot.sound]
+# S/Silent.lean and S/World.lean compiled again: no error, no sorry; all named theorems use at most propext, Classical.choice, Quot.sound
+
+# audit/Pairs.lean (imports TwoCopies.lean of OX/copies, compiled again here without change)
+'TwoCopies.four_beside_coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.ordinary_meets_all' depends on axioms: [propext, Classical.choice, Quot.sound]

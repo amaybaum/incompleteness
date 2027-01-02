@@ -2,7 +2,7 @@
 
 **Answer.** Both hold. (A) In the rounded rule, for every number of cell values, two laboratories out of each other's reach have |S| ≤ 2, also from correlated starts, as long as the setting pair is independent of everything else the answers can depend on. That condition can't be dropped. (B) The theorem `native` is sound, complete in its construction and not empty. It remains an implication: no classical rule is shown to meet its assumptions.
 
-All Lean here: Lean 4.33.0, Mathlib v4.33.0, no sorry, no native_decide, every constant checked for axioms (`propext`, `Classical.choice`, `Quot.sound` only). Output: `check.log`. CPU 337 s.
+All Lean here: Lean 4.33.0, Mathlib v4.33.0, no sorry, no native_decide, every constant checked for axioms (`propext`, `Classical.choice`, `Quot.sound` only). Output: `check.log`. CPU 357 s. An independent opponent reran the Bell part; his two corrections and his example are included.
 
 ## A. Bell limit (`bell/`)
 
@@ -12,12 +12,14 @@ All Lean here: Lean 4.33.0, Mathlib v4.33.0, no sorry, no native_decide, every c
 
 | Hypothesis | Exact form | Needed? |
 |---|---|---|
-| Preparation | any law of the whole infinite world at tick 0; each of the four setting pairs has a positive chance | positivity only makes S meaningful |
+| Preparation | any law of the whole infinite world at tick 0; each of the four setting pairs has a positive chance | yes, for a meaning: the formula would give a missing pair the value 0, and constant answers would then reach 3 [proof] |
 | Locality and timing | answer A is read at tick T from a finite region more than T steps from SB; same for B and SA | yes: `locality_needed`, S = 4 |
 | Setting independence | the other cells that can matter have the same law for all four setting pairs (`SameRest`) | yes: `independence_needed`, S = 4 |
 | Accounting | every run with the given settings is counted, with some answer ±1 | yes: `counting_needed` [Lean, finite count], S = 4 if runs are discarded by a local test |
 
-The two counterexamples in the first "yes" rows live in the rounded rule itself, for every q ≥ 2. In `independence_needed` both locality conditions hold, each setting pair has chance exactly 1/4, and one cell next to B depends on both settings. They are supplied starts, not starts that the rule is shown to produce.
+The counterexamples for locality and for setting independence live in the rounded rule itself, for every q ≥ 2. In `independence_needed` both locality conditions hold, each setting pair has chance exactly 1/4, and one cell next to B depends on both settings. They are supplied starts, not starts that the rule is shown to produce.
+
+**The hypotheses can hold together** [Lean, `NotEmpty.lean`, by the opponent; compiled again here]. For every q ≥ 2 there is a start in the rounded rule that meets every hypothesis of `rounded_bell` and reaches S = 2 (with constant answers). So the theorem isn't empty and its bound can't be lowered.
 
 **Not needed by the proof:** independent cells, a finite world, a reversible rule, deterministic devices (noise can be part of the rest, `bell_core`), fair settings, or settings independent of each other.
 
@@ -29,7 +31,7 @@ So correlated starts as such don't get past 2. Only a correlation between the se
 
 **Limits.** `rounded_bell` wants both settings at one tick and takes a setting to be the full contents of its cells. `bell_rest` covers settings at different ticks, but then the split into setting and rest must be given. The repaired robust form (`fresh_bell_robust`) and the many-run bound (`Runs.budget`) of #2149 weren't instantiated. S is a mean over the start law, not the count in one history.
 
-**Two perspectives.** *Outside analyst:* range, `SameRest` and the bound are statements about the complete description. *Inhabitants:* the bound covers every yes/no reading of finite regions, so better instruments or larger finite composite devices within the distances don't help. This step is proved, because devices are part of the start. Inhabitants can estimate S from records; they can't in general check `SameRest`, which speaks about all cells that matter. *Supplied or open:* the start law and the settings are supplied, no working laboratory is built here. That the rule itself makes settings independent is proved only for independent starts.
+**Two perspectives.** *Outside analyst:* range, `SameRest` and the bound are statements about the complete description. *Inhabitants:* the bound covers every yes/no reading of finite regions, so better instruments or larger finite composite devices within the distances don't help, as long as setting independence holds for all cells that matter for the larger instrument. `SameRest` depends on the reading regions: that it holds for a small instrument doesn't make it hold for a larger one. With independent start cells it always holds [Lean, `sameRest_start`]. Inhabitants can estimate S from records; they can't in general check `SameRest`, which speaks about all cells that matter. *Supplied or open:* the start law and the settings are supplied, no working laboratory is built here. That the rule itself makes settings independent is proved only for independent starts.
 
 ## B. Native link of #2178 (`native/`)
 

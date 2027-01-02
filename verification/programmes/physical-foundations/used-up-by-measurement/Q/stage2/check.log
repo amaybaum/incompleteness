@@ -1,0 +1,34 @@
+ok   far questions and half-steps exchange with near ones, outcome by outcome: 2 carriers (states, cases, faults) (60, 4860, 0)
+ok      3 carriers, far = {1,2} or {3} (1080, 874800, 0)
+     difference between the far settings: 0 | fresh pushes, one question
+     difference between the far settings: 1 | near side reads the noted letters of its own carrier
+     difference between the far settings: 1 | near side sees whether its question was open
+     difference between the far settings: 1 | near side catches the overwritten note of its own contact (same information as the line above, not separate evidence)
+     difference between the far settings: 1/2 | near side holds a copy or twin of the FAR push
+     difference between the far settings: 1/2 | near push returned, used again on a helper
+     difference between the far settings: 1/2 | twin of the near push used first on a helper
+     difference between the far settings: 1/2 | near side keeps a copy of its own push
+     difference between the far settings: 1/2 | far side knows its push and picks it
+ok   fresh pushes show nothing; every other item is a message 
+ok   letters, open/settled and caught note: certain message with one near contact; each push attack 1/2 
+ok   history, 512 courses (all marks, all pushes): three-laboratory rule holds, notes read twice, halves and diaries unchanged 
+ok      in it the third laboratory's record (source signs, diary, answer) has the same law for all marks of the other two 
+ok      second triple, its questions chosen by the first answers, any order of laboratories: 150 histories (sample) 
+ok   world Z: a+b = xy in all 16 cases 
+ok   world Z: three laboratories pass with three pairs, notes added: XXX=1, XZZ=ZXZ=ZZX=0, every start and order 
+ok   world Z: two-use test won in 32 of 32 cases, above the quantum 79 % 32
+ok   world Z: one live pair in four, the rest dead, counted over all starts and orders: comparison values ['1', '1', '1', '1/2']
+ok   world Z with an added joint question XX, ZZ: the far setting is read with certainty 
+all as expected
+[cpu 5.34 s; Q so far 714.27 s]
+== Bridge.lean
+'Q.joint_is_combination' does not depend on any axioms
+'Q.context_forces_loss' does not depend on any axioms
+'Q.again_of_shuffle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q.bell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.10 s; Q so far 702.27 s]
+== Parted.lean
+'Parted.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.28 s; Q so far 703.55 s]

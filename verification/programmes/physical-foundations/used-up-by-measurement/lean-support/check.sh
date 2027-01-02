@@ -7,7 +7,7 @@ set -e
 HERE=$(cd "$(dirname "$0")" && pwd); W=${1:?work folder}; mkdir -p "$W/src/OIBridge" "$W/out/OIBridge"; W=$(cd "$W" && pwd)
 LEAN_PATH="$(for d in "$MATHLIB" "$MATHLIB"/.lake/packages/*; do printf %s "$d/.lake/build/lib/lean:"; done)$W/out"; export LEAN_PATH
 cd "$W/src"; cp "$HERE"/bell/*.lean .
-for m in ClosedWorld Bell Rounded Needed; do lean $m.lean -o ../out/$m.olean; done
+for m in ClosedWorld Bell Rounded Needed NotEmpty; do lean $m.lean -o ../out/$m.olean; done
 lean Axioms.lean
 [ "$2" = bell ] && exit 0
 OI=0fb48b8664a1da60236bcd62d9f8c5cc694d6cfc:verification/lean-mathlib/OIBridge

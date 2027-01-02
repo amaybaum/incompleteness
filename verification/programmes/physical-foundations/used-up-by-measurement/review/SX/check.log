@@ -1,0 +1,31 @@
+ok  L* without its flag | again: False | largest difference of B's lists with/without A's contact: 3/4
+ok  L* without its flag | again: True | largest difference of B's lists with/without A's contact: 0
+ok  survivors = one-bit laws | surv_10.txt survivors 1225 obey Ok 1225 ; laws that obey Ok but are no survivors 0
+ok  survivors = one-bit laws | surv_11.txt survivors 1225 obey Ok 1225 ; laws that obey Ok but are no survivors 0
+ok  792 and 144 | ('lossy notes', 'one-bit'): 792
+ok  792 and 144 | ('lossy notes', 'not one-bit'): 144
+ok  copying onto blanks only | laws 23224320 survivors 0 undecided 0
+ok  extra | repeatable: True , S = 4.0
+ok  extra | shows the sink bit: True
+ok  extra | x 3 : difference of B's lists 3/4
+ok  extra | 32768 starts, S 4.0 , all side conditions True
+ok  OneBit.lean | SX.one_bit'
+ok  OneBit.lean | SX.two_ok'
+ok  OneBit.lean | SX.H_ok'
+ok  OneBit.lean | SX.K_ok'
+ok  OneBit.lean | SX.nand_ok'
+ok  OneBit.lean | SX.ask_ok'
+ok  OneBit.lean | SX.k_one_to_one'
+ok  OneBit.lean | SX.sink_ok'
+ok  OneBit.lean | SX.sink_tells'
+ok  no error, no sorry
+all as expected
+ok  Z+ | won 128 of 128
+ok  Z+ | differ: 0 of 700
+ok  Z+ | differ 15 of 300
+ok  Z+ | differ 64 of 300
+all as expected
+S = 3 ; B's single chances at x=0,1: [Fraction(1, 2), Fraction(1, 2)] [Fraction(1, 2), Fraction(1, 2)] ; chance that the notes give the wrong content, x=0,1: 0 1/2
+k = 1, instrument with unequal answers needed: chance of result 1 at x=0,1: 1/2 1/2 (the claimed bound says: message for every S > 2)
+Swap.lean: 'SX3.joint_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+mqubit.py: chances compared 30446 , largest difference from the quantum rule 4.440892098500626e-16 ; largest Bell value of any sorted table 2
