@@ -92,6 +92,9 @@ def tests():
         manifest=root/key.split('/')[-1]/'first'/'SHA256SUMS'
         assert digest(manifest)==d
         assert len(manifest.read_text().splitlines())+1==int(count)
+    for line in (root/'common'/'DEPTH.txt').read_text().splitlines():
+        letter,h,path=line.split()
+        assert path==letter+'/depth/SHA256SUMS' and digest(root/path)==h
     for sub,cmd,target in [
         ('A/first',['intercept.py'],'RESULTS.txt'),
         ('B/first',['check.py'],'RESULTS.txt'),
@@ -100,6 +103,7 @@ def tests():
         ('A/depth',['recovery.py'],'RESULTS.txt'),
         ('B/depth',['relay.py'],'RESULTS.txt'),
         ('C/depth',['timing.py','memory.py','replay.py','joint.py','discovery.py'],'RESULTS.txt'),
+        ('synthesis',['price.py'],'PRICE.txt'),
         ('common',['scan_codes.py'],'CODES.txt'),
         ('common',['units.py'],'UNITS.txt'),
         ('common',['wait.py'],'WAIT.txt'),
