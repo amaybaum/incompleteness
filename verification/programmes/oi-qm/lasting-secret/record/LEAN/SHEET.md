@@ -1,0 +1,5 @@
+# LEAN, N15: expectations before the first run
+1. Renew: the hidden permutation exists; I expect "exactly if" (sums over kept digits equal <=> permutation exists). The chances are right for ONE look at the end, not for a series of looks remembered outside. "No signals for any list" does NOT follow from the given conditions alone: the acts of the two sides must also commute on pictures. I expect a counterexample without that.
+   A world with S = 4, turns AND copying onto note cells inside (64 pictures, 8 hidden values) should pass everything: lasting secrecy doesn't choose quantum.
+2. Note: with copying that changes only the note, ONE two-valued note cell is enough for any game (add answers up on it). For Bell: S <= 2 + 2*(change of one chance) after copy, turn, copy. Zero note cells aren't enough (S = 4 without signals).
+3. Denom: exact chances with growing denominators exclude every finite N; infinitely many different chances exclude every finite hidden set with any weights. Two alternating acts on two or three cells do it; a single irrational chance does it at once for equal weights.

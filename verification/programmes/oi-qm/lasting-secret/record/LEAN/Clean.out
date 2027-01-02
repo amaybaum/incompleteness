@@ -1,0 +1,5 @@
+'Clean.disturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clean.must_disturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clean.reached_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clean.reached_disturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.547s rc=0; LEAN used 154.459 of 270]

@@ -1,0 +1,12 @@
+S<=2+2(q0+q1)+2e: violations 0 S>2: 1066 exactly at the limit 8
+N = 2 : best world is right for k = 0 .. 0 ; paper: wrong at some k <= 5
+N = 3 : best world is right for k = 0 .. 1 ; paper: wrong at some k <= 6
+N = 4 : best world is right for k = 0 .. 1 ; paper: wrong at some k <= 7
+N = 5 : best world is right for k = 0 .. 2 ; paper: wrong at some k <= 8
+N = 6 : best world is right for k = 0 .. 2 ; paper: wrong at some k <= 9
+N = 7 : best world is right for k = 0 .. 3 ; paper: wrong at some k <= 10
+control (quarter steps 1,1/2,0,1/2,...), N=4 right for all 60: True  N=3: False
+clock world T = 5 states 25
+clock world T = 20 states 400
+clock world T = 60 states 3600
+[cpu 4.348s rc=0; LIMIT used 10.013 of 150]

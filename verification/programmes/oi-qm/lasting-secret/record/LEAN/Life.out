@@ -1,0 +1,6 @@
+'Life.known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Life.known'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Life.life' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Life.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Life.two_is_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.139s rc=0; LEAN used 166.516 of 270]

@@ -1,0 +1,7 @@
+'Note.bell_note' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.control_no_note' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.control_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.back_is_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.one_note' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 16.213s rc=0; LEAN used 79.305 of 270]

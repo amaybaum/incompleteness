@@ -1,0 +1,12 @@
+simple contacts, cells 1 -> pictures, hidden states, transitions, faults: (6, 12, 24, 0)
+simple contacts, cells 2 -> pictures, hidden states, transitions, faults: (60, 240, 1440, 0)
+simple contacts, cells 3 -> pictures, hidden states, transitions, faults: (1080, 8640, 103680, 0)
+control, with undoable decision, stopped above cap: (404, 1616, 83, 463)
+trace sqrt(2) + 3/2 minimal polynomial of trace: 4*_x**2 - 12*_x + 1 squares True True
+chance of start picture, k=0..5 [1.     0.5    0.0214 0.0054 0.0821 0.6976] largest again for 1<=k<4000: 0.9999997610405217 at 2872
+recurrence length of the chances: 5
+Traceback (most recent call last):
+  File "$ROUND/N15/LIMIT/b.py", line 59, in <module>
+    from scipy.optimize import linprog
+ModuleNotFoundError: No module named 'scipy'
+[cpu 0.945s rc=1; LIMIT used 5.665 of 150]

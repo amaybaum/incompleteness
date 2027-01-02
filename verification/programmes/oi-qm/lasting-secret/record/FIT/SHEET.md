@@ -1,0 +1,6 @@
+Expectations of FIT, written before any calculation.
+1. OI gives 1e122 boundary cells (~3e122 nats) for the hidden part and perhaps 1e183 volume cells in the visible/hidden region. Even all matter acting at 1e15/s since the start (1e113) stays far below: a stock used up one digit per act is not a budget problem globally. Locally (digits within light's reach in the time of the act) also not a problem, if the supply is per volume; if per boundary area of a lab, still large.
+2. Recurrence time: huge when generic; for the additive reference law it may be short (polynomial/exponential in the side length?) - expect the papers to state a formula in SM appendix. Digits ARE all returned at recurrence, so "never" is impossible; renewal is not claimed anywhere.
+3. Secrecy needs to last only d/c, but only if the used digits become visible after light arrival harmlessly. For links acting at once, secrecy must hold for every pair, longest needed = separation while the pair is unmeasured; with parted observers in cosmology up to Hubble time.
+4. H-Bell demands no-signaling without a time limit (exact); so time-limited secrecy would be a change of H-Bell's wording or a reading.
+5. Shortest list: 5 to 7 items. New for OI: decision contact, blank/uneven start, supply/export of traces, reversal (even number of values), instant links. At least one in conflict with A5.
