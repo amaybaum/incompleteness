@@ -1,0 +1,32 @@
+A (1,2/5;2/5,-1) n = 2 undecided 0.0003270198745364589
+A (1,2/5;2/5,-1) n = 3 FAILS, exactly: 154636/125 = 1237.08800 > 1235 0.021148801630486717 [[200, 54, 54, 99, 52, 92, 94, -47], [99, -59, -58, 200, -51, -96, -100, 56], [92, -51, -46, -96, -53, 200, -101, 54], [94, -49, -54, -100, -57, -101, 200, 56]]
+A (1,2/5;2/5,-1) n = 4 FAILS, exactly: 1723762/625 = 2758.01920 > 2752 0.4514831730814773 [[200, 51, 54, 60, 62, 46, 53, 9, 56, 54, 42, 15, 51, 2, 0, 16], [60, -67, -65, 200, 0, -49, -54, 70, 3, -48, -47, 68, 16, -2, -4, 51], [46, -58, 13, -49, -57, 200, -49, 
+B (4/5,3/5;4/5,-3/5) n = 2 FAILS, exactly: 112/25 = 4.48000 > 4 0.19172377121995401 [[2, 1, 1, 0], [2, -1, -1, 0]]
+B (4/5,3/5;4/5,-3/5) n = 3 passes (numerical) 9.966665304259802e-08
+B (4/5,3/5;4/5,-3/5) n = 4 undecided 0.04272076979405898
+right angle (4/5,3/5;3/5,-4/5) n = 2 undecided 2.3677601215964038e-05
+right angle (4/5,3/5;3/5,-4/5) n = 3 passes (numerical) 9.869257059990085e-08
+right angle (4/5,3/5;3/5,-4/5) n = 4 undecided 0.0015513433449901252
+[cpu 1.50 s; A1 so far 144.12 s]
+table A: S = 14/5 ; question pairs without a law: 0 of 36
+excess over the two-copy condition: A 0  quantum table Q 6/25 -> comparison error at least 3/50
+near angle t, far questions along and across the bisector: needed error (cos t + sin t - 1)/4, largest at 45 degrees: 0.1036
+1.16^4, 1.16^5 against 2: 1.81063936 2.1003416576
+[cpu 0.05 s; A1 so far 144.17 s]
+'Strings.all_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 20.40 s; A1 so far 164.57 s]
+'Strings.vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strings.right_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strings.A_passes_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strings.quantum_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.31 s; A1 so far 171.88 s]
+'Robust.errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robust.turned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robust.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robust.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robust.steered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Robust.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 19.08 s; A1 so far 190.96 s]
+'Dependent.many_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.47 s; A1 so far 195.43 s]   (this file checked on its own, after the run above)
+sorry or native_decide in the Lean files: 0

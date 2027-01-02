@@ -1,0 +1,41 @@
+share without mark 0 : overlap 0  average comparison error 0  bound overlap^2/6 = 0 reached
+share without mark 1/4 : overlap 1/4  average comparison error 1/96  bound overlap^2/6 = 1/96 reached
+share without mark 1/2 : overlap 1/2  average comparison error 1/24  bound overlap^2/6 = 1/24 reached
+share without mark 1 : overlap 1  average comparison error 1/6  bound overlap^2/6 = 1/6 reached
+six-content law: wrong chances 0 
+contact "same question?": unchanged by all 48 relabellings: True ; undone by repetition on a blank: True
+mark hidden by the background, seen without it: overlap 1
+mark hidden by the background, seen with it: overlap 0
+background never read, but 1 own X-bodies as reference: overlap 3/4
+background never read, but 2 own X-bodies as reference: overlap 3/8
+background never read, but 4 own X-bodies as reference: overlap 3/32
+background never read, but 8 own X-bodies as reference: overlap 3/512
+background | comparison error | bound | error of naming an unused question: complete look, look through an amplifier with the same background | largest message
+0.02 | 0.039 | 0.0000 | 0.000  0.001 | 0.50
+0.05 | 0.090 | 0.0000 | 0.003  0.035 | 0.45
+0.10 | 0.163 | 0.0018 | 0.034  0.129 | 0.31
+0.25 | 0.307 | 0.0417 | 0.167  0.261 | 0.11
+0.50 | 0.407 | 0.1021 | 0.261  0.309 | 0.04
+1.00 | 0.464 | 0.1433 | 0.309  0.326 | 0.01
+2.00 | 0.490 | 0.1597 | 0.326  0.331 | 0.00
+divided body: runs with two answers 0 , with none 0
+  sums over the two signs for prepared X, Y, Z (equal = mark unread): {('X', 1): ['1/2', '1/2', '1/2'], ('X', -1): ['1/2', '1/2', '1/2'], ('Z', 1): ['1/2', '1/2', '1/2'], ('Z', -1): ['1/2', '1/2', '1/2']}
+place of the lump unknown : chance of X=+ after X, Y, Z (sign random): ['1/2', '1/2', '1/2']
+place of the lump known, 0.95 : chance of X=+ after X, Y, Z (sign random): ['1/2', '0', '0']
+copies per question 1 : error of naming an unused question 1/3
+copies per question 2 : error of naming an unused question 1/12
+copies per question 3 : error of naming an unused question 1/48
+copies per question 5 : error of naming an unused question 1/768
+pair wave, A first: S = 14/5
+pair wave, B first: S = 14/5
+  B answers + for A asking a0, a1 (digits unknown): ['1/2', '1/2'] ; B's digit known, 0.85: ['1/2', '0']
+  share of single runs in which the order matters: 9/20
+own contents after swapping: wrong comparisons per run, like products: at least 1
+  XX and ZZ alone: errors 0
+'mark_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'joint_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mark_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+'look_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+'singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'silent_iff_linear' depends on axioms: [propext, Classical.choice, Quot.sound]

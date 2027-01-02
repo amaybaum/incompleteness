@@ -1,0 +1,44 @@
+f mod 2 for s=0..6: [0, 0, 1, 1, 1, 0, 0]
+four fixed neighbours with sum 0 : value for two inputs with sum 0,1,2 = (0, 0, 1) -
+four fixed neighbours with sum 1 : value for two inputs with sum 0,1,2 = (0, 1, 1) -
+four fixed neighbours with sum 2 : value for two inputs with sum 0,1,2 = (1, 1, 1) -
+four fixed neighbours with sum 3 : value for two inputs with sum 0,1,2 = (1, 1, 0) -
+four fixed neighbours with sum 4 : value for two inputs with sum 0,1,2 = (1, 0, 0) -
+parity of 3 inputs in one contact: possible offsets []
+parity of 4 inputs in one contact: possible offsets []
+parity of 5 inputs in one contact: possible offsets []
+parity of 6 inputs in one contact: possible offsets []
+bond: (first listens, second listens): count of 1024 {(False, False): 484, (False, True): 220, (True, False): 220, (True, True): 100}
+comparison in two contacts: True
+2 bodies, linear contacts only : (6, (0.5, ()), 'complete')
+3 bodies, linear contacts only : (30, (0.5, ()), 'complete')
+3 bodies, with conditional one: (318, (1.0, ('T0', 'R01', 'C012', 'R01', 'R20')), 'found')
+two-of-three law, odd sign, 36 pairs of preparations: wrong chances 0
+overlap of contents X+,Z+ : 1/4 ; X+,Y+,Z+ : 0
+reciprocal bits: even comparisons right in 16 of 16; overlap of X+,Y+,Z+ = 1/2
+fair capture: share is kept on average in all 84 divisions: True
+two waves pass wholly into the product wave (tanh law), shares as in Lean: largest deviation 2.3e-12
+strong wave: energy of the body grows x745, direction error 2.4e-15 ; copy on the partner x744
+background 0.50 quantum per way: overlap 0.383, so average comparison error at least 0.0488
+background 0.10 quantum per way: overlap 0.027, so average comparison error at least 0.0002
+background 0.02 quantum per way: overlap 0.000, so average comparison error at least 0.0000
+'rounded_never_compares' does not depend on any axioms
+'rounded_no_alternation' does not depend on any axioms
+'rounded_compares_in_two' does not depend on any axioms
+'rounded_reads_without_kick' does not depend on any axioms
+'conditional_contact_breaks' does not depend on any axioms
+Joint.lean:130:0: warning: automatically included section variable(s) unused in theorem `exclusive_gives_odd`:
+Joint.lean:142:0: warning: automatically included section variable(s) unused in theorem `commuting_gives_even`:
+Joint.lean:187:0: warning: automatically included section variable(s) unused in theorem `knowledge_stays`:
+'odd_against_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'odd_no_common_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exclusive_gives_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'commuting_gives_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'share_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'share_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'untouched_iff' depends on axioms: [propext, Quot.sound]
+'pair_bracket' depends on axioms: [propext]
+'knowledge_stays' does not depend on any axioms
+'reference' depends on axioms: [propext, Classical.choice, Quot.sound]

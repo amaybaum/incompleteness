@@ -1,0 +1,74 @@
+== 1. a triple that is not quantum, and comparisons ==
+ok   any two of the four events exclude each other at some place 
+ok   total of the four chances = (1-eps)/(1-2eps) > 1 eps = 1/5882450, excess 1.70e-07
+ok   T(000)=1 (chances add to 1) 
+ok   constants of the network proof: p - 4x(3+3x+x^2) >= q(1+x), eps = xq 
+ok   1/7 works as tolerance: 2(1-2/7)^2 > 1; 1/98 >= p 
+ok   the partially tied vector |1>(1,0,-1,-2)/sqrt6 meets none of the four events 
+== 2. a pair that passes products and full comparisons, fails a gentle comparison ==
+ok   unit directions 
+ok   gentle ZZ=+ then tilted questions: negative chance -2/75
+ok   same number from the matrix 
+ok   products: corner 5 <= sqrt(8*2)+sqrt(1*1) = 5; comparisons in any direction: 2*5 <= 8+2 
+ok   full comparison along the axes: chances ['1/12', '5/6', '0', '1/12']
+ok   products: least chance on a grid of rational directions [sample] 0.0000
+== 3. two comparisons only, or three but pairwise ==
+ok   two copies: joint run of XX and ZZ beside the far answers, all chances >= 0, silent least 0/16
+ok   not quantum: with c(X,1)=1 the three unit vectors would have Gram determinant < 0 -61/400; S = 51/20
+ok   3 near x 4 far questions, each two comparisons in one run: chances >= 0 least 1/50/16
+ok   each 2x2 part S <= 2.8, whole value above the quantum limit 4 sqrt 3 value 42/5, square 1764/25 > 48
+ok   all three in one run (odd) would need 3t^2 <= 1 
+== 4. seven questions, seven comparisons, seven-dimensional ball ==
+ok   8 patterns, one of them "all differ", different patterns have product sum -1 
+ok   on each of the 7 lines the three comparisons multiply to -1 
+ok   each comparison is fair and uncorrelated over the patterns 
+ok   8 linked pairs told apart with certainty by one comparison run 
+ok   1344 turns; every closed loop of links and comparisons has chance weight = number of fixed points >= 0 
+== 5. the sign ==
+ok   ordinary carriers of two kinds: all three comparisons, odd sign in every run 
+ok   ordinary carriers of one kind: even sign 
+ok   three carriers, comparisons 12, 23, 13 of X, Y, Z: lists of answers with sign odd / even 0 / 16
+ok   even sign, s beside -s: chance of (+,+,+) is (1-|s|^2)/4, here for a point outside the ball 
+== 5b. which number of questions survives free turning? ==
+ok   least 1+trace over diagonal turns, d=1..8: only d=1 and d=3 stay >= 0 [2, -1, 0, -3, -2, -5, -4, -7]
+== 6. each assumption of the ball theorem removed ==
+ok   no sum rule: state (1,1,1), fair odd comparisons 
+ok   only two of the three in one run, or no sign rule: state (1,1,1), all agree, sign even and not odd 
+ok   two different preparations: (1,1,1) beside (-1,-1,-1), always "all differ" 
+ok   dependent copies: x=y=z=2/3, sum of squares 4/3 
+== 7. law M with one added contact: largest difference between two far settings ==
+ok   listed contact: no difference 
+ok   reading the direction (or catching the overwritten one) 
+ok   reading "was it still linked?" 
+ok   copying the content, then asking Z on 2, 3, 6 copies 
+ok   seeing the fresh digit beforehand 
+== 8. world Z with one added contact that copies q and spares p ==
+ok   copy q, turn, copy again: agreement of the two notes names the far setting with certainty 
+all as expected
+least total chance of the four events: products 0.0814, comparison x single 0.1464; proved 1/343 = 0.0029, 1/98 = 0.0102
+eps 1.7e-07: excess 1.7e-07; least weight found, 2 triples 0.0625, 4 triples 0.02649
+eps 0.005: excess 0.0051; least weight found, 2 triples 0.0600, 4 triples 0.01744
+eps 0.02: excess 0.021; least weight found, 2 triples 0.0529, 4 triples 0.01526
+eps 0.05: excess 0.056; least weight found, 2 triples 0.0293, 4 triples 0.00842
+'C1.odd_three' does not depend on any axioms
+'C1.even_three' does not depend on any axioms
+'C1.odd_two_kinds' does not depend on any axioms
+'C1.no_sum_rule' does not depend on any axioms
+'C1.no_sign' does not depend on any axioms
+'C1.not_same' does not depend on any axioms
+'C1.dependent_copies' does not depend on any axioms
+'C1.only_two_in_one_run' does not depend on any axioms
+'C1.not_in_one_run' does not depend on any axioms
+'C1.not_against_far' does not depend on any axioms
+'C1.two_comparisons' does not depend on any axioms
+'C1.seven' depends on axioms: [propext, Classical.choice]
+C1/Ball.lean:94:126: warning: Variable name `b4` is not explicitly referenced.
+C1/Ball.lean:99:63: warning: this tactic is never executed
+'C1.Law3.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.Law3.ball_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.Law3.dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.compared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.constants' depends on axioms: [propext, Classical.choice, Quot.sound]

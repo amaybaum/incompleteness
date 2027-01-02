@@ -1,0 +1,40 @@
+== OneCopy.lean
+'OneCopy.needs_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneCopy.needs_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneCopy.one_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneCopy.perfect_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneCopy.must_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneCopy.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Ordinary.lean
+'Ordinary.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.as_if_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Link.lean
+'Link.no_order_bound' depends on axioms: [propext]
+'Link.reach' does not depend on any axioms
+'Link.dropped' does not depend on any axioms
+'Link.lives' does not depend on any axioms
+'Link.one_contact_blind' does not depend on any axioms
+'Link.two_contacts_see' does not depend on any axioms
+== check.py
+   ledger, 3 copies, carrier 1 out of reach: plans of 2 questions, and plans that tell it from a settled Z (225, 0)
+   ledger, 3 copies, carrier 3 out of reach: plans of 2 questions, and plans that tell it from a settled Z (225, 0)
+   ledger, 4 copies, carrier 1 out of reach: plans of 1 questions, and plans that tell it from a settled Z (63, 0)
+   ledger, 4 copies, carrier 4 out of reach: plans of 1 questions, and plans that tell it from a settled Z (63, 0)
+   ledger, 3 copies, all in hand: single questions, and those that tell it from a settled Z (63, 4)
+   ledger, 3 copies: questions of carrier 1 with a sure copy on 2 and on 3 (2 = Z) [2]
+   ledger, one fresh pair: questions of carrier 1 with a sure copy on the partner [1, 2, 3]
+   S=14/5: every copy anywhere misses in at least 1/5
+   S=2*sqrt2: at least (rounded) 0.2071
+    weak traces right in 75%: fewest (odd) that exclude 2*sqrt2: 3; that bring S below 2.01: 27
+    weak traces right in 60%: fewest (odd) that exclude 2*sqrt2: 17; that bring S below 2.01: 193
+    weak traces right in 55%: fewest (odd) that exclude 2*sqrt2: 67; that bring S below 2.01: 785
+   law M, pair made from two settled carriers by the joint contact: S 14/5
+   world Z with birth: S of a pair made by the contact 4
+      after somebody read one half by a contact with a blank 2
+   world Z with birth: near plans x far plans x times, and how many show the far act (11568, 0)
+      the same if the maker keeps the fresh digit: words of two that show it True
+    S = 14/5: runs reached at least 40.0%; or setting pairs dropped at least 28.6% if all setting pairs lose equally, on average (S-2)/4 = 20.0%; or the unlucky setting pair met in 15.0% instead of 25%; best guess anywhere 80.0%
+    S = 2*sqrt2: runs reached at least 41.4%; or setting pairs dropped at least 29.3% if all setting pairs lose equally, on average (S-2)/4 = 20.7%; or the unlucky setting pair met in 14.6% instead of 25%; best guess anywhere 79.3%
+    S = 4: runs reached at least 100.0%; or setting pairs dropped at least 50.0% if all setting pairs lose equally, on average (S-2)/4 = 50.0%; or the unlucky setting pair met in 0.0% instead of 25%; best guess anywhere 50.0%
+all as expected

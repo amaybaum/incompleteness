@@ -1,0 +1,65 @@
+n=2 XX.YY=+1ZZ XY.YX=+1ZZ  half-step=no  contradictory triples 0 of 736
+n=2 XX.YY=+1ZZ XY.YX=-1ZZ  half-step=yes contradictory triples 0 of 736
+n=2 XX.YY=-1ZZ XY.YX=+1ZZ  half-step=yes contradictory triples 0 of 736
+n=2 XX.YY=-1ZZ XY.YX=-1ZZ  half-step=no  contradictory triples 0 of 736
+n=3 XX.YY=+1ZZ XY.YX=+1ZZ  half-step=no  contradictory triples 0 of 36352
+n=3 XX.YY=+1ZZ XY.YX=-1ZZ  half-step=yes contradictory triples 5184 of 36352
+n=3 XX.YY=-1ZZ XY.YX=+1ZZ  half-step=yes contradictory triples 0 of 36352
+n=3 XX.YY=-1ZZ XY.YX=-1ZZ  half-step=no  contradictory triples 5184 of 36352
+[cpu 0.94 s; A2 so far 227.68 s]
+quantum control: XX.YY = -ZZ: True
+W: {'00': '1', '03': '1/2', '11': '1/2', '22': '-1/2', '30': '1/2'}  trace 1  value on (1,0,0,-2)/√5: -1/10
+V: {'00': '1', '03': '3/5', '11': '-4/5', '22': '4/5', '30': '3/5', '33': '1'}
+sum of squares of the 16 words: W 2 V 4 (limit 4)
+two comparisons on W,W: 16 chances, sum 1, least 0
+two comparisons on V,V: 16 chances, sum 1, least 0
+two comparisons on W,V: 16 chances, sum 1, least -1/40
+[cpu 0.03 s; A2 so far 227.71 s]
+forbidden words: none above
+'Ball.odd_iff_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.either_sign_iff_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.copies_any_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.joint_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.products_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.average_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.dependent_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.sphere_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.different_and_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.no_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 32.42 s; A2 so far 260.13 s]
+'Ball.capacity_gives_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.99 s; A2 so far 266.12 s]
+Comp.lean:117:110: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Ball.alike_odd' depends on axioms: [propext, Quot.sound]
+'Ball.half_steps_dont_replace_sign' depends on axioms: [propext, Quot.sound]
+'Ball.third_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.octahedron_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.contained_not_filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.questions_of_full_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.acts_tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.mirror_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.words_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.W_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.W_beside_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 12.46 s; A2 so far 278.58 s]
+
+--- after the opponent's report ---
+quantum control: XX.YY = -ZZ: True
+W: {'00': '1', '03': '1/2', '11': '1/2', '22': '-1/2', '30': '1/2'}  trace 1  value on (1,0,0,-2)/√5: -1/10
+V: {'00': '1', '03': '3/5', '11': '-4/5', '22': '4/5', '30': '3/5', '33': '1'}
+sum of squares of the 16 words: W 2 V 4 (limit 4)
+two comparisons on W,W: 16 chances, sum 1, least 0
+two comparisons on V,V: 16 chances, sum 1, least 0
+two comparisons on W,V: 16 chances, sum 1, least -1/40
+½|00⟩ + ½(|01⟩+|10⟩)/√2: {'00': '1', '03': '1/2', '11': '1/2', '22': '1/2', '30': '1/2'}  equals W with YY reversed: True
+[cpu 0.03 s; A2 so far 293.13 s]
+'Ball.capacity_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.capacity_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.one_bit_escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ball.pair_signs' does not depend on any axioms
+'Ball.alike_couples' does not depend on any axioms
+'Ball.mirrored_carrier' does not depend on any axioms
+[cpu 2.35 s; A2 so far 295.48 s]

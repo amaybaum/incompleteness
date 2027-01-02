@@ -1,0 +1,22 @@
+max arcsine sum/pi (np.float64(1.130025556683082), np.float64(0.15000000000000002), array([ 0.99291268,  0.37877415,  0.43058834, -0.95354591]))
+min Pi on products 0.0814413464563081
+min Pi on maxent x single 0.1464466094067261
+theta min chance*16^edges 0.2960259655742277
+dumbbell min chance*16^edges 0.1433249570319766
+K4 min chance*16^edges 0.8365581454097747
+ok   the vector meets none of the four events 
+ok   T + one unequally linked quantum pair: two comparisons and one single question give a negative chance -1.0624828302774628e-08
+ok   1 - Pi = sum of four (single) x (pair) projectors, pairs unequally linked [[2, 0, 1, -1, 0, 0, 0, 0], [0, 0, 0, 0, -1, 0, 1, 2], [1, 0, -1, 1, 1, 0, -1, 1], [1, 3, -1, 1, -1, -3, 1, -1]]
+ok   Mermin sum = 4(|000><111| + h.c.) so W_t = (1+t Mer)/8 has least value (1-4t)/8 
+ok   t = 1/2: weight on (000 - 111)/sqrt2 -0.125
+ok   W_(1/2) = average of four (single) x (pair) terms 
+ok   identity behind positivity on products 
+ok   two triples: all 15 pairings cut into paths 
+ok   four triples: all 10395 pairings cut into paths 
+ok   20 triples, 300 random networks with open ends [sample] 
+ok   two comparisons: one-run table exists for all far settings 
+ok   S = 14/5; E0X = 1, E1Z = -1 would force E0Z = -E1X 
+ok   gentle branch: Z1=(z1+z2)/2, XX=(xx-yy)/2, XY=(xy+yx)/2, X1=0 [sample] 
+all as expected
+'CX.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CX.constants' depends on axioms: [propext, Classical.choice, Quot.sound]

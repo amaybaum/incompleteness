@@ -1,0 +1,8 @@
+chance 1/4 count 5 limit 3
+{'XXX': '1', 'XYY': '-1', 'YXY': '-1', 'YYX': '-1'}
+settled local answers that fit: 0 of 64 ; best local sum 2 against 4
+values 2 | q1-q2 with p1-p2 fit True | q1-q2 with p1+p2 fit True | after turning body 1 True | q,p of one body fit False
+values 3 | q1-q2 with p1-p2 fit False | q1-q2 with p1+p2 fit True | after turning body 1 True | q,p of one body fit False
+values 4 | q1-q2 with p1-p2 fit False | q1-q2 with p1+p2 fit True | after turning body 1 True | q,p of one body fit False
+values 5 | q1-q2 with p1-p2 fit False | q1-q2 with p1+p2 fit True | after turning body 1 True | q,p of one body fit False
+values endless | q1-q2 with p1-p2 fit False | q1-q2 with p1+p2 fit True | after turning body 1 True | q,p of one body fit False

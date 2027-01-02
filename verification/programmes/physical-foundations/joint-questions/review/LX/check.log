@@ -1,0 +1,84 @@
+24 files unchanged since compiled
+A1_Dependent.lean forbidden words: none theorems: 2
+  errors: 0
+      2 depends on axioms: [propext, Classical.choice, Quot.sound]
+A1_Robust.lean forbidden words: none theorems: 9
+  errors: 0 (one hit is the theorem name `Robust.errors`)
+      9 depends on axioms: [propext, Classical.choice, Quot.sound]
+A1_Strings.lean forbidden words: none theorems: 9
+  errors: 0
+      9 depends on axioms: [propext, Classical.choice, Quot.sound]
+A1_Strings2.lean forbidden words: none theorems: 6
+  errors: 0
+      6 depends on axioms: [propext, Classical.choice, Quot.sound]
+A2_Ball.lean forbidden words: none theorems: 33
+  errors: 0
+     33 depends on axioms: [propext, Classical.choice, Quot.sound]
+A2_Comp.lean forbidden words: none theorems: 14
+  errors: 0
+     12 depends on axioms: [propext, Classical.choice, Quot.sound]
+      2 depends on axioms: [propext, Quot.sound]
+A2_Repair.lean forbidden words: none theorems: 7
+  errors: 0
+      3 depends on axioms: [propext, Classical.choice, Quot.sound]
+      4 does not depend on any axioms
+A2_Sign.lean forbidden words: none theorems: 2
+  errors: 0
+      1 depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 does not depend on any axioms
+AX_Attack.lean forbidden words: none theorems: 5
+  errors: 0
+      5 does not depend on any axioms
+AX_T2.lean forbidden words: none theorems: 1
+  errors: 0
+      1 does not depend on any axioms
+B1_Joint.lean forbidden words: none theorems: 12
+  errors: 0
+      9 depends on axioms: [propext, Classical.choice, Quot.sound]
+      1 depends on axioms: [propext, Quot.sound]
+      1 depends on axioms: [propext]
+      1 does not depend on any axioms
+B1_Small.lean forbidden words: none theorems: 5
+  errors: 0
+      5 does not depend on any axioms
+B1_stage2_Mark.lean forbidden words: none theorems: 9
+  errors: 0
+      9 depends on axioms: [propext, Classical.choice, Quot.sound]
+B1_stage3_Closure.lean forbidden words: none theorems: 12
+  errors: 0
+     12 depends on axioms: [propext, Classical.choice, Quot.sound]
+B2_Link.lean forbidden words: none theorems: 7
+  errors: 0
+      1 depends on axioms: [propext]
+      6 does not depend on any axioms
+B2_OneCopy.lean forbidden words: none theorems: 6
+  errors: 0
+      6 depends on axioms: [propext, Classical.choice, Quot.sound]
+B2_Ordinary.lean forbidden words: none theorems: 3
+  errors: 0
+      3 depends on axioms: [propext, Classical.choice, Quot.sound]
+B2_stage2_Mix.lean forbidden words: none theorems: 6
+  errors: 0
+      6 depends on axioms: [propext, Classical.choice, Quot.sound]
+BX_BX.lean forbidden words: none theorems: 4
+  errors: 0
+      1 depends on axioms: [propext, Quot.sound]
+      3 does not depend on any axioms
+BY_Budget.lean forbidden words: none theorems: 4
+  errors: 0
+      4 depends on axioms: [propext, Classical.choice, Quot.sound]
+C1_Ball.lean forbidden words: none theorems: 17
+  errors: 0
+     15 depends on axioms: [propext, Classical.choice, Quot.sound]
+      2 does not depend on any axioms
+C1_Tables.lean forbidden words: none theorems: 12
+  errors: 0
+      1 depends on axioms: [propext, Classical.choice]
+     11 does not depend on any axioms
+C1_joint_Gentle.lean forbidden words: none theorems: 8
+  errors: 0
+      8 depends on axioms: [propext, Classical.choice, Quot.sound]
+CX_Net.lean forbidden words: none theorems: 4
+  errors: 0
+      4 depends on axioms: [propext, Classical.choice, Quot.sound]
+Witness.lean: ledger, copy_ok, gap: standard axioms; same_letter_line: none

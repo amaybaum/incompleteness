@@ -1,0 +1,14 @@
+'Budget.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+    perfect copy of Z (k = +1): S with X, Y; with X, Z (Fraction(4, 1), Fraction(2, 1))
+       silent both ways (True, 1)
+    unequal loss: S, lost share (B2 says at least 2/7) (Fraction(14, 5), Fraction(1, 5))
+    unequal loss at 2 sqrt 2: S^2, lost % (8.0, 20.7)
+    tied settings, local: P's answer given y [0, 1]
+    quantum: a copy can be right in at most (%), S = 14/5, 2 sqrt 2 (silence alone: 80, 79.3) (60.0, 50.0)
+    quantum: S left by one trace right in 55 % 2.821
+    lives per laboratory after 1..5 questions [2, 4, 8, 16, 32]
+    Z with birth, 4 links, near words to 14, far words to 8, mixed in time, 20000 samples: far act shows in 0
+       controls that must show: known digit 90, spared bit 16 of 3000 True
+all as expected

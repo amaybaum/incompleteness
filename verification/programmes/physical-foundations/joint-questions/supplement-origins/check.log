@@ -1,0 +1,31 @@
+== 1 three-valued reciprocal bodies under stronger observers ==
+ok   2 bodies, linear contacts, complete: best guess of (q,p) stays 1/3 40 situations
+ok   3 bodies, linear contacts, complete: best guess stays 1/3 1120 situations
+ok   3 bodies with the conditional contact q3 += q1*q2 (matching kicks): after seven contacts q and p of one body are certain ('T1', 'R12', 'C123', 'C132', 'R21', 'R12', 'C123')
+ok   2 values: look without kick and reuse of the record: contents left possible; with a renewing look ((1, 1), (2, 2))
+ok   3 values: look without kick and reuse of the record: contents left possible; with a renewing look ((1, 1), (3, 3))
+ok   the three comparisons add up to 0 for every content, before any contact 
+== 2 odd ledger: would-be answers and answers actually read, two bodies ==
+   rule odd: product of answers read has the sign of the rule in all runs: True ; product of the three would-be first answers is -1 in 36 of 72 cases; of the 24 with equal letters it is -1 in 12
+ok   with three separate pushes the would-be product is -1 in half of the cases too (144, 288)
+   rule even: product of answers read has the sign of the rule in all runs: True ; product of the three would-be first answers is -1 in 36 of 72 cases; of the 24 with equal letters it is -1 in 12
+ok   with three separate pushes the would-be product is -1 in half of the cases too (144, 288)
+ok   the would-be first answers are the same under the odd and the even rule 
+ok   the same answers as the original ledger program, odd and even, all cases 
+== 3 three coins that always agree; a contact turns coins 1 and 2 over ==
+ok   changed in every run 
+ok   each coin alone, and the pair 1,2 together: same law 
+ok   coin 1 beside coin 3: average of the product 1 before, -1 after 
+== 4 the list of 96 contents: pairs of answers ==
+ok   in each run every pair of answers has the law it has for the undisturbed contents 
+ok   the three answers of a run together do NOT have the law of the three first answers, in any of the six runs 
+ok   every list of nine first answers breaks an odd number of the six rules [(1, 96), (3, 320), (5, 96)]
+ok   whoever held the first-asked answers would find a change in 1/6 of the runs of each kind on average 
+== 5 pilot-wave toy of B1 stage 2 (pair wave, A asked first), places of the lumps known ==
+ok   even spread of places: mean S = 14/5; single places give S between -2 and 4 [(-2, 10), (2, 30), (4, 60)]
+   (law M and world W draw the same chances 1/2 + r d.a/2 from a digit, so the same count holds for their fixed digits)
+ok   one lump place for three separate devices XX, YY, ZZ: product of the would-be answers is -1 in half of the cases (720, 1440)
+== 6 world W: the comparison that reads XX, YY and ZZ is one contact ==
+ok   24 relations; the 4 that speak of all three are the results of one command, and each has the product -1 
+ok   original ledger program, one linked pair, pushes fixed: S reaches 4 
+all as expected

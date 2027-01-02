@@ -1,0 +1,25 @@
+shared past: single-body overlaps 1 and 1: True ; joint overlap = 0 = best total error
+unlike ordinary bodies (xyz=+1, xyz=-1): odd in every run; overlaps of X+,Y+,Z+: 1/2 0 ; like bodies, even, with one opposite preparation: 1/2 0
+best odd contact reaches the joint overlap exactly in 200 random laws: True
+wrong comparisons at least 1 whenever both instructions have the same product: True
+like sources, chance q of product +1: total error >= q^2+(1-q)^2 >= 1/2; unlike sources can reach 0
+36 pairs of preparations, wrong chances: 0 ; even runs: 0
+whole state (bit, both bodies) has the same law after all 9 pairs of questions: True
+each body alone has the same law for A and B: True
+stock 2 : total error at least 0; stock 3 : total error at least 1/3; stock 4 : total error at least 1/3; stock 5 : total error at least 2/5; stock 6 : total error at least 2/5; stock 7 : total error at least 3/7; stock 8 : total error at least 3/7; stock 9 : total error at least 4/9; stock 10 : total error at least 4/9; stock 11 : total error at least 5/11; stock 12 : total error at least 5/11; 
+turn, read, look, turn, read, look: number of (q,p) of the body still possible, by record: look without kick {(0, 0): 1, (0, 1): 1, (1, 1): 1, (1, 0): 1} ; look that renews the record's p {(0, 0): 2, (0, 1): 2, (1, 1): 2, (1, 0): 2}
+digit 1 : one-to-one True ; rest evenly spread for each record True ; alike afterwards were alike before True ; hidden part decides the record True
+digit 2 : one-to-one True ; rest evenly spread for each record True ; alike afterwards were alike before True ; hidden part decides the record True
+unclosed contact: best guess of the hidden bit 9/10 before, 1/2 after; later record never depends on it
+X+ energies of the two parts 0.500000 0.500000 ; part 1 caught for X: chance(+) 1.000 ; part 2 caught for Z: chance(+) 0.500
+X- energies of the two parts 0.500000 0.500000 ; part 1 caught for X: chance(+) 0.000 ; part 2 caught for Z: chance(+) 0.500
+Y+ energies of the two parts 0.500000 0.500000 ; part 1 caught for X: chance(+) 0.500 ; part 2 caught for Z: chance(+) 0.500
+Y- energies of the two parts 0.500000 0.500000 ; part 1 caught for X: chance(+) 0.500 ; part 2 caught for Z: chance(+) 0.500
+Z+ energies of the two parts 0.500000 0.500000 ; part 1 caught for X: chance(+) 0.500 ; part 2 caught for Z: chance(+) 1.000
+Z- energies of the two parts 0.500000 0.500000 ; part 1 caught for X: chance(+) 0.500 ; part 2 caught for Z: chance(+) 0.000
+record decides the TURN, 2 bodies, 16 kicks: reach 1 in 15 ; others (complete): {'0000': (0.75, 84, 'complete')}
+record decides the READING, 3 bodies, 16 kicks: {'0000': (0.875, 23744, 'stopped'), '0001': (1.0, 318, 'found'), '0010': (1.0, 1254, 'found'), '0011': (1.0, 1217, 'found'), '0100': (1.0, 36, 'found'), '0101': (1.0, 38, 'found'), '0110': (1.0, 38, 'found'), '0111': (1.0, 37, 'found'), '1000': (1.0, 41, 'found'), '1001': (1.0, 42, 'found'), '1010': (1.0, 42, 'found'), '1011': (1.0, 41, 'found'), '1100': (1.0, 1615, 'found'), '1101': (1.0, 1775, 'found'), '1110': (1.0, 938, 'found'), '1111': (1.0, 3661, 'found')}
+'like_instructions_fail' does not depend on any axioms
+'unlike_instructions_fit' does not depend on any axioms
+'shared_past' depends on axioms: [propext, Quot.sound]
+'three_bodies' does not depend on any axioms

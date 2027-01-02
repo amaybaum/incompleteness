@@ -1,0 +1,11 @@
+# Opponent: own verdicts, written before opening the supplement (sources read: #2184 assessment, B1 reports 1-3, B2 report, ledger reports and ledger.py)
+Restriction = the sign of the full comparison, unless said otherwise.
+**Would-be answer** = what one named contact WOULD give as the next act on the complete state. The demon can compute it in every deterministic world, if the state includes the incoming push. It may depend on contact and order.
+
+| | In the law | Hidden | Made by contact |
+|---|---|---|---|
+| Reciprocal bits, sign (EVEN, not quantum) | supported: q, p, q+p are contents; product even for all 16 contents of a pair. So the quantum sign is excluded here | excluded (no odd configuration exists to hide), not "unresolved" | excluded: a changed contact can't alter the arithmetic |
+| Reciprocal bits, singles exclude each other | excluded: q and p both exist | supported only for linear contacts, half-known start, each look renews/uses up record. One conditional contact breaks it: excluded for wider class | supported as contribution: the kick overwrites |
+| Pilot wave, sign (odd) | as relation between separately computed would-be answers: must be counted, I expect it to FAIL for some lump places. As conservation in the run: law of the wave. So "excluded for separate would-be answers, supported as rule of sequence" | excluded for the sign: every run shows -1, demon sees no opposite run. Supported, given even spread, for the lump place/mark/far influence | supported: the earlier contact of the run changes what the later one gives; wave law supplied |
+| Ledger, sign (odd) | settled triples: supported (joining rule, supplied). Open ones: would-be answer = incoming push h, all three h when each is asked first, product h+h+h: wrong in half of pushes. So the law does not force it on separate would-be answers: excluded in that sense | no run shows the wrong sign; would-be violation is not available in one run to anybody: excluded/not applicable for sign; letters: supported only within the list of contacts | supported: entry made by asking; third computed by joining rule; the quarter turn is the supplied sign |
+"Undefined" would be wrong for ledger, pilot: defined relative to contact, order, push.
