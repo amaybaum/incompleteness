@@ -1,0 +1,9 @@
+-- lean EvenStart.lean, exit 0, no errors, no warnings
+'EvenStart.value_needs_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStart.kept_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStart.even_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStart.control_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStart.control_not_one_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStart.between_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStart.controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.696s rc=0; LEAN used 180.649 of 270]

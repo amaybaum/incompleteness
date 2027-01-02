@@ -1,0 +1,9 @@
+quantum,quantum | sides apart, all contexts, min -0.0000 | one owner, sample, min -0.0000
+4,4 | sides apart, all contexts, min -0.1250 | one owner, sample, min -0.2500
+4,S=2 perfect pair | sides apart, all contexts, min 0.0000 | one owner, sample, min -0.0000
+4,S=2 all four .5,y=1 | sides apart, all contexts, min 0.0000 | one owner, sample, min -0.0000
+4,quantum | sides apart, all contexts, min -0.0518 | one owner, sample, min -0.1036
+4,unlinked blank | sides apart, all contexts, min 0.0000 | one owner, sample, min -0.0000
+4,unlinked sharp x | sides apart, all contexts, min 0.0000 | one owner, sample, min -0.0000
+correlated source, each S=3: min 0.0000
+[cpu 0.22s rc=0; REUSE used 1.427 of 140]
