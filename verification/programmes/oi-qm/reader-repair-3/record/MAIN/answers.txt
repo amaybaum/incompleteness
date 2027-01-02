@@ -1,0 +1,253 @@
+m_2x2x1_T2o0_FF_L4-4-4_c8D1_v1               -> impossible | 0.0s
+m_2x2x1_T1o0_FF_L4-4-4_c8D1_v1               -> impossible | 0.0s
+m_2x2x1_T4o0_FF_L4-4-4_c8D1_v1               -> found | 0.0s
+m_2x2x1_T4o0_FF_L8-8-2_c8D2_v1               -> found | 0.0s
+m_2x2x1_T2o0_FF_L8-8-4_c8D2_v1               -> impossible | 0.1s
+m_2x2x1_T1o0_FF_L8-8-4_c8D2_v1               -> impossible | 0.1s
+m_2x2x1_T2o0_FF_L8-8-8_c12D2_v1              -> impossible | 0.1s
+m_2x2x1_T1o0_FF_L8-8-8_c12D2_v1              -> impossible | 0.2s
+m_1x1x1_T1o0_e_L4-4-4_c8D1_v1                -> found | 0.0s
+m_2x2x1_T4o0_FF_L8-8-4_c12D2_v1              -> found | 0.5s
+  m_3x3x1_T4o0_C2_L4-4-4_c8D1_v2 flips 20 variables 10122 clauses 535969 build 0.4  | no answer
+  m_3x1x1_T4o0_e_L4-4-4_c8D1_v2 flips 12 variables 5638 clauses 296069 build 0.2  | no answer
+  m_3x1x1_T4o1_e_L4-4-4_c8D1_v2 flips 12 variables 5950 clauses 312605 build 0.3  | no answer
+  m_1x1x5_T4o0_e_L4-4-4_c8D1_v2 flips 20 variables 9708 clauses 512407 build 0.5  | no answer
+  m_1x1x3_T4o0_e_L4-4-4_c8D1_v2 flips 12 variables 5638 clauses 296069 build 0.3  | no answer
+  m_2x2x1_T4o0_e_L4-4-4_c8D1_v2 flips 16 variables 7848 clauses 413345 build 0.2  | no answer
+m_2x2x2_T4o0_T_L4-4-4_c8D1_v2                -> impossible | 0.1s
+m_2x2x1_T4o0_MM_L4-4-4_c8D1_v2               -> impossible | 1.2s
+  m_2x2x2_T4o0_C2_L4-4-4_c8D1_v2 flips 16 variables 8408 clauses 445021 build 0.3  | no answer
+  m_3x1x1_T4o1_e_L6-6-4_c8D1_v2 flips 12 variables 6350 clauses 329725 build 0.2  | no answer
+  m_3x3x1_T4o0_C2_L6-6-4_c8D1_v2 flips 20 variables 10322 clauses 544609 build 0.4  | no answer
+  m_3x1x1_T4o0_e_L6-6-4_c8D1_v2 flips 12 variables 6038 clauses 313189 build 0.2  | no answer
+  m_1x1x3_T4o0_e_L6-6-4_c8D1_v2 flips 12 variables 6038 clauses 313189 build 0.2  | no answer
+m_2x2x2_T4o0_T_L6-6-4_c8D1_v2                -> impossible | 0.2s
+  m_1x1x5_T4o0_e_L6-6-4_c8D1_v2 flips 20 variables 10108 clauses 529527 build 0.3  | no answer
+m_2x2x1_T4o0_MM_L6-6-4_c8D1_v2               -> impossible | 1.8s
+  m_2x2x1_T4o0_e_L6-6-4_c8D1_v2 flips 16 variables 8248 clauses 430465 build 0.3  | no answer
+  m_3x1x1_T4o1_e_L8-4-4_c8D1_v2 flips 12 variables 6270 clauses 326301 build 0.2  | no answer
+  m_3x3x1_T4o0_C2_L8-4-4_c8D1_v2 flips 20 variables 10282 clauses 542881 build 0.4  | no answer
+  m_2x2x2_T4o0_C2_L6-6-4_c8D1_v2 flips 16 variables 8608 clauses 453661 build 0.3  | no answer
+  m_1x1x3_T4o0_e_L8-4-4_c8D1_v2 flips 12 variables 5958 clauses 309765 build 0.2  | no answer
+m_2x2x2_T4o0_T_L8-4-4_c8D1_v2                -> impossible | 0.2s
+  m_1x1x5_T4o0_e_L8-4-4_c8D1_v2 flips 20 variables 10028 clauses 526103 build 0.3  | no answer
+m_2x2x1_T4o0_MM_L8-4-4_c8D1_v2               -> impossible | 1.4s
+  m_3x1x1_T4o0_e_L8-4-4_c8D1_v2 flips 12 variables 5958 clauses 309765 build 0.2  | no answer
+  m_2x2x1_T4o0_e_L8-4-4_c8D1_v2 flips 16 variables 8168 clauses 427041 build 0.2  | no answer
+  m_2x2x2_T4o0_C2_L8-4-4_c8D1_v2 flips 16 variables 8568 clauses 451933 build 0.3  | no answer
+m_4x4x4_T4o0_T_L4-4-4_c12D0_v1               -> impossible | 0.6s
+m_4x4x2_T4o0_D2_L4-4-2_c12D0_v1              -> impossible | 1.7s
+m_4x4x4_T2o0_D2_L4-4-4_c12D0_v1              -> impossible | 3.3s
+m_4x4x2_T2o0_C2_L4-4-2_c12D0_v1              -> impossible | 1.4s
+m_4x4x4_T1o0_D2_L4-4-4_c12D0_v1              -> impossible | 2.2s
+m_4x4x2_T1o0_C2_L4-4-2_c12D0_v1              -> impossible | 2.2s
+m_4x4x4_T4o0_D2_L4-4-4_c12D0_v1              -> impossible | 17.4s
+m_4x4x4_T4o0_MM_L4-4-4_c12D0_v1              -> found | 4.4s
+s_2x2x1_T4o0_FF_L4-4-4_c8D1_v1               -> found | 0.0s
+x_3x1x1_T4o0_e_L4-4-4_c8D1_v2                -> impossible | 0.5s
+x_3x1x1_T4o1_e_L4-4-4_c8D1_v2                -> impossible | 0.5s
+x_1x1x3_T4o0_e_L4-4-4_c8D1_v2                -> impossible | 0.5s
+x_1x1x3_T4o1_e_L4-4-4_c8D1_v2                -> impossible | 0.4s
+  s_2x2x1_T4o0_e_L4-4-4_c8D1_v2 flips 8 variables 5268 clauses 277089 build 0.2  | no answer
+  s_3x1x1_T4o0_e_L4-4-4_c8D1_v2 flips 6 variables 3729 clauses 195519 build 0.2  | no answer
+x_2x2x1_T4o0_e_L4-4-4_c8D1_v2                -> impossible | 2.3s
+  s_3x1x1_T4o1_e_L4-4-4_c8D1_v2 flips 6 variables 3997 clauses 209723 build 0.1  | no answer
+  s_2x2x2_T4o0_C2_L4-4-4_c8D1_v2 flips 8 variables 5728 clauses 303489 build 0.2  | no answer
+x_2x2x2_T4o0_C2_L4-4-4_c8D1_v2               -> impossible | 1.3s
+  s_1x1x3_T4o0_e_L4-4-4_c8D1_v2 flips 6 variables 3729 clauses 195519 build 0.1  | no answer
+  s_1x1x3_T4o1_e_L4-4-4_c8D1_v2 flips 6 variables 3997 clauses 209723 build 0.1  | no answer
+t_1x1o0_p2h1_c8D1_v1s          -> found | 0.0s
+t_2x2o0_p4h1_c8D1_v1s          -> found | 0.0s
+t_3x1o0_p4h1_c8D1_v2s          -> impossible | 0.1s
+t_1x1o0_p4h3_c8D1_v2s          -> impossible | 0.0s
+t_1x1o0_p4h4_c12D1_v2n         -> impossible | 0.1s
+t_2x2o0_p4h1_c8D1_v2s          -> impossible | 0.2s
+t_3x1o0_p4h2_c12D1_v2s         -> impossible | 0.2s
+t_2x1o0_p4h2_c8D1_v2s          -> impossible | 0.0s
+t_2x1o0_p4h3_c8D1_v2n          -> impossible | 0.1s
+t_2x2o0_p4h2_c8D1_v2s          -> impossible | 0.3s
+t_3x3o0_p2h1_c8D1_v2s          -> impossible | 0.3s
+t_2x2o0_p4h2_c12D1_v2s         -> impossible | 1.5s
+t_2x2o0_p4h3_c12D1_v2s         -> impossible | 1.9s
+t_2x2o0_p4h4_c12D1_v2s         -> impossible | 4.3s
+t_3x3o0_p4h1_c8D1_v2s          -> impossible | 11.0s
+t_2x2o0_p4h2_c12D1_v2n         -> impossible | 7.7s
+t_3x3o0_p2h2_c12D1_v2s         -> impossible | 4.6s
+  t_3x2o0_p4h1_c12D1_v2s flips 12 variables 5826 clauses 306695 build 0.3  | no answer
+t_2x2o0_p4h2_c16D1_v2s         -> impossible | 3.8s
+t_2x2o1_p4h2_c12D1_v2s         -> impossible | 1.5s
+t_4x1o0_p4h2_c12D1_v2s         -> impossible | 0.8s
+t_2x1o0_p4h5_c16D1_v2s         -> impossible | 0.5s
+t_3x2o0_p4h2_c12D1_v2s         -> impossible | 10.8s
+  t_3x3o0_p4h2_c12D1_v2s flips 36 variables 25894 clauses 1370459 build 1.4  | no answer
+  t_3x3o1_p4h1_c12D1_v2s flips 18 variables 12232 clauses 645653 build 0.6  | no answer
+  t_4x2o0_p4h1_c12D1_v2s flips 16 variables 9752 clauses 514273 build 0.3  | no answer
+t_3x1o0_p4h3_c12D1_v2s_s1011_e2 -> impossible | 0.8s
+t_2x2o0_p4h2_c12D1_v2s         -> impossible | 1.1s
+t_2x2o0_p4h3_c12D1_v2s         -> impossible | 1.5s
+t_2x2o0_p4h3_c12D1_v2s_s0011_e2 -> impossible | 2.3s
+t_2x2o0_p4h2_c12D1_v2s_e2      -> impossible | 1.0s
+t_2x1o0_p4h3_c12D1_v2s_e3      -> impossible | 0.1s
+t_3x1o0_p4h3_c12D1_v2s_s1011   -> impossible | 0.4s
+t_2x2o0_p4h1_c12D1_v2s_s0011_e2 -> impossible | 2.6s
+t_2x1o0_p4h1_c12D1_v2n_e3      -> impossible | 0.1s
+  t_3x2o0_p4h1_c12D1_v2s_s0031 flips 6 variables 3087 clauses 161465 build 0.2  | no answer
+t_3x2o0_p4h2_c12D1_v2s_s0021   -> impossible | 7.4s
+t_3x3o0_p4h3_c8D1_v2s_s1111    -> impossible | 8.6s
+t_2x2o0_p4h3_c12D1_v2s_s0011   -> impossible | 0.8s
+S4z_t_3x3o0_p4h1_c12D1_v2s_e2  -> impossible | 0.1s
+S4z_t_3x3o0_p4h1_c12D1_v2s     -> impossible | 0.2s
+S4z_t_3x3o0_p4h1_c12D1_v2s_s1111_e2 -> impossible | 0.0s
+S4z_t_3x3o1_p4h1_c16D1_v2s_s1111_e3 -> impossible | 0.1s
+S4z_t_5x5o0_p4h1_c12D1_v2s_s2211_e3 -> impossible | 0.1s
+S4z_t_3x3o0_p4h3_c12D1_v2s     -> impossible | 0.3s
+S4z_t_5x5o0_p4h1_c12D1_v2s     -> impossible | 0.8s
+S4z_t_3x3o1_p4h3_c12D1_v2s     -> impossible | 0.3s
+S4z_t_5x5o1_p4h1_c12D1_v2s     -> impossible | 1.0s
+S4z_t_3x3o0_p4h3_c16D1_v2n     -> impossible | 1.1s
+S4z_t_3x3o0_p4h5_c16D1_v2s     -> impossible | 0.8s
+S4z_t_5x5o0_p4h3_c12D1_v2s     -> impossible | 1.9s
+S4z_t_5x5o1_p4h3_c12D1_v2s     -> impossible | 2.2s
+t_2x2o0_p4h2_c12D1_v2s_f0      -> found | 0.0s
+S4z_t_3x3o0_p4h1_c12D1_v1s     -> found | 0.1s
+S4z_t_5x5o0_p4h1_c12D1_v1s     -> found | 0.3s
+S4z_t_5x5o0_p4h1_c12D1_v2s_f0  -> found | 0.0s
+S4z_t_5x5o0_p4h1_c12D1_v2s_f1  -> impossible | 0.4s
+t_2x2o0_p4h2_c12D1_v2s_f1      -> impossible | 1.1s
+S4_t_5x5o0_p4h1_c12D1_v2n_s2211_e2 -> found | 1.4s
+S4z_t_5x5o0_p4h1_c12D1_v2s_e2_f1 -> impossible | 0.4s
+S4z_t_5x5o0_p4h1_c12D1_v2s_s2211_e2_f1 -> impossible | 0.1s
+t_2x2o0_p4h2_c12D1_v2s_e2_f1   -> impossible | 0.6s
+t_2x2o0_p4h1_c12D1_v2s_s0011_e2_f1 -> found | 0.0s
+S4_t_3x3o0_p4h1_c12D1_v2n_s1111_e2 -> impossible | 0.5s
+t_2x2o0_p4h1_c12D1_v2n_s0011_e2_f1 -> found | 0.0s
+S4_t_3x3o0_p4h1_c12D1_v2n_s1111_e2_f1 -> impossible | 0.4s
+  S4_t_5x5o0_p4h1_c12D1_v2n_s1133_e2 flips 12 variables 19277 clauses 1017837 build 1.0  | no answer
+  S4_t_5x5o0_p2h1_c12D1_v2n_s1133_e2 flips 12 variables 19077 clauses 1007773 build 1.0  | no answer
+  S4_t_5x5o0_p4h3_c12D1_v2n flips 72 variables 106367 clauses 5647489 build 4.4  | no answer
+  S4_t_5x5o0_p4h3_c12D1_v2n_s2211_e2 flips 12 variables 22607 clauses 1194761 build 2.0  | no answer
+  S4_t_5x5o1_p4h1_c12D1_v2n_s1133_e1 flips 12 variables 17921 clauses 947041 build 0.7  | no answer
+  S4_t_5x5o0_p4h2_c12D1_v2n_s1133_e2 flips 24 variables 37730 clauses 1997851 build 2.6  | no answer
+  S4_t_5x5o0_p4h1_c12D1_v2n flips 24 variables 32753 clauses 1735193 build 2.0  | no answer
+  S4_t_5x5o0_p4h1_c16D1_v2n_s1133_e2 flips 12 variables 34333 clauses 1815805 build 1.3  | no answer
+  S4_t_5x5o0_p4h5_c12D1_v2n_s2211_e2 flips 20 variables 39085 clauses 2070921 build 1.7  | no answer
+  S4_t_5x5o0_p4h2_c12D1_v2n flips 48 variables 66734 clauses 3540371 build 2.3  | no answer
+  S4_t_5x5o1_p4h1_c12D4_v2n_s2211_e2 flips 4 variables 9501 clauses 500117 build 0.4  | no answer
+  S4_t_5x5o0_p2h1_c12D4_v2n_s2211_e2 flips 4 variables 10681 clauses 563193 build 0.3  | no answer
+S4_t_5x5o0_p1h1_c12D4_v2n_s2211_e2 -> impossible | 0.4s
+t_2x2o0_p4h1_c12D4_v2n_s0011_e2_f1 -> found | 0.1s
+S4z_t_5x5o0_p4h1_c16D5_v2n_s2211_e3 -> impossible | 13.7s
+  S4_t_5x5o0_p4h1_c16D4_v2n_s2211_e2 flips 4 variables 17329 clauses 915001 build 0.5  | no answer
+  S4_t_5x5o0_p4h1_c12D3_v2n_s2211_e1 flips 4 variables 9785 clauses 515841 build 0.3  | no answer
+S4_t_5x5o0_p4h1_c12D4_v2n_s2211_e2_f1 -> found | 0.9s
+  S4_t_5x5o0_p4h1_c12D5_v2n_s2211_e3 flips 4 variables 11809 clauses 621769 build 0.6  | no answer
+S4_t_5x5o0_p4h1_c12D4_v2s_s2211_e2 -> impossible | 0.3s
+S4_t_5x5o1_p4h1_c16D5_v2s_s2211_e3 -> impossible | 0.3s
+S4_t_7x7o0_p4h1_c12D4_v2s_s3311_e2 -> impossible | 0.3s
+S4_t_5x5o0_p2h1_c16D5_v2s_s2211_e3 -> impossible | 0.3s
+S4z_t_7x7o0_p4h1_c12D5_v2s_s3311_e3 -> impossible | 0.2s
+t_3x3o0_p4h1_c12D4_v2s_s1111_e2 -> found | 2.6s
+S4_t_5x5o1_p2h1_c12D3_v2n_s2211_e1 -> impossible | 5.2s
+  S4_t_5x5o0_p4h1_c12D4_v2n_s2211_e2 flips 4 variables 10881 clauses 573257 build 0.3  | no answer
+S4z_t_5x5o0_p4h1_c12D4_v2s_e2_all1 -> impossible | 13.4s
+t_2x2o0_p4h1_c12D4_v2s_e1_all1 -> impossible | 14.3s
+  t_3x3o0_p4h1_c12D4_v2s_e2_all-3 flips 90 variables 81736 clauses 4325609 build 3.5  | no answer
+  S4_t_5x5o0_p4h1_c12D4_v2n_e2_all1 flips 120 variables 210482 clauses 11171603 build 6.2  | no answer
+  t_3x3o0_p4h1_c12D4_v2s_e1_all1 flips 54 variables 49176 clauses 2605153 build 1.5  | no answer
+  t_3x3o0_p4h1_c12D4_v2s_e1_all-2 flips 54 variables 49226 clauses 2605175 build 1.6  | no answer
+  t_2x2o0_p4h1_c12D4_v2s_e2_all1 flips 40 variables 18052 clauses 953154 build 0.6  | no answer
+t_3x3o0_p4h1_c12D4_v2s_s1121_e2 -> found | 7.4s
+t_3x3o0_p4h1_c12D4_v2s_s0121_e2 -> found | 7.4s
+  t_4x3o0_p4h1_c12D4_v2s_s1121_e2 flips 4 variables 5576 clauses 286655 build 0.2  | no answer
+t_3x3o0_p4h2_c12D4_v2s_s1111_e2 -> found | 10.0s
+  t_3x3o0_p4h1_c12D3_v2s_s1111_e1 flips 2 variables 2303 clauses 116791 build 0.1  | no answer
+t_3x3o0_p2h1_c12D4_v2s_s1111_e2 -> found | 1.9s
+t_2x2o0_p4h1_c12D4_v2s_s0011_e2 -> impossible | 0.7s
+  t_4x4o0_p4h1_c12D4_v2s_s1122_e2 flips 8 variables 13336 clauses 696269 build 0.4  | no answer
+t_3x3o0_p4h1_c12D4_v2s_s0011_e2 -> found | 4.9s
+t_3x3o0_p4h2_c12D3_v2s_s1111_e1 -> found | 4.6s
+t_3x2o0_p4h1_c12D4_v2s_s1011_e2 -> found | 0.5s
+t_3x3o0_p4h3_c12D4_v2s_s1111_e2 -> found | 9.7s
+t_2x2o0_p4h2_c12D4_v2s_s0011_e2 -> impossible | 0.8s
+  t_3x3o0_p4h1_c12D4_v2s_s0131_e2 flips 6 variables 5997 clauses 311355 build 0.2  | no answer
+t_3x3o1_p4h1_c12D4_v2s_s1111_e2 -> found | 4.9s
+t_3x3o0_p4h3_c12D4_v2s_s1111_e2_diff -> found | 17.5s
+  t_3x2o0_p4h3_c12D4_v2s_s1011_e2_diff flips 6 variables 4519 clauses 233644 build 0.3  | no answer
+t_3x3o0_p4h2_c12D4_v2s_s1111_e2_diff -> found | 3.8s
+  t_3x2o0_p4h1_c12D4_v2s_s1012_e2_diff flips 4 variables 2976 clauses 152881 build 0.1  | no answer
+t_3x3o0_p4h3_c12D3_v2s_s1111_e1_diff -> found | 21.3s
+  t_3x2o0_p4h1_c12D4_v2s_e1_all1 flips 36 variables 23190 clauses 1226238 build 1.0  | no answer
+  t_3x3o0_p4h1_c12D4_v2s_s0131_e2_diff flips 6 variables 6003 clauses 311370 build 0.4  | no answer
+S4_t_3x3o0_p4h1_c12D4_v2s_e1_all1 -> impossible | 0.7s
+S4_t_3x3o0_p4h1_c12D4_v2n_e1_all1 -> impossible | 3.8s
+S4z_t_3x3o0_p4h1_c12D4_v2n_e2_all1 -> impossible | 1.9s
+S4z_t_3x3o1_p4h1_c12D4_v2n_e2_all1 -> impossible | 2.2s
+S4_t_3x3o0_p4h1_c12D4_v2s_e2_all1 -> impossible | 1.3s
+t_3x3o0_p4h4_c12D3_v2s_s1111_e1_diff -> found | 20.5s
+  t_3x3o0_p4h1_c12D4_v2s_s1121_e2_diff flips 4 variables 4296 clauses 220727 build 0.1  | no answer
+  t_3x3o0_p4h5_c12D4_v2s_s1111_e2_diff flips 10 variables 11657 clauses 608424 build 0.3  | no answer
+  t_3x3o0_p4h1_c12D4_v2s_s1111_e1_m5_diff flips 2 variables 2610 clauses 126117 build 0.1  | no answer
+  t_3x3o0_p4h1_c12D4_v2s_e1_all1_m6 flips 54 variables 49329 clauses 2605528 build 1.5  | no answer
+  t_3x3o0_p4h3_c12D4_v2s_s1111_e1_m14_diff flips 6 variables 7302 clauses 356111 build 0.2  | no answer
+  t_3x3o0_p4h2_c12D4_v2s_s1111_e1_m7_diff flips 4 variables 4681 clauses 230027 build 0.2  | no answer
+  t_3x3o0_p4h2_c12D4_v2s_s1111_e1_m10_diff flips 4 variables 4738 clauses 230135 build 0.2  | no answer
+  t_3x3o0_p4h2_c12D4_v2s_e1_all1_m8 flips 72 variables 67774 clauses 3579182 build 3.4  | no answer
+  t_3x3o0_p4h3_c12D4_v2s_s1111_e1_m10_diff flips 6 variables 7218 clauses 355951 build 0.3  | no answer
+two1_t_1x1o0_p4h1_c12D4_v2n    -> found | 0.1s
+two1_t_2x1o0_p4h1_c12D4_v2n    -> found | 0.4s
+two1_t_2x2o0_p2h1_c12D4_v2n    -> impossible | 1.4s
+two1_t_2x2o0_p4h1_c12D4_v2n    -> found | 3.5s
+two1_t_3x1o0_p4h1_c12D4_v2n    -> found | 1.5s
+two1_t_3x2o0_p2h1_c12D4_v2s    -> impossible | 6.5s
+  two1_t_2x2o0_p4h1_c12D4_v2s flips 32 variables 14492 clauses 765757 build 0.8  | no answer
+  two1_t_3x3o0_p2h1_c12D4_v2n flips 72 variables 31466 clauses 1671895 build 1.7  | no answer
+  two1_t_3x3o0_p4h1_c12D4_v2s flips 72 variables 65428 clauses 3469109 build 3.1  | no answer
+  two1_t_3x3o0_p2h1_c12D4_v2s flips 36 variables 18238 clauses 966707 build 0.6  | no answer
+two1E_t_1x1o0_p4h1_c12D4_v2n   -> impossible | 0.1s
+two1E_t_1x1o0_p8h1_c12D4_v2n   -> impossible | 0.2s
+two4_t_1x1o0_p8h1_c12D4_v2n    -> found | 0.1s
+two1E_t_1x1o0_p2h1_c12D4_v2n   -> impossible | 0.0s
+two1E_t_2x1o0_p4h1_c12D4_v2n   -> impossible | 0.4s
+two1E_t_1x1o1_p4h1_c12D4_v2n   -> impossible | 0.1s
+two1E_t_1x1o0_p6h1_c12D4_v2n   -> impossible | 0.1s
+two1E_t_3x1o0_p4h1_c12D4_v2n   -> impossible | 1.8s
+two3_t_1x1o0_p4h1_c12D4_v2n    -> impossible | 0.1s
+two4_t_2x1o0_p4h1_c12D4_v2n    -> impossible | 1.0s
+  two6_t_2x2o0_p4h1_c12D4_v2n flips 64 variables 25144 clauses 1328016 build 0.8  | no answer
+  two8_t_2x2o0_p4h1_c12D4_v2n flips 64 variables 25148 clauses 1328028 build 0.8  | no answer
+  t_3x3o0_p4h4_c16D4_v2n_e2_all2_col11 flips 16 variables 26208 clauses 1382797 build 0.8  | no answer
+  t_3x3o0_p4h3_c16D4_v2s_e3_all2_col11 flips 6 variables 11084 clauses 578285 build 0.3  | no answer
+  t_3x3o0_p4h4_c16D4_v2n_e3_all2_col11 flips 16 variables 26388 clauses 1390501 build 0.8  | no answer
+  t_3x2o0_p4h4_c16D4_v2n_e2_all2_col10 flips 16 variables 17802 clauses 938715 build 0.5  | no answer
+  t_3x3o0_p4h8_c20D4_v2n_e2_all4_col11 flips 32 variables 83452 clauses 4418785 build 2.5  | no answer
+  t_3x3o0_p4h4_c16D4_v2s_e2_all2_col11 flips 8 variables 14568 clauses 764533 build 0.4  | no answer
+cap_3x3o0_p4e2_c16D4n_col11_0  -> found | 0.0s
+  cap_3x2o0_p4e2_c16D4n_col10_1 flips 16 variables 18327 clauses 970729 build 1.0  | no answer
+  cap_3x3o0_p4e1_c16D4n_col11_1 flips 16 variables 26384 clauses 1398451 build 1.1  | no answer
+  cap_3x3o0_p4e3_c16D4n_col11_1 flips 16 variables 27588 clauses 1461003 build 1.2  | no answer
+  cap_3x1o0_p4e2_c16D4n_col10_1 flips 16 variables 9696 clauses 512917 build 0.3  | no answer
+  cap_3x3o0_p4e2_c16D4n_col11_1 flips 16 variables 26978 clauses 1429303 build 0.9  | no answer
+  cap_2x2o0_p4e2_c16D4n_col00_1 flips 16 variables 12452 clauses 659061 build 0.6  | no answer
+cap_3x2o0_p4e2_c12D4n_col10_1  -> found | 1.0s
+cap_3x1o0_p4e2_c12D4n_col10_1  -> found | 0.1s
+cap_2x2o0_p4e2_c12D4n_col00_1  -> found | 0.6s
+cap_3x3o0_p4e2_c12D4n_col11_1  -> found | 5.3s
+  cap_3x3o0_p4e2_c12D4s_col11_1 flips 4 variables 4626 clauses 240663 build 0.1  | no answer
+cap_3x3o0_p4e3_c12D4n_col11_1  -> found | 26.4s
+far13_cap_2x1o0_p4e2_c16D4n_col00_1 -> impossible | 0.2s
+far13_cap_3x1o0_p4e2_c16D4n_col10_1 -> impossible | 0.6s
+far13_cap_2x2o0_p4e2_c16D4n_col00_1 -> impossible | 1.4s
+far13_cap_2x2o0_p4e3_c16D4n_col00_1 -> impossible | 1.2s
+far13_cap_3x2o0_p4e2_c16D4n_col10_1 -> found | 9.3s
+  far13_cap_3x2o0_p4e3_c16D4n_col10_1 flips 4 variables 6131 clauses 322015 build 0.2  | no answer
+  far13_cap_3x3o0_p4e2_c16D4n_col11_1 flips 4 variables 8842 clauses 465451 build 0.3  | no answer
+two1E_t_2x2o0_p4h1_c12D4_v2n   -> impossible | 18.0s
+  two1E_t_3x2o0_p4h1_c12D4_v2n flips 96 variables 53114 clauses 2816175 build 1.6  | no answer
+t_3x3o0_p4h3_c8D1_v2s_s1111_e1_diff -> found | 1.1s
+t_3x3o0_p4h3_c8D1_v2s_s1111_e2_diff -> found | 2.4s
+t_3x3o0_p4h4_c8D1_v2s_s1111_e1_diff -> found | 2.6s
+t_3x3o0_p4h5_c8D1_v2s_s1111_e2_diff -> found | 2.9s
+  t_3x3o0_p4h3_c12D4_v2s_s1111_e2_t8_diff flips 6 variables 6939 clauses 359394 build 0.4  | no answer
+  t_3x3o0_p4h3_c12D3_v2s_s1111_e1_t8_diff flips 6 variables 6399 clauses 332394 build 0.3  | no answer
+t_3x3o0_p4h3_c12D3_v2s_s1111_e2_t6_diff -> found | 3.9s
+t_3x3o0_p4h3_c12D3_v2s_s1111_e2_t6_diff -> found | 14.1s

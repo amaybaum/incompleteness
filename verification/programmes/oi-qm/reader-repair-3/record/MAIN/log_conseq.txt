@@ -1,0 +1,29 @@
+side column {'value wrong for ever': 72, 'value wrong again and again': 24, 'value right, other cells stay changed': 64}
+value cell {'clean': 16}
+column of the value, other cell {'value wrong for ever': 14, 'value right, other cells stay changed': 2}
+from outside col 00 content 0: value wrong for ever, value touched 16
+from outside col 00 content 1: value wrong for ever, value touched 16
+from outside col 01 content 0: clean, value never touched 16
+from outside col 01 content 1: clean, value never touched 16
+from outside col 10 content 0: clean, value never touched 4
+from outside col 10 content 0: clean, value touched 8
+from outside col 10 content 0: value wrong for ever, value touched 4
+from outside col 10 content 1: clean, value never touched 4
+from outside col 10 content 1: clean, value touched 8
+from outside col 10 content 1: value wrong for ever, value touched 4
+from outside col 11 content 0: clean, value never touched 8
+from outside col 11 content 0: value wrong for ever, value touched 8
+from outside col 11 content 1: clean, value never touched 8
+from outside col 11 content 1: value wrong for ever, value touched 8
+from outside col 20 content 0: clean, value never touched 12
+from outside col 20 content 0: value wrong for ever, value touched 4
+from outside col 20 content 1: clean, value never touched 12
+from outside col 20 content 1: value wrong for ever, value touched 4
+from outside col 21 content 0: clean, value never touched 2
+from outside col 21 content 0: clean, value touched 2
+from outside col 21 content 0: value wrong for ever, value touched 12
+from outside col 21 content 1: clean, value never touched 2
+from outside col 21 content 1: clean, value touched 2
+from outside col 21 content 1: value wrong again and again, value touched 6
+from outside col 21 content 1: value wrong for ever, value touched 6
+[cpu 9.573s rc=0; MAIN used 2057.59 of 2200]
