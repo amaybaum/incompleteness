@@ -73,3 +73,10 @@ Sealed first accounts before any other line's work is seen; broad search; select
 At most nine participants at a time. Computing: the 829 seconds left from the earlier allowance. Estimate: supplement 30, A 180, B 170, C 190, opponents 130, Lean audit 90, reserve 39. Automatic checks: the three ordinary starts left of eight (opening this record, the supplement to #2184, the final state). More of either needs the owner's approval first.
 
 Nothing here changes a manuscript, a premise, a reconstruction condition, a scientific status, a release or the gravity programme. No draft is merged. #2061, #2064, the blind comparison under #2067, the #2132 stop and the limits on #2114 stay as they are.
+
+## Dated amendments
+**2 January 2027, after the first returns of lines A, B (both) and C2, before the joint tests.** Level G6 as worded above compares a run with itself and is therefore empty. Found by a participant of line B. It is replaced by two levels, and every claim names the one it means:
+- *G6a:* no later plan **of acts that fit with the comparison** shows a difference between "comparison made, answer not used" and "comparison not made".
+- *G6b:* no later plan at all shows a difference between "comparison made twice in a row" and "made once".
+
+Questions that don't fit with the comparison may change openly; they do in quantum theory too. Nothing else in the protocol changes.

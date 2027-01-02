@@ -1,0 +1,53 @@
+== OneBody.lean
+OneBody.lean:54:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'OneBody.read_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBody.dif_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBody.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Local.lean
+'Squeeze.three_lack_two_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.kept_gives_rule_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Escapes.lean
+'Escapes.dice' depends on axioms: [Quot.sound]
+'Escapes.dice_records' depends on axioms: [Quot.sound]
+'Escapes.converse' does not depend on any axioms
+'Escapes.needs_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escapes.own_set' does not depend on any axioms
+'Escapes.busy' does not depend on any axioms
+== own.py
+1 odd nine-comparison world: contents 24 ; even spread kept by single contacts: 0 of 9 ; kept by 'some contact at random': True
+2 digits inside, no device digit: law of the remaining bits stays fair after each of the 9 contacts, given x and given the answer: True
+3 one body: differ 0-90 deg 0.5000 ; 0-45 plus 45-90 0.2929 ; largest lower bound on failed repeats: N, 1/N-sin^2(pi/2N): (0.10450849718747374, 5)
+4 kept circle: kept True ; differ 0-90: 1/2 ; 0-45 + 45-90: 1/2 ; linear: ['1/12', '1/6', '1/4', '1/2', '1']
+5 label couples: plans 3060 ; right record changed by left acts: 0
+== own2.py
+own matrices: preparations 16 least chance 0 largest error of any of the eight rules, odd signs: 0.0e+00
+difference to C1's quantum table, 256 act sequences: 0.0e+00
+  breaks product  size 2 preparations  16 least chance +0.000 broken: ['product']
+  breaks sum      size 2 preparations  16 least chance +0.000 broken: ['sum']
+  breaks sum      size 2 preparations  16 least chance +0.000 broken: ['sum']
+  breaks sum      size 2 preparations  16 least chance +0.000 broken: ['sum']
+  breaks product  size 2 preparations  16 least chance +0.000 broken: ['product']
+  breaks sum      size 2 preparations  16 least chance +0.000 broken: ['sum']
+  breaks sum      size 2 preparations  16 least chance +0.000 broken: ['sum']
+  breaks sum      size 2 preparations  16 least chance +0.000 broken: ['sum']
+  breaks product  size 2 preparations  16 least chance +0.000 broken: ['product']
+  breaks sum      size 2 preparations  16 least chance +0.000 broken: ['sum']
+  breaks sum      size 2 preparations  16 least chance +0.000 broken: ['sum']
+  breaks sum      size 2 preparations  16 least chance +0.000 broken: ['sum']
+  breaks start    size 1 preparations   4 least chance +0.000 broken: ['start']
+  breaks start    size 1 preparations  10 least chance +0.000 broken: ['start']
+  breaks start    size 1 preparations  13 least chance +0.000 broken: ['start']
+  breaks pair     size 1 preparations  10 least chance +0.000 broken: ['pair']
+  breaks repeat   size 1 preparations  16 least chance +0.000 broken: ['repeat']
+  breaks pair     size 1 preparations  13 least chance +0.000 broken: ['pair']
+  breaks repeat   size 1 preparations  16 least chance +0.000 broken: ['repeat']
+  breaks overlap  size 1 preparations  27 least chance +0.000 broken: ['overlap']
+  breaks turn     size 2 preparations   1 least chance +0.000 broken: ['turn']
+  breaks silent   size 2 preparations  16 least chance +0.000 broken: ['silent']
+mixture of 22 even worlds: largest error of any statement 0.06667 ; 1 / 15 ; C1: 2/13 = 0.1538, needed 2/41 = 0.0488
+fresh links, body 2 sure in Z: average of Z2 before 1 after reading ZZ of 23: 0
+fresh links , 5 starts: least chance 0.0 errors {'product': 0, 'sum': 0, 'silent': 0, 'repeat': 0, 'pair': 0, 'overlap': 1.0, 'turn': 0} ; Z answers: {'read pair alone': 1.0, 'beside third answer or note': 1.0}
+careful links , 5 starts: least chance 0.0 errors {'product': 0, 'sum': 0, 'silent': 0, 'repeat': 0, 'pair': 0, 'overlap': 1.0, 'turn': 0} ; Z answers: {'read pair alone': 0, 'beside third answer or note': 1.0}

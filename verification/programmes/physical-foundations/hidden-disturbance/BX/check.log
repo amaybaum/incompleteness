@@ -1,0 +1,49 @@
+1  are size and clash the ONLY conserved amounts for linear contacts? orbits of sets of known facts
+   n=1: 5 sets, 3 orbits, 3 pairs (size, clash)
+   n=2: 67 sets, 6 orbits, 6 pairs (size, clash)
+2  reading a question f when the known facts K don't clash but may be fewer than half: is the kick invisible? (2 bodies)
+   facts known 0 answer open : invisible 15 of 15
+   facts known 1 answer certain : invisible 15 of 15
+   facts known 1 answer open : invisible 90 of 210
+   facts known 2 answer certain : invisible 45 of 45
+   facts known 2 answer open : invisible 0 of 180
+3  can an inhabitant tell in which runs the body was kicked?  b has q known, p even; m reads q_b; then n reads p_m
+   (body really kicked, record q_n): runs of 8 = {(False, 0): 4, (True, 1): 4}
+4  replacing instead of adding: b and a spare s, both q known, p with lean l; m reads b; b and s change places; s is thrown away
+   lean 1/2: p of b changed in 3/8 of runs; law of b unchanged: True; the two joined contents have chances 3/4, 1/4
+   lean 9/10: p of b changed in 19/200 of runs; law of b unchanged: True; the two joined contents have chances 19/20, 1/20
+5  carriers: ANY linear contacts before the decision; then between deciding and leaving
+   any half-known state of three bodies and the carrier: 71280 outcomes, not half-known afterwards: 0
+   after deciding, 'carrier's q read by body 2', then it leaves: 4455 outcomes, not half-known: 0
+   after deciding, 'carrier reads body 2 again', then it leaves: 4455 outcomes, not half-known: 2904
+   after deciding, 'carrier turned', then it leaves: 4551 outcomes, not half-known: 3576
+6  a decider with one lost copy may decide directly itself
+   16320 cases, not half-known: 0
+7  decisions without trace (or a caught carrier): fewest that expose a body of three
+   0 decisions: 135 states looked at, complete; exposed: False
+   1 decisions: 268 states looked at, stopped; exposed: True
+8  kick k against a bell-shaped spread of width s: distance of the two laws, and runs needed at least for 95 % right
+   k/s=1: fixed kick 0.38292, 1 runs; kick of either sign 1 runs
+   k/s=0.1: fixed kick 0.03988, 59 runs; kick of either sign 11867 runs
+   k/s=0.01: fixed kick 0.00399, 5933 runs; kick of either sign 118665370 runs
+9  rare but flagged sorting from lean 0.01: bodies that must all agree for a guess of 0.95: 148
+[cpu 0.61 s; BX so far 1.81 s]
+1  two bodies with singles: runs 15 odd 3 least failures over all 2^15 lists: 3
+2  strings on n bodies: runs and bound on failures
+   n 2 runs 15 bound 0.0444 claimed 1/2-2^(-n/2) = 0.0
+   n 3 runs 315 bound 0.1672 claimed 1/2-2^(-n/2) = 0.1464
+   n 4 runs 5355 bound 0.257 claimed 1/2-2^(-n/2) = 0.25
+   n 8 runs 357886635 bound 0.4375 claimed 1/2-2^(-n/2) = 0.4375
+3  quantum theory, contents = the wave: (sum of kappa, sum with the SIZE of the change, wrong)
+   three bodies X+ [5.0, 2.5, 0.0]
+   three bodies along (1,1,1) [6.0, 3.667, 0.0]
+   random [6.0, 2.984, -0.0]
+   random [6.0, 3.018, 0.0]
+   least size in 60 random waves: 2.981
+4  size version in 60 random worlds with 4 contents: least sum 4.718
+5  like bodies: least share (m-1)/(2m-1) equals (n-2)/(2(n-1)) for even n: True
+6  independent like fair bodies, each holding signs h,k: XX=hh', YY=kk', ZZ=-hh'kk'. Product always -1: True ; averages ['0', '0', '0'] = sum rule for fair bodies; change 0, wrong 0
+7  devices that share a note: first two answers fair coins, third by rule: six right products of six (chi=6), bodies untouched, averages 0
+8  nine comparisons of bodies 1,2 along (1,1,1): [0.333333333]
+[cpu 0.58 s; BX so far 2.39 s]
+ALL CHECKS PASSED

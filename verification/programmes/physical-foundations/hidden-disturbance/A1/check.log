@@ -1,0 +1,67 @@
+'chain_opposite' depends on axioms: [propext]
+'chain_equal' depends on axioms: [propext]
+'halves_constant' depends on axioms: [propext]
+'settled' does not depend on any axioms
+'settled_opposite' does not depend on any axioms
+'same_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_total_for_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'like_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'half_is_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'must_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lost_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+h=+1, 2 contacts: 450 plans agree, 0 do not []
+h=+1, 3 contacts: 442 plans agree, 8 do not [('XX: ZZ XZ YY', np.float64(0.21)), ('XX: ZZ XZ ZX', np.float64(0.21)), ('XX: ZZ YZ XX', np.float64(0.23)), ('XX: ZZ YZ ZY', np.float64(0.23)), ('XX: ZZ ZX XZ', np.float64(0.2)), ('XX: ZZ ZX YY', np.float64(0.21)), ('XX: ZZ ZY XX', np.float64(0.22)), ('XX: ZZ ZY YZ', np.float64(0.2))]
+h=+1, all plans of 3 contacts that start with Z1 or ZZ, 9 preparations: 1458 plans, forbidden records 0; chi-square 6340 for 6264 degrees of freedom (spread 112)
+h=+1, X+X+, plans of 4 contacts that start with ZZ: 16 of 729 give forbidden records: ['ZZ X1 YY XX', 'ZZ X1 YY ZZ', 'ZZ X1 ZZ XX', 'ZZ X1 ZZ YY', 'ZZ Y1 XX YY', 'ZZ Y1 XX ZZ', 'ZZ Y1 ZZ XX', 'ZZ Y1 ZZ YY', 'ZZ X2 YY XX', 'ZZ X2 YY ZZ', 'ZZ X2 ZZ XX', 'ZZ X2 ZZ YY', 'ZZ Y2 XX YY', 'ZZ Y2 XX ZZ', 'ZZ Y2 ZZ XX', 'ZZ Y2 ZZ YY']
+remainder lost, 2 bodies, 60 random plans, one frame: plans with forbidden records 1, records 488; chi-square 790 for 600 (spread 35)
+remainder handed over, 2 bodies, 60 random plans, one frame: plans with forbidden records 2, records 1021; chi-square 977 for 500 (spread 32)
+remainder lost, 3 bodies, 60 random plans, one frame: plans with forbidden records 3, records 749; chi-square 1301 for 1104 (spread 47)
+remainder handed over, 3 bodies, 60 random plans, one frame: plans with forbidden records 0, records 0; chi-square 1060 for 1020 (spread 45)
+remainder handed over, three-body count: signed mean of XXX 1.0
+remainder handed over, three-body count: signed mean of XYY 1.0
+remainder handed over, three-body count: signed mean of YXY 1.0
+remainder handed over, three-body count: signed mean of YYX 1.0
+h=+1: <XXX> after one contact 1.000, after two 0.500; b*<XYY> 0.496, a*b*<YXY> -0.500, a*<YYX> 0.504
+   sum XXX+1b.XYY-ab.YXY+1a.YYX takes the values [np.float64(2.0)]
+h=-1: <XXX> after one contact 1.000, after two 0.489; b*<XYY> -0.507, a*b*<YXY> -0.503, a*<YYX> -0.501
+   sum XXX-1b.XYY-ab.YXY-1a.YYX takes the values [np.float64(2.0)]
+two-valued device (kick 0 or pi): XXX 1.00, others 0.00 0.00 0.00
+n bodies in a chain, exact series 2*sum c_n^N, N=2..5: [0.9999, 0.5, 0.3333, 0.2083]
+tilt  0: <XX> before ZZ 1.00, after 1.000 (1-2|g|/180=1.000, cos=1.000)
+tilt 30: <XX> before ZZ 1.00, after 0.667 (1-2|g|/180=0.667, cos=0.866)
+tilt 60: <XX> before ZZ 1.00, after 0.328 (1-2|g|/180=0.333, cos=0.500)
+tilt 90: <XX> before ZZ 0.00, after 0.006 (1-2|g|/180=0.000, cos=0.000)
+cosine wall, one body: mean answer 0.446, n.m=0.444
+cosine, two bodies: <XX> before 1.000; after, with ZZ=+ and -: 0.252 0.249; rule (xx+t yy)/2: 0.500 0.500; half of it: 0.250 0.250
+cosine, two bodies: <XX> before 0.847; after, with ZZ=+ and -: 0.178 0.245; rule (xx+t yy)/2: 0.354 0.495; half of it: 0.177 0.247
+two bodies, ZZ then X1: <XX> 1.000; after one more ZZ: 0.503
+linked pair: S = 2.000; agreement at 45 degrees 0.509 (cos 0.707)
+pair, remainder lost: S = 1.989; largest far average 0.007
+pair, remainder handed over: S = 4.000; largest far average 0.006
+pair, remainder handed over, then cosine scatter: S = 2.829; largest far average 0.010
+noise, r=0.5: chance of + from z=1/2: sample 0.657, formula 0.667 (linear rule 0.75)
+noise, r=1.0: chance of + from z=1/2: sample 0.750, formula 0.750 (linear rule 0.75)
+noise, r=3.0: chance of + from z=1/2: sample 0.894, formula 0.896 (linear rule 0.75)
+equations of motion, damping/precession 1: <XXX> after one contact 0.334, after two -0.051; mean |z| 1.0000
+equations of motion, damping/precession 10: <XXX> after one contact 0.927, after two 0.443; mean |z| 1.0000
+equations of motion, damping/precession 100: <XXX> after one contact 0.985, after two 0.502; mean |z| 1.0000
+joint/bath friction   0.0: share handed over 0.00 (pair) 0.00 (three); signed XXX,XYY,YXY,YYX: 0.470 0.495 0.491 0.490
+joint/bath friction   0.2: share handed over 0.17 (pair) 0.29 (three); signed XXX,XYY,YXY,YYX: 0.763 0.741 0.753 0.769
+joint/bath friction   0.4: share handed over 0.29 (pair) 0.45 (three); signed XXX,XYY,YXY,YYX: 0.929 0.921 0.921 0.911
+joint/bath friction   0.7: share handed over 0.41 (pair) 0.59 (three); signed XXX,XYY,YXY,YYX: 1.000 1.000 1.000 1.000
+joint/bath friction   1.0: share handed over 0.50 (pair) 0.67 (three); signed XXX,XYY,YXY,YYX: 1.000 1.000 1.000 1.000
+chain of 3, all X, share 0, .25, .4, .5, 2/3, .75, 1: 0.501 0.780 0.943 1.000 1.000 1.000 1.000 needed (n-2)/(n-1)=0.500
+chain of 4, all X, share 0, .25, .4, .5, 2/3, .75, 1: 0.321 0.614 0.803 0.913 1.000 1.000 1.000 needed (n-2)/(n-1)=0.667
+chain of 5, all X, share 0, .25, .4, .5, 2/3, .75, 1: 0.206 0.489 0.684 0.833 0.990 1.000 1.000 needed (n-2)/(n-1)=0.750
+pair, freely turned, share 0, .25, .5, 1: S = 2.02 2.67 4.00 4.00  formula 2/(1-share), at most 4
+two separate joints (each pair keeps its own total): XXX after second contact -0.011
+device carries the remainder: in time 1.000, too late 0.504, known to a reader of the device: Y1 guessed at 1.000
+device with unknown start, unloaded without reference: 0.001
+hand-over, one frame, 4 contacts: 8 of 729 fail: ['ZZ X1 YY XX', 'ZZ X1 YY ZZ', 'ZZ Y1 XX YY', 'ZZ Y1 XX ZZ', 'ZZ X2 YY XX', 'ZZ X2 YY ZZ', 'ZZ Y2 XX YY', 'ZZ Y2 XX ZZ']
+hand-over, turned comparisons, 3 contacts: 8 of 225 fail: ['ZZ XZ YY', 'ZZ XZ ZX', 'ZZ YZ XX', 'ZZ YZ ZY', 'ZZ ZX XZ', 'ZZ ZX YY', 'ZZ ZY XX', 'ZZ ZY YZ']
+ZZ 1 times (T=11), then X for T=11: |x|>0.9 in 0.991 of runs
+ZZ 2 times (T=11), then X for T=11: |x|>0.9 in 0.000 of runs
+ZZ 2 times (T=11), then X for T=22: |x|>0.9 in 0.990 of runs
+ZZ 2 times (T=11), then X for T=28: |x|>0.9 in 1.000 of runs

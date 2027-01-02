@@ -1,0 +1,36 @@
+1  three bodies, q known, p even
+   linear contacts only: (rounds, knowledge states, most exposed bodies) = (7, 135, 0)
+   plus deciding carriers that leave: (9, 1080, 0) ; half-known states in all: 1080
+   reading any of the 63 questions in any of the 1080 states: kick invisible exactly when the answer was already certain: 68040 cases, invisible in 7560
+   plus bodies that decide themselves, one copy lost: (9, 1080, 0)
+   plus deciding bodies that leave no trace: first exposed body after 4 contacts
+2  one exposed body at the start, linear contacts, all plans: (7, 315, 1)
+3  second reading of the same q: target t, old record r, new meter m (q_m=0)
+   lean of p: target 0, meter 0: p really changed in 1/2 of runs; law of (t,r) unchanged: True
+   lean of p: target 1/2, meter 1/2: p really changed in 1/4 of runs; law of (t,r) unchanged: False
+   lean of p: target 0, meter 1: p really changed in 0 of runs; law of (t,r) unchanged: True
+   lean of p: target 1, meter 1: p really changed in 0 of runs; law of (t,r) unchanged: True
+   lean of p: target 1/2, meter 0: p really changed in 1/2 of runs; law of (t,r) unchanged: False
+   both meters in hand, p known before the first reading: False; second kick invisible: True
+   both meters in hand, p known before the first reading: True; second kick invisible: False
+   replaced by a spare, lean 1/2: p changed in 3/8 of runs, law unchanged: True
+4  sorting: two bodies, q known, p leans by b
+   lean 1/100: kept with chance 10001/20000, then q known and p leans by 200/10001
+   lean 1/3: kept with chance 5/9, then q known and p leans by 3/5
+   from lean 0.01: 8 rounds, about 25296 bodies on average give one with q known and p guessed at 0.994; any plan needs at least 5934
+5  matter read by its own kind: lean b -> b*b; from 0.9: [0.9, 0.81, 0.6561, 0.430467, 0.185302, 0.034337, 0.001179]
+6  signs: X=q, Z=p, Y=q+p; three bodies with X certain, ZZ12 and ZZ23 read by meters, both 'agree'
+   (XXX, XYY, YXY, YYX) = {(1, 1, 1, 1)} ; quantum rules: (1, -1, -1, -1)
+[cpu 0.68 s; B1 so far 16.88 s]
+signs: XX*YY*ZZ = -1  X1*X2*XX = 1
+1  free labels, one fixed contact per question: all 360 orders and answers of fitting runs of three have the right product and repeat;
+   the contact then changes a fitting answer not yet asked in half of the runs, in all 45 lines, unseen in these runs
+2  but it isn't gentle in longer plans: shortest plan that departs from the quantum chances: ['XI', 'IZ', 'ZY', 'YX']
+[cpu 0.22 s; B1 so far 17.1 s]
+'covered_or_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_compensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'own_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'change_needs_ignorance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_record_foretells' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.95 s; B1 so far 22.05 s]
+ALL CHECKS PASSED

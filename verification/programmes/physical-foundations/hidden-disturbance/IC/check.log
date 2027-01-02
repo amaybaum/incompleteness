@@ -1,0 +1,39 @@
+A. quantum theory with the wave as contents: which of the corrected conditions hold together?
+   start X+X+X+         sum of changes 5.00 (by size 2.50), wrong products 0.00
+   start along (1,1,1)  sum of changes 6.00 (by size 3.67), wrong products 0.00
+   start random arrows  sum of changes 6.00 (by size 3.40), wrong products 0.00
+   fair start as a table: largest change by any of the nine unused readings: 0.0e+00
+B. a dial in quantum theory: weak reading of XX, answer not used. strength: change of <YY>, <ZZ>, <XX>; factor left of <Y1>
+   0.0: 5.6e-17 1.1e-16 0.0e+00; 1.000
+   0.1: 0.0e+00 5.6e-17 0.0e+00; 0.995
+   0.3: 1.1e-16 5.6e-17 1.4e-17; 0.954
+   0.6: 0.0e+00 5.6e-17 2.8e-17; 0.800
+   1.0: 0.0e+00 5.6e-17 0.0e+00; 0.000
+C. shared coin (2 % of the starts, 10 % of the coins; proof: a half turn of both bodies keeps all three products)
+   partner tests failed: [0, 0, 0, 0, 0, 0] of 4690 each; product signs seen [-1, 1]
+   even spread kept by single X and by XX: True
+D. fresh links, six partner tests, exact
+   chance of failure: [0. 0. 0. 0. 0. 0.]  (even sign, so influence is needed by these rules for the even sign too)
+-- own2.py, output of its single run, numbers written plainly --
+E. world J, X+ on all, ZZ of 2,3 read, body 1 turned; note*YY(1,2)*Y(3): singles 1.0, alone 1.0, after XX 0.0
+   XXX, XYY, YXY, YYX: 1.0 -1.0 -1.0 -1.0
+   partner tests, order XYZ failures X,Y,Z: 0.0 0.49 0.0
+   partner tests, order ZXY failures X,Y,Z: 0.0 0.0 0.0
+F. conditional contact; record -> size of <Z1>,<X1>,<Y1>
+   exchange, 1 turn:  -1: 1.0 0.04 0.09;  0: 1.0 1.0 0.0;   +1: 1.0 0.01 0.01
+   recoil, 1 turn:    -1: 1.0 0.01 1.0;   0: 1.0 0.05 0.0;  +1: 1.0 0.03 1.0
+   recoil, 2 turns:   -1: 1.0 0.01 0.03;  0: 1.0 0.01 0.01; +1: 1.0 0.0 0.01
+G. one body read by a threshold device; mean for X+ with an even device 0.901 (n_x = 0.900)
+   mixture X+/X- and mixture Z+/Z-: even device -0.001 0.000; device with one prepared arrow 0 1
+straight order XYZ failures X,Y,Z of 20 each: [ 0 10  0]
+straight order XZY failures X,Y,Z of 20 each: [ 0 10  0]
+straight order YXZ failures X,Y,Z of 20 each: [14  0  0]
+straight order YZX failures X,Y,Z of 20 each: [8 0 0]
+straight order ZXY failures X,Y,Z of 20 each: [0 0 0]
+straight order ZYX failures X,Y,Z of 20 each: [0 0 0]
+turned order XYZ failures X,Y,Z of 20 each: [ 0 12  0]
+turned order XZY failures X,Y,Z of 20 each: [0 9 0]
+turned order YXZ failures X,Y,Z of 20 each: [12  0  0]
+turned order YZX failures X,Y,Z of 20 each: [14  0  0]
+turned order ZXY failures X,Y,Z of 20 each: [0 0 0]
+turned order ZYX failures X,Y,Z of 20 each: [0 0 0]

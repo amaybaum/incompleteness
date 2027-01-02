@@ -1,0 +1,18 @@
+'lost_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+== LX/ProbeCore
+'chain_without_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'two_lost_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'half_not_enough' does not depend on any axioms
+'own_contents_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'third_case' depends on axioms: [propext]
+'right_reading_needed' does not depend on any axioms
+[cpu 0.44 s; LX so far 80.82 s]
+== LX/ProbeM, LX/ProbeJoin (copied from the run)
+'chain_any_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gradual_from_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'like_bodies_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JT.far_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JT.whole_run' does not depend on any axioms
+[cpu 0.25 s; LX so far 81.07 s]

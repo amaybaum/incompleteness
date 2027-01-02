@@ -1,0 +1,69 @@
+== A. escape from knot 1: turning bodies, carried yes/no answers, half turns given to both by one shared device bit
+48 x 48 contents, 3 contacts: XX, YY, ZZ all kept in every run: True | single other answers reversed by the half turn: True
+so after reading XX the average of Y1 is 0 for a body with Y certain (singles exclude each other)
+true quarter turn on carried answers: True | products of a full comparison: [-1, 1]
+half of that kick (quarter turn of both) changes YY in 1152 of 2304 runs
+== B. fixed strength: reading q1-q2, kick exactly one period half of a square-wave label of p (units 1/10 of it)
+{1: (False, True), 5: (False, True), 10: (True, True), 20: (True, False)} = strength: (YY kept in every run, Y1 kicked)
+== C. halves are not enough for three answers
+contents a/2^k, label in Z_3: well defined True adds up True not constant True
+== D. constant sum k for two like bodies (same contents class), answers in Z_d: possible k
+2 [0]
+3 [0, 1, 2]
+4 [0, 2]
+5 [0, 1, 2, 3, 4]
+6 [0, 2, 4]
+== E. knot 3 with the wording of (a) only
+the partners' question influences what the comparison shows: odd product always, failures 0 of 768 ; answers of 2 and 4 fixed beforehand; patterns evenly spread for every question (silent): True
+partner 4 knows the question put to 2, nothing else: fewest failures 0
+fewest failures for (sign straight, sign turned): {(1, 1): 1, (1, -1): 0, (-1, 1): 0, (-1, -1): 1}
+== F. quantum control, own matrices
+relation of partners in X,Y,Z: [1.0, -1.0, 1.0] ; six tests: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+largest XX+YY+ZZ in quantum theory: 1.0 (partners as defined in the report need 3)
+== G. counterworlds, own rebuild
+reciprocal bits: product {1} straight tests pass with equal partners; turned product YX,-XY,ZZ: {-1}
+arrows, 300 random pairs: a probability table with odd product and the sum rule: True
+marked bodies, 36 pairs: odd and sum rule True wrong share {Fraction(1, 2)}
+== A. order of failure, two bodies, every first contact (X, Y, Z frames; preparations XX, XZ)
+1 contacts: 30 plans, with forbidden records 0 | rest: chi-square 19 for 24 (spread 7) []
+2 contacts: 450 plans, with forbidden records 0 | rest: chi-square 1038 for 1008 (spread 45) []
+3 contacts: 6750 plans, with forbidden records 64 | rest: chi-square 32137 for 32424 (spread 255) ['XX:YY XY YX', 'XX:YY XY ZZ', 'XX:YY YX XY', 'XX:YY YX ZZ']
+== B. chain of n: A1 series against zigzag numbers E(n-1)/(n-1)!
+2 0.99998 1.0 | 3 0.5 0.5 | 4 0.333333 0.333333 | 5 0.208333 0.208333 | 6 0.133333 0.133333 | 
+   signed sum for all quadrants: theta_i=(n_i+u_i) quarter turns, sum of u is 1 or 2: {np.float64(2.0)}
+== C. one contact on bodies out of line by g degrees: XX left = {1: 0.989, 5: 0.944, 10: 0.889}  quantum size cos g = {1: np.float64(0.9998), 5: np.float64(0.9962), 10: np.float64(0.9848)}
+== D. same contact repeated, A1 equation dz/dt=z(1-z^2), no noise: u=z/sqrt(1-z^2) grows by e^T; leaning .01, T=11
+1 times ZZ, then X for the same time: median |x| 0.99994; share with |x|>0.9: 0.991
+2 times ZZ, then X for the same time: median |x| 0.00144; share with |x|>0.9: 0.000
+3 times ZZ, then X for the same time: median |x| 0.00000; share with |x|>0.9: 0.000
+== E. pull and reading at the same time (constant coupling) instead of pull first, reading afterwards
+T=11: XX after one ZZ on X+X+: 0.661 (pull first: 1)
+T=20: XX after one ZZ on X+X+: 0.844 (pull first: 1)
+== F1. helper body instead of a device: H = g x1 z2, fixed known strength, helper at +Y
+helper tells X1 correctly: 1.0000; Z1 afterwards still +: 1.0000 (exclusion demands 0.5)
+== G. handing over
+pair, handed over whole: correlations [1.0, 1.0, 1.0, -1.0] S = 4.0
+cosine scatter gives exactly cos x: largest error 5.1e-06
+three bodies, XXX XYY YXY YYX, all 6 orders, 3000 runs each: wrong products 0
+message: near question at 0 degrees -> helper answer + in 0.000 of runs
+message: near question at 60 degrees -> helper answer + in 1.000 of runs
+silence with listed contacts only, 40 far plans with a helper (4 contacts), near X1 against Y1: chi-square excess mean -0.04, largest 2.6
+== A. sign of a full comparison ZZ, XX, YY: leaning starts at the old pole; twist in space = alpha, round the own pole = pole x alpha
+share of runs with the odd product: recoil of a product reading 0.00; exchange round own poles 1.00; ordinary gear or conserved turn about a fixed axis 0.50
+XX of a fresh X+X+ pair after ZZ: only recoil a: 1.00; only exchange b: 1.00; the reading recoils AND twist is exchanged, both unknown: -0.00
+== B. joint law of stage 2, x = joint friction / bath friction; share with two partners 2x/(1+2x), with one x/(1+x)
+x=0.000 shares 0.000, 0.000; lost together 2.000; XXX 0.499 XYY 0.500 YXY 0.503 YYX 0.497; S of a joined pair 1.99 (formula 2.00)
+x=0.250 shares 0.333, 0.200; lost together 1.467; XXX 0.796 XYY 0.795 YXY 0.801 YYX 0.800; S of a joined pair 2.50 (formula 2.50)
+x=0.414 shares 0.453, 0.293; lost together 1.254; XXX 0.915 XYY 0.916 YXY 0.916 YYX 0.914; S of a joined pair 2.83 (formula 2.83)
+x=0.500 shares 0.500, 0.333; lost together 1.167; XXX 0.958 XYY 0.959 YXY 0.961 YYX 0.959; S of a joined pair 3.01 (formula 3.00)
+x=0.600 shares 0.545, 0.375; lost together 1.080; XXX 0.990 XYY 0.990 YXY 0.989 YYX 0.989; S of a joined pair 3.21 (formula 3.20)
+x=0.707 shares 0.586, 0.414; lost together 1.000; XXX 1.000 XYY 1.000 YXY 1.000 YYX 1.000; S of a joined pair 3.41 (formula 3.41)
+x=1.000 shares 0.667, 0.500; lost together 0.833; XXX 1.000 XYY 1.000 YXY 1.000 YYX 1.000; S of a joined pair 4.00 (formula 4.00)
+x=3.000 shares 0.857, 0.750; lost together 0.393; XXX 1.000 XYY 1.000 YXY 1.000 YYX 1.000; S of a joined pair 4.00 (formula 4.00)
+== C. pull on a real top, partner with a leaning of length l: friction of its twist is l^2, so its share is J/(J+l^2)
+joint/bath 1, leaning 0.01: asked body settled 1.000; partner off its place by |sin| 0.000; X2=X1 in 1.000
+joint/bath 0.01, leaning 0.01: asked body settled 1.000; partner off its place by |sin| 0.008; X2=X1 in 1.000
+joint/bath 0.0001, leaning 0.01: asked body settled 1.000; partner off its place by |sin| 0.377; X2=X1 in 1.000
+joint/bath 1e-06, leaning 0.01: asked body settled 1.000; partner off its place by |sin| 0.626; X2=X1 in 1.000
+joint/bath 0, leaning 0.01: asked body settled 1.000; partner off its place by |sin| 0.636; X2=X1 in 1.000
+'gradual' depends on axioms: [propext, Classical.choice, Quot.sound]

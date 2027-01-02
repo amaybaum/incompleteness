@@ -1,0 +1,113 @@
+== C1/Three
+'Three.errors_reach_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.triangle_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.like_bodies_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.even_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.even_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.21 s; LX so far 30.65 s]
+exit 0
+== C1/ModelsHead
+[cpu 3.22 s; LX so far 33.87 s]
+exit 0
+== C1/Models
+'Three.quantum_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.fresh_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.fresh_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noProduct_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noProduct_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noTurn_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noTurn_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noStart_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noStart_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noSum_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noSum_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noPair_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noPair_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noRepeat_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noRepeat_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noSilent_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noSilent_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 20.01 s; LX so far 53.88 s]
+exit 0
+== C1/Careful
+'Three.careful_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.careful_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.careful_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.careful_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.56 s; LX so far 62.44 s]
+exit 0
+== C2/Squeeze
+'Squeeze.kept_gives_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.one_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.odd_lacks_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.three_lack_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.settled_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.odd_no_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.equilibrium_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.07 s; LX so far 63.51 s]
+exit 0
+== C2/SumRule
+'SumRule.certain_but_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.rule_of_confirmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.confirmed_of_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.gentle_of_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.repeats_of_confirmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.beside' does not depend on any axioms
+'SumRule.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.certainty_spreads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.labels_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.labels_linked_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.labels_repeat_gentle_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.undecided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.third_body' does not depend on any axioms
+[cpu 0.98 s; LX so far 64.49 s]
+exit 0
+== C2/Tables
+'Tables.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables.door' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables.old_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.50 s; LX so far 64.99 s]
+exit 0
+== C2/Influence
+'Influence.every_list_errs' does not depend on any axioms
+'Influence.one_arrow_passes' does not depend on any axioms
+'Influence.one_arrow_silent' depends on axioms: [propext]
+'Influence.one_arrow_keeps' depends on axioms: [propext]
+'Influence.one_arrow_leaks' does not depend on any axioms
+'Influence.demon_reads' does not depend on any axioms
+'Influence.tied' does not depend on any axioms
+'Influence.lost' depends on axioms: [propext]
+'Influence.four' does not depend on any axioms
+'Influence.four_silent' does not depend on any axioms
+'Influence.four_keeps' does not depend on any axioms
+'Influence.four_leaks' does not depend on any axioms
+[cpu 0.81 s; LX so far 65.8 s]
+exit 0
+== CX/OneBody
+CX/OneBody.lean:54:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'OneBody.read_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBody.dif_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBody.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.47 s; LX so far 66.27 s]
+exit 0
+== CX/Local
+'Squeeze.three_lack_two_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.kept_gives_rule_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.13 s; LX so far 67.4 s]
+exit 0
+== CX/Escapes
+'Escapes.dice' depends on axioms: [Quot.sound]
+'Escapes.dice_records' depends on axioms: [Quot.sound]
+'Escapes.converse' does not depend on any axioms
+'Escapes.needs_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escapes.own_set' does not depend on any axioms
+'Escapes.busy' does not depend on any axioms
+[cpu 0.29 s; LX so far 67.69 s]
+exit 0
