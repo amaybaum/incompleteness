@@ -10,6 +10,8 @@ The rules, words and controls are fixed in [the protocol](PROTOCOL.md), written 
 
 The round is complete. Start with [the consolidated assessment](ASSESSMENT.md). It answers the eighteen questions of the authorization and says what is proved, what was refuted, what is conditional and what is open.
 
+Accepted by the owner with qualifications on 2 January 2027, at `e735f6888da97471e2101fa3edc37af7eba8556b`; the assessment hasn't been changed since. [The supplement](supplement-origins/SUPPLEMENT.md) of the same day adds the three-way classification (in the law, hidden from inhabitants, made by the contact) for every candidate. It has its own review.
+
 | Folder | Content |
 |---|---|
 | [A-mathematics](A-mathematics) | A1: which assumptions give 2√2, and what many copies add. A2: the ball, the sign, and the dependency map |
