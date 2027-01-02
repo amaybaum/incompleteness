@@ -73,7 +73,7 @@ print(len(grid), "octahedron laws times five visibilities checked")
 
 # Every deterministic two-letter decoder misses at least one entire face.
 assert min(sum(set(k).isdisjoint(e) for e in faces) for k in product(U, repeat=2)) == 1
-# Alternate no-public-seed lower bound control in algebraic arithmetic.
+# Geometry of the attaining private measurement.
 # Squared lengths of the tetrahedron measurement's unscaled directions.
 assert all(sum(x*x for x in u) == 3 for u in signs)
 assert all(sum(u[s] for u in signs) == 0 for s in range(3))
