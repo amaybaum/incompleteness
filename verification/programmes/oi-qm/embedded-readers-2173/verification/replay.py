@@ -28,7 +28,7 @@ def formal(lean):
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder)
         env={**os.environ,'LEAN_PATH':str(tmp)}
-        sources=sorted(root.rglob('*.lean'))
+        sources=sorted(p for p in root.rglob('*.lean') if 'review' not in p.relative_to(root).parts)
         pending={p.name.split('.')[0]:p for p in sources}
         assert len(pending)==len(sources)
         while pending:
@@ -90,6 +90,11 @@ def tests():
             assert digest(p.parent/f)==h,(p,f)
         answers[str(p.parent.relative_to(root))+'/seal']='pass'
 
+    for line in (root/'review'/'SEALS.txt').read_text().splitlines():
+        key,count,d=line.split()
+        manifest=root/'review'/key.split('/')[-2]/'SHA256SUMS'
+        assert digest(manifest)==d
+        assert len(manifest.read_text().splitlines())+1==int(count)
     for line in (root/'common'/'SEALS.txt').read_text().splitlines():
         key,count,d=line.split()
         manifest=root/key.split('/')[-2]/'first'/'SHA256SUMS'
@@ -112,6 +117,8 @@ def tests():
         ('D/first',['two.py'],'two.txt'),
         ('D/depth',['certificates.py'],'checked.txt'),
         ('common/joint',['law.py'],'law.txt'),
+        ('verification',['held.py'],'held.txt'),
+        ('verification',['response.py'],'response.txt'),
     ]:
         answers[sub+'/'+target]=runrel(sub,cmd,target)
     for line in (root/'common'/'DEPTH.txt').read_text().splitlines():

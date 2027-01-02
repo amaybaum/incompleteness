@@ -51,7 +51,7 @@ td,th{border-bottom:1px solid #d6dcd5;text-align:center;padding:6px}th{font-weig
 tr.selected{background:#e6f2e8}
 details{margin-top:10px}summary{font-weight:650;cursor:pointer}
 footer{margin-top:17px;border-top:1px solid #bcc8c6;padding:14px 0}
-@media(max-width:850px){main{padding:17px}.layout,.bottom{grid-template-columns:1fr;gap:14px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}aside p{margin:3px 0}.plot{padding:12px}.readings{gap:5px}.reading{padding:7px;overflow-wrap:anywhere}.reading small,.eyebrow{letter-spacing:.6px}.reading small{font-size:10px}table{font-size:13px}}
+@media(max-width:850px){aside select{font-size:13px;padding:8px 4px}.inputs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.inputs>div{min-width:0}main{padding:17px}.layout,.bottom{grid-template-columns:1fr;gap:14px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}aside p{margin:3px 0}.plot{padding:12px}.readings{gap:5px}.reading{padding:7px;overflow-wrap:anywhere}.reading small,.eyebrow{letter-spacing:.6px}.reading small{font-size:10px}table{font-size:13px}}
 </style>
 <main>
 <masthead><span class="eyebrow">OI · Physical foundations &nbsp; / &nbsp; #2175</span><small>Interactive research evidence &nbsp; · &nbsp; draft #2176</small></masthead>
@@ -59,7 +59,7 @@ footer{margin-top:17px;border-top:1px solid #bcc8c6;padding:14px 0}
 <div class="layout">
 <aside><div class="line"><span class="eyebrow">Experiment</span><button id="reset" style="font-size:12px">Reset</button></div>
 <div class="inputs">
-<div><label for="mode">Installation</label><select id="mode"><option>Reader + archive</option><option>Remove four-tick hold</option><option>Archive alone</option></select></div>
+<div><label for="mode">Installation</label><select id="mode"><option>Reader + archive</option><option>Omit hold</option><option>Archive alone</option></select></div>
 <div><label for="bits">Original label</label><select id="bits"><option>00</option><option selected>01</option><option>10</option><option>11</option></select></div>
 <div><label for="query">Supplied question</label><select id="query"><option>First bit</option><option>Second bit</option><option selected>Do they differ?</option></select></div>
 <div><label for="sign">Direction of travel</label><select id="sign"><option>Positive</option><option>Reflected</option></select></div></div>
@@ -68,7 +68,7 @@ footer{margin-top:17px;border-top:1px solid #bcc8c6;padding:14px 0}
 <div class="sample">Original → loaded<br><b id="sample"></b></div><hr>
 <div class="eyebrow">Counterfactual test</div>
 <div class="inputs">
-<div><label for="edit">Replace evidence</label><select id="edit"><option>Leave intact</option><option>Two early cells · 9</option><option>One archive cell</option></select></div>
+<div><label for="edit">Replace evidence</label><select id="edit"><option>Leave intact</option><option>Two early cells · 9</option><option>One archive cell</option><option>Invert copy · 22</option></select></div>
 <div><label for="replacement">Replacement pair</label><select id="replacement"><option>00</option><option>01</option><option>10</option><option selected>11</option></select></div></div>
 <p>Intervene from outside. Other copies stay in place. All later values are recomputed.</p>
 </aside>
@@ -147,6 +147,7 @@ function integrate(x,k,sign,mode,edit=0,replacement=0){
    let [a,b]=unpair(replacement);
    v[place(0,0,sign)]=3-a;v[place(0,0,3*sign)]=4-b;
   }
+  if(t===22&&edit===3)v[place(0,0,2*sign)]=4-ask(x,k);
   if(t===stamp&&edit===2)v[place(0,0,16*sign)]=alt[replacement];
   for(let j=0;j<16;j++)if(v[j*W]!==3||v[j*W+W-1]!==3)throw Error('Increase spatial guard');
   rows.push(v);
@@ -197,8 +198,9 @@ function refresh(repoint=true){
  const free=mode===2,shift=mode===1;
  el('query').disabled=free;
  el('edit').options[1].disabled=free;
- if(free&&opt('edit')===1)el('edit').selectedIndex=0;
- const edit=opt('edit'),rep=opt('replacement');el('replacement').disabled=!edit;
+ el('edit').options[3].disabled=mode!==0;
+ if((free&&opt('edit')===1)||(mode!==0&&opt('edit')===3))el('edit').selectedIndex=0;
+ const edit=opt('edit'),rep=opt('replacement');el('replacement').disabled=!edit||edit===3;
  const all=[0,1,2,3].map(z=>integrate(z,k,s,mode,edit,rep));
  run=all[x];
  const {stamp:t,at,alt}=run;
@@ -218,6 +220,7 @@ function refresh(repoint=true){
  if(shift)msg='The nominated phase now merges some records in the intact runs. The supplied clock matters.';
  if(edit===1)msg='The early use follows the substituted pair. Other surviving copies can change the later archive, so its displayed decoding may be wrong.';
  if(edit===2)msg='The archive digit was changed from outside. Inspect the next response. The single-cell change need not persist on later returns.';
+ if(edit===3)msg='The site that copied the answer at tick 22 now holds the opposite answer. The action at 35 follows the edit. Compare the later digit and response with the intact run. A digit can look valid even when the next response is wrong.';
  set('note',msg);
  el('buttons').replaceChildren();
  const keys=free?[[4,0,'First'],[22,6,'Passage']]:[[9,1,'Store'],[21,1,'Read'],[22,2,'Copy'],[last,3,'Use']];
@@ -229,9 +232,9 @@ function refresh(repoint=true){
  el('head').innerHTML='<tr><th>Load</th>'+ts.map(([j])=>'<th>t '+j+'</th>').join('')+'</tr>';
  el('results').innerHTML=all.map((data,i)=>'<tr class="'+(x===i?'selected':'')+'"><td>'+label(i)+'</td>'+ts.map(([j,l])=>'<td>'+data.at(j,l*s)+'</td>').join('')+'</tr>').join('');
  const n=new Set(all.map(q=>q.at(t,16*s))).size;
- set('unique',n+' distinct record digits for four loads at tick '+t+'. '+(n===4?'One-to-one on these inputs.':'One digit at this tick cannot separate all four cases.'));
+ set('unique',n+' distinct record digit'+(n===1?'':'s')+' for four loads at tick '+t+'. '+(n===4?'One-to-one on these inputs.':'One digit at this tick cannot separate all four cases.'));
  set('price',free?'The initially organized material includes two receiver stripes. The ordinary launch supplies the inputs.':('In addition to the initial receiver and launch, this question uses '+pay[k].length+' scheduled stripes across '+(4*pay[k].length)+' site additions. The final drive is at tick '+(shift?62:66)+'.'));
- if(repoint)jump(edit===1?9:t,edit===1?s:16*s);else draw();
+ if(repoint)jump(edit===1?9:edit===3?22:t,edit===1?s:edit===3?2*s:16*s);else draw();
 }
 cv.addEventListener('click',e=>{const box=cv.getBoundingClientRect();jump(Math.round(((e.clientX-box.left)*cv.width/box.width-ox)/dx-6.5),Math.round(24.5-((e.clientY-box.top)*cv.height/box.height-oy)/dy))});
 for(let id of ['mode','bits','query','sign','noise','edit','replacement'])el(id).addEventListener('change',()=>refresh());

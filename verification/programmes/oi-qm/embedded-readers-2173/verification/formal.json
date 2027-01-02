@@ -2490,5 +2490,158 @@
     ],
     "sha256": "ae39ab2ac33ff145c03d1be7f7f55bfb5e36b8c7c4e7e2e946207b74cfb9a3e4",
     "warning_lines": []
+  },
+  "verification/AfterUse.lean": {
+    "checked": {
+      "AfterUse.retained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "declarations": {
+      "AfterUse.injective": {
+        "axioms": [],
+        "line": 43,
+        "private": false
+      },
+      "AfterUse.read": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 21,
+        "private": false
+      },
+      "AfterUse.retained": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 34,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Combined",
+      "StripePair"
+    ],
+    "sha256": "dede9e92e28d179791ec5921f946b13d275d4cfdabf0c83f60efb422eb2e2a0f",
+    "warning_lines": []
+  },
+  "verification/Decision.lean": {
+    "checked": {
+      "Decision.latest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "declarations": {
+      "Decision.data": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 48,
+        "private": false
+      },
+      "Decision.latest": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 53,
+        "private": false
+      },
+      "Decision.propagation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 19,
+        "private": false
+      },
+      "Decision.twoSites": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 34,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Combined"
+    ],
+    "sha256": "eaf9fb1c2729b51d4adecf68033a27288edf6f86fcb44b7a438952988559fe2f",
+    "warning_lines": []
+  },
+  "verification/Window.lean": {
+    "checked": {
+      "Window.sharper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "declarations": {
+      "Window.count": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 65,
+        "private": false
+      },
+      "Window.gap": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 10,
+        "private": false
+      },
+      "Window.noTriple": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 22,
+        "private": false
+      },
+      "Window.pack": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 40,
+        "private": false
+      },
+      "Window.sharper": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 77,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Entry"
+    ],
+    "sha256": "d1dafe0e4dd63a54437b524e885d43b6ec20fa62255031e94250ee8575e09392",
+    "warning_lines": []
   }
 }

@@ -1,0 +1,16 @@
+weakened independence, exact one-bit simulation at G 9/10
+G 1/3 g 1 vertices 1 qubit 0.1201190729 bit 0.1750000000
+G 1/3 g 7/10 vertices 1 qubit 0.1658819496 bit 0.2058823529
+G 2/5 g 1 vertices 5 qubit 0.0947962904 bit 0.1500000000
+G 2/5 g 7/10 vertices 5 qubit 0.1454015859 bit 0.1852941176
+G 1/2 g 1 vertices 5 qubit 0.0571545036 bit 0.1125000000
+G 1/2 g 7/10 vertices 5 qubit 0.1147178968 bit 0.1544117647
+G 3/5 g 1 vertices 7 qubit 0.0217782783 bit 0.0750000000
+G 3/5 g 7/10 vertices 7 qubit 0.0911223347 bit 0.1235294118
+G 2/3 g 1 vertices 4 qubit 0.0000000000 bit 0.0500000000
+G 2/3 g 7/10 vertices 4 qubit 0.0759352790 bit 0.1029411765
+G 4/5 g 1 vertices 4 qubit 0.0000000000 bit 0.0000000000
+G 4/5 g 7/10 vertices 4 qubit 0.0455611674 bit 0.0617647059
+G 1 g 1 vertices 1 qubit 0.0000000000 bit 0.0000000000
+G 1 g 7/10 vertices 1 qubit 0.0000000000 bit 0.0000000000
+parity optimum 57.071067812%

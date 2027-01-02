@@ -9,7 +9,7 @@ function part(name){
 const engine=part('engine'),ui=part('ui');
 const elements={};
 const put=(id)=>elements[id]??=( {
- value:0,options:[{}, {}, {}],selectedIndex:0,checked:false,
+ value:0,options:[{}, {}, {}, {}],selectedIndex:0,checked:false,
  replaceChildren(){},appendChild(){},addEventListener(){},
  getContext(){return {fillRect(){},fillText(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},strokeRect(){}}}
 } );
@@ -34,4 +34,6 @@ put('mode').selectedIndex=2;run('refresh()');
 if(put('v2').textContent!==3)throw Error('archive');
 put('edit').selectedIndex=2; put('replacement').selectedIndex=0; run('refresh()');
 if(put('v2').textContent!==5||put('v3').textContent!==3)throw Error('replacement');
-console.log('Full field hashes matched',rows.length,'and four interface checks passed');
+put('reset').onclick(); put('edit').selectedIndex=3; run('refresh()');
+if(put('v1').textContent!==3||!put('replacement').disabled)throw Error('invert copy');
+console.log('Full field hashes matched',rows.length,'and five interface checks passed');

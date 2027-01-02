@@ -1,0 +1,8 @@
+h 2 window count 2 attaining phases 4 of 6 tested strings 64
+h 3 window count 2 attaining phases 4 of 8 tested strings 256
+h 4 window count 2 attaining phases 4 of 10 tested strings 1024
+h 5 window count 2 attaining phases 4 of 12 tested strings 4096
+h 6 window count 2 attaining phases 4 of 14 tested strings 16384
+h 7 window count 2 attaining phases 4 of 16 tested strings 65536
+direction 1 after-use trials 96
+direction -1 after-use trials 96
