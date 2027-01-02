@@ -1,0 +1,27 @@
+== 1 sign ==
+ok   a+b-1 <= ab on signs 
+ok   clash exactly when the product of the signs is +1 
+ok   weak start: body average x>0, half turns about X after sorting: 2x^3+3 > 3 
+== 2 six runs, two bodies, quarter turn ==
+ok   at least one of six runs fails, for each content 
+== 3 world Labels: sum rule on independent preparations only ==
+ok   chances >= 0, sum rule on fresh pairs, gentle, either sign 
+ok   X+,X+ sorted by ZZ=+: comparison repeats with average 1, product of singles has 0; so 2*XXX+sum ZZ = 2, no clash with sign + 
+== 4 controlled flip from gentle readings ==
+ok   on all 16 words: exactly the controlled flip, for any table, positive or not 
+== 5 three-valued reciprocal carriers ==
+ok   three comparisons with constant sum 0, none kicks another in any run 
+ok   single x is kicked by reading p, and the reverse 
+ok   quarter turn of one body: one-to-one, keeps answers and carries kicks to kicks 
+ok   control: the swap x<->p is no allowed act, it breaks the cancelling 
+ok   every pair of readings keeps its bracket under the quarter turn 
+== 6 one contact only ==
+ok   W gives the GHZ event -1/6
+== 7 step world ==
+ok   S = 3 
+ok   at most one axis of a frame is within 45 degrees [sample; exact reason: squares sum to 1]
+== 8 link claim ==
+ok   all four pairs of results (t,r), none left out: XXX=1, XYY=-r, YXY=-tr, YYX=-t; 0 of 64 lists fit 
+ok   only the product of the three signs counts: -1 never fits, +1 always does (lists that fit) (0, 8)
+ok   each list gives at least one wrong answer in the four tests: wrong chances add up to at least 1, for any local chances 
+all as expected

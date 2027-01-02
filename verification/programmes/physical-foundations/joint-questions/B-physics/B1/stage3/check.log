@@ -1,0 +1,16 @@
+2 x 2 one-to-one laws (two weights): 48 closed 10 closed without permuting whole classes 0
+2 x 3 one-to-one laws (two weights): 1440 closed 74 closed without permuting whole classes 0
+3 x 2 one-to-one laws (two weights): 1440 closed 54 closed without permuting whole classes 0
+store of 1 digits: after one answer {0: 1, 1: 1} equally likely rests; fair answers possible in all: 1
+store of 2 digits: after one answer {0: 2, 1: 2} equally likely rests; fair answers possible in all: 2
+store of 3 digits: after one answer {0: 4, 1: 4} equally likely rests; fair answers possible in all: 3
+store of 4 digits: after one answer {0: 8, 1: 8} equally likely rests; fair answers possible in all: 4
+hidden digit copied onto a hidden blank, one shown: possible values of the other {0: [0], 1: [1]} -> known
+asking keeps twins: True
+odd comparing keeps twins on either body, whatever the other holds: True
+contact "same question?" keeps twins: False
+'never_sharper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'closure_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sharper_somewhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_news' depends on axioms: [propext, Classical.choice, Quot.sound]
+'twins' depends on axioms: [propext, Classical.choice, Quot.sound]

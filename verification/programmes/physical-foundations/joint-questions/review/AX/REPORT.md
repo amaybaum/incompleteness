@@ -52,3 +52,26 @@ Each part is needed:
 Everything here is about averages and lists of patterns an inhabitant could count. That an inhabitant can make the comparison, or know that a fifth pattern never occurs for *any* preparation, isn't shown. Supplied: three questions, fitting comparisons, independent equal copies.
 
 CPU: 46 s.
+
+## Recheck of the revised A2
+All my corrections are entered. `Repair.lean` (read, its log compared, not rerun) says what the report says: `capacity_sign`, `capacity_ball`, `one_bit_escapes`, `pair_signs`, `alike_couples`, `mirrored_carrier`. Independence enters `capacity_ball` only as product averages, also for the preparation beside its opposite. In `pair_signs` the constancy of each sign is the hypothesis, as stated.
+
+Small, in the text: answer 5 should read "also allow **some** pairs that are quantum with Y renamed" (sharply linked ones are excluded); section 3 "four distinguishable pairs" → "four distinguishable **pair preparations**".
+
+**Map, row by row**
+
+| Row | Verdict | Exact replacement |
+|---|---|---|
+| S ≤ 2 | right | – |
+| S ≤ 2√2 | **error**: A1's 2g pairs replace *independence*, not equality | "**Independence** can be replaced by 2g equally treated pairs with any dependence: S² ≤ 8 + 16/g [Lean, A1]" |
+| two-setting tables | right; scope missing | add to missing: "averages only; single-answer biases not covered" |
+| ball contained | right; premise left implicit | in (b) and (c) add "sum rule, also for a preparation beside its opposite" |
+| ball filled | missing part too small | missing: "the **quarter turns and** the further turn; comparisons give half-turns only" |
+| questions | right | – |
+| turns | right, premise short | add "constant sign, sum rule for the linked pair" |
+| pairs | (c) premises and citation too short | "(c) like bodies, free turning of each body separately, full comparisons with a constant product, sum rule, repeatable and *gentle*, sorted runs count as preparations". Status (c): "proof, C1; **if single answers fix the joint state**, a corollary of de la Torre and others 2012". In (a) add "silent". Missing in (c): "why comparisons are gentle, **why free turning**" |
+| many bodies | world T described too widely | "Comparisons that use up the link are **not** enough: world T has the ball, all turns and isn't quantum (S ≤ 2√2 shown there when one side asks single questions of one carrier). It lacks unequally linked pairs. World W_t allows all quantum pairs and still isn't quantum [Lean induction and proof, C1 and CX]" |
+| sign | bracket unclear, status too strong | "Product −1: one quarter turn, **and either** one sign per line in one run **or** gentle readings". Status: "gentle version: bound in Lean, its violation by a finite count, C1" |
+| half-step | both cells need care | premise: "an act that swaps X and Z, signs left open, and keeps Y, can be done in two equal linear halves, states fixed by three averages: **then exactly one answer is turned over**". (The plain mirror has no such half.) Missing: "contents whose kicks cancel in every run exclude it **if three bodies have exact, fitting full comparisons** [Lean `kicks` with the sign theorem, C1]" |
+
+**Reading the map**, replace the last sentence by: "So the open premises are: full comparisons at all, a quarter turn, a turn finer than that, and gentleness in the averages."

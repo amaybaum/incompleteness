@@ -27,4 +27,6 @@ near angle t, far questions along and across the bisector: needed error (cos t +
 'Robust.steered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Robust.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
 [cpu 19.08 s; A1 so far 190.96 s]
+'Dependent.many_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.47 s; A1 so far 195.43 s]   (this file checked on its own, after the run above)
 sorry or native_decide in the Lean files: 0

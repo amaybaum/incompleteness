@@ -29,3 +29,6 @@ odd=[(a,b,-a*b) for a in(1,-1) for b in(1,-1)]
 def chances(s,t): return [F(sum(((1,)+p)[i]*((1,)+q)[j]*s[i][j]*t[i][j] for i in range(4) for j in range(4)),16) for p in odd for q in odd]
 for n,s,t in(("W,W",tw,tw),("V,V",tv,tv),("W,V",tw,tv)):
     c=chances(s,t); print(f"two comparisons on {n}: 16 chances, sum {sum(c)}, least {min(c)}")
+# W with Y renamed on carrier 2: mixture of |00> and (|01>+|10>)/√2, half each
+M=[[F(1,2),0,0,0],[0,F(1,4),F(1,4),0],[0,F(1,4),F(1,4),0],[0,0,0,0]]
+m=table(M); print("½|00⟩ + ½(|01⟩+|10⟩)/√2:",show(m)," equals W with YY reversed:",all(m[i][j]==(-tw[i][j] if (i,j)==(2,2) else tw[i][j]) for i in range(4) for j in range(4)))

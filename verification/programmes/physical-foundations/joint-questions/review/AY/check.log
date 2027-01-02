@@ -1,0 +1,20 @@
+my table, two copies: 5/4 3/4 2 | x0=1 forces g=1/2; quantum needs 9/16 <= 12/25 | S 51/20
+quantum table, near cosine 3/5, two copies: 1376/625 > 2
+A1 table A: 2  A1 table Q: 56/25
+A, three copies: value 154636/125, ordinary maximum 1235
+n 2 S bound A1 5.657  from its own core 4.000  sharpened 3.364
+n 4 S bound A1 4.000  from its own core 3.364  sharpened 3.084
+n 6 S bound A1 3.564  from its own core 3.175  sharpened 2.997
+n 10 S bound A1 3.249  from its own core 3.031  sharpened 2.928
+product of the four strings 1 -> mean |sum| in {Fraction(1, 1)}
+product of the four strings -1 -> mean |sum| in {Fraction(2, 1)}
+needed: sqrt2, so product -1 in at least sqrt2-1 = 0.414 of runs
+A1 law on two halves of one link, smallest chance (scale 1/8): -1
+[cpu 0.03 s; AY so far 1.14 s]
+'Strings.all_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 20.06 s; AY so far 21.2 s]
+'Strings.vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strings.right_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strings.A_passes_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strings.quantum_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.30 s; AY so far 28.5 s]

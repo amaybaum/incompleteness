@@ -3,26 +3,26 @@
 *Mark:* what the hidden contents of a body show about the question by which it was prepared. Like bodies, odd sign, three questions throughout. Tags as in the common brief.
 
 ## Answer
-1. **Exact trade-off** [Lean `mark_trade`]. ε: average error of the three comparisons for bodies prepared by X, Y or Z with random sign (error: the comparison contradicts the two prepared signs). Ω: overlap of the contents after the three questions (0: a complete look always names an unused question; 1: the contents show nothing). Two bodies are prepared independently and the contact depends on their contents. Then
+1. **Exact trade-off** [Lean `mark_trade`]. ε: average error of the three comparisons for bodies prepared by X, Y or Z with random sign (error: the comparison contradicts the two prepared signs). Ω: overlap of the contents after the three questions (0: a complete look always names an unused question; 1: the contents show nothing). Two like bodies are prepared independently and the contact depends on their contents. Then
 
    **Ω² ≤ 6ε.**
 
    Best possible: a small law reaches it at Ω = 0, ¼, ½, 1 [finite]. If the contents show nothing, comparisons are wrong in at least **1 run in 6**.
-2. **Whoever reads the mark makes a message** [Lean `mark_message`, `look_message`]. A far act prepares the body by X, Y or Z. A near reader names an unused question, wrongly with chance only ⅓ − δ. Then for some two far choices one of his answers changes its chance by at least **3δ/2**. A complete look gives at least (1 − Ω)/2 ≥ (1 − √(6ε))/2: with exact comparisons ½. So silence forbids the reading.
-3. **A deterministic law with exact odd sign and an unread mark, for a reason beyond a list of contacts: yes, one kind is known, pilot waves.** There the mark is the wave. It stays unread because waves add linearly, records consist of lumps only, and the lumps start spread as the wave's strength says. Each of the three is put in, and so is the product structure of pairs. I found no law where the reason comes out without them.
+2. **Whoever reads the mark makes a message** [Lean `mark_message`, `look_message`]. A far act prepares the body by X, Y or Z. A near reader names an unused question, wrongly with chance only ⅓ − δ. Then for some two far choices one of his answers changes its chance by at least **3δ/2**. A complete look gives at least (1 − Ω)/2 ≥ (1 − √(6ε))/2: with exact comparisons ½. If a far act can prepare these bodies in all three ways, silence forbids every contact in the near reader's reach that names an unused question better than guessing. (1 − √(6ε))/2 is for a reader with full access to all contents the comparison uses; no inhabitant need have it.
+3. **A deterministic law with exact odd sign and an unread mark, for a reason beyond a list of contacts: yes.** Pilot waves are the best-known deterministic example, not the only kind. Their wave law, on all bodies together, is the quantum one, put in whole. What they add is a reason for unread marks: linearity and evenly spread lumps. For linked bodies the mark belongs to the pair wave and the far lump, not to the near body, and the theorem for separate bodies doesn't apply. Why the lumps are evenly spread: `stage3`.
 
 ## Shared surroundings
-- A background fixed before the preparations are chosen doesn't evade the bound. It then holds for contents seen **together with** the background [Lean `background`].
-- It can hide the mark from whoever sees one body alone (overlap 1 without the background digit, 0 with it). But comparing with n of one's own X-bodies lowers the overlap to ¾, ⅜, 3/32, 3/512 for n = 1, 2, 4, 8 [finite].
-- With no independence at all, the **whole** state at the contact still shows a pair of questions that wasn't used [Lean `joint_mark`]. So the mark must be on the spot when the comparison is made. It can't have flown away before.
+- A background evades the bound if it makes the two bodies opposite partners: then the odd sign is exact and no mark exists anywhere (example by the opponent BX: one fair bit c; one body holds settled x, y, z with product c, the other with product −c) [finite, BX]. The bound holds if the bodies are alike for each value of the background [Lean `background`]. Prearranged partners are needed: in a stock of n unmarked bodies, any two of which may be compared, the three errors sum on average to at least 1/3 for n = 3, rising towards 1/2 [proof; finite to 12, BX]. So *free choice of partner* does much of the work of independence, and an inhabitant can test it.
+- A background can also hide an existing mark from whoever sees one body alone (overlap 1 without the background digit, 0 with it). But comparing with n of one's own X-bodies lowers the overlap to ¾, ⅜, 3/32, 3/512 for n = 1, 2, 4, 8 [finite].
+- With no independence at all only this is left: the joint states after like preparations X+X+, Y+Y+ and Z+Z+ (signs fixed) overlap at most by the sum of the errors [Lean `joint_mark`]. That isn't a mark of the question when signs are random.
 
 ## Destruction
 **Explicit law with six contents:** last question and answer. Another question is answered by a fresh digit and overwrites the content; a comparison uses both bodies up. All 36 pairs get the right odd chances [finite]. It is the ledger for single bodies, written by hand, without a link (S ≤ 2).
 
-Destruction isn't enough: one reading before the loss already gives the message. **What must be missing:** for these contents a contact shows nothing of a far choice exactly when its chance is linear in (x, y, z) [Lean `silent_iff_linear`]. The simplest forbidden one is "do these two hold the same question?" Symmetry doesn't forbid it (unchanged under all 48 relabellings), nor does reversibility (undone by repetition on a blank) [finite], nor kick-back (the kick comes after the first reading). Capacity and silence do, but they describe what is found, not why.
+Destruction isn't enough: one reading before the loss already gives the message. **What must be missing:** for these contents a contact shows nothing of a far choice exactly when its chance is linear in (x, y, z) [Lean `silent_iff_linear`]. The simplest forbidden one is "do these two hold the same question?" In this law neither the 48 relabellings nor reversibility alone forbids it [finite]; a kick after the reading comes too late. Combinations, and reciprocity between paired quantities, weren't tested. Capacity and silence do forbid it, but they describe what is found, not why.
 
 ## Waves with a background
-The smallest change that stops noiseless amplifying is an unknown wave of energy ν per way in *every* channel, also in the partner's empty one.
+A simple change that stops noiseless amplifying is an unknown wave of energy ν per way in *every* channel, also in the partner's empty one.
 
 | ν | error ε | least ε by Ω²/6 | unused question named wrongly: complete look / through an amplifier (guess: 0.333) |
 |---|---|---|---|
@@ -51,11 +51,11 @@ A splitter divides the wave; the lump goes with one part; the answer is where th
 | single runs | – | who was asked first matters in 9 of 20 [finite] |
 
 **Who carries the mark?** The wave. The lump's place carries none.
-**Can a contact read it?** With the place unknown and evenly spread, each answer has a chance linear in (x, y, z), so by `silent_iff_linear` it shows nothing. Devices made of waves and lumps stay linear [proof for linear waves]. With the place known, the same X-question reads the mark: "+" in ½, 0, 0 of the cases after X, Y, Z [finite]. So the ignorance isn't a decoration; it holds up silence.
+**Can a contact read it?** With the place unknown and evenly spread, each answer has a chance linear in (x, y, z), so bodies with equal averages can't be told apart. Devices made of waves and lumps stay linear [proof for linear waves]. With the place known, the same X-question reads the mark: "+" in ½, 0, 0 of the cases after X, Y, Z [finite]. So the ignorance isn't a decoration; it holds up silence.
 
 **The dilemma.** Comparisons need the product of two waves. Either it is made on the spot by mixing, then my law also copies (that *every* such mixing law copies is a conjecture), or the wave lives on pairs from the start, then product structure and far link are put in together.
 
-**Records whose kick is lost.** They cure reciprocity (BX: a record-controlled contact stays linear for each record value). Here they have another task: the empty part of the wave must never meet the lump again. In ordinary space it stays where it is, and can steer another lump if lumps feel foreign waves. With one wave for all bodies, many displaced record lumps keep the parts apart [memory]. The loss is supplied in both cases.
+**Records whose kick is lost.** They cure reciprocity (BX: a record-controlled contact stays linear for each record value; a look at a record must also renew its p or use it up). Here they have another task: the empty part of the wave must never meet the lump again. In ordinary space it stays where it is, and can steer another lump if lumps feel foreign waves. With one wave for all bodies, many displaced record lumps keep the parts apart [memory]. The loss is supplied in both cases.
 
 | Derived | Put in |
 |---|---|

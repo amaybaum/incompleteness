@@ -51,7 +51,9 @@ theorem one_bit_escapes : (∑ t, (bitP t).toNat = 2) ∧ ¬ PairFull bitP ∧
 Lines: XX·ZZ with s₁₃ (beside 2) and with s₂₃ (beside 1).  One quarter turn about X on ONE carrier of the couple (1,2), Y ↦ Z, Z ↦ −Y, gives the line
 XX, YZ, ZY the sign −s₁₂ (beside 3).  Each sign is the same for all preparations.  Carriers needn't be alike.  Then s₁₂·s₁₃·s₂₃ = −1. -/
 theorem pair_signs : ∀ a b c d e f s12 s13 s23 : Bool, d = (a ^^ b) → e = (s13 ^^ (b ^^ c)) → f = (s23 ^^ (d ^^ c)) → f = ((!s12) ^^ (a ^^ e)) →
-    (s12 ^^ s13 ^^ s23) = true ∧ (s12 = s13 → s13 = s23 → s12 = true) := by decide
+    (s12 ^^ s13 ^^ s23) = true := by decide
+/-- alike couples: then every sign is −1 -/
+theorem alike_couples : ∀ s12 s13 s23 : Bool, (s12 ^^ s13 ^^ s23) = true → s12 = s13 → s13 = s23 → s12 = true := by decide
 /-- without alikeness a mirrored carrier is consistent: two even couples, one odd -/
 theorem mirrored_carrier : ∃ a b c d e f s12 s13 s23 : Bool, d = (a ^^ b) ∧ e = (s13 ^^ (b ^^ c)) ∧ f = (s23 ^^ (d ^^ c)) ∧ f = ((!s12) ^^ (a ^^ e)) ∧
     s12 = false ∧ s13 = false ∧ s23 = true := by decide
@@ -59,5 +61,6 @@ theorem mirrored_carrier : ∃ a b c d e f s12 s13 s23 : Bool, d = (a ^^ b) ∧ 
 #print axioms capacity_ball
 #print axioms one_bit_escapes
 #print axioms pair_signs
+#print axioms alike_couples
 #print axioms mirrored_carrier
 end Ball

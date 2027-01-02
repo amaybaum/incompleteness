@@ -82,4 +82,13 @@ for _ in range(6):
         a,N=gentle({k:x for k,x in T.items()},i,j,q,t,-1)
         err=max(err,abs(a-p),max(abs(N[k]-np.trace(r @ W[k]).real/p) for k in words))
 say('largest difference', err<1e-12, f'{err:.1e}')
+print('== 5. a world whose averages are not linear in direction (DX): +-1 within 45 degrees of the axis, 0 elsewhere ==')
+# always-differ pair, E(a,b) = -f(a.b), f = 1 if the angle is below 45 degrees.  Frames (u,v,z) and the same tilted by h about x, both right-handed.
+f=lambda c:0 if 2*c*c<1 else (1 if c>0 else -1)
+dot=lambda a,b:sum(i*j for i,j in zip(a,b)); cr=lambda a,b:(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+c,s=F(4,5),F(3,5); a3=(0,0,1); b3=(0,-s,c); u=(1,0,0); v=(c,s*c,s*s); u2=cr(a3,u); v2=cr(b3,v)
+E=[-f(dot(u,v)),-f(dot(u2,v2)),-f(dot(a3,b3))]
+say('two right-handed orthonormal frames', dot(b3,b3)==dot(v,v)==1 and dot(v,b3)==0 and v2==(-s,c*c,c*s))
+low=min(F(1,4)*(1+p*E[0]+q*E[1]+r*E[2]) for p,q,r in product(pm,repeat=3) if p*q*r==-1)
+say('averages of the three comparisons; the odd product would need a negative chance', E==[-1,0,-1] and low==F(-1,4), f'{E}, {low}')
 print('all as expected' if not bad else f'{bad} FAILED')

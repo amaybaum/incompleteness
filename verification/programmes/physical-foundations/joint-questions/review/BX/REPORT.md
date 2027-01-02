@@ -6,7 +6,7 @@
 - **Overlap theorem** (§4). Lean matches. It is even exact in a better form: for joint laws P_i of both contents, the smallest possible total error of an odd contact *equals* Ω = Σ min(P_X, P_Y, P_Z) [proof; finite control]. ω·ω′ ≤ Ω.
 - **Two cases for reflections** (§2), Lean `dichotomy`. Reals suffice.
 - **Amplification is available in the wave law.** A strong C of both ways can be built by mixing two strong, crossed pairs of waves; then a grows as cosh, whatever its direction [proof]. Strong waves and an empty partner are supplied.
-- Kicks cancel; linear contacts protect, also when records are used from outside [proof: each outcome leaves known quantities with bracket 0].
+- Kicks cancel; linear contacts protect as long as every look at a record is itself a contact with its kick (see Stage 3).
 - "I found no complete mechanism": correct as written. It is *none found*, not *none possible*.
 
 ## Corrected
@@ -73,3 +73,33 @@ So *free choice of partner* can do much of the work of independence. An inhabita
 Also: "The smallest change that stops …" → "A simple change that stops …"; nothing shows it is smallest.
 
 **Missed reason.** Heat: telling overlapping preparations apart better than linear chances allow is known to permit work from one bath, *if* entropy is counted from those chances (Peres) [memory]. Together with mixing towards an even spread (Valentini) [memory], this is the physical candidate to test: does equilibrium, not a ban, keep marks unread?
+
+# Stage 3
+
+Own condition first: `REBUILD3.md`; it agrees with B1's closure. Lean and `close.py` reproduced; the Lean statements are true. New checks: `closure.py`.
+
+**1. Error in an older sentence, mine too.** "Records used from outside do no harm" is false if the look has no kick. One body, one record, linear contacts only: turn, read, look, turn, read, look. Then q *and* p of the body are certain in every run. If each look renews the record's p, two possibilities always remain [finite]. Main report §3, replace the bracket:
+> "(Looking at a record from outside does no harm if the look renews the record's p, or if that record never takes part again. A look without kick, and reuse of the record, give q and p after two readings.)"
+
+The same applies to the stage 3 table. Reciprocal matter, family and floor:
+> "yes, if each look at a record renews its p or uses it up; a look without kick breaks it."
+
+B1's own price theorem demands this: finite reciprocal bits are one-to-one and still give new answers, so they can't be exactly closed.
+
+**2. "If it fails once, somebody does."** `sharper_somewhere` proves only that *some* hidden content gets a better chance. The new spread can be wider, or never usable: 9/10 against 1/10 turned into 1/2 against 1/2 isn't closed, and nobody gains. So closure isn't the same as "never sharper". Replace under 1 and 2:
+> "If it fails for some reachable record, the spread found there is not the one promised; it may be sharper, wider or idle. It is an advantage only if a further available contact shows the difference."
+> "Closure says more than the ban: records never *change* the spread belonging to them. It is enough for lasting ignorance, not necessary; necessary is only that the floor survives."
+
+**3. Price.** `no_news` proves: alike afterwards, alike before. "Hidden things never influence a record" needs one more step, counting finitely many records, and closure at **every** record, for ever. A finite one-to-one digit store is closed until it is empty, obeys "alike before", and its hidden digits do decide the records [finite]. Replace:
+> "In a finite one-to-one world closure at all records, for ever, means that nothing hidden influences a record [Lean `no_news` plus counting]. For a limited time it can: n fair yes-or-no answers need at least 2ⁿ hidden starting states. Only endless new answers, all remembered, need an endless store, or fresh chance from outside the law."
+
+**4. Other rows.**
+- *Pilot waves:* fair, if the family is fixed by wave, time and contacts as well as by the records. The start and the wave on all bodies are put in.
+- *Used-up digits:* right; the record must include how many digits are spent.
+- *Mixing waves:* rests on B2's sample; I didn't check it.
+- *Rounded rule:* right. Its copy contact shows that an even spread of everything isn't closure.
+
+**5. Verdict.** The negative half is fair: closed or silent laws with even sign and with S = 4 show that equilibrium *alone* forces neither sign, link nor 2√2. The positive half needs its conditions. Replace:
+> "Given a law that keeps it and a start that has it, equilibrium explains why marks stay unread. Why the law keeps it and why the world starts there stays open. By itself it gives no sign, link or 2√2."
+
+**6. Second round.** Correctly entered in `REPLY.md` and both reports. One sentence of stage 2 lost its sense: "Capacity and silence do, but …" → "Capacity and silence do forbid it, but they describe what is found, not why."
