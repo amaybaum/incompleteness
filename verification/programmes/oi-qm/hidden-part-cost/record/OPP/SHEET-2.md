@@ -1,0 +1,1 @@
+Card 2 expectations: horizon ~2.2e122 modes (2^405), bulk ~3e182, c/eps ~9e42, per-second cell-steps 2^548/2^573/2^749; d^2=4^n passes 3e122 bits near n=203; supply 1+h(0.1464)=1.601; exact Bernoulli(0.146) from fair digits costs more than h on average (Knuth-Yao between h and h+2).
