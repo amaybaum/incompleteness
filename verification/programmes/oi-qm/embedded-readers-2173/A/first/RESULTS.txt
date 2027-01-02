@@ -1,0 +1,34 @@
+independent scalar comparisons 6672
+split substitute pairs x source x direction x context 128
+52 ordinary hits of 64, original and 3 shifts 8 4
+changes 0 single-site exact u,v,both counts at 44..52
+44 0 0 0
+45 0 0 0
+46 0 0 0
+47 0 0 0
+48 0 0 0
+49 2 0 0
+50 0 0 0
+51 0 0 0
+52 0 0 0
+changes 3 single-site exact u,v,both counts at 44..52
+44 2 1 0
+45 9 5 0
+46 4 4 0
+47 3 2 0
+48 2 0 0
+49 2 2 0
+50 0 0 0
+51 0 0 0
+52 0 2 0
+45 joint of 32, source and new marker None False 32
+45 joint of 32, source and new marker 3 False 18
+45 joint of 32, source and new marker None True 6
+failed stricter equality test, errors of 128 8
+terminal delay, release and gate controls passed, 8 loads and directions
+joint of 8, nominal, omit write, write +1 tick, omit second, read +1 tick 8 0 0 4 0
+binary defects, 32 trials. strict correct, invalid, extended correct 20 8 28
+mirrored, adjusted False ordinary hits of 64 64
+mirrored, adjusted True ordinary hits of 64 64
+all previous, current and next. ordinary hits 512 of 512
+one prefix 000. reinstall joint, third ordinary (000) of 64 36 13
