@@ -1,0 +1,16 @@
+# A • Independent nonauthor AI review
+
+**Verdict.** The conditional M1 result survives. Two scope clarifications are warranted. No physical preparation mechanism or derivation of M2–M5 follows.
+
+**Integrity and replay.** SHA-256 of `work/author.sha256` matched `1e04dcb34c6ed9267fca30a4fa25a0b6b238a60d6c54f35aa24156d1610d9a3e`. Both A entries reviewed matched (REPORT.md e72b3dba…, Observer.lean 31be0f2a…). Main.md matched the report’s digest. Lean 4.33.0, `lean/bin/lean -j1 work/A/Observer.lean`, exited 0 with the six axiom sets as reported.
+
+**Checks.** Preserves encodes the only nonautomatic inclusion of (1). Pinning b retains a different target and forces b as its own class’s witness. The converse works even on empty or singleton supports. Sequential composition keeps the same target, preparation and retained history. Neither composition across incompatible protocols nor implementability of pins follows. The finite positive pair-law extension works by giving each retained run positive mass within its pair. The past-to-current surjection has the right direction. Lean’s labelBudget concludes an injection into S for an indexed list. Its chosen witnesses actually lie on the observed fiber. The L-fold union bound and the device–bath count (at least ⌈Dm/r⌉ bath outputs for r>0 with all other outputs included in the bath) follow separately.
+
+Independent enumeration of binary maps and all covering supports reproduced (full, pins, all) = (6,2,2) and (10,2,2). Full support allows two constants or one of two orders in each class. Enumerating all sign inputs for n=1…5 gave two vectors per record with a common orientation and 2ⁿ with separate orientations. Joint information concerns the vector. No individual sign becomes certain.
+
+**Repairs.**
+
+- REPORT lines 3, 32. Say “preserves every target possibility” and qualify comparison with posterior equality by finite positive mass on P. With runs (X,Z)=(0,0),(1,0),(0,1) of masses ½,½,0 and constant E, posterior equality holds almost surely while (1) fails on the last run if P includes it. This leaves lines 34–45 intact.
+- Line 65. Main lines 404–415 treat additions as tests of distinguishability. R6 gives no laboratory supply guarantee. Say “This establishes neither an extendible contact for every sharp state under R3 nor separation by the sequences in R6. Actual fresh-cell supply is a separate question.” Even R3’s existence quantifier does not assert availability of a procedure.
+
+**Sources and limits.** Checked [Spekkens III E](https://arxiv.org/pdf/quant-ph/0401052#page=10), [Gonda et al. §§2–3 and Remarks A.13–14](https://arxiv.org/pdf/2608.25800v1#page=12), [Dürr et al. §§6, 9, 11](https://arxiv.org/pdf/quant-ph/0308039#page=31) and [Shannon after Theorem 6](https://dkrizanc.web.wesleyan.edu/courses/351/papers/Communication_Theory_of_Secrecy_Systems_Shannon_1949.pdf#page=26). The cited distinctions hold. For precision cite Gonda Eq. 2.11 on p. 12 for repeatability and retain the existential choice of subject and interaction per object. DGZ’s continuous-time qualification is in footnote 31. This was a statement check, not a priority search or verification of external proofs. Local review covered only the assigned A files and Main lines 404–415.

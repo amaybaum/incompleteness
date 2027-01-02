@@ -1,4 +1,12 @@
-# Which physical assumptions can a reconstruction supply?
+# Comparative physical assumptions · #2177
+
+Start with the [consolidated comparison](COMPARISON.md), [findings and reproduction guide](FINDINGS.md) and [review corrections](review/RESPONSE.md). The [two-table proof](ASSESSMENT.md) replaces the opening R4 test below. It removes the need for local tomography from that test. The [reports on observation](A/REPORT.md), [geometry](B/REPORT.md), [apparatus](C/REPORT.md) and [composition](D/REPORT.md) preserve the arguments as reviewed. The corrections govern their interpretation.
+
+## Historical opening comparison
+
+The opening scope and next steps below describe the earlier checkpoint. Current authority and status are tracked in #2177 and draft #2178.
+
+### Which physical assumptions can a reconstruction supply?
 
 Opening paper comparison for [#2177](https://github.com/amaybaum/incompleteness/issues/2177) · [scope](https://github.com/amaybaum/incompleteness/issues/2177#issuecomment-8300810444) · 2 January 2027
 
