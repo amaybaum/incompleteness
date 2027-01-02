@@ -1,0 +1,16 @@
+ok   raw 3-D: contact shows AND, source = closed form everywhere; Q 20 [1, 1, 1, 1, 1, 1] [1, 1, 1, 1, 1, 1]
+ok   raw 3-D: contact shows AND, source = closed form everywhere; Q 20 [1, 0, 1, 0, 0, 0] [1, 0, 0, 0, 0, 1]
+ok   raw 3-D: contact shows AND, source = closed form everywhere; Q 20 [1, 0, 0, 0, 1, 0] [0, 0, 0, 1, 0, 0]
+ok   raw 3-D: contact shows AND, source = closed form everywhere; Q 20 [0, 0, 1, 1, 0, 0] [1, 0, 0, 0, 1, 0]
+ok   raw 3-D: contact shows AND, source = closed form everywhere; Q 12 [1, 1, 1, 1, 1, 1] [1, 1, 1, 1, 1, 1]
+ok   raw 3-D: contact shows AND, source = closed form everywhere; Q 12 [0, 0, 0, 1, 1, 1] [1, 1, 1, 1, 0, 0]
+ok   raw 3-D: contact shows AND, source = closed form everywhere; Q 12 [0, 0, 1, 1, 1, 1] [1, 0, 0, 1, 0, 1]
+ok   raw 3-D: contact shows AND, source = closed form everywhere; Q 12 [0, 1, 1, 0, 0, 1] [1, 1, 1, 1, 0, 0]
+ok   control: without any one of the six wrong cells the gate fails [False, False, False, False, False, False]
+ok   control: no source, no reading []
+ok   stripes only in the rod -3<=x<=3, -1<=y<=3, zeros outside [25, 87, 129]
+ok   two-slot code: one firing per bit [45, 67, 109, 171]
+ok   two-slot code, one signal added or removed in one lane (16 cases): added = ignored, removed = that bit reported missing, all later bits right
+ok   S1 reader: source untouched by an arbitrary lane, contact takes up the raw lane cell; reads checked 84
+time 3 s
+all as expected

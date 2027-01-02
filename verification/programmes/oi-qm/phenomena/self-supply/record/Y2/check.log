@@ -1,0 +1,16 @@
+ok   S3 2x3 patch: raw state at tick 7 in the source and in (-1,2,0): [True, True]
+ok   S3 2x3 patch: world back at tick 60: True
+ok   S3 2x3 patch: number of apparatus states still possible at tick 0 (12 slots): 4
+ok   S3 one known cell, 11 ticks alone, tick 2: (pair, p, c) copied: [True, True, True]
+ok   same two known slots used AT ONCE, tick 1, part {(-1,0,0)}: (pair, p, c) copied: [False, False, True]
+ok   S3 cube, rounded rule, 10 ticks alone, tick 3: [True, True, True]
+ok   SAME cube preparation, ADDITIVE rule, at once, tick 2, part {(-2,0,0),(-1,-1,0),(-1,0,-1)}: [True, True, True]
+ok   ADDITIVE rule, at most one known slot per cell, all else unknown, tick 2: the world without S determines (p, c): [True, True]
+ok   the same with nothing known: [False, False]
+ok   two gates, all 16 pairs of complete states, raw rule: wrong cells against the formula, wrong holders: (0, 0)
+ok   one gate, 8 uses, period 6, all words: both clone columns and the source column tell the word; marks left within 12: ([True, True, True], 0)
+ok   one gate, 4 uses with complete states (both half-worlds), 256 cases: each of three columns tells all: [True, True, True]
+ok   the same, three random cases on the raw dense rule, 58 ticks: cells that differ: 0
+ok   controls: bit told by the two clone columns with no helper / one helper / two helpers: [[False, False], [False, False], [True, True]]
+     one wrong cell somewhere near the gate: both clones raw right in 4410 of 4788
+all as expected

@@ -1,0 +1,20 @@
+== Sym
+'Sym.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sym.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Self
+'Self.part_knows_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Self.closed_device' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Self.never_learns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Self.no_permanent_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Self.reset_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Self.never_raw' depends on axioms: [propext]
+'Self.gauge' depends on axioms: [propext]
+== World
+'World.box_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'World.nothing_lost' depends on axioms: [propext, Quot.sound]
+'World.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'World.quarter_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'World.five_needed' does not depend on any axioms
+'World.self_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'World.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'World.others_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

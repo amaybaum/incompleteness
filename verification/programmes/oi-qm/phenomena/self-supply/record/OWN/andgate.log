@@ -1,0 +1,5 @@
+spacing 20 stripes : contact cell wrong exactly at the predicted ticks for 6 of 6 random word pairs of 8 bits
+spacing 20 rod : contact cell wrong exactly at the predicted ticks for 6 of 6 random word pairs of 8 bits
+spacing 24 stripes : contact cell wrong exactly at the predicted ticks for 6 of 6 random word pairs of 8 bits
+all ones: True ; all four input pairs: True
+controls: one of the six cells missing, still right? [False, False, False, False, False, False] ; spacing 6: True

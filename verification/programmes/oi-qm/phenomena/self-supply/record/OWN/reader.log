@@ -1,0 +1,3 @@
+stripes reads right at every tick: True ; ones read [90, 92, 94] ; everything near it independent of the lane: True ; period 4 from tick 8: True
+rod reads right at every tick: True ; ones read [90, 92, 94] ; everything near it independent of the lane: True ; period 4 from tick 8: True
+control, one of the three cells missing: still reads right? [False, False, False]

@@ -1,0 +1,15 @@
+'Copies.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.majority_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vote.vote_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vote.majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vote.copy_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complete.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complete.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complete.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Complete.clones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kind2.copy_limit' does not depend on any axioms
+'Kind2.amount_only' depends on axioms: [propext, Quot.sound]
+'Kind2.empty_reads' does not depend on any axioms
+'Kind2.no_tie' does not depend on any axioms

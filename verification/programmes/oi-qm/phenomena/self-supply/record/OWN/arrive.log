@@ -1,0 +1,7 @@
+period 4 , all 256 words of 8 uses: different contents of clone column 1: 256 , column 2: 256 , wrong cells left at the gate: 0
+period 6 , all 256 words of 8 uses: different contents of clone column 1: 256 , column 2: 256 , wrong cells left at the gate: 0
+period 3 , all 256 words of 8 uses: different contents of clone column 1: 256 , column 2: 256 , wrong cells left at the gate: 0
+period 10 , all 64 words of 6 uses: different contents of clone column 1: 64 , column 2: 64 , wrong cells left at the gate: 0
+control, 0 helper(s): different contents 1 1 of 64
+control, 1 helper(s): different contents 1 1 of 64
+control, period 2: 119 119 of 256; left at the gate 23

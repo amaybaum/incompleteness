@@ -1,0 +1,4 @@
+world 0 (T0,T):masks (0,1):1536 (11,1):1536
+world 1 (T0,T):masks (10,2):1536 (11,2):1536
+box 2x2x2 S(0,0) cells 8: keys c-world 3072 p-world 3072 common 0
+ raw double holders of (p,c): 0

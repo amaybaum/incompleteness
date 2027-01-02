@@ -1,0 +1,13 @@
+ok   arbitrary lane, density 0.0: source untouched, 34 raw cell values taken up 
+ok   arbitrary lane, density 0.1: source untouched, 34 raw cell values taken up 
+ok   arbitrary lane, density 0.3: source untouched, 34 raw cell values taken up 
+ok   arbitrary lane, density 0.5: source untouched, 34 raw cell values taken up 
+ok   messages of 24 bits, spacing 4: uses at the predicted ticks, two copies each exported 
+ok   messages of 24 bits, spacing 12: uses at the predicted ticks, two copies each exported 
+ok   control: leave out any one of the three wrong cells, nothing is read [[], [], []]
+ok   control: lane empty, contact cell stays blank 
+ok   one extra wrong cell: unchanged / later uses right but delayed / wrong [24, 3, 33]
+ok   two unknown movers (2,3) up and (1,4) down: contact fires iff both (AND) [0, 0, 0, 1, 0, 1, 3, 5]
+ok   finite rod of half length 10, 20, 40: middle disturbed at tick [11, 21, 41]
+time 5 s
+all as expected

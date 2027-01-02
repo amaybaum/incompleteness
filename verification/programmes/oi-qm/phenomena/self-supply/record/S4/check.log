@@ -1,0 +1,13 @@
+ok   row, linear decoder: product of errors near rho*sigma c 8.4 p 8.4
+ok   row, exact Bayes: both errors far below sqrt(rho*sigma) c 4.3 p 3.1, sqrt(rho*sigma)=8.9, signal sd 87
+ok   mean over 16 runs: linear errors fall c 1.21 p 2.50
+ok   bit coded as level +-60 read by both parts 80/80
+ok   control: no known slots, no copy c 9704 p 3774
+ok   additive rule: one of the two views carries no information (exact, q=5) (True, False)
+ok   rounded rule: both views depend on the source (exact, q=5) (False, False)
+ok   residue mod 3 known: linear product far below rho*sigma c 0.8 p 9.1
+ok   Gaussian unknown slots sd 30: Bayes product stays near rho*sigma linear 1.04 Bayes 1.03
+ok   Gaussian unknown slots sd 100: Bayes product stays near rho*sigma linear 0.89 Bayes 0.85
+ok   signal |c|,|p|<=3 at q=1001: row device leaves most of it unknown c 1.71 p 1.78 of sd 2.0
+ok   one pointer: product about rho*sigma c 0.82 p 96.3
+all as expected

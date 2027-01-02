@@ -1,0 +1,15 @@
+== Copies
+'Copies.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.majority_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Eternal
+'Eternal.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.eternal_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.source_untouched' depends on axioms: [propext]
+'Eternal.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eternal.one_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Rod
+'Rod.rod_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
