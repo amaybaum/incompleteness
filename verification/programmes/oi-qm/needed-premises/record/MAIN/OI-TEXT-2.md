@@ -1,0 +1,11 @@
+# Corrections to OI-TEXT.md (after the second strand's check; OI-TEXT.md itself is kept unchanged)
+- P1: Main's Corollary excludes far influence only for wings outside each other's reach, with settings that touch only their own wing.
+- P2: Main 3.3(a) lets the composite carry "the joint history in each wing" in the general table construction. That is a further mark, but not in the lattice law. For the lattice: open.
+- P3: the edges "**may** therefore be implemented by" an entangling preparation. A proposal, not a statement.
+- P4: the quoted copies in SM 4.1.2 keep one value under special conditions; for two-valued digits the rule makes no such record from a fixed rest. Verdict: open. "Examples point the other way" was too strong.
+- P5: "Determinism is constitutional here" (Main 3.3): OI excludes real chance, so only unknown digits remain. The bound in Substratum 3.2 needs no signals given all earlier results and S above a fixed value over 2.
+- P6: Main 4.5: known regions and ready pointers need a start that "departs from the uniform one"; whether they can be prepared and kept "is open".
+- P7: "context enters only through the state" (Main 3.4), with conditions that two halves meet. This is the weak P7.
+- P9: Main 3.3 limits "the number of prepared connections, not their length". No conflict found. "Tension" was too strong.
+- Table: the remark on S = 4 is in Main 3.3, not 3.4, and needs shared, setting-dependent hidden dynamics.
+- New (P10): the start tells A's answer. Contained in OI, since the world is fully determined.
