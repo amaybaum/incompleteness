@@ -1,0 +1,9 @@
+== Islands
+'Islands.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Islands.islands' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Mover
+'Mover.same_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Needs (Mathlib)
+'Needs.must_be_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needs.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needs.outside_pays' depends on axioms: [propext, Classical.choice, Quot.sound]

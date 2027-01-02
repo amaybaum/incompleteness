@@ -1,0 +1,10 @@
+'Stairs.stairs_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stairs.stairs_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stairs.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stairs.no_straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wires.two_wires_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bg8.rows' depends on axioms: [propext, Quot.sound]
+'Bg8.background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bg8.signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'O2.at_most_two' does not depend on any axioms
+'O2.holding_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

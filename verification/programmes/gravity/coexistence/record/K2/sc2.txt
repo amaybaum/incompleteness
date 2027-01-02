@@ -1,0 +1,5 @@
+q 2 V 4 lattices 7 of 7, patterns 70, singles bounded 18 (signals from singles 6), some pair grows 9, all pairs stay local 0, repeats of a kind skipped 9, CAND 0, 0s
+q 2 V 8 lattices 35 of 35, patterns 3318, singles bounded 606 (signals from singles 66), some pair grows 72, all pairs stay local 12, repeats of a kind skipped 522, CAND 0, 2s
+q 2 V 12 lattices 91 of 91, patterns 99526, singles bounded 8118 (signals from singles 186), some pair grows 251, all pairs stay local 19, repeats of a kind skipped 7848, CAND 0, 8s
+q 2 V 14 lattices 57 of 57, patterns 394000, singles bounded 25032 (signals from singles 0), some pair grows 109, all pairs stay local 8, repeats of a kind skipped 24915, CAND 0, 14s
+V 16 (94 of 155 lattices): signals from singles 1832, some pair grows in all of them, CAND 0

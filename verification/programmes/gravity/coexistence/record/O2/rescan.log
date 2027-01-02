@@ -1,0 +1,6 @@
+V 12: lattices 91/91, periodic patterns 99526, singles harmless (120 ticks) 15706, of these with travelling single error 186; 22s
+  sample 186 patterns (balanced 186): with a pair growing to 400 ticks 186; pairs 28883, growing at 75: 834, of these stopped by 400: 0, only growing later: 0; 73s
+V 14: lattices 19/57, periodic patterns 67214, singles harmless (120 ticks) 16908, of these with travelling single error 28; 32s
+  sample 10 patterns (balanced 10): with a pair growing to 400 ticks 10; pairs 1500, growing at 75: 151, of these stopped by 400: 13, only growing later: 27; 35s
+V 16: lattices 40/155, periodic patterns 525736, singles harmless (120 ticks) 68708, of these with travelling single error 866; 155s
+  sample 150 patterns (balanced 55): with a pair growing to 400 ticks 150; pairs 22500, growing at 75: 2379, of these stopped by 400: 165, only growing later: 27; 284s

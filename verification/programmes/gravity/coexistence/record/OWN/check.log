@@ -1,0 +1,4 @@
+cells 0-32 pairs 39936, most wrong cells at ticks 34-35: 9, at tick 70: 8, runs that got larger by more than 2: 344
+cells 32-64 pairs 39936, most wrong cells at ticks 34-35: 9, at tick 70: 8, runs that got larger by more than 2: 248
+stripes:
+cells 0-2 pairs 2496, most wrong cells at ticks 34-35: 25, at tick 70: 48, runs that got larger by more than 2: 64

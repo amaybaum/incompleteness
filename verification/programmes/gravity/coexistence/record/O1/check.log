@@ -1,0 +1,15 @@
+ok   Damped.lean: 4 theorems, standard axioms only
+ok   damped sound + heat: (tick, Lean bound, true weight, b c sqrt(t/pi G)) [(100, np.float64(-0.2), 4.0, np.float64(3.6)), (1000, np.float64(0.5), 11.7, np.float64(11.3)), (10000, np.float64(2.8), 36.1, np.float64(35.7)), (100000, np.float64(10.2), 113.2, np.float64(112.8))]
+ok   neutral error (a source moved by one cell) needs only a bounded weight [0.47, 0.47, 0.47]
+ok   damping ~k (fixed number of periods): weight does not depend on time {0.3: 2.3, 0.1: 6.4, 0.03: 21.2}
+ok   toy automaton: reversible; 25 errors, at tick t exactly t+1 plus and t minus cells
+ok   toy response is cos(kT/sqrt3) for k<=0.2: (ticks, changed cells, largest error) [(50, 101, np.float64(0.14)), (200, 401, np.float64(0.2))]
+ok   toy, k=0.1, T=60, three directions of k, against -0.95 [-0.88, -0.91, -0.89]
+ok   crossed background solves the raw rule
+ok   single errors: at most 2 cells 2
+ok   second moments at tick 4,8,12: 0.4 t^2 times unit matrix
+ok   but the mean response is zero at every odd tick and has the opposite sign at ticks 2,6,10
+ok   150 random close pairs: at most 8 places on two slices after 80 ticks 8
+ok   12 of the 49 all-leave backgrounds replayed: two opposite directions only 49
+ok   linear example: worst error 120 cells at tick 119, 61 at tick 120 120 61
+all as expected

@@ -1,0 +1,19 @@
+ok   one flip among/beside in the same column = exactly one inserted symbol + one left mover
+ok   checksum mod n+1 decodes every case; without it words collide (control)
+     best code sizes for n=6,10,14: [3, 14, 67] of [21, 144, 987]
+ok   known tick: words of even weight, one flip each, never give the same world
+ok   unknown tick: two words of equal parity end in exactly the same world (((0, 0, 0, 0, 1), 0, -6), ((0, 0, 0, 1, 0), 3, -7))
+ok   right movers: formula conserved, equals the final count; one flip changes it by at most 1 {0, 1, -1}
+ok   7 of 36 blocks rewritten at random at every tick for 150 ticks: the 29 others exactly right spoilt 7
+ok   control: at column distance 2 one error between two copies spoils both; at distance 3 one at most
+ok   majority gate: exact for all 16 inputs, 40 ticks, whole box
+ok   5 periods, bit 1: carrier in place, all marks are free movers; bit 0: no carrier
+ok   one wrong copy per period (any of the three, 15 sequences, both bits): carrier right after every period
+ok   control: two wrong copies in one period: carrier wrong
+ok   the vote itself: only the counted mark of one copy flipped: still right after that period
+ok   periods repeat: 7 rows at (t+26, x-1, y-5, z+18) equal the 7 rows before, at the end left and right movers are apart
+ok   error beside: two words of equal checksum look alike in their column (raw 3-D), the worlds differ (0, 0, 0, 0, 0, 0, 0, 1) -23 (1, 0, 0, 0, 0, 0, 1, 0) 3
+ok   lamp A (four cells): on for 400 ticks; no single flip near it switches it off 125 flips
+ok   control: the two-column emitter can be switched off by one flip 4
+time 6 s
+all as expected

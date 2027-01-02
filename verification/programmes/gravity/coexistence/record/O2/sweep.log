@@ -1,0 +1,42 @@
+UNSAT: torus 4 4 sh 0 PZ 1; rounds 7 learned 164 clauses 4421 3s
+UNSAT: torus 6 4 sh 0 PZ 1; rounds 23 learned 591 clauses 15485 11s
+UNSAT: torus 8 4 sh 0 PZ 1; rounds 29 learned 678 clauses 26837 15s
+UNSAT: torus 6 6 sh 0 PZ 1; rounds 41 learned 1036 clauses 114557 28s
+UNSAT: torus 10 4 sh 0 PZ 1; rounds 27 learned 578 clauses 29365 15s
+CANDIDATE torus 8 6 sh 0 PZ 1 (all 30960 tests pass; rounds 29, 19s)
+010001
+110110
+001010
+101001
+101110
+110010
+001010
+101101
+
+UNSAT: torus 12 4 sh 0 PZ 1; rounds 30 learned 530 clauses 37349 17s
+CANDIDATE torus 8 8 sh 0 PZ 1 (all 41280 tests pass; rounds 53, 49s)
+01000001
+11011110
+00100010
+10101101
+10010100
+11011010
+00100010
+10111101
+
+CANDIDATE torus 14 4 sh 0 PZ 1 (all 36120 tests pass; rounds 23, 15s)
+0101
+1100
+0010
+1011
+1000
+0111
+0100
+1001
+0110
+0011
+1000
+1110
+0010
+1001
+
