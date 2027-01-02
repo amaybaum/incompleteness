@@ -108,7 +108,7 @@ theorem viaData : Square H ↔ StrongLink Z H.X ∧ ThreeEven H.X := by
     rcases two_or_three H link with h|h
     · exact D.shape2 h
     · exact (no ((evenEq D).mpr (axes3 (H:=H) link h))).elim
-  have small : Small D.M ↔ Square H := by
+  have small : Four.Small D.M ↔ Square H := by
     have ep : ∀ c, p D.M c = eval (ask H c) := by
       intro c
       funext x
@@ -117,7 +117,7 @@ theorem viaData : Square H ↔ StrongLink Z H.X ∧ ThreeEven H.X := by
     have er : ∀ l, D.M.read l = eval l := fun l => funext (D.readEq l)
     have ej : ∀ c ef, D.M.j c ef = fun x => jointAt ef (output H c x) :=
       fun c ef => funext (D.jointEq c ef)
-    simp only [Small,Square,ep,er,ej]
+    simp only [Four.Small,Square,ep,er,ej]
   rw [← small, (ResponseHull.bridge D.T (center D) low).1,linkEq D,evenEq D]
 end
 end NativeAccess

@@ -54,6 +54,18 @@ variable (M : Model R S E C)
 def Anchored := ∃ (c : C) (s d : S) (t : E × E) (l : E), M.sharp s ∧
     Rank3 ⟨M.b c,M.a c,s,d⟩ (p M c) (M.read l) (M.j c t)
 
+/-- Every selected response violating the endpoint line works. -/
+theorem fixed {o : S} (ct : Center M o) (even : R5 M)
+    (c : C) (s : S) (t : E × E)
+    (ht : dev (p M c) (M.j c t) (M.a c) (M.b c) s ≠ 0) :
+    ∃ d l, Rank3 ⟨M.b c,M.a c,s,d⟩ (p M c) (M.read l) (M.j c t) := by
+  apply Classical.byContradiction
+  intro nh
+  have all (l : E) : Span2 (p M c) (M.j c t) (M.read l) :=
+    plane _ _ _ _ _ _ (M.pOne c) (M.pZero c) ht (fun d h => nh ⟨d,l,h⟩)
+  obtain ⟨w,f,g,i,hi⟩ := rank_balanced M ct even
+  exact dep2 w (all f) (all g) (all i) hi
+
 theorem extend {o : S} (ct : Center M o) (even : R5 M)
     (c : C) (s : S) (bad : ¬ Match M c s) :
     ∃ d t l, Rank3 ⟨M.b c,M.a c,s,d⟩ (p M c) (M.read l) (M.j c t) := by
@@ -68,12 +80,8 @@ theorem extend {o : S} (ct : Center M o) (even : R5 M)
     unfold dev at h
     grind
   obtain ⟨t,ht⟩ := diff
-  apply Classical.byContradiction
-  intro nh
-  have all (l : E) : Span2 (p M c) (M.j c t) (M.read l) :=
-    plane _ _ _ _ _ _ (M.pOne c) (M.pZero c) ht (fun d h => nh ⟨d,t,l,h⟩)
-  obtain ⟨w,f,g,i,hi⟩ := rank_balanced M ct even
-  exact dep2 w (all f) (all g) (all i) hi
+  obtain ⟨d,l,h⟩ := fixed M ct even c s t ht
+  exact ⟨d,t,l,h⟩
 
 /-- The only shape input concerns worlds with a strong link that fail R5.
     No rotated basis or expansion of joint readings in three dimensions. -/
@@ -98,3 +106,4 @@ theorem reduction {o : S} (ct : Center M o)
 end Pivot
 #print axioms Pivot.extend
 #print axioms Pivot.reduction
+#print axioms Pivot.fixed

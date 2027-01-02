@@ -100,6 +100,20 @@ def exercise(k):
                         assert sq == place(code(bit, 0 if h==24 else bit))
                     if h == 48 and bit:
                         assert sq != place(code(bit))
+                if h in (12,36):
+                    assert (read(s,2),read(s,2*j-2)) == (2-2*a,2-2*c)
+                    assert (read(s,0),read(s,2*j)) == (2*a,2*c)
+                if not k and h == 12:
+                    # Analyst intervention. Override only the two pointers.
+                    for f,g in product(range(2),repeat=2):
+                        alt=tuple(layer.copy() for layer in s)
+                        alt[1][1,2,0]=2-2*f
+                        alt[1][1,32,0]=2-2*g
+                        for tick in range(13,28):
+                            alt=step(alt)
+                            if tick==24:
+                                assert (read(alt,14),read(alt,20))==(2-f,2-g)
+                        assert read(alt,17)==2-gate(f,g,p)
                 if h <= 12:
                     for u,v in zip(s,ref):
                         assert {w:x for w,x in u.items() if 2 < w[1] < 2*j-2} == {
@@ -166,6 +180,7 @@ def controls():
             else:
                 assert first[i] is None
     print("All 32 histories restore both squares and retain both pointer bits at 24")
+    assert hits == 13
     print("Tick 27 gate with unrestricted targets",hits,"/32")
     # Generic interior alphabet check. A larger q can change the return.
     x = pair(1,0,0,b=3)

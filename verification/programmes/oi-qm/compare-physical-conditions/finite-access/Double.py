@@ -55,6 +55,13 @@ def measure():
                     assert step(u,altered)[1][1,19]!=step(u,v)[1][1,19]
                 if t==34:
                     assert v[1,20]==a+b
+                    signals=set()
+                    for alt in range(3):
+                        changed=v.copy()
+                        changed[1,20]=alt
+                        _,later=step(u,changed)
+                        signals.add(tuple(later[site] for site in [(0,20),(2,20),(1,19),(1,21)]))
+                    assert len(signals)==3
                 if t==36:
                     assert v[0,17]==v[2,17]==(1,2,0)[a+b]
             if t==28:
