@@ -1,0 +1,53 @@
+== worlds (exact)
+quantum bodies                     preparations  16  triangle -1  fails: nothing
+settled answers X, Y, Z            preparations   4  triangle +1  fails: product
+settled bits, Y = XZ               preparations   1  triangle +1  fails: turn
+only Z can be made sure            preparations   1  triangle +1  fails: start
+labels                             preparations  16  triangle +1  fails: sum
+comparison by two single readings  preparations  16  triangle +1  fails: gentle pair
+worthless notes                    preparations  16  triangle +1  fails: repeatable
+meddling question                  preparations  16  triangle +1  fails: silent
+fresh links                        preparations  32  triangle +1  fails: gentle overlap
+== figures (exact)
+quantum, after both readings: XXX 1  ZZ with notes [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)]  sum 2XXX+ZZ+ZZ+ZZ in the runs noted +,+: 5
+  even full comparison of 12 on it: least chance 1/16 (in runs of one pair of notes: times 4)
+  even full comparison of 12 on it: least chance -1/16 (in runs of one pair of notes: times 4)
+size of the one broken rule: {'product': '2', 'turn': '2', 'start': '1', 'sum': '1', 'gentle pair': '1', 'gentle overlap': '1', 'repeatable': '1', 'silent': '2'}
+mixing these eight even worlds: every rule off by at most 2/13 = 0.1538 ; theorem: some rule off by at least 2/41 = 0.0488
+fresh links: largest 2XXX+ZZ+ZZ+ZZ over reached preparations, unsorted: 2
+swap: sign of 14 for like bodies: {1: {1}, -1: {-1}}
+== Three.lean
+'Three.errors_reach_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.triangle_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.like_bodies_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.even_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.even_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ModelsHead.lean
+== Models.lean: same as written by emit.py?
+yes
+'Three.quantum_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.fresh_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.fresh_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noProduct_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noProduct_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noTurn_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noTurn_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noStart_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noStart_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noSum_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noSum_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noPair_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noPair_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noRepeat_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noRepeat_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noSilent_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.noSilent_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Careful.lean: same as written by careful.py?
+careful links, five starts: preparations 66, triangle +1, fails: gentle overlap; Z answers of the read pair, alone and together, unchanged: True
+yes
+'Three.careful_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.careful_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.careful_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.careful_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+== forbidden words (none expected)
+none

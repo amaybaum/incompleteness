@@ -1,0 +1,56 @@
+== SumRule.lean
+'SumRule.certain_but_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.rule_of_confirmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.confirmed_of_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.gentle_of_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.repeats_of_confirmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.beside' does not depend on any axioms
+'SumRule.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.certainty_spreads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.labels_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.labels_linked_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.labels_repeat_gentle_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.undecided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRule.third_body' does not depend on any axioms
+14 theorems
+== Squeeze.lean
+'Squeeze.kept_gives_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.one_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.odd_lacks_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.three_lack_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.settled_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.odd_no_equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squeeze.equilibrium_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+17 theorems
+== Influence.lean
+'Influence.every_list_errs' does not depend on any axioms
+'Influence.one_arrow_passes' does not depend on any axioms
+'Influence.one_arrow_silent' depends on axioms: [propext]
+'Influence.one_arrow_keeps' depends on axioms: [propext]
+'Influence.one_arrow_leaks' does not depend on any axioms
+'Influence.demon_reads' does not depend on any axioms
+'Influence.tied' does not depend on any axioms
+'Influence.lost' depends on axioms: [propext]
+'Influence.four' does not depend on any axioms
+'Influence.four_silent' does not depend on any axioms
+'Influence.four_keeps' does not depend on any axioms
+'Influence.four_leaks' does not depend on any axioms
+13 theorems
+== Tables.lean
+'Tables.closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables.door' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables.old_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tables.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+6 theorems
+== machine.py
+odd world O : contents 24 ; broken repeats 0 ; wrong products 0 ; questions lacked per content: min 6 max 6
+  plans of any length count 10 independent things; even spread of contents kept by 0 of 9 readings; change seen by some later plan for 0 of 9
+even world E : contents 64 ; broken repeats 0 ; wrong products 0 ; questions lacked per content: min 0 max 0
+  plans of any length count 10 independent things; even spread of contents kept by 9 of 9 readings; change seen by some later plan for 0 of 9
+contact: one-to-one True; device in its even spread: body contents afterwards [((0, 0), 8), ((0, 1), 8), ((1, 0), 8), ((1, 1), 8)]; device ready: body contents afterwards [((1, 0), 8), ((1, 1), 8)]; 
+second reading (ready device) differs from first: first device ready 0 of 16; first device not ready 8 of 16
+silent far law: answers repeat beside far readings True ; S = 4 ; fresh contents can follow a near reading: False ; least share required (S-2)/2 = 1
+one body: differ 0-90 0.500, 0-45-90 0.293; repeats must fail at least: three contacts 0, 45, 90: 0.069 ; N steps of 180/N, opposite = same contact renamed: 0.105 (N=5); opposite = contact of its own: 0.087 (N=5)

@@ -1,0 +1,89 @@
+== A1/Round (core Lean 4.37.1)
+'chain_opposite' depends on axioms: [propext]
+'chain_equal' depends on axioms: [propext]
+'halves_constant' depends on axioms: [propext]
+'settled' does not depend on any axioms
+'settled_opposite' does not depend on any axioms
+'same_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_total_for_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'control_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.68 s; LX so far 0.68 s]
+exit 0
+== A1/Stage2 (core Lean 4.37.1)
+'like_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'half_is_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'must_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.35 s; LX so far 1.03 s]
+exit 0
+== A2/Knots (core Lean 4.37.1)
+'Knots.halfway' does not depend on any axioms
+'Knots.opposite_same' does not depend on any axioms
+'Knots.half_kick' does not depend on any axioms
+'Knots.carried' does not depend on any axioms
+'Knots.partners' does not depend on any axioms
+'Knots.even_reversals' depends on axioms: [propext]
+'Knots.three' does not depend on any axioms
+'Knots.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knots.whole_kick' does not depend on any axioms
+[cpu 1.59 s; LX so far 2.62 s]
+exit 0
+== A2/Joint (core Lean 4.37.1)
+'Joint.core' does not depend on any axioms
+'Joint.three_bodies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.43 s; LX so far 3.05 s]
+exit 0
+== B2/Levels (core Lean 4.37.1)
+'Levels.hidden_gives_twins' does not depend on any axioms
+'Levels.twins_give_hidden' does not depend on any axioms
+'Levels.anywhere' does not depend on any axioms
+'Levels.closed_repeats' does not depend on any axioms
+'Levels.closed_sorting' does not depend on any axioms
+'Levels.touch_hidden' depends on axioms: [propext, Quot.sound]
+'Levels.touch_changes_every_run' does not depend on any axioms
+'Levels.single_fine_joint_not' does not depend on any axioms
+[cpu 0.34 s; LX so far 3.39 s]
+exit 0
+== A2/Measure (Lean 4.33.0, Mathlib)
+'KnotsM.partners_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.carried_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.like_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.own_opposite' depends on axioms: [propext]
+'KnotsM.part_kick' depends on axioms: [propext, Quot.sound]
+'KnotsM.part_kick_finite' depends on axioms: [propext, Quot.sound]
+'KnotsM.odd_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.half_kick_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.66 s; LX so far 7.05 s]
+exit 0
+== AX/Gradual (Lean 4.33.0, Mathlib)
+'gradual' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.46 s; LX so far 8.51 s]
+exit 0
+== B1/Hidden (Lean 4.33.0, Mathlib)
+'covered_or_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_compensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'own_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'change_needs_ignorance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_record_foretells' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.80 s; LX so far 13.31 s]
+exit 0
+== B2/Change (Lean 4.33.0, Mathlib)
+'Change.one_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.unavoidable_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.six_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.like_bodies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.alike_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.certain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.any_contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.42 s; LX so far 20.73 s]
+exit 0
+== B2/Size (Lean 4.33.0, Mathlib)
+'Size.one_run_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Size.unavoidable_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.71 s; LX so far 25.44 s]
+exit 0

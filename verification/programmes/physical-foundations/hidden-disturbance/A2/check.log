@@ -1,0 +1,57 @@
+
+== 1. labels +-1 on contents 0..n-1 or on a ring, product depends only on the difference
+line of 5 steps: 4 labels (2 constant, 2 alternating)
+line of 7 steps: 4 labels (2 constant, 2 alternating)
+line of 9 steps: 4 labels (2 constant, 2 alternating)
+ring of 4: 4 labels
+ring of 5: 2 labels
+ring of 7: 2 labels
+ring of 8: 4 labels
+contents a, halfway, b with relation(a,h)=relation(h,b): ends always equal: True
+half-integer steps: opposite reverses the label: True | integer steps: opposite keeps it: True
+phase-plane quarter turn on half-integer bodies: X->Y->-X: True | Z kept: False | Z reversed: True
+reading q1-q2 with any reciprocal kick changes neither XX nor YY, in every run: True
+a single reading of q1 changes Y1 for some kick: True
+
+== 2. carried answers, constant product, quarter turn
+answers in Z_2: contents surviving a turn that keeps Z: 4 of 4 | X-values left: [0, 1]
+answers in Z_3: contents surviving a turn that keeps Z: 3 of 9 | X-values left: [0]
+answers in Z_4: contents surviving a turn that keeps Z: 8 of 16 | X-values left: [0, 2]
+answers in Z_5: contents surviving a turn that keeps Z: 5 of 25 | X-values left: [0]
+answers in Z_6: contents surviving a turn that keeps Z: 12 of 36 | X-values left: [0, 3]
+three-valued reciprocal body, turn q->p->-q: third quantity kept: False | reversed: False
+reciprocal bits, all 24 rearrangements of contents: quarter turns keeping Z: 0 | reversing Z: 1
+24 turns of a cube; compatible with carried answers of constant product: 12 (itself, 3 half turns about X Y Z, 8 third turns); quarter turns among them: 0
+odd sign, two like independent bodies, evenly spread over any set of carried answers: smallest share of runs with a wrong product: 1/2
+world with a mark of the preparation: odd sign and sum rule for all 36 pairs of preparations: True | share of wrong products: {Fraction(1, 2)}
+
+== 3. partners: bodies 1,3 compared, 2 linked with 1, 4 linked with 3
+fewest failures among the six tests over all settled lists: even 1 odd 1
+quantum theory passes all six tests: True | straight product: -1 | turned product (YX, -XY, ZZ): -1
+
+== 4. own-contents worlds, one premise dropped at a time
+a) no turn that keeps Z (see part 2): reciprocal bits, partners with equal contents. constant product: {1} ; XX, ZZ, YY read in turn with kicks show the partners' products in every run: True
+b) no constant product: eight corners. turn is a rearrangement: True ; comparisons show products; products seen: [-1, 1]
+c) no linked partners: arrows, answers made by the device. odd sign and sum rule at every content: True ; also for tilted arrows: True ; |XX|+|YY|+|ZZ| at most 1 (linked partners need 3)
+d) sum rule only for independent bodies: holds for all 49 pairs of preparations: True ; odd; turn keeps the class of preparations: True ; XX times both partners: 0 instead of 1
+'Knots.halfway' does not depend on any axioms
+'Knots.opposite_same' does not depend on any axioms
+'Knots.half_kick' does not depend on any axioms
+'Knots.carried' does not depend on any axioms
+'Knots.partners' does not depend on any axioms
+'Knots.even_reversals' depends on axioms: [propext]
+'Knots.three' does not depend on any axioms
+'Knots.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Knots.whole_kick' does not depend on any axioms
+'Joint.core' does not depend on any axioms
+'Joint.three_bodies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.partners_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.carried_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.like_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.own_opposite' depends on axioms: [propext]
+'KnotsM.part_kick' depends on axioms: [propext, Quot.sound]
+'KnotsM.part_kick_finite' depends on axioms: [propext, Quot.sound]
+'KnotsM.odd_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.half_kick_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnotsM.common' depends on axioms: [propext, Classical.choice, Quot.sound]

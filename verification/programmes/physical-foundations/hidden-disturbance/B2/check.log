@@ -1,0 +1,53 @@
+== separations ==
+ok   G1, not G2 (second question) 
+ok   G1, not G2 (three values: -1,+1 becomes 0) 
+ok   G2, not G3 (two equal fair bits, the contact turns one over) 
+ok   G0 (first-asked answers, every content) and G2 on a closed class, not G3 
+ok   G3, not G4 (a kept record of the bit) 
+ok   G4 and G0 for N contacts, not for N+1 (N=1..6) 
+ok   G5, not G6 (an act brings the flag out) 
+ok   G6 for all plans up to 8 contacts (all lengths: twins, Lean), yet the first-asked answer changes in EVERY run 
+ok   (b) without (a): a contact that wipes out 
+ok   (a) without (b): a counter seen only by an act outside the list 
+ok   5 - 6g > 3 for g < 1/3 
+all as expected
+== 1. least number of runs in which a settled list must fail ==
+ok   three couples, six runs (the round before): 1 of 6 
+ok   two bodies with single questions: 15 questions, 15 runs of three, 3 of them odd; at least 3 fail 
+ok   three linked bodies, single questions only: 1 of 4 
+ok   three bodies, 315 runs: a list with 63 failures exists (search); averaging over pairs of bodies shows that 63 = 1/5 is least found 63
+ok   trace identity behind the bound 1/2 - 2^(-n/2) (numerical, n=1,2) 0e+00
+ok   bound for proper runs {3: 0.167, 4: 0.257, 5: 0.325, 6: 0.376, 8: 0.438, 10: 0.469, 20: 0.499}
+== 2. n like bodies, each holding settled x,y,z: c = xyz; a full comparison of two with equal c must fail ==
+ok   least share of failing couples = (m-1)/(2m-1) for n=2m and for n=2m-1... exact ['0', '1/3', '1/3', '2/5', '3/7', '9/19']
+== 3. a local world: each contact changes only the two bodies it touches ==
+ok   independent fair bodies: right products in every run and every order, change 3/2 = 1/2 per full comparison 3/2
+ok   bodies with c not all equal: change exactly 1, same statistics in every run and order 1
+ok   three X+ bodies: products right in every order, change 3/2 (XX is NOT kept: fair after YY and ZZ) 3/2
+== 4. which run is going to be changed may even be known ==
+ok   sorted by the run that will be changed: all six runs still show the same uniform statistics 
+== 5. is the total 1 reached for every table of averages? linear programme (floating point) ==
+ok   60 random directions: every table with chances >= 0 in all six runs is reached with total change 1 gap 0.0e+00; corners (number certain, number fair): {(5, 4): 58, (3, 6): 2}
+all as expected
+'Levels.hidden_gives_twins' does not depend on any axioms
+'Levels.twins_give_hidden' does not depend on any axioms
+'Levels.anywhere' does not depend on any axioms
+'Levels.closed_repeats' does not depend on any axioms
+'Levels.closed_sorting' does not depend on any axioms
+'Levels.touch_hidden' depends on axioms: [propext, Quot.sound]
+'Levels.touch_changes_every_run' does not depend on any axioms
+'Levels.single_fine_joint_not' does not depend on any axioms
+'Change.one_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.unavoidable_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.six_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.like_bodies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.alike_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.certain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Change.any_contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Size.one_run_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Size.unavoidable_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PASSED
