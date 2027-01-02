@@ -1,0 +1,53 @@
+source unchanged: E1/Limit
+source unchanged: EX/Time
+source unchanged: E1/Reach
+source unchanged: D2/Budget
+source unchanged: F2/Copies
+source unchanged: FX/ClosureFull
+'Coin.undo' depends on axioms: [propext]
+'Coin.names_direction' does not depend on any axioms
+'Coin.full_return' does not depend on any axioms
+'Coin.copied' does not depend on any axioms
+'Coin.pointer' does not depend on any axioms
+'Coin.used' does not depend on any axioms
+[cpu 0.47 s; EX so far 88.08 s]
+'Coin.second_reading' does not depend on any axioms
+'Coin.cross_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coin.record_and_return' does not depend on any axioms
+'Coin.helper' does not depend on any axioms
+'Coin.copy_and_return' does not depend on any axioms
+[cpu 0.27 s; EX so far 88.35 s]
+== Silent
+Silent.lean:11:14: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'E1L.seenA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.seenB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.silent_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.47 s; EX so far 93.82 s]
+== Made
+'E1L.made_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.made_model_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.made_model_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.aQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.bQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.49 s; EX so far 101.31 s]
+== LinkD2
+'Budget.silent_no_dice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.dice_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.76 s; EX so far 103.07 s]
+== LinkF2
+'Copies.disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.56 s; EX so far 104.63 s]
+== Examples
+'ClosureFull.sums_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureFull.sums_dark' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.88 s; EX so far 106.51 s]
+== Model145
+'Copies.r16_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.meets_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_partner_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.98 s; EX so far 108.49 s]

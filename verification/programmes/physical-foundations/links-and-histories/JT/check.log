@@ -52,9 +52,14 @@
   quantum theory, v=0; ages; positive ways: p=5/8 S=1 predicted from p: 1 True
   locks; dial w=1 q=0: p=1 S=1 predicted from p: 17/8 False
   dial w=0 q=1: p=5/8 S=17/8 predicted from p: 1 False
-[cpu 2.62 s; JT so far 10.85 s]
+12 AFTER CRITICISM: own recount of worlds named by the opponents
+  coin world: averages ['1/4', '1/4', '5/8', '-1/2'] S = 13/8 p = 1 copied (c redrawn) 5/8 own averages ['1/4', '1/2', '1/4'] | general tie gives 13/8 ; 3p-7/8 = 17/8
+  mixed blank: p = 1 S = 9/8
+  note at the 2nd meeting: p after 2, 4 contacts 1/4 1/4 | at the 3rd: 1 1/4 ; S is quantum (17/8): the test has one contact of the couple
+  names and calls, no pair meets twice: the far choice a is read for certain with settings of the two earlier questions in [(0, 0), (1, 1)]
+[cpu 3.00 s; JT so far 19.17 s]
 'Ceiling.silent_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ceiling.quantum_counts' does not depend on any axioms
 'Ceiling.no_link' does not depend on any axioms
-[cpu 0.47 s; JT so far 11.32 s]
+[cpu 0.61 s; JT so far 19.78 s]
 JT/ACCOUNT0.md: OK

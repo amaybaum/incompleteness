@@ -304,56 +304,83 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 'Copies.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
 [cpu 9.76 s; LX so far 291.51 s]
 exit 0
-######## Silent.out
-== LX/Silent.lean [Mathlib 4.33] sha 5d9422a1d2e8ca6e
-Silent.lean:11:14: warning: Variable name `h` is not explicitly referenced.
+######## recompile3.log
+== D1/Bridge.lean [ml] sha ef9fc0fefa7ae2d3
+Bridge.lean:208:147: warning: This simp argument is unused:
+  Matrix.cons_val
 
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _h
+Hint: Omit it from the simp argument list.
+  [apply] simp only [none_eq W g, r, update_self, update_of_ne g, update_of_ne g.symm, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, F, Full.B, v, cond_true, cond_false]
 
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-'E1L.seenA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'E1L.seenB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'E1L.silent_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 5.34 s; LX so far 209.69 s]
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Bridge.lean:296:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Bridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 23.79 s; LX so far 341.01 s]
 exit 0
-######## Made.out
-== LX/Made.lean [Mathlib 4.33] sha 8526fdeb388b39c4
-'E1L.made_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
-'E1L.made_model_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'E1L.made_model_S' depends on axioms: [propext, Classical.choice, Quot.sound]
-'E1L.aQ' depends on axioms: [propext, Classical.choice, Quot.sound]
-'E1L.bQ' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 8.38 s; LX so far 241.91 s]
+== D1/BridgeNote.lean [ml] sha c75cb27e45be2152
+'Bridge.note_all_but_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.71 s; LX so far 342.72 s]
+exit 0
+== D1/Loop.lean [core] sha 83b469cd203ee3a0
+(0, 0)
+(8, 0)
+(8, 0)
+'Loop.mirrored_loop' depends on axioms: [propext, Classical.choice]
+'Loop.quantum_loop' depends on axioms: [propext, Classical.choice]
+'Loop.chain' depends on axioms: [propext, Classical.choice]
+[cpu 1.15 s; LX so far 343.87 s]
+exit 0
+######## BridgeFree.out
+== LX/BridgeFree.lean [Mathlib 4.33] sha 148bb5e4970b213a
+BridgeFree.lean:1:0: warning: 
+'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by
+
+import Mathlib.Analysis.Real.Sqrt
+BridgeFree.lean:45:107: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeFree.lean:45:107: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'LXBridge.bridge0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LXBridge.three_bodies' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.97 s; LX so far 373.12 s]
+exit 0
+######## BridgeLossy.out
+== LX/BridgeLossy.lean [Mathlib 4.33] sha 359641218056caed
+'LXLossy.lossy' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.00 s; LX so far 381.12 s]
+exit 0
+######## ExampleD2.out
+== LX/ExampleD2.lean [Mathlib 4.33] sha a29c548b4f303f3d
+'Ceiling.product_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.44 s; LX so far 310.53 s]
+exit 0
+######## Examples.first.out
+== LX/Examples.lean [Mathlib 4.33] sha 9aca695968078570
+line 5: 23447 Killed                  timeout 100 "$@"
+[cpu 14.08 s; LX so far 305.59 s]
+exit 137
+######## Examples.out
+== LX/Examples.lean [Mathlib 4.33] sha 867305bb6e21d7e1
+'ClosureFull.sums_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureFull.sums_dark' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.50 s; LX so far 308.09 s]
+exit 0
+######## JoinSeen.out
+== LX/JoinSeen.lean [Mathlib 4.33] sha 7614724447317ab7
+'Join.limit_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.00 s; LX so far 315.38 s]
 exit 0
 ######## LinkD2.out
 == LX/LinkD2.lean [Mathlib 4.33] sha b8a8606f70f703ae
 'Budget.silent_no_dice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Budget.dice_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 [cpu 2.09 s; LX so far 244 s]
-exit 0
-######## LinkTie.out
-== LX/LinkTie.lean [Mathlib 4.33] sha 50fc389230af133f
-LinkTie.lean:13:51: warning: Unused tactic linter: `done` does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-LinkTie.lean:14:40: warning: Unused tactic linter: `done` does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-LinkTie.lean:15:6: warning: Unused tactic linter: `(norm_num [av, cc, hf, zz]; done)` does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-LinkTie.lean:16:6: warning: Unused tactic linter: `(intro k _; ring)` does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-LinkTie.lean:15:6: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-LinkTie.lean:16:6: warning: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-'Tie.own_model' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 2.20 s; LX so far 213.9 s]
 exit 0
 ######## LinkF2.first.out
 == LX/LinkF2.lean [Mathlib 4.33] sha ecca9b4f1f3f29c8
@@ -378,16 +405,37 @@ exit 137
 'Copies.disc' depends on axioms: [propext, Classical.choice, Quot.sound]
 [cpu 1.84 s; LX so far 317.22 s]
 exit 0
-######## Examples.first.out
-== LX/Examples.lean [Mathlib 4.33] sha 9aca695968078570
-line 5: 23447 Killed                  timeout 100 "$@"
-[cpu 14.08 s; LX so far 305.59 s]
-exit 137
-######## Examples.out
-== LX/Examples.lean [Mathlib 4.33] sha 867305bb6e21d7e1
-'ClosureFull.sums_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ClosureFull.sums_dark' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 2.50 s; LX so far 308.09 s]
+######## LinkTie.out
+== LX/LinkTie.lean [Mathlib 4.33] sha 50fc389230af133f
+LinkTie.lean:13:51: warning: Unused tactic linter: `done` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LinkTie.lean:14:40: warning: Unused tactic linter: `done` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LinkTie.lean:15:6: warning: Unused tactic linter: `(norm_num [av, cc, hf, zz]; done)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LinkTie.lean:16:6: warning: Unused tactic linter: `(intro k _; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LinkTie.lean:15:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LinkTie.lean:16:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Tie.own_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.20 s; LX so far 213.9 s]
+exit 0
+######## Made.out
+== LX/Made.lean [Mathlib 4.33] sha 8526fdeb388b39c4
+'E1L.made_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.made_model_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.made_model_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.aQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.bQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.38 s; LX so far 241.91 s]
 exit 0
 ######## Model145.out
 == LX/Model145.lean [Mathlib 4.33] sha d1c02a9aa924f065
@@ -396,18 +444,28 @@ exit 0
 'Copies.no_partner_met' depends on axioms: [propext, Classical.choice, Quot.sound]
 [cpu 2.85 s; LX so far 313.38 s]
 exit 0
-######## ExampleD2.out
-== LX/ExampleD2.lean [Mathlib 4.33] sha a29c548b4f303f3d
-'Ceiling.product_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 2.44 s; LX so far 310.53 s]
+######## Silent.out
+== LX/Silent.lean [Mathlib 4.33] sha 5d9422a1d2e8ca6e
+Silent.lean:11:14: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'E1L.seenA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.seenB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.silent_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.34 s; LX so far 209.69 s]
 exit 0
-######## JoinSeen.out
-== LX/JoinSeen.lean [Mathlib 4.33] sha 7614724447317ab7
-'Join.limit_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 2.00 s; LX so far 315.38 s]
-exit 0
+######## loop_check.out
+mirrored after 1, 2, 3 contacts: [0.0, 0.015625, -0.162379763]  -3*sqrt(3)/32 = -0.162379763
+quantum  after 1, 2, 3 contacts: [0.0, 0.015625, 0.0]  -3*sqrt(3)/32 = -0.162379763
+[cpu 0.45 s; LX so far 381.57 s]
 ######## copies identical with the authors' files now:
+same D1/Bridge.lean
+same D1/BridgeNote.lean
 same D1/Full.lean
+same D1/Loop.lean
 same D1/Patterns.lean
 same D1/Rigid.lean
 same D1/Steps.lean

@@ -1,0 +1,29 @@
+== D1/Bridge.lean [ml] sha ef9fc0fefa7ae2d3
+Bridge.lean:208:147: warning: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [none_eq W g, r, update_self, update_of_ne g, update_of_ne g.symm, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, F, Full.B, v, cond_true, cond_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Bridge.lean:296:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Bridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 23.79 s; LX so far 341.01 s]
+exit 0
+== D1/BridgeNote.lean [ml] sha c75cb27e45be2152
+'Bridge.note_all_but_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.71 s; LX so far 342.72 s]
+exit 0
+== D1/Loop.lean [core] sha 83b469cd203ee3a0
+(0, 0)
+(8, 0)
+(8, 0)
+'Loop.mirrored_loop' depends on axioms: [propext, Classical.choice]
+'Loop.quantum_loop' depends on axioms: [propext, Classical.choice]
+'Loop.chain' depends on axioms: [propext, Classical.choice]
+[cpu 1.15 s; LX so far 343.87 s]
+exit 0

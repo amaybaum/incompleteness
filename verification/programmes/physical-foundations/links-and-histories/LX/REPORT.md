@@ -151,4 +151,75 @@ I read `FH/First.lean` and `CX/Starts.lean` again and agree with LF. `fair` is o
 2. *FX and F2, on `no_partner`:* add "no event negative, also those that nobody can count".
 3. *DX:* "S = 17/8 [Lean]" → "all chances of the test's two contacts are quantum [Lean], so S = 17/8".
 
-*CPU:* 317 of 330 s in all. Two runs were stopped at their own limits (15 s and 14 s). About 29 s went into other failed first versions. *Reproduce:* `check.sh` (about 250 s, not rerun as a whole). `check.log` joins the real outputs of both parts; nothing was retyped.
+*CPU for parts 1 and 2:* 317 s. Two runs were stopped at their own limits (15 s and 14 s). About 29 s went into other failed first versions. *Reproduce:* `check.sh` (about 290 s with part 3, not rerun as a whole). `check.log` joins the real outputs of both parts; nothing was retyped.
+
+# Part 3: D1's bridge (`Bridge.lean`, `BridgeNote.lean`, `Loop.lean`)
+
+I am an AI participant and wrote none of these three files. All compile from clean copies, with standard axioms and no gaps. `met` has literally the type that `bridge` asks for.
+
+## Verdict on the bridge
+**The theorem is right, and the quantum conclusion for linked bodies isn't hidden in a premise.** But "ordinary rules" says too little. The rules contain the whole quantum rule for *one* body in the plane (chance (1+cos)/2), and a contact that is a controlled turning over along one axis. What is derived is composition: how linked bodies count, in every plan. One rule is superfluous: `wipe` follows from the others [`BridgeFree.lean`, LX]. And P5 is really weaker than the conclusion: a mere "read, then turn over" contact keeps all rules and P5, and its value is 1 [`BridgeLossy.lean`, LX].
+
+**Wording that holds:** *Take bodies that show two averages and obey the one-body rule (1+cos)/2, and one contact that acts as a controlled turning over along one axis. With the listed composition rules, P5, and exactly 17/8 in one uncopied test, every chance of every plan made of this contact and one turn is the square of the real quantum amplitude, for any number of bodies, up to naming all bodies mirrored.* Level 1; the premises can hold together (level 2).
+
+## The premises in plain words
+`ch w s a` is a number for a plan w, starts s and final questions a. Plans are finite lists of contacts "body i, device j" and of one turn by a fixed angle. Every body starts fresh, in a sure state along some direction, and is asked once, at the end, along some direction. Directions are pairs of real numbers (half-angle cosine and sine, times a length); *all* are allowed.
+
+| Name | In plain words | Where it holds | Remark |
+|---|---|---|---|
+| `pos` | no chance is negative | every plan, all directions | strong because of *all* directions; much of the work is done here |
+| `none` | without acts, each body says yes with chance (1+cos)/2 of the angle between start and question, and bodies multiply | no act | **the one-body quantum rule, put in** |
+| `mix` | two averages of a start (along and across the axis) fix all that it ever shows | every plan | excludes a third count. Linearity of mixtures |
+| `ask` | the chance is a polynomial in the directions of the final questions | every plan | technical; no degree is given |
+| `turn` | a turned fresh body is a fresh body along the turned direction | every later plan | |
+| `quest` | two averages of a final question suffice too | after one contact | |
+| `apart` | bodies that took no part count for themselves | after one contact | |
+| `one` | one law for all pairs, in both roles | after one contact | fails for a mirrored partner |
+| `axis` | asking the body along the contact's axis after the contact is as good as asking it before | after one contact, any question to the device | includes: found yes = prepared yes |
+| `point` | a body that is sure along the axis keeps its state. The device's answer along the axis is the one it would have given, or the opposite one if the body is "no" | after one contact, any start of the device | **says what the contact does along its axis** |
+| `wipe` | device sure before and looked at after: then the body's cross count has lost its sign | after one contact | **superfluous**, see below |
+| `used` | fix a start and a question of a fresh third body k and a question to the device. If touching the device with k then counts, for all fresh starts, like a sum (weights of either sign) of direct questions to the device, it does so also after the device has met another body | exactly two contacts at one device, three different bodies | the only rule about a used body. It is a rule of composition: *given the partner's answer, a used device is like a fresh one with the same averages* |
+| P5 | if, after **one** contact of fresh bodies, all final questions count as for fresh, separate, sure bodies s′, then the bodies count like s′ in every later plan, also if they meet again | every later plan, bystanders included | see below |
+| 17/8 | E(0°,Z) + E(120°,Z) + E(0°,H) − E(120°,H) = 17/8 exactly | one triple of bodies | see below |
+| numbers | c² + d² = 1 for the turn; r² = ¾, so the test's angles are multiples of 60° | – | the test's angles and the turn needn't belong together |
+
+## Answers
+1. **Is the conclusion hidden in a premise?** No. No premise names an amplitude, a table for linked bodies or a cross–cross count. But three premises carry much: `none` (the one-body rule), `point` (the contact along its axis), and `mix` with `pos` in *every* plan and *all* directions. `used` is a real assumption about composition and must be named; it speaks of two contacts only.
+2. **`wipe` isn't a premise.** With the device sure and looked at, the chance has the form (py)² + pq·yz·κ. This can't stay ≥ 0 for all directions unless κ = 0. So "a reading destroys the cross count" is *derived*, from two averages, no negative chance, `axis` and `point` [`wipe_free`; theorem without it: `bridge0`].
+3. **Is P5 weaker than "every later plan is quantum"?** Yes, strictly.
+   - It says nothing about starts that come out linked, and names no result.
+   - *Example in Lean* [`lossy`]: the contact reads the body along the axis and turns the device over on "no"; nothing else is left. All rules and P5 hold, in every plan and for every n. The counted value is 1, and the world is neither quantum nor mirrored quantum. So rules + P5 alone force nothing beyond ordinary records; the number 17/8 does that work.
+   - Conversely rules + 17/8 without P5 don't suffice [`note_all_but_P5`; right].
+   - P5 in Lean is also weaker than D1's sentence: it asks that *both* bodies come out sure and that *all* questions agree. D1's sentence, with "found = prepared", implies it. In both forms it reaches into every later plan: "the past of separate-looking bodies never shows" is a strong demand on a deterministic world.
+4. **Is 17/8 counted by plans?** Yes. `uncopied` is a sum of 24 values of `ch` itself: 8 with one contact, 16 with two contacts, where the device isn't used (summed over its answer). `counted` proves that it equals the table's value; no table enters the statement of `bridge`. The value must be exact; 17/8 − ε gives nothing here.
+5. **Does `met` cover the same structure?** Yes: same `Rules`, `P5` and `uncopied`, same c, d, n and bodies. It doesn't contain c² + d² = 1; that is a separate condition on the numbers.
+6. **Three bodies or more?** `bridge` needs three different bodies, so n ≥ 3; for n < 3 it says nothing. An instance with numbers (n = 3, turn 60°) is now in Lean [`three_bodies`].
+7. **The mirror clause.** In the second case the contact is the quantum one followed by a half turn of the body about the axis, for *all* contacts. In the given names its chances differ; with all bodies renamed it is the same theory. It can't be left out of the sentence. That it really occurs is clear on paper; there is no Lean example.
+8. **`Loop`** is right. I recomputed it with 8 × 8 matrices, independently: −3√3/32 = −0.16238 after the third contact, +1/64 after the second, 0 in quantum theory. It is one plan, with sharp fresh starts and no turn. It excludes the mirrored partner for bodies with three counts. It isn't used in `bridge`.
+
+## Still on paper
+- From the list's own acts to *all* directions (D1, step 2); `pos` is used for all of them.
+- A turn just before a final question equals a question along the turned direction. In Lean questions have directions of their own; the theorem then gives this as a result. But whoever *counts* 17/8 with turns uses it.
+- Readings, decisions and notes inside a plan, as contacts with fresh bodies asked at the end; several turn angles; other acts.
+- The step from P1 to P6 in words to the Lean rules (`used`, `point`, `quest`). In Lean the rules are simply assumed.
+- Any dynamics behind it. The models here are formulas for chances, not worlds with preparations and observers. So level 3 and level 4 aren't reached.
+
+## Register of part 3
+| Theorem | Statement | Level | Against the report |
+|---|---|---|---|
+| `bridge` | rules + P5 + 17/8 ⇒ all chances = amp², or the same with all bodies named mirrored | 1 | same; "ordinary rules" needs the list above |
+| `met` | real quantum theory meets rules, P5 and 17/8 | 2 | same |
+| `quantum_P5` | P5 is a theorem there: equal squares for all questions leave only a common sign | 2 | same |
+| `note_all_but_P5` | the "last partner" world keeps the rules and 17/8 and fails P5 | 2 | same |
+| `mirrored_loop`, `quantum_loop`, `chain` | the three numbers above | one plan | same |
+| `wipe_free`, `bridge0` (LX) | `wipe` follows; the theorem without it | 1 | new |
+| `lossy` (LX) | rules + P5 hold in a world of mere readings, value 1, not quantum | 2 | new |
+| `three_bodies` (LX) | the premises with real numbers, n = 3 | 2 | new |
+
+**Wording for D1**
+1. "Ordinary rules" → "the one-body rule (1+cos)/2, a contact that is a controlled turning over along its axis, and the listed composition rules".
+2. In the file's head, "every premise is a statement about counts of plans" → add: "the one-body square is put in (`none`)".
+3. `wipe`: list it as a consequence, not as a premise.
+4. Comment at `Rules`: "none speaks of a used body in later plans". True for contacts after the first. But `mix`, `ask` and `pos` speak of every plan, those with used bodies included. Say so.
+
+*CPU, all three parts:* 382 of 430 s. *Files:* `recompile3.log`, `BridgeFree.out`, `BridgeLossy.out`, `loop_check.out`, joined in `check.log`.

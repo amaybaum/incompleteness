@@ -148,3 +148,16 @@ contact, contact : chance that the body, crosswise at the start, says yes along 
 contact, device turned six times (once round), contact : chance that the body, crosswise at the start, says yes along its start: world 1.0000 quantum 1.0000
 contact, device turned 60, contact : chance that the body, crosswise at the start, says yes along its start: world 0.2500 quantum 0.7500
 [cpu 3.26 s; D1 so far 267.56 s]
+== Bridge, BridgeNote, Loop (run on their own; Rigid, Full and DX's Note compiled before)
+'Bridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 20.96 s; D1 so far 403.3 s]
+'Bridge.note_all_but_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.53 s; D1 so far 404.83 s]
+(0, 0)
+(8, 0)
+(8, 0)
+'Loop.mirrored_loop' depends on axioms: [propext, Classical.choice]
+'Loop.quantum_loop' depends on axioms: [propext, Classical.choice]
+'Loop.chain' depends on axioms: [propext, Classical.choice]
+[cpu 0.75 s; D1 so far 405.58 s]

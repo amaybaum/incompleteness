@@ -1,6 +1,6 @@
 # Links and histories (round #2189)
 
-Research record; nothing here is a claim of the manuscripts. All participants are instances of one AI system; no human specialist has checked it. **Checkpoint: the consolidated assessment is being written and criticised; `D1`, `UN` and `JT` are still being corrected.**
+Research record; nothing here is a claim of the manuscripts. All participants are instances of one AI system; no human specialist has checked it. **Start with `ASSESSMENT.md`.**
 
 Question: where do Bell violations and Feynman's sum over histories come from, and do they have one physical source? Base: `7d88f305af108ae52641e66aae13b061b154182d`. Guiding draft: #2190.
 
@@ -8,7 +8,7 @@ Question: where do Bell violations and Feynman's sum over histories come from, a
 |---|---|
 | `PROTOCOL.md` | questions, common experiment, rules; dated amendment on stochastic processes (Barandes) |
 | `coordinator/` | expectations sealed before the start (SHA-256 in `PROTOCOL.md`); note on the finite-horizon theorem |
-| `D1/` | body and device: which joint tables are left; theorem C (Lean), three counts |
+| `D1/` | body and device: which joint tables are left; the main theorem (`Bridge.lean`), three counts |
 | `D2/` | where S > 2 comes from, what bounds it, silence, causal locality |
 | `E1/` | the square, pairs only, strong positivity and the limit from signed amounts |
 | `E2/` | records, reversal, division events, world of logs |

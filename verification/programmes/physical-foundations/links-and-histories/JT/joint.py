@@ -245,3 +245,40 @@ for t in(F(1),F(4,5),F(3,4),F(5,7),F(7,10),F(2,3),h): print(f"  t={t}, S={4*t}: 
 print("   the same couple, one partner also asked along 60 deg from Z: chance of (yes, no) = (1 - t*(1+sqrt3)/2)/4, negative for S =4t >",round(8/(1+3**.5),4),"; any direction: for S > 2sqrt2")
 print("11 TIE  S = 3p - 7/8 (F1: a couple that meets again counts like a weighted mixture of unlinked couples)")
 for n,p,S in(("quantum theory, v=1",F(1),F(17,8)),("quantum theory, v=0; ages; positive ways",F(5,8),F(1)),("locks; dial w=1 q=0",F(1),F(1)),("dial w=0 q=1",F(5,8),F(17,8))): print(f"  {n}: p={p} S={S} predicted from p: {3*p-F(7,8)}",3*p-F(7,8)==S)
+print("12 AFTER CRITICISM: own recount of worlds named by the opponents")
+# coin world (IC): body = mark; device = pointer and hidden digit c; contact writes the way, and mirrors the mark about 60 deg if c is set
+def cm(m,d): return ((2-m)%6 if d[1] else m),(d[0]^(0 if yes(m,60) else 1),d[1])
+def coin(f): return sum(w*w2*f(m,c,n)/2 for m,w in st(0).items() for n,w2 in st(0).items() for c in(0,1))
+val=lambda m,t:1 if yes(m,t) else -1
+def one(t,q):
+    def f(m,c,n):
+        a,d=cm(m,(0,c)); return val(a,t)*((1-2*d[0]) if q=='Z' else val(cm(n,d)[0],0))
+    return coin(f)
+e=[one(0,'Z'),one(120,'Z'),one(0,'H'),one(120,'H')]; S=e[0]+e[1]+e[2]-e[3]
+def back(m,c,n): a,d=cm(m,(0,c)); return F(1+val(cm(a,d)[0],0),2)
+def backc(m,c,n): a,d=cm(m,(0,c)); return sum(F(1+val(cm(a,(d[0],k_))[0],0),4) for k_ in(0,1))
+own=[coin(lambda m,c,n,t=t:val(cm(m,(0,c))[0],t)) for t in(0,60,120)]; p=coin(back)
+print("  coin world: averages",[str(x) for x in e],"S =",S,"p =",p,"copied (c redrawn)",coin(backc),"own averages",[str(x) for x in own],"| general tie gives",e[0]+e[1]+F(3,2)*(2*p-1)-own[0]/2-own[2],"; 3p-7/8 =",3*p-F(7,8))
+# quantum device whose blank is a fair mixture: letter Z of the blank is 0
+m=contact(group(DIR[0],{'I':1}),0,1); g=contact({a+b:x*y for a,x in m.items() for b,y in DIR[0].items()},2,1)
+print("  mixed blank: p =",(1+avg(contact(m,0,1),0,'I'))*h,"S =",avg(m,0,'Z')+avg(m,120,'Z')+avg(g,0,'I',0)-avg(g,120,'I',0))
+# note about the last partner (DX): half turn of the body about the axis at an immediate second meeting; 'third meeting' variant: at the third
+def nt(n,at):
+    d=group(DIR[0],BL)
+    for i in range(1,n+1):
+        d=contact(d,0,1)
+        if i==at: d=turn(d,0,F(-1),F(0))
+    return (1+avg(d,0,'I'))*h
+print("  note at the 2nd meeting: p after 2, 4 contacts",nt(2,2),nt(4,2),"| at the 3rd:",nt(2,3),nt(4,3),"; S is quantum (17/8): the test has one contact of the couple")
+# names and calls: records kept (DX): couples 0-1, 2-3; ask 0 and 2; 1 and 3 meet for the FIRST time; stranger 4 is asked a; then 1 is asked 1
+good=[]
+for s0,s2 in product((0,1),repeat=2):
+    res={0:set(),1:set()}
+    for a in(0,1):
+        for rs in product((0,1),repeat=5):
+            w=[[10+i,rs[i],0,0] for i in range(5)]
+            meet([w[0],w[1]],20); meet([w[2],w[3]],21); x=askc(w,0,s0); y=askc(w,2,s2)
+            meet([w[1],w[3]],22); askc(w,4,a); z=askc(w,1,1)
+            res[a].add(z^x^y)
+    if len(res[0])==len(res[1])==1 and res[0]!=res[1]: good.append((s0,s2))
+print("  names and calls, no pair meets twice: the far choice a is read for certain with settings of the two earlier questions in",good)
