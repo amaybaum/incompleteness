@@ -66,6 +66,61 @@ confers no protection, and "the framework needs this to be true" is never an arg
   complements the rules above and replaces no other rule of this file; it governs research units
   authorized after its adoption, and leaves existing authorizations and preregistrations unchanged.
   (Adopted 2026-11-30 by owner decisions, `amaybaum`.)
+- **External description and embedded observer.** Every investigation of physical observation,
+  information, measurement, prediction, computation, communication or operational access
+  distinguishes two perspectives.
+  - *External (Laplace's demon).* An idealized analyst has complete mathematical access to the
+    specified microscopic or other complete description: its states and evolution and, where they
+    exist and are well defined, its hidden variables and counterfactual histories. This is an
+    analytical idealization. It implies neither that such an observer exists, nor that the world is
+    deterministic, nor that every quantity is computable, nor that arbitrary interventions are
+    available.
+  - *Embedded.* An observer is a physical subsystem of the universe under investigation. What it
+    can acquire, retain, process, compare, communicate and use is evaluated through operations
+    physically admissible under the dynamics that also govern the systems it observes, with the
+    materials, interactions and resources available to it.
+
+  Where relevant, keep apart information that is (1) present in the microscopic state,
+  (2) identifiable or reconstructible by the external analyst, (3) physically accessible to an
+  embedded observer, (4) retainable, combinable, processable and communicable by it, (5) usable for
+  its later decisions and interventions, and (6) repeatedly and sustainably obtainable under stated
+  conditions. These are distinct questions, not necessarily an ordered hierarchy. A claimed step
+  from one to another needs its own argument, construction or theorem, with its additional
+  assumptions named. None of the following steps is valid by itself:
+
+  - from microscopic dependence to operational signalling;
+  - from the mathematical existence of a measurement, transformation, preparation or procedure to
+    its physical implementation;
+  - from mathematical distinguishability, reversibility or computability to physical
+    distinguishability, recoverability or feasible computation;
+  - from each of several answers or facts, counterfactual ones included, being defined or
+    separately obtainable to all of them being accessible together;
+  - from information in the microscopic state to a physical record of it;
+  - from operational inaccessibility to the destruction of microscopic information;
+  - from the failure of one apparatus to a limit on every embedded observer;
+  - from a prediction by the external analyst to one an embedded observer can obtain and use in time.
+
+  A claim of physical possibility identifies the kind of operation and observer, and the
+  preparations, resources, controls and mechanisms needed, separating what is supplied from what
+  the model realizes or derives. A supplied capability is an assumption: a conclusion resting on it
+  is stated as conditional on it. A claim of physical impossibility covers the relevant class of
+  physically admissible observers, including permitted improvements, auxiliary systems,
+  composition, adaptive strategies, retained records and later interactions. It states that class
+  and its basis, in the dynamics or in a named assumption; a result for a narrower class claims
+  only that class. A limit on access introduced to obtain a wanted result is an assumption, not a
+  finding. Conditions on resources, geometry, preparation, causal structure, interventions,
+  precision or time are stated with the claim.
+
+  How the two perspectives are related is itself an object of investigation. They may coincide in
+  some domain or differ. Neither is taken for granted, nor is it taken for granted that
+  every microscopic distinction is accessible, that determinism implies operational
+  predictability, or that limited access produces, or suffices to select, quantum mechanics. Each
+  may be investigated as a named hypothesis; as a conclusion, it is established independently and
+  within its demonstrated scope. This is a rule of method. It adds no physical premise and changes
+  no status. It leaves frozen records, existing authorizations and the record of earlier work as
+  they are and imposes no retrospective administrative obligation; errors found with it are
+  corrected under the ordinary rules. §A.47 item 7 states the check. (Owner decision 2027-01-02,
+  `amaybaum`; in force from its merge.)
 
 **OI's research target (a hypothesis, not a premise or a result).** OI tests whether quantum
 mechanics is the effective description an embedded observer obtains through finite measurements
@@ -1569,8 +1624,32 @@ has ranked highest under §A.45; a provisional tier is not such a ranking.
    with proportionate verification (§A.41) and under the standing authorization and frozen-plan
    rules (§A.39, §A.45 rule 3, §A.50, §A.51).
 
+7. **Perspective check.** For each consequential result about observational or operational
+   capabilities, the existing research or review record answers, in proportion to the claim:
+
+   - *External result.* What follows from the complete mathematical description of the model?
+   - *Embedded result.* What can an observer constituted within the model actually acquire, retain,
+     calculate, communicate, predict or accomplish?
+   - *Connection.* Which steps from one to the other are demonstrated, which need additional
+     assumptions, and which are unresolved (§A.29)?
+   - *Implementation.* Which preparations, interactions, instruments, resources and controls are
+     supplied, which are constructible and which are derived?
+   - *Scope and stability.* What survives the relevant enlargement of observational capabilities,
+     composition, repeated use and changes in available resources?
+
+   Apply it in research design, derivation, computation, formal verification, independent criticism
+   and the final assessment. Where applicable, state the microscopic property, the operationally
+   accessible property and the relation between them as separate mathematical statements. In Lean,
+   proving an implication is distinct from proving that the candidate dynamics and observer
+   interface satisfy its hypotheses. A theorem about the external description stands as
+   mathematics within its scope; its physical reading needs the connection justified. A purely
+   mathematical result may be classified as such and needs no physical construction. The check
+   creates no separate report and asks for no boilerplate: where the distinction is already clear,
+   the claim's own wording suffices.
+
 Adopted 2026-11-15 by owner decision (owner `amaybaum`, 2026-11-15). Item 5 added 2026-12-06 by
-owner decision (`amaybaum`, coordinating session), for all OI research directions.
+owner decision (`amaybaum`, coordinating session), for all OI research directions. Item 7 added
+by owner decision of 2027-01-02 (`amaybaum`, coordinating session), in force from its merge.
 
 ***
 
