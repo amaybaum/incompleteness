@@ -1,0 +1,42 @@
+== Bell
+[cpu 5.71 s; OX so far 137.03 s]
+== Rounded
+[cpu 17.81 s; OX so far 154.84 s]
+== Needed
+Needed.lean:191:9: warning: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[cpu 6.71 s; OX so far 161.55 s]
+== Axioms
+ClosedWorld: 151 constants, 84 theorems, axioms declared 0, outside the standard three []
+Bell: 25 constants, 21 theorems, axioms declared 0, outside the standard three []
+Rounded: 53 constants, 32 theorems, axioms declared 0, outside the standard three []
+Needed: 52 constants, 39 theorems, axioms declared 0, outside the standard three []
+'ClosedWorld.bell_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.bell_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.rounded_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.rounded_bell_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.independence_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.locality_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.counting_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.90 s; OX so far 165.45 s]
+== Extra
+Extra.lean:14:121: warning: This simp argument is unused:
+  ba
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [plain, ab]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Extra.lean:15:117: warning: This simp argument is unused:
+  ab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [plain, ba]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ClosedWorld.not_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.89 s; OX so far 170.34 s]

@@ -1,0 +1,13 @@
+== TwoCopies.lean
+'TwoCopies.Exps.bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.Exps.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.Exps.dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.Exps.with_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.existing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.existing_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.reached_with_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.without_silence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.different_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.dependent_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.two_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 31.74 s; OX so far 282.11 s]

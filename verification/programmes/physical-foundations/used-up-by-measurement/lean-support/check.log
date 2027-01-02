@@ -1,0 +1,69 @@
+# Bell part, from check.sh WORKDIR bell
+'ClosedWorld.fresh_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.Runs.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.Runs.budget_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.cond_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.closed_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.closed_bell_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.any_age_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.Runs.ofCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.uniform_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+Needed.lean:191:9: warning: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ClosedWorld: 151 constants, 84 theorems, axioms declared 0, outside the standard three []
+Bell: 25 constants, 21 theorems, axioms declared 0, outside the standard three []
+Rounded: 53 constants, 32 theorems, axioms declared 0, outside the standard three []
+Needed: 52 constants, 39 theorems, axioms declared 0, outside the standard three []
+NotEmpty: 4 constants, 3 theorems, axioms declared 0, outside the standard three []
+'ClosedWorld.bell_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.bell_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.rounded_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.rounded_bell_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.independence_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.locality_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.counting_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedWorld.not_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+(second run, after NotEmpty.lean was added and a comment in Needed.lean corrected: Needed, NotEmpty and Axioms only)
+
+# Native part: blob comparison of the pinned OIBridge files with commit 0fb48b86
+47 of 47 files equal
+Native.lean blob: f84c8a0bf93cef24f6209b1d3eb3cdb61c26bb5c; at 1d6a1c4f: f84c8a0bf93cef24f6209b1d3eb3cdb61c26bb5c
+Recompiled here and byte-identical to the supplied compiled modules: CellsBasic CellsLinks CellsNotes CellsCell CellsFacts CellsTwo CellsQWorld; Record Geometry Exact Ranks Projection Equivalence Pivot Hull Native Build
+# Final.lean
+@native : ∀ {W : World} {Z : W.Labels} (H : W.Common Z), NativeAccess.Square H ↔ StrongLink Z H.X ∧ ThreeEven H.X
+'native' depends on axioms: [propext, Classical.choice, Quot.sound]
+# native/Axioms.lean
+Record: 77 constants, 52 theorems, axioms declared 0, opaque 0, outside the standard three []
+Geometry: 34 constants, 32 theorems, axioms declared 0, opaque 0, outside the standard three []
+Exact: 58 constants, 31 theorems, axioms declared 0, opaque 0, outside the standard three []
+Ranks: 73 constants, 37 theorems, axioms declared 0, opaque 0, outside the standard three []
+Equivalence: 55 constants, 42 theorems, axioms declared 0, opaque 0, outside the standard three []
+Projection: 42 constants, 24 theorems, axioms declared 0, opaque 0, outside the standard three []
+Pivot: 20 constants, 18 theorems, axioms declared 0, opaque 0, outside the standard three []
+Hull: 62 constants, 39 theorems, axioms declared 0, opaque 0, outside the standard three []
+Native: 44 constants, 21 theorems, axioms declared 0, opaque 0, outside the standard three []
+Build: 58 constants, 53 theorems, axioms declared 0, opaque 0, outside the standard three []
+Final: 1 constants, 1 theorems, axioms declared 0, opaque 0, outside the standard three []
+Control: 9 constants, 7 theorems, axioms declared 0, opaque 0, outside the standard three []
+OIBridge.CellsBasic: 188 constants, 66 theorems, axioms declared 0, opaque 0, outside the standard three []
+OIBridge.CellsLinks: 151 constants, 49 theorems, axioms declared 0, opaque 0, outside the standard three []
+OIBridge.CellsTwo: 11 constants, 10 theorems, axioms declared 0, opaque 0, outside the standard three []
+OIBridge.CellsLinksModel: 90 constants, 67 theorems, axioms declared 0, opaque 0, outside the standard three []
+# Control.lean
+@native_plain : ∀ {W : OIBridge.Cells.World} {Z : W.Labels} (H : W.Common Z),
+  PlainSquare H.X ↔ OIBridge.Cells.World.StrongLink Z H.X ∧ OIBridge.Cells.World.ThreeEven H.X
+'native_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'common_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'square_in_qubits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# audit/Extra.lean
+'one_to_one_is_not_enough' depends on axioms: [propext, Quot.sound]
+# S/Silent.lean and S/World.lean compiled again: no error, no sorry; all named theorems use at most propext, Classical.choice, Quot.sound
+
+# audit/Pairs.lean (imports TwoCopies.lean of OX/copies, compiled again here without change)
+'TwoCopies.four_beside_coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCopies.ordinary_meets_all' depends on axioms: [propext, Classical.choice, Quot.sound]

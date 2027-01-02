@@ -1,0 +1,10 @@
+SX 140
+OX 289
+S 476
+QX 312
+coord 4
+FR 8
+LC 391
+Q 717
+O 541
+total 2878

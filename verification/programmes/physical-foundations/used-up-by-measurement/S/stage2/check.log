@@ -1,0 +1,15 @@
+ok  A1 one-to-one on 64 states: True ; with empties coming in it is K of world Z: True
+ok  setting for certain: True
+ok  merged pairs 23592 , never caught 0 , stations needed at most |E|-1: True
+ok  never depends on it: True
+ok  one-to-one : cases 48696 , p lost from both carriers 0
+ok  cases 50200 , p lost from both carriers 2873
+ok  S of the first pair = 4.0
+ok  results 71025 , different 0
+ok  [{(0, 0): 1, (1, 1): 1}, {(0, 1): 1, (1, 0): 1}]
+ok  World2.lean
+all as expected
+Export.lean
+'X2.untouched_means_no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X2.caught' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X2.one_of_two_shows' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,49 @@
+== Copies
+'Copies.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.majority_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.00 s; OX so far 2.64 s]
+== Gate
+'Gate.eternal_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.source_untouched' depends on axioms: [propext]
+'Gate.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.one_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.and_for_ever' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 18.84 s; OX so far 21.48 s]
+== GateRod
+'GateRod.rod_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateRod.rod_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.47 s; OX so far 26.95 s]
+== Word
+[cpu 21.62 s; OX so far 48.57 s]
+== Word4
+[cpu 8.74 s; OX so far 57.31 s]
+== Cover4
+'Word.lane_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 12.06 s; OX so far 69.37 s]
+== Endless
+'Endless.and_all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.31 s; OX so far 72.68 s]
+== AndSafe
+'AndSafe.rod_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndSafe.and_in_any_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.84 s; OX so far 76.52 s]
+== Observer
+'Observer.selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.cnt_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.common_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.in_any_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.72 s; OX so far 78.24 s]
+== Two
+'Two.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.13 s; OX so far 81.37 s]
+== NoTrace
+'NoTrace.no_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoTrace.reading_disturbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 13.66 s; OX so far 95.03 s]
+== Select
+'Select.not_affine' does not depend on any axioms
+'Select.at_most_six' does not depend on any axioms
+[cpu 0.23 s; OX so far 95.26 s]
