@@ -1,0 +1,46 @@
+1  quantum switch: silent True ; three certainties [True, True, True] ; greatest lean beside a sure Z: 0 ; P(X=+,-,-) = 1/16 ; S of bodies 2,3 when X1=+ : 7/3
+2  own contents: settled answers that obey the three certainties: 8 of 64; X follows from Z in all; when X3=- , X1 and X2 agree: True ; P(+,-,-) possible: False
+   fair Z: lean 1 , S 2 ; exposed in 1/4 of runs by sorting on X3=-
+3  drop one certainty (that body's recoil unreadable): own contents again protected?
+   body 1: certainties [False, True, True], silent True, greatest lean 0, S 3/2
+   body 2: certainties [True, False, True], silent True, greatest lean 0, S 1
+   body 3: certainties [True, True, False], silent True, greatest lean 0, S 1
+4  all tables with fair Z, silence, three certainties: free numbers 7
+4  all tables with fair Z, silence, three certainties, X open beside a sure Z: free numbers 0; equal to quantum theory: True
+   same without that, chances not negative: free numbers 4 ; S = 2 + 4 P(X2=X3=- | X1=+) in every such table: True
+   the family, l = lean of a partner's X beside a sure Z:
+   l=1: P(+,-,-) = 0, S = 2
+   l=1/2: P(+,-,-) = 1/32, S = 13/6
+   l=0: P(+,-,-) = 1/16, S = 7/3
+   l=-1/2: P(+,-,-) = 3/32, S = 5/2
+   l=-1: P(+,-,-) = 1/8, S = 8/3
+   l=1 is even matter, l=0 quantum theory: True;  S = 2+(1-l)/3 on this line only
+5  pair after a plain contact, quantum: X·Z 1 , Z·X 1 , XX 0 , product XX·ZZ -1
+   even matter: XX·ZZ = {1}
+   three plain contacts in a ring, quantum: XZZ, ZXZ, ZZX, XXX = ['1', '1', '1', '-1']
+    quantum: contact gives XX = -ZZ ; record (ZZ,XX) -> possible Z1, possible X1, decider exposed: {('+', '+'): ([0], [0, 1], False), ('+', '-'): ([1], [0, 1], False), ('-', '+'): ([0, 1], [0], False)}
+    even bit: contact gives XX = ZZ ; record (ZZ,XX) -> possible Z1, possible X1, decider exposed: {('+', '+'): ([0, 1], [0, 1], False), ('-', '+'): ([0], [0], True), ('-', '-'): ([1], [0], True)}
+    XX = + always ; record (ZZ,XX) -> possible Z1, possible X1, decider exposed: {('+', '+'): ([0, 1], [0, 1], False), ('-', '+'): ([0, 1], [0], False)}
+6  signs: of 64 choices of s_ij = XX·YY·ZZ and t_ij = XZ·ZX·YY, those with s·t=-1 for each pair and t12·t13·t23=+1 : 4 ; triangle s12·s13·s23 = {-1}
+[cpu 0.50 s; SW so far 8.91 s]
+exit 0
+'forced_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_must_go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'how_exposed' depends on axioms: [propext]
+'quantum_has_all' depends on axioms: [propext]
+'bits_own' does not depend on any axioms
+'bits_readable' depends on axioms: [propext]
+'bits_unreadable' depends on axioms: [propext]
+'bits_unreadable2' depends on axioms: [propext]
+'with_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.61 s; SW so far 10.52 s]
+exit 0
+'core' does not depend on any axioms
+'sw_undoes' does not depend on any axioms
+'undoable_protected' depends on axioms: [propext]
+'exposed_any' depends on axioms: [propext, Quot.sound]
+'not_even' does not depend on any axioms
+'odd' does not depend on any axioms
+[cpu 1.20 s; SW so far 11.72 s]
+exit 0

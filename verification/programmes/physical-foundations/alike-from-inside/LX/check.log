@@ -1,0 +1,137 @@
+#### RUN 1: everything (sh check.sh). MutM failed here because one theorem it uses had just been sharpened by its author; NR/Own is the older, rational version.
+== scan: words that could hide something
+none
+== files audited (SHA-256)
+5a298dd6279dad482a4851bc9c7fd86e4014339da05f40546f1b6e9d0a7ef8cf  A1/Alike.lean
+d84c02f89b53c044ffef65757cf119885026e0c31829c1cabb8f66774c631f70  A1/Contacts.lean
+e2eb828ae3d4b907bd1d4b3488b0570ba22b7b205a389cd0a14da909e9e6ad06  A1/Devices.lean
+a85b61b092fb0b6bca8fdc1f1a2d1d4f5da3d3e8ec789f6ad27d5a5c4d40de70  A1/Merge.lean
+534ec48b97ddce7d15109e4c1f3cbb5d23c0b49f2320d1ef899ff42b71b37127  A2/Closed.lean
+dc66e7924636ad55f16d6dc6970625824a1ef91c64e2ebed8c01ebb23701000a  A2/Copies.lean
+82d25a838d4a445fedb738f9fd03256b778f3bbd43bc45ba1b0bb50db441f625  A2/Small.lean
+b3bd375bfeefa22bd3dc36e7a90856b46aca1d94b0eb26d9e969c6066bc2b279  A2/Triangle.lean
+9d108f34594dbacc6834f2405403e96ba375dc299af9523734053c191967454e  AX/Distance.lean
+4500c376e73713c149b9f1a349cf34594d5fb1a7c76b2d78b5bac87421a2ec9e  AX/Joint.lean
+6bb422b71fbcf2bf5c92dcf58c6774498e43c5cd99e1b8471a3e799318800168  B1/Pairs.lean
+685d55d0a4063d01e03eaf8dee4e5b4a1b95b1d691d96a058f350732eea87fb8  B1/Undo.lean
+2434de76bc44193bb6d1c8d4288b91e408d392d97332a5f167c72e52f8228ef6  B2/First.lean
+ab39e933daff4428cdb09280e6bb74c9b735e8545367c4a173048993b38068fc  B3/Switch.lean
+9c020be0b9c77a6d9468ac892b147ffcb07e97cb739daed3f0b4dc63dcc65b44  BX/BX.lean
+822c3016931892e891fd46ff0804cb12476f35217a7d1ad970340fda43fa5e03  BX/Bell.lean
+46bdf82fdbbde777f1e3b394d5c384646c699392d2a9e20b5ad9a94fd576630e  BX/Locks.lean
+52ee3bda08115188c287eb3945f59e0a370a905ca8efb394db14c31407573330  C1/Alike.lean
+46f3cb2e2a91f0374fa5a46cf0c316e8dbdb23551b84f1843d60a83c4f0792b5  C1/Chain.lean
+1ba2cfd7395630fb90942d451fb9f60c21ceee12c6b49e0da654bc4b27949ecc  C1/Helper.lean
+f3c1e48f265204a01eabce2e30adf7c5231bf9a25a7b1a53ced174222df85d7f  C1/Product.lean
+56c61ccc4323d0ac0797c19a1304677853b8a8c6a9bfd3ea66c91de13bafb262  C2/Closed.lean
+0117f5089996f3a4b8dd0a05db65c2df402e1dea0bcba7f6cb1b4d3ca80cfd69  C2/Far.lean
+e926d074b47d349eef712f2af31ffda3ddfd66ecec90c8e217ca655c84cb9366  C2/Own.lean
+7ff62a938e5621f254231212ed0e3579bd2161c21c8b5436822e6987143c3d2b  C2/P.lean
+849949d9c47a3eb04a02a3e3e26146b10c87a7dd08306fca4fd85a3b63ab0360  CX/Own2.lean
+6eb1d06fb7d991826dcc8e1efc3f0156765433acad7ab6b660215cc65376b93a  CX/Weak.lean
+0938b71965fd3cd6745d7d5c087ad4b5e735858cf4246745d874652c495e0d3f  JT/Loss.lean
+9ad536e663499cb71ace94498a0ca63070ff4834fc0b960426bf06d8b9f87801  JT/Mirror.lean
+56d7710988d21e54354b35f8577f676d57435a7930611f77dc17662589a5d400  KR/Parts.lean
+9674ed1682fa1b953ad58bed052a03ab2b1871d11c2d59c83a742b08a686b1b1  NR/Own.lean
+a3679cc154f4f69dacc8e216f9d4fc41c42f54a168276de22bd40f950776f5f6  SW/Switch3.lean
+d6ec513fdeb8b7eebdacd3c98cb9b78cf45b3bd91ad9885171c5004a94128799  SX/PP.lean
+a40d0c59c893601a996b58c65e74b2e5a376c6cf93b07b0c5007c570693a3655  SX/SX.lean
+== core Lean
+-- SX/SX (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 14, all on propext/Classical.choice/Quot.sound: true
+-- SX/PP (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 2, all on propext/Classical.choice/Quot.sound: true
+-- A1/Merge (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 22, all on propext/Classical.choice/Quot.sound: true
+-- A2/Small (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 7, all on propext/Classical.choice/Quot.sound: true
+-- C1/Helper (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 35, all on propext/Classical.choice/Quot.sound: true
+-- C1/Product (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 13, all on propext/Classical.choice/Quot.sound: true
+-- C1/Alike (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 29, all on propext/Classical.choice/Quot.sound: true
+-- C1/Chain (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 88, all on propext/Classical.choice/Quot.sound: true
+-- C2/Closed (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 6, all on propext/Classical.choice/Quot.sound: true
+-- C2/Far (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 11, all on propext/Classical.choice/Quot.sound: true
+-- C2/Own (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 19, all on propext/Classical.choice/Quot.sound: true
+-- C2/P (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 4, all on propext/Classical.choice/Quot.sound: true
+-- CX/Own2 (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 17, all on propext/Classical.choice/Quot.sound: true
+-- CX/Weak (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 84, all on propext/Classical.choice/Quot.sound: true
+-- JT/Loss (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 8, all on propext/Classical.choice/Quot.sound: true
+-- BX/Locks (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 9, all on propext/Classical.choice/Quot.sound: true
+-- own/Mut (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 9, all on propext/Classical.choice/Quot.sound: true
+-- SW/Switch3 (core): exit 0, errors 1, sorryAx 0; TOTAL theorems 16, all on propext/Classical.choice/Quot.sound: true
+work/o/SW/Switch3.txt:'with_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+-- B3/Switch (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 18, all on propext/Classical.choice/Quot.sound: true
+== Lean with Mathlib
+-- A1/Alike (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 8, all on propext/Classical.choice/Quot.sound: true
+-- A1/Contacts (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 9, all on propext/Classical.choice/Quot.sound: true
+-- A1/Devices (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 9, all on propext/Classical.choice/Quot.sound: true
+-- A2/Triangle (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 16, all on propext/Classical.choice/Quot.sound: true
+-- A2/Closed (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 17, all on propext/Classical.choice/Quot.sound: true
+-- A2/Copies (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 5, all on propext/Classical.choice/Quot.sound: true
+-- AX/Distance (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 17, all on propext/Classical.choice/Quot.sound: true
+-- AX/Joint (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 6, all on propext/Classical.choice/Quot.sound: true
+-- B1/Pairs (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 6, all on propext/Classical.choice/Quot.sound: true
+-- B1/Undo (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 24, all on propext/Classical.choice/Quot.sound: true
+-- B2/First (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 27, all on propext/Classical.choice/Quot.sound: true
+-- BX/BX (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 25, all on propext/Classical.choice/Quot.sound: true
+-- BX/Bell (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 1, all on propext/Classical.choice/Quot.sound: true
+-- NR/Own (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 3, all on propext/Classical.choice/Quot.sound: true
+-- KR/Parts (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 31, all on propext/Classical.choice/Quot.sound: true
+-- JT/Mirror (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 5, all on propext/Classical.choice/Quot.sound: true
+-- own/MutM (math): exit 1, errors 1, sorryAx 1; no axiom list
+work/o/own/MutM.ax:work/o/own/ax_MutM.lean:1:0: error: unknown module prefix 'MutM'
+work/o/own/MutM.txt:MutM.lean:86:39: error: Type mismatch
+-- own/MutD (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 16, all on propext/Classical.choice/Quot.sound: true
+-- own/MutK (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 1, all on propext/Classical.choice/Quot.sound: true
+
+#### RUN 2: new files, and MutM after repair (sh check.sh '<parts>')
+-- AX/Exchange (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 38, all on propext/Classical.choice/Quot.sound: true
+-- NR/Age (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 29, all on propext/Classical.choice/Quot.sound: true
+-- SW/Switch3 (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 16, all on propext/Classical.choice/Quot.sound: true
+-- own/MutM (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 6, all on propext/Classical.choice/Quot.sound: true
+-- own/MutK (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 1, all on propext/Classical.choice/Quot.sound: true
+
+#### RUN 3: files that came or changed later (sh check.sh '<parts>')
+-- KR/Cut (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 2, all on propext/Classical.choice/Quot.sound: true
+-- NR/Own (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 3, all on propext/Classical.choice/Quot.sound: true
+-- own/Mut (core): exit 0, errors 0, sorryAx 0; TOTAL theorems 9, all on propext/Classical.choice/Quot.sound: true
+
+#### RUN 4: one more file; the list of hashes is the final one (sh check.sh 'one math SX AgeAll')
+== scan: words that could hide something
+none
+== files audited (SHA-256)
+5a298dd6279dad482a4851bc9c7fd86e4014339da05f40546f1b6e9d0a7ef8cf  A1/Alike.lean
+d84c02f89b53c044ffef65757cf119885026e0c31829c1cabb8f66774c631f70  A1/Contacts.lean
+e2eb828ae3d4b907bd1d4b3488b0570ba22b7b205a389cd0a14da909e9e6ad06  A1/Devices.lean
+a85b61b092fb0b6bca8fdc1f1a2d1d4f5da3d3e8ec789f6ad27d5a5c4d40de70  A1/Merge.lean
+534ec48b97ddce7d15109e4c1f3cbb5d23c0b49f2320d1ef899ff42b71b37127  A2/Closed.lean
+dc66e7924636ad55f16d6dc6970625824a1ef91c64e2ebed8c01ebb23701000a  A2/Copies.lean
+82d25a838d4a445fedb738f9fd03256b778f3bbd43bc45ba1b0bb50db441f625  A2/Small.lean
+b3bd375bfeefa22bd3dc36e7a90856b46aca1d94b0eb26d9e969c6066bc2b279  A2/Triangle.lean
+9d108f34594dbacc6834f2405403e96ba375dc299af9523734053c191967454e  AX/Distance.lean
+1866eeebd5864c102306f83ca276adf24b6c78685bfebff389dbab9e360ad344  AX/Exchange.lean
+4500c376e73713c149b9f1a349cf34594d5fb1a7c76b2d78b5bac87421a2ec9e  AX/Joint.lean
+6bb422b71fbcf2bf5c92dcf58c6774498e43c5cd99e1b8471a3e799318800168  B1/Pairs.lean
+685d55d0a4063d01e03eaf8dee4e5b4a1b95b1d691d96a058f350732eea87fb8  B1/Undo.lean
+2434de76bc44193bb6d1c8d4288b91e408d392d97332a5f167c72e52f8228ef6  B2/First.lean
+ab39e933daff4428cdb09280e6bb74c9b735e8545367c4a173048993b38068fc  B3/Switch.lean
+9c020be0b9c77a6d9468ac892b147ffcb07e97cb739daed3f0b4dc63dcc65b44  BX/BX.lean
+822c3016931892e891fd46ff0804cb12476f35217a7d1ad970340fda43fa5e03  BX/Bell.lean
+46bdf82fdbbde777f1e3b394d5c384646c699392d2a9e20b5ad9a94fd576630e  BX/Locks.lean
+52ee3bda08115188c287eb3945f59e0a370a905ca8efb394db14c31407573330  C1/Alike.lean
+46f3cb2e2a91f0374fa5a46cf0c316e8dbdb23551b84f1843d60a83c4f0792b5  C1/Chain.lean
+1ba2cfd7395630fb90942d451fb9f60c21ceee12c6b49e0da654bc4b27949ecc  C1/Helper.lean
+f3c1e48f265204a01eabce2e30adf7c5231bf9a25a7b1a53ced174222df85d7f  C1/Product.lean
+56c61ccc4323d0ac0797c19a1304677853b8a8c6a9bfd3ea66c91de13bafb262  C2/Closed.lean
+0117f5089996f3a4b8dd0a05db65c2df402e1dea0bcba7f6cb1b4d3ca80cfd69  C2/Far.lean
+e926d074b47d349eef712f2af31ffda3ddfd66ecec90c8e217ca655c84cb9366  C2/Own.lean
+7ff62a938e5621f254231212ed0e3579bd2161c21c8b5436822e6987143c3d2b  C2/P.lean
+849949d9c47a3eb04a02a3e3e26146b10c87a7dd08306fca4fd85a3b63ab0360  CX/Own2.lean
+6eb1d06fb7d991826dcc8e1efc3f0156765433acad7ab6b660215cc65376b93a  CX/Weak.lean
+0938b71965fd3cd6745d7d5c087ad4b5e735858cf4246745d874652c495e0d3f  JT/Loss.lean
+9ad536e663499cb71ace94498a0ca63070ff4834fc0b960426bf06d8b9f87801  JT/Mirror.lean
+3179354546e51c6e2a8cdbb6b5f8e921c45b0a90d47b53ca87e6f5aa87161214  KR/Cut.lean
+56d7710988d21e54354b35f8577f676d57435a7930611f77dc17662589a5d400  KR/Parts.lean
+49eabcab735e39acdd238ba84670f09e6810343d49082bf55c2272f517dc759a  NR/Age.lean
+b309cf837dc9170f675f3b43bdaab06240687d8f9190d59c8bedf6ed6ae49b0e  NR/Own.lean
+a3679cc154f4f69dacc8e216f9d4fc41c42f54a168276de22bd40f950776f5f6  SW/Switch3.lean
+051d53702b489d6b31e1861f606520e956d98d1eb786da46334cc0ced679eff3  SX/AgeAll.lean
+d6ec513fdeb8b7eebdacd3c98cb9b78cf45b3bd91ad9885171c5004a94128799  SX/PP.lean
+a40d0c59c893601a996b58c65e74b2e5a376c6cf93b07b0c5007c570693a3655  SX/SX.lean
+-- SX/AgeAll (math): exit 0, errors 0, sorryAx 0; TOTAL theorems 29, all on propext/Classical.choice/Quot.sound: true

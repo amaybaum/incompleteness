@@ -1,0 +1,57 @@
+1  half-known spreads of three bodies: 1080 ; different laws of the miss e: 83 ; corners: 18
+   corners = 16 pairs (one even e, one odd e, half each) and the two spreads even over all even / all odd e: True
+   most weight any of them gives to one value of e: 4 of 8
+2  rule: with S = P(even e)-P(odd e), each e of the heavier kind has P(e) >= |S|/4.  Against exact linear programs on 330 laws: 102 inside, all agree
+   independent noise: (1+Vu)(1-Vv)(1-Vw) >= 2VuVvVw and its two companions; same as the rule in 1331 of 1331 cases
+   V of the other two = 1.0: largest V of the decider = 0.000000
+   V of the other two = 0.99: largest V of the decider = 0.000051
+   V of the other two = 0.9: largest V of the decider = 0.006211
+   V of the other two = 0.5: largest V of the decider = 0.600000
+   V of the other two = 1 and 0.5: largest V of the decider = 0.000000
+   all three alike: largest V = 0.543689 (root of V+V^2+V^3=1), that is a wrong kick in 0.2282 of runs
+   copy of a fact f lost before the switch: is the rest a linear act for each value of f? {'u': True, 'v': True, 'w': True, 'u+v+w': True, 'u+v': False, 'u+w': False, 'v+w': False}
+   copies of both u+v and u+w lost: True
+3  the switch WITHOUT loss on all 1080 half-known spreads; still half-known afterwards?
+   ('none of these', False) 704
+   ('one of u, v, w certain', True) 296
+   ('u+v and u+w certain', True) 16
+   ('u+v+w certain', True) 64
+4  five contents that obey the lossless law and fit pairwise: 0 of 56 choices (so at most 4 of 8 in a half-known spread)
+5  seven short experiments, sum T of the seven averages
+   own predictions: lossless switch 7 ; largest half-known 3
+   QUANTUM list: quantum theory 7 ; lossless matter 3 ; largest half-known 7/2
+   MATTER's list: lossless matter 7 ; quantum bodies at most [4.3589, 4.3589] (the two senses of Y) [numerical]
+6  T = 8 P(no miss) - 1 in all half-known spreads: True ; no miss in half the runs, k_u and k_v kicked together in the other half: T = 3 , allowed: False
+   equal independent kicks at the limit: some miss in 0.540 of runs; always at least 1/2 is needed
+   each of the seven is read in one run from facts that fit one another: True
+[cpu 1.55 s; B3 so far 40.15 s]
+exit 0
+1  seven short experiments: T = sum of the seven averages.  Protected matter: T <= 3.  Nothing lost: 7.
+   0 carriers, lean 0: T for 0..0 carriers fetched back = ['7']
+   0 carriers, lean 1/2: T for 0..0 carriers fetched back = ['7']
+   1 carriers, lean 0: T for 0..1 carriers fetched back = ['3', '7']
+   1 carriers, lean 1/2: T for 0..1 carriers fetched back = ['5', '7']
+   2 carriers, lean 0: T for 0..2 carriers fetched back = ['3', '3', '7']
+   2 carriers, lean 1/2: T for 0..2 carriers fetched back = ['4', '5', '7']
+   3 carriers, lean 0: T for 0..3 carriers fetched back = ['3', '3', '3', '7']
+   3 carriers, lean 1/2: T for 0..3 carriers fetched back = ['7/2', '4', '5', '7']
+   always 3+4V, V = product of the leans of the partners NOT fetched; the same if the arm isn't put back but read jointly: True
+2  nothing lost, but c's holder keeps a note of q_c: T = 3 ; he reads the note's p instead and tells it: T = 7
+3  one carrier that is junk (q and p both unknown): T = 3 ; it then shows the fact in 1/2 of runs (a blank: 1)
+4  after the lossless switch: sort by k_u=1 (then v=w=1), read k_w: how often are q and p of body a both named rightly?
+   V=0: with record k_u=1 (chance 1/2): at best 1/2; all runs: 1/2
+   V=1/4: with record k_u=1 (chance 7/16): at best 5/8; all runs: 17/32
+   V=1/2: with record k_u=1 (chance 3/8): at best 3/4; all runs: 19/32
+   V=1: with record k_u=1 (chance 1/4): at best 1; all runs: 3/4
+   copy, switch, copy back, no carriers: place of the arm back in all runs; its partner y changed in 1/4 of runs
+5  what being seen does: a fact f is read by something that never comes back
+   514 sets of known facts of three bodies x 63 questions = 32382 cases: exactly the facts that fit f survive, and nothing at all changes exactly if all fit: True
+[cpu 0.39 s; B3 so far 40.54 s]
+exit 0
+'no_switch_without_loss' depends on axioms: [propext, Quot.sound]
+'switch_breaks' depends on axioms: [propext, Quot.sound]
+'reading_keeps' depends on axioms: [propext, Quot.sound]
+'copy_switch_copy_back' depends on axioms: [propext]
+'at_most_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.67 s; B3 so far 47.21 s]
+exit 0

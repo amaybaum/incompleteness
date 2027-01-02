@@ -1,0 +1,95 @@
+### worlds.py
+== A. genuine likeness doesn't exclude a simplex
+three contents, one question with chances 0, 1/2, 1: {'contents': 3, 'dim': 2, 'lumps': 3, 'products_closed': False, 'genuine': True}; 2 corners in dimension 1: simplex
+== B. one clause of the theorem on like devices dropped at a time. Body (a,h): a readable, h not; turn g exchanges a and h
+all clauses hold: the reading leaves (a,h): {'contents': 4, 'dim': 4, 'lumps': 4, 'products_closed': True, 'genuine': False}; 4 corners in dimension 3: simplex
+kick known: h -> h+1 at every reading: {'contents': 4, 'dim': 4, 'lumps': 4, 'products_closed': True, 'genuine': False}; 4 corners in dimension 3: simplex
+not one-to-one: reading sets h to 0: {'contents': 4, 'dim': 3, 'lumps': 4, 'products_closed': False, 'genuine': True}; 4 corners in dimension 2: NOT a simplex
+unlike devices: h gets a fresh fair kick: {'contents': 4, 'dim': 3, 'lumps': 4, 'products_closed': False, 'genuine': True}; 4 corners in dimension 2: NOT a simplex
+pointer not copied: bodies only change places, one last look: {'contents': 4, 'dim': 3, 'lumps': 4, 'products_closed': False, 'genuine': True}; 4 corners in dimension 2: NOT a simplex
+kick with lean 1/2: {'contents': 4, 'dim': 4, 'lumps': 4, 'products_closed': True, 'genuine': False}; 4 corners in dimension 3: simplex
+kick with lean 1/100: {'contents': 4, 'dim': 4, 'lumps': 4, 'products_closed': True, 'genuine': False}; 4 corners in dimension 3: simplex
+== C. reciprocal bits with half-known devices (q=0, p even): law one-to-one, every contact linear
+1 helper(s), contacts and exchange: {'contents': 4, 'dim': 3, 'lumps': 4, 'products_closed': False, 'genuine': True}; 4 corners in dimension 2: NOT a simplex
+   two bodies: 10 independent counts, tables of separate answers 9; extra: [15] (15 = q p q p, the product YY)
+2 helper(s), contacts and exchange: {'contents': 4, 'dim': 3, 'lumps': 4, 'products_closed': False, 'genuine': True}; 4 corners in dimension 2: NOT a simplex
+   two bodies: 10 independent counts, tables of separate answers 9; extra: [15] (15 = q p q p, the product YY)
+== D. real likeness that survives everything, with dice in the law (or dice from devices that nobody gets back)
+three carried answers, two remade at every reading: {'contents': 8, 'dim': 4, 'lumps': 8, 'products_closed': False, 'genuine': True}; 8 corners in dimension 3: NOT a simplex
+   unused reading 0: spread changed by 5/16, alike for every plan: True
+   unused reading 1: spread changed by 5/16, alike for every plan: True
+   unused reading 2: spread changed by 5/16, alike for every plan: True
+   chance that the answers differ, read one after the other: 1/4 1/4 3/4
+   states reached by reading: 6 corners in 2 dimensions (a hexagon); all spreads: a cube
+   square, reading contact whose hidden bits are tossed by the law keeps tables of separate answers: True; the one-to-one reciprocal contact does: False
+CHECK ok
+### contacts.py
+square: 4 contents, dim V = 3; turns 8; contacts respecting likeness 128; turns and exchange alone give 128 -> NO real contact
+hexagon: 6 contents, dim V = 3; turns 12; contacts respecting likeness 288; turns and exchange alone give 288 -> NO real contact
+octahedron: 6 contents, dim V = 4; turns 48; contacts respecting likeness 4608; turns and exchange alone give 4608 -> NO real contact
+cube: 8 contents, dim V = 4; turns 48; contacts respecting likeness 4608; turns and exchange alone give 4608 -> NO real contact
+square and its centre: 5 contents, dim V = 3; turns 8; contacts respecting likeness 128; turns and exchange alone give 128 -> NO real contact
+simplex, 3 contents: 3 contents, dim V = 3; turns 6; contacts respecting likeness 362880; turns and exchange alone give 72 -> real contacts exist
+two segments with centres (simplex + mixtures): 3 contents, dim V = 2; turns 2; contacts respecting likeness 8; turns and exchange alone give 8 -> NO real contact
+classical bit + square: 5 contents, dim V = 4; turns 8; contacts respecting likeness 16384; turns and exchange alone give 128 -> real contacts exist
+CHECK ok
+### kicks.py
+== 1. like devices
+body of 4 contents, device bit sharp at 0: 96 contacts that copy the pointer, body handed back untouched with a record in 96; longest plan m,p = (0, 2)
+device content 0 or 1, unknown but equal in all devices: 16 contacts, all fine: True; with unlike devices 12 of them fail
+devices of the same kind as the body, 3000 random contacts: 3000 fine, at most 3 devices
+== 2. kicks
+square world, hidden bit flipped with chance 1/1000: dim V 4, lumping True, kick wipes something out: False
+square world, hidden bit flipped with chance 2/5: dim V 4, lumping True, kick wipes something out: False
+square world, hidden bit flipped with chance 1/2: dim V 3, lumping False, kick wipes something out: True
+square world, hidden bit flipped with chance 3/5: dim V 4, lumping True, kick wipes something out: False
+200 random worlds of 8 contents, unmoved chance > 1/2: all facts ordinary in 200, V not everything in 120, genuine likeness in 0
+200 random worlds of 8 contents, fair kicks that wipe a parity out: all facts ordinary in 89, V not everything in 200, genuine likeness in 111
+-- clause 'settled answers' dropped: six stabiliser waves of one quantum bit, reading done with chance e, else a coin
+   {'contents': 6, 'dim': 4, 'lumps': 6, 'products_closed': False, 'genuine': True} 6 corners in dimension 3: NOT a simplex
+-- clause 'contents told apart by settled answers' dropped: a shown, h in {0,1,2} only weights the coin of a rare kick
+   {'contents': 6, 'dim': 4, 'lumps': 6, 'products_closed': False, 'genuine': True} ; the fact a is ordinary: True
+-- errors tied to the kick (world of the opponent AX, counted again here): contents x+,x-,y+,y-; question a: x no, y yes
+   {'contents': 4, 'dim': 3, 'lumps': 4, 'products_closed': False, 'genuine': True} ; wrong answers at most 1/100, kick at most 2/101, fact ordinary: False
+== 4. the world of locks (NR): balls as devices, each contact writes the partner's name into the key
+   two devices, same exact mark, names (1, 2): body home with a right record left in 0 of 6 contents
+   two devices, same exact mark, names (1, 1): body home with a right record left in 6 of 6 contents
+== 3. neighbouring levels: two spreads alike on one level and not on the next (chances of 1)
+E3, not E4 (4 contents; a, b each fair, equal or opposite): lower level [Fraction(1, 2), Fraction(1, 2)] = [Fraction(1, 2), Fraction(1, 2)], next level 1 against 0 
+E4, not E5 (3 contents; one question, second asking differs): lower level 0 = 0, next level 0 against 1 
+E6, not E7 with a sharp helper (2 contents, shown to nobody; contact compares body and helper): lower level 1 = 1, next level 1 against 0 
+E7 with independent fair helpers, not with a helper linked beforehand (one-time pad; the act turns x over): lower level 1/2 = 1/2, next level 0 against 1 
+E7 with 1 helpers, not with 2: lower level [0] = [0], next level [0, 0] against [0, 1] 
+E7 with 2 helpers, not with 3: lower level [0, 0] = [0, 0], next level [0, 0, 0] against [0, 0, 1] 
+E7 with 5 helpers, not with 6: lower level [0, 0, 0, 0, 0] = [0, 0, 0, 0, 0], next level [0, 0, 0, 0, 0, 0] against [0, 0, 0, 0, 0, 1] 
+two bodies, each alike beside a third, told apart by one third body that meets both: lower level [Fraction(1, 2), Fraction(1, 2)] = [Fraction(1, 2), Fraction(1, 2)], next level 0 against 1 
+CHECK ok
+### Merge.lean
+'Merge.one_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merge.undo_no_merge' depends on axioms: [propext]
+'Merge.moore_pairs' does not depend on any axioms
+'Merge.moore_hides' does not depend on any axioms
+'Merge.moore_merges' does not depend on any axioms
+### Alike.lean
+'Alike.mem_of_unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.survives_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.slices_tab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.congruence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.pairs_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.lumping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.first_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+### Devices.lean
+'Devices.like_devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Devices.undo_is_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Devices.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Devices.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Devices.gentle_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+### Contacts.lean
+'Contacts.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contacts.no_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contacts.square_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contacts.square_circ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contacts.square_no_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom reports asked for: 23
+CHECK PASSED

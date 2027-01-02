@@ -1,0 +1,14 @@
+== own4.py
+L4, 3 bodies, contacts, turns, decisions about a contact: 15552 counts of moved hidden differences, not zero: 0; single contents alike: 0
+M6, 3 balls, contacts: 248832 counts of moved hidden differences, not zero: 0; single contents alike: 0
+M6, decision by ball 0 which 1-2 contact is made: 124416 counts of moved hidden differences, not zero: 0; single contents alike: 0
+L4 with direct looks at a body still in use (q, turn, q): chance of equal answers for {q=p}, {q!=p}: 1 0
+M6 with two direct looks at one ball (0 and 60, 60 and 120, 0 and 120), share of changes: after unused 0 ['1/4', '1/2', '3/4'] after unused 60 ['1/4', '1/4', '1/2']
+the only combination of looks with the chances of the stock (1 = even share): ['5/2', '7/4', '1/4', '-1/2', '1/4', '7/4']
+JT's counts by one common rule: ['1', '1/2', '1', '1', '1', '1/2']
+[cpu 0.87 s; CX so far 98.05 s]
+== Starts.lean
+'CX.starts_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CX.no_quantum_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.09 s; CX so far 102.14 s]
+no forbidden words

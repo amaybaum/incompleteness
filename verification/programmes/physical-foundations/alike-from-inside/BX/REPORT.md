@@ -1,0 +1,72 @@
+# Opponent of line B: report on B2, B3 and B1 (BX)
+
+**Verdict.** The counts and the Lean theorems stand as stated in Lean. Three things must change everywhere: theorems about maps are told as deeds of inhabitants; records aren't made of the worlds' matter; some general sentences say more than their theorems. None of the three gives an origin for likeness, and none claims to. Every number I rebuilt agrees; I didn't rerun the finite pilot wave, the blurred blocks or the signed exchange.
+
+Tags as in the common brief. "M" must change, "S" should change, "C" confirmed. Programs: `marks.py` (B2), `switch.py` (B3), `relation.py` (B1), `BX.lean`.
+
+## First target: B2, one body
+**M1. The [Lean] tag for 0°, 45°, 90° is empty** (§1, last line on the exclusion). `undo` and `price` use weights in ℚ. The chance (2−√2)/4 is irrational, so no rational spread meets the hypotheses [Lean `no_rational_45`]. Repaired with real weights [Lean `undo_real`, `price_real`]: cite those, or rewrite `First.lean` over ℝ. `wipe` needs ℝ for the same reason.
+
+**M2. `undo` isn't about inhabitants** (Answer 1). In Lean the memory lies outside the finite world W, costs nothing and never acts back. "Touches nothing else" means: *no* content of body, device or surroundings moves, in any run; clean counts aren't enough. "Can be repeated" means: everything the contact ever touched is kept together, nothing else happens to it, and the contact is made exactly (order − 1) more times, a number somebody must know. That is level E8 with a supplied outside memory, not E9. *Replace* "An inhabitant reads, copies …" *by* "**Somebody with a memory that never acts back, who holds everything the contact touched and knows how often to repeat it**, reads, copies …".
+
+**M3. The mark worlds have no matter for records** (§2, constitution). "All matter is balls", yet each answer "comes out as an ordinary record". No ball holds it. If the pointer ball is read by another ball, the answer is right, but the pointer's mark moves (body, contact and reading at 60°: in 11/16 of the runs) [finite]. So the clean copy of `undo` isn't an act of this world. *Add:* "**Records are supplied from outside the matter; the observer isn't built from balls. The common-material requirement isn't met.**" The same belongs in row 7 and in "supplied".
+
+**M4. "For a reason in the law" is too strong** (§2, sharp devices; Answer 3). What is conserved is the *independence* of the stock, and that is a start, not a law. Four balls with the same unknown mark, same lossy law: reading three of them gives the exact place of the fourth, a sharp device [finite]. *Replace by:* "**No contact makes a link or a sharp mark. From an independent stock sharp devices can't arise; a linked stock supplies them. Independence is supplied.**"
+
+**M5. The lossy contact is a collapse rule.** In one line: read the side, throw the body's state away, hand out the device's prepared one, turned by the answer. That *is* "after a complete reading only the answer counts", with a stock as the source of chance. `wipe` then has the conclusion almost in its type: after the first reading only the answer enters. It passes the seven-point list for the later service of the body, and says so fairly in row 6. But row 4 must add where the answer is, and §8.3's suspicion belongs in the Answer: "**a collapse rule written as a contact; consistent, not explanatory**". There is no partial reading and no ordinary matter under this law.
+
+**M6. "Forgetting is forced" holds only for six lists** (§2 "Forced, not chosen"). With all eight lists the spread after an answer has a free number. Let it depend on the old list: all chances stay right in every later row, and after the *same* answer the new spreads for two old lists still differ by ½ [finite]. The body then keeps a memory no reading shows. So "has to leave the body" is false for answers that are read off in general. *Replace by:* "**With the least number of lists, whatever …**".
+
+**S1. `wipe` leaves out a contact of its own world**: the body used as the *device*, which passes its mark on. The finite search covers it, the theorem doesn't. Repaired: plans with turning and handing on [Lean `wipe_turn`; needs that turns send questions to questions or their opposites].
+**S2. "305 states, all plans of any length"** is for four balls all "yes along 0", and at most *three* readings are possible. 305 = 1 + 4·16 + 6·36 + 4·6. Fair body and three prepared balls: 277; four fair balls: 15; linked stock: 1,105. What doesn't depend on the start is the rule: spreads only get turned or wiped, independence stays. Put the rule first. Also N balls serve N−1 readings, not N.
+**S3. `price`** lets the act touch the body only. If it also reaches the later device, the ¼ is shared: "contents of the body *or of the later device*" [Lean `price_real`].
+**S4. Finite pilot wave:** the program tests fixed rows with pointers at the end, so E5, not "all plans". Deciding as one goes follows from equal density matrices [proof], which should be said. "Not restored in every run" counts the written memory bit; for even-60 that is all there is.
+**S5. Known argument.** 0°, 60°, 120° with ¼, ¼, ¾ is the Leggett–Garg test at its quantum maximum (3/2 against 1) [finite; identification from memory]. Plan `undo` replaces "harmless reading" by "read, note, reverse". Reversing a friend's reading after a note is the Wigner's-friend step (Deutsch) [memory]; quantum theory escapes because a copied answer spoils the return. New, as far as I know: that it separates two even mixtures that should look alike, and the numbers ½ and ¼. Say that and cite both. `stock` is the remark that K contents give at most K records; "equally likely" isn't needed.
+
+**One assumption dropped at a time (`undo`)**
+| Dropped | Still excluded? | Witness |
+|---|---|---|
+| one-to-one | no | lossy marks |
+| silent copy | no | finite pilot wave |
+| same pair meets again | no | one-to-one marks, waste gone |
+| the numbers: only p02 ≤ p01+p12 | no | one fixed spread, ordinary bits |
+| independent device, sharp device, inverse contact | yes | not used |
+
+**C.** ¼, ¼, ¾; ½ against ¼ after six contacts; 21/32; least number of lists six, one way; 305; (¼, ½, ¼) gives an even mixture for each direction.
+
+## Second target: B3, switching by a record
+**M7. "The arm is as before" is false** (Answer, second bullet). The Lean theorem itself says y ↦ y + r + Σp_e: the *place* is back, the arm's partner has taken up the recoil too, and differs in ¼ of the runs [finite]. Only an even y hides it. *Replace by:* "the arm's **place** is as before; the recoil sits in the record's partner **and, unreadable if the arm's partner was even, in the arm's**". "A switch must leave a trace is false" → "… needn't leave a *legible* trace".
+
+**M8. Heat is a lost copy** (table row "exactly, without any lost copy"; §4 "although no copy is lost for certain"). By B3's own corner theorem every allowed noise *is* a mixture of acts that each lose one or two copies. So in every run a fact is lost; only *which* one is open. *Replace by:* "**exactly; the noise does the same as losing, in each run, a copy of one of the facts u, v, w, u+v+w, or a pair of sums**".
+
+**M9. Two different T's** (Answer, §8). "Quantum theory reaches T = 7" and "half-known matter shows T = 7 where protected matter allows 3" use *different* lists of predicted answers. On the matter's list quantum bodies reach at most 4.36; on the quantum list the lossless matter gives exactly 3, and half-known matter 7/2 [finite; numerical]. Each theory scores 7 on its own list. *Replace by:* "**quantum theory has a lossless switch and passes its own seven tests with certainty**". The conclusion survives: a lost copy as a law would forbid that switch.
+
+**S6. T is one number, not seven tests.** T = 8·P(no miss) − 1 [proof, finite]. So T ≤ 3 says only "right at most half the time". It is necessary, not sufficient: no miss in half the runs, k_u and k_v kicked together in the other half, gives T = 3 and breaks protection (weight on these two misses 1, half-known matter at most ½) [finite]. Say so at the formula and in the tables of §3 and §5.
+**S7. 22.8 %** belongs to three *independent, equal* kicks. What is general is P(some miss) ≥ ½; at the threshold it is 0.540. A single partner kicked half the time does it with the other two clean. Name the noise model wherever the number appears.
+**S8. `no_switch_without_loss`.** "Half-known" there means *fixed by sums*, not "at most half known". In amount, a one-to-one switch keeps what is known; what breaks is that known questions fit. `Definite` is the same as one-to-one on all contents, so "on each spread" can go. The theorem speaks of acts as a whole; the deciding inhabitant isn't in it. "An act that loses nothing and leaves half-known matter half-known" → "… and after which **what is known is again given by sums** …". Quantum theory's stabiliser states aren't kept by the switch either; but quantum theory has others.
+**S9. "The ban can be replaced by a circumstance":** "only places switch", passing carriers, no shield and a half-known start are four supplied things, and a shield breaks it. Write "**can be made unlikely to fail**". "A kept note" is a clause about the whole future ("never read its p"), so it is weaker than a lost copy but still a clause.
+
+**C.** 1,080 half-known spreads, 83 laws, 18 corners, threshold 0.5437, T = 3+4V for independent kicks on k_u. *The rule of §4:* a two-line proof: take |S| times the even spread over the heavier kind; the rest weighs the same on both kinds, so it is a mixture of pairs. *Three bodies to all bodies holds:* each corner is, for given values of the lost facts, a linear act on all contents, so links with other bodies don't matter; 1,557 sorted cases with linked spreads of five bodies, all half-known again [sample]. *Quantum control:* 7, and 7/2 for all 1,080 stabiliser states (overlap 9/16) [numerical].
+
+## Third target: B1
+**M10. Theorem 2's class isn't the inhabitants' class.** Ω is *everything*, and yet somebody picks any act g. If the chooser belongs to Ω there is one act, the world's next step, and its powers. Such a group never reaches all pairs for four or more contents [proof]. So the theorem holds for a chooser *outside* Ω. This is where candidate 16 (self-reference) lives, which is dismissed in half a line. *Add to Answer 2:* "**for a chooser who isn't part of the contents counted, with every act in the group at his command**".
+
+**M11. "Keep a relation": right, but not the exact condition, and the core is known.** True: if all ordered pairs are reached, nothing is hidden, so hiding needs a kept relation. It is the textbook fact that the sum-zero part of a doubly transitive action can't be split. The sharper statement is as short: *reaching every pair in **some order** is enough*, and then the mean square over all acts is ½D·Σδ² [Lean `unordered_control_sees_all`, `mean_square`]. This also gives B1's formula its Lean proof. Conversely, for three or more contents, if unordered pairs fall into several classes, *some* look hides something [proof: a symmetric kept relation splits the sum-zero spreads]. So: "**every look sees everything exactly if the acts keep no *symmetric* relation**". Witness: a ring of three with one step keeps an order and hides nothing. It is still no condition for one given physical look.
+*Worth:* the table of random laws says little about nature. Any conserved amount is already a kept relation: with the sum conserved, 0 of 24 laws pass, against 53 % of all laws. So "must keep a relation" excludes hardly any serious law.
+
+**M12. "No kick-free note anywhere" isn't necessary** (Answer 3, §4). Counterexample: a classical bit beside a quantum body, everything one-to-one. The bit is noted without a kick, and X± and Z± of the body stay alike [finite]. `undo_kills` says so itself: only what *those* readings divide is settled. *Replace in Answer 1:* "one kick-free note" → "**one kind of memory that can note every answer without a kick**". In Answer 3, "every note kicks" → "**for the questions whose spreads are alike, no note is kick-free and reversible**".
+
+**M13. Candidates 1, 4, 8 ("lumping only")** are dismissed by "functions of contents can be multiplied". That uses kick-free notes, the very thing in dispute. With one last look, conservation alone gives genuine likeness: two tokens on two places, acts exchange places, look at one place. {00, 11} and {01, 10} are alike and no two contents are lumped [finite]. A second look breaks it. *Verdict to write:* "**falls to a kick-free second look; open where notes kick**". Likewise rows 5, 7, 15 fall to a *sharp partner*, which is supplied there, while row 6 may supply even partners. Apply one standard. Rows tagged [proof] need their line of proof.
+
+**S10.** "Exact loss makes sharp devices" holds for friction to an axis. In B2's lossy marks loss makes none. Limit the sentence.
+**S11.** "One member besides quantum theory" and "no other law keeps its likeness beside a twin" read as a contradiction: say "**one member for devices with p even only**". "At least four contents" [proof] has no proof. Here is one: on three contents each dividing yes-or-no look singles out one content, and two different ones fix the spread (lumping apart).
+**S12.** `undo_kills` and B2's `undo` share the step "contact, silent note, repeat". Count it once in the joint assessment.
+
+**C.** 8 of 24 laws; 0.529 in my draw against 0.533; gap 0.1805 at border 0.537; 0.7071 against 0.2929. The partner attack on friction is right and is B1's best physical result.
+
+## Across the three
+Both exclusions need a memory outside the matter; all three escapes supply what they should explain. Safe joint sentence: "*Genuine likeness in a one-to-one world needs that the answers concerned can't be noted without a kick and then taken back. We have no mechanism that forces this, and in none of the examples of B1, B2 and B3 is the memory built from the same matter.*" (NR's world of locks, seen later, is a built-for-purpose example with such a memory; see `LOCKS.md`.) (For B3's law the records are bodies, but that matter has no genuine likeness.)
+
+**Least secure in this report:** the identifications with known work are from memory. The converse in M11 and the closed-world remark in M10 are on paper only. 1,557 cases are a sample; the argument beside them is what carries the step. All participants are instances of one AI system.
+
+*Reproduce:* `check.sh`, log `check.log`.

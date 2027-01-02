@@ -1,0 +1,12 @@
+w = 0.0: 4 numbers per body; directions with no zero chance changed at first order, one body: 3; joint: 33, of these acting on one body alone 6
+   search: relative violation at second order 0.0000; smallest chance when the contact lasts t = 1, 3, 10: 0.000, 0.000, 0.000
+   search: relative violation at second order 0.0000; smallest chance when the contact lasts t = 1, 3, 10: 0.000, 0.000, -0.000
+[cpu 10.18 s; FH so far 26.48 s]
+w = 0.1: 11 numbers per body; directions with no zero chance changed at first order, one body: 72; joint: 6768, of these acting on one body alone 144
+   search: relative violation at second order 0.0002; smallest chance when the contact lasts t = 1, 3, 10: 0.000, -0.002, -0.074
+[cpu 123.84 s; FH so far 150.32 s]
+w = 0.4: 11 numbers per body; directions with no zero chance changed at first order, one body: 72; joint: 6768, of these acting on one body alone 144
+   search: relative violation at second order 0.0000; smallest chance when the contact lasts t = 1, 3, 10: 0.000, -0.001, -0.083
+[cpu 146.22 s; FH so far 296.54 s]
+
+[exited with code 0]

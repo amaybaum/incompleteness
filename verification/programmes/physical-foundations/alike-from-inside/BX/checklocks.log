@@ -1,0 +1,66 @@
+== locks inj
+law as programmed by NR: 10917504 contents of meeting balls, twice the same contact fails to return in 1463184
+law with the clause 'a fresh ball has empty stores': 10917504 contents of meeting balls, twice the same contact fails to return in 0
+[cpu 0.44 s; BX so far 66.17 s]
+exit 0
+== locks all 2 4
+2 balls, all decisions, 4 sets of exactly known helpers: 13 situations; largest difference 0; skeletons of keys 13; runs in which a hidden mark changed whether a contact acts: 0; most spent balls 2
+[cpu 0.00 s; BX so far 66.17 s]
+exit 0
+== locks all 3 4
+3 balls, all decisions, 4 sets of exactly known helpers: 1747 situations; largest difference 0; skeletons of keys 1747; runs in which a hidden mark changed whether a contact acts: 0; most spent balls 3
+[cpu 0.03 s; BX so far 66.2 s]
+exit 0
+== locks deep 3 1
+3 balls, plans without undoing: 1747 situations
+   body and helpers at all 216 places; part 1 of 1 of the situations; largest difference 0
+[cpu 0.02 s; BX so far 66.22 s]
+exit 0
+== locks deep 3 2
+3 balls, every contact in every situation, 3 starts: undone 1746, idle 164220, results outside the list of plans without undoing: 0
+[cpu 0.02 s; BX so far 66.24 s]
+exit 0
+== locks deep 4 1
+4 balls, plans without undoing: 745885 situations
+   body and helpers at all 1296 places; part 1 of 1 of the situations; largest difference 0
+[cpu 22.76 s; BX so far 89 s]
+exit 0
+== locks deep 4 2
+4 balls, every contact in every situation, 3 starts: undone 753120, idle 249111120, results outside the list of plans without undoing: 0
+[cpu 5.64 s; BX so far 94.64 s]
+exit 0
+== locks twin 4
+different names, even-0: note of the 60 answer (second helper) and last answer along 120 differ in 128/512 of the runs
+different names, even-60: note of the 60 answer (second helper) and last answer along 120 differ in 128/512 of the runs
+two helpers with EQUAL names, even-0: note of the 60 answer (second helper) and last answer along 120 differ in 256/512 of the runs
+two helpers with EQUAL names, even-60: note of the 60 answer (second helper) and last answer along 120 differ in 128/512 of the runs
+[cpu 0.00 s; BX so far 94.64 s]
+exit 0
+== counter.py
+counts on a dial of 4: one-to-one on all 2304 contents of two balls: True; the same contact returns to the start after 8
+counts on a dial of 6: one-to-one on all 5184 contents of two balls: True; the same contact returns to the start after 12
+counter law, 3 balls, aligned helpers, every adaptive plan of 1 contacts, free looks: even-0 against even-60: 0
+counter law, 3 balls, aligned helpers, every adaptive plan of 2 contacts, free looks: even-0 against even-60: 0
+counter law, 3 balls, aligned helpers, every adaptive plan of 3 contacts, free looks: even-0 against even-60: 0
+counter law, 3 balls, exactly known helpers, every adaptive plan of 1 contacts, free looks: even-0 against even-60: 0
+counter law, 3 balls, exactly known helpers, every adaptive plan of 2 contacts, free looks: even-0 against even-60: 0
+counter law, 3 balls, exactly known helpers, every adaptive plan of 3 contacts, free looks: even-0 against even-60: 0
+quantum averages [ 0.5    0.5    0.625 -0.5  ] combination 2.125 ; the same state with the best questions allows 2.6458
+lock world: averages ['1/2', '1/2', '1/4', '1/4'] combination 1
+[cpu 2.65 s; BX so far 97.29 s]
+exit 0
+== Locks.lean
+[cpu 0.45 s; BX so far 97.74 s]
+'Locks.untouched' depends on axioms: [propext, Quot.sound]
+'Locks.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Bell.lean
+'own_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.21 s; BX so far 99.95 s]
+exit 0
+== keys.py
+dial of 3: (like devices met, note against last answer for even-0, even-60): [(1, '0', '0'), (2, '0', '0'), (3, '0', '0'), (4, '1/2', '1/4')]
+dial of 4: (like devices met, note against last answer for even-0, even-60): [(1, '0', '0'), (2, '0', '0'), (3, '0', '0'), (4, '0', '0'), (5, '1/2', '1/4')]
+dial of 5: (like devices met, note against last answer for even-0, even-60): [(1, '0', '0'), (2, '0', '0'), (3, '0', '0'), (4, '0', '0'), (5, '0', '0'), (6, '1/2', '1/4')]
+two like pairs, exchange of partners, dial 50: even-0 1/2 even-60 1/4
+[cpu 0.08 s; BX so far 100.13 s]
+exit 0

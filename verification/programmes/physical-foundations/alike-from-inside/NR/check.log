@@ -1,0 +1,91 @@
+### locks.py
+(situations, largest difference, one-to-one checks)
+2 balls: (13, '0', 1872)
+3 balls, all decisions by facts, helpers as the law prepares them: (1747, '0', 9056448)
+3 balls, helpers with marks known exactly: (1747, '0', 1006272) (1747, '0', 1006272)
+4 balls, some decisions, helpers known exactly, search stopped at a limit: (6001, '0', 'STOPPED')
+arbitrary contents of three balls, 150000 drawn: contact twice doesn't return in 0 ; contact did something in 724
+One-body service with fresh aligned balls, body even-0: answers along (0,60), (0,120), (0,0) differ: ['1/4', '3/4', '0']
+Plan 'read 60, copy to ball 2, same contact again, read 120': copy and last answer differ, even-0 / even-60
+   copies take the key: ['1/4', '1/4']
+   copies don't:        ['1/2', '1/4']
+Decide by the fact how ball 3 reads ball 2, same contact again, read 120. Deciding takes the key: largest difference 0
+Decide by the fact how ball 3 reads ball 2, same contact again, read 120. Deciding leaves no key: largest difference 1/4
+[cpu 15.39 s; NR so far 218.1 s]
+### orbit.py
+average of the product of the answers along 0 60 in the even mixtures 0,60,120: ['1/2', '1/2', '0']
+average of the product of the answers along 60 120 in the even mixtures 0,60,120: ['0', '1/2', '1/2']
+average of the product of the answers along 0 120 in the even mixtures 0,60,120: ['-1/2', '0', '-1/2']
+Q(t)= 0 contacts 96 two balls: (combinations shown, dangerous ones): {(96, 0): 12, (100, 9): 4, (135, 9): 64, (70, 9): 16}
+   survivors with three balls: {(1792, 54): 12}
+Q(t)= 1 contacts 96 two balls: (combinations shown, dangerous ones): {(100, 9): 4, (96, 0): 12, (70, 9): 16, (135, 9): 64}
+   survivors with three balls: {(2079, 72): 12}
+[cpu 0.68 s; NR so far 218.78 s]
+### roles.py
+Q(t) 0 1 bodies 1 devices: {(96, 0): 24, (100, 9): 8, (135, 9): 48, (70, 9): 16} safe: 24
+Q(t) 0 1 bodies 2 devices: {(1792, 54): 24} safe: 0
+Q(t) 1 1 bodies 1 devices: {(100, 9): 8, (96, 0): 24, (70, 9): 16, (135, 9): 48} safe: 24
+Q(t) 1 1 bodies 2 devices: {(2079, 72): 24} safe: 0
+[cpu 0.51 s; NR so far 219.29 s]
+### word.py
+Q(t) 0 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:- y:t', "s0y'": 'x:0 y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:120 y:t', "ty'": 'x:t y:t'}
+   shows ['0+60', '60', '60+120'] by ['contact(2 by 1, 120)', 'contact(1 by 2, 60)', 'contact(0 by 1, 60)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 0 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:- y:t', "s0y'": 'x:0 y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:0+60+120+t y:t', "ty'": 'x:t y:t'}
+   shows ['0+60', '60', '60+120'] by ['contact(2 by 1, 120)', 'contact(1 by 2, 60)', 'contact(0 by 1, 60)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 0 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:- y:t', "s0y'": 'x:120 y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:0 y:t', "ty'": 'x:t y:t'}
+   shows ['60+120', '60', '0+120'] by ['contact(2 by 1, 120)', 'contact(1 by 2, 60)', 'contact(0 by 1, 60)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 0 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:- y:t', "s0y'": 'x:120 y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:0+60+120+t y:t', "ty'": 'x:t y:t'}
+   shows ['60+120', '60', '0+120'] by ['contact(2 by 1, 120)', 'contact(1 by 2, 60)', 'contact(0 by 1, 60)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 0 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:- y:t', "s0y'": 'x:0+60+120+t y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:0 y:t', "ty'": 'x:t y:t'}
+   shows ['60+120', '60', '0+60'] by ['contact(2 by 1, 120)', 'contact(0 by 1, 120)', 'contact(0 by 2, 60)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 0 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:- y:t', "s0y'": 'x:0+60+120+t y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:120 y:t', "ty'": 'x:t y:t'}
+   shows ['0+120', '60', '0+60'] by ['contact(2 by 1, 120)', 'contact(0 by 1, 120)', 'contact(0 by 2, 60)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 1 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:- y:t', "s0y'": 'x:0+60 y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:60+120 y:t', "ty'": 'x:0+120+t y:t'}
+   shows ['0+60', '-', '60+120'] by ['contact(0 by 1, 60)', 'contact(2 by 0, 120)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 1 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:- y:t', "s0y'": 'x:60+120 y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:0+60 y:t', "ty'": 'x:0+120+t y:t'}
+   shows ['60+120', '-', '0+120'] by ['contact(0 by 1, 60)', 'contact(2 by 0, 120)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 1 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:60 y:t', "s0y'": 'x:0+60 y:0+60+120+t', "s60y'": 'x:60 y:-', "s120y'": 'x:60+120 y:0+60+120+t', "ty'": 'x:0+120+t y:0+60+120+t'}
+   shows ['0+60', '-', '60+120'] by ['contact(0 by 1, 60)', 'contact(2 by 0, 120)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 1 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:60 y:t', "s0y'": 'x:60+120 y:0+60+120+t', "s60y'": 'x:60 y:-', "s120y'": 'x:0+60 y:0+60+120+t', "ty'": 'x:0+120+t y:0+60+120+t'}
+   shows ['60+120', '-', '0+120'] by ['contact(0 by 1, 60)', 'contact(2 by 0, 120)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 1 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:0+60+t y:0+60+120+t', "s0y'": 'x:60+120 y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:t y:0+60+120+t', "ty'": 'x:0+120+t y:t'}
+   shows ['60+120', '-', '0+120'] by ['contact(0 by 1, 120)', 'contact(2 by 0, 120)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+Q(t) 1 {"s0x'": 'x:60 y:0', "s60x'": 'x:60 y:60', "s120x'": 'x:60 y:120', "tx'": 'x:0+60+t y:0+60+120+t', "s0y'": 'x:0+60+120+t y:t', "s60y'": 'x:60 y:-', "s120y'": 'x:0+60 y:0+60+120+t', "ty'": 'x:120 y:t'}
+   shows ['60+120', '-', '0+120'] by ['contact(0 by 1, 60)', 'contact(2 by 0, 0)', 'contact(0 by 1, 60)'] then pointer ['0', '-', '-']
+[cpu 0.48 s; NR so far 219.77 s]
+### slots.py
+1 devices 0 notes: sums shown: 7 dangerous: 0
+1 devices 1 notes: sums shown: 1792 dangerous: 96
+   shows x: 011 carriers (p,slot bits): ['0100', '1000'] after ['read60(d0)', 'copy(d0->n1)', 'copy(n1->d0)', 'read0(d0)', 'copy(d0->n1)', 'read0(d0)', 'read0(d0)'] pointer 0b1000
+2 devices 0 notes: sums shown: 1792 dangerous: 768
+   shows x: 011 carriers (p,slot bits): ['0100', '0000'] after ['read60(d1)', 'read0(d0)', 'read0(d1)', 'read0(d0)'] pointer 0b1000
+2 devices 1 notes: sums shown: 30720 dangerous: 1536
+   shows x: 011 carriers (p,slot bits): ['0100', '0000', '0000'] after ['read60(d1)', 'read0(d0)', 'read0(d1)', 'read0(d0)'] pointer 0b1000
+1 devices 2 notes: sums shown: 30720 dangerous: 192
+   shows x: 011 carriers (p,slot bits): ['0100', '1000', '0000'] after ['read60(d0)', 'copy(d0->n1)', 'copy(n1->d0)', 'read0(d0)', 'copy(d0->n1)', 'read0(d0)', 'read0(d0)'] pointer 0b1000
+[cpu 0.62 s; NR so far 220.39 s]
+### bell.py
+{(0, 'Z'): '1/2', (0, 'H'): '5/8', (120, 'Z'): '1/2', (120, 'H'): '-1/2'}
+E(0,Z)+E(120,Z)+|E(0,H)-E(120,H)| = 17/8 ; own contents allow at most 2
+[cpu 0.04 s; NR so far 220.43 s]
+### age.py
+first test, fresh aligned balls: along (0,60),(0,120),(0,0) differ: ['1/4', '3/4', '0']
+17/8 experiment: ['1/2', '1/2', '1/4', '1/4'] together 1
+endless ages, 3 balls, all adaptive plans of up to 4 contacts, free looks: largest difference 0
+dial of 2: one-to-one on all contents: True ; largest difference for plans of n contacts: {1: '0', 2: '0', 3: '1/4'}
+dial of 3: one-to-one on all contents: True ; largest difference for plans of n contacts: {1: '0', 2: '0', 3: '0', 4: '1/4'}
+dial of 4: read along 60, look, let the device serve on until its age is 0 again (4 contacts), read IT along 120: difference 1/4 ; one contact less: 0
+dial of 16: read along 60, look, let the device serve on until its age is 0 again (16 contacts), read IT along 120: difference 1/4 ; one contact less: 0
+dial of 64: read along 60, look, let the device serve on until its age is 0 again (64 contacts), read IT along 120: difference 1/4 ; one contact less: 0
+dial of 256: read along 60, look, let the device serve on until its age is 0 again (256 contacts), read IT along 120: difference 1/4 ; one contact less: 0
+endless ages, but an act that runs a contact backwards: read along 60, look, back, read along 120: difference 1/4
+[cpu 0.65 s; NR so far 221.08 s]
+### Own.lean
+'Own.own_contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Own.no_own_contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.29 s; NR so far 223.37 s]
+### Age.lean
+'Age.meet_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.never_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.25 s; NR so far 227.62 s]

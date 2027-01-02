@@ -1,0 +1,104 @@
+== order.py (exact)
+fresh links: 70 preparations; outside body read before or after: 0 of 840 comparisons of tables differ; alike before, different after the comparison: 0 of 26
+careful links: 66 preparations; outside body read before or after: 56 of 792 comparisons of tables differ; alike before, different after the comparison: 0 of 12
+fresh links: the table after is one linear function of the table before, for all preparations: True
+equal tables (settled Z,Z / two even links / two odd links): True
+ZZ of bodies 1,2 before; after the comparison of 2,3 in careful links: 1 1 ; 1 0
+fresh links, body 2 sure in Z: average of Z2 before and after the comparison of 2,3: 1 0
+[cpu 14.76 s; C1 so far 211.75 s]
+== heaps.py (exact)
+separate acts show no order: True
+law of one contact, settled helper: True
+contact spares the other letter of the helper: True
+helper settled there: nothing, or a half turn: True
+both faces for each letter X, Y, Z, settled helper used or fresh: True
+sum rule for every start, linked and sorted: True
+gentle to the fitting products: True
+one body: size and averages after a reading depend on the three averages before only: True
+the two heaps, one body: averages (0, 0, 0) (0, 0, 0) (alike for every one-body plan; never separable by one-body acts that start fair: readings keep the handedness, a quarter turn reverses it: True )
+two bodies of equal / of opposite handedness: same table of all single answers: True ; product XX.YY.ZZ: + always / - always
+two fresh bodies, both X sure: product + in 8 of 16 contents
+[cpu 3.39 s; C1 so far 215.14 s]
+== beside.py (exact)
+odd rule, two bodies alone: 48 preparations from all 36 settled starts, smallest chance 0
+   three bodies, X sure on three: smallest chance 0
+   three bodies, after ZZ12: smallest chance 0
+   three bodies, after ZZ23 too: smallest chance 0
+even rule, two bodies alone: 48 preparations from all 36 settled starts, smallest chance 0
+   three bodies, X sure on three: smallest chance 0
+   three bodies, after ZZ12: smallest chance 0
+   three bodies, after ZZ23 too: smallest chance -1/4
+odd rule on all 216 settled unlinked starts, gentle, Z answers beside others: True
+odd rule on all 216 settled unlinked starts, gentle, same pair beside others: True
+odd rule on all 216 settled unlinked starts, repeatable: True
+odd rule on all 216 settled unlinked starts, quarter turn is the same rule for all: True
+after both even readings, smallest chance in a full comparison beside the third answer: pair 12 read as even: 0; pair 12 read as odd: -1/4; pair 23 read as even: 0; pair 23 read as odd: -1/4; pair 13 read as even: -1/4; pair 13 read as odd: 0;
+[cpu 0.38 s; C1 so far 215.52 s]
+== names.py (exact)
+3 bodies: 8 choices of pair signs, 2 up to renaming, told apart by the triangles alone: True; the four triangles of any four bodies multiply to +1: True; all triangles odd = all pairs odd up to renaming: True
+4 bodies: 64 choices of pair signs, 8 up to renaming, told apart by the triangles alone: True; the four triangles of any four bodies multiply to +1: True; all triangles odd = all pairs odd up to renaming: True
+5 bodies: 1024 choices of pair signs, 64 up to renaming, told apart by the triangles alone: True; the four triangles of any four bodies multiply to +1: True; all triangles odd = all pairs odd up to renaming: True
+1 link (x,y,z) + 2 unlinked fair pairs = mixture of "agree in X", "agree in Y", "agree in Z" (each made of unlinked bodies), all signs: True
+"agree in A with sign s" is made of settled unlinked bodies: True
+[cpu 0.08 s; C1 so far 215.6 s]
+== arrow.py (sample; last line exact)
+ONE BODY  X sure, asked at 0, 45, 90 degrees from Z: -0.002 +0.708 +1.000 (quantum 0, .707, 1)
+  X+/X- mixture and Z+/Z- mixture at 45 degrees: -0.002 +0.001 ; mean of |L_z| tells them apart outside: +0.423 +0.667
+A half turns of both by one coin
+  X+ beside reference Z+, runs with ZZ=+: body 1 at 0, 45, 90 degrees: +1.000 +0.291 -0.003 (read directly: 1, .707, 0); reference asked Z again: +1.000
+  link (+,-,+): XX, YY, ZZ before and after the comparison: +1.000 -1.000 +1.000 | +1.000 -1.000 +1.000
+  three bodies X sure, ZZ12 -> n, ZZ23 -> m: XXX, m.XYY, nm.YXY, n.YYX, n.ZZ12: +1.000 +0.000 -0.001 +0.002 +1.000 (quantum 1 -1 -1 -1 1)
+B both redrawn on their sides
+  X+ beside reference Z+, runs with ZZ=+: body 1 at 0, 45, 90 degrees: +1.000 +0.706 -0.002 (read directly: 1, .707, 0); reference asked Z again: +1.000
+  link (+,-,+): XX, YY, ZZ before and after the comparison: +1.000 -1.000 +1.000 | +0.001 +0.001 +1.000
+  three bodies X sure, ZZ12 -> n, ZZ23 -> m: XXX, m.XYY, nm.YXY, n.YYX, n.ZZ12: -0.001 -0.002 -0.003 -0.001 +1.000 (quantum 1 -1 -1 -1 1)
+C fresh shared arrow
+  X+ beside reference Z+, runs with ZZ=+: body 1 at 0, 45, 90 degrees: -0.000 -0.003 -0.000 (read directly: 1, .707, 0); reference asked Z again: -0.000
+  link (+,-,+): XX, YY, ZZ before and after the comparison: +1.000 -1.000 +1.000 | +1.000 -1.000 +1.000
+  three bodies X sure, ZZ12 -> n, ZZ23 -> m: XXX, m.XYY, nm.YXY, n.YYX, n.ZZ12: +1.000 -1.000 -0.002 +0.002 +0.001 (quantum 1 -1 -1 -1 1)
+EVEN world, fresh or careful links, same five numbers, exact: 1 1 0 0 0
+[cpu 12.51 s; C1 so far 228.11 s]
+== Three.lean (last round)
+'Three.errors_reach_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.triangle_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.like_bodies_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.even_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.even_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.87 s; C1 so far 233.98 s]
+[cpu 0.85 s; C1 so far 234.83 s]
+== Alike.lean
+Alike.lean:66:40: warning: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Alike.lean:66:42: warning: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Three.odd_from_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.linked_sumRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.linked_gentleOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.conserved_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.83 s; C1 so far 235.66 s]
+== Helper.lean
+'Helper.alone_to_beside' does not depend on any axioms
+'Helper.both_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helper.sum_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helper.gentle_to_fitting' does not depend on any axioms
+[cpu 0.76 s; C1 so far 236.42 s]
+== Product.lean
+'Product.constant' depends on axioms: [Quot.sound]
+'Product.constant_of_four' depends on axioms: [Quot.sound]
+'Product.odd_of_zero_pair' depends on axioms: [Quot.sound]
+'Product.settled_free' does not depend on any axioms
+'Product.both_occur' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.36 s; C1 so far 237.78 s]
+== Chain.lean
+'Chain.bench_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.78 s; C1 so far 241.56 s]
+== forbidden words (none expected)
+none

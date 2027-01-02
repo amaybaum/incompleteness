@@ -1,0 +1,3 @@
+locks once 5/8 twice 1 copy between 5/8
+ages ['1', '5/8', '5/8', '5/8']
+steered by a served mark: ['1/4', '1/4', '0']
