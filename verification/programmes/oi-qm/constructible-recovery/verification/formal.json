@@ -2457,5 +2457,172 @@
     ],
     "sha256": "9cf90fe531ec15899427e705d6c2380a98c506cc91c83e11029a951005c54d4d",
     "warning_lines": []
+  },
+  "verification/ExactCode.lean": {
+    "checked": {},
+    "declarations": {
+      "ExactCode.balanced": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 34,
+        "private": false
+      },
+      "ExactCode.feasible": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 32,
+        "private": false
+      },
+      "ExactCode.inside": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 41,
+        "private": false
+      },
+      "ExactCode.involution": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 44,
+        "private": false
+      },
+      "ExactCode.sized": {
+        "axioms": [],
+        "line": 29,
+        "private": false
+      },
+      "ExactCode.translate": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 38,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "sha256": "ef51e6f55165aeb41702fa5b131be76b8ed718bfa7c1e7b171793ef7ad4f667f",
+    "warning_lines": []
+  },
+  "verification/ExactH.lean": {
+    "checked": {},
+    "declarations": {
+      "ExactH.carries": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 165,
+        "private": false
+      },
+      "ExactH.counting": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 27,
+        "private": false
+      },
+      "ExactH.fewer": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 16,
+        "private": false
+      },
+      "ExactH.grid": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 176,
+        "private": false
+      },
+      "ExactH.normalized": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 101,
+        "private": false
+      },
+      "ExactH.num": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 158,
+        "private": false
+      },
+      "ExactH.outside_forces": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 47,
+        "private": false
+      },
+      "ExactH.row_test": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 50,
+        "private": false
+      },
+      "ExactH.small_columns": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 58,
+        "private": false
+      },
+      "ExactH.sum_columns": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 89,
+        "private": false
+      },
+      "ExactH.symmetric": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 154,
+        "private": false
+      },
+      "ExactH.two_grids": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 208,
+        "private": false
+      },
+      "ExactH.two_miss": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 53,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "sha256": "4ca41ff2936eead67affe4a2d0e1b4f90c8c2f170ac5c28aeb9a60b8496b0b4f",
+    "warning_lines": []
   }
 }

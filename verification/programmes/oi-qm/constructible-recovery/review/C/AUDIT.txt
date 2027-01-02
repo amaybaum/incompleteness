@@ -1,0 +1,14 @@
+clock p=1/2 assignments 6561 distinct costs up to baseline miss 4 deterministic saturations 4 asymptotic lower bound 2.000000000
+random priority, H(rank) and H(time) before granting order 1.500000000 1.561278124
+clock p=1/4 assignments 6561 distinct costs up to baseline miss 8 deterministic saturations 5 asymptotic lower bound 3.245112498
+random priority, H(rank) and H(time) before granting order 1.419736718 1.426199408
+P flip 0 trace witness 1/2 bit TV 0
+P flip 3/20 trace witness 613/1280 bit TV 0
+Q flip 0 trace witness 35/64 bit TV 3/64
+Q flip 3/20 trace witness 83/160 bit TV 3/160
+four-load permutations 2048 all terminal product means 1
+correlated launch, D D_F H(S|F) L m*J 0.898605182 0.000245408 1.802362006 2.700721780 0.290917958
+threshold [0.57735, 0.57735, 0.57735] price 0.596511902
+threshold [1, 0, 0] price 1.000000000
+threshold [0.7, 0.7, 0] price 0.780319391
+threshold [0.7, 0.7, 1] price 1.390159695

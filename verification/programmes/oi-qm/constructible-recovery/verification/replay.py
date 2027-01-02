@@ -87,6 +87,15 @@ def tests():
             h,f=line.split('  ',1)
             assert digest(p.parent/f)==h,(p,f)
         answers[str(p.parent.relative_to(root))+'/seal']='pass'
+    # Restore the two Markdown line breaks changed for repository whitespace checks.
+    critic=root/'review'/'D'
+    raw=(critic/'RAW.sha256').read_text()
+    assert digest(critic/'RAW.sha256')=='e391b6a2117611707958719514a33be8956835594913bd48a8f6002c029ee1af'
+    rows=(critic/'REVIEW.md').read_bytes().splitlines(keepends=True)
+    for i in [2,3]:
+        assert rows[i].endswith(b'\\\n')
+        rows[i]=rows[i][:-2]+b'  \n'
+    assert hashlib.sha256(b''.join(rows)).hexdigest()==raw.split()[0]
     for line in (root/'common'/'SEALS.txt').read_text().splitlines():
         key,count,d=line.split()
         manifest=root/key.split('/')[-1]/'first'/'SHA256SUMS'
@@ -112,6 +121,8 @@ def tests():
         ('D/depth',['tiles.py'],'TILES.txt'),
         ('D/depth',['channel.py'],'CHANNEL.txt'),
         ('D/depth',['search.py'],'search.out'),
+        ('review',['check.py'],'check.txt'),
+        ('verification',['equal.py'],'equal.txt'),
     ]:
         answers[sub+'/'+target]=runrel(sub,cmd,target)
     answers['demo']=json.loads(subprocess.check_output(["node",str(root/"common"/"check.cjs")]))

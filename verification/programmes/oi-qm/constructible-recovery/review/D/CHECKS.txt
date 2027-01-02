@@ -1,0 +1,22 @@
+independent shell flow (K, profiles) from n=0 to n=5
+[(1, 1), (4, 1), (12, 3), (40, 12), (134, 176), (455, 2478)]
+list inequalities n=0..15, total and strict 65535 65519
+rank-three example, distinct lists 20 state/set comparisons 832
+end length, draw count, E[Z], Var[Z], log2(B)/n, upper rate
+4 1 1.8475399 0.0499 1.9413837 2.0000000
+16 13 1.5045048 0.0405 1.8094970 2.0000000
+256 14 1.9666494 0.000171 1.9871777 2.0000000
+65536 65294 1.3924116 1.21e-05 1.7664005 1.7666824
+4294967296 65295 1.9999907 2.83e-15 1.9999964 1.9999964
+18446744073709551616 18446744069414649615 1.3901597 4.33e-20 1.7655347 1.7655347
+G both rails 8 of 16
+H both rails 0 of 16
+G tiles with equal-rail shifts
+H row profiles 6561 max(cut - 2d) 32 K=16 cover <= 224
+profiles passing singleton filter for <=11 words in a grid 8 passing double filter 0
+H 16-word example covered 224 TV 1/8
+H 24-word translated counts by orbit [16, 112, 96, 32]
+H 24-word symmetrized counts 16 errors x 2688 occurrences of 43008
+low-bit identity and high-part permutations, 4/4 classes
+fixed zero exterior 8192 label/support cases restored
+periodic 8192 label/support cases restored

@@ -2,7 +2,7 @@
 
 [Plan](USE-PLAN.md) · [source](use.py) · [output](USE.txt). This is a causal diagnostic with the quiet, no-prefix installation. It tests a stronger demand than correct operation on naturally correlated inputs.
 
-For each of the six neighbours at t+1 keep every operand except the station digit fixed. Substitute **each** digit from its actual alphabet at t. Compute the full raw response, with its original previous slice. Use 16 contexts (four spare pairs times four loads) for the fixed [waiting program](WAIT.md) at t=4,6,10,12,16 and for each request of [A's echo](../A/depth/REPORT.md) at t=32. Check all natural entries against the unaltered field.
+For each of the six neighbours at t+1 keep every operand except the station digit fixed. Substitute **each** digit from its actual alphabet at t. Compute the full raw response, with its original previous slice. Use 16 contexts (four spare pairs times four loads) for the fixed [waiting program](WAIT.md) at t=4,6,10,12,16 and for each request of [A's two-unit return](../A/depth/REPORT.md) at t=32 (here called the echo, distinct from the first-account device at 9). Check all natural entries against the unaltered field.
 
 An output decoder can return a property of the substituted digit independently of the other parents exactly if the property is constant on each connected component of the following graph. Join two digits if the same response is possible for them, even in different contexts. Necessity follows by chaining equalities. For sufficiency every possible response belongs to a unique component. The identical test works for tuples. After single neighbours, check all 63 nonempty subsets for each case. A tuple uses a common context for all its members.
 

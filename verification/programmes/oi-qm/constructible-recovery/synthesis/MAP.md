@@ -17,6 +17,12 @@ The [assessment](../ASSESSMENT.md) is the decision document. The links below poi
 
 No conserved energy is introduced. Resources are cells, addresses, earlier histories, driven site-times, propagation time, dimension, statistical preparation, external control, copies and service duration. These quantities are not interchangeable. Previous specimens must be accounted for as part of the input, stock, or additional message. A physical recovery test cannot both grant their return and apply a lower bound that excludes them.
 
+## Compare the same observations across models
+
+K's binary response table has an elementary control. Store the two loaded bits x and y. A permitted late test returns y, x XOR y or x, with the indicated digit convention at each time. Each is an affine function of two bits. A two-bit classical register and choice among these tests therefore match the three laws, as would four orthogonal states. The original common mask must still be supplied. In any comparison with a fresh test, its choice is independent of all prior shared randomness at each label. [Opposition](../review/S/REVIEW.md) gives a one-bit fit if even incomplete setting information is available. This comparison uses the same labels and one independent query, with a different message budget and a supplied choice of readout. It does not compile an actuator into the native binary update. In particular, selection between stored values by a variable input at a fixed address and time is a different task from choosing one of three observations of a fixed trajectory.
+
+[The one-bit control](../D/depth/TERMINAL.md) cannot even attain the two 85% scores at a common unassisted cut. One qubit can attain them there. The extra request rules out that same dimensional explanation. Nothing in this experiment tests locality of separated measurements, or requires correlations outside quantum theory with a larger carrier. For the distinct task of sending a single fixed terminal record, arbitrary classical and quantum messages of the same dimension have the same list test with independent shared randomness. These comparisons locate the role of access, dimensions and timing. They neither identify a preferred microscopic law nor turn the message constructions into manufactured readers.
+
 ## Which levels have been joined?
 
 | From → to | Status after this round | Decisive remaining test |
@@ -34,7 +40,7 @@ No conserved energy is introduced. Resources are cells, addresses, earlier histo
 
 ## Kernel boundary
 
-[Machine-readable inventory](../verification/formal.json) lists every source digest, direct module import, declaration and line, extra audit request, axiom set and warning list. Use the source for the full statement. [Reproduction](../verification/README.md). Lean 4.33.0 using Std. 25 files including two audit modules, 254 theorem declarations (eight private), and 45 explicit audit requests in the A and B audit modules. Twenty declarations use no axioms, 38 only propext, 105 propext and Quot.sound, and 91 those two plus Classical.choice. No additional axiom or placeholder. Each printed set covers transitive axiom use. The inventory is not a proof that the physical hypotheses are available.
+[Machine-readable inventory](../verification/formal.json) lists every source digest, direct module import, declaration and line, extra audit request, axiom set and warning list. Use the source for the full statement. [Reproduction](../verification/README.md). Lean 4.33.0 using Std. 27 files including two audit modules, 273 theorem declarations (eight private), and 45 explicit audit requests in the A and B audit modules. Twenty-one declarations use no axioms, 42 only propext, 119 propext and Quot.sound, and 91 those two plus Classical.choice. No additional axiom or placeholder. Each printed set covers transitive axiom use. The inventory is not a proof that the physical hypotheses are available.
 
 | Kernel anchor | Formal input and output | Remaining written or experimental bridge |
 |---|---|---|
@@ -44,6 +50,7 @@ No conserved energy is introduced. Resources are cells, addresses, earlier histo
 | [RecoveryFibre](../C/depth/Fibre.lean) | Finite permutation history, terminal fibres, product_law and retained_bound for complete lists | [C formal boundary](../C/depth/FORMAL.md). Entropy, timing optimization and infinite-volume transfer are analytical. |
 | [Orders.exact_bag](../D/orders/Seed.lean) and [lower](../D/orders/Rates.lean) | Every length including zero. First-hit integer distribution with a finite lottery of orders. Lower bound under the diagonal capacity inequality | [Orders scope](../D/orders/README.md). Uniform permutations, XOR, sampling and trace-to-capacity are outside the code theorem. |
 | [Stock.optimal](../D/depth/Stock.lean), [Tiles.no_book](../D/depth/Tiles.lean) | Rational occupancy and bijections. At most 240 covered in the H list obstruction | General finite cost for real laws, quantum list reduction, sharper 224 proof, channel coding rates and launch interpretation |
+| [ExactH.two_grids](../verification/ExactH.lean), [ExactCode.balanced](../verification/ExactCode.lean) | At least 24 entries to cover two eight-column grids with the H row condition. A 24-symbol certificate with equal XOR histogram | [New in opposition](../verification/H24.md). Terminal measurement to grids, probabilistic reading of the shift, physical implementation. The original size-16 TV optimum still has its separate proof. |
 | [Price.triple](Price.lean) | Arbitrary scripts from C, finite odds, adaptive decisions and common terminal weighting | [Gibbs, entropy extremum, sharpness and rounded residual construction](PRICE.md) are paper proofs. |
 
 ## Method and corrections before opposition
