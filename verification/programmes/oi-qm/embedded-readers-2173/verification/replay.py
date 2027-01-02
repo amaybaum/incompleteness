@@ -109,6 +109,8 @@ def tests():
         ('D/first',['screen.py'],'results.txt'),
         ('D/first',['repair.py'],'alternatives.txt'),
         ('D/first',['two.py'],'two.txt'),
+        ('D/depth',['certificates.py'],'checked.txt'),
+        ('common/joint',['law.py'],'law.txt'),
     ]:
         answers[sub+'/'+target]=runrel(sub,cmd,target)
     return answers

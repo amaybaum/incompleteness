@@ -1,0 +1,325 @@
+{
+  "D/depth/LateRows.lean": {
+    "checked": {},
+    "declarations": {
+      "ReadLate.atMostEight": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 97,
+        "private": false
+      },
+      "ReadLate.different": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 30,
+        "private": false
+      },
+      "ReadLate.disjoint": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 33,
+        "private": false
+      },
+      "ReadLate.impossible": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 108,
+        "private": false
+      },
+      "ReadLate.inBlock": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 40,
+        "private": false
+      },
+      "ReadLate.injective": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 85,
+        "private": false
+      },
+      "ReadLate.near": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 45,
+        "private": false
+      },
+      "ReadLate.quotient": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 36,
+        "private": false
+      },
+      "ReadLate.rowHit": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 73,
+        "private": false
+      },
+      "ReadLate.small": {
+        "axioms": [],
+        "line": 28,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "sha256": "57b4742ce156b3b441696d5af3ec5ad5422d733cee5725c307464e9ed39ab23a",
+    "warning_lines": []
+  },
+  "D/depth/Split.lean": {
+    "checked": {},
+    "declarations": {
+      "Split.admissible": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 45,
+        "private": false
+      },
+      "Split.law": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 48,
+        "private": false
+      },
+      "Split.translation": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 52,
+        "private": false
+      },
+      "Split.unmask": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 58,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Within"
+    ],
+    "sha256": "ccd3aceb2275d91a03cd1691ef38373795305bb21d31599eeacd39c09960db81",
+    "warning_lines": []
+  },
+  "D/depth/Stock.lean": {
+    "checked": {},
+    "declarations": {
+      "FairStock.both": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 35,
+        "private": false
+      },
+      "FairStock.bound": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 41,
+        "private": false
+      },
+      "FairStock.one": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 29,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "sha256": "00e6c03db9627e97134e6aa8da44f66435d70a600a3bd45686703e8c66c90642",
+    "warning_lines": []
+  },
+  "D/depth/Within.lean": {
+    "checked": {},
+    "declarations": {
+      "Inside.bits": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 127,
+        "private": false
+      },
+      "Inside.commonCost": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 95,
+        "private": false
+      },
+      "Inside.count": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 83,
+        "private": false
+      },
+      "Inside.gPrice": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 46,
+        "private": false
+      },
+      "Inside.hPrice": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 44,
+        "private": false
+      },
+      "Inside.interpretation": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 129,
+        "private": false
+      },
+      "Inside.reflect": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 36,
+        "private": false
+      },
+      "Inside.relabel": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 53,
+        "private": false
+      },
+      "Inside.separate": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 58,
+        "private": false
+      },
+      "Inside.size": {
+        "axioms": [],
+        "line": 47,
+        "private": false
+      },
+      "Inside.zeroCostH": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 133,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "sha256": "29c63901368d2256b4f23903cc9628c3cc01609a850c9e571631bb39ca5895ec",
+    "warning_lines": []
+  },
+  "D/depth/Write.lean": {
+    "checked": {},
+    "declarations": {
+      "Write.factor": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 62,
+        "private": false
+      },
+      "Write.population": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 70,
+        "private": false
+      },
+      "Write.separated": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 14,
+        "private": false
+      },
+      "Write.temporal": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 30,
+        "private": false
+      },
+      "Write.window": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "line": 83,
+        "private": false
+      },
+      "Write.zero": {
+        "axioms": [
+          "propext"
+        ],
+        "line": 23,
+        "private": false
+      }
+    },
+    "exit": 0,
+    "imports": [
+      "Std"
+    ],
+    "sha256": "4c3f01bd60ff3b87f2be54f12c5f27a43062c4659d2c491a81914e937951dd4f",
+    "warning_lines": []
+  }
+}
