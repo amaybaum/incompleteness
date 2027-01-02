@@ -1,0 +1,4 @@
+device never turned, body turned by 60: closed, sizes (True, [1, 4, 10, 18, 25, 31, 36, 36])
+both partners turned by 60, one contact: closed, sizes (False, [1, 3, 7, 15, 31, 61, 110, 192, 324, 532, 854, 1352, 2108, 3243, 4950, 7515])
+axes anticommute: True
+plain contact on a linked start: XX, ZZ = [Fraction(-1, 1), Fraction(-1, 1)]

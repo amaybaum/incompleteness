@@ -14,7 +14,7 @@ Three origins: L in the law, H hidden from inhabitants, C made by the contact (+
 | Candidate, motive | Assumed | Changes | Earliest deciding test | Verdict | L H C |
 |---|---|---|---|---|---|
 | 1 conserved amounts | exact conservation | nothing hidden | two contents with equal amounts, asked twice | alone it gives genuine likeness for *one* last look (example below); falls to a kick-free second look; **open where notes kick** | + − − |
-| 2 missing reference (direction, phase, handedness) | no body carries it | relations to the whole | a noted answer used as the reference | lumping, or falls to a reference [Lean `only_opposites`, `note_is_reference`] | + + − |
+| 2 missing reference (direction, phase, handedness) | no body carries it | relations to the whole | a noted answer used as the reference | look the same for opposites: lumping. Look that turns over for opposites: falls to a reference [Lean `only_opposites`, `note_is_reference`] | + + − |
 | 3 gauge redundancy | – | nothing | – | not a hidden change | + − − |
 | 4 constraints on contents | fewer contents | nothing hidden | same as 1 | as 1 | + − − |
 | 5 restricted coupling (only one quantity couples) | form of contact | the unread rest | reaction on a sharp partner | falls to a *supplied* sharp partner or silent note; open without them | + ? − |
@@ -73,7 +73,7 @@ With the cosine output the first test is passed by the body alone: quantum chanc
 **Theorem 2** [Lean `rich_control_sees_all`; BX's stronger form `unordered_control_sees_all` in `BX.lean`]. *Class:* finitely many total contents (body, devices, surroundings), one-to-one acts forming a group, one last look q that isn't constant, and a chooser who is **not** part of the contents counted and has every act at his command. If any two different contents can be taken to any other two *in some order*, spreads with equal looks after every act are equal. No assumption about what the devices contain. This is the textbook fact that the sum-zero part of such an action can't be split; only its use as a test is mine.
 - *Exact condition.* Every non-constant look sees every difference exactly if the acts keep no **symmetric** relation [that it suffices: Lean; that it is needed: proof, since a kept symmetric relation splits the sum-zero spreads, and a look inside one part is blind to the other]. A ring of three with one step keeps an order and hides nothing. For one *given* look a kept relation doesn't yet mean hiding.
 - *Chooser inside.* If the chooser belongs to the contents, there is one act, the world's next step, and its powers. From four contents on, these never reach all pairs [proof: the step would have to run through all N contents in one ring, and then it takes a pair to at most N of the N(N−1)/2]. So the theorem says nothing about a closed world, and candidate 16 stays open there.
-- *One kept relation, "opposite":* only what opposites share is hidden [Lean `only_opposites`]. A single thing unevenly spread between an end and its opposite, such as a noted answer, reveals that too [Lean `note_is_reference`].
+- *One kept relation, "opposite", and a look whose answer turns over for opposites:* only what opposites share is hidden [Lean `only_opposites`]. The condition on the look is needed [Lean `look_must_turn_over`, LX]. With a look that is the same for opposites it is the other way round: how weight is divided *between* opposites is hidden, which is lumping. In the first case a single thing unevenly spread between an end and its opposite, such as a noted answer, reveals that too [Lean `note_is_reference`].
 
 *How special is keeping a relation?* [finite, sample] One law T for like bodies, usable on any ordered pair:
 
@@ -120,4 +120,4 @@ With sharp devices and settled looks, genuine likeness needs at least four conte
 
 *Reproduce:* `check.sh` → `check.log` (`laws.c`, `worlds.py`, `arrows.py`, `Undo.lean`, `Pairs.lean`). Items marked BX: `relation.py`, `BX.lean` in BX's folder, both rerun.
 
-*Opponent:* BX. Corrected: scope and origin of Theorem 2 (textbook core, unordered pairs, chooser outside), weight of the kept relation, "no kick-free note" narrowed to the telling answers, rows 1, 4, 5, 7, 8, 15, 16, sharp devices by loss, proof for four contents.
+*Opponent:* BX. Corrected: scope and origin of Theorem 2 (textbook core, unordered pairs, chooser outside), weight of the kept relation, "no kick-free note" narrowed to the telling answers, rows 1, 4, 5, 7, 8, 15, 16, sharp devices by loss, proof for four contents. LX (Lean audit): the condition on the look in `only_opposites`.

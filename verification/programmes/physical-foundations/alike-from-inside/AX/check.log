@@ -22,7 +22,7 @@
    waves: 60 ; accessible numbers: 16 ; after the contact (controlled flip) still the same space: True ; with products: 55
 8. ASKING BOTH WITHOUT SPOILING: quantum body, 0,45,90; the middle question asked with strength t, then k (numerical)
    sum of departures from the four usual chances: sharp (t=1) 0.25 ; least 0.2141 at t = 0.9597 ; bound (excess) 0.2071
-[cpu 2.22 s; AX so far 24.06 s]
+[cpu 2.19 s; AX so far 86.35 s]
 1. NOISE. Worlds with V = constant and the single answers (so the question stays protected); best device allowed by likeness (numerical)
    square: most runs in which every content shows its own answer AND stays: 0.5000; every content stays at most, with wrong answers in at most {0: 0.5, 0.01: 0.51, 0.1: 0.6, 0.25: 0.75, 0.5: 1.0}
    six arcs: most runs in which every content shows its own answer AND stays: 0.5000; every content stays at most, with wrong answers in at most {0: 0.5, 0.1: 0.6}
@@ -38,14 +38,43 @@
 6. SMALL NOISE, SMALL KICK, STILL PROTECTED: contents x+,x-,y+,y-; question a: x no, y yes; t = 1/100
    accessible numbers 3 of 4, contents told apart 4 : genuine likeness True ; unseen difference ['-100', '100', '-1', '1']
    wrong answers 1/100 at most; kick 2/101 at most; fact a ordinary: False
-[cpu 2.45 s; AX so far 26.51 s]
+[cpu 3.57 s; AX so far 89.92 s]
+1. CORNER PROPERTY (what Lean proves) AGAINST 'EXCHANGE OF PARTS' (what the text says)
+   one-to-one: True ; corner property on both sides: True ; U-part the same for two x at one y, different at another y: True
+2. WORLD OF LOCKS: two contents of a spent ball, alone and beside the ball with the matching key
+   pairs of old marks that gave the same answer: 3 ; told apart beside (with one more fresh ball): {'fresh ball': 0, 'ball touched since': 0, 'ball with the matching key': 3}
+3. CONTROL of KR's classification and new blind searches, d=3
+   classification of L x S + S x L: quantum ; of L x S - S x L: mirror
+   new searches (kind, violation, second over first strength): [('quantum', 0.0, 0.48), ('mirror', 0.0, 0.21), ('quantum', 0.0, 0.27), ('quantum', 0.0, 0.22), ('mirror', 0.0, 0.3), ('mirror', 0.0, 0.74), ('mirror', 0.0, 0.17), ('quantum', 0.0, 0.48)]
+4. THREE BODIES, joint tables only: contact sign s = +1 quantum, -1 mirrored, chosen for each pair
+   two contacts, signs +1+1: ZXZ,XYZ,ZYX,XXX = [-1.0, 1.0, 1.0, 1.0], product -1 (read-off answers need +1)
+   two contacts, signs +1-1: ZXZ,XYZ,ZYX,XXX = [-1.0, 1.0, 1.0, 1.0], product -1 (read-off answers need +1)
+   two contacts, signs -1+1: ZXZ,XYZ,ZYX,XXX = [1.0, 1.0, -1.0, 1.0], product -1 (read-off answers need +1)
+   two contacts, signs -1-1: ZXZ,XYZ,ZYX,XXX = [1.0, 1.0, -1.0, 1.0], product -1 (read-off answers need +1)
+   signs 12,23,13 = (1, 1, 1): lowest chance in 12 random rows of five contacts with turns: -0.0000
+   signs 12,23,13 = (1, 1, -1): lowest chance in 12 random rows of five contacts with turns: -0.2138
+   signs 12,23,13 = (1, -1, -1): lowest chance in 12 random rows of five contacts with turns: -0.0000
+   signs 12,23,13 = (-1, -1, -1): lowest chance in 12 random rows of five contacts with turns: -0.2442
+5. KERNEL ZERO ISN'T 'ORDINARY'
+   one arrow body, d=3: K = 1+3a.a' is 0 at a.a' = -1/3, and no fact is ordinary; two bodies: 20 o - 4 is 0 at overlap o = 1/5 and -4 at overlap 0; product kernel of a pair with one arrow reversed: -8 (pairs only as contents), against -4 (all waves as contents)
+   unequal reaction, chance of (+x,-x): -0.13215 and (-x,+x): 0.13215 ; formula -0.13215
+[cpu 23.41 s; AX so far 113.33 s]
 'both' depends on axioms: [propext, Classical.choice, Quot.sound]
 'both_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'erasure_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'keepers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'positive_on_all' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 2.79 s; AX so far 29.3 s]
+[cpu 2.83 s; AX so far 116.16 s]
 'least_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'start_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
-[cpu 6.00 s; AX so far 35.3 s]
+[cpu 5.64 s; AX so far 121.8 s]
+Exchange.lean:285:162: warning: Variable name `v0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Parts.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.exchange_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.86 s; AX so far 127.66 s]
 ALL RAN

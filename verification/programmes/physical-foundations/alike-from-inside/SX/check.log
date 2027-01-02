@@ -61,3 +61,28 @@ exit 0
 'settled_couple' depends on axioms: [propext, Classical.choice, Quot.sound]
 [cpu 0.25 s; SX so far 113.8 s]
 exit 0
+ages: yes along 0; contact along 60 done 0, 1, 2, 3 times; then yes along 0 again: ['1', '5/8', '5/8', '5/8']
+quantum rules: once, or twice with a copy of the pointer between: 5/8 ; twice, nothing copied: 1
+marks of served balls forgotten: contact still definite True ; one-to-one False
+[cpu 0.05 s; SX so far 122.48 s]
+exit 0
+'Age.meet_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.never_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.74 s; SX so far 127.22 s]
+exit 0
+weights on X, on Y, rest even; miss over all angles of question; possible only if weights add up to at most 1
+  linear [(1.049, '0e+00', 'single arrow at phi: 2e-16'), (1.251, '0e+00', 'single arrow at phi: 2e-16'), (1.414, '0e+00', 'single arrow at phi: 3e-16')]
+  cube [(0.996, '0e+00', 'single arrow at phi: 6e-02'), (0.898, '0e+00', 'single arrow at phi: 4e-01'), (0.707, '0e+00', 'single arrow at phi: 7e-01')]
+  fifth [(0.994, '0e+00', 'single arrow at phi: 7e-02'), (0.798, '0e+00', 'single arrow at phi: 5e-01'), (0.354, '0e+00', 'single arrow at phi: 9e-01')]
+  angle law [(1.0, '0e+00', 'single arrow at phi: 6e-02'), (1.0, '0e+00', 'single arrow at phi: 3e-01'), (1.0, '0e+00', 'single arrow at phi: 5e-01')]
+  cos5 [(1.216, '0e+00', 'single arrow at phi: 4e-15'), (1.068, '0e+00', 'single arrow at phi: 4e-15'), (1.41, '0e+00', 'single arrow at phi: 4e-15')]
+  half c+half cube [(1.023, '0e+00', 'single arrow at phi: 3e-02'), (1.074, '0e+00', 'single arrow at phi: 2e-01'), (1.061, '0e+00', 'single arrow at phi: 4e-01')]
+same experiment, no tilt, helper turned to 45 as well: average of the product: {'linear': 1.0, 'cube': 0.25, 'fifth': 0.062, 'angle law': 0.5, 'cos5': 1.0, 'half c+half cube': 0.562}
+first-order equation, largest miss: {'linear': 0.0, 'cube': 1.154, 'fifth': 1.431, 'angle law': 0.556, 'cos5': 0.0, 'half c+half cube': 0.673}
+independent numbers in the single answers: {'linear': 3, 'cube': 10, 'fifth': 21, 'cos5': 21, 'half c+half cube': 10}
+cube from three bodies: True ; letters exclude: True ; XX YY ZZ = -1: True
+  after ZZ=+, helper X=+: rule in the plane kept: True
+  even mixtures, X read, then 45 degrees between X and Y: 0.3536 -0.7071
+[cpu 0.53 s; SX so far 129.05 s]
+exit 0

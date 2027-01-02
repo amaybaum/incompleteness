@@ -105,7 +105,7 @@ theorem pairs_suffice {S : Type*} (V : Submodule ℝ (X → ℝ)) (T : (X × X �
   | smul r a _ p => convert Submodule.smul_mem _ r p using 1; funext p; exact congrFun (map_smul T r (fun q => a (q, p.2))) p.1
 
 /-! ### Ordinary facts -/
-/-- f can be known without anything else changing: knowing it and then asking anything is an admitted count -/
+/-- f is ordinary: the joint count "f, and then an undisturbed plan" is a weighted sum of admitted counts.  That a plan learns f without a trace isn't claimed. -/
 def Ordinary (V : Submodule ℝ (X → ℝ)) (f : X → ℝ) : Prop := ∀ v ∈ V, f * v ∈ V
 omit [Fintype X] in
 /-- contents are alike: no admitted plan tells them apart -/

@@ -1,0 +1,43 @@
+== own.py
+3 contents, 2 looks, no ordinary part: 10 worlds, 32 contacts in all; only exchanges of parts in 10; number = 2*(changes of one body)^2 in 10
+4 contents, 2 looks, no ordinary part: 10 worlds, 44 contacts in all; only exchanges of parts in 10; number = 2*(changes of one body)^2 in 10
+4 contents, 3 looks, no ordinary part: 31 worlds, 884 contacts in all; only exchanges of parts in 31; number = 2*(changes of one body)^2 in 31
+4 contents, 3 looks, ordinary part: 12 worlds, 348 contacts in all; only exchanges of parts in 0; number = 2*(changes of one body)^2 in 0
+square with square: 128 contacts; unlike bodies (4 and 3 contents): 8 contacts, all turns of each: 8
+2-bit body, 3 labels (0, 1, 2): no ordinary part; 8 linear contacts, 0 not an exchange of parts
+3-bit body, 4 labels (0, 1, 2, 4): no ordinary part; 72 linear contacts, 0 not an exchange of parts
+3-bit body, 5 labels (0, 1, 2, 3, 4): no ordinary part; 72 linear contacts, 0 not an exchange of parts
+3-bit body, 5 labels (0, 1, 2, 4, 7): no ordinary part; 1152 linear contacts, 0 not an exchange of parts
+3-bit body, 7 labels (0, 1, 2, 3, 4, 5, 6): no ordinary part; 1152 linear contacts, 0 not an exchange of parts
+== ball.py
+d=2: first order allows 7 directions; 2 turn one body, 5 link (L x S, S x L, L x L: 5). Least violation found at second order 0.2545; smallest chance after t=10: -0.3986, t=20: -0.4583
+control d=3, L x S + S x L (quantum): violation 0.0000; smallest chance after t=10: -0.0000
+control d=3, L x S - S x L (quantum, one body mirrored): violation 0.0000; smallest chance after t=10: -0.0000
+control d=3, L x S alone: reading without reaction: violation 0.8620; smallest chance after t=10: -0.4598
+control d=3, L x S + 1/2 S x L: violation 0.7997; smallest chance after t=10: -0.2807
+d=3: first order allows 33 directions; 6 turn one body, 27 link (L x S, S x L, L x L: 27). Least violation found at second order 0.0000; smallest chance after t=10: -0.0000, t=20: -0.0000
+   blind search 1: violation 0.0000; |L x S| 0.354, |S x L| 0.354, |L x L| 0.000; same hand: 2.000, mirrored: 0.000
+   blind search 2: violation 0.0000; |L x S| 0.354, |S x L| 0.354, |L x L| 0.000; same hand: 2.000, mirrored: 0.000
+   blind search 3: violation 0.0000; |L x S| 0.354, |S x L| 0.354, |L x L| 0.000; same hand: 2.000, mirrored: 0.000
+   blind search 4: violation 0.0000; |L x S| 0.354, |S x L| 0.354, |L x L| 0.000; same hand: 2.000, mirrored: 0.000
+   blind search 5: violation 0.0000; |L x S| 0.354, |S x L| 0.354, |L x L| 0.000; same hand: 2.000, mirrored: 0.000
+   blind search 6: violation 0.0000; |L x S| 0.354, |S x L| 0.354, |L x L| 0.000; same hand: 2.000, mirrored: 0.000
+d=4: first order allows 96 directions; 12 turn one body, 84 link (L x S, S x L, L x L: 84). Least violation found at second order 0.0197; smallest chance after t=10: -0.3967, t=20: -0.4717
+d=5: first order allows 220 directions; 20 turn one body, 200 link (L x S, S x L, L x L: 200). Least violation found at second order 0.0006; smallest chance after t=10: -0.2307, t=20: -0.3638
+== Parts.lean
+'Parts.note_learns_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.slice_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.kernel_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.kernel_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.ordinary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.linking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.exchange_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+0
+== Cut.lean
+'Cut.parts' does not depend on any axioms
+'Cut.corner_not_enough' does not depend on any axioms
+exit 0
+0

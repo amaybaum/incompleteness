@@ -19,12 +19,16 @@ Blanks; a switch acts; then each body is asked X or Z once.
 |---|---|
 | **Decides** | Z₁ decides whether 2 and 3 have the plain contact: X₂ = − exactly if Z₁ = Z₃ = −; X₃ = − exactly if Z₁ = Z₂ = − |
 | **Readable recoil** | X₁ = − exactly if Z₂ = Z₃ = − |
-| **Fires** | Z₁ = Z₂ = − can happen |
 | **Protected** (weak) | no record made on *other* bodies makes both Z and X of a body sure |
 | **Silent** | what two bodies show doesn't depend on the question to the third. Own contents imply it |
 
-*Used silently:* X or Z can be asked freely after the same preparation.
-**Proof.** Let X₃ = −. Then Z₁ and Z₂ are surely −. Protection leaves X₁ open to both answers; take X₁ = +. Z₂ is still surely −, so X₂ = − must be possible. So **(+, −, −) must occur for X, X, X** [Lean `forced_case`]. Settled answers can't give it: X₂ = − means Z₃ = −, X₃ = − means Z₂ = −, and then X₁ = − [Lean `one_must_go`]. This contradiction needs one-way certainties only [Lean, SX `core`].
+*Used silently:* X or Z can be asked freely after the same preparation, and something can occur at all.
+**Fires:** "Z₁ = Z₂ = − can happen". This is no premise of its own: with own contents it follows from those above as soon as anything can occur [Lean, LX `one_must_go'`, `fires_free`].
+**Less is enough, if Fires is taken as a premise.** Two separate savings, not proved together:
+- half of the recoil rule: Z₂ = Z₃ = − makes X₁ = − [Lean, LX `one_way`];
+- protection of the decider alone, with the whole recoil rule [Lean, LX `one_body_enough`]. The record is then X₂ and X₃ = −: it makes Z₁ and X₁ sure. Here Fires can't be dropped [Lean, LX `lone_ok`].
+
+**Proof** (from Fires). Let X₃ = −. Then Z₁ and Z₂ are surely −. Protection leaves X₁ open to both answers; take X₁ = +. Z₂ is still surely −, so X₂ = − must be possible. So **(+, −, −) must occur for X, X, X** [Lean `forced_case`]. Settled answers can't give it: X₂ = − means Z₃ = −, X₃ = − means Z₂ = −, and then X₁ = − [Lean `one_must_go`]. This last step needs one-way certainties only [Lean, SX `core`].
 **The exposing plan.** With own contents, whenever X₃ = −, X₁ tells X₂ while Z₂ is known [Lean `how_exposed`]; ¼ of the runs for fair Z [finite].
 
 **With errors** [Lean `with_errors`]. *Let the three rules for X₁, X₂, X₃ fail in shares ε₁, ε₂, ε₃ of the runs. With own contents, the runs with X₃ = − in which "Z₂ = − and X₂ = X₁" is wrong are at most ε₁+ε₂+ε₃ of all.* For fair Z this means [proof]:
@@ -32,7 +36,8 @@ Blanks; a switch acts; then each body is asked X or Z once.
 - if only the recoil rule fails, some record leaves a lean of at least **1 − 8ε₁** beside a sure Z;
 - open X beside every sure Z therefore needs ε₁ ≥ 1/8. An inhabitant can count this.
 
-**Each premise is needed** [Lean]
+**What happens without a premise** [Lean]. Each of these worlds meets the others and Fires:
+
 | Dropped | World |
 |---|---|
 | Protected | even matter with every recoil readable |
@@ -96,5 +101,5 @@ So protection *can* be a law with own contents, and survive every shield. The ta
 3. Is there a natural law in which a cover like the tape arises, or a natural reason for readable recoil?
 4. Weakly protected worlds with S between 7/3 and 10/3: do any of them survive longer plans?
 
-*Reproduce:* `check.sh` (`switch3.py`, `Switch3.lean`, and the opponent's `../SX/SX.lean`), log `check.log`.
-*Attacked by SX. Corrected: the premise (readable, not lossless or undoable) and what follows from it, the sign argument, the even counter-world, the free numbers and S in section 2, and the credit to published work.*
+*Reproduce:* `check.sh` (`switch3.py`, `Switch3.lean`, and the opponent's `../SX/SX.lean`), log `check.log`. LX's theorems are in `../LX/Mut.lean`, checked there.
+*Attacked by SX. Corrected: the premise (readable, not lossless or undoable) and what follows from it, the sign argument, the even counter-world, the free numbers and S in section 2, and the credit to published work. Lean audit by LX: Fires, half of the recoil rule, protection of the decider alone.*

@@ -1,0 +1,54 @@
+### joint.py
+## 1 mirror: dimensions (preparable, testable, both)
+reciprocal matter, blank helper, start = look: (3, 3, 3)
+the same, and a body with q = p for sure is supplied: (4, 3, 4)
+the same, such bodies also supplied as helpers: (4, 4, 4)
+random one-to-one laws for bodies with three contents, start = look: equal spans in 60 of 60 ; fewer than all functions in 0
+one-to-one marks (also the locks), body alone: supplied stock 1/4,1/2,1/4: (5, 4, 6) ; stock as found by a look, 1/3,1/3,1/3: (4, 4, 4)
+   changes of answer 0-60, 60-120, 0-120: supplied ['1/4', '1/4', '3/4'] found ['1/3', '1/3', '2/3']
+   the part of the supplied stock that looks can see (balance = 1): ['5/2', '7/4', '1/4', '-1/2', '1/4', '7/4']
+## 2 lossy worlds: joint counts of N bodies stay products of single counts
+L4, 3 bodies, contacts, turns, decisions by a body: (True, 405) ; 27 of 64 functions can show at most
+M6, 3 balls, contacts, decisions by a ball: (True, 1536) ; 64 of 216 functions can show at most
+   if the deciding ball keeps its mark: False
+## 3 first test in M6, the record is a ball
+changes 0-60, 60-120, 0-120, 0-0, read off the device balls: ['1/4', '1/4', '3/4', '0']
+fair body: an unused reading along 0 moves its spread by 1/6 ; unused 0 against unused 60: 1/4
+an old record, copied into a third ball, is wrong in old and new ball: 0 0
+a record ball 'yes along 60': chance of yes along 0, 60, 120: ['1', '1', '1'] (a quantum body: 3/4, 1, 3/4)
+## 4 uncopied reading (own contents at most 2)
+M6: ['1/2', '1/2', '1/4', '1/4'] together 1
+quantum theory: ['1/2', '1/2', '5/8', '-1/2'] together 17/8
+## 5 reciprocal matter without the third question: looks (a|b) that can show
+   1 bodies: 3 of 4 ; a.b even in all: True
+   2 bodies: 10 of 16 ; a.b even in all: True
+   3 bodies: 36 of 64 ; a.b even in all: True
+## 6 world of locks, 5 balls, sample of random plans (45 % of the steps try to undo)
+known helper marks (largest difference, successful undoings): ('0', 6642)
+helpers with arbitrary keys, pointers and stores: ('0', 1913)
+## 7 ageing law (BX): a ball counts how often it has served; contact acts on marks only if neither has served
+4 balls, 300 plans of 6 contacts, all answers glanced at: largest difference 0
+uncopied reading: ['1/2', '1/2', '1/4', '1/4'] together 1
+[cpu 4.90 s; JT so far 34.69 s]
+### pattern.py
+columns: ordinary bits | reciprocal matter (= plain contacts of the tape world) | locks | ageing law | lossy marks M6 | quantum theory
+undo an uncopied reading: body sure along A again              1 | 1 | 1 | 5/8 | 1/2 | 1
+copy, keep the copy, undo: body sure along A again             1 | 1/2 | 5/8 | 5/8 | 1/2 | 1/2
+   ... and the kept copy is right                              1 | 1 | 1 | 1 | 1 | 1
+copy, take the copy back, undo: sure along A                   1 | 1 | 1 | 5/8 | 3/4 | 1
+two devices read B, the FIRST is undone: it is blank again     1 | 1 | 0 | 0 | 0 | 1
+   ... then the second too: sure along A                       1 | 1 | 5/8 | 5/8 | 3/4 | 1
+B read, A read, B-reading undone: B-device blank again         1 | 1/2 | 0 | 0 | 0 | 1/2
+[cpu 0.05 s; JT so far 34.74 s]
+### Loss.lean
+'JT.L4_closed' depends on axioms: [propext, Quot.sound]
+'JT.L4_decide' depends on axioms: [propext, Quot.sound]
+'JT.L4_genuine' depends on axioms: [propext, Quot.sound]
+'JT.M6_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JT.M6_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.52 s; JT so far 38.26 s]
+### Mirror.lean
+'JT.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JT.no_first_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JT.back_by_repeating' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.33 s; JT so far 42.59 s]

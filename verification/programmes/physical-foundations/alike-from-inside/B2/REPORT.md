@@ -1,7 +1,7 @@
 # The first test, done exactly: what must become of the old contents (B2)
 
 **Answer.**
-1. *Likeness doesn't hang on how sharp devices are, but on whether the old contents can be got back.* **Excluded class** [Lean `undo`]: finite worlds with one-to-one contacts, where an answer can be copied without touching anything else, and where the same body and device can meet again. There the even mixtures along 0° and 60° can't look alike to somebody with a memory that never acts back, who holds everything the contact touched and knows how often to repeat it. He reads along 60°, copies the answer, lets the two meet again until all is as before, and reads along 120°. The two answers differ in **at least ½** of the runs for one mixture and in **exactly ¼** for the other. No device need be sharp.
+1. *Likeness doesn't hang on how sharp devices are, but on whether the old contents can be got back.* **Excluded class** [Lean `undo`]: finite worlds with one-to-one contacts, where an answer can be copied without touching anything else, and where the same body and device can meet again. There the even mixtures along 0° and 60° can't look alike to somebody with a memory that never acts back, who holds everything the contact touched and knows how often to repeat it. He reads along 60°, copies the answer, lets the two meet again until all is as before, and reads along 120°. The two answers differ in **at least ½** of the runs for one mixture and in **exactly ¼** for the other, if 60° repeats exactly. No device need be sharp.
 2. *There is a small world that passes the first test for the later service of the body* [Lean `wipe_turn`; finite]: six places, one kind of contact, which passes on one answer and **wipes** everything else of the body. Its three even mixtures are different spreads and look alike in every plan, even to devices prepared more sharply than the law allows. But its contact is **a collapse rule written as a contact**: throw the body's state away, hand out a prepared one, turned by the answer. The spread that gives the quantum chances is supplied too, and so are the records. It is consistent, not explanatory.
 3. *Sharp devices matter for the chances.* In this world no contact makes a sharp mark or a link between marks. So from an *independent* stock sharp devices can't arise; a linked stock supplies them. Independence is supplied. Fresh devices of the right kind can't be made either: the stock only runs down.
 4. *The law doesn't select the quantum numbers.* For yes-or-no mixtures, hiding works just as well with many other tables.
@@ -9,8 +9,9 @@
 Words: *even mixture along 0°* (even-0): half prepared as yes along 0°, half as no. *Rational version*: 0°, 60°, 120° with changes of answer ¼, ¼, ¾. *Advantage*: the largest difference in chances that one adaptive plan can produce between two starts. *Demon*: knows all contents. Level: E8 (every continuation the law allows) for one body with independent helpers, unless said otherwise; `undo` is E8 plus a supplied outside memory, not E9.
 
 ## 1. The exclusion and its price
-**`undo`** [Lean]. Hypotheses: finitely many complete contents of body and devices; each contact is one-to-one, always the same, and can be repeated with the same body and device; copying a pointer changes only the memory, so *no* content of body, device or surroundings moves in any run (clean counts aren't enough); the memory lies outside the finite world; everything the contact touched is kept together, and the contact is made exactly (order − 1) more times; ordinary chances of *single* readings (0→60: ¼, 0→120: ¾, 60→120: ¼). Any spread of device contents is allowed, also linked with the body. Not assumed: an inverse contact (repetition supplies it), sharp devices, or a quantum prediction for the unusual plan.
+**`undo`** [Lean]. Hypotheses: finitely many complete contents of body and devices; each contact is one-to-one, always the same, and can be repeated with the same body and device; copying a pointer changes only the memory, so *no* content of body, device or surroundings moves in any run (clean counts aren't enough); the memory lies outside the finite world; everything the contact touched is kept together, and the contact is made exactly (order − 1) more times; ordinary chances of *single* readings (0→60: ¼, 0→120: ¾, 60→120: ¼); **the answer along 60° repeats exactly (60→60: change 0)**. Any spread of device contents is allowed, also linked with the body. Not assumed: an inverse contact (repetition supplies it), sharp devices, or a quantum prediction for the unusual plan.
 *Reason:* after undoing, one and the same contents have given the answer to 60° and give the one to 120°. So ¾ ≤ ¼ + P(60≠120).
+*What repetition carries:* "exactly ¼" rests on it, "at least ½" doesn't. If repetition fails in a share ε of the runs, read "¼ up to ε" [proof]; the two mixtures then still differ by at least ¼ − ε.
 
 **`price`** [Lean], for *any* law, also lossy or with chance. Take any act that leaves a kept answer for 60° with the ordinary chances. If the 0° mixture afterwards shows the same ¼ as the 60° mixture, the contents of the body *or of the later device* have changed in at least **¼** of the runs.
 
@@ -24,7 +25,7 @@ Words: *even mixture along 0°* (even-0): half prepared as yes along 0°, half a
 | chance in the law | kicks by the law | nothing further; the chance is supplied |
 | endlessly many contents | contact that mixes and never comes back | why there is no reversing act [proof only] |
 
-*For 0°, 45°, 90°:* at least √2/4 = 0.354 against (2−√2)/4 = 0.146 [Lean `undo_45`, real weights]; price 0.207 [Lean `price`].
+*For 0°, 45°, 90°:* at least √2/4 = 0.354 against (2−√2)/4 = 0.146, if the middle direction repeats exactly [Lean `undo_45`, real weights]; price 0.207 [Lean `price`].
 
 *Known before* [memory]: 0°, 60°, 120° with ¼, ¼, ¾ is the test of Leggett and Garg at its quantum maximum. Reading, noting and reversing is the step of Deutsch and of the Wigner's-friend arguments; quantum theory escapes because a copied answer spoils the return. New, as far as I know: that the plan separates two even mixtures that should look alike, and the numbers ½ and ¼.
 
@@ -97,7 +98,7 @@ In the finite pilot wave, read–undo without a copy restores everything in ever
 | | `undo` | Lossy marks |
 |---|---|---|
 | true outside | both answers belong to one untouched contents | three different spreads; the old mark is destroyed |
-| established inside | ½ against ¼, by somebody with an outside memory that never acts back | quantum chances; nothing else about the spread |
+| established inside | at least ½ against ¼ (60° repeating exactly), by somebody with an outside memory that never acts back | quantum chances; nothing else about the spread |
 | the step | triangle argument, repetition [Lean] | `wipe_turn`, closure [Lean, finite] |
 | supplied | the silent outside memory; everything touched is kept and meets again the right number of times | the contact; (¼, ½, ¼); an independent stock; the records |
 | better equipment | not needed | likeness survives any device; the chances don't survive a sharp mark |
@@ -122,4 +123,4 @@ In the finite pilot wave, read–undo without a copy restores everything in ever
 
 *Reproduce:* `check.sh`, log `check.log` (`worlds.py`, `worlds2.py`, `starts.py`, `pilot.py`, `pilotall.py`, `carry.py`, `First.lean`).
 
-*Opponent:* BX (`BX/REPORT.md`, points M1 to M6 and S1 to S5). Corrected on its findings: who can carry out `undo`, where the records are, the role of an independent stock, the collapse rule named as such, forced forgetting limited to six lists, real weights and wider forms of `price` and `wipe_turn` in Lean (BX's proofs), the level of the pilot-wave count, and known precursors.
+*Opponent:* BX (`BX/REPORT.md`, points M1 to M6 and S1 to S5). Corrected on its findings: who can carry out `undo`, where the records are, the role of an independent stock, the collapse rule named as such, forced forgetting limited to six lists, real weights and wider forms of `price` and `wipe_turn` in Lean (BX's proofs), the level of the pilot-wave count, and known precursors. Lean audit: LX (`LX/REPORT.md`, M3), the premise of exact repetition.

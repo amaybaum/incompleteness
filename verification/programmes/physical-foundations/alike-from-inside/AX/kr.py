@@ -40,7 +40,7 @@ print("   classification of L x S + S x L:",kind(np.kron(L[2],S[2])+np.kron(S[2]
 Bd=Bl.first(3); l,E,Q=Bl.split(Bd,3); out=[]
 for seed in range(20,20+int(sys.argv[1]) if len(sys.argv)>1 else 28):
     Bl.rng=np.random.default_rng(seed); v,A=Bl.best(E,Q,3,1,500); C,D,R=parts(A); sv=np.linalg.svd(C,compute_uv=False); out.append((kind(A),round(v,4),round(sv[1]/sv[0],2)))
-print("   new searches (kind, violation, second over first strength):",out)
+print("   new searches (kind, violation, second over first strength):",[(a,float(b),float(c)) for a,b,c in out])
 print("4. THREE BODIES, joint tables only: contact sign s = +1 quantum, -1 mirrored, chosen for each pair")
 I=np.eye(4)
 def gen(i,j,s):
@@ -51,7 +51,7 @@ def rot(i,r): M=np.eye(4); M[1:,1:]=r; f=[I,I,I]; f[i]=M; return np.kron(np.kron
 h=lambda *a:np.array([1,*a],float); k3=lambda a,b,c:np.kron(np.kron(a,b),c)
 plus=k3(h(1,0,0),h(1,0,0),h(1,0,0)); e={'1':0,'X':1,'Y':2,'Z':3}; val=lambda s,w:s[16*e[w[0]]+4*e[w[1]]+e[w[2]]]
 for s1,s2 in product((1,-1),repeat=2):
-    st=ex(gen(0,1,s1),np.pi/2) @ ex(gen(1,2,s2),np.pi/2) @ plus; v=[round(val(st,w),3)+0. for w in ("ZXZ","XYZ","ZYX","XXX")]
+    st=ex(gen(0,1,s1),np.pi/2) @ ex(gen(1,2,s2),np.pi/2) @ plus; v=[round(float(val(st,w)),3)+0. for w in ("ZXZ","XYZ","ZYX","XXX")]
     print(f"   two contacts, signs {s1:+d}{s2:+d}: ZXZ,XYZ,ZYX,XXX = {v}, product {round(float(np.prod(v)),3):+.0f} (read-off answers need +1)")
 def lowest(st):
     R=st.reshape(4,4,4); best=1.

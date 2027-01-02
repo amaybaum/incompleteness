@@ -78,3 +78,16 @@ For S: [Stevens, Busch 2014](https://arxiv.org/abs/1311.1462), Theorem 1 [read]:
 **Addition to item 3 above.** Nearer than the sources given there: [Montina, Wolf](https://arxiv.org/abs/2307.03134), Theorem 1 [read]. In a classical model of a qubit, a measurement lowers the entropy of the one maximal-entropy spread that all free turnings keep; so readings don't keep it. They assume a spread of finite entropy and use Leggett–Garg. Different: no distance of the start from a balance. Cite it.
 
 **Searches:** classification of homogeneous cones (two); self-steering and homogeneity; steering with Tsirelson bound (two); complementarity and nonlocality; steering without inequalities; two ensembles and CHSH; Bell at 60°; controlled acts, phase, oracles; helper-made joint readings; sign from a switch (two); reversible measurement, eraser, uncompute (two).
+
+---
+
+# Fourth batch
+
+**F1. S ≤ 2√2 from histories: published.** [Craig, Dowker, Henson, Major, Rideout, Sorkin 2007](https://arxiv.org/abs/quant-ph/0605008), Theorem 2 [read]. *Assumed:* (i) one joint quantal measure (decoherence functional: interference between pairs of histories only) over the answers to **all** settings, with the observed chances as marginals; (ii) *strong positivity* (every matrix D(α_i, α_j) is positive). Then a Hilbert space and the bound follow. Without (ii), pair interference alone allows S = 4. Motive for (ii): it survives putting independent systems side by side. Three-way interference is only speculated about.
+*Where the link comes from isn't explained.* The joint measure is assumed, or derived from quantum theory with commuting distant operators. A causal reason ("quantal screening off") is sought, and its converse "eludes us".
+*What comes out:* [Dowker, Henson, Wallden 2014](https://arxiv.org/abs/1311.6287) [read]: Q1+AB ⊆ this set ⊆ Q1 (Theorems 15, 16). Q1+AB is the set called "almost quantum" [memory]; equality holds for a related, stronger condition with branching measurements (Theorem 21). So: about almost quantum, not exactly quantum.
+
+**F2. Confirmed [read].** [Spekkens 2005](https://arxiv.org/abs/quant-ph/0406166), section IV, eqs. (13)–(36), figure 1: six pure states, as three opposite pairs 60° apart on the Bloch circle. Three even pairs and two even triples give the same mixture; no preparation-noncontextual model exists.
+[Leifer, Pusey 2017](https://arxiv.org/abs/1607.07871), "Is a time symmetric interpretation of quantum theory possible without retrocausality?", Theorem VIII.1: no retrocausality, λ-mediation and time symmetry (with realism and free choice) give a Bell condition in time, which a single qubit violates. Disputed by [Maudlin](https://arxiv.org/abs/1707.08641) [abs].
+
+**F3. Confirmed [read].** [Żukowski, Markiewicz 2021](https://arxiv.org/abs/2003.07464), "Physics and Metaphysics of Wigner's Friends: Even performed pre-measurements have no results", PRL 126, 130402. Giving outcomes to reversible pre-measurements on a GHZ state yields (f₁f₂f₃)² = −1. No locality or free choice is used, but these outcomes must obey the quantum predictions.
