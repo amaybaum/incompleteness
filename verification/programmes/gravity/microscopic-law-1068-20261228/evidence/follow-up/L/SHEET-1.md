@@ -1,0 +1,3 @@
+Question: does Lean accept F3's statements on the reflection law on a finite symmetric multigraph: (1) bijection with the law run backwards as inverse, (2) W, E, P exact and E >= 0, (3) boost symmetry, (4) product Haar measure kept, (5) Theorem 3 (freezing)?
+Prediction: (1),(2),(4),(5) accepted. (3) is FALSE as written: where z_n = 0 the law gives x' = y_n, while the boost needs y_n e^{2ib}. Exact form: the boosted run is a run if and only if z is never 0 or e^{2ib} = 1. A run on every periodic net with L >= 3 breaks it (the 2d neighbours split 1, -1).
+Method: Lean, multiplicity matrix A; net as an instance. Success: no error, no sorry, standard axioms. Stop: 40 s in total.

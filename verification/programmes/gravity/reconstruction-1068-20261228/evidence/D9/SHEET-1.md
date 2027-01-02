@@ -1,0 +1,9 @@
+# SHEET 1 (sealed before calculation)
+**Rules, whole numbers, no wrap.** State (x now, y before). M = (1/3)S, S = sum over 6 neighbours (d = 3).
+- R1 (OI): x' = floor((Sx+1)/3) - y. In d = 1: x' = floor((x_l + x_r + 4x + 1)/3) - y. This is exactly R1 of d = 3 for states that are the same along two axes.
+- R2 (D6 T6): x' = 2x - y + sum over neighbours r(x_z - x_x), r(u) = u/3 rounded, odd.
+- U: the same linear part, real numbers, not rounded.
+**Energy** E = sum(x^2 + y^2 - x My), density e = E/V; for a wave of amplitude A: e = A^2 sin^2 w, 2cos w = symbol of M. Why this one: exactly kept by U (L2, D7). **Starts** d = 1: L = 4096, wave number m = 127, 63, 31, 15 (length 32, 65, 132, 273), travelling, rounded to nearest. d = 3: side 48, wave vector (2,1,1)*2pi/48, rounded with independent random dither. Nothing is observed from inside; no gravity.
+**Paper predictions.** (i) dE = sum eps (x' - y), eps = residue/3. (ii) If residues act as independent fair kicks: e grows by s2 per tick, s2 = 2/27 = 0.0741 (R1), 2d*2/27 (R2: 0.148 in d = 1, 0.444 in d = 3). (iii) d = 3: variance of x grows by 0.758*s2 = 0.0562 per tick (R1). (iv) Waves with A w < 1/2 don't move (d = 1, both rules). (v) wave amplitude itself (projection on the free wave) stays although e grows.
+**Measured.** e(t); overlap O(t) = projection of (x,y) on the free wave divided by its start. A in {0.5,1,2,5,10,30,100,300,1000,3000}. T = 5 periods for O; heat rate from a fit over t = 1000..4000 for A = 10, 100, 1000 at m = 63.
+**Rules of decision.** Heating "confirmed as random kicks" if the rate is within 10% of (ii) in d = 1 and d = 3; "cancels" if below 20% of it. Wave "moves" if |O - 1| < 0.5 after 1 and after 5 periods. Control U: e constant to 1e-9 and |O-1| < 1e-6, otherwise void. Identity (i) must hold exactly in whole numbers (3 dE = sum residue*(x'-y)).

@@ -1,0 +1,12 @@
+AngleLawMeasure.lean:177:12: error(lean.unknownIdentifier): Unknown identifier `measurePreserving_div_left`
+AngleLawMeasure.lean:140:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (100000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+AngleLawMeasure.lean:192:8: error: (kernel) unknown constant 'AngleLaw.step_preserves'
+'AngleLaw.step_preserves' does not depend on any axioms
+'AngleLaw.step_preserves_haar' depends on axioms: [propext, AngleLaw.step_preserves_haar, Classical.choice, Quot.sound]
+'AngleLaw.density_stationary' depends on axioms: [propext, AngleLaw.step_preserves_haar, Classical.choice, Quot.sound]
+'AngleLaw.gibbs_stationary' depends on axioms: [propext, AngleLaw.step_preserves_haar, Classical.choice, Quot.sound]
+[cpu 8.355s rc=1; L used 46.406 of 60]

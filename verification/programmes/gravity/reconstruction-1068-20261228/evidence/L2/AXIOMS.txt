@@ -1,0 +1,56 @@
+L2/Theorem1.lean:622:28: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+L2/Theorem1.lean:632:47: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+L2/Theorem1.lean:649:20: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+L2/Theorem1.lean:651:86: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [P, Y, Prod.fst_sum, Prod.fst_add, Prod.smul_fst, Finset.sum_apply, Pi.smul_apply, Pi.single_apply,
+    smul_eq_mul, mul_ite, mul_one, mul_zero, smul_zero, add_zero, Pi.zero_apply, Finset.sum_ite_eq, Prod.fst_sub,
+    Pi.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+L2/Theorem1.lean:653:20: warning: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [P, Y, Prod.fst_sum, Prod.fst_add, Prod.smul_fst, Finset.sum_apply, Pi.add_apply, Pi.smul_apply,
+    Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, smul_zero, add_zero, Finset.sum_ite_eq, Prod.fst_sub,
+    Pi.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+L2/Theorem1.lean:657:86: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [P, Y, Prod.snd_sum, Prod.snd_add, Prod.smul_snd, Finset.sum_apply, Pi.smul_apply, Pi.single_apply,
+    smul_eq_mul, mul_ite, mul_one, mul_zero, smul_zero, zero_add, Pi.zero_apply, Finset.sum_ite_eq, Prod.snd_sub,
+    Pi.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+L2/Theorem1.lean:659:20: warning: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [P, Y, Prod.snd_sum, Prod.snd_add, Prod.smul_snd, Finset.sum_apply, Pi.add_apply, Pi.smul_apply,
+    Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, smul_zero, zero_add, Finset.sum_ite_eq, Prod.snd_sub,
+    Pi.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+L2/Theorem1.lean:774:10: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+L2/Theorem1.lean:786:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+L2/Theorem1.lean:923:48: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+'Rounded.no_conserved_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounded.rounded_rule_no_conserved_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounded.OI_rule_no_conserved_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounded.linear_rule_conserves_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounded.step_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 18.91s rc=0; L2 used 110.16 of 260]

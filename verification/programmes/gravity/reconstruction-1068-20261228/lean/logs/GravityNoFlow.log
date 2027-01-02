@@ -1,0 +1,7 @@
+'GravityNoFlow.no_sqrt_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityNoFlow.period_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityNoFlow.no_half_step_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityNoFlow.no_half_step_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityNoFlow.no_half_step_lattice_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityNoFlow.no_flow_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 16.908s rc=0; RERUN used 221.35 of 330]

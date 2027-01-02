@@ -1,0 +1,12 @@
+sphere 1.0 0.9999999999999912
+1 0.0 num 0.000000 formula 0.000000
+1 0.5 num 0.000000 formula 0.000000
+2 0.0 num 0.000000 formula 0.000000
+2 0.5 num 1.256637 formula 1.256637
+3 0.0 num 0.000000 formula 0.000000
+3 0.5 num 1.346397 formula 1.346397
+4 0.0 num 0.000000 formula 0.000000
+4 0.5 num 1.047198 formula 1.047198
+finite 2 0.1 centre: K_true/K = 0.9997680655232386
+finite 2 0.3 centre: K_true/K = 0.9949884622236314
+[cpu 0.105s rc=0; A used 0.789 of 210]

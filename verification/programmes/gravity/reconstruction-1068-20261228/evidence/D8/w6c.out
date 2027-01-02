@@ -1,0 +1,7 @@
+0.1 sector 1 M/m 0.09647 loc 1.000 res 2e-16 c_in^2 1.8440 loc 1.000 res 2e-16
+0.1 sector -1 M/m 0.87958 loc 1.000 res 9e-11 c_in^2 0.9099 loc 1.000 res 6e-16
+0.05 sector 1 M/m 0.05127 loc 1.000 res 4e-16 c_in^2 1.9082 loc 1.000 res 2e-16
+0.05 sector -1 M/m 0.91802 loc 1.000 res 1e-11 c_in^2 0.9555 loc 1.000 res 4e-16
+0.025 sector 1 M/m 0.02645 loc 1.000 res 1e-15 c_in^2 1.9396 loc 1.000 res 4e-16
+0.025 sector -1 M/m 0.93813 loc 0.999 res 1e-13 c_in^2 0.9779 loc 1.000 res 1e-15
+[cpu 24.53s rc=0; D8 used 98.761 of 150]

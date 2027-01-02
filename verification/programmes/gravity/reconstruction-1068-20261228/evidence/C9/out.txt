@@ -1,0 +1,8 @@
+tick 0 mean x2,g1,g2 [6.677e+00 3.380e-01 5.000e-03] scatter of mean [0.008 0.017 0.031]
+tick 50 mean x2,g1,g2 [14.911  0.037  0.149] scatter of mean [0.618 0.046 0.149]
+tick 100 mean x2,g1,g2 [25.717  0.051  0.108] scatter of mean [2.558 0.056 0.131]
+tick 200 mean x2,g1,g2 [73.16   0.164  0.575] scatter of mean [9.575 0.169 0.328]
+step 1 ratio of mean squares Ebar/E 0.153 gain/tick 0.0743 0.0743
+step 8 ratio of mean squares Ebar/E 0.707 gain/tick 0.0743 0.0743
+step 100 ratio of mean squares Ebar/E 0.991 gain/tick 0.0745 0.0745
+[cpu 2.398s rc=0; C9 used 2.398 of 15]

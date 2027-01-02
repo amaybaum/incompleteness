@@ -1,0 +1,31 @@
+== A L 48 ticks 2000
+one   start/cell    6.2565 end  154.0550 rate  0.07390 pred  0.07407 scatter 0.00023 var/pred  0.99 mean w2 1.0000 total 691918->17037249
+a     start/cell    4.7765 end    4.8565 rate  0.00004 pred  0.00000 scatter 0.00011 var/pred  1.06 mean w2 0.1667 total 528245->537091
+flat  start/cell    4.8242 end    5.0391 rate  0.00011 pred  0.00000 scatter 0.00017 var/pred  1.06 mean w2 0.5204 total 533518->557286
+F1    start/cell    4.9353 end   23.3739 rate  0.00922 pred  0.00926 scatter 0.00008 var/pred  1.07 mean w2 0.0527 total 545808->2584972
+F3    start/cell    4.5992 end    6.8381 rate  0.00112 pred  0.00116 scatter 0.00006 var/pred  1.07 mean w2 0.0051 total 508638->756238
+F7    start/cell    3.9846 end    4.2184 rate  0.00012 pred  0.00014 scatter 0.00005 var/pred  1.14 mean w2 0.0006 total 440670->466523
+S3    start/cell    4.5729 end    4.5013 rate -0.00004 pred  0.00000 scatter 0.00006 var/pred  1.09 mean w2 0.0050 total 505729->497809
+S7    start/cell    3.9802 end    3.9252 rate -0.00003 pred  0.00000 scatter 0.00005 var/pred  1.15 mean w2 0.0006 total 440178->434095
+residues: activity, corr x,z,diag,time (mean over ticks) [ 9.999e-01 -0.000e+00 -0.000e+00 -1.000e-04  0.000e+00] last [ 9.991e-01 -4.000e-04  2.300e-03  2.700e-03  2.100e-03]
+== B L 64 ticks 20
+one   start/cell    0.6942 end    0.8482 rate  0.00770 pred  0.07407 scatter 0.00014 var/pred 52.09 mean w2 1.0000 total 181972->222345
+a     start/cell    0.6626 end    0.6434 rate -0.00096 pred  0.00000 scatter 0.00013 var/pred  3.56 mean w2 0.1667 total 173694->168661
+flat  start/cell    0.6788 end    0.6602 rate -0.00093 pred  0.00000 scatter 0.00014 var/pred  2.94 mean w2 0.5204 total 177948->173078
+F1    start/cell    0.6564 end    0.6584 rate  0.00010 pred  0.00926 scatter 0.00013 var/pred  0.84 mean w2 0.0527 total 172074->172599
+F3    start/cell    0.5609 end    0.5425 rate -0.00092 pred  0.00116 scatter 0.00011 var/pred  3.43 mean w2 0.0051 total 147039->142220
+F7    start/cell    0.3175 end    0.3035 rate -0.00070 pred  0.00014 scatter 0.00007 var/pred  0.88 mean w2 0.0006 total 83224->79568
+S3    start/cell    0.5588 end    0.5377 rate -0.00106 pred -0.00000 scatter 0.00011 var/pred  4.12 mean w2 0.0050 total 146484->140949
+S7    start/cell    0.3167 end    0.3025 rate -0.00071 pred -0.00000 scatter 0.00007 var/pred  0.93 mean w2 0.0006 total 83031->79289
+residues: activity, corr x,z,diag,time (mean over ticks) [0.1262 0.0031 0.0027 0.002  0.0027] last [0.1991 0.0064 0.0047 0.0034 0.0037]
+== B L 64 ticks 200
+one   start/cell    0.6942 end   12.4197 rate  0.05863 pred  0.07407 scatter 0.00012 var/pred 941.05 mean w2 1.0000 total 181972->3255759
+a     start/cell    0.6626 end    0.5259 rate -0.00068 pred  0.00000 scatter 0.00006 var/pred  6.05 mean w2 0.1667 total 173694->137851
+flat  start/cell    0.6788 end    0.5311 rate -0.00074 pred  0.00000 scatter 0.00009 var/pred  3.61 mean w2 0.5204 total 177948->139234
+F1    start/cell    0.6564 end    2.0093 rate  0.00676 pred  0.00926 scatter 0.00005 var/pred 137.10 mean w2 0.0527 total 172074->526716
+F3    start/cell    0.5609 end    0.6264 rate  0.00033 pred  0.00116 scatter 0.00003 var/pred 23.25 mean w2 0.0051 total 147039->164207
+F7    start/cell    0.3175 end    0.2819 rate -0.00018 pred  0.00014 scatter 0.00002 var/pred 14.09 mean w2 0.0006 total 83224->73892
+S3    start/cell    0.5588 end    0.4392 rate -0.00060 pred -0.00000 scatter 0.00003 var/pred 13.66 mean w2 0.0050 total 146484->115135
+S7    start/cell    0.3167 end    0.2581 rate -0.00029 pred -0.00000 scatter 0.00002 var/pred 13.29 mean w2 0.0006 total 83031->67665
+residues: activity, corr x,z,diag,time (mean over ticks) [0.8059 0.0014 0.0012 0.0009 0.0017] last [ 9.995e-01 -5.000e-04  7.000e-04 -1.400e-03  3.100e-03]
+[cpu 8.775s rc=0; D14 used 12.953 of 60]

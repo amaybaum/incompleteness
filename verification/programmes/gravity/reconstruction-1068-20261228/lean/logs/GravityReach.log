@@ -1,0 +1,5 @@
+'GravityReach.symbol_second_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityReach.speed_le_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityReach.wave_speed_le_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityReach.speed_eq_reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.588s rc=0; RERUN used 239.422 of 400]

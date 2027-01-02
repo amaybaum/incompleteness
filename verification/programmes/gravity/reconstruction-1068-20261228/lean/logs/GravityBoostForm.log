@@ -1,0 +1,7 @@
+'GravityBoostForm.boost_form_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityBoostForm.no_exact_boost_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityBoostForm.mean_square_continuous_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityBoostForm.no_exact_boost_form_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityBoostForm.boost_misfit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityBoostForm.misfit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 9.802s rc=0; RERUN used 231.152 of 330]

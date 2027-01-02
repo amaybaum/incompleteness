@@ -1,0 +1,2 @@
+# K3 sheet 5 (exploratory, after an unexpected result)
+Unexpected: S3's early death of order 2 (209 ticks at q=64) appears only when the stored carries start random; with carries zero the wave lives > 1500 ticks. Question: how long with zero carries, order 0, 1, 2, q=64 and 128, up to 7000 ticks? Prediction: order 2 still dies before order 0 (heat is larger in total), but later than 1500. Stop 20 s.

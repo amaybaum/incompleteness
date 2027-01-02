@@ -1,0 +1,7 @@
+# SHEET 1 (K1), written before the run
+A. Own program for N(T) (polynomial dictionary/convolution via integer matrices, first component = coefficient of tau^0, second of tau^1, tau^T a = U_{T-1} a tau - U_{T-2} a). Question: does the minimum of N(T) per block grow, incl. composite q = 4, 6, 9, and T = q^m, q^m +- 1? Characters: cell, 1+tau, random 3x3. Prediction: grows >= 1.5 per level. S1's numbers 16, 80, 400, 2000 (q=3,d=2) must be reproduced. Control that must fail to grow: d=1, a = tau - 1/z (sliding).
+B. Attack on "no waves remain": S1's corollary 2 only treats correlations start <-> T. Late-late: M(T,s) = min over all shifts n and all units c of N(tau^T (1 + c z^n tau^s)). Prediction (my own uniform version of theorem A): grows with T for each s, 0<=s<=T, minimum over s too. Control that must drop: T=-P, s=2P (start in the middle): <= 4 cells at n=0, c=1.
+C. Attack on theorem B ("at ONE time the law of x_t ... mixing => x=0"): x_t(n) = (h(n1-t)-h(n1+t)) c(n2). Prediction: exact integer solution, bounded by 1, x_0=0 for all n, x not 0. So the theorem as stated is false.
+D. Example E: digits, rule, and power in the 16 sign combinations of the fundamental. Prediction: solves the rule; cone component has the predicted (k, omega); only 2 of 16 fundamental components (1/8 of their power) lie on the cone, the other 14 have EQUAL strength.
+E. d=3 q=2 and q=3 small, box doubling: N independent of box.
+Success/stop: 40 s in total; no refit.

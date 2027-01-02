@@ -1,0 +1,24 @@
+mode run n 3 N drift 3.9968028886505635e-15 E(0) [6.61622337e-30 1.22121399e-29]
+kind 1 k 0.026 loss 8.707e-10 loss/(T k^2n) 0.045 cap 4.64e-07 dw/k^2 -0.0000 +- 0.0000 free curv 3.360
+kind 1 k 0.052 loss 5.804e-08 loss/(T k^2n) 0.047 cap 2.97e-05 dw/k^2 -0.0000 +- 0.0001 free curv 3.254
+kind 1 k 0.079 loss 6.717e-07 loss/(T k^2n) 0.048 cap 3.37e-04 dw/k^2 -0.0001 +- 0.0001 free curv 3.102
+kind 1 k 0.105 loss 3.756e-06 loss/(T k^2n) 0.047 cap 1.89e-03 dw/k^2 -0.0002 +- 0.0001 free curv 2.928
+kind 1 k 0.157 loss 4.672e-05 loss/(T k^2n) 0.052 cap 2.15e-02 dw/k^2 -0.0002 +- 0.0001 free curv 2.577
+kind 1 k 0.209 loss 2.638e-04 loss/(T k^2n) 0.052 cap 1.20e-01 dw/k^2 -0.0002 +- 0.0001 free curv 2.267
+kind 1 k 0.262 loss 9.867e-04 loss/(T k^2n) 0.051 cap 4.56e-01 dw/k^2 -0.0001 +- 0.0003 free curv 2.009
+kind 1 k 0.314 loss 3.186e-03 loss/(T k^2n) 0.055 cap 1.35e+00 dw/k^2 0.0001 +- 0.0003 free curv 1.797
+kind 1 k 0.367 loss 7.663e-03 loss/(T k^2n) 0.053 cap 3.38e+00 dw/k^2 0.0002 +- 0.0003 free curv 1.621
+kind 1 k 0.445 loss 2.503e-02 loss/(T k^2n) 0.054 cap 1.06e+01 dw/k^2 0.0015 +- 0.0004 free curv 1.411
+  slope over k up to 0.445: 6.063538216132358
+kind 2 k 0.026 loss 1.407e-09 loss/(T k^2n) 0.073 cap 4.64e-07 dw/k^2 0.0000 +- 0.0000 free curv 1.113
+kind 2 k 0.052 loss 8.736e-08 loss/(T k^2n) 0.071 cap 2.97e-05 dw/k^2 -0.0001 +- 0.0001 free curv 1.109
+kind 2 k 0.079 loss 9.897e-07 loss/(T k^2n) 0.070 cap 3.37e-04 dw/k^2 -0.0000 +- 0.0001 free curv 1.102
+kind 2 k 0.105 loss 5.655e-06 loss/(T k^2n) 0.071 cap 1.89e-03 dw/k^2 0.0000 +- 0.0001 free curv 1.093
+kind 2 k 0.157 loss 6.513e-05 loss/(T k^2n) 0.072 cap 2.15e-02 dw/k^2 0.0001 +- 0.0001 free curv 1.067
+kind 2 k 0.209 loss 3.651e-04 loss/(T k^2n) 0.072 cap 1.20e-01 dw/k^2 0.0001 +- 0.0003 free curv 1.035
+kind 2 k 0.262 loss 1.490e-03 loss/(T k^2n) 0.077 cap 4.56e-01 dw/k^2 0.0006 +- 0.0003 free curv 0.999
+kind 2 k 0.314 loss 4.446e-03 loss/(T k^2n) 0.077 cap 1.35e+00 dw/k^2 0.0009 +- 0.0002 free curv 0.960
+kind 2 k 0.367 loss 1.034e-02 loss/(T k^2n) 0.071 cap 3.38e+00 dw/k^2 0.0010 +- 0.0005 free curv 0.921
+kind 2 k 0.445 loss 3.631e-02 loss/(T k^2n) 0.078 cap 1.06e+01 dw/k^2 0.0016 +- 0.0004 free curv 0.863
+  slope over k up to 0.445: 6.0297822473539044
+[cpu 2.532s rc=0; D6 used 7.372 of 150]

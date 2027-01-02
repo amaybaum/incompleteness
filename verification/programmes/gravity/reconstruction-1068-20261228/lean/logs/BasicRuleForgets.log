@@ -1,0 +1,24 @@
+BasicRuleForgets.lean:59:0: warning: automatically included section variable(s) unused in theorem `BasicRuleForgets.Ax.ge`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+BasicRuleForgets.lean:138:64: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+BasicRuleForgets.lean:217:52: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [co, hop, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BasicRuleForgets.lean:233:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BasicRuleForgets.lean:233:46: warning: Unused tactic linter: `(exact absurd ⟨‹_›, ‹_›⟩ h)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BasicRuleForgets.lean:373:10: warning: `AddMonoidHom.finset_sum_apply` has been deprecated: Use `AddMonoidHom.finsetSum_apply` instead
+'BasicRuleForgets.fronts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BasicRuleForgets.box_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 11.62s rc=0; RERUN used 342.883 of 400]

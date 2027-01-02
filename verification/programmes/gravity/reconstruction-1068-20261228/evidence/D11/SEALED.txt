@@ -1,0 +1,14 @@
+549741d71d4d137d6c78672e452d2a415953bf244fe1f3e545185ad8060853da  SHEET-1.md
+20f68f4f2ee2b30a1950d78df73d64b50d52b8113f6cd1d158e7364bfd6d653e  SHEET-2.md
+Mon Dec 28 16:22:53 UTC 2026
+05a855dfb9ebc55e527f75cd64dbd7dd93ddb21d9c573365a1ba22dde4ac3d80  SHEET-3.md
+Mon Dec 28 16:23:33 UTC 2026
+Note Mon Dec 28 16:24:28 UTC 2026: sealed 2% limit missed by run seed 21 (speeds 2.0-5.7% high). Diagnostic, not sealed as a test: same law, waves (0,2,0),(1,1,1) only, heights 0.04 and 0.12 (does the shift grow with height?)
+8cb62661d8b15b98b80648ced66471e505c8a8446f5343343e280d4604c91fef  SHEET-4.md
+Mon Dec 28 16:26:47 UTC 2026
+Note Mon Dec 28 16:27:45 UTC 2026: the three runs of sheet 4 hit the 12 s limit without output; repeated with the same law, seeds and limits in C (gas.c)
+e34596c6bc2c716e481ebfb6d77f153a4ea71555dac69a825e1815416bcfc3ad  SHEET-5.md
+Mon Dec 28 16:28:19 UTC 2026
+3c7ffb75dcb59c87dd0bd573da60c2e2df83859670bb3cd4debcdafe533ca4e8  SHEET-6.md
+Mon Dec 28 16:29:05 UTC 2026
+Note Mon Dec 28 16:29:42 UTC 2026: control of sheet 2 was flawed: an exactly plane start stays plane without carry, so its long-wave heat is 0 by symmetry. Repeated with 0/1 random roughness on x and y (same limits), 4 seeds

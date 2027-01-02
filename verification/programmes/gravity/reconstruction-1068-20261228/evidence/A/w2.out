@@ -1,0 +1,4 @@
+World2 K_eff: L*phi0/(4*gamma*(L - R))  L->oo: phi0/(4*gamma)
+World4 dE/(kappa dA) at fixed q: 1/(8*pi*r*G(r))
+G=mu/r: 1/(8*pi*mu)   Phi= -r*b(r)/mu
+[cpu 0.481s rc=0; A used 0.684 of 210]

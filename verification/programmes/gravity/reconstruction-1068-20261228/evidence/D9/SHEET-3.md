@@ -1,0 +1,5 @@
+# SHEET 3 (sealed before calculation; written after sheets 1 and 2 were run)
+**Why.** Two predictions of sheets 1 and 2 failed as worded: var x grew faster than 0.0562 per tick, and t*/q^2 wasn't constant. Suspected cause: in a finite box of V cells two single waves, k = 0 and the chessboard, have no restoring force. Each adds s2 t^3/(3V) to var x (total mean drift for k = 0).
+**T1.** R1, d = 3, side 48, A = 10, as before. Take the k = 0 and chessboard parts out of x. Prediction: var x grows by 0.758*s2 = 0.0562 per tick within 10% (fit t = 100..400).
+**T2.** Wrap as in sheet 2, side 64, wave (3,3,3)*2pi/64, A = q/8, q = 24, 34, 48, two starts each. Here the t^3/V terms stay below the t term. Prediction: t*/q^2 equal within a factor 1.5 (means over starts), between 0.1 and 0.5.
+**T3.** Heat per wave, d = 1, L = 4096, A = 300, m = 63, t = 2000. Energy per wave divided by t, averaged over |k| in (0.01,0.05), (0.05,0.2), (0.2,0.8), (0.8,3.14), without the start wave and its two neighbours: prediction R1: s2 = 0.074 in every band; R2: s2*(2-2cos k), averaged over the band. Pass: within 30% (first band: few waves, 50%).

@@ -1,0 +1,5 @@
+# Sheet 2 (decisive runs; pilot seen: E, P exact to 1e-10; no friction visible; fit of the control not usable because the window was too long)
+Question: loss rate Gamma(k,T) in d = 3 (T = 1.0, 1.5; ordering ends near 2.2) and d = 2 (T = 0.4, 0.6; order ends near 0.89), two boxes each.
+Method: joint fit of exp(-Gamma t)cos(wt+phase) over the two independent chequerboard copies, equivalent directions and seeds; error = scatter between seeds/copies. Write Gamma = nu |k|^2/2.
+Predictions: (1) p = dlnGamma/dlnk between 2 and 4 for the law, FAIL if p < 1.5; (2) control (5 % of cells copy x_before): wave momentum is lost at 2*0.05 per tick, so Gamma = 0.05 at every k with w > 0.05, within 40 %, p = 0 +- 0.3; (3) Gamma(T=1.5)/Gamma(T=1.0) at least 2.25 (T^2), my guess 5 (T^4); same in d = 2 for 0.6/0.4: at least 2.25; (4) speed axis against diagonals equal within 0.5 % after dividing by the lattice formula cos w = mean cos k_i; speed below the T = 0 value by a few per cent at most; (5) nu axis = nu diagonal within 50 % at equal |k|; (6) two boxes agree within 2 errors at equal k.
+Stop: at most 75 s for all runs.

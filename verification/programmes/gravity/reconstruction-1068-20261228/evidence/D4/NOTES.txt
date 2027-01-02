@@ -1,0 +1,1 @@
+br.py: symbolic version too slow (killed at 60 s); replaced by spectral br2.py, same test

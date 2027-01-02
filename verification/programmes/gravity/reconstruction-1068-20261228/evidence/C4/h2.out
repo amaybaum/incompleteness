@@ -1,0 +1,9 @@
+warm axis A 20 periods 1 scatter 0.00806 paper 0.00899 mean 0.00084 +- 0.00116 mean heat 0.7977
+warm axis A 20 periods 4 scatter 0.02461 paper 0.02375 mean -0.00225 +- 0.00355 mean heat 3.2197
+warm axis A 60 periods 1 scatter 0.00190 paper 0.00241 mean 0.00013 +- 0.00027 mean heat 0.0886
+warm axis A 60 periods 4 scatter 0.00475 paper 0.00514 mean -0.00096 +- 0.00068 mean heat 0.3577
+cold oblique A 20 periods 1 scatter 0.04047 paper 0.00101 mean -0.00265 +- 0.00584 mean heat 0.0165
+cold oblique A 20 periods 4 scatter 0.08071 paper 0.00202 mean 0.00531 +- 0.01165 mean heat 0.0650
+cold oblique A 60 periods 1 scatter 0.01398 paper 0.00033 mean -0.00064 +- 0.00202 mean heat 0.0018
+cold oblique A 60 periods 4 scatter 0.03043 paper 0.00066 mean 0.00371 +- 0.00439 mean heat 0.0072
+[cpu 7.427s rc=0; C4 used 15.902 of 40]

@@ -1,0 +1,4 @@
+SHEET-3. Result so far: with PAIR, g N = 1.6 at |a| = 5 and 4.0 at 10: prediction of sheet 2 fails. Suspected cause: 3 % unmatched cells, which stay unturned (error about 4 times their non-uniform part).
+Counting argument (before the runs): vectors of equal length N in n numbers have density ~ N^(-1/2) on a sphere of dimension n-1. So nearest distance^2 ~ N^(1/(n-1)): N^0.2 for six numbers, N^0.25 if the sum is kept too. So lifetime should grow like N^0.8 or N^0.75, a bit slower than N.
+Runs: NEAR-S (nearest, sum and length kept, NOT one-to-one), NEAR (nearest, only length kept, NOT one-to-one) at |a| = 5, 10, 20, 40; PAIR with cut |d|^2 <= 44 at |a| = 10.
+Prediction: g/(e2/N) constant within 1.5; e2 grows by 2^0.4 = 1.3 (NEAR), 2^0.5 = 1.4 (NEAR-S) per doubling of |a|; PAIR at cut 44 has g clearly below 0.039 at |a| = 10.

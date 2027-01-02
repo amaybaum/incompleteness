@@ -1,0 +1,18 @@
+# KF4: working (own notation; k.c, an.py, lin.py, en.py; 12.6 of 25 s)
+**1. Counting rule.** For fixed x let R(E,P): F(E,P) -> F(E,-P) be the rank map on partnered states, identity on the others. R(E,-P) is its inverse, so (Theta T)^2 = 1: one-to-one. Holds for any even e, odd s, finite Omega. No global choice: each cell uses its own list; clock and updating are uniform.
+Shift x -> x+c: p(y) as an integer fixes y when q is coprime to 2d, so there are no ties. For q = 6, 8 (wrapped states) tied values ordered "by y" break the shift in 1 to 2 % of the listed states. Reflection x -> -x (with label l -> g-1-l): broken by one label when a-b is odd (2 to 3 % of small-table states). Repair on paper: round (a-b)/2 up if the larger list has P > 0, down if P < 0.
+**2. Linear skeleton (new).** b = z kappa/(1+z kappa). Reversed ranks on the symmetric weight mean p' = p - 2b(p+D), D' = p+D+p', i.e. **y' = y + (2b/z)(p+D)**: a linear reflection keeping p^2/z + kappa D^2 and p+D (an elastic collision). Write u = p + z e, e in [-1/2,1/2) = place inside the label list. Then the rank rule maps u by the exact reflection, so p' has rounding error -z(e'-e): a total time difference.
+Linear 3x3 mode problem in (y,x,D): kept positive form G; frequency depends on k only through C(k); speed factor 0.8944, 0.970, 0.926 for (z,kappa) = (4,1), (4,4), (6,1). A momentum-keeping error meets the sound mode with weight |l.u| = k/8 (z=4). Noise power k^2 (coupling) times w^2 (time difference) = k^4.
+Fluctuation-dissipation: Gamma = r/T, r = noise growth of |a|^2. (Heuristic: stationarity plus white-in-time beyond the window.)
+**3. Measurements, d=2, noise method.** Ideal wide list: Gamma T/k^4 = 0.0071-0.0091 for k = 0.1 to 0.8, T = 250 and 4000, L = 32 and 64. Real rule, excess over 0.008 k^4/T divided by k^2:
+| T | W | excess/k^2 (k=0.1 to 0.4) | times T W^2 |
+|---|---|---|---|
+| 250 | 2.8 | 1.1 to 1.9e-6 | about 0.003 |
+| 250 | 1.4 | 4 to 7e-6 | about 0.003 |
+| 1000 | 2.8 | 0.2 to 1e-6 | 0.002 to 0.008 |
+So Gamma = 0.008 k^4/T + about 0.003 k^2/(T W^2), W^2 = T/(2 kappa z^2). Three points: a fit, not a proof.
+Seeded decay T=250, kappa=1, L=32 / 64: wavelength 16: 8e-7 / 5 to 10e-7; wavelength 8: 9.1e-6 / 8.7e-6. Control (same order): 3.2e-4 / 2.7e-4 (flat). E identical in every run; 200 ticks backwards: 0 differences, also with 908 rejections.
+**4. Theorem 2 reworked.** Fixed x: change of E and P = sum over n of functions of (y_n,w_n), each constant, each constant 0 by averaging over a bijection (s odd). Neighbour n of the single displaced cell: y=0, eps=0, energy e(a); any v != 0 costs (2d-1)e(v)+e(a-v) > e(a), d >= 2. So y'=0, eps=0, pi rises by 2s(a); impossible at the extreme pi. Correct. Extension: a register that afterwards streams to a neighbour doesn't help (sums unchanged).
+Loophole: momentum only modulo M: Omega = Z_M, eps = 0. For each y with h(y)=E there is exactly one D, so both lists have equal length and E and P mod M are exact always. Useless: the free register swallows the wave momentum. Others: register energy coupled to x; joint updates of several cells; infinite Omega; s = 0 on all smallest steps.
+**5. Digits.** F4's own numbers: E-with-label 8*89-3 = 709, D_P 30, two angles 92 to 128: 831 to 867, not 600 to 850. With 3.: nu = 0.006/(T W^2) = 1e-27 needs T about 2e13, but rejections (F4's law, f=8, W=7e6) need T = 72 W^2 = 3.5e15 (52 digits): angle 31 each, D_P 30, E-with-label 477: about 570. Other f (5 to 10): 560 to 590, IF the prefactor 100 doesn't depend on f (untested).
+Area law: cube of side 1 Planck length: 6/4 nat = 2.2 digits; side^2 = 6 sigma l_P^2, sigma=1: 9 nat = 13 digits. 570 digits need a side of about 16 Planck lengths.

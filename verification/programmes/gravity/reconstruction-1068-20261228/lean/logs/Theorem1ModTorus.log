@@ -1,0 +1,4 @@
+'RoundedMod.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedMod.torus_no_conserved_quantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedMod.torus_window_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.26s rc=0; RERUN used 218.95 of 330]

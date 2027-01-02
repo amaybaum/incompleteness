@@ -1,0 +1,4 @@
+# Sheet D8-3
+Results so far: W7 failed its sealed expectation (split 0.204(10) at m=0.2, -0.059(6) at m=0.1; fading 0.07-0.1 per tick is as large as m, so at m=0.1 "speed" is hardly defined). Likely cause (paper, after the fact): the density of the same movers travels along with the wave, so its noise is static in the moving frame and enters as g n / m, not g n. W6b: the lowest pair state is almost massless and c_in^2 isn't converged; the second state equals that of W6 (0.914 at m=0.1).
+**W8** = W7 with the phase only between opposite movers: R -> exp(-i g_a|L_a|^2)R, L -> exp(-i g_a|R_a|^2)L (from H = g|R|^2|L|^2; norm and volume kept). g=(0,0.1), m=0.2 and 0.1. Expectation: split at m=0.2 below one third of W7's; no claim of size at m=0.1.
+**W6c**: both pair states of W6b at m=0.05 and 0.025 by inverse iteration, K=0, 0.3 M, 0.6 M in the state's own mass. Question only: does c_in^2 go to 1?

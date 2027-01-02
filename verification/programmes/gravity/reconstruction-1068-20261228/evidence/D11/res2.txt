@@ -1,0 +1,13 @@
+carry 0 energy start/cell 21.172 heating per cell and tick 0.0741 per long wave 0.07668 predicted ratio 2-2cos w ~ 0.0144
+carry 1 energy start/cell 21.163 heating per cell and tick 0.1487 per long wave 0.00151 predicted ratio 2-2cos w ~ 0.0144
+run back exactly True
+carry 0 energy start/cell 21.158 heating per cell and tick 0.074 per long wave 0.08518 predicted ratio 2-2cos w ~ 0.0144
+carry 1 energy start/cell 21.172 heating per cell and tick 0.1475 per long wave 0.00184 predicted ratio 2-2cos w ~ 0.0144
+run back exactly True
+carry 0 energy start/cell 21.187 heating per cell and tick 0.0741 per long wave 0.06593 predicted ratio 2-2cos w ~ 0.0144
+carry 1 energy start/cell 21.174 heating per cell and tick 0.148 per long wave 0.001 predicted ratio 2-2cos w ~ 0.0144
+run back exactly True
+carry 0 energy start/cell 21.156 heating per cell and tick 0.0734 per long wave 0.0932 predicted ratio 2-2cos w ~ 0.0144
+carry 1 energy start/cell 21.177 heating per cell and tick 0.1488 per long wave 0.00106 predicted ratio 2-2cos w ~ 0.0144
+run back exactly True
+[cpu 4.219s rc=0; D11 used 111.351 of 120]

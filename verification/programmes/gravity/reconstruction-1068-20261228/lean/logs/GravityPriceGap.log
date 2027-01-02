@@ -1,0 +1,8 @@
+'GravityPriceGap.finite_localChanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityPriceGap.price_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityPriceGap.law_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityPriceGap.price_eventually_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityPriceGap.charged_law_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityPriceGap.contacts_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityPriceGap.large_moves_can_be_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.145s rc=0; RERUN used 270.69 of 330]

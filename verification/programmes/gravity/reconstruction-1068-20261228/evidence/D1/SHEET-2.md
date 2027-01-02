@@ -1,0 +1,2 @@
+SHEET-2. Variant of the static world: Lap u = k rho - a|grad u|^2, N = e^u, a a free number (a = 1/2 is SHEET-1's s = -1 world). Purpose: price dE/dm of a ball against N, and dN/dr, E, A at N = 0, as functions of a.
+Honest note: the horizon values for a = 1/2 and a = 1 were worked out on paper before this sheet was saved; only the numerical price test for a = 1 follows it. a = 1 is not derived from any law here.

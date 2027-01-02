@@ -1,0 +1,13 @@
+# Published theorems (read by the coordinator from the arXiv texts, 28 Dec 2026)
+
+**[HST] Hellouin de Menibus, Salo, Theyssier, "Characterizing asymptotic randomization in abelian cellular automata", arXiv 1703.07289v2 (2018).**
+- *Abelian automaton*: finite sum of shifts composed with endomorphisms of a finite abelian group A (coefficients needn't commute).
+- *Soliton* (Def. 13): finite configuration c != 0 with F^p(c) = sigma^q(c), some p >= 1.
+- *Harmonically mixing measure*: |mu^(chi)| -> 0 uniformly as the rank (number of non-zero cells) of chi tends to infinity. Includes Bernoulli and n-step Markov measures with all transition values positive.
+- **Theorem 2.** For an abelian automaton F the following are equivalent: (i) F sends every harmonically mixing measure to the uniform measure *in density* (along a set of times of density 1); (ii) F has no soliton; (iii) rank of F^t(c) -> infinity in density for all c != 0. A soliton exists for F iff for the dual (F-hat, Prop. 7).
+- Dimension: stated for Z; "they extend straightforwardly to the d-dimensional case" (the authors' words; no proof given). WE MUST CHECK THIS for d >= 2 before use. Key step (Prop. 6): bounded rank on a set of times of positive density -> a cluster of cells of bounded width whose relative position to the rest grows -> pigeonhole -> soliton.
+- **Theorem 3.** No abelian automaton with *commuting* coefficients randomises along ALL times. Theorem 4: some with non-commuting coefficients do (examples over Z_p^2 that look like second-order rules: Fibonacci-like; check yourself).
+**[PY2] Pivato, Yassawi II, arXiv math/0108083**: Theorem 6: on (Z/n)^(Z^D), any D, a linear automaton with at least two coefficients prime to p for every prime p | n is diffusive (in density). Scalar coefficients only; our rule in second-order form isn't covered directly.
+**[DM1] Derksen, Masser, "Linear equations over multiplicative groups, recurrences, and mixing I", arXiv 1010.4519.** Theorem 3: K a field of characteristic p, G finitely generated in K*, equation a_0X_0+...+a_nX_n=0 with a_i != 0. The non-degenerate projective solutions over G (no vanishing proper subsum) lie in a finite, computable union of sets (pi_0, pi_1, ..., pi_h)_q = {pi_0 (phi^{l1} pi_1)...(phi^{lh} pi_h): l_i >= 0}, phi = Frobenius x -> x^q, 0 <= h <= n-1, points pi_i over the radical of G. So infinitely many solutions arise only from Frobenius powers.
+   Consequence to be worked out by S2 (q prime): with fixed small polynomials as coefficients a_j and monomials tau^t z^n in G.
+**Range criterion**: Mrk 501, z = 0.033, about 140 Mpc = 450 million light years, photons up to about 20 TeV reported (HEGRA). Exponent needed with Planck-length cells: 1 TeV 3.5; 20 TeV 3.8. (Own arithmetic.)

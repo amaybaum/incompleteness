@@ -1,0 +1,7 @@
+values dN [-12, -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12] dA [-6, -4, -2, 0, 2, 4, 6] pairs 39
+smallest non-zero |dN/dA| 1 zero price moves with dA!=0: True
+(4, 4, 4) N,A 48 96 layer price 1/4 = 2/(b+c) 1/4 bump: dN,dA 12 4
+(8, 8, 8) N,A 96 384 layer price 1/8 = 2/(b+c) 1/8 bump: dN,dA 12 4
+(16, 16, 16) N,A 192 1536 layer price 1/16 = 2/(b+c) 1/16 bump: dN,dA 12 4
+(4, 8, 16) N,A 112 448 layer price 1/12 = 2/(b+c) 1/12 bump: dN,dA 12 4
+[cpu 0.203s rc=0; A used 0.203 of 210]

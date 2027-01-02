@@ -1,0 +1,1 @@
+SHEET-2. Wider windows for the main step: contents mod 2, x'' = S - x mod 2 (the only non-constant G). Prediction: d = 2 no E for 10-value windows; d = 1 (control) some. Shown wrong: any extra in d = 2.

@@ -1,0 +1,27 @@
+exact counts of 81 outcomes: {np.int64(6561)}
+exact covariances with x_j: {0}
+== wave+noise L 48 ticks 300
+one   start/cell   42.9583 end   65.0784 rate  0.07373 pred  0.07407 scatter 0.00049 var/pred  0.82 mean w2 1.0000 total 4750848->7197145
+a     start/cell   41.2242 end   41.0975 rate -0.00042 pred  0.00000 scatter 0.00044 var/pred  0.84 mean w2 0.1667 total 4559068->4545052
+flat  start/cell   41.4793 end   41.3692 rate -0.00037 pred  0.00000 scatter 0.00046 var/pred  0.87 mean w2 0.5204 total 4587278->4575104
+F1    start/cell   41.2866 end   43.9350 rate  0.00883 pred  0.00926 scatter 0.00043 var/pred  0.83 mean w2 0.0527 total 4565971->4858861
+F3    start/cell   39.7243 end   39.9314 rate  0.00069 pred  0.00116 scatter 0.00041 var/pred  0.83 mean w2 0.0051 total 4393192->4416099
+F7    start/cell   34.5449 end   34.4620 rate -0.00028 pred  0.00014 scatter 0.00036 var/pred  0.83 mean w2 0.0006 total 3820384->3811227
+residues: activity, corr x,z,diag,time (mean over ticks) [ 9.999e-01 -1.000e-04  2.000e-04  2.000e-04  3.000e-04] last [ 9.981e-01  3.000e-04 -2.100e-03 -2.000e-04  1.100e-03]
+== noise L 48 ticks 300
+one   start/cell    1.3354 end   23.5828 rate  0.07416 pred  0.07407 scatter 0.00024 var/pred  0.88 mean w2 1.0000 total 147688->2608072
+a     start/cell   -0.0062 end   -0.0088 rate -0.00001 pred  0.00000 scatter 0.00010 var/pred  0.91 mean w2 0.1667 total -682->-975
+flat  start/cell   -0.0107 end   -0.0261 rate -0.00005 pred  0.00000 scatter 0.00017 var/pred  0.91 mean w2 0.5204 total -1179->-2883
+F1    start/cell    0.1648 end    2.9445 rate  0.00927 pred  0.00926 scatter 0.00005 var/pred  0.88 mean w2 0.0527 total 18227->325633
+F3    start/cell    0.0202 end    0.3674 rate  0.00116 pred  0.00116 scatter 0.00002 var/pred  1.07 mean w2 0.0051 total 2229->40633
+F7    start/cell    0.0025 end    0.0444 rate  0.00014 pred  0.00014 scatter 0.00001 var/pred  0.99 mean w2 0.0006 total 275->4906
+residues: activity, corr x,z,diag,time (mean over ticks) [ 1.e+00 -1.e-04 -1.e-04 -1.e-04 -1.e-04] last [9.994e-01 7.000e-04 8.400e-03 2.600e-03 6.200e-03]
+== cold packet L 64 ticks 50
+one   start/cell    0.4296 end    1.1445 rate  0.01430 pred  0.07407 scatter 0.00009 var/pred 1340.54 mean w2 1.0000 total 112604->300031
+a     start/cell    0.4101 end    0.3590 rate -0.00102 pred  0.00000 scatter 0.00007 var/pred 51.73 mean w2 0.1667 total 107501->94117
+flat  start/cell    0.4197 end    0.3574 rate -0.00125 pred  0.00000 scatter 0.00008 var/pred 55.22 mean w2 0.5204 total 110019->93690
+F1    start/cell    0.4065 end    0.4559 rate  0.00099 pred  0.00926 scatter 0.00007 var/pred 60.96 mean w2 0.0527 total 106558->119507
+F3    start/cell    0.3488 end    0.3163 rate -0.00065 pred  0.00116 scatter 0.00006 var/pred 41.96 mean w2 0.0051 total 91436->82925
+F7    start/cell    0.2005 end    0.1879 rate -0.00025 pred  0.00014 scatter 0.00004 var/pred 60.66 mean w2 0.0006 total 52562->49268
+residues: activity, corr x,z,diag,time (mean over ticks) [0.2252 0.0032 0.0032 0.0069 0.0037] last [0.5214 0.0048 0.0048 0.0122 0.0017]
+[cpu 4.178s rc=0; D14 used 4.178 of 60]

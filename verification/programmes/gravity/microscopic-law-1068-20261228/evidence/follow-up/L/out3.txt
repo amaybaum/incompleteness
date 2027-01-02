@@ -1,0 +1,5 @@
+'AngleLaw.local_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngleLaw.freezes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngleLaw.odd_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngleLaw.net_freezes' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.959s rc=0; L used 38.051 of 40]

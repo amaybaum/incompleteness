@@ -1,0 +1,3 @@
+# SHEET 1 (sealed before calculation)
+**T1.** Two bodies with FIXED missing angles (1.0, 0.7), axes p1, p2 anywhere on the unit hyperboloid. Turning both about the axis of the product leaves the product unchanged. Look for polynomials f1, f2 of degree <= 3 on the hyperboloid with f1(p1)+f2(p2) unchanged under all such turns. Paper: only constants (null space 2). Control: turn about the summed vector m1 p1 + m2 p2 (flat sum of momenta) must leave 2 + 3 = 5 (constants and the three components of the sum); polynomial degree 1 used there.
+**T2.** D12's own rule (g.py): take the settled state after 5 ticks, change one diagonal that the rule then changes back; one further tick from both states. Prediction: same set of triangles with the same side lengths, so two states merge.

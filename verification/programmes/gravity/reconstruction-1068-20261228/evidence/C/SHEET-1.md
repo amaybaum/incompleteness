@@ -1,0 +1,13 @@
+# Sheet 1: one-constituent chain (world W1)
+- Cell states: a real content f_n and a rate p_n. Sites n on a line, spacing a (label distance).
+- Rule: f'' = c^2 (f_{n+1}+f_{n-1}-2f_n)/a^2 - U'(f_n). Reach one cell in the force; continuous time (a test-world restriction). Reversible, nonlinear.
+- Only the difference of neighbouring contents costs gradient energy. U is any smooth potential with several nondegenerate minima; it is the "interaction" to be changed. Scale: U''(vacuum)=m^2, mu = m a/c.
+- Tested cases: U=m^2(1-cos f) and U=(m^2/8)(f^2-1)^2.
+- Starts: quiet (one excitation on a vacuum). No probabilities.
+- Energy: sum a[p^2/2 + c^2 (df/a)^2/2 + U]; it is the time-translation (Hamilton) energy.
+- Kinds: small waves about each vacuum; kinks. Not exchanged by any symmetry.
+- Observer: sees long waves and kinks; discards kink radiation at the lattice scale.
+- Measures: distance counted in cells, time by the period of the small wave at rest; inertia by E = M + P^2/2M*.
+- Target: "long-wave speed" squared of a kind = M/M* = d(E^2)/d(P^2) at P=0. Predicted on paper before any program run: wave c^2 exactly; kink c^2(1 - 4D/M), D = a^2 c^2 K/24, K = int f0''^2. sine case 1-mu^2/18, quartic case 1-mu^2/30.
+- Test: Newton solution of the travelling equation at small v, mu = 0.6, 0.4, 0.3. Decision: the measured (1-c_k^2/c^2)/mu^2 must tend to 1/18 and 1/30 within 5 %.
+- Supplied: Hamiltonian law, long-wave scale mu<<1. Not supplied: metric, boosts, equality for kinks.
