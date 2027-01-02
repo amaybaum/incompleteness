@@ -1,0 +1,10 @@
+A1 191
+A2 291
+B1 59
+B2 27
+BX 2
+BY 14
+C1 90
+coord 0
+other 46
+total 720

@@ -1,0 +1,18 @@
+# BX: rebuild of T1 and T2, written before opening line B1
+
+## T1. Overlap bound
+**Setting.** Contents λ (body A), λ' (body B). Preparation i ∈ {X,Y,Z}, the same on both bodies, gives joint law P_i(λ,λ'). The contact gives (xx,yy,zz) ∈ {±1}³ in one run, with chances that depend only on (λ,λ') and not on i. ε_i = chance that comparison i says 'different' under P_i.
+**General form [proof].** Only this is used: *never all three 'equal' in one run* (product −1 implies it). Write d_i(λ,λ') for the chance that comparison i says 'different'. Then d_X+d_Y+d_Z ≥ 1 at every pair of contents. So Σε_i = Σ_i ΣP_i d_i ≥ Σ_{λλ'} (min_i P_i)(d_X+d_Y+d_Z) ≥ Ω := Σ_{λλ'} min_i P_i(λ,λ').
+**It is exact.** A contact that says 'different' for the least likely i, and 'equal' for the other two, reaches Σε = Ω and has product −1. So Ω is the best total error, and no stronger bound from these three preparations exists.
+**Product form.** With independence P_i = μ_i×ν_i, and min_i(μ_iν_i) ≥ (min μ_i)(min ν_i). Hence **ω_A·ω_B ≤ Ω ≤ ε_X+ε_Y+ε_Z, where ω = Σ_λ min(μ_X,μ_Y,μ_Z)**: the mass common to all three *at once*. It is not a pairwise overlap. Same kind of body and preparation: ω ≤ √(Σε).
+**What it doesn't say.** (a) Pairwise overlap may stay (contents {xy,yz,zx}, each preparation uniform on its two: pairwise 1/2, triple 0, perfect contact exists). (b) One body may keep ω = 1/2 if the other has 0 (A: instructions with xyz=+1, B: xyz=−1, ordinary bits, errors 0). (c) ω = 0 says the contents *differ*, not that an inhabitant can read the difference.
+**Even sign.** Nothing follows from X+,Y+,Z+: (equal, equal, equal) is allowed, ω may be 1. The bound returns with one opposite preparation on one body: ω_A(X+,Y+,Z+)·ω_B(X+,Y+,Z−) ≤ Σε. Generally the wanted signs must multiply to the sign the contact never gives. Ordinary bits with xyz=+1 reach 1/2 and 0.
+**Two comparisons plus a sum rule.** XX and ZZ alone: nothing. Ordinary bits (x,z): X+ has z random, Z+ has x random, overlap 1/2, no errors, sum rules for XX and ZZ hold. Something follows only if −XX·ZZ also obeys the sum rule for YY; that *is* the third comparison.
+**Contents correlated between bodies.** Only Ω ≤ Σε survives; the product form fails. Counterexample: common past r uniform in Z3; A prepares r+i, B prepares r−i. Each body alone is uniform whatever i (ω_A=ω_B=1), but the difference 2i tells the contact i, so errors 0. Same if the traces sit in the surroundings that the contact reaches: put them in the contents.
+**Contact with a hidden state h.** If h has the same law for all three preparations and is independent of (λ,λ'): average over it, the theorem stands, also when h lasts over runs. If h is correlated with the preparation: h counts as contents, and the theorem can fail as above.
+
+## T2. Linear pairs
+**Hypotheses.** Tensor product over a field. A,B on body 1 and C,D on body 2, all squaring to 1. XX = A⊗C, ZZ = B⊗D. 'Fit together' = they commute (for reflections measured sharply this is joint measurability).
+**Proof.** AB⊗CD = BA⊗DC, both non-zero. So AB = c·BA and CD = c⁻¹·DC for a number c. Then ABA = cB; squaring, 1 = c², c = ±1. So body 1 commutes or anticommutes **and body 2 does the same as body 1**. The converse is immediate. Reals suffice; no lengths, no Born rule.
+**Sign.** Let the third question be a reflection Y = kAB (and k'CD). Anticommuting: Y²=1 forces k²=−1, so (YY) = kk'·XX·ZZ with kk'=−1 for *like* bodies (k'=k) and +1 for opposite handedness. Commuting: kk'=+1 for like bodies. So 'odd' needs anticommuting, a square root of −1 in the field, *and* like bodies.
+**Not covered:** comparisons that aren't a product of reflections; unsharp comparisons; a pair that isn't the tensor product.
