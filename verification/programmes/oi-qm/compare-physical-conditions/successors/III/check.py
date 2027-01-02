@@ -64,9 +64,15 @@ def tests():
         del s[0][(2,0,0)]
         end = tick_many(8,3,s,12)
         failures['reset'] += end != code(3,a,t^a)
-        failures['pointer'] += end[1].get((1,0,0),3) != 2+2*(a^t)
-        failures['control'] += end[0].get((1,1,0),3) != 4-2*a
+        pointer = end[1].get((1,0,0),3)
+        control = end[0].get((1,1,0),3)
+        failures['pointer_code'] += pointer != 2+2*(a^t)
+        failures['control_code'] += control != 4-2*a
+        failures['pointer_bit'] += (pointer > 3) != bool(a^t)
+        failures['control_bit'] += (control < 3) != bool(a)
         failures['leak'] += any(set(d)-sites for d in end)
+    assert dict(failures) == dict(reset=4, pointer_code=1, control_code=1,
+                                  pointer_bit=0, control_bit=1, leak=3)
     print('One faulty reference, failures over 4 rows', dict(failures))
     for a,t in product(range(2),repeat=2):
         def line(target):
