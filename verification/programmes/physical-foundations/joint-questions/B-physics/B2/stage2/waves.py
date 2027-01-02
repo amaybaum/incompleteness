@@ -13,7 +13,6 @@ def mix(a,b,C,t,n):
         a,b,C=(x+h/6*(u+2*v+2*w+y) for x,u,v,w,y in zip((a,b,C),k,l,m,o))
     return a,b,C
 split=lambda a,b:((a-b)/sqrt(2),(a+b)/sqrt(2))              # an ordinary half-mirror
-def part(x): return x-x.mean()
 P=400.; tau=2.; c,s=cosh(tau),sinh(tau)
 print('1. one contact, strong body: both marks (q = +-A, p = +-A) read from the copy b; share of errors per mark')
 for A in (.5,1,2,3,4):
@@ -23,7 +22,8 @@ for A in (.5,1,2,3,4):
 print('2. the same contact, two weak bodies: hidden contents as they stand; error of the reading after the gain is taken out')
 a,b=g(),g(); ao,bo,_=mix(a,b,P+g(),tau/P,80); d,e=split(ao,bo)
 print(f'   q1-q2 : {np.std(d.real*sqrt(2)/(c+s)-(a.real-b.real)):.4f}   p1+p2 : {np.std(e.imag*sqrt(2)/(c+s)-(a.imag+b.imag)):.4f}  (two separate strong bodies, one run)')
-print(f'   q1 alone: {np.std(ao.real/c-a.real):.4f}   p1 alone: {np.std(ao.imag/c-a.imag):.4f}  product {np.std(ao.real/c-a.real)*np.std(ao.imag/c-a.imag):.4f} (linear limit for helpers in the background: at least 1 when all is taken; tanh^2 = {tanh(tau)**2:.4f} while the rest sits in b)')
+print(f'   q1 alone: {np.std(ao.real/c-a.real):.4f}   p1 alone: {np.std(ao.imag/c-a.imag):.4f}  product {np.std(ao.real/c-a.real)*np.std(ao.imag/c-a.imag):.4f} (formula tanh^2 = {tanh(tau)**2:.4f}; here the program looks at q and p of one body)')
+q_=(ao.real+g().real)/c; p_=(ao.imag+g().real)/c; print(f'   read by two further helpers, side by side: q {np.std(q_-a.real):.3f}, p {np.std(p_-a.imag):.3f}, product {np.std(q_-a.real)*np.std(p_-a.imag):.3f}; limit 1')
 print('3. how strong must the third wave be?  error of q1-q2 against its strength')
 for p in (10,30,100,300,1000):
     a,b=g(),g(); ao,bo,_=mix(a,b,p+g(),tau/p,80); d,_=split(ao,bo); print(f'   P = {p}: {np.std(d.real*sqrt(2)/(c+s)-(a.real-b.real)):.4f}, times P: {p*np.std(d.real*sqrt(2)/(c+s)-(a.real-b.real)):.1f}')
@@ -43,10 +43,8 @@ a2,a3=pair(1); keep,copyrec=split(rec,0*rec+g()); w=copyrec   # half of the reco
 o2,o3,left=mix(a2,a3,w,2.2/np.mean(abs(w.real)),120); dm,dp=split(o2,o3)
 plus=x>0                                                     # record + : q2-q3 and p2+p3 become strong; record - : q2+q3 and p2-p3
 print(f'   record +: wrong q2-q3 {np.mean(dm.real[plus]*u[plus]<0):.4f}, wrong p2+p3 {np.mean(dp.imag[plus]*v[plus]<0):.4f}; strength {np.median(abs(dm.real[plus])):.1f}')
-mn=~plus; print(f'   record -: the same two marks are now as good as unread: wrong {np.mean(dm.real[mn]*u[mn]<0):.4f}, strength {np.median(abs(dm.real[mn])):.2f}; instead q2+q3 strong: {np.median(abs(dp.real[mn])):.1f}')
+mn=~plus; print(f'   record -: the mark q2-q3 has shrunk from 1.41 to {np.median(abs(dm.real[mn])):.2f} background units; instead q2+q3 strong: {np.median(abs(dp.real[mn])):.1f}')
 print(f'   kept half of the record still right: wrong {np.mean(keep.real*x<0):.4f}')
-print('6. what a strong body does to a weak one it reads (reading q with strength k, p kicked): products of errors')
-for k in (.5,1,2): print(f'   k = {k}: error of q {1/k:.2f}, blur of p {k:.2f}, product 1')
-print('7. with a supplied silent link: S <= 2/(1-2e), e = chance that noise of one background unit turns a mark of strength A')
+print('6. with a supplied silent link: S <= 2/(1-2e), e = chance that noise of one background unit turns a mark of strength A')
 from statistics import NormalDist as ND
 for S in (2.8,8**.5,4): e=(1-2/S)/2; print(f'   S = {S:.3f} needs e >= {e:.4f}, so A <= {-ND().inv_cdf(e):.3f} background units')

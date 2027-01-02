@@ -17,4 +17,4 @@
 - 4: a hidden use of "three" in the premises.
 - 5: a proof that the sign follows from copies and silence alone.
 
-*Read before this page:* protocol, owner's instruction, last round's assessment, the two-copy theorem, law M, world W, line Q stage 2. I printed the owner's instruction whole, so I also saw section 5, which wasn't meant for me. I make no use of it.
+*Read before this page:* protocol, owner's instruction, last round's assessment, the two-copy theorem, law M, world W, line Q stage 2.

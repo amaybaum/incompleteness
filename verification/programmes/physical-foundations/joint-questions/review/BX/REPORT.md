@@ -49,3 +49,27 @@ It is close to known work. X+X+, Y+Y+, Z+Z+ are three product preparations of wh
 (a) A wave that steers one indivisible lump: it answers in one place only, locally, and so repairs correction 1 for one body; amplification and pairs stay open. (b) Lumps protected by shape (vortices, knots). (c) Tethered bodies, where a full turn isn't the same as none: a mechanical source for the half-step. (d) Records whose kick is lost for good (correction 4). These are candidates, not results. Next I would try (a) with (d).
 
 *Reproduce:* `check.sh` (`overlap.py`, `split.py`, `device.py`, `BX.lean`), log `check.log`.
+
+# Recheck and stage 2
+
+**Recheck.** All five corrections are entered correctly. One line of §5 (waste, waves) now needs: "merge into C if the contact runs to its end; otherwise halves remain".
+
+**Stage 2, confirmed.** Rebuilt first (`REBUILD2.md`): Ω² ≤ 6ε, with Ω from *random-sign* contents and ε the mean of the three comparisons; sharp for every Ω. The message bound 3δ/2 is right for B1's δ (excess over guessing in naming an *unused* question); (1−Ω)/2 is also sharp. Lean fits these statements; all numbers reproduced.
+
+**Refuted: "the mark must be on the spot", and "a background doesn't evade the bound".** One fair bit c, fixed before the preparations. Body A holds settled x, y, z with product c, body B with product −c. Each alone has the same law, so they are of one make. All 36 pairs of preparations get the exact odd chances, and bit plus both bodies together show **nothing** about the questions [finite, `paired.py`]. Lean `background` assumes the bound for each bit value, hence like bodies *given the bit*. `joint_mark` needs fixed signs; it isn't about a mark of the question. Replace both bullets:
+> "A background evades the bound if it makes the two bodies opposite partners: then the odd sign is exact and no mark exists anywhere. The bound holds if the bodies are alike for each value of the background. Prearranged partners are needed: in a stock of n unmarked bodies, any two of which may be compared, the three errors sum on average to at least 1/3 for n = 3, rising towards 1/2 [proof; finite to 12]."
+
+So *free choice of partner* can do much of the work of independence. An inhabitant can test it.
+
+**Silence.** Right as a theorem, if its reader is named. Replace "So silence forbids the reading":
+> "If a far act can prepare these bodies in all three ways, silence forbids every contact in the near reader's reach that names an unused question better than guessing. (1−√(6ε))/2 is for a reader with full access to all contents the comparison uses; no inhabitant need have it."
+
+**`silent_iff_linear`.** True for one body, six contents, random sign. Under "Who carries the mark" only the harmless direction is used. Replace there: "… has a chance linear in (x, y, z), so bodies with equal averages can't be told apart." This also covers other directions.
+
+**Pilot waves.** Not "one kind is known": any table of chances becomes deterministic if its wave or label is kept and a hidden digit draws the answer; the six-content law does too. For two unlinked bodies the wave factorises, the hypotheses hold, and the odd sign is exact. For linked bodies there are no contents of each body: after a far act the near wave is fixed by the pair wave and the far lump. Replace point 3:
+> "Pilot waves are the best-known deterministic example, not the only kind. Their wave law, on all bodies together, is the quantum one, put in whole. What they add is a reason for unread marks: linearity and evenly spread lumps. For linked bodies the mark belongs to the pair wave and the far lump, not to the near body, and the theorem for separate bodies doesn't apply."
+
+**Symmetry, reversibility, kick.** One example refutes "this principle alone forbids it", for the six-content law. It says nothing of combinations; linear reciprocity does forbid reading in reciprocal bits. The kick sentence is an argument, not a count. Replace: "In this law neither the 48 relabellings nor reversibility alone forbids it; a kick after the reading comes too late. Combinations, and reciprocity between paired quantities, weren't tested."
+Also: "The smallest change that stops …" → "A simple change that stops …"; nothing shows it is smallest.
+
+**Missed reason.** Heat: telling overlapping preparations apart better than linear chances allow is known to permit work from one bath, *if* entropy is counted from those chances (Peres) [memory]. Together with mixing towards an even spread (Valentini) [memory], this is the physical candidate to test: does equilibrium, not a ban, keep marks unread?

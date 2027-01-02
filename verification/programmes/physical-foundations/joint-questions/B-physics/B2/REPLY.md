@@ -10,4 +10,4 @@ All corrections are accepted and entered in `REPORT.md`; I disagree with none.
 | dropped runs 20.7 %, tied settings, doubled laboratories 2ⁿ, chance joint by law | table of part II |
 | record and both silences; "native" | part I; answer 4 and part II |
 
-My error at the dropped runs: I had required equal losses of all setting pairs without saying so. `dropped` in `Link.lean` is right; the step to "least amount" wasn't. `check.py` still prints 1 − 2/S, which holds for equal losses only.
+My error at the dropped runs: I had required equal losses of all setting pairs without saying so. `dropped` in `Link.lean` is right; the step to "least amount" wasn't. `check.py` now prints both numbers with their conditions. The recheck's further replacements, stage 2 included, are entered word for word or in substance; no disagreement.

@@ -16,3 +16,6 @@ theorem shared_past : (∀ i x : Fin 3, ∃ r, r + i = x ∧ ∀ r', r' + i = x 
 #print axioms like_instructions_fail
 #print axioms unlike_instructions_fit
 #print axioms shared_past
+/-- Of three bodies with settled products, two are alike: "every pair odd without a mark" needs pre-arranged pairs. -/
+theorem three_bodies : ∀ a b c : Bool, a = b ∨ b = c ∨ a = c := by decide
+#print axioms three_bodies

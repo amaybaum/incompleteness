@@ -34,7 +34,7 @@
       after somebody read one half by a contact with a blank 2
    world Z with birth: near plans x far plans x times, and how many show the far act (11568, 0)
       the same if the maker keeps the fresh digit: words of two that show it True
-    S = 14/5: runs reached at least 40.0%; or setting pairs dropped at least 28.6%; or the unlucky setting pair met in 15.0% instead of 25%; best guess anywhere 80.0%
-    S = 2*sqrt2: runs reached at least 41.4%; or setting pairs dropped at least 29.3%; or the unlucky setting pair met in 14.6% instead of 25%; best guess anywhere 79.3%
-    S = 4: runs reached at least 100.0%; or setting pairs dropped at least 50.0%; or the unlucky setting pair met in 0.0% instead of 25%; best guess anywhere 50.0%
+    S = 14/5: runs reached at least 40.0%; or setting pairs dropped at least 28.6% if all setting pairs lose equally, on average (S-2)/4 = 20.0%; or the unlucky setting pair met in 15.0% instead of 25%; best guess anywhere 80.0%
+    S = 2*sqrt2: runs reached at least 41.4%; or setting pairs dropped at least 29.3% if all setting pairs lose equally, on average (S-2)/4 = 20.7%; or the unlucky setting pair met in 14.6% instead of 25%; best guess anywhere 79.3%
+    S = 4: runs reached at least 100.0%; or setting pairs dropped at least 50.0% if all setting pairs lose equally, on average (S-2)/4 = 50.0%; or the unlucky setting pair met in 0.0% instead of 25%; best guess anywhere 50.0%
 all as expected

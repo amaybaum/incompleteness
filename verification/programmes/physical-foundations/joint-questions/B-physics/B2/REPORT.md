@@ -37,7 +37,7 @@ These numbers use silence only. Quantum theory is stricter: at most ½(1 + √(2
 **Theorem `ordinary`** [Lean]. *Assume:* contacts on separate carriers can be exchanged, with all chances and contents; a copy K of fact Z exists; I don't touch K. *Then*, from the time the copy exists, every finite plan of mine, with any decisions, has exactly the law of a world in which Z has a definite value. So nothing I can do speaks against "it simply has a value". *Who meets the assumptions:* the ledger and law M by last round's complete exchange counts [finite, source], W by its proof [source].
 - **My own memory is such a copy.** For whoever remembers Z and leaves the memory alone, Z is an ordinary fact.
 - **Ledger test** [finite]. Z of an open carrier is copied. With 3 copies and one out of reach, 0 of 225 plans of two questions show a difference; with 4 copies, 0 of 63 single questions. With all 3 in hand, 4 of 63 questions do. So "ordinary" holds for everybody who misses at least one copy, and ends for whoever gathers them all.
-- **Why this fact and not another?** One copy isn't enough for that: in a fresh pair, X, Y and Z of a half all have a sure copy on the partner. With sure copies on *two* separate carriers only Z is left [finite, ledger]. So a record with a preferred question takes at least three carriers: the fact, a copy to compare, a copy out of reach.
+- **Why this fact and not another?** One copy isn't enough for that: in a fresh pair, X, Y and Z of a half all have a sure copy on the partner. With sure copies on *two* separate carriers only Z is left [finite, ledger]. In the ledger a record with a preferred question takes at least three carriers: the fact, a copy to compare, a copy out of reach.
 - **Robust storage:** if an opponent spoils k copies at unknown places, more than 2k are needed for a majority [proof].
 
 **What makes it permanent?** Nothing in the law, only that the last copy can't be caught again. In a world with a top speed, a copy flying away at that speed is enough, if nothing ahead turns it back.
@@ -100,4 +100,4 @@ If the comparing contact makes the links, everybody holds it. Then two near halv
 - The weak-trace numbers need independent misses. Silence among more than two exchanging places isn't proved for the ledger.
 - *Most useful next step:* a law in which the contact that copies Z is the same one that compares (ZZ). In the ledger it is; why X and Z exclude each other there is still supplied.
 
-**Files.** `OneCopy.lean`, `Ordinary.lean`, `Link.lean` (core Lean, standard axioms), `check.py`, `check.sh`, `check.log`. CPU about 25 s.
+**Files.** `OneCopy.lean`, `Ordinary.lean`, `Link.lean` (core Lean, standard axioms), `check.py`, `check.sh`, `check.log`; `record`, `budget` and `lost` are in the reviewer's `BY/Budget.lean`. CPU about 25 s.

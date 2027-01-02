@@ -3,6 +3,10 @@ unlike ordinary bodies (xyz=+1, xyz=-1): odd in every run; overlaps of X+,Y+,Z+:
 best odd contact reaches the joint overlap exactly in 200 random laws: True
 wrong comparisons at least 1 whenever both instructions have the same product: True
 like sources, chance q of product +1: total error >= q^2+(1-q)^2 >= 1/2; unlike sources can reach 0
+36 pairs of preparations, wrong chances: 0 ; even runs: 0
+whole state (bit, both bodies) has the same law after all 9 pairs of questions: True
+each body alone has the same law for A and B: True
+stock 2 : total error at least 0; stock 3 : total error at least 1/3; stock 4 : total error at least 1/3; stock 5 : total error at least 2/5; stock 6 : total error at least 2/5; stock 7 : total error at least 3/7; stock 8 : total error at least 3/7; stock 9 : total error at least 4/9; stock 10 : total error at least 4/9; stock 11 : total error at least 5/11; stock 12 : total error at least 5/11; 
 X+ energies of the two parts 0.500000 0.500000 ; part 1 caught for X: chance(+) 1.000 ; part 2 caught for Z: chance(+) 0.500
 X- energies of the two parts 0.500000 0.500000 ; part 1 caught for X: chance(+) 0.000 ; part 2 caught for Z: chance(+) 0.500
 Y+ energies of the two parts 0.500000 0.500000 ; part 1 caught for X: chance(+) 0.500 ; part 2 caught for Z: chance(+) 0.500
@@ -14,3 +18,4 @@ record decides the READING, 3 bodies, 16 kicks: {'0000': (0.875, 23744, 'stopped
 'like_instructions_fail' does not depend on any axioms
 'unlike_instructions_fit' does not depend on any axioms
 'shared_past' depends on axioms: [propext, Quot.sound]
+'three_bodies' does not depend on any axioms

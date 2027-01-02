@@ -44,3 +44,35 @@ Sound as a division, not as an explanation. "Native" here means "made by a conta
 
 ## Two perspectives
 Outside: the theorems concern tables of chances and need no hidden contents (`no_order_bound` does). Inside: every premise of `one_copy` can be tested by the three places together, except that nobody can test "K untouched" for the future. Supplied: the copy, silence, free choice, and a law with S > 2. Better equipment: the bounds stay, but `ordinary` ends with the last copy.
+
+---
+# Recheck and stage 2
+*Own run of the full wave law: `stage2.py`, `stage2.log` [sample]. B2's stage 2 was read, its programs weren't run again.*
+
+## Recheck of B2's report
+All corrections are entered and right. Left over:
+- `check.py` and `check.log` still print "dropped at least 29.3 %" without the condition. Add to the printed line: "if all setting pairs lose equally; on average (S − 2)/4".
+- "So a record with a preferred question takes at least three carriers" is shown in the ledger only. *Replace by:* "In the ledger a record with …".
+- The file list doesn't name `BY/Budget.lean`, which holds `record`, `budget` and `lost`.
+
+## Stage 2
+**1. One contact, two jobs: only with a pump.** Without one, marks of strength 3 or 10 aren't copied at all (49 % wrong). With a pump as strong as the mark the copy works partly to well (5 % wrong at 3, 0 % at 10). The pump also needs a fixed phase and a set time, since these decide *which* contents are compared. |a|² + |C|² and |b|² + |C|² are conserved, so every gain is paid by the pump. And the contact doesn't switch jobs: it compares strong waves too, and copies weak ones with the same noise. *Replace by:* "With a strong pump of fixed phase, supplied by hand, one contact compares any two waves, and copies any wave with one background unit of noise."
+
+**2. The boundary isn't strength.** It is the spacing of the marks, in *both* coordinates, against the background. Marks ±0.5 on q alone are copied with 0.03 % errors if body and helper are sharp in q (p wide). A body of strength 50 with two marks ±0.5 around that value gives 38 % errors. *Replace "What a body is depends on its strength" by:* "A body is ordinary for marks that lie far apart in both coordinates, measured in background units. This is a matter of preparation."
+
+**3. Sorting is legitimate, at a price B2 doesn't state.**
+- *Who reads?* A meter wave sharp in one coordinate, amplified by a strong pump. So it takes strong devices, as does every reading here. Per K waves: K − 1 meters, pumps and decisions.
+- *The switch is missing.* The program picks the winner by a threshold (`np.where`). No contact for this was built, and the record's size varies from run to run. The exclusion falls without it too: fix the winner beforehand and keep only the runs in which all records agree, a share 1/K. In these known runs both questions are read.
+- *Renewal limits it* [sample]. If each kept wave takes up a share l of fresh background per round, the error product stops near 2l: 0.08 at l = 0.03 after 32 waves, 0.2 at 0.1, 0.5 at 0.3. With full renewal between sorting and use, nothing is gained. Quicker meters are possible (95 % right also at a hundredth of the time) but need more strength, so renewal is a price and not a ban, unless it is faster than every contact.
+
+*Add:* "The boundary A ≈ 1/√K holds without loss. With renewal l per round it stays at about √(2l)."
+
+**4. Class statement: true, two hypotheses missing.** The proof also needs (iv) that the quiet body *stays* quiet until it is compared, and it covers only the runs in which quietness was shown. The conclusion forgets that (i) can fail as well; world Z escapes that way. *Replace the conclusion by:* "So exclusion inside a law with definite contents needs at least one of: the joint comparison isn't available; no body is ever quiet; nothing shows quietness without spoiling it; quietness doesn't last until use."
+
+**5. Would a floor cure it?** That depends on what the floor limits.
+- *A floor on the contents* (every background wave has exactly the same strength, only its phase is unknown): **no**. Reading q₁ − q₂ and p₁ + p₂ of two such waves then fixes q and p of *both* up to a choice of two, because two circles meet in two points [proof; sample, error 10⁻¹²]. The floor makes things worse. Nor does this law keep it: one contact with a pump turns strength 2 into anything from 0.3 to 15.
+- *A floor on what can be known* (no preparation or record leaves less than one unit of area for q and p together): **yes**, by definition. But this is the uncertainty rule, a quantum premise in other words. With it, linear waves imitate the part of quantum optics with normal noise [memory: Bartlett, Rudolph, Spekkens]. Everything there has a local description: S ≤ 2, no odd sign.
+
+*Replace "What is missing" 1 by:* "A reason why no contact can show more than one unit of area. Equal strength of all background waves isn't enough and would even reveal more. Put in as a premise, the limit on knowledge is the uncertainty rule itself."
+
+**Sentence for the assessment:** "In a local wave law with random background and a strong pump supplied by hand, the same contact copies widely spaced marks and makes two comparisons of weak waves readable together, while linear devices can't read both single contents; a nonlinear device of the same matter that picks out quiet waves removes this exclusion as far as renewal of the background allows, so it is a limit of apparatus and not yet a law."

@@ -6,7 +6,7 @@
 1. There is a consistent world with **all** comparisons in all turned directions, any number of copies, reuse and decisions, the full ball, all turns, S ≤ 2√2, silence, and states fixed by single answers. It is still not quantum for three places.
 2. The ball premise is the ball in other words: each implies the other.
 3. Comparisons aren't needed for 2√2. One pair and a circle of steered states suffice.
-4. What is missing in this family is narrower: a **gentle** comparison, one that reads a single comparison and leaves everything compatible with it alone. For pairs, if single answers fix the joint state, it gives exactly the quantum states.
+4. What is missing in this family is narrower: a **gentle** comparison, one that reads a single comparison and leaves everything compatible with it alone. Alone it is ordinary: reciprocal and ordinary bits have it. Together with free turning of single bodies it forces the odd sign, the ball, 2√2 and quantum tables for pairs (`joint/REPORT.md`).
 
 "Full comparison" below: XX, YY, ZZ read in one run. "Sharp": on the surface of the ball.
 
@@ -79,13 +79,15 @@ These two were missing as explicit tables. Not needed: repeatability, sign, thir
 | odd sign for two carriers | harmless | two kinds of ordinary carriers obey it in every run [Lean `odd_two_kinds`] |
 | **same preparation twice, with "never all three agree"** | **quantum content** | equivalent to the ball. Ordinary equal carriers agree in all three |
 | **odd sign for three carriers of one kind** | **quantum content** | if 12, 23, 13 combine, no list of answers exists, with no single question used [Lean `odd_three`]. Even sign: ordinary carriers do it. This is Peres and Mermin's square [memory] |
-| **gentle comparison** | **quantum content** | its after-state uses the signed products; for pairs it gives all quantum states |
+| gentle comparison | harmless alone | ordinary bits, and reciprocal bits with exclusive singles (B1), have it, with the even sign |
+| free turning | harmless alone | world Even has it |
+| **gentle comparison with a quarter turn** | **quantum content** | forces the odd sign for like bodies [Lean, `joint`]; with free turning all pair tables are quantum [proof] |
 | single answers fix the joint state | real assumption | not needed for 2√2 or the ball; used for "pairs are quantum" and for the number three |
 | three questions | real assumption | world Seven |
 | who may ask | real assumption | both halves in one hand, and nobody reads letters, directions or fresh digits; section 4 |
 
 ## 6. Limits and next
-World T's theorem is on paper; only its bounds and constants are in Lean. Someone else should rebuild the induction. Fair-pair, gentle and even-world statements are [proof]. That gentle comparisons also give all quantum states of many bodies is a [conjecture], supported by the known result that parity readings with single-carrier acts suffice for universal quantum computing (Beenakker and others 2004) [memory]. Gentle comparisons carry their update rule as an assumption, so this names the gap; it doesn't explain it.
-**Question for the other lines:** why should a contact that reads one comparison leave all compatible ones untouched?
+World T's theorem is on paper; only its bounds and constants are in Lean. Someone else should rebuild the induction. Fair-pair, gentle and even-world statements are [proof]. For many bodies the step from gentle comparisons to quantum tables uses the known result that parity readings with single-carrier acts suffice for universal quantum computing (Beenakker and others 2004) [memory].
+**Question left:** reciprocity makes comparisons gentle, but run by run, and then no quarter turn is possible. Why would kicks cancel only in the chances?
 
 **Files.** `PROOFS.md`; `Ball.lean` (Mathlib), `Tables.lean` (core); `check.py` (exact), `net.py` (numerical); `check.sh`, `check.log`.

@@ -123,5 +123,5 @@ say('world Z with birth: near plans x far plans x times, and how many show the f
 say('   the same if the maker keeps the fresh digit: words of two that show it',badk>0,True)
 # 5. least amounts for a given S
 q=8**.5
-for s,name in ((2.8,'14/5'),(q,'2*sqrt2'),(4,'4')): print(f'    S = {name}: runs reached at least {(s-2)/2:.1%}; or setting pairs dropped at least {1-2/s:.1%}; or the unlucky setting pair met in {(4-s)/8:.1%} instead of 25%; best guess anywhere {(6-s)/4:.1%}')
+for s,name in ((2.8,'14/5'),(q,'2*sqrt2'),(4,'4')): print(f'    S = {name}: runs reached at least {(s-2)/2:.1%}; or setting pairs dropped at least {1-2/s:.1%} if all setting pairs lose equally, on average (S-2)/4 = {(s-2)/4:.1%}; or the unlucky setting pair met in {(4-s)/8:.1%} instead of 25%; best guess anywhere {(6-s)/4:.1%}')
 print('all as expected' if ok else 'DEVIATION')

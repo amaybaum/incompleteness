@@ -1,0 +1,23 @@
+1. copying marks +-A without and with a pump: least share of wrong q-marks on b (either sign rule), best of several times
+   A = 3, pump 0: 0.491
+   A = 3, pump 1: 0.274
+   A = 3, pump 3: 0.053
+   A = 3, pump 30: 0.017
+   A = 10, pump 0: 0.493
+   A = 10, pump 1: 0.281
+   A = 10, pump 10: 0.000
+   A = 10, pump 100: 0.000
+   energies |a|^2+|C|^2 and |b|^2+|C|^2 change by 1e-07, 1e-07
+2. is the boundary strength?  a mark on q only, A = 0.5, body and helper sharp in q (0.1, p spread 10), pump 2000
+   wrong copies 0.0003 (B2, ordinary background: 0.37)
+   a strong body, strength 50, whose two marks are only +-0.5 apart from there: wrong 0.382
+3. quicker meters: right about the quieter wave (duration 1.0, meter strength 10) 0.960; (duration 0.1, meter strength 100) 0.962; (duration 0.01, meter strength 1000) 0.963; 
+4. sorting with a share l of every kept wave replaced by fresh background per round: spread after K = 2, 4, 8, 16, 32; fixed point about 2l
+   l = 0.0: 0.60 0.33 0.17 0.09 0.04
+   l = 0.03: 0.62 0.37 0.22 0.14 0.08
+   l = 0.1: 0.65 0.43 0.32 0.24 0.21
+   l = 0.3: 0.72 0.60 0.55 0.51 0.50
+   l = 1.0: 1.00 1.00 1.00 0.95 0.94
+5. a floor as FIXED strength: |a|^2 = |b|^2 = 2, phases unknown; read q1-q2 and p1+p2, solve the two circles
+   largest distance of body 1 from the nearer of the two solutions: 1e-12
+   |a|^2 after one contact with a pump: from 0.27 to 14.83

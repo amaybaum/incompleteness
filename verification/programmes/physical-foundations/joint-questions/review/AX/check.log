@@ -1,0 +1,13 @@
+T2 sets 163 pair-full 2 [{1}, {-1}]
+T4 24 97/100 101/100
+4 questions, 4 patterns, pair-full sets: 0
+7 questions, odd on 7 lines: 8 patterns, pair-full True sums [-7, 1]
+W quantum? False  W with Y renamed on one carrier quantum? True [Fraction(1, 2), Fraction(1, 4), Fraction(0, 1), Fraction(0, 1), Fraction(1, 4)]
+least chance W,V -1/40  W,Vmirror 1/80  Wmirror,V 1/80  W,W 0
+joint X,Z reading at (.6,.5,.6), least 0  norm 97/100
+'cap4' does not depend on any axioms
+'three_signs' does not depend on any axioms
+'cap4_iff' does not depend on any axioms
+'mirror_ok' does not depend on any axioms
+'spectator' does not depend on any axioms
+[cpu 0.64 s; AX so far 46.19 s]
