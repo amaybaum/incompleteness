@@ -1,0 +1,9 @@
+N 1 coef [1] attack (27, 'x right', 1.0, 'p right', 1.0, 'tokens', 4) | control fresh ('p right', 0.222) | control one reading less ('p right', 0.333)
+N 2 coef [1, 0] attack (81, 'x right', 1.0, 'p right', 1.0, 'tokens', 5) | control fresh ('p right', 0.383) | control one reading less ('p right', 0.333)
+N 3 coef [1, 2, 2] attack (243, 'x right', 1.0, 'p right', 1.0, 'tokens', 6) | control fresh ('p right', 0.354) | control one reading less ('p right', 0.333)
+N 4 coef [1, 1, 0, 2] attack (729, 'x right', 1.0, 'p right', 1.0, 'tokens', 7) | control fresh ('p right', 0.336) | control one reading less ('p right', 0.333)
+N 5 coef [2, 2, 1, 2, 2] attack (2187, 'x right', 1.0, 'p right', 1.0, 'tokens', 8) | control fresh ('p right', 0.343) | control one reading less ('p right', 0.333)
+honest, one hidden digit used 120 times, 729 contents x 3: different fact histories 1 (1 = nothing about the record), record wrong 0
+pairs of checks that notice all 40 shifts: 120 of 3160 example [(1, 1), (1, 1), (0, 2), (1, 0), (0, 2)] [(1, 0), (1, 0), (2, 1), (0, 1), (2, 1)] | single checks that do: 0
+count mod T, meetings of one rider with the spent token until the partner digit is a fact: {1: 2, 2: None, 3: 6, 4: None, 5: 10, 8: None}
+[cpu 0.468s rc=0; OPP used 1.466 of 150]

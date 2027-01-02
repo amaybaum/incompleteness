@@ -1,0 +1,4 @@
+'Cycle.code_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle.start_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle.repairs_and_protects' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.321s rc=0; LEAN used 51.812 of 240]

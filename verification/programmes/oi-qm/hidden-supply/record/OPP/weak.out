@@ -1,0 +1,18 @@
+always clean, N=10, digits left after 1,2,5,20,200 ticks LIN [9.0, 9.0, 9.0, 9.0, 9.0]
+always clean, N=10, digits left after 1,2,5,20,200 ticks NLF [9.0, 9.0, 9.0, 9.0, 9.0]
+always clean, N=10, digits left after 1,2,5,20,200 ticks TOF [9.0, 8.5, 7.56, 5.99, 5.99]
+always clean, N=10, digits left after 1,2,5,20,200 ticks CA2 [9.0, 8.5, 7.61, 6.07, 3.84]
+always clean, N=10, digits left after 1,2,5,20,200 ticks RAND [9.0, 8.48, 7.58, 5.83, 3.42]
+CA2 N 6 cycles 12 longest 9 mean length seen from a random state 7 share of states in cycles <= N: 0.25
+CA2 N 8 cycles 24 longest 19 mean length seen from a random state 14 share of states in cycles <= N: 0.1094
+CA2 N 10 cycles 50 longest 39 mean length seen from a random state 28 share of states in cycles <= N: 0.0381
+CA2 N 12 cycles 130 longest 104 mean length seen from a random state 59 share of states in cycles <= N: 0.0889
+CA2 N 14 cycles 194 longest 305 mean length seen from a random state 152 share of states in cycles <= N: 0.0148
+CA2 N 16 cycles 472 longest 806 mean length seen from a random state 304 share of states in cycles <= N: 0.0117
+echo, row length 4 flip chance of output 1..24 [0.0, 1.0, 0.5, 0.5, 0.38, 0.58, 0.45, 0.54, 0.46, 0.52, 0.44, 0.48, 0.51, 0.54, 0.5, 0.59, 0.53, 0.52, 0.48, 0.48, 0.48, 0.57, 0.46, 0.54]
+   correlation of put-in digit with output [0.01, 0.0, 0.01, 0.13, 0.07, 0.26, 0.09, 0.12, 0.03, 0.17, 0.21, 0.15, 0.04, 0.35, 0.02, 0.04, 0.02, 0.32, 0.3, 0.16, 0.04, 0.29, 0.09, 0.28]
+echo, row length 8 flip chance of output 1..24 [0.0, 1.0, 0.49, 0.51, 0.37, 0.39, 0.49, 0.45, 0.46, 0.54, 0.5, 0.49, 0.5, 0.51, 0.49, 0.49, 0.5, 0.5, 0.5, 0.49, 0.5, 0.5, 0.49, 0.5]
+   correlation of put-in digit with output [0.01, 0.01, 0.01, 0.0, 0.0, 0.0, 0.01, 0.01, 0.0, 0.01, 0.01, 0.02, 0.01, 0.0, 0.01, 0.01, 0.01, 0.0, 0.0, 0.02, 0.0, 0.01, 0.0, 0.03]
+echo, row length 32 flip chance of output 1..24 [0.0, 1.0, 0.5, 0.5, 0.37, 0.4, 0.49, 0.45, 0.46, 0.46, 0.48, 0.47, 0.47, 0.47, 0.48, 0.48, 0.48, 0.48, 0.48, 0.49, 0.49, 0.49, 0.48, 0.5]
+   correlation of put-in digit with output [0.01, 0.0, 0.01, 0.01, 0.0, 0.0, 0.01, 0.0, 0.0, 0.0, 0.01, 0.0, 0.0, 0.0, 0.0, 0.01, 0.01, 0.01, 0.0, 0.01, 0.01, 0.0, 0.01, 0.0]
+[cpu 0.166s rc=0; OPP used 47.607 of 150]

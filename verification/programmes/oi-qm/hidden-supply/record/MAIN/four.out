@@ -1,0 +1,81 @@
+## f1.sh
+L=3 e=0.02 signs x1 spread x0: life 25 sweeps (307 losses in 7680) control ok
+L=3 e=0.013 signs x1 spread x0: life 238 sweeps (301 losses in 71680) control ok
+L=3 e=0.01 signs x1 spread x0: life 1011 sweeps (190 losses in 192000) control ok
+L=4 e=0.02 signs x1 spread x0: life 21 sweeps (309 losses in 6400) control ok
+L=4 e=0.01 signs x1 spread x0: life 10667 sweeps (9 losses in 96000) control ok
+L=4 e=0.013 signs x1 spread x0: life 696 sweeps (138 losses in 96000) control ok
+L=5 e=0.02 signs x1 spread x0: life 19 sweeps (306 losses in 5760) control ok
+L=5 e=0.013 signs x1 spread x0: life 1684 sweeps (19 losses in 32000) control ok
+L=5 e=0.01 signs x1 spread x0: life 16000 sweeps (2 losses in 32000) control ok
+[cpu 1.45s rc=0; MAIN used 36.275 of 100]
+## f2.sh
+L=3 e=0.001 signs x6 spread x1: life 15 sweeps (301 losses in 4480) control ok
+L=4 e=0.001 signs x6 spread x1: life 12 sweeps (309 losses in 3840) control ok
+L=5 e=0.001 signs x6 spread x1: life 12 sweeps (328 losses in 3840) control ok
+L=3 e=0.002 signs x6 spread x1: life 10 sweeps (318 losses in 3200) control ok
+L=4 e=0.002 signs x6 spread x1: life 10 sweeps (319 losses in 3200) control ok
+L=5 e=0.002 signs x6 spread x1: life 10 sweeps (320 losses in 3200) control ok
+L=3 e=0.003 signs x6 spread x1: life 10 sweeps (320 losses in 3200) control ok
+L=4 e=0.003 signs x6 spread x1: life 10 sweeps (319 losses in 3200) control ok
+L=5 e=0.003 signs x6 spread x1: life 10 sweeps (320 losses in 3200) control ok
+L=3 e=0.01 signs x1 spread x0: life 874 sweeps (300 losses in 262080) control ok
+L=5 e=0.013 signs x1 spread x0: life 1567 sweeps (245 losses in 384000) control ok
+L=6 e=0.013 signs x1 spread x0: life 2462 sweeps (26 losses in 64000) control ok
+L=5 e=0.01 signs x1 spread x0: life 96000 sweeps (8 losses in 768000) control ok
+L=4 e=0.01 signs x1 spread x0: life 12308 sweeps (156 losses in 1920000) control ok
+[cpu 4.703s rc=0; MAIN used 40.978 of 100]
+## f3.sh
+L=3 e=0.0005 signs x6 spread x1: life 155 sweeps (301 losses in 46720) control ok
+L=4 e=0.0005 signs x6 spread x1: life 263 sweeps (302 losses in 79360) control ok
+L=3 e=0.0003 signs x6 spread x1: life 1444 sweeps (300 losses in 433280) control ok
+L=3 e=0.0001 signs x6 spread x1: life 75294 sweeps (17 losses in 1280000) control ok
+L=5 e=0.0005 signs x6 spread x1: life 317 sweeps (303 losses in 96000) control ok
+L=3 e=0.0002 signs x6 spread x1: life 6337 sweeps (202 losses in 1280000) control ok
+L=4 e=0.0001 signs x6 spread x1: life 512000 sweeps (0 losses in 512000) control ok
+L=4 e=0.0003 signs x6 spread x1: life 13838 sweeps (37 losses in 512000) control ok
+L=4 e=0.0002 signs x6 spread x1: life 170667 sweeps (3 losses in 512000) control ok
+L=5 e=0.0001 signs x6 spread x1: life 192000 sweeps (0 losses in 192000) control ok
+L=5 e=0.0003 signs x6 spread x1: life 192000 sweeps (1 losses in 192000) control ok
+L=5 e=0.0002 signs x6 spread x1: life 192000 sweeps (0 losses in 192000) control ok
+[cpu 2.109s rc=0; MAIN used 43.087 of 100]
+## f4.sh
+A: everything noisy at rate r per contact time, 40 contact times of waiting per sweep: face .. = 40r, sign 6r, spread r
+r=.00015 L=3 e=0.006 signs x0.15 spread x0.025: life 1588 sweeps (301 losses in 478080) control ok
+r=.00015 L=4 e=0.006 signs x0.15 spread x0.025: life 17067 sweeps (45 losses in 768000) control ok
+r=.00015 L=5 e=0.006 signs x0.15 spread x0.025: life 320000 sweeps (1 losses in 320000) control ok
+r=.00005 L=3 e=0.002 signs x0.15 spread x0.025: life 66207 sweeps (29 losses in 1920000) control ok
+r=.00005 L=4 e=0.002 signs x0.15 spread x0.025: life 768000 sweeps (1 losses in 768000) control ok
+r=.00005 L=5 e=0.002 signs x0.15 spread x0.025: life 320000 sweeps (0 losses in 320000) control ok
+r=.0002 L=3 e=0.008 signs x0.15 spread x0.025: life 508 sweeps (300 losses in 152320) control ok
+r=.0002 L=4 e=0.008 signs x0.15 spread x0.025: life 2803 sweeps (274 losses in 768000) control ok
+r=.0002 L=5 e=0.008 signs x0.15 spread x0.025: life 10323 sweeps (31 losses in 320000) control ok
+r=.0001 L=3 e=0.004 signs x0.15 spread x0.025: life 7007 sweeps (274 losses in 1920000) control ok
+r=.0001 L=4 e=0.004 signs x0.15 spread x0.025: life 128000 sweeps (6 losses in 768000) control ok
+r=.0001 L=5 e=0.004 signs x0.15 spread x0.025: life 320000 sweeps (0 losses in 320000) control ok
+B: unclean stream: r=.00005 as in A, signs wrong with chance s
+s=.05 L=3 e=0.002 signs x25 spread x0.025: life 26 sweeps (317 losses in 8320) control ok
+s=.05 L=4 e=0.002 signs x25 spread x0.025: life 22 sweeps (324 losses in 7040) control ok
+s=.05 L=5 e=0.002 signs x25 spread x0.025: life 20 sweeps (319 losses in 6400) control ok
+s=.1 L=3 e=0.002 signs x50 spread x0.025: life 10 sweeps (320 losses in 3200) control ok
+s=.1 L=4 e=0.002 signs x50 spread x0.025: life 10 sweeps (319 losses in 3200) control ok
+s=.1 L=5 e=0.002 signs x50 spread x0.025: life 10 sweeps (320 losses in 3200) control ok
+s=.2 L=3 e=0.002 signs x100 spread x0.025: life 10 sweeps (319 losses in 3200) control ok
+s=.2 L=4 e=0.002 signs x100 spread x0.025: life 10 sweeps (319 losses in 3200) control ok
+s=.2 L=5 e=0.002 signs x100 spread x0.025: life 10 sweeps (320 losses in 3200) control ok
+s=.02 L=3 e=0.002 signs x10 spread x0.025: life 3268 sweeps (300 losses in 980480) control ok
+s=.02 L=4 e=0.002 signs x10 spread x0.025: life 42667 sweeps (15 losses in 640000) control ok
+s=.02 L=5 e=0.002 signs x10 spread x0.025: life 128000 sweeps (2 losses in 256000) control ok
+C: better statistics
+L=3 e=0.0004 signs x6 spread x1: life 421 sweeps (301 losses in 126720) control ok
+L=6 e=0.0005 signs x6 spread x1: life 390 sweeps (246 losses in 96000) control ok
+L=4 e=0.0004 signs x6 spread x1: life 1589 sweeps (300 losses in 476800) control ok
+L=6 e=0.0004 signs x6 spread x1: life 32000 sweeps (8 losses in 256000) control ok
+L=5 e=0.0004 signs x6 spread x1: life 6115 sweeps (157 losses in 960000) control ok
+L=5 e=0.0003 signs x6 spread x1: life 170667 sweeps (15 losses in 2560000) control ok
+[cpu 10.364s rc=0; MAIN used 53.451 of 100]
+## f5.sh (first run, 15:53)
+L=6 e=0.0004 signs x6 spread x1: life 23579 sweeps (38 losses in 896000) control ok
+L=4 e=0.004 signs x0.15 spread x0.025: life 187317 sweeps (41 losses in 7680000) control ok
+L=5 e=0.004 signs x0.15 spread x0.025: life 3840000 sweeps (0 losses in 3840000) control ok
+L=5 e=0.01 signs x1 spread x0: life 137143 sweeps (28 losses in 3840000) control ok

@@ -1,0 +1,7 @@
+'Flat.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.still_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.small_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.any_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.thrown_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.control_lumpy' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.271s rc=0; LEAN used 75.835 of 240]

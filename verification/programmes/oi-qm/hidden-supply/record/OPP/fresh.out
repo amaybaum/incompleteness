@@ -1,0 +1,10 @@
+CA2 N 4 first dependent output 3
+CA2 N 6 first dependent output 5
+CA2 N 8 first dependent output 5
+CA2 N 10 first dependent output 7
+CA2 N 12 first dependent output 7
+CA2 N 14 first dependent output 9
+CA2 N 16 first dependent output 9
+CA2 N 18 first dependent output 11
+CA2 N 20 first dependent output 11
+[cpu 0.528s rc=0; OPP used 92.639 of 150]

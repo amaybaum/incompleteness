@@ -1,0 +1,23 @@
+all 2 one-to-one linear stores, N 1 : contacts until a pair is known in both digits {3: 2}
+all 48 one-to-one linear stores, N 2 : contacts until a pair is known in both digits {3: 12, 4: 36}
+all 11232 one-to-one linear stores, N 3 : contacts until a pair is known in both digits {3: 864, 4: 2592, 5: 7776}
+samples N 4 {4: 9, 5: 16, 6: 34, 3: 1} control fresh: None
+samples N 6 {8: 43, 7: 12, 6: 2, 4: 1, 5: 2} control fresh: None
+samples N 10 {12: 37, 9: 4, 11: 12, 10: 7} control fresh: None
+samples N 16 {18: 40, 16: 4, 17: 15, 15: 1} control fresh: None
+samples N 24 {26: 7, 25: 1} control fresh: None
+samples N 40 {42: 5, 41: 3} control fresh: None
+concrete N 1 after 3 +2 contacts: starts, share with BOTH record digits right (81, 1.0) | one contact less (81, 0.333) | fresh digits (81, 0.333)
+concrete N 2 after 4 +2 contacts: starts, share with BOTH record digits right (243, 1.0) | one contact less (243, 0.333) | fresh digits (243, 0.342)
+concrete N 3 after 3 +2 contacts: starts, share with BOTH record digits right (729, 1.0) | one contact less (729, 0.333) | fresh digits (729, 0.337)
+concrete N 4 after 6 +2 contacts: starts, share with BOTH record digits right (2187, 1.0) | one contact less (2187, 0.333) | fresh digits (2187, 0.339)
+any mixing N 1 half-digit leak after at most 2 (proved 2 ) known fully after at most 2 sum h max 1.0
+any mixing N 2 half-digit leak after at most 3 (proved 4 ) known fully after at most 4 sum h max 2.0
+any mixing N 3 half-digit leak after at most 5 (proved 6 ) known fully after at most 8 sum h max 3.0
+any mixing N 4 half-digit leak after at most 5 (proved 8 ) known fully after at most 99 sum h max 4.0
+any mixing N 5 half-digit leak after at most 6 (proved 10 ) known fully after at most 99 sum h max 5.0
+any mixing N 6 half-digit leak after at most 7 (proved 12 ) known fully after at most 12 sum h max 6.0
+any mixing N 7 half-digit leak after at most 8 (proved 14 ) known fully after at most 15 sum h max 7.0
+count mod T: meetings of the spent token until its partner digit sits in a known pair {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 8: 8}
+two sums over 6 blocks: single shifts missed 0 of 240 | one sum (control) missed 60
+[cpu 3.016s rc=0; OPP used 4.482 of 150]

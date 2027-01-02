@@ -1,0 +1,3 @@
+'Exchange.facts_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.one_digit_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.819s rc=0; LEAN used 77.654 of 240]

@@ -1,0 +1,5 @@
+pour N 14 [('TOF', 'g', ((27, np.float64(5.92)), None), 'r', ((18, np.float64(9.06)), 425)), ('LIN', 'g', ((129, np.float64(7.0)), None), 'r', (None, None))]
+pour N 16 [('TOF', 'g', ((49, np.float64(4.45)), None), 'r', ((20, np.float64(11.06)), 250)), ('LIN', 'g', (None, None), 'r', (None, None))]
+pour N 18 [('TOF', 'g', ((52, np.float64(5.36)), None), 'r', ((39, np.float64(8.93)), 418)), ('LIN', 'g', (None, None), 'r', (None, None))]
+pour N 20 [('TOF', 'g', ((39, np.float64(8.54)), None), 'r', ((26, np.float64(13.31)), 567)), ('LIN', 'g', (None, None), 'r', (None, None))]
+[cpu 22.357s rc=0; OPP used 42.777 of 150]

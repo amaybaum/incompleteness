@@ -1,0 +1,13 @@
+known kicks, loose 0 [None, None, None, None, None, None, None, None] rank of facts 6 unknown digits 7
+known kicks, loose 2 [None, None, None, None, None, None, None, None] rank of facts 8 unknown digits 9
+known kicks, loose 6 [None, None, None, None, None, None, None, None] rank of facts 12 unknown digits 13
+closed store N 1 loose 0 opens None | rank of facts by cycle [4, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8] ... 8 | unknown digits 9
+closed store N 2 loose 0 opens None | rank of facts by cycle [4, 6, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9] ... 9 | unknown digits 10
+closed store N 4 loose 0 opens None | rank of facts by cycle [4, 6, 8, 10, 11, 11, 11, 11, 11, 11, 11, 11] ... 11 | unknown digits 12
+closed store N 1 loose 2 opens None | rank of facts by cycle [4, 6, 7, 8, 9, 10, 10, 10, 10, 10, 10, 10] ... 10 | unknown digits 11
+closed store N 2 loose 2 opens None | rank of facts by cycle [4, 6, 7, 8, 9, 10, 10, 10, 10, 10, 10, 10] ... 10 | unknown digits 12
+closed store N 4 loose 2 opens None | rank of facts by cycle [4, 6, 8, 9, 11, 13, 13, 13, 13, 13, 13, 13] ... 13 | unknown digits 14
+store that hands the same digits round: N 1 [None, None, None, None]
+store that hands the same digits round: N 2 [None, None, None, None]
+store that hands the same digits round: N 3 [None, None, None, None]
+[cpu 0.283s rc=0; OPP used 14.409 of 150]

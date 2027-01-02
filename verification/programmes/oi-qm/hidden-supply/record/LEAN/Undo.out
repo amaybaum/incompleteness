@@ -1,0 +1,8 @@
+'Undo.undone_by_repeating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.reading_without_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.both_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.both_digits_without_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undo.never_returns' depends on axioms: [propext, Quot.sound]
+'Undo.shows_never_undone' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.035s rc=0; LEAN used 17.953 of 240]
