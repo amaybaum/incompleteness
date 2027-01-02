@@ -1,0 +1,27 @@
+preselected one-dimensional binary kernel, certificates 250
+without certificate in this screen [32, 48, 144, 160, 176]
+omit 1 (65280, [66, 32, 128], [36, 146, 218])
+omit 2 (3990, [229, 228, 136], [65, 156, 56])
+omit 4 (255, [43, 210, 26], [59, 75, 26])
+omit 8 (255, [129, 51, 100], [97, 33, 49])
+omit 16 (65280, [66, 47, 162], [69, 102, 46])
+omit 32 None
+omit 64 (61644, [135, 55, 46], [155, 181, 167])
+omit 128 (255, [18, 62, 4], [52, 66, 47])
+pair 0 1 TV in 32nds 8
+pair 0 2 TV in 32nds 4
+pair 0 3 TV in 32nds 8
+pair 0 6 TV in 32nds 4
+pair 0 7 TV in 32nds 8
+pair 1 2 TV in 32nds 8
+pair 1 3 TV in 32nds 4
+pair 1 4 TV in 32nds 8
+pair 1 7 TV in 32nds 4
+pair 2 3 TV in 32nds 8
+pair 2 4 TV in 32nds 4
+pair 2 5 TV in 32nds 8
+pair 3 5 TV in 32nds 4
+pair 3 6 TV in 32nds 8
+pair 4 6 TV in 32nds 4
+pair 4 7 TV in 32nds 4
+pair 5 7 TV in 32nds 4

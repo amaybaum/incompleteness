@@ -1,0 +1,5 @@
+direction 1 clamp False all 480 actions follow replacement
+direction 1 clamp True all 480 actions follow replacement
+direction -1 clamp False all 480 actions follow replacement
+direction -1 clamp True all 480 actions follow replacement
+of 768 cuts, correct code, correct code with response, any code with matching response 120 28 78

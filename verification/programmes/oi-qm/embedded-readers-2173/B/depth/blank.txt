@@ -1,0 +1,22 @@
+29 0 mod8 5323 width 4
+29 1 mod8 3120 width 4
+29 2 mod8 3120 width 4
+29 3 mod8 5323 width 4
+29 4 mod8 2323 width 2
+29 5 mod8 2625 width 5
+33 0 mod8 6423 width 5
+33 1 mod8 0424 width 5
+33 2 mod8 0424 width 5
+33 3 mod8 6423 width 5
+33 4 mod8 5526 width 5
+33 5 mod8 6322 width 5
+33 profiles 20679 common N 8
+usable 20 [((30, (1, 2, -1), -3), (31, (1, 3, -1), 1), (32, (0, 3, -3), -1)), ((30, (1, 2, -1), -3), (31, (1, 3, -1), 1), (32, (1, 0, -3), -1)), ((30, (1, 2, -1), -3), (31, (1, 3, -1), 1), (32, (1, 2, -3), -1)), ((30, (1, 2, -1), -3), (31, (1, 3, -1), 1), (32, (1, 3, -4), -1))]
+41 0 mod8 0420 width 5
+41 1 mod8 1327 width 5
+41 2 mod8 1327 width 5
+41 3 mod8 0420 width 5
+41 4 mod8 4322 width 3
+41 5 mod8 4227 width 6
+41 profiles 20679 common N 52
+usable 0 []

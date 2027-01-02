@@ -1,0 +1,30 @@
+0 29 wins 3788 binary 0 min changes 2 K shifts [4]
+0 33 wins 5167 binary 0 min changes 2 K shifts [4]
+0 41 wins 8814 binary 0 min changes 2 K shifts [4]
+0 shared 22 fixed decoder 0
+ example [4, 0, 5, 7, 4, 5] [[4, 3, 3, 4, 5, 5, 3, 4, 2, 3, 3, 3], [2, 1, 1, 1, 2, 2, 1, 1, 0, 0, 1, 1]]
+1 29 wins 10945 binary 0 min changes 1 K shifts [4]
+1 33 wins 12768 binary 0 min changes 2 K shifts [4]
+1 41 wins 9068 binary 0 min changes 2 K shifts [4]
+1 shared 1193 fixed decoder 0
+ example [4, 0, 0, 0, 2, 7] [[3, 4, 5, 4, 5, 4, 5, 5, 3, 4, 5, 4], [1, 2, 2, 2, 3, 1, 2, 3, 0, 1, 2, 1]]
+2 29 wins 10945 binary 0 min changes 1 K shifts [4]
+2 33 wins 12768 binary 0 min changes 2 K shifts [4]
+2 41 wins 9068 binary 0 min changes 2 K shifts [4]
+2 shared 1193 fixed decoder 0
+ example [4, 0, 0, 0, 2, 7] [[3, 4, 5, 4, 5, 4, 5, 5, 3, 4, 5, 4], [1, 2, 2, 2, 3, 1, 2, 3, 0, 1, 2, 1]]
+3 29 wins 3788 binary 0 min changes 2 K shifts [4]
+3 33 wins 5167 binary 0 min changes 2 K shifts [4]
+3 41 wins 8814 binary 0 min changes 2 K shifts [4]
+3 shared 22 fixed decoder 0
+ example [4, 7, 0, 5, 4, 5] [[4, 3, 3, 4, 5, 5, 3, 4, 2, 3, 3, 3], [2, 1, 1, 1, 2, 2, 1, 1, 0, 0, 1, 1]]
+4 29 wins 10297 binary 0 min changes 1 K shifts [4]
+4 33 wins 1752 binary 0 min changes 2 K shifts [4]
+4 41 wins 5005 binary 0 min changes 2 K shifts [4]
+4 shared 132 fixed decoder 0
+ example [4, 0, 0, 2, 0, 4] [[5, 7, 6, 6, 7, 6, 6, 7, 3, 1, 6, 5], [3, 4, 4, 4, 4, 4, 4, 4, 0, 7, 4, 2]]
+5 29 wins 5279 binary 0 min changes 2 K shifts [4]
+5 33 wins 13660 binary 0 min changes 1 K shifts [4]
+5 41 wins 3996 binary 0 min changes 3 K shifts [4]
+5 shared 547 fixed decoder 0
+ example [4, 0, 0, 2, 0, 7] [[5, 7, 5, 5, 6, 5, 5, 5, 3, 3, 5, 4], [2, 4, 2, 3, 3, 3, 2, 3, 1, 0, 2, 2]]

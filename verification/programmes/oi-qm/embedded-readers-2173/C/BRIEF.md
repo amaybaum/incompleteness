@@ -1,0 +1,5 @@
+# C · Repair, maintenance and sustainable organization
+
+**Goal link** — #2175 C, #1973. What supplies would support positive long-term observational throughput, and could this world maintain them?
+
+Start from the 8/64, 16/64 and 9/32 next-answer results and the bounded exclusion for the 17 successful single-site configurations. Test multicomponent repair and delayed returns, reuse, growing distance, distributed sensing, calibration, maintenance and renewal. Contrast faults with controlled inflow. Separate preprogrammed replacement, finite repeated service on paid stock, a continuing externally funded stream and actual manufacture and regeneration. Seek both counterexamples and general obstructions. State the scored service and all prior histories, blank material, displaced information, feedback, adverse trials, timing and geometry. Test the distinction between maintenance costs and restrictions on a single observation. Aim for a Lean theorem supporting an actual repair mechanism or a general barrier. Follow the common protocol.

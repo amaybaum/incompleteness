@@ -1,0 +1,5 @@
+binary 29 (True, ('6322', '0717'), True)
+binary 41 (True, ('4225', '1116'), True)
+three 29 (True, ('6322', '0717'), True)
+three 33 (True, ('1044', '3335'), True)
+three 41 (True, ('4225', '1116'), True)

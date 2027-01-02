@@ -1,0 +1,100 @@
+# B. One pulse after loading, one common deadline
+
+**Goal link** - #2175 B, #1973. Can a fixed physical installation convert a later choice of question into an answer? How much advance information would make that comparison inconclusive?
+
+**Finding.** On quiet prepared stock a command at tick 2 can leave the specified K contact history intact up to the selected time and deliver that digit at another address at 48, with a setting-dependent decoder. Changing only the contact digit changes the decoded result even with every other operand held fixed. A real causal vulnerability remains. Replacing the contact by background beginning the very next tick defeats the transfer. A timed terminal lookup and a supplied fresh command are still necessary in this construction.
+
+## Exposure and standing
+
+Independent first account. I used the common protocol and B brief, the contributor rules, and the qualified #2174 material at 819a47d. In particular I consulted ASSESSMENT, the response to review, the combined map, WAIT, CODES, USE, the associated Python setup and surveys, review S and the focused A recheck. I knew the timed tables, advance hint attacks, phase failures and the passive load-10 substitution trap. I saw no sibling findings. No external comparison. This is a conditional finite experiment and analytical comparison, without kernel certification here. PLAN records changing search targets. The successful commands were selected in the survey. A second implementation checks them directly.
+
+## Trial and preparations
+
+Use digits 0 through 7 on a transverse 4 by 4 torus with integer axis w. Begin with 3 on both preceding slices. At (i,j,w) at time u, add 1 to the sum of the six raw digits one step away in either direction of each coordinate at u-1, divide by 3 rounding down, subtract this site's digit at u-2, add drives for u and reduce modulo 8. A stripe (w,c) adds c times (-1)^j to (-j,j,w) for all four j. Plane P replaces -j by P-j. Absent drives vanish.
+
+Ordinary station at epoch T and centre h uses two centres r=h-3,h+3 with bits x,y. Strike both r-1 and r+1 by +1 at T-4, r by 1 minus its bit at T-3. The first steering gives +1,-1 at r-1,r+1 at T. Second steering reverses signs. K uses epoch and centre zero, first steering, plus a decrement on (2,2,0) at -6. Its contact is A=(1,3,-3). The alternative W uses this ordinary data preparation without steering or decrement. Put prior stations on plane 2 at epoch -46 with centres -20,+20, pairs (p,0),(1,q) and steering first, second respectively. Add +1 at (1,3,0) at -8 and -1 at (1,2,0) at -7. Test every spare pair p,q in base controls. W reads O=(0,0,0).
+
+Use one query per preparation. The original labels X,Y are independent fair bits. Toggle both by a common independent coin of probability 3/20 to load x,y. The setting is independent of labels, coin and the encoder's entire prior resources. Here it enters as one **supplied** frame of plane-zero stripes at +2, after the common cut at 0. Nothing else drives the principal trial. At M=(1,3,-4) at tick 48 classify the raw digit by the following sets. Other digits count outside the set even on abnormal trials. Columns 3 and 4 give M when A at the specified tick is replaced by that digit, four loads in order 00,01,10,11. These edits are mathematical diagnostics.
+
+| Query | Command (w,c) at 2 | A tick | A | M natural | M for 3 | M for 4 | M implies 3 if in |
+|---|---|---:|---|---|---|---|---|
+| Y | (-16,1),(-14,-2) | 29 | 3434 | 6727 | 6322 | 0717 | 236 |
+| parity | (-22,-2),(-20,2),(-18,-2),(-16,-1) | 33 | 4334 | 3045 | 1044 | 3335 | 014 |
+| X | (-22,1),(-20,-2) | 41 | 4433 | 1125 | 4225 | 1116 | 245 |
+
+Answer one on membership for X or parity and on nonmembership for Y. All four loads and both interventions pass per setting. The table gives 85%, 100%, 85% at original labels. On natural data the octal digit also carries contextual information. It need not be a one-bit communication channel. A single unassisted qubit across the cut is a *competing* hypothesis for the binary outputs.
+
+The contact is unaltered through the selected time for each load, checked against the passive trajectory. The command changes adjacent material. A signal need not first arrive exactly on the named tick. Substitution tests whether that particular degree of freedom can control the answer even against the other load-dependent paths. The command is remote from the original data drives and independent in the stipulated trial law. With it fixed, varying the original load while fixing the substituted contact never changes the decoded answer. Both directions matter. In the no-decrement control, X still passes the substitution decoder but the actual contact is 3333. Passive M is 2236, and fails all three substitution tests. This is compatible with the recheck's all-future passive trap, which assumes no further command.
+
+## How it was found and challenged
+
+1. A free isolated unit on quiet matter oscillates modulo four. Each neighbour sees 17,18 or 19, giving the same quotient 6. The old-site subtraction reverses the unit's sign after two ticks. This cannot by phase alone tell 29,33,41 apart. Also every dependency preserves the parity of i+j+w+u. Opposite-sector offsets in the undriven background yield only 3 at all K and W menu entries.
+2. At each neighbour, fix all operands except the read digit and a constant shift of the incoming sum. The three residues of the shift exhaust separability because adding three translates every output by one. No K threshold of this form copies all substitutions. W at 4 admits one. The -j neighbour has old digit 2 and other sum 14. Subtracting one from that sum yields 3,4 for 3,4. A unit decrement at (0,-1,-1) at tick 4 realizes this invasive test. W at 6 and 10 fails this fixed-shift test. W's passive predicate digit 3 at 4,6,10 gives 4433,3232,4232 and hence 85%,85%,75% with yes, no, yes as positive answers.
+3. In screen.py try one local additive change at lead 0,1,2 and nonzero distances equal to lead or lead plus two. Try all seven nonzero residues, plus a passive control at lead zero. Require unchanged prior contact, then distinguish digit 3 versus the rest of its natural alphabet under all substitutions, at one other site within eight ticks. W screening uses zero spares. A common K solution adds 3 at (0,0,-5) two ticks early, reading (3,1,-3) eight ticks later. This needs variable timing. No common K address survives the additional requirement of working also under immediate continuous contact clearing with the same decoder. Some separate choices do. For W at 10 only 3,3,9 solutions per lead survive without clearing and none with it. These counts are command, address and delay combinations.
+4. To replace late timing, pulse.py offers 224 signed incoming ordinary half-stations. Take a single bit centre r from -8 through -21 at epoch 5 or 6, plane P, with T+r+P odd, either bit and either overall sign, right-directed. Of these 140,87,36 preserve K histories to the respective times. The eight-tick one-site screen gives 16,0,2 hits. Extending only the output search to ticks 42 through 51 and distance at most four, deadline.py adds the passive offer. Of the on-sector sites excluding A, just one common site-time allows a single-digit decoder for all three queries, allowing the choice of launch and decoder per query. There are 803 common two-site alternatives. Neither class survives the additional clearing demand. The selected three launches have T=5, P=0, sign -1 and (r,bit) equal to (-14,0), (-18,1), (-20,0).
+5. The incoming profile inspired two-slice starts and then a one-frame search. launch.py checks identical full fields from 4 through 48 for the two-slice version. On a signed stripe, transverse inputs cancel in pairs while all displacements stay in [-3,3]. Screen a one-dimensional recurrence with four possible axial positions per start time, amplitudes -3 to 3. Reject overflow through tick 22. Demand the target half-profile only at 13 through 22 on the right. At start 2 there are 15 matches for bit 0 and one for bit 1. This was a heuristic filter. The full six-neighbour field replay of the chosen candidates establishes the table above. Full slices differ from the three-drive preparation at 32,48,26 of the 48 positive times. The debris is real.
+
+## Retention, use and repeated service
+
+Clearing A to 3 from any time strictly after the sample through 47 and keeping it clear to 48 defeats the chosen decoder on some replacements at each setting. Clearing from 48 works. The instantaneous record survives a simultaneous change of A and is still the old operand at M on the next update. This does not demonstrate an archive isolated during transfer.
+
+In each of the eight load and contact-replacement contexts per setting, replace M at 48 by every on-code output digit for that menu. Hold A at 3 from 48. At 49 each of the other five neighbours can be changed in every context by changing M. No individual site other than M conclusively recovers its class at any time 49 through 52 across these interventions. Joint on-sector samples off M within radius four distinguish the classes at 52 for Y and parity. X still has four ambiguous cross-class pairs. transfer.py counts pairs of contexts including replacements. No pair of sites in that survey suffices. A further physical decision using the binary answer, including a way to implement the decoder, remains open.
+
+Under a simultaneous attempted next ordinary station at epoch 48, across four previous loads and all eight new words, only 18,16,22 of 32 natural memory readings remain correctly classified. Ordinary answers at 52 pass 9,11,12 times. Every attempt counts. One preceding ordinary use at -48 preserves all tests for each of the four right-directed words. All four left-directed words fail the fixed substitution decoder per setting. This defeats an arbitrary-history guarantee for this recipe. No impossibility of stronger repairs follows.
+
+Reflect w, swap loads, reverse steering and reflect the pulse to obtain the other direction. The coordinate permutation commutes with all six-neighbour sums and subtraction. The reflected control passes. Axial ends are checked quiet at each step in the full runs. Extension by 3 then satisfies the same recurrence across each seam by induction. The cropped screens use backward cones, with axial radius 20 for outputs through distance 8 after at most ten steps and 28 for distance four after at most 22 steps. Transverse periodic repetition also commutes with the law when **all** drives and interventions repeat. In 8 by 8, periodic equipment and only one substituted contact fails the chosen decoder on every menu. One isolated command also fails. The quotient table does apply on open space to finite deadlines if one copies the entire periodic preparation and required substitutions in the backward cones, since each predecessor moves at most one edge per tick. This charges many contacts.
+
+## Timing, supply and observation
+
+The one-frame inputs cost 8,16,8 additional site drives. A physically separate clock can be made by applying the first pulse translated to r=0 in another quiet region. At (0,0,14) it gives excursions 4,1,5,2 at 42,44,46,48 and background otherwise through 52. Translate it 160 layers farther left for disjoint propagation through the deadline. Thus 2 can mark the deadline physically in this window. There is no demonstrated transport from that marker to a local trigger. The pulse itself supplies the physical delay, eliminating all late drives to the output. A prepared pulse on the initial slices would make an earlier command. An independent drive at 2 realizes the conditional alternative. An inhabitant manufacturing and choosing the pulse using only pre-cut closed stock cannot simply assume fresh independent randomness relative to that entire stock.
+
+For example fresh independent incoming uniform octal digits can specify the two fair labels by their low bits. Use two additional digits as a uniform number under 64. Accept under 60 and toggle if under 9. For a uniform setting use a fresh digit under 6 modulo three. Reject and retry independently or declare failure. Single offers fail with probabilities 1/16 and 1/4 respectively. With k independent offers each, failure of either is 1-(1-16^(-k))(1-4^(-k)). Include those events, for example with independent fair output replacement in an abstract score comparison with assigned test and truth. Exact eventual sampling costs unbounded stock and time in the worst case. These sources and the conversion from a digit to a launched pulse are supplied assumptions. An initial population weighted directly by 17 and 3 avoids rejection at the price of assuming that law.
+
+clock.py tests all command and sampling offsets in {-1,0,1} at fixed equipment. Let a be probability of both on time and b probability of command alone slipping, common across settings and independent of data. Even with correlated offsets the biases in X,Y,parity order are 0.7(a-b), 0.7a, a. In particular slipping the command alone gives 15% on X, not chance. With all else on time and command error probability p, squared bias length is 1.98-4.94p+3.45p^2. Values above one rule out the fresh qubit below the smaller root of 0.98-4.94p+3.45p^2. Direct passive W offsets alone instead attenuate its squared length to 1.23(1-p)^2.
+
+## How fresh must the setting be?
+
+Assume a uniform test S and shared finite hint H with rows p_s(h) conditional on S, independent of the labels and mask jointly. Include all shared equipment, timing and advance randomness in H. A single classical bit or unassisted qubit carries all input dependence, with the same encoding at fixed hint. Let G be the optimal probability of guessing S from H, so 3G is the sum over h of the largest entry in each column.
+
+For a qubit the three signed correlations at a fixed hint lie in the unit ball. Expand the four preparation Bloch vectors on the constant, X, Y and parity sign functions of the uniform inputs. Parseval bounds the sum of squared lengths of the three nonconstant coefficients by one. A binary effect difference projects each on a vector of norm at most one, with its offset cancelling. Thus at 85% on both original bits, parity is at most (1+sqrt(0.02))/2 or 57.07% for a fresh test. Orthogonal coordinates attain this score.
+
+For the overall biases B_s measured against the encoder inputs, squaring the conditional mean costs at most the conditional mean square. Replacing each p_s(h) in that upper bound by its column maximum gives
+
+    sum_s B_s^2 <= 3G.
+
+Hence any equipment leakage bounded by G still permits rejection above this threshold. For example a common reference hint law within TV e per row gives 3G at most 1+3e by adding positive deviations. A clock carrying input information beyond the message violates the premise. If real trials differ from an admitted model by at most f_s probability per setting in a coupling, arbitrary correlated faults degrade each score by at most f_s. Use the positive parts of the observed biases minus 2f_s before squaring. Without bounds on those faults, successful trials alone cannot support this inference.
+
+For exact K this can be sharpened. Parity is perfect so every hint with positive parity weight must allocate the whole unit norm to parity. On the remaining columns, the sum of their maxima is at least 0.7 sqrt(2), by projecting the required X,Y biases onto the equal unit diagonal. This proves
+
+    G >= (1 + 0.7 sqrt(2))/3.
+
+Equality holds. Use a common X,Y hint with probability 0.7 sqrt(2) in each bit row, encoding their signs on orthogonal axes at magnitude 1/sqrt(2). Send parity at the other hint, used always in the parity row. Guess fairly on the unmatched tests. This fits every original-label binary law. For one classical bit the two absolute bit biases sum to at most one per hint. Indeed with signed deterministic message m the sum is bounded by the mean of |Xsign plus or minus Ysign|, which is one. Randomization preserves the bound. Therefore G is at least (1+1.4)/3 = 0.8. Use exclusive X,Y hints of weight 0.7 in the respective rows and a common parity hint otherwise, sending the named answer, to attain it. Knowing the test incompletely can suffice. In either case the maximum pairwise row TV must reach at least 0.7 since the bit rows need that much mass outside parity support. The classical construction attains it.
+
+If the encoder sees only the loads, each bit correlation shrinks by 0.7 on conversion to original labels and parity stays unchanged, by independence of the common flip even conditional on loads and hints. Exact K now requires three perfect input correlations, disjoint row supports and G=1. More generally a worst-label, worst-test binary TV error f requires
+
+    2 (max(0,0.7-2f)/g)^2 + max(0,1-2f)^2 <= 3G
+
+with g=1 for arbitrary original-label preparations and 0.7 for load-only. At fresh G=1/3 put these three signed magnitudes on orthogonal Bloch axes at equality. This attains the smaller roots (24-sqrt(282))/60 and (189-7 sqrt(231))/498 respectively, approximately 0.12012 and 0.16588. This is a comparison of three binary laws only. A two-bit classical store trivially answers all three after the flip. No uniqueness of carriers follows.
+
+## Depth predictions and boundaries
+
+The sharpest physical gap is acquisition before A is reused, with subsequent action independent of all other paths. The one-frame apparatus predicts failure even if A is held clear only from 47. I expect multiple contacts or delayed erasure to outperform the single-digit transfer under this demand. Test class decoding after replacement of M with **all** on-code digits, with A held fixed and a late threshold bias at a different site. A detector needing commands correlated with the load fails. Test whether the three commands can arise at one common controller using a smaller fresh alphabet and paid earlier equipment, and whether left-moving old traffic can be separated by changing launch plane. A tractable Lean target is exact transport of the substituted digit to M for the prepared one-frame drives, using the packed recurrence of the prior Receive and Single work if the required axial guards hold. A second target is the column-maximum leakage bound from per-hint squared norm bounds. No claim here that either implication has been kernel checked.
+
+The law and timed drives are explicit mathematical hypotheses. Local travelling patterns provide a candidate physical mechanism, with independent incoming stock, phase reference, fresh setting supply, alignment, transducer and repair still extra or unresolved. No empirical support for those particular preparations or for their sustainable availability is inferred.
+
+## Replay
+
+Python 3 with NumPy and assertions enabled. From this directory in Bash run
+
+```sh
+set -eo pipefail
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+sha256sum -c SHA256SUMS
+python3 -B field.py | cmp - contexts.txt
+for p in screen pulse deadline launch audit transfer scalar clock
+do
+  python3 -B "$p.py" | cmp - "$p.txt"
+done
+```
+
+The field controls include base rows, inverse free updates and guard checks. scalar.py independently uses a fixed-exterior scalar computation, checking the quotient arithmetic on all possible sums. screen prints counts offered, unchanged, separated, also separated under clearing, and binary among those. Output masks encode digit v by bit v. deadline lists separate pair and clamp flags. audit tests both installations, with prefix booleans for contact preservation and substitution decoding separately. A source outside 3,4 fails the latter automatically. The exploratory harness initially indexed off-code 8 by 8 symbols as binary, omitted transverse reduction in transfer and treated the second free pulse slice as a drive. Those checks failed before use and were corrected by the explicit alphabet check, wrapping the indices and subtracting the first slice's contribution. Results above use the corrected replays.

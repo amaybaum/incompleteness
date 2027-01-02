@@ -1,0 +1,7 @@
+orientation 1 prior at 138 [2, 3, 3, 1] record at 158 [2, 4, 3, 1] effect [3, 4, 4, 3]
+orientation -1 prior at 138 [2, 3, 3, 1] record at 158 [2, 4, 3, 1] effect [3, 4, 4, 3]
+full two-slice matches, answered then archived 24
+record exchanges, selected answer delivered at 21,22,35 48
+independent cut edits, short passes 768 late matches 120 of 768
+record exchanges at 158, action 159 16
+wrong-phase joint responses at 154 [2, 2, 4, 1] [4, 3, 4, 3]

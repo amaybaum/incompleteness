@@ -1,0 +1,24 @@
+two-frame 29 12 3434 6727 6322/0717 True
+two-frame 33 8 4334 3045 1044/3335 True
+two-frame 41 12 4433 1125 4225/1116 True
+frame 0 1 0
+frame 0 2 15
+frame 0 3 0
+frame 0 4 0
+frame 0 5 13
+frame 0 6 0
+frame 0 7 0
+candidate 0 [(2, 3, 2, ((-2, 1), (0, -2))), (2, 3, 5, ((-1, -1), (1, 2))), (2, 4, 2, ((-2, 2), (0, -2))), (2, 4, 5, ((-1, -2), (1, 2))), (2, 5, 2, ((-4, -2), (0, -3)))]
+at two 0 (2, 3, 2, ((-2, 1), (0, -2)))
+frame 1 1 8
+frame 1 2 1
+frame 1 3 0
+frame 1 4 15
+frame 1 5 0
+frame 1 6 0
+frame 1 7 13
+candidate 1 [(2, 3, 1, ((-3, 1), (-1, -2))), (2, 3, 4, ((-2, -1), (0, 2))), (2, 3, 7, ((-1, 1), (1, -2))), (2, 4, 1, ((-3, 2), (-1, -2))), (2, 4, 1, ((-1, -3), (3, 1)))]
+at two 1 (4, 7, 2, ((-4, -2), (-2, 2), (0, -2), (2, -1)))
+single 29 8 3434 6727 6322/0717 True early differences [] field differs on 32 slices
+single 33 16 4334 3045 1044/3335 True early differences [] field differs on 48 slices
+single 41 8 4433 1125 4225/1116 True early differences [] field differs on 26 slices

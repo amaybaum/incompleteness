@@ -1,0 +1,24 @@
+One initial change, orientation, O4 O14 O52 in load order 1 [(4, 1, 0), (4, 7, 5), (3, 3, 4), (3, 2, 1)]
+One initial change, orientation, O4 O14 O52 in load order -1 [(4, 1, 2), (4, 7, 2), (3, 3, 4), (3, 2, 1)]
+Nominal words including first and ordinary, shift and support 40
+Seam pairs, shared rounding sites first 256 256
+Seam pairs, shared rounding sites depth 576 1152
+At spacing 43, complete triples by parity 144 /576
+Excluded uniform spacings with full intervening scripts 66
+At spacing 48, second origin, action and full 114 98 0
+At spacing 45 with clock, verified complete 24-launch field through 1103
+Correction vector counts for 0 [108, 236, 28, 24]
+Correction vector counts for 1 [72, 272, 68, 20]
+Correction vector counts for 2 [68, 248, 84, 16]
+Correction vector counts for 3 [44, 120, 20, 20]
+Fixed program per setting, direct, exterior, exchange hits 0 107 1357 [12, 16, 9]
+With load access, one direct site per stripe on every load 0 99
+Fixed program per setting, direct, exterior, exchange hits 1 120 1509 [12, 10, 10]
+With load access, one direct site per stripe on every load 1 108
+Fixed program per setting, direct, exterior, exchange hits 2 114 1430 [12, 10, 11]
+With load access, one direct site per stripe on every load 2 104
+Forward clamp from 23, extra changed contexts at 24, actions, trials 0 384 384
+Third-action misses after a changed first record at cadence 45 28 /36 [(0, 0, 0, 0, 1, 3, 4, 3)]
+Joint 00 replaced by 01 at 9 for setting b, action and archive 4 1
+Held seams and nominal records 24 with free -5, 158 and 159 [(2, 3), (3, 2), (3, 4), (2, 2)]
+Joint held action hits by (replacement time, clamp) out of 192 {(21, False): 192, (21, True): 192, (22, False): 192, (22, True): 192, (24, False): 192, (24, True): 192, (28, False): 192, (28, True): 192}

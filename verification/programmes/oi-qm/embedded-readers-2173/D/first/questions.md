@@ -1,0 +1,11 @@
+# Selection before the main D test
+
+Authorization READERS-WP2-2173-01 v1. The #2174 mechanism gives a 24 versus 16 contrast with a fixed joint archive. My question is exactly which erasures preserve that contrast. Predict that losing any one of eight output bits in advance will admit an exact 16-symbol model for H. Attempt the stronger claim for every one-dimensional binary linear loss. Search for two components, each uniform on a set admitting a linear projection onto three bits with eight different values. In each component a complement to that map supplies the 16 possible replies after one bit is lost. A matching mixture suffices. Inability to find this certificate would leave other codes open. Compare omission fixed in advance with a choice after encoding and with adaptive access. Compare suppression of a dimension witness with true equivalence.
+
+Other predictions to challenge before synthesis
+
+1. The earliest single-output cone which could tell conditional G and H laws apart on the specified stock spans at least nine ticks. The two supports agree on a single pair. Closer than that, any input-independent additional material in the cone should still leave the experiments matched.
+2. Every nonzero parity difference between G and H should give an exact criterion for when a record family fails to erase the difference, as a function of the input labels. Distinguish this from identifiability if the labels are unavailable.
+3. A restriction to a finite, fixed laboratory with bounded initial alphabets and choices under classical conditioning should have polyhedral, or finitely generated, limitations. Ask what remains of such a conclusion for arbitrarily improving observers. Physical derivation, upper access and density are distinct requirements.
+
+For all searches, a positive certificate needs the message protocol and a physical interpretation. Any negative conclusion must separate a decoder supplied from outside from manufacture in mixed matter. Preserve ordinary stock and open-boundary controls. No prior exposure to concurrent streams.

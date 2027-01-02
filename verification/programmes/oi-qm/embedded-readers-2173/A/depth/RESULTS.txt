@@ -1,0 +1,9 @@
+scalar checks including exterior 1488
+short of 64, visits, record and gate, ordinary 52, second visits, record with prefix 64 64 64 40 32
+fast of 64, visits, record and gate, ordinary 52, second visits, record with prefix 64 64 64 36 18
+store of 64, visits, record and gate, ordinary 52, second visits, record with prefix 64 44 64 32 16
+store after second launch, same direction and result /32 [((False, 'L'), 32), ((False, 'M'), 32), ((False, 'both'), 32), ((False, 'complement'), 0), ((False, 'exchange'), 32), ((False, 'invalid'), 0), ((True, 'L'), 18), ((True, 'M'), 12), ((True, 'both'), 12), ((True, 'complement'), 4), ((True, 'exchange'), 20), ((True, 'invalid'), 4)]
+clock, both loading histories, signed complement, substituted immediate gate 8/8
+timing hits and invalid /8 [((-3, 'hit'), 2), ((-3, 'invalid'), 0), ((-2, 'hit'), 2), ((-2, 'invalid'), 0), ((-1, 'hit'), 2), ((-1, 'invalid'), 0), ((0, 'hit'), 8), ((0, 'invalid'), 0), ((1, 'hit'), 2), ((1, 'invalid'), 0), ((2, 'hit'), 2), ((2, 'invalid'), 2), ((3, 'hit'), 2), ((3, 'invalid'), 0)]
+one defect, right direction. joint hits of 4 and frequencies [(0, 7), (1, 11), (2, 5), (3, 1)]
+fair inserted fault, joint and exact gate hits /16 14 8

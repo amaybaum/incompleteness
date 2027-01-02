@@ -1,0 +1,33 @@
+(-14, -15, -16, -17, -18, -19, -20) offered 78125 profiles 1033 102 77
+seed 2 controls 2 simultaneous True shared 0
+seed 2 controls 3 simultaneous True shared 0
+seed 2 controls 2 simultaneous False shared 0
+seed 2 controls 3 simultaneous False shared 6
+ best ((-18, -15, -14), ((-20, 1), (-19, 1), (-16, 1))) ((0, 0, -2), (-2, 0, 1, 0, 0, 1, 1)) ((-2, 2, 0), (0, 2, 1, 0, -2, 1, 1)) ((0, 2, -1), (-1, 2, 1, 0, 0, 1, 1))
+ exact transfer (True, ('6322', '0717'), True) (True, ('1044', '3335'), True) (True, ('4225', '1116'), True)
+seed 1 controls 2 simultaneous True shared 0
+seed 1 controls 3 simultaneous True shared 1
+ best ((-19, -17, -15), ((-20, 1), (-18, 1), (-16, -1), (-14, 1))) ((0, 0, -2), (-2, -2, 0, 0, -1, 0, -1)) ((-2, -1, 2), (0, 2, 1, -1, -2, -2, -2)) ((1, 1, 1), (-1, 1, 2, 1, 0, 1, -1))
+ exact transfer (True, ('6322', '0717'), True) (True, ('1044', '3335'), True) (True, ('4225', '1116'), True)
+seed 1 controls 2 simultaneous False shared 0
+seed 1 controls 3 simultaneous False shared 13
+ best ((-18, -15, -14), ((-20, -1), (-19, 1))) ((2, -2, 1), (-2, -2, -1, 0, -2, 1, 1)) ((2, 2, 1), (0, 2, 1, 0, -2, 1, 1)) ((0, 2, 2), (-1, 2, 1, 0, 0, 1, 1))
+ exact transfer (True, ('6322', '0717'), True) (True, ('1044', '3335'), True) (True, ('4225', '1116'), True)
+seed -6 controls 2 simultaneous True shared 0
+seed -6 controls 3 simultaneous True shared 0
+seed -6 controls 2 simultaneous False shared 0
+seed -6 controls 3 simultaneous False shared 1
+ best ((-20, -17, -13), ((-15, -1), (-14, 2))) ((0, 1, 1), (-2, -2, 0, 1, 0, 0, 0)) ((1, -3, 2), (1, 0, -2, 2, -1, 0, 1)) ((-1, 0, 1), (0, 0, -1, 2, 1, 0, -1))
+ exact transfer (True, ('6322', '0717'), True) (True, ('1044', '3335'), True) (True, ('4225', '1116'), True)
+seed -7 controls 2 simultaneous True shared 0
+seed -7 controls 3 simultaneous True shared 0
+seed -7 controls 2 simultaneous False shared 0
+seed -7 controls 3 simultaneous False shared 1
+ best ((-20, -17, -15), ((-14, -1),)) ((-1, 3, 0), (-2, -2, -1, 0, -1, -2, -2)) ((-1, -3, 0), (1, 0, -2, 1, -2, 0, 1)) ((1, 0, -2), (-1, 1, 0, 2, 2, 0, -1))
+ exact transfer (True, ('6322', '0717'), True) (True, ('1044', '3335'), True) (True, ('4225', '1116'), True)
+seed 0 controls 2 simultaneous True shared 0
+seed 0 controls 3 simultaneous True shared 0
+seed 0 controls 2 simultaneous False shared 0
+seed 0 controls 3 simultaneous False shared 8
+ best ((-19, -16, -15), ((-18, 1), (-14, 1))) ((0, 0, 2), (-2, -2, -1, 0, -1, 0, 0)) ((0, 0, -2), (0, 2, 1, 0, -1, 0, 0)) ((-1, 1, 0), (-1, 1, 0, 1, 0, 1, 0))
+ exact transfer (True, ('6322', '0717'), True) (True, ('1044', '3335'), True) (True, ('4225', '1116'), True)

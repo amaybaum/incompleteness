@@ -1,0 +1,11 @@
+H list coverage checked on all 65536 row sets and 93 normalized short grids
+12 symbols, all 128 odd directions, parity inversion
+New 16-message erasure certificates by template [(0, 235), (3, 7), (32, 6), (48, 6)]
+v=144, 256 inputs x 8 row shifts x 40320 permutations
+Peak and forbidden incidences, both parities, and block inequality vertices
+Costs G=(9,9), H=(8,8), 256 deterministic pairs, geometry 39/18, 150 Walsh modes
+24 signed trajectories through tick 219. Samples 118, 138, 158 [(5, 2, 2), (5, 3, 4), (4, 3, 3), (3, 1, 1)]
+Positive orientation, independent raw edits steering the short response 240
+All phases of binary cycles of periods 1-9, h=2-11
+All independent binary reports and fair couplings at even sizes 2-32
+Moved X marginals, joint TV 1/4 uniform conditional flag error 1/2 to 1/6

@@ -1,0 +1,5 @@
+# B · Autonomous timing and selective observation
+
+**Goal link** — #2175 B, #1973. Can a clock, fresh choice and timed reader be physically realized? What level of timing and setting leakage can the comparison tolerate?
+
+Use the prepared K site at 29, 33, 41 and the weaker W alternative with earlier programs. Test passive and invasive readers, thresholds, delays, diversion, storage, actions and repeat use under the same rule. Explore finite surroundings, open or larger geometry and phase errors. Separate original labels and loads. Keep the 85%, 100%, 85% benchmark, the 57.07% parity ceiling and the two encoders' different TV margins. Quantify partial advance information about the test, correlated errors and leakage through timing or equipment. An early prepared command is different from a fresh choice after encoding. Show the physical source of each. Preserve offers and failures. Prove transport or timing claims for the exact hypotheses where possible. Include at least one tractable Lean target. Follow the common protocol.
