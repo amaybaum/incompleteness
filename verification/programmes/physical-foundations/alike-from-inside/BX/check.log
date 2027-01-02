@@ -1,0 +1,62 @@
+== marks.py
+1  changes of answer 0-60, 60-120, 0-120: 1/4 1/4 3/4
+   three-time sum of Leggett and Garg, C01+C12-C02 = 3/2 (undisturbed values: at most 1; quantum maximum 3/2)
+2  one-to-one marks, answer kept, six equal contacts in all, then 120: even-0 1/2 even-60 1/4
+   unused reading, body and used device, difference of spreads: 21/32
+   if the answer is read from the used ball by a third ball: right answer always: True ; the used ball's mark is moved in 11/16 of the runs
+3  eight lists of answers: can the body keep a memory of its old contents, unseen by all later readings?
+   least number of lists 6 in 1 way; range of the free number: {0: ('0', '1/4'), 60: ('1/2', '3/4'), 120: ('0', '1/4')}
+   every new list has the right chances whatever the old one was: True ; yet after the SAME answer along 60 the new spreads for two old lists differ by 1/2
+4  lossy marks, four balls, all plans; how the count depends on the start
+   four balls 'yes along 0': 305 states of knowledge, at most 3 readings, 0 with linked balls, 7 kinds of single ball, sharpest single ball: 1/2
+   fair body, three prepared balls: 277 states of knowledge, at most 3 readings, 0 with linked balls, 8 kinds of single ball, sharpest single ball: 1/2
+   four fair balls: 15 states of knowledge, at most 3 readings, 0 with linked balls, 2 kinds of single ball, sharpest single ball: 1/6
+   four balls with the same unknown mark (linked stock): 1105 states of knowledge, at most 3 readings, 817 with linked balls, 20 kinds of single ball, sharpest single ball: 1
+   305 = 1 + 4(1+3*5) + 6*36 + 4*6 = 305
+[cpu 3.17 s; BX so far 16.96 s]
+exit 0
+== switch.py
+1  half-known spreads 1080 ; laws of the miss 83 ; all obey the linear rule P(e) >= |S|/4: True
+   the 18 corners occur among them: True . Short proof that they suffice: take |S| times the even spread over the heavier kind; what is left weighs the same on both kinds, so it's a mixture of pairs
+2  T = 8*P(no miss) - 1, nothing else. A law with T = 3 (right half the time, otherwise kicks k_u and k_v together): allowed by the rule? False
+   weight on these two misses: here 1, half-known matter at most 1/2
+3  from three bodies to five: each corner applied to linked half-known spreads of five bodies
+   787 sorted cases (pairs); afterwards again half-known, the miss included: 787
+   770 sorted cases (two lost facts); half-known: 770
+4  like independent noise: threshold V = 0.543689 wrong kick 0.2282 ; some kick wrong in 0.5402 of runs; correlated noise can do it with 0.5
+5  quantum: T of the switched state 7.0 ; T = 8|<switched|state>|^2 - 1: True
+   1080 quantum states with half-known style knowledge: overlap at most 0.5625 = 9/16, so T <= 3.5
+   the matter's own list of answers put to quantum bodies, best value of T: [4.3589, 4.3589] ; the lossless MATTER on the quantum list: T = 3
+6  the arm after copy, switch, copy back: place back; partner y changes in 1/4 of the runs, by exactly the recoil
+[cpu 1.53 s; BX so far 18.49 s]
+exit 0
+== relation.py
+1  ordered against unordered pairs
+   three contents in a ring, one act (a step): 3 contents, ordered pairs 3/6, unordered 3/3, hidden directions 0
+   seven contents, steps and doubling: 7 contents, ordered pairs 21/42, unordered 21/21, hidden directions 0
+   a closed world has ONE act, its own next step. Ring of N contents, unordered pairs reached from (0,1):  {3: '3/3', 4: '4/6', 5: '5/10', 36: '36/630'}  so the class is empty from N = 4 on
+   closed ring of 6, look at contents 0,1,2: 6 contents, ordered pairs 6/30, unordered 6/15, hidden directions 2
+2  a conserved amount hides more than lumping, if there is one last look: tokens on places, acts = all exchanges of places, look = is place 1 occupied?
+   two places: 4 contents, ordered pairs 2/12, unordered 2/6, hidden directions 1
+   spreads {00,11} and {01,10}: every act, then one look: [('1/2', '1/2'), ('1/2', '1/2')]  single contents lumped: []
+3  one kick-free note isn't enough to end likeness: classical bit beside one quantum body (six waves), everything one-to-one
+   bit noted without any kick, then any act, then a look: X+- and Z+- alike: True ; different spreads: True ; the bit and its note stay as they are
+4  random laws against laws with a conserved amount (own count)
+   two contents, two bodies, all laws: 8 of 24 keep no relation
+   three contents, two bodies, 4000 drawn: 0.529 (report: 0.533)
+   the same with the sum of the two contents conserved: 0 of 24
+5  numbers of the arrows, in closed form
+   single held arrow: largest gap 0.1805 at border 0.537
+   moved partner: yes 0.7071 against 0.2929, gap 0.4142 (sqrt2-1 = 0.4142)
+[cpu 0.11 s; BX so far 18.6 s]
+exit 0
+== BX.lean
+'BX.no_rational_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BX.undo_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BX.price_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BX.wipe_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BX.mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BX.unordered_control_sees_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.37 s; BX so far 21.97 s]
+exit 0
+sorry or native_decide: 0

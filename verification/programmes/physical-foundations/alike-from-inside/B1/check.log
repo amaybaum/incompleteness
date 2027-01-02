@@ -1,0 +1,69 @@
+== laws.c
+2 contents per body, 2 bodies: 24 laws, 12 reach every total content, 8 keep no relation between two contents (0.3333)
+2 contents per body, 3 bodies: 24 laws, 12 reach every total content, 8 keep no relation between two contents (0.3333)
+3 contents per body, 2 bodies: 362880 laws, 198912 reach every total content, 193536 keep no relation between two contents (0.5333)
+4 contents per body, 2 bodies: 100000 laws, 66477 reach every total content, 65905 keep no relation between two contents (0.6591)
+3 contents per body, 3 bodies: 20000 laws, 13575 reach every total content, 13548 keep no relation between two contents (0.6774)
+== worlds.py
+-- Theorem 2 in known worlds
+linear two-valued matter, two bodies, all linear acts: 16 contents; pairs reached from one pair: 240 of 240; independent looks 16; hidden directions of spreads 0
+the same without the third question (q+p never asked of one body): 16 contents; pairs reached from one pair: 144 of 240; independent looks 10; hidden directions of spreads 6
+   body with q+p=0 against q+p=1, device with q known, p even: largest difference in one last look 0
+   body with q+p=0 against q+p=1, device with q+p known: largest difference in one last look 1
+   body with q+p=0 against q+p=1, device sharp: largest difference in one last look 1
+one quantum body, six waves as contents: 6 contents; pairs reached from one pair: 6 of 30; independent looks 4; hidden directions of spreads 2
+   X+- against Z+-: different spreads, same count after every act: True
+four axes with two ends, only 'opposite' kept: 8 contents; pairs reached from one pair: 8 of 56; independent looks 5; hidden directions of spreads 3
+-- How much does blind control see?  mean of (difference)^2 over all acts = var(look) * N/(N-1) * sum of squares
+   all 120 acts on five contents: mean 1/4 formula 1/4 best act 1
+-- Linear oscillators: body = two amplitudes (size 1), contacts passive, look = energy
+   mixture of (1,0),(0,1): [(0.5, 0.5), (0.5, 0.25), (0.5, 0.5)]
+   mixture of (1,1),(1,-1): [(0.5, 0.25), (0.5, 0.5), (0.5, 0.25)]
+   first number = one look (always alike); second number / 4 = two detectors behind an even splitter (not alike)
+-- Signed exchange on six directions 0,60,...,300 degrees: s = +1 if the arrows are at most 60 apart, else -1;  (a,b) -> (s b, s a)
+   one-to-one, and made twice it undoes itself: True
+   three even mixtures +- along 0, 60, 120; body alone, every row of up to 4 sharp arrows, every last look: alike True
+   looking at the used device (start 60), last look along 120, for the three mixtures: ['0', '1', '1']
+   undo, then look again: P(both yes) along 0 and 120: ['0', '1/2', '0']
+   output sharp: chance of a changed answer after 0, 60, 120 degrees: 0, 0, 1; spread moved by an unused reading 2/3; mixtures 0/60 differ by 1
+   output even half: chance of a changed answer after 0, 60, 120 degrees: 0, 1/3, 2/3; spread moved by an unused reading 0; mixtures 0/60 differ by 0
+   output supplied 1/2,1/4,1/4: chance of a changed answer after 0, 60, 120 degrees: 0, 1/4, 3/4; spread moved by an unused reading 1/6; mixtures 0/60 differ by 1/4
+== arrows.py
+-- spreads.  fair = even over the sphere; after an unused reading along n with cosine output: density 2|a.n|
+   moved by the reading (total variation): 0.25 (exact 1/4)
+   spreads after readings 45 degrees apart differ by 0.3066 exact 0.3066
+   spreads after readings 90 degrees apart differ by 0.4142 exact 0.4142
+-- chance of a changed answer after 0, 45, 90 degrees for three output supplies (a pair of antiparallel arrows as device)
+   even half sphere [0.0, 0.25, 0.5]
+   cosine [0.0, 0.146, 0.5]
+   sharp: 0, 0, border
+-- held pairs of arrows, any row of them, any times: linear maps a -> La/|La|; last answer = a half sphere
+   largest difference of X+- and Z+- over 20 random rows of four: 2e-06 (exact: 0)
+-- a single held arrow (alpha counts) first moves the border from 90 degrees to a cap a.n > c
+   difference X+- / Z+- at the best cap c=0.537: 0.1805; quadrature -0.1805
+-- a sharp partner at 45 degrees between X and Z touches the body, then only the partner is asked, at right angles to where it was
+   partner mobility 1, time 10: answer = sign of (a.X)^2-(a.Z)^2 in 1.0 of 4000 cases
+   partner mobility 1, time 0.1: answer = sign of (a.X)^2-(a.Z)^2 in 1.0 of 4000 cases
+   partner mobility 0.001, time 0.1: answer = sign of (a.X)^2-(a.Z)^2 in 1.0 of 4000 cases
+   P(yes): cosine mixtures X+- 0.7072 Z+- 0.293 difference 0.4142 = everything that is hidden; sharp mixtures: 1 and 0
+-- blurred block of N arrows as partner: direction blurred by 0.5/sqrt(N) rad, full contact turns it by angle/(N+1)
+   N=10: difference 0.12523; about 64 runs to see it
+   N=100: difference 0.04470; about 500 runs to see it
+   N=1000: difference 0.01432; about 4873 runs to see it
+   N=10000: difference 0.00453; about 48636 runs to see it
+== Undo.lean
+'Alike.products_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.products_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.undo_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.repeat_undoes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.one_to_one_home' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.short_touch_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+0
+== Pairs.lean
+'Pairs.rich_control_sees_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairs.only_opposites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairs.note_is_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+0

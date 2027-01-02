@@ -82,4 +82,4 @@ At most nine participants at a time. Computing: 4,925 CPU seconds (4,800 new, 12
 Finite total state space, fundamental reversibility and microscopic linearity are not general premises here; where an example or theorem uses one, it says so. Nothing here changes a manuscript, a premise, R1 to R6, a scientific status, a release or the gravity programme. No draft is merged. #2061, #2064, the blind comparison under #2067, the #2132 stop and the limits on #2114 stay as they are.
 
 ## Dated amendments
-None yet.
+**2 January 2027, after the literature report, before any other return.** The last sentence under *Genuine likeness* ("Only genuine likeness can give a state space that isn't a simplex") holds only where every spread of contents can be prepared. If preparation itself is restricted, the set of preparable spreads can have another shape without any two of them being alike; Spekkens' toy bit is an example. Every claim about the shape of a state space therefore says which spreads can be prepared, and why.

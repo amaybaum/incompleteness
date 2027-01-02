@@ -1,0 +1,130 @@
+20b5ee0ba3af103c0b308bac4160b195c0196ca0fb8f5fd30ba4c6988e39b364  ACCOUNT0.md
+== Own.lean
+'Own.counts_are_T' does not depend on any axioms
+'Own.complete' does not depend on any axioms
+'Own.kept_by_acts' does not depend on any axioms
+'Own.kept_by_mixing' depends on axioms: [propext]
+'Own.hidden_iff' does not depend on any axioms
+'Own.kept_beside' depends on axioms: [propext]
+'Own.no_selection' does not depend on any axioms
+[cpu 0.48 s; C2 so far 10.54 s]
+10 theorems
+== Far.lean
+'Far.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Far.departure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Far.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Far.telephone' does not depend on any axioms
+[cpu 0.90 s; C2 so far 11.44 s]
+8 theorems
+== Closed.lean
+'Closed.complete_of_basic' does not depend on any axioms
+'Closed.basic_of_complete' does not depend on any axioms
+'Closed.always' depends on axioms: [propext, Quot.sound]
+[cpu 0.23 s; C2 so far 11.67 s]
+3 theorems
+== P.lean
+'P.from_records' does not depend on any axioms
+'P.slanted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P.no_even_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P.odd_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.30 s; C2 so far 11.97 s]
+4 theorems
+== count.py
+1. ONE BODY, contents two bits (x,z). Does a law make different spreads alike?
+   ordinary bits, nothing disturbs: 4 contents, 4 independent counts; spreads {x=z} and {x≠z} alike: False; spread {x=z} after an unused X: moved by 0, alike: True
+   square world: reading one renews the other: 4 contents, 3 independent counts; spreads {x=z} and {x≠z} alike: True; spread {x=z} after an unused X: moved by 1/2, alike: True
+   reciprocal matter: the same, and x+z is a question too: 4 contents, 4 independent counts; spreads {x=z} and {x≠z} alike: False; spread {x=z} after an unused X: moved by 1/2, alike: False
+   cube world (three bits, reading one renews the two others): 8 contents, 4 independent counts; contents (0,0,0) have averages (1,1,1), sum of squares 3: outside the ball
+2. TWO FAR BODIES, square world with a link (world Z's rule): x1=z1=x2=z2=c at the start; the first reading of Z flips the far z; any reading ends the link
+   S = 4 and in the other order 4
+   preparations reachable by any plan, sorted by any record: 49; far unused acts on them: 98; seen by some later plan of the near side: 0; near spread of contents really moved: 1
+   near contents before: {(0, 0): '1/2', (1, 1): '1/2'} after a far Z: {(0, 1): '1/2', (1, 0): '1/2'} - the two spreads that section 1 calls alike
+   departure: chance of c = 0 is (1+e)/2. Near average of Z without and with a far Z, and message strength:
+      e = 1/10: 1/10 and -1/10; difference of chances 1/10
+      e = 1/2: 1/2 and -1/2; difference of chances 1/2
+      e = 1: 1 and -1; difference of chances 1
+   a third body that shares the same bits, held by the near side: z2 = z3 after a far X / Z: [('X', 1), ('Z', 0), ('X', 1), ('Z', 0)] - a message with certainty
+   if the near body could also be asked x+z (the third question of reciprocal matter): answer after a far X / Z: [('X', [0]), ('Z', [1])] - a message with certainty
+3. TWO SUCH COUPLES (A,B) and (A',B'); the near side compares A with A': XX, then ZZ; each comparison shows a sum and renews the other two bits by one common digit
+   XX and ZZ agree, by far letters (s,t): {(0, 0): [1], (0, 1): [0], (1, 0): [0], (1, 1): [1]} over all 16 cases each: the near side reads whether s = t in every single run
+4. COMPLETENESS, one level at a time
+   flag world: first answers of (0,0) and (0,1) equal: True ; alike for sequences: False
+   hidden bit that only a comparison of two bodies shows: body 1 with bit 0 or 1 alike when alone: True ; beside a second body: False
+[cpu 0.07 s; C2 so far 12.04 s]
+== couples.py
+A. COUPLES WITH A HIDDEN PARTNER (quaternion entries). J asks a couple for one of four alternatives:
+   each is a projector of weight 1: True ; they exclude one another and add up to everything: True
+   the four preparations are told apart with certainty by J; different tables of single answers among them: 2
+   table of 00±j11: {'11': '1', 'ZZ': '1'} - equal: True
+   hidden directions of a couple: 12 ; none shows in any of the 16 averages: True
+   all ordinary acts (turns, single readings, comparisons) keep hidden directions hidden: True
+   J on ordinary couples: linked pair ['1/2', '1/2', '0', '0'] ; independent fair bodies ['1/4', '1/4', '1/4', '1/4'] - no negative chance
+   Any test of the couple: an alternative that is certain for one of its states has weight at least 1, all weights add up to 4: at most four alternatives.
+B. REAL QUANTUM THEORY: single questions X, Z only
+   YY = + and YY = -: tables of X, Z answers equal: True ; YY tells them apart: 1 -1 ; XX·YY·ZZ = -1: True
+   YY is not the product of single answers: Y isn't a question here (its matrix isn't real).
+C. ALL LINKS THAT SINGLE QUESTIONS ALLOW (even link XX = YY = ZZ = +1 on bodies with a full ball)
+   smallest chance of two single answers: (1 - 1)/4 = 0 ; one odd full comparison of the pair, pattern (-,-,-): (1-1-1-1)/4 = -1/2 - such links and odd comparisons exclude each other
+[cpu 0.90 s; C2 so far 12.94 s]
+== table.py
+                              L K B F C G O S N P Q
+ordinary bits                 n y n n y y n y y y y
+reciprocal matter             n y y n y y n y y n n
+world Z                       y y n n n n n n y n n
+boxes, S = 4                  y y n n n n n n y n n
+ledger                        y y y n y y y y y n n
+Even world (fresh links)      y y y y y n n y y n n
+world T                       y y y y y n y ? y n n
+world W_t                     y y y y y n y ? y y ?
+all single-question links     y y y y n n n y y y ?
+balls of higher dimension     y y y y n n n y y y ?
+shared coin                   ? y ? n y y n y ? ? ?
+world of locks                y y ? n ? ? ? y y n n
+real quantum theory           y y y n ? ? y y n y y
+label couples (S = 4)         y y y y y y y n n y n
+quantum label couples         y y y y y y y y n y y
+couples with hidden partner   y y y y y y y y n y n
+pilot wave                    y y y y y y y y y y y
+quantum theory                y y y y y y y y y y y
+world O                       ? y ? ? y y y ? ? ? ?
+  L: genuine likeness: different spreads of contents are alike; excludes for certain 2 of 16
+  K: consistent with its own list of acts (each was built so); excludes for certain 0 of 16
+  B: x²+y²+z² ≤ 1; excludes for certain 3 of 16
+  F: three letters X, Y, Z that turn freely like an arrow, by acts on one body; excludes for certain 8 of 16
+  C: full comparisons fit, sum rule on independent copies; excludes for certain 4 of 16
+  G: the same, gentle, for linked and sorted bodies and beside others; excludes for certain 7 of 16
+  O: odd constant product; excludes for certain 8 of 16
+  S: S ≤ 2√2 for every readable pair question; excludes for certain 3 of 16
+  N: nothing beyond single answers; excludes for certain 4 of 16
+  P: alike spreads of a body, mixtures of any number of parts in any proportions = two sortings of one couple by a like partner; excludes for certain 7 of 16
+  Q: the same for couples and every larger group; excludes for certain 9 of 16
+smallest sets that exclude all 16 rivals (world O apart):
+   first nine conditions: ['FGN']
+   with P for bodies: ['FGN', 'GONP']
+   with P for bodies, but without "nothing beyond single answers" (N): []
+   with P for every group, without N: []
+   left by 
+      L: world Z, boxes, S = 4, ledger, Even world (fresh links), world T, world W_t, all single-question links, balls of higher dimension, shared coin, world of locks, real quantum theory, label couples (S = 4), quantum label couples, couples with hidden partner 
+      LK: world Z, boxes, S = 4, ledger, Even world (fresh links), world T, world W_t, all single-question links, balls of higher dimension, shared coin, world of locks, real quantum theory, label couples (S = 4), quantum label couples, couples with hidden partner 
+      LKB: ledger, Even world (fresh links), world T, world W_t, all single-question links, balls of higher dimension, shared coin, world of locks, real quantum theory, label couples (S = 4), quantum label couples, couples with hidden partner 
+      LKBS: ledger, Even world (fresh links), world T, world W_t, all single-question links, balls of higher dimension, shared coin, world of locks, real quantum theory, quantum label couples, couples with hidden partner 
+      LKBSO: ledger, world T, world W_t, world of locks, real quantum theory, quantum label couples, couples with hidden partner 
+      GN: ordinary bits, reciprocal matter, ledger, shared coin, world of locks 
+      FN: Even world (fresh links), world T, world W_t, all single-question links, balls of higher dimension 
+      FG: label couples (S = 4), quantum label couples, couples with hidden partner 
+      P: ordinary bits, world W_t, all single-question links, balls of higher dimension, shared coin, real quantum theory, label couples (S = 4), quantum label couples, couples with hidden partner 
+      LP: world W_t, all single-question links, balls of higher dimension, shared coin, real quantum theory, label couples (S = 4), quantum label couples, couples with hidden partner 
+      LPG: shared coin, real quantum theory, label couples (S = 4), quantum label couples, couples with hidden partner 
+      LPGN: shared coin 
+      FGP: label couples (S = 4), quantum label couples, couples with hidden partner 
+      FGQ: quantum label couples
+[cpu 0.03 s; C2 so far 12.97 s]
+== pcheck.py
+1. disc and ball obey P, uneven spreads included: one linear map takes the partner's questions onto the parts of the spread, 'always yes' onto the whole spread, border onto border: True
+2. fair couple of two such bodies, near X, Z; far directions (3/5, ±4/5): S = 14/5 = 2.8 ; at 45° it is 2√2, the limit for near arrows inside the circle
+3. ordinary two-bit body, letters x, z, xz: contains the octahedron, is a tetrahedron, obeys P, and X, Z can be sure together: corners [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]
+4. disc plus a separate point: it would need five of the six sure states in one plane; choices of five that lie in a plane: 0
+5. three bodies, gentle even comparisons: slanted questions demand 64·xxx+36·(xyy+yxy+yyx) ≤ 125; even sign gives 172 ; odd sign gives -44
+6. one couple that sorts the even mixtures along 0° and 60°, quantum chances; near 0° and 120°: S = 5/2 ; own contents allow 2; for 0° and 90° alone S = 1+0-0+1 = 2
+[cpu 0.08 s; C2 so far 13.05 s]
+ALL DONE

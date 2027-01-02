@@ -1,0 +1,109 @@
+e4dc6941d49820f118cb23f4029be8a5cd45db7270f3d67926005796a30be867  ACCOUNT0.md
+== own1.py
+1. SQUARE WORLD, one body
+   independent counts 3 ; unseen difference [['1', '-1', '-1', '1']] on [(0, 0), (0, 1), (1, 0), (1, 1)] ; {x=z} ~ {x!=z}: True ; with the question x+z: 4 False
+   pairs of single contents that are alike: [] - no lumping, so the likeness is genuine
+   unused X: from the even {x=z} unseen: True ; from the sharp (0,0) unseen: False
+2. THE LINK
+   S, side 0 first: 4
+   S, side 1 first: 4
+   reachable preparations 49 ; unused far acts, both directions 196 ; noticed 0 ; near spread moved in 2
+   independent near counts 3 (of 32)
+   departure 1/10 : chance of near Z = 0 falls by 1/10
+   departure 1/2 : chance of near Z = 0 falls by 1/2
+3. ONE couple is enough: near body compared with ONE independent helper sure in both, (0,0); C2's own comparison rule
+   XX and ZZ agree, by far question (0 = X, 1 = Z): {0: {True}, 1: {False}} ; so with this comparison {x=z} and {x!=z} are told apart
+4. WORLD Z: is a carrier sure in X and in Z preparable by its own contacts? contact(1,2) leaves both with (q1,p2) and shows q1; turn swaps q and p
+   from all 256 unknown starts carrier 2 ends with q and p equal to two recorded answers: True - averages (±1,±1) in X and Z: outside the ball
+[cpu 2.77 s; CX so far 22.07 s]
+== own2.py
+A. CAN A LIKE PARTNER SORT A BODY INTO EVERY PART OF ITS SPREAD? (number of corners of the set of parts of w, against that of all yes/no questions)
+   square: all questions have 6 corners; parts of w, by averages (x,z): {'(0,0)': 6, '(1/2,0)': 10, '(1/2,1/2)': 8, '(1/2,1/3)': 10, '(1/100,0)': 10}
+   octahedron (reciprocal matter with half-known start; ledger): all questions 10 corners; parts of w: {'fair': 8, '(1/2,0,0)': 12, '(1/2,1/4,1/8)': 26}
+   bit: questions 4 ; parts of (1/3,2/3): 4
+B. THE TABLE
+   as given: ['FGN']
+   single changes of an entry that spoil 'only FGN':
+      ordinary bits : [('F', 'n->y', ['LFGN', 'BFGN', 'FGON']), ('F', 'n->?', ['LFGN', 'BFGN', 'FGON'])]
+      reciprocal matter : [('F', 'n->y', ['FGON']), ('F', 'n->?', ['FGON'])]
+      world O : [('F', 'n->y', []), ('F', 'n->?', [])]
+      ledger : [('F', 'n->y', []), ('F', 'n->?', [])]
+      Even world : [('G', 'n->y', ['FGON']), ('G', 'n->?', ['FGON'])]
+      fresh links : [('G', 'n->y', ['FGON']), ('G', 'n->?', ['FGON'])]
+      world T (and W_t) : [('L', 'y->n', ['FGN', 'LFON']), ('K', 'y->n', ['FGN', 'KFON']), ('B', 'y->n', ['FGN', 'BFON']), ('F', 'y->n', ['FGN', 'FON']), ('C', 'y->n', ['FGN', 'FCON']), ('G', 'n->y', []), ('G', 'n->?', []), ('O', 'y->n', ['FGN', 'FON']), ('S', 'y->n', ['FGN', 'FOSN']), ('N', 'y->n', ['FGN', 'FON'])]
+      all single-question links : [('G', 'n->y', ['FCGN', 'FGON']), ('G', 'n->?', ['FCGN', 'FGON'])]
+      balls of other dimension : [('G', 'n->y', ['FCGN', 'FGON']), ('G', 'n->?', ['FCGN', 'FGON'])]
+      shared coin : [('F', 'n->y', ['FGON']), ('F', 'n->?', ['FGON'])]
+      label couples (S = 4) : [('N', 'n->y', ['FGSN']), ('N', 'n->?', ['FGSN'])]
+      quantum label couples : [('N', 'n->y', []), ('N', 'n->?', [])]
+      couples with hidden partner : [('N', 'n->y', []), ('N', 'n->?', [])]
+   corrected (world Z outside the ball; reciprocal matter without genuine likeness; real theory G unknown; world T: S partly proved; fresh links = Even world): 15 rivals, smallest sets ['FGN']
+     left by L 13 ['world Z', 'boxes, S = 4', 'world O', 'ledger', 'Even world', 'world T (and W_t)', 'all single-question links', 'balls of other dimension', 'shared coin', 'real quantum theory', 'label couples (S = 4)', 'quantum label couples', 'couples with hidden partner']
+     left by LK 13 ['world Z', 'boxes, S = 4', 'world O', 'ledger', 'Even world', 'world T (and W_t)', 'all single-question links', 'balls of other dimension', 'shared coin', 'real quantum theory', 'label couples (S = 4)', 'quantum label couples', 'couples with hidden partner']
+     left by LKB 11 ['world O', 'ledger', 'Even world', 'world T (and W_t)', 'all single-question links', 'balls of other dimension', 'shared coin', 'real quantum theory', 'label couples (S = 4)', 'quantum label couples', 'couples with hidden partner']
+     left by LKBS 10 ['world O', 'ledger', 'Even world', 'world T (and W_t)', 'all single-question links', 'balls of other dimension', 'shared coin', 'real quantum theory', 'quantum label couples', 'couples with hidden partner']
+     left by LKBSO 6 ['world O', 'ledger', 'world T (and W_t)', 'real quantum theory', 'quantum label couples', 'couples with hidden partner']
+   with the condition P of part A as a tenth column: smallest sets ['FGN'] ; left by G,N,O,P: ['world O']
+   world O has no single questions, so F is undefined there (last round's matrix: '–'): smallest sets [] (none, since an undefined entry doesn't exclude)
+   without world O, with P: ['FGN', 'GONP'] ; without P: ['FGN']
+[cpu 1.01 s; CX so far 23.08 s]
+== own3.py
+1. hidden partner, 400 random plans on 3 or 4 bodies, 1647 uses of J (232 on a couple with a j-part): least chance -4.8e-16; greatest error against the sum 1 and against quantum tables 8.9e-16
+   J repeated at once: [1. 0. 0. 0.] ; after a contact of body 1 with a third body that is undone at once: [ 0.5  0.5 -0.  -0. ] - an undone contact isn't nothing here
+2. X sure on three bodies, ZZ12, ZZ23. Least chance of a full comparison beside the third answer. All pairs odd: 0.0
+   12 and 23 even (Y renamed on body 2): pairs 12, 23 only: 0.0 ; 13 read with the odd sign: 0.0 ; 13 read with the even sign: -0.25
+3. two heaps, each of 512 contents: {'sum rule inside a full comparison, all orders, beside third answer': True, 'gentle to XX,YY,ZZ of the pair': True, 'gentle to Z,Z beside third': True, 'repeatable inside a full comparison': True, 'quarter turn': True} ; products that occur: {1, -1} ; X sure on three, products of 12 that occur: {1, -1}
+4. table of 1 part anything + 62 parts fair = even mixture of 63 settled unlinked mixtures, for a random table: greatest difference 6.9e-18
+[cpu 2.00 s; CX so far 25.08 s]
+== careful_order.py
+ZZ of bodies 1,2: asked Z1, then ZZ23 compared: 1 ; ZZ23 compared, then Z1 asked: 0 ; Z2 alone in both orders: 0 0
+[cpu 0.03 s; CX so far 25.11 s]
+== Own2.lean
+'Own2.counts_are_T' does not depend on any axioms
+'Own2.complete' depends on axioms: [propext, Quot.sound]
+'Own2.no_selection' does not depend on any axioms
+'Own2.clauses_too_weak' does not depend on any axioms
+'Own2.bit_has_it' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.43 s; CX so far 25.54 s]
+no forbidden words
+== ../C2/Own.lean (theirs, rebuilt)
+'Own.counts_are_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Own.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Own.kept_by_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Own.kept_by_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Own.hidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Own.kept_beside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Own.no_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.42 s; CX so far 25.96 s]
+== ../C2/Far.lean (theirs, rebuilt)
+'Far.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Far.departure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Far.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Far.telephone' does not depend on any axioms
+[cpu 0.77 s; CX so far 26.73 s]
+== ../C2/Closed.lean (theirs, rebuilt)
+'Closed.complete_of_basic' does not depend on any axioms
+'Closed.basic_of_complete' does not depend on any axioms
+'Closed.always' depends on axioms: [propext, Quot.sound]
+[cpu 0.24 s; CX so far 26.97 s]
+== ../C1/Helper.lean (theirs, rebuilt)
+'Helper.alone_to_beside' does not depend on any axioms
+'Helper.both_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helper.sum_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Helper.gentle_to_fitting' does not depend on any axioms
+[cpu 0.70 s; CX so far 27.67 s]
+== ../C1/Product.lean (theirs, rebuilt)
+'Product.constant' depends on axioms: [Quot.sound]
+'Product.constant_of_four' depends on axioms: [Quot.sound]
+'Product.odd_of_zero_pair' depends on axioms: [Quot.sound]
+'Product.settled_free' does not depend on any axioms
+'Product.both_occur' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.28 s; CX so far 28.95 s]
+== Three, Alike (theirs, rebuilt)
+[cpu 5.64 s; CX so far 34.59 s]
+[cpu 0.81 s; CX so far 35.4 s]
+'Three.odd_from_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.linked_sumRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.linked_gentleOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.conserved_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL DONE

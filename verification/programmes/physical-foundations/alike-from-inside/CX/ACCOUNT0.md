@@ -1,0 +1,16 @@
+# First account of CX, opponent of line C (written before opening anything in C2 or C1)
+
+**What I know:** the task names a "square world" with a genuine likeness, 49 reachable preparations and S = 4 hidden from every plan; couples with a hidden partner; a theorem 1 in which a world "is its own hidden law"; a table of 16 worlds by 9 conditions; the claim that consistency under every composition excludes none.
+
+**What I expect C2 to say.** Likeness that survives composition selects nothing: every consistent theory T can be written as a hidden law whose likeness classes are T's states. I expect this to be true and nearly empty.
+
+**Where I would attack**
+1. *Theorem 1 empty.* If the contents of the hidden law are T's states (or its tables), the law supplies T. Then "likeness doesn't select" says only that the class of laws was unrestricted. The test is whether the theorem needs a hypothesis about T at all, and whether genuine likeness (different spreads, not lumping) is really produced. If each state of T is one content and chances are linear, mixtures of states with the same average are alike: genuine, but by construction.
+2. *Motivated restriction.* Candidates: no chance in the law; finitely many contents; each body its own contents; devices made of the same matter; no reading that conditions on a state (chances of the act mustn't depend on a complete content that no record shows); reversibility. Finite contents would remove quantum theory with continuous turns too, so it doesn't select. I shall look for one that keeps quantum theory and removes a rival.
+3. *Square world.* Count by own program: closure of the preparations under all acts and sorted answers, rank of the table of preparations against plans, dimension, S. Danger: S = 4 may be visible to somebody, or "hidden" may mean "not available", which is a different statement (an undefined value is never a hidden one).
+4. *Couples with hidden partner.* Danger: negative chances when quantum theory is entangled with the box part, or when one body takes part in many couples; the partner must survive measurement and regrouping. "Two tables for four preparations" must be separated by an act in the list.
+5. *Table.* 16 x 9 = 144 entries, some by argument only. A single-minimal-set claim is a hitting-set claim; I shall recompute and flip entries one by one. A flip that adds or removes a cover shows fragility.
+6. *Lean.* Typical gaps: a structure that contains the conclusion as a field; "exists a law" with contents := T; finite plans only; no normalisation or positivity; prose says "every composition", Lean has one pair.
+7. *"Consistent under every composition excludes none".* If composition is among listed partners only, this is weak: box world and quantum theory joined with their own duals have known obstructions. In particular the demand that every locally allowed act is allowed beside everything (complete positivity) and that two copies of a world are again a world may exclude something (e.g. Hilbert spaces of real numbers pass, others fail local tomography).
+
+**What would prove me wrong:** theorem 1 stated for a class of laws fixed independently of T; a table in which every critical entry survives a flip.

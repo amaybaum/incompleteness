@@ -1,0 +1,17 @@
+[cpu 5.99 s; CX so far 77.2 s]
+[cpu 0.75 s; CX so far 77.95 s]
+== Chain.lean
+'Chain.bench_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.04 s; CX so far 81.99 s]
+== Weak.lean
+'Weak.bench_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.63 s; CX so far 85.62 s]
+no forbidden words
+== bench.py
+quantum theory, 3 bodies and helper: {'tot': True, 'P1': True, 'xt': True, 'xk': True, 'nothing/half': True, 'face1': True, 'turned': True, 'face2': True, 'quarter': True, 'fresh': True}
+   products per pair, all preparations: {(1, 2): {-1}, (1, 3): {-1}, (2, 3): {-1}}
+   start: size 1.0 , X = - on any body: [np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+two heaps: {'tot': True, 'P1': True, 'xt': True, 'xk': True, 'nothing/half': True, 'face1': True, 'turned': True, 'face2': True, 'quarter': True, 'fresh': True}
+   products: {(1, 2): {1, -1}}
+one heap (bodies of handedness + only): closed under every act but the quarter turn: True ; under it: False ; products: {(1, 2): {1}} ; X sure on both bodies possible: True
+[cpu 3.66 s; CX so far 89.28 s]

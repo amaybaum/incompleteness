@@ -1,0 +1,112 @@
+### worlds.py
+== 1. What one-body chances force on answers that are only read off (8 lists of answers to 0,60,120)
+ smallest number of lists: 6 ; how many choices: 1 ; ['+++', '++-', '+--', '-++', '--+', '---']
+ the six marks give lists ['+++', '++-', '+--', '-++', '--+', '---']
+ chances from 'yes along 0' at 0,60,120: ['1', '3/4', '1/4'] ; two fair kicks of 30 degrees give {-1: '1/4', 0: '1/2', 1: '1/4'}
+ even mixtures 0,60,120 as spreads over places:
+  ['1/4', '1/8', '1/8', '1/4', '1/8', '1/8']
+  ['1/8', '1/4', '1/8', '1/8', '1/4', '1/8']
+  ['1/8', '1/8', '1/4', '1/8', '1/8', '1/4']
+ difference for somebody outside (0 against 60): 1/4
+== 2. Mark world, one-to-one
+ fair ball read along 0: yes 1/2 ; ball after yes {0: '1/2', 1: '1/4', 5: '1/4'} ; device after yes {0: '1/3', 1: '1/3', 5: '1/3'}
+ fair ball read along 60: yes 1/2 ; ball after yes {0: '1/4', 1: '1/2', 2: '1/4'} ; device after yes {0: '1/3', 1: '1/3', 2: '1/3'}
+ fair ball read along 120: yes 1/2 ; ball after yes {1: '1/4', 2: '1/2', 3: '1/4'} ; device after yes {1: '1/3', 2: '1/3', 3: '1/3'}
+  0 then 0 differ: 0;  0 then 60 differ: 1/4;  0 then 120 differ: 3/4;  60 then 0 differ: 1/4;  60 then 60 differ: 0;  60 then 120 differ: 1/4;  120 then 0 differ: 3/4;  120 then 60 differ: 1/4;  120 then 120 differ: 0;
+ body even-0 against even-60, two fresh balls as devices, every plan of 1 readings (each ball may be body or device, all turns): adv 0
+ body even-0 against even-60, two fresh balls as devices, every plan of 2 readings (each ball may be body or device, all turns): adv 1/4
+ follow the old mark through the used devices (read along 0, then the used device along 60, then that one along 120): adv 1/4
+  places the mark can have after each record: {'+--': [5], '++-': [0], '+++': [1], '-++': [2], '--+': [3], '---': [4]}
+ the same contact repeated gives the start back after [1, 2, 3, 6] contacts
+  even-0: read along 60, keep the answer, repeat the contact until undone, read along 120: differ in 1/2
+  even-60: read along 60, keep the answer, repeat the contact until undone, read along 120: differ in 1/4
+  fair: read along 60, keep the answer, repeat the contact until undone, read along 120: differ in 1/3
+== 2. Mark world, lossy
+ fair ball read along 0: yes 1/2 ; ball after yes {0: '1/2', 1: '1/4', 5: '1/4'} ; device after yes {None: '1'}
+ fair ball read along 60: yes 1/2 ; ball after yes {0: '1/4', 1: '1/2', 2: '1/4'} ; device after yes {None: '1'}
+ fair ball read along 120: yes 1/2 ; ball after yes {1: '1/4', 2: '1/2', 3: '1/4'} ; device after yes {None: '1'}
+  0 then 0 differ: 0;  0 then 60 differ: 1/4;  0 then 120 differ: 3/4;  60 then 0 differ: 1/4;  60 then 60 differ: 0;  60 then 120 differ: 1/4;  120 then 0 differ: 3/4;  120 then 60 differ: 1/4;  120 then 120 differ: 0;
+ body even-0 against even-60, two fresh balls as devices, every plan of 1 readings (each ball may be body or device, all turns): adv 0
+ body even-0 against even-60, two fresh balls as devices, every plan of 2 readings (each ball may be body or device, all turns): adv 0
+ body even-0 against even-60, two fresh balls as devices, every plan of 3 readings (each ball may be body or device, all turns): adv 0
+ all plans (at most three readings), four balls prepared yes along 0: 305 states of knowledge; balls not independent or not in one of the six classes or blank: 0
+[cpu 6.80 s; B2 so far 92.98 s]
+### worlds2.py
+== 3. An unused reading along 60 of a body prepared as even-0, against no reading
+   (demon: difference of spreads; inside: best adaptive plan of two readings with two fresh balls)
+ one-to-one body alone            demon 1/4   inside 1/4
+ one-to-one used device alone     demon 1/2   inside 1/2
+ one-to-one body and used device  demon 21/32 inside 1/2
+ lossy      body alone            demon 1/4   inside 0
+ lossy      used device alone     demon 1     inside 1
+ lossy      body and used device  demon 1     inside 1
+== 4. A device prepared more sharply than the law allows (one ball whose mark is known), lossy mark world
+ the ball with known mark used as device: adv between even-0 and even-60 0
+ state of a body pressed by it: yes along 0 and 60 both certain: True True - a quantum body can't do that (the two chances add up to at most 1+cos30 = 1.866)
+ stock leaning by 1/100: 0 then 60 differ 6/25 instead of 1/4
+ stock leaning by 1/20: 0 then 60 differ 1/5 instead of 1/4
+== 5. Which table? Lossy mark world with any stock (q, 1-2q, q)
+ q=0: 0 to 60 differ 0, even mixtures tell apart 0; mixture of thirds (yes along 0, 120, 240) against an even mixture 1/6
+ q=1/8: 0 to 60 differ 1/8, even mixtures tell apart 0; mixture of thirds (yes along 0, 120, 240) against an even mixture 1/12
+ q=1/4: 0 to 60 differ 1/4, even mixtures tell apart 0; mixture of thirds (yes along 0, 120, 240) against an even mixture 0
+ q=3/8: 0 to 60 differ 3/8, even mixtures tell apart 0; mixture of thirds (yes along 0, 120, 240) against an even mixture 1/12
+ q=1/2: 0 to 60 differ 1/2, even mixtures tell apart 0; mixture of thirds (yes along 0, 120, 240) against an even mixture 1/6
+== 6. Where do fresh marks come from? Two kicks of 30 degrees from two ordinary fair coins
+ spread of the pressed mark, coins unseen: {0: '1/2', 1: '1/4', 5: '1/4'}
+ whoever reads the coins knows the place of the mark in 1 of the runs: a sharp device
+== 7. Arrow in the body, digit 0..3 in the device (yes if digit < 4cos^2(half the angle)); the body's old arrow is wiped
+ one device, even digit, used again and again, plans of 1 readings: adv 0
+ one device, even digit, used again and again, plans of 2 readings: adv 1/4
+ one device, even digit, used again and again, plans of 3 readings: adv 1/4
+ three devices, each used once: 0
+ digit known to be 0: adv 1/2; digit known to be 1: adv 0; digit known to be 2: adv 0; digit known to be 3: adv 1/2;
+== 8. Controls
+ reciprocal matter, directions 0 and 90 only: even mixtures are the same spread: True
+ ordinary bits, clean reading, 0/60 and 60/120 differing in 1/4 each: 0/120 differ in at most 1/2 ; quantum 3/4
+ law with its own chance: after one reading the three even mixtures have led to exactly the same records and spreads: True - so all later plans agree; no stock is needed
+[cpu 5.06 s; B2 so far 98.04 s]
+### starts.py
+four balls, lossy, states of knowledge: all prepared (305, 'best known place of any mark: 1/2') ; fair body and three prepared (277, 'best known place of any mark: 1/2') ; all fair (15, 'best known place of any mark: 1/6')
+  linked stock (four balls with the same unknown mark): (1105, 'best known place of any mark: 1')
+the used device read by another ball (one-to-one, body even-0, all along 60): answer always right; its mark has moved in 11/16 of the runs
+eight lists: largest difference of two spreads after the same answer with the same chances: {(0, 'yes'): '1/2', (0, 'no'): '1/2', (60, 'yes'): '1/2', (60, 'no'): '1/2', (120, 'yes'): '1/2', (120, 'no'): '1/2'} ; same chances: True
+[cpu 9.68 s; B2 so far 107.72 s]
+### pilot.py
+waves: 648  places per wave: 16  complete contents: 10368
+every contact is one-to-one on complete contents; untouched pointers stay: checked
+ even-0: read 60, copy, undo, read 120: differ in 1/4; contents not restored in 1 of the runs; device pointer back to ready in all
+   without the copy, two equal contacts fail to restore everything in 0 of the runs
+ even-60: read 60, copy, undo, read 120: differ in 1/4; contents not restored in 1/2 of the runs; device pointer back to ready in all
+   without the copy, two equal contacts fail to restore everything in 0 of the runs
+ chances of 'no' along 0 for known place k, even-0 / even-60: [('1/2', '0'), ('1/2', '0'), ('1/2', '0'), ('1/2', '0'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1'), ('1/2', '1'), ('1/2', '1'), ('1/2', '1')]
+  averaged: 1/2
+  averaged: 1/2
+[cpu 16.55 s; B2 so far 124.27 s]
+### pilotall.py
+situations reached by plans of any length: 432 ; with different pointer chances for the three mixtures: 0
+[cpu 1.58 s; B2 so far 125.85 s]
+### carry.py
+(0, 60, 120) : smallest number of lists 6 in 1 way(s); determinants (not 0 = forgetting forced): [-0.0156, -0.0625, 0.0156]
+   read along 60 and undo, then 120 : even-0 at least 0.5 , even-60 exactly 0.25 ; price of likeness 0.25
+   kept answers from K contents: at most log K / 0.415 (log to base 2), alternating 0 and 60
+(0, 45, 90) : smallest number of lists 6 in 1 way(s); determinants (not 0 = forgetting forced): [-0.0107, -0.0366, 0.0107]
+   read along 45 and undo, then 90 : even-0 at least 0.3536 , even-45 exactly 0.1464 ; price of likeness 0.2071
+   kept answers from K contents: at most log K / 0.2284 (log to base 2), alternating 0 and 45
+[cpu 0.03 s; B2 so far 125.88 s]
+### First.lean
+First.lean:36:0: warning: automatically included section variable(s) unused in theorem `First.undo`:
+  [DecidableEq W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'First.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.undo_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.undo_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.wipe_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.marks_chances' depends on axioms: [propext, Quot.sound]
+'First.marks_alike_but_different' depends on axioms: [propext, Quot.sound]
+'First.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.63 s; B2 so far 129.51 s]

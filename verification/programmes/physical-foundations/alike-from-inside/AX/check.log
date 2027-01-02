@@ -1,0 +1,51 @@
+1. LEAST FACTOR between start and balance, by linear programme over all spreads on answer patterns
+   0,60,120 (exact): no note 3/2; with a yes/no note: note only EVEN in the balance 2; note independent of each single answer 3; note independent of the contents 3
+   0,45,90 (numerical): no note 1.4142; with a yes/no note: note only EVEN in the balance 1.7071; note independent of each single answer 2.8284; note independent of the contents 2.8284
+   one ordinary bit (all readings the same) with an independent note: 2 - quantum theory, body half/half, one pure blank spin as note: 2, since rho = I/2 x |0><0| <= 2 (I/4)
+   directions 180/N apart, N=3,4,5: [1.5, 1.4142, 1.4271] (numerical; A2: 1.5, 1.4142, 1.4271)
+2. A START NEEDN'T LEAVE ANY PART OF THE BALANCE EMPTY: six arcs, after an unused reading along 0
+   spread ['1/4', '1/8', '1/8', '1/4', '1/8', '1/8'] : largest share over balance 3/2 ; part of the balance it fills: all of it
+   chances right: True ; distances between the three: ['1/4', '1/4', '1/4'] ; each from even: ['1/6', '1/6', '1/6'] ; bound 2*excess/3 = 1/6
+3. HOW MANY CONTENTS, answers read off: which sets of answer patterns can carry the chances at all
+   possible sets by size: {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 1, 7: 2, 8: 1} of {1: 8, 2: 28, 3: 56, 4: 70, 5: 56, 6: 28, 7: 8, 8: 1}
+4. COPIES WITH ONE COMMON SOURCE: two bodies with the SAME arc; read one along 60 and its copy along 120, once each
+   chance that the two answers differ, for the mixtures along 0,60,120: ['1/2', '1/4', '1/4'] ; gain 1/4 ; one body alone: 0; the whole hidden distance: 1/4
+   the same with two INDEPENDENT bodies: ['1/2', '1/2', '1/2']
+5. SAME-MATTER WORLD, rebuilt
+   one-to-one with note: True
+   leftover read again, best difference: 1/4 ; used as reader, still yes: ['1', '5/8', '5/8']
+   fresh readers, all rows of up to 3: mixtures alike: True
+6. MOORE'S THEOREM 8 + ONE-TO-ONE: one single adaptive plan reads off the class of the START (random worlds)
+   600 one-to-one worlds: start class found by one plan on one copy in 600; always within n(n-1)/2 steps: True; accessible numbers = classes in 600
+   the same worlds with looks BY CHANCE (chances 0, 1/3, 1/2, 1), movement definite: accessible numbers = classes in 600 (worlds with twins: 49)
+7. QUANTUM CONTROL for no_erasure: body and device two spins, contents = the 60 stabiliser waves
+   waves: 60 ; accessible numbers: 16 ; after the contact (controlled flip) still the same space: True ; with products: 55
+8. ASKING BOTH WITHOUT SPOILING: quantum body, 0,45,90; the middle question asked with strength t, then k (numerical)
+   sum of departures from the four usual chances: sharp (t=1) 0.25 ; least 0.2141 at t = 0.9597 ; bound (excess) 0.2071
+[cpu 2.22 s; AX so far 24.06 s]
+1. NOISE. Worlds with V = constant and the single answers (so the question stays protected); best device allowed by likeness (numerical)
+   square: most runs in which every content shows its own answer AND stays: 0.5000; every content stays at most, with wrong answers in at most {0: 0.5, 0.01: 0.51, 0.1: 0.6, 0.25: 0.75, 0.5: 1.0}
+   six arcs: most runs in which every content shows its own answer AND stays: 0.5000; every content stays at most, with wrong answers in at most {0: 0.5, 0.1: 0.6}
+   cube: most runs in which every content shows its own answer AND stays: 0.5000; every content stays at most, with wrong answers in at most {0: 0.5, 0.1: 0.6}
+2. REAL QUANTUM THEORY: 400 pairs of real waves as own contents; joint counts = 10 symmetric tables
+   independent joint counts on unlinked contents: 9 ; separate answers: 9 ; both together: 9 ; YY on every unlinked pair is 0: True ; on the pair (00+11)/sqrt2: -1
+3. EIGHT CONTENTS, rebuilt
+   later chances depend on the answer only: True ; spread moved by 5/16 ; changes ['1/4', '1/4', '3/4'] ; some content moves in 15/16 of the runs
+4. KICK NEEDED BY THE QUANTUM NUMBERS: content 'yes along q, no along m', after a reading of q; m then says yes in cos^2(t/2), so it has moved at least so often: {60: 0.75, 45: 0.854, 22.5: 0.962}
+5. SCOPE OF 'NO CONTACT', with A1's own counting procedure on further bodies
+   square, each corner held by two twins: 8 contents; contacts respecting likeness 1550921573240973639548928; turns and exchange 32768
+   square corners and middles of two opposite sides: 6 contents; contacts respecting likeness 32; turns and exchange 32
+6. SMALL NOISE, SMALL KICK, STILL PROTECTED: contents x+,x-,y+,y-; question a: x no, y yes; t = 1/100
+   accessible numbers 3 of 4, contents told apart 4 : genuine likeness True ; unseen difference ['-100', '100', '-1', '1']
+   wrong answers 1/100 at most; kick 2/101 at most; fact a ordinary: False
+[cpu 2.45 s; AX so far 26.51 s]
+'both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'both_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erasure_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'keepers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_on_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.79 s; AX so far 29.3 s]
+'least_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'start_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.00 s; AX so far 35.3 s]
+ALL RAN

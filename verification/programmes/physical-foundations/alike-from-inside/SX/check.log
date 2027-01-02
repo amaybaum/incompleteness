@@ -1,0 +1,63 @@
+1 quantum table meets silence and all certainties: True
+  free numbers, no protection: 7 ; equal to quantum: -
+  free numbers, strong protection: 0 ; equal to quantum: True
+  strong protection, Z not assumed fair: free 5 ; fixed values agree: True
+2 exact region of tables: 6 corners; P(+,-,-) from 0 to 1/4 ; S from 2 to 10/3
+2 no protection, but chances not negative: free numbers 4
+  free entry: [((0, 1, 1), (1, 1, 1)), ((1, 0, 1), (1, 1, 1)), ((1, 1, 0), (1, 1, 1)), ((1, 1, 1), (0, 1, 1))]
+2 for every silent table with the certainties: CHSH form with the minus at (X2,X3) = (0, 0) : S =  2 + 4 P(-,-|X1=+)
+  quantum: S = 7/3  2+4 P(-,-|X1=+) = 7/3
+3 four bodies, all rules f up to renaming of X's sign: 2048 ; exposed exactly if f has degree 3 or more: True
+4 body 1 beside the comparisons
+  quantum: silent True, recoil readable beside ZZ True, no contact when Z1=+ True; body 1 exposed by (ZZ,XX) = []; pair after contact shows [('+', '-'), ('-', '+')]
+  SW's even world: silent True, recoil readable beside ZZ True, no contact when Z1=+ True; body 1 exposed by (ZZ,XX) = [('-', '+'), ('-', '-')]; pair after contact shows [('+', '+'), ('-', '-')]
+  XX always + (no sum rule, no constant product): silent True, recoil readable beside ZZ True, no contact when Z1=+ True; body 1 exposed by (ZZ,XX) = []; pair after contact shows [('+', '+'), ('-', '+')]
+[cpu 0.29 s; SX so far 98.46 s]
+exit 0
+S twice is nothing (contents equal): True
+start: lean 0.0
+switch, 1 reads 3, switch, 1 reads 3; pad none : partner 2 shows Z0*Z3 True; X0 shows Z2*Z3 True; lean 1.0
+switch, 1 reads 3, switch, 1 reads 3; pad fixed: partner 2 shows Z0*Z3 True; X0 shows Z2*Z3 True; lean 1.0
+switch, 1 reads 3, switch, 1 reads 3; pad pair : partner 2 shows Z0*Z3 True; X0 shows Z2*Z3 True; lean 1.0
+switch, 1 reads 3, switch, 1 reads 3; pad tape : partner 2 shows Z0*Z3 True; X0 shows Z2*Z3 False; lean 0.0
+pad none : 291 plans up to length 3, left out 0; with any lean 218; greatest lean 1.0; first exposure: S
+pad fixed: 291 plans up to length 3, left out 0; with any lean 44; greatest lean 1.0; first exposure: S S'
+pad pair : 291 plans up to length 3, left out 0; with any lean 1; greatest lean 1.0; first exposure: S T1 S
+pad tape : 291 plans up to length 3, left out 0; with any lean 0; greatest lean 0; first exposure: none
+[cpu 1.70 s; SX so far 100.16 s]
+exit 0
+S twice is nothing (contents equal): True
+start: lean 0.0
+switch, 1 reads 3, switch, 1 reads 3; pad none : partner 2 shows Z0*Z3 True; X0 shows Z2*Z3 True; lean 1.0
+switch, 1 reads 3, switch, 1 reads 3; pad fixed: partner 2 shows Z0*Z3 True; X0 shows Z2*Z3 True; lean 1.0
+switch, 1 reads 3, switch, 1 reads 3; pad pair : partner 2 shows Z0*Z3 True; X0 shows Z2*Z3 True; lean 1.0
+switch, 1 reads 3, switch, 1 reads 3; pad tape : partner 2 shows Z0*Z3 True; X0 shows Z2*Z3 False; lean 0.0
+pad pair : 3730 plans up to length 4, left out 0; with any lean 32; greatest lean 1.0; first exposure: S T1 S
+pad tape : 3728 plans up to length 4, left out 2; with any lean 0; greatest lean 0; first exposure: none
+[cpu 11.54 s; SX so far 111.7 s]
+exit 0
+recoil readable from X1 and (Z2,w) together: True
+key read only with Z: exposed records 0
+key readable with X as well: exposed records 12 , first: (1, (('X2', 'w'), ('X3',)), (1, 0, 0))
+toy Toffoli as switch: X3=Z1&Z2 True ; X2=Z1&Z3 False ; X1=Z2&Z3 False ; X1 and X2 ever minus False
+   exposed records 6 ; one of them: (2, (('X1',), ('X3',)), (0, 1))
+[cpu 0.02 s; SX so far 111.72 s]
+exit 0
+'core' does not depend on any axioms
+'sw_undoes' does not depend on any axioms
+'undoable_protected' depends on axioms: [propext]
+'exposed_any' depends on axioms: [propext, Quot.sound]
+'not_even' does not depend on any axioms
+'odd' does not depend on any axioms
+[cpu 1.08 s; SX so far 112.8 s]
+exit 0
+diamond, letters X,Z: two yes/no splits of one spread come from ONE couple with a like partner: 3000 of 3000 (uneven spreads: 2990)
+octahedron, letters X,Y,Z: two yes/no splits of one spread come from ONE couple with a like partner: 3000 of 3000 (uneven spreads: 3000)
+diamond: triples of extreme questions with all weights > 0 adding up to 'always yes': 0 of 4  -> no single like partner holds a three-part record
+couple sorting a fair body along 0 (question a) or 60 (question b): E(0,a)-E(120,a)+E(0,b)+E(120,b) = 5/2 ; own contents at most 2
+[cpu 0.75 s; SX so far 113.55 s]
+exit 0
+'unlinked_kills_U' does not depend on any axioms
+'settled_couple' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.25 s; SX so far 113.8 s]
+exit 0
