@@ -1,0 +1,4 @@
+plans 95578 above 1/2: 24 ; best, shortened: (np.float64(1.0), 2, [('gate', 2, 0), ('turn', 1), ('three', 1, 2, 0), ('turn', 2), ('show', 2), ('turn', 1), ('show', 1), ('turn', 0), ('show', 0)])
+   recomputed 1.0 ; same plan without its three-cell gates 0.5
+CONTROL two-cell gates only, 3 helpers, 6 shows: 31097 plans, max 0.5
+[cpu 12.606s rc=0; REUSE used 23.807 of 110]

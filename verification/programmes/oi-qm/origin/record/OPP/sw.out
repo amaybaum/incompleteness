@@ -1,0 +1,16 @@
+N 8 wave | first dependent output 5 | best parity of up to 8 earlier outputs 1.000 | waiting: first tick with advantage {0.25: 4, 0.5: 4} best up to 3000 1.00
+N 8 OI-switch | first dependent output 5 | best parity of up to 8 earlier outputs 0.281 | waiting: first tick with advantage {0.25: 6, 0.5: 180} best up to 3000 0.75
+N 8 RAND | first dependent output 2 | best parity of up to 8 earlier outputs 0.172 | waiting: first tick with advantage {0.25: 53, 0.5: 108} best up to 3000 0.58
+N 10 wave | first dependent output 7 | best parity of up to 10 earlier outputs 1.000 | waiting: first tick with advantage {0.25: 10, 0.5: 10} best up to 3000 1.00
+N 10 OI-switch | first dependent output 5 | best parity of up to 10 earlier outputs 0.172 | waiting: first tick with advantage {0.25: 30, 0.5: 240} best up to 3000 0.84
+N 10 RAND | first dependent output 2 | best parity of up to 10 earlier outputs 0.098 | waiting: first tick with advantage {0.25: 240} best up to 3000 0.42
+N 12 wave | first dependent output 7 | best parity of up to 12 earlier outputs 1.000 | waiting: first tick with advantage {0.25: 6, 0.5: 6} best up to 3000 1.00
+N 12 OI-switch | first dependent output 5 | best parity of up to 12 earlier outputs 0.085 | waiting: first tick with advantage {0.25: 624} best up to 3000 0.34
+N 12 RAND | first dependent output 2 | best parity of up to 12 earlier outputs 0.056 | waiting: first tick with advantage {} best up to 3000 0.05
+N 14 wave | first dependent output 9 | best parity of up to 14 earlier outputs 1.000 | waiting: first tick with advantage {0.25: 14, 0.5: 14} best up to 3000 1.00
+N 14 OI-switch | first dependent output 7 | best parity of up to 14 earlier outputs 0.042 | waiting: first tick with advantage {0.25: 1980} best up to 3000 0.29
+N 14 RAND | first dependent output 2 | best parity of up to 14 earlier outputs 0.032 | waiting: first tick with advantage {} best up to 3000 0.11
+N 16 wave | first dependent output 9 | best parity of up to 14 earlier outputs 1.000 | waiting: first tick with advantage {0.25: 8, 0.5: 8} best up to 1500 1.00
+N 16 OI-switch | first dependent output 7 | best parity of up to 14 earlier outputs 0.023 | waiting: first tick with advantage {} best up to 1500 0.10
+N 16 RAND | first dependent output 2 | best parity of up to 14 earlier outputs 0.015 | waiting: first tick with advantage {} best up to 1500 0.02
+[cpu 1.85s rc=0; OPP used 4.415 of 130]

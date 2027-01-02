@@ -1,0 +1,83 @@
+
+/-! # The border, both sides -/
+namespace Border
+open Finset Frame Ratio Falls
+
+/-- **Both sides.** Digits in a finite field `K` with `q` elements; one contact per tick; start of the store uniform and
+hidden, law known. Outside: one record, one reader, a memory; together with the window digit `m` bits. `chance`: both
+digits of the record are named from the memory.
+(1) Some stores of `k` bits besides the window protect for `2^τ` ticks against EVERY plan, if `k ≥ m + 3τ + 2e + l + 5`.
+(2) NO store with at most `2^m / q^7` states protects, whatever its law: some plan names the record with chance at least
+`1 - log2 (number of store states) / T` from tick `T+2` on, for ever. -/
+theorem border {K Mem : Type*} [Field K] [Fintype K] [DecidableEq K] [Fintype Mem] [DecidableEq Mem] (m : ℕ) (hm : 1 ≤ m)
+    (outside : Fintype.card (K × (((Fin 1 ⊕ Fin 1) → K × K) × Mem)) = 2 ^ m) :
+    (∀ (U : Type*) [Fintype U] [DecidableEq U] [Nonempty U] (k τ e l : ℕ), Fintype.card U = 2 ^ k → m ≤ 2 ^ l →
+      m + 3 * τ + 2 * e + l + 5 ≤ k →
+      ∃ c : ℕ → U → K, ∀ (m0 : Mem) (x0 : Fin 1 → K) (M : Insiders K (Fin 1 ⊕ Fin 1) Mem) (guess : Mem → K × K),
+        chance (stir c) M m0 x0 0 guess (2 ^ τ) ≤ 1 / (Fintype.card K : ℚ) + 1 / 2 ^ e) ∧
+    (∀ (R : Type*) [Fintype R] [DecidableEq R] [Nonempty R], Fintype.card (K × R) * Fintype.card K ^ 7 ≤ 2 ^ m →
+      ∀ (mix : ℕ → K × R → K × R) (x0 : Fin 1 → K) (T : ℕ), 0 < T →
+      ∃ (M : Insiders K (Fin 1 ⊕ Fin 1) Mem) (guess : Mem → K × K), ∀ (m0 : Mem) (L : ℕ), T + 2 ≤ L →
+        1 - (Nat.log 2 (Fintype.card (K × R)) : ℚ) / T ≤ chance mix M m0 x0 0 guess L) := by
+  have size : Fintype.card (K × (((Fin 1 ⊕ Fin 1) → K × K) × Mem)) = Fintype.card K ^ 5 * Fintype.card Mem := by
+    simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_sum, Fintype.card_fin]; ring
+  constructor
+  · intro U _ _ _ k τ e l key hl enough
+    haveI : Nonempty Mem := by
+      rw [← Fintype.card_pos_iff]
+      rcases Nat.eq_zero_or_pos (Fintype.card Mem) with h | h
+      · rw [size, h, mul_zero] at outside
+        exact absurd outside (by positivity)
+      · exact h
+    obtain ⟨c, hc⟩ := whole_in_bits (K := K) (N := Fin 1) (H := Fin 1) (Mem := Mem) (U := U) k m τ e l hm hl key outside enough
+    refine ⟨c, fun m0 x0 M guess => ?_⟩
+    have a := hc m0 x0 M (fun a _ => guess a)
+    rw [Fintype.card_fin, pow_one] at a
+    refine le_trans (le_of_eq ?_) a
+    unfold chance
+    congr 1
+    refine sum_congr rfl fun u _ => sum_congr ?_ fun _ _ => rfl
+    ext a
+    simp only [mem_filter, mem_univ, true_and]
+    exact ⟨fun h => funext fun j => by rw [Subsingleton.elim j 0]; exact h, fun h => congrFun h 0⟩
+  · intro R _ _ _ small mix x0 T hT
+    refine every_store_falls ?_ mix 0 0 x0 T hT
+    rw [← outside, size] at small
+    refine Nat.le_of_mul_le_mul_left (c := Fintype.card K ^ 5) ?_ (pow_pos Fintype.card_pos 5)
+    calc _ = Fintype.card (K × R) * Fintype.card K ^ 7 := by ring
+      _ ≤ _ := small
+
+/-- **In numbers.** Bits; outside with the window 1029 bits (one record, one reader, 1024 bits of memory); after 1048576
+ticks. Some store of 1120 bits: no plan does better than 1/2 + 1/128. Every store of 1022 bits: some plan reaches 0.998. -/
+theorem in_numbers :
+    (∃ c : ℕ → Fin (2 ^ 1119) → ZMod 2, ∀ (m0 : Fin (2 ^ 1024)) (x0 : Fin 1 → ZMod 2)
+      (M : Insiders (ZMod 2) (Fin 1 ⊕ Fin 1) (Fin (2 ^ 1024))) (guess : Fin (2 ^ 1024) → ZMod 2 × ZMod 2),
+      chance (stir c) M m0 x0 0 guess (2 ^ 20) ≤ 1 / 2 + 1 / 2 ^ 7) ∧
+    (∀ (mix : ℕ → ZMod 2 × Fin (2 ^ 1021) → ZMod 2 × Fin (2 ^ 1021)) (x0 : Fin 1 → ZMod 2),
+      ∃ (M : Insiders (ZMod 2) (Fin 1 ⊕ Fin 1) (Fin (2 ^ 1024))) (guess : Fin (2 ^ 1024) → ZMod 2 × ZMod 2),
+        ∀ m0 : Fin (2 ^ 1024), 998 / 1000 ≤ chance mix M m0 x0 0 guess (2 ^ 20)) := by
+  have two : Fintype.card (ZMod 2) = 2 := rfl
+  have b := border (K := ZMod 2) (Mem := Fin (2 ^ 1024)) 1029 (by norm_num) (by
+    rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_fun, Fintype.card_prod, Fintype.card_sum, two,
+      Fintype.card_fin, Fintype.card_fin, show (2 * 2) ^ (1 + 1) = 2 ^ 4 by norm_num, ← pow_add, ← pow_succ'])
+  constructor
+  · have h := b.1 (Fin (2 ^ 1119)) 1119 20 7 11 (Fintype.card_fin _) (by norm_num) (by norm_num)
+    rw [two] at h
+    exact_mod_cast h
+  · intro mix x0
+    have states : Fintype.card (ZMod 2 × Fin (2 ^ 1021)) = 2 ^ 1022 := by
+      rw [Fintype.card_prod, two, Fintype.card_fin, ← pow_succ']
+    obtain ⟨M, guess, h⟩ := b.2 (Fin (2 ^ 1021)) (by rw [states, two, ← pow_add]) mix x0 (2 ^ 19) (by positivity)
+    refine ⟨M, guess, fun m0 => le_trans ?_ (h m0 (2 ^ 20) (by norm_num))⟩
+    rw [states, Nat.log_pow (by norm_num)]
+    norm_num
+end Border
+
+#print axioms Need.best_tick
+#print axioms Falls.named_iff
+#print axioms Falls.every_store_falls
+#print axioms Falls.linear_store_falls
+#print axioms Falls.control_blind
+#print axioms Falls.control_used_up
+#print axioms Border.border
+#print axioms Border.in_numbers

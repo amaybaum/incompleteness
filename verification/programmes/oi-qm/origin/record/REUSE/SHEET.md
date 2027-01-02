@@ -1,0 +1,5 @@
+# SHEET AUDIT-A (before calc.py)
+C1 pairing: wave rule (u,v)->(v, A v - u) keeps the form sum(u v' - v u') exactly if A is symmetric. Ring L=8 and torus 3x3x3, q=3,5: keeps. The ring rule of SM 3.1 with state-dependent right neighbour: its local coupling matrix is not symmetric, so no. Control: random asymmetric A: no.
+C2 reading in the site picture: linear rule, known law, observers see a block of sites at all ticks and keep everything. Expect: both digits of a visible cell after 2 ticks; ring: all hidden digits after about L ticks. Control: visible block with coupling to the rest cut: hidden rank 0.
+C3 C4 against a store: key k bits, window 1 bit, random tables. Information that the full history of m readings carries about the next one: about 0 for m well below k, about 1 bit above k. Control fresh digits: 0. Store plus one record cell: written digit comes back with certainty (gap 1) while the store part gives about 0.
+Refuted if C1 symmetric case fails or asymmetric passes; C2 not both digits; C3 no jump near k.
