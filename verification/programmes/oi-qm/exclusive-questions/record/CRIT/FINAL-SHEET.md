@@ -1,0 +1,1 @@
+FINAL expectations: x-fact at step 3 reproduces; pair never (own identity); one region away from the record can hold both x and p; two different moments at different or non-successive times can break the exclusion too.

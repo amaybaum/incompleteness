@@ -1,0 +1,10 @@
+# Coordinator's sealed expectations (written before any participant reported)
+1. Both laws have no term for a site's own present value, so the lattice splits into two worlds A, B; "now" and "before" of one site lie in different worlds. So the law is a product F_A x F_B. If instruments may be started independently in A and B, every procedure for x (in A) and every one for p (in B) run side by side, in the same cells: joint measurement. T5 fails. (9/10; both laws)
+2. Even without that: a fully known neighbourhood reads both digits in two steps, additive and rounded (three neighbours with offsets 0,1,2 and floor(v/3)+floor((v+1)/3)+floor((v+2)/3)=v). (9/10)
+3. With the premise "of no cell outside the record are both digits known" the additive law has T5 and T6 between facts, for prime q; then a digit is either certain or completely open. Conditional. (9/10) The premise ties together two worlds that never influence each other, so the law can't create or explain it. That is the exact obstacle. (8/10)
+4. Reciprocity: both directions happen in the same step, but one lies in A and the other in B; either could be replaced without the other noticing. Form without substance. (8/10)
+5. No choice under the additive law: which digit a pointer carries doesn't depend on any value. (9/10)
+6. Rounded rule: the pairing isn't kept, so premise of 3 doesn't protect. (7/10)
+7. General: with a definite known start of the instruments and a reversible law, exclusion needs trapped information or a restricted reading. (7/10)
+8. Extensions: odd loops or an own-value term join the worlds, the start premise stays; state-dependent links join them, but lose the pairing. No genuine exclusion without a premise about starts. (7/10)
+Overall: genuine exclusion from the laws alone 1/10; conditional exclusion 9/10.
