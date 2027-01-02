@@ -1,0 +1,2 @@
+'Exit.no_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.012s rc=0; SEC used 262.352 of 700]
