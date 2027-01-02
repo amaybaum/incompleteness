@@ -1,0 +1,6 @@
+Reduced transcript. The full output (166 lines, sha256 03f45a5b367da690d5d54a3977647a4c90c28cdfcb501ff35015224f44afeca2) lists the archive's pending research-build
+runs by id, and R13 fails on any tracked file naming a pending run, so only its verdict and FAIL lines are kept.
+Lines kept, in order:
+
+RETENTION  128 entries, 337 archived files, 218 citing locations, 846 claims (77 not retained, 769 retained)
+RETENTION  HOLDS (0 failure(s), 84 gap(s))
