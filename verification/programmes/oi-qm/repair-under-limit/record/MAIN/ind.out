@@ -1,0 +1,5 @@
+one shift, all 40 x 32 ticks: 192000 wrong 0 ; run back exact
+control two shifts: wrong 4530 of 6000
+control no repair: wrong 4449 of 6000
+20 cycles, 9 shifts: wrong 0 of 6000
+[cpu 2.975s rc=0; MAIN used 3.95 of 130]

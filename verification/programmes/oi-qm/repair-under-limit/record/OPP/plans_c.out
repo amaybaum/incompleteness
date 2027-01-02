@@ -1,0 +1,3 @@
+q 2, 1 record+2 helpers, unknown: [1, 1, 1, 'time limit in reading 4']
+q 2, 2 records+1 helper, unknown: [1, 2, 2, 'time limit in reading 4']
+[cpu 60.004s rc=137; OPP used 95.464 of 200]

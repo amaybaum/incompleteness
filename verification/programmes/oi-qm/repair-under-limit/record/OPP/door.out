@@ -1,0 +1,5 @@
+q=2, questions 3 : ways 43680 within the limit 192 of these all-in-one-particle 192 | least number of outcomes otherwise 3 (limit 2)
+q=2, questions 2 : ways 43680 within the limit 192 of these all-in-one-particle 192 | least number of outcomes otherwise 3 (limit 2)
+q=3, questions 4 : samples 55409 least number of outcomes 4 (limit 3)
+q=3, questions 2 : samples 55224 least number of outcomes 4 (limit 3)
+[cpu 3.847s rc=0; OPP used 100.521 of 200]

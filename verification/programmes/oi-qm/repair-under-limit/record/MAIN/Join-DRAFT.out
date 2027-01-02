@@ -1,0 +1,45 @@
+$ROUND/N7/MAIN/L/Join.lean:49:18: error: typeclass instance problem is stuck
+  Field (?m.57 k i j)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Field` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+$ROUND/N7/MAIN/L/Join.lean:81:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+$ROUND/N7/MAIN/L/Join.lean:84:2: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+$ROUND/N7/MAIN/L/Join.lean:88:0: warning: automatically included section variable(s) unused in theorem `Cycle.code_tok`:
+  [Fintype T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+$ROUND/N7/MAIN/L/Join.lean:100:0: warning: automatically included section variable(s) unused in theorem `Cycle.form_only`:
+  [DecidableEq T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+$ROUND/N7/MAIN/L/Join.lean:139:25: error(lean.unknownIdentifier): Unknown identifier `table_code`
+$ROUND/N7/MAIN/L/Join.lean:139:9: error: Tactic `rcases` failed: `x✝ : ?m.103` is not an inductive datatype
+$ROUND/N7/MAIN/L/Join.lean:216:38: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+$ROUND/N7/MAIN/L/Join.lean:216:45: warning: Unused tactic linter: `(rw [Nat.card_eq_fintype_card]; rfl)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+$ROUND/N7/MAIN/L/Join.lean:216:38: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+$ROUND/N7/MAIN/L/Join.lean:216:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Cycle.start_good' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Cycle.repairs_and_protects' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[cpu 19.478s rc=1; MAIN used 230.285 of 238]

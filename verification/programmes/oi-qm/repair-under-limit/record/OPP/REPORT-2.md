@@ -1,0 +1,37 @@
+# OPP 2: RAIL, the open door, and the bound n+L
+## Results
+1. **RAIL holds; I found no plan that breaks it.** One clause stops mine: the hooks never open or close, so no foreign cell gets into a block. But RAIL also needs ignorance: the 4 spare digits of every block must be unknown to all (its own control breaks without them). It is a fixed stock, not used up per cycle.
+2. **A stronger relative needs no ignorance at all: RAIL-S.** Insiders may know EVERYTHING except the 2n protected digits, spares included (PROVED). So "block identity in the law" can replace ignorance completely.
+3. **Either-or (PROVED):** a law that repairs at an unknown place and keeps the limit has (a) block identity: the law remembers which things belong together, or (b) ignorance: nobody owns an unread particle known in both digits. For repairs by facts this holds for every law; for repairs by hidden digits for q=2,3 in the class below.
+4. **The open door is closed for known supplies (q=2,3, no labels):** any contact that lets one unread pair leave a trace in another beats the limit, linear or not, shown or not (Theorem 5).
+5. **n+L is reached for every real L between 0 and n** (PROVED).
+
+## 1. RAIL and RAIL-S
+*Why my plans fail in RAIL.* Exchange (Theorem 1): no foreign cell in a block. Three rounds (Theorem 2): same clause. Reading S repeatedly: S is known anyway and the ride has no kick. Asking a cell while a rider is under way: still one digit per cell plus S; that is in its proof. Shifts chosen by facts read elsewhere: they are facts, so known. I read the proof line by line: it holds, with (F+S)&S^o = (F&S^o)+S because S lies in S^o.
+**RAIL-S** = RAIL, except: cells can't be asked singly. The late question is asked by a rider of kind X or P. On arrival at a cell: if m=0, h += x_j (or p_j) and f += 1; in every case m += 1. h is a fact only at f=0 or 5. S-riders as in RAIL; cells with m not 0 are mute for all riders.
+*One-to-one:* m'=1 says that something was added. *Limit (PROVED), start: all known except U; shifts must not depend on hidden contents:* S-sums are known. Riders can't overtake (one place per cell), so the first asking rider at cell 1 is first at every cell; it alone can reach f=5. Hidden sums and cells influence nothing visible. So one digit per block, X or P; at most n of 2n. QED
+Checked (rails.py): ALL 729 contents x 45 shifts x both late questions, 65610 cases, 0 wrong. ALL 625 boarding plans of 4 steps, everything known except U: at most 3 of 9 values told apart. Control, cells don't count visits: all 9.
+*Honest reading:* RAIL-S is RC with "particle" replaced by "body of five": the law treats the body as one unread thing. Redundancy is then free. It shows once more that the wishes are compatible and explains nothing.
+
+## 2. The either-or
+**Theorem 4 (any law whose repair works through facts).** Let a block hold a protected pair. At least one holds: (a) no cell known to insiders in both digits can ever take a place in the block; (b) within any three repairs the block is changed in a way of which insiders lack at least 1 digit.
+*Proof.* If neither, the three rounds of Theorem 2 go through, with I(U;facts) >= 2 - H(k) > 1. QED
+(a) can hold in two ways: the law keeps identity (RAIL, RAIL-S), or no cell known in both digits exists (KICK, RC+). KICK and RC+ satisfy (b) too, by the helpers' unknown partners.
+**Middle ways.** (i) *A stock instead of a stream:* RAIL needs 4 unknown digits per block once, KICK 4 per cycle. (ii) *Identity made once:* hooks that close once and never open, watched by a counter, instead of labels since ever. It works only if closing itself sets the spares from facts; if an unread cell may be hooked to four known cells, the first S-ride reads it out (Theorem 1). SKETCH, no such contact list written.
+ (iii) *Part labels, part ignorance:* not excluded for repairs in general; whatever insiders know costs L as in section 4 in RC+.
+
+## 3. The open door: unread digits decide
+**Class.** Unread particles have contents (x,p) mod q, no labels. Any unread particle can be asked once for one digit in any direction (x, p, x+p, ...), then its partner is mute. Contacts between two unread particles depend on their contents only and show nothing; which contact happens is chosen by facts. Insiders own unread particles with any known content. Limit for one pair: chance to name both digits at most 1/q.
+**Theorem 5 (q=2,3).** Keeping the limit forces every contact of two unread particles to be *separate*: (R,K) -> (a(R),b(K)), or that with places exchanged.
+*Proof, step 1:* for fixed known K, let the unknown R leave a trace in both outputs R',K' (neither constant). Then asking one digit of each has more than q outcomes, so the chance is above q/q^2. q=2: ALL 43680 one-to-one ways: at most 2 outcomes in 192 ways, exactly those with one output constant.
+ q=3, 9 points (R',K'). If one value of K' occurs with 3 values of R': ask K' so that this value is split from another one; three different contents always differ pairwise in one of the four directions: 3+1=4 outcomes. Same with the roles exchanged. Otherwise both R' and K' take at least 5 values; 5 contents always show all three answers in some direction (else the 4 others would contain a line in each of four directions).
+ If R' were constant in every class it would take at most 3 values; so at least 4 outcomes. (55409 samples: never below 4.)
+*Step 2, any q:* so for every K one output doesn't depend on R. If it is K' for one K and R' for another K2, the images {all}x{b} and {b2}x{all} meet, against one-to-one. So say K'=b(K), R'=a_K(R) for all K. Now R known, K unknown: K' does depend on K, so R' may not: a_K=a. QED
+**Consequence: no repair at an unknown place in this class.** Contents never mix, so a fact tells something only about the ONE particle that was asked, and asking opens it for good. A cycle that asks no code cell acts the same with and without the shift, so the shift stays. Shift a different cell in each cycle: every cell must be asked sooner or later, or its content is lost.
+ After as many cycles as there are cells, everything has been asked before the late question is chosen; X and P would then both follow from facts, against the limit. QED
+**Covered / not covered.** Covered: hidden deciding, nonlinear contacts, poor lists of gates, with reaction or without, for q=2,3 and known supplies. Not covered: q>=5 (step 1 not proved); two unread digits deciding with UNKNOWN supplies and a poor list (still open, but there KICK already works through facts); contacts that touch three; things that can't be asked, such as RAIL's messenger at f=1..4. That last one is exactly the escape (a).
+
+## 4. The bound n+L is reached
+Bare helper (x=0) + refill digit d gives a pair (0,d). Gate: x_h += x, p -= d. Ask the helper for x: a fact. Then ask the record for its second digit: the fact p-d. Since p is uniform, it tells log q - H(d) about p. So each such digit adds exactly its own l = 1 - H(d) (in digits). With n records and helpers of l_1..l_n: **n + L for every L = sum l_i in [0,n]**. d known: l=1. d uniform: l=0. QED (all other tokens unknown)
+## By hand / remarks
+By hand in RAIL-S: everything in RAIL plus the collective question and the ban on single questions. No places or flights simulated. Two equal preparations still defeat every one of these laws. Processor 101 of 200 s. SHEET-2 hashed first; expectations stood, except that two directions of asking already suffice in the q=3 samples (55224, never below 4).
