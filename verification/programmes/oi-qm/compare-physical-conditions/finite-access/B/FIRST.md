@@ -1,0 +1,7 @@
+# B · Preserve one answer through the return
+
+Prior exposure includes the owner brief with suggested tests, the earlier #2177 results and reviews in the supplied history, and III's accepted report and field script at 46d6c5d3ff651a854656e11e2c66137551ff8cca. No results from the new parallel lines used.
+
+**Predictions.** A read at distance three or more using only isolated idle marks should fail by the accepted no-flux argument. At distance two, coincident signs can create a first exterior difference. A one-way tap may exploit asymmetric thresholds, a second checkerboard sublattice or cancellation at the shared boundary. Exact return of the whole square does not logically require exterior return. Complete global return precludes a fresh independent record. A limited resource port can run out of distinct histories even when the square recurs perfectly.
+
+**Small test.** For both blank-input cases compare all square sites on both slices to III at 12 and 24 under one common exterior initialization. Look for a disjoint site whose value is input-dependent at 24. Vary the original target as well, determine whether the output follows the actual tick-12 pointer, and test if the exterior can act on another subsystem. Preserve failures, leakage, timing, intervention costs and dependence on prepared blanks. If a read is possible, check earliest causal coupling, input-independent auxiliary resources and the next cycle. If it fails, find a support or timing obstruction with explicit scope.

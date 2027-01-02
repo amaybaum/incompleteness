@@ -1,0 +1,10 @@
+# C · Breadth and depth selection
+
+#2177, #1973 M1–M5. Pinned sources are Main §3.2 and successors/IV. No current parallel line consulted.
+
+* A one-step fit can fail on a transcript. The IV binary copier puts both logical bits on separate physical sites at the same time. Choose the three direct functions z, x and z XOR x. The six signed axis preparations uniform on a two-word face look exactly like the qubit axes, including the selected joint event of the earlier test. Retaining both bits permits a joint four-output test. Pursue the exact best common qubit distance allowing shared randomness. A symmetric candidate approximant chooses a random pair of words then sends one bit selecting one member. Try the six source laws alone and a tetrahedral extension.
+* Seek a matching upper bound for every continuation through the same word cut by composing the approximate simulator with the physical conditional response. The receiver needs whatever classical resources the target comparison grants. This does not identify the interior hidden registers with one qubit each.
+* Small one-step TV errors can accumulate. Explore recursive bounds on finite adaptive histories, with the same model at each node, retained clocks and failures included. An exact fit on one depth can fail suddenly upon a joint read. A shared failure flag precludes independent amplification.
+* Approximate sharpness is useful when it controls all allowed conditional refinements. Look for a modulus bounding joint dependence against every adaptive local test with the other party read first. Joint access might still reveal a hidden coordinate.
+* A common finite-dimensional target with compact parameters might admit a completion by finite intersection. It would not guarantee that every target operation can be realized. Compare reconstruction axioms with gate approximation and programming results.
+* The existing γ/18 construction allows independent output mixtures. A physical qubit channel must also be positive on untested superpositions and have a positive Choi matrix. Give priority to the full-history problem with a distinct finite discriminator.
