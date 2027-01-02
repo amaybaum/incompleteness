@@ -1,0 +1,3 @@
+'Four.four_opened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.planes_resist' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 9.26s rc=0; MAIN used 20.506 of 140]
