@@ -1,0 +1,5 @@
+start -8 control (-17, -19) initial (-17, -19, -14, -15, -16, -18, -20) offered 153125 hits 323 pairs 9 triples 0
+start -8 control (-17, -15) initial (-17, -15, -14, -16, -18, -19, -20) offered 153125 hits 277 pairs 7 triples 0
+start -8 control (-16, -18) initial (-16, -18, -14, -15, -17, -19, -20) offered 153125 hits 328 pairs 6 triples 0
+start -8 control (-17, -18) initial (-17, -18, -14, -15, -16, -19, -20) offered 153125 hits 317 pairs 11 triples 0
+start -8 control (-16, -17) initial (-16, -17, -14, -15, -18, -19, -20) offered 153125 hits 322 pairs 4 triples 0

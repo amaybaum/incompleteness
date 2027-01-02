@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'; script-src 'unsafe-inline';img-src data:">
+<title>After the answer · a microscopic reader</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ed;color:#172e37;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:26px 32px 56px}
+masthead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid #bec8c4;padding-bottom:15px}
+small,.eyebrow{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase}
+.eyebrow{color:#186862}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.1em,5.1vw,4.1em);margin:25px 0 9px}
+h2{font-size:1.65em;margin:3px 0 10px}
+p{margin:7px 0 11px}header p{font-size:17px;max-width:870px}
+.layout{display:grid;grid-template-columns:257px minmax(0,1fr);gap:24px;margin:24px 0 14px}
+aside,.paper{background:#fffefa;border:1px solid #d6dcd5;border-radius:10px;padding:18px}
+label{font-size:13px;font-weight:650;display:block;margin:10px 0 4px}
+select,button{font:inherit;color:inherit;background:#fff;border:1px solid #a3b6b6;border-radius:5px;padding:7px 8px;cursor:pointer}
+select{font-size:14px;width:100%;text-overflow:ellipsis}
+button:hover,button:focus,.on{background:#cbe9de;color:#123d3b;border-color:#227a69}
+button:disabled,select:disabled{opacity:.53}
+input{accent-color:#006a5e}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eda444;outline-offset:2px}
+hr{border:0;border-top:1px solid #d6dcd5;margin:16px 0}
+aside p,details p,footer,.small{font-size:13px;color:#435760;line-height:1.55}
+aside .sample{margin-top:14px;background:#e6f2e8;border-radius:5px;padding:10px}
+.sample b,.reading strong,.nums{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.sample b{font-size:19px;color:#135448}
+.plot{background:#112e37;color:#f4faf6;padding:17px 19px 15px;border-radius:10px}
+.plot small{color:#b6d5d1}
+canvas{width:100%;height:auto;display:block;cursor:crosshair;touch-action:pan-y}
+fieldset{margin:4px 0;padding:0;border:0}
+fieldset label{display:flex;align-items:center;gap:6px;font-weight:500}
+legend{font-size:13px;font-weight:700}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#bar{flex:1;min-width:120px;width:100%;accent-color:#f5b870}
+#cursor{color:#ffe0ab;font:600 13px ui-monospace,monospace}
+.pile{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.pile button{font-size:13px;flex-grow:1}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reading{border-left:3px solid #00776e;background:#fffefa;padding:10px 14px;border-radius:3px}
+.reading:nth-child(2){border-color:#cb6b31}
+.reading strong{display:block;font-size:clamp(18px,2.3vw,26px);margin:4px 0}
+.reading div{font-size:13px}
+#note{padding:6px 1px;min-height:52px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid #d6dcd5;text-align:center;padding:6px}th{font-weight:600}
+tr.selected{background:#e6f2e8}
+details{margin-top:10px}summary{font-weight:650;cursor:pointer}
+footer{margin-top:17px;border-top:1px solid #bcc8c6;padding:14px 0}
+@media(max-width:850px){main{padding:17px}.layout,.bottom{grid-template-columns:1fr;gap:14px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}aside p{margin:3px 0}.plot{padding:12px}.readings{gap:5px}.reading{padding:7px;overflow-wrap:anywhere}.reading small,.eyebrow{letter-spacing:.6px}.reading small{font-size:10px}table{font-size:13px}}
+</style>
+<main>
+<masthead><span class="eyebrow">OI · Physical foundations &nbsp; / &nbsp; #2175</span><small>Interactive research evidence &nbsp; · &nbsp; draft #2176</small></masthead>
+<header><h1>After the answer</h1><p>A reader gives one answer. Do both original loads survive? Follow the actual field, change a record and see which later responses change with it.</p></header>
+<div class="layout">
+<aside><div class="line"><span class="eyebrow">Experiment</span><button id="reset" style="font-size:12px">Reset</button></div>
+<div class="inputs">
+<div><label for="mode">Installation</label><select id="mode"><option>Reader + archive</option><option>Remove four-tick hold</option><option>Archive alone</option></select></div>
+<div><label for="bits">Original label</label><select id="bits"><option>00</option><option selected>01</option><option>10</option><option>11</option></select></div>
+<div><label for="query">Supplied question</label><select id="query"><option>First bit</option><option>Second bit</option><option selected>Do they differ?</option></select></div>
+<div><label for="sign">Direction of travel</label><select id="sign"><option>Positive</option><option>Reflected</option></select></div></div>
+<fieldset><label><input id="noise" type="checkbox"> Flip both inputs</label></fieldset>
+<p>Choose one trial. The adopted noisy benchmark flips both bits together on 15% of trials. This simulator supplies the switch.</p>
+<div class="sample">Original → loaded<br><b id="sample"></b></div><hr>
+<div class="eyebrow">Counterfactual test</div>
+<div class="inputs">
+<div><label for="edit">Replace evidence</label><select id="edit"><option>Leave intact</option><option>Two early cells · 9</option><option>One archive cell</option></select></div>
+<div><label for="replacement">Replacement pair</label><select id="replacement"><option>00</option><option>01</option><option>10</option><option selected>11</option></select></div></div>
+<p>Intervene from outside. Other copies stay in place. All later values are recomputed.</p>
+</aside>
+<section>
+<div class="plot"><div class="line"><small>Axial position ↑ &nbsp; · &nbsp; time →</small><div id="cursor" aria-live="polite"></div></div>
+<canvas width="1580" height="690" id="field" aria-label="Digit at transverse coordinate zero for each position and tick. Use the sliders or the results table below."></canvas>
+<div class="line"><small>Tick</small><input id="bar" type="range" min="-6" max="199" value="158" aria-label="Time"><small>Site</small><input type="range" id="z" min="-24" max="24" value="16" style="width:24%" aria-label="Position"></div>
+</div>
+<div id="buttons" class="pile"></div>
+<div class="readings" aria-live="polite">
+<div class="reading"><small id="lab1"></small><strong id="v1"></strong><div id="d1"></div></div>
+<div class="reading"><small id="lab2"></small><strong id="v2"></strong><div id="d2"></div></div>
+<div class="reading"><small id="lab3"></small><strong id="v3"></strong><div id="d3"></div></div>
+</div>
+<p id="note"></p>
+</section></div>
+<div class="bottom">
+<section class="paper">
+<h2>All four loads</h2>
+<p class="small">Each row is recomputed with the current question, installation and intervention. Entries are raw digits. The highlighted row is the trial above.</p>
+<table><thead id="head"></thead><tbody id="results"></tbody></table>
+<p class="small" id="unique"></p></section>
+<section class="paper">
+<h2>What makes this work?</h2><p id="price"></p>
+<p>The two initial slices, input pulses, steering and any question schedule are supplied. The later response is a physical interaction. The labels placed on the digits here are an external interpretation.</p>
+<details><summary>Microscopic law and scope</summary>
+<p>Every update takes the six current neighbours, adds one, divides by three rounding down, subtracts the previous digit at the same site and adds the scheduled drive, all modulo eight. This page calculates all 16 transverse sites on a 4 × 4 periodic cross-section and 173 axial positions. Two quiet edge layers protect the displayed interval. Time runs from −6 through 199. The plot shows the central 49 locations on one axial line. The numbered key identifies raw digits 0 through 7. A black outline in the plot marks the selected cell.</p>
+<p>Both stored digits and the chart are shown to the external viewer. The model has no supplied screen or built-in field scanner. The archive address depends on the installed orientation. The first load starts at −3 times that orientation and the second at +3 times it. The altered phase and interventions are finite controls. Failure of the nominated decoder leaves other ways to read the signal open.</p>
+</details></section>
+</div>
+<footer>READERS-WP2-2173-01 v1 &nbsp; · &nbsp; Standalone deterministic replay &nbsp; · &nbsp; Evidence for owner review. No empirical or quantum-selection claim.</footer>
+</main>
+<script id="engine">
+"use strict";
+const pay=[[[6,-2,-1],[6,0,2],[6,2,1],[6,6,1],[7,-1,-1],[7,3,-1],[8,-2,-1],[8,2,1],[8,6,-2],[9,-1,1],[9,5,2],[11,1,-1],[11,3,1],[13,1,-2],[13,3,-1],[15,1,-1],[15,3,-1],[16,2,-1],[18,-4,-1],[18,-2,1],[18,0,-1],[19,-1,-1],[20,-4,-1],[20,-2,1],[20,0,-1],[21,-1,-1],[21,3,1],[22,0,-1],[23,3,1],[28,8,-1],[29,7,-1],[30,6,-1],[30,8,-1],[31,5,-1],[31,7,-1],[32,6,-2],[32,8,1],[32,10,-1],[33,5,-1],[34,4,1],[34,6,-2],[34,8,2],[34,10,-1],[37,1,-1],[37,5,1],[38,4,-1],[38,6,1],[38,8,-1],[39,1,-1],[39,3,1],[39,5,2],[40,-2,1],[40,0,-1],[41,3,1],[41,5,1],[43,3,-1],[44,-2,-1],[44,0,1],[44,4,-1],[46,4,-1],[46,6,-1],[46,8,1],[47,3,1],[47,5,2],[48,4,-1],[48,8,1],[49,5,1],[49,7,1],[50,6,1],[50,8,1],[51,7,1],[52,8,1],[54,-2,-1],[54,0,2],[57,1,-1],[58,-2,1],[58,0,-1],[58,2,-1],[59,1,-1],[59,5,-1],[61,-1,-1],[61,1,-1],[61,5,-1],[62,0,1],[62,2,1],[63,-1,-1],[63,1,-2],[63,3,-1],[64,0,1],[64,2,2],[64,4,1],[65,-1,2],[65,1,-2],[65,3,-2],[65,5,2],[66,-2,-2],[66,0,1],[66,2,1],[66,4,-1]],[[6,-2,-1],[6,0,2],[6,2,1],[6,6,1],[7,-1,-1],[7,3,-1],[8,-2,-1],[8,2,1],[8,6,-2],[9,-1,1],[9,5,2],[11,1,-1],[11,3,1],[13,-1,-1],[13,1,-2],[14,0,1],[14,2,-1],[15,-1,-1],[15,1,-2],[16,-2,1],[16,2,-1],[17,1,-1],[18,2,-1],[19,5,-1],[20,-2,-1],[20,0,1],[20,2,-2],[20,6,1],[21,3,1],[21,5,-1],[22,2,-1],[22,4,-1],[22,6,1],[23,3,1],[28,8,-1],[29,7,-1],[30,6,-1],[30,8,-1],[31,5,-1],[31,7,-1],[32,6,-2],[32,8,1],[32,10,-1],[33,5,-1],[34,4,1],[34,6,-2],[34,8,2],[34,10,-1],[37,1,-1],[37,5,1],[38,4,-1],[38,6,1],[38,8,-1],[39,1,-1],[39,3,1],[39,5,2],[40,-2,1],[40,0,-1],[41,3,1],[41,5,1],[43,3,-1],[44,-2,-1],[44,0,1],[44,4,-1],[46,4,-1],[46,6,-1],[46,8,1],[47,3,1],[47,5,2],[48,4,-1],[48,8,1],[49,5,1],[49,7,1],[50,6,1],[50,8,1],[51,7,1],[52,8,1],[54,-4,-1],[54,-2,1],[54,0,2],[54,4,1],[54,6,-1],[55,-1,-1],[55,3,1],[56,-4,-1],[56,-2,1],[56,0,2],[56,2,-1],[57,-1,-1],[58,2,-2],[58,6,1],[59,-1,-1],[59,1,1],[60,2,-1],[61,3,2],[62,0,1],[63,1,-1],[64,0,1],[64,2,2],[64,4,1],[65,-1,2],[65,1,-2],[65,3,-2],[65,5,2],[66,-2,-2],[66,0,1],[66,2,1],[66,4,-1]],[[6,-2,-1],[6,0,2],[6,2,1],[6,6,1],[7,-1,-1],[7,3,-1],[8,-2,-1],[8,2,1],[8,6,-2],[9,-1,1],[9,5,2],[11,3,1],[12,2,1],[13,1,-1],[14,4,-1],[15,1,-1],[16,2,-1],[16,4,-1],[17,-1,1],[17,3,-1],[18,0,-1],[18,2,-1],[19,-1,1],[19,1,1],[19,3,-1],[20,2,-2],[20,6,1],[22,2,-1],[22,4,-1],[22,6,1],[23,3,1],[28,8,-1],[29,7,-1],[30,6,-1],[30,8,-1],[31,5,-1],[31,7,-1],[32,6,-2],[32,8,1],[32,10,-1],[33,5,-1],[34,4,1],[34,6,-2],[34,8,2],[34,10,-1],[37,1,-1],[37,5,1],[38,4,-1],[38,6,1],[38,8,-1],[39,1,-1],[39,3,1],[39,5,2],[40,-2,1],[40,0,-1],[41,3,1],[41,5,1],[43,3,-1],[44,-2,-1],[44,0,1],[44,4,-1],[46,4,-1],[46,6,-1],[46,8,1],[47,3,1],[47,5,2],[48,4,-1],[48,8,1],[49,5,1],[49,7,1],[50,6,1],[50,8,1],[51,7,1],[52,8,1],[54,-2,-1],[54,0,1],[56,2,-1],[57,-1,-1],[57,3,-1],[58,-2,1],[58,0,-1],[58,2,-1],[58,4,1],[59,-1,-2],[59,1,1],[59,3,-1],[60,0,-1],[60,2,1],[61,-1,-2],[61,1,2],[62,2,1],[63,-1,-1],[63,3,-1],[64,0,1],[64,2,2],[64,4,1],[65,-1,2],[65,1,-2],[65,3,-2],[65,5,2],[66,-2,-2],[66,0,1],[66,2,1],[66,4,-1]]];
+const R=86, W=2*R+1, L=W*16, end=199;
+const place=(i,j,z)=>((i&3)*4+(j&3))*W+z+R;
+const words=[2,4,3,1];
+const unpair=x=>[x>>1,x&1];
+const ask=(x,k)=>[x>>1,x&1,(x&1)^(x>>1)][k];
+const label=x=>['00','01','10','11'][x]??'—';
+function plan(load,k,sgn,mode){
+ let [a,b]=unpair(load), t=mode===2?1:-1;
+ let commands=[[-6,16,t],[-6,20,-2*t],[-4,-4,1],[-4,-2,1],[-4,2,1],[-4,4,1],
+ [-3,-3,1-a],[-3,3,1-b],[0,-4,1],[0,-2,-1],[0,2,1],[0,4,-1]];
+ if(mode!==2)for(let [n,z,d] of pay[k])commands.push([n-(mode===1&&n>=28?4:0),z,d]);
+ return commands.filter((v)=>v[2]).map(([n,z,d])=>[n,sgn*z,d]);
+}
+const neighbours=new Int32Array(6*L);
+for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let z=-R;z<=R;z++){
+ let h=place(i,j,z);
+ neighbours.set([place(i-1,j,z),place(i+1,j,z),place(i,j-1,z),place(i,j+1,z),
+ z===-R?h+W-1:h-1,z===R?h-W+1:h+1],6*h);
+}
+function integrate(x,k,sign,mode,edit=0,replacement=0){
+ const additions=plan(x,k,sign,mode);
+ const stamp=[158,154,98][mode], rows=[],alt=mode===2?[5,3,2,4]:words;
+ for(let t=-6;t<=end;t++){
+  const v=new Uint8Array(L);
+  if(t<-4)v.fill(3);
+  else{
+   const y=rows[t+5],old=rows[t+4];
+   for(let d=0;d<L;d++){
+    const w=d*6;
+    const total=1+y[neighbours[w]]+y[neighbours[w+1]]+y[neighbours[w+2]]
+         +y[neighbours[w+3]]+y[neighbours[w+4]]+y[neighbours[w+5]];
+    v[d]=(Math.floor(total/3)-old[d]+8)&7;
+   }
+  }
+  for(const [n,z,r] of additions)if(t===n){
+   for(let i=0;i<4;i++){
+    const index=place(-i,i,z);v[index]=(v[index]+(i%2?-r:r)+8)&7;
+   }
+  }
+  if(t===9&&edit===1){
+   let [a,b]=unpair(replacement);
+   v[place(0,0,sign)]=3-a;v[place(0,0,3*sign)]=4-b;
+  }
+  if(t===stamp&&edit===2)v[place(0,0,16*sign)]=alt[replacement];
+  for(let j=0;j<16;j++)if(v[j*W]!==3||v[j*W+W-1]!==3)throw Error('Increase spatial guard');
+  rows.push(v);
+ }
+ const at=(t,z)=>rows[t+6][place(0,0,z)];
+ return {rows,at,stamp,alt,additions,sign,k,x,mode,edit,replacement};
+}
+</script>
+<script id="ui">
+const el=id=>document.getElementById(id), opt=id=>el(id).selectedIndex, set=(id,s)=>el(id).textContent=s;
+const cv=el('field'), pen=cv.getContext('2d');
+const palette=['#1b97a6','#33c8c8','#90efe0','#1b414b','#ffe29a','#ffad6f','#f8766b','#ce576b'];
+const ox=95,oy=63,dx=7,dy=11;
+const px=t=>ox+(t+6+.5)*dx, py=z=>oy+(24-z+.5)*dy;
+let run;
+function jump(t,z){el('bar').value=t;el('z').value=z;draw()}
+function draw(){
+ const {at,sign,stamp,mode}=run;
+ const t=+el('bar').value,z=+el('z').value;
+ pen.fillStyle='#112e37';pen.fillRect(0,0,cv.width,cv.height);
+ pen.font='26px system-ui';pen.textAlign='center';
+ for(let w=-24;w<=24;w++){
+  for(let j=-6;j<=end;j++){
+   pen.fillStyle=palette[at(j,w)];
+   pen.fillRect(ox+dx*(j+6),oy+dy*(24-w),dx,dy);
+  }
+  if(w%8===0){pen.fillStyle='#bfd3d2';pen.fillText(w,44,py(w)+9)}
+ }
+ for(let j=0;j<=end;j+=20){
+  pen.fillStyle='#bcd4d5';pen.fillText(j,px(j),640);
+  pen.fillStyle='rgba(211,240,232,.08)';pen.fillRect(px(j),oy,2,49*dy);
+ }
+ for(let [j,s] of (mode===2?[[98,'Record'],[118,'Return'],[158,'Return']]:[[21,'Read'],[mode===1?31:35,'Use'],[stamp,'Record'],[stamp+20,'Return']])){
+  pen.fillStyle='#f7cc91';pen.fillText(s,px(j),42);pen.fillRect(px(j),oy,2,49*dy);
+ }
+ const x=px(t),y=py(z);
+ pen.strokeStyle='#fff';pen.lineWidth=2;pen.beginPath();pen.moveTo(x,oy);pen.lineTo(x,oy+49*dy);pen.moveTo(ox,y);pen.lineTo(ox+206*dx,y);pen.stroke();
+ pen.lineWidth=5;pen.strokeStyle='#071719';pen.strokeRect(x-10,y-10,20,20);
+ pen.lineWidth=2;pen.strokeStyle='#fff';pen.strokeRect(x-12,y-12,24,24);
+ for(let i=0;i<8;i++){
+  pen.fillStyle=palette[i];pen.fillRect(498+80*i,660,32,24);
+  pen.fillStyle='white';pen.fillText(i,550+i*80,682);
+ }
+ set('cursor','t '+t+'   /   z '+z+'   /   digit '+at(t,z));
+}
+function refresh(repoint=true){
+ const mode=opt('mode'),s=opt('sign')?-1:1,a=opt('bits'),x=a^(el('noise').checked?3:0),k=opt('query');
+ const free=mode===2,shift=mode===1;
+ el('query').disabled=free;
+ el('edit').options[1].disabled=free;
+ if(free&&opt('edit')===1)el('edit').selectedIndex=0;
+ const edit=opt('edit'),rep=opt('replacement');el('replacement').disabled=!edit;
+ const all=[0,1,2,3].map(z=>integrate(z,k,s,mode,edit,rep));
+ run=all[x];
+ const {stamp:t,at,alt}=run;
+ const last=shift?31:35;
+ const m=at(t,16*s),r=at(t+1,17*s),v=at(last,3*s);
+ set('sample',label(a)+' → '+label(x));
+ const fn=['first','second','disagreement'][k];
+ set('lab1',free?'First passage · 4':'Selected use · '+last);
+ set('lab2','Record · '+t);set('lab3','Response · '+(t+1));
+ set('v1',free?at(4,0):v);set('v2',m);set('v3',r);
+ set('d1',free?'Origin · digit 4 minus first bit':('Site '+3*s+' · '+fn+' '+([3,4].includes(v)?v-3:'?')));
+ set('d2','Site '+16*s+' · '+(shift?'phase test':'pair '+label(alt.indexOf(m))));
+ const f=free?3-r:r-3;
+ set('d3','Site '+17*s+' · '+(shift?'phase test':f===0?'equal':f===1?'different':'off code'));
+ let msg='The earlier choice leaves both loads recoverable in this installation. Revisit the archive 20 ticks later.';
+ if(free)msg='The prepared archive receives both loads. No additions occur after the ordinary steering at tick 0.';
+ if(shift)msg='The nominated phase now merges some records in the intact runs. The supplied clock matters.';
+ if(edit===1)msg='The early use follows the substituted pair. Other surviving copies can change the later archive, so its displayed decoding may be wrong.';
+ if(edit===2)msg='The archive digit was changed from outside. Inspect the next response. The single-cell change need not persist on later returns.';
+ set('note',msg);
+ el('buttons').replaceChildren();
+ const keys=free?[[4,0,'First'],[22,6,'Passage']]:[[9,1,'Store'],[21,1,'Read'],[22,2,'Copy'],[last,3,'Use']];
+ for(let [j,l,name] of [...keys,[t,16,'Record'],[t+1,17,'Respond'],[t+20,16,'Revisit']]){
+  const b=document.createElement('button');b.textContent=name+' '+j;b.onclick=()=>jump(j,l*s);el('buttons').appendChild(b);
+ }
+ const ts=free?[[4,0],[22,6]]:[[21,1],[last,3]];
+ ts.push([t,16],[t+1,17],[t+20,16]);
+ el('head').innerHTML='<tr><th>Load</th>'+ts.map(([j])=>'<th>t '+j+'</th>').join('')+'</tr>';
+ el('results').innerHTML=all.map((data,i)=>'<tr class="'+(x===i?'selected':'')+'"><td>'+label(i)+'</td>'+ts.map(([j,l])=>'<td>'+data.at(j,l*s)+'</td>').join('')+'</tr>').join('');
+ const n=new Set(all.map(q=>q.at(t,16*s))).size;
+ set('unique',n+' distinct record digits for four loads at tick '+t+'. '+(n===4?'One-to-one on these inputs.':'One digit at this tick cannot separate all four cases.'));
+ set('price',free?'The initially organized material includes two receiver stripes. The ordinary launch supplies the inputs.':('In addition to the initial receiver and launch, this question uses '+pay[k].length+' scheduled stripes across '+(4*pay[k].length)+' site additions. The final drive is at tick '+(shift?62:66)+'.'));
+ if(repoint)jump(edit===1?9:t,edit===1?s:16*s);else draw();
+}
+cv.addEventListener('click',e=>{const box=cv.getBoundingClientRect();jump(Math.round(((e.clientX-box.left)*cv.width/box.width-ox)/dx-6.5),Math.round(24.5-((e.clientY-box.top)*cv.height/box.height-oy)/dy))});
+for(let id of ['mode','bits','query','sign','noise','edit','replacement'])el(id).addEventListener('change',()=>refresh());
+el('bar').oninput=draw;el('z').oninput=draw;
+el('reset').onclick=()=>{for(let [i,k] of Object.entries({mode:0,sign:0,bits:1,query:2,edit:0,replacement:3}))el(i).selectedIndex=k;el('noise').checked=false;refresh()};
+refresh();
+</script>
+</html>

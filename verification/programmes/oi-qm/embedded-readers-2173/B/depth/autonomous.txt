@@ -1,0 +1,19 @@
+setting 0 at -1 {-19: 1} at 1 {}
+setting 29 at -1 {-19: 1, -15: 2} at 1 {-15: -2}
+ contact 3434 memory 6727 replacements 6322 0717
+setting 33 at -1 {-19: 3, -17: 1, -15: -2} at 1 {-19: -2, -17: -1, -15: 2}
+ contact 4334 memory 3045 replacements 1044 3335
+setting 41 at -1 {-17: -1, -15: -1} at 1 {-19: 1, -17: 1, -15: 1}
+ contact 4433 memory 1125 replacements 4225 1116
+one old stripe 29 29 6727 matches full terminal True
+one old stripe 29 33 2236 matches full terminal False
+one old stripe 29 41 2236 matches full terminal False
+one old stripe 33 29 4235 matches full terminal False
+one old stripe 33 33 3045 matches full terminal True
+one old stripe 33 41 2236 matches full terminal False
+one old stripe 41 29 4634 matches full terminal False
+one old stripe 41 33 6333 matches full terminal False
+one old stripe 41 41 1125 matches full terminal True
+old stripe j=0 -15 [5, 1, 2]
+old stripe j=0 -17 [3, 4, 2]
+old stripe j=0 -19 [4, 6, 3]

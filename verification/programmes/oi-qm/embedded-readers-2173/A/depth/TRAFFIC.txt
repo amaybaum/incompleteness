@@ -1,0 +1,17 @@
+all ordinary / delay-four adjacent launch combinations, full superpositions 256
+shifted trial (0, 0, 0) same-way second 0 record gate 5 3 success 1
+shifted trial (0, 0, 0) same-way second 1 record gate 3 1 success 0
+shifted trial (0, 0, 1) same-way second 0 record gate 5 3 success 1
+shifted trial (0, 0, 1) same-way second 1 record gate 2 0 success 0
+shifted trial (0, 1, 0) same-way second 0 record gate 3 2 success 1
+shifted trial (0, 1, 0) same-way second 1 record gate 3 2 success 1
+shifted trial (0, 1, 1) same-way second 0 record gate 2 2 success 1
+shifted trial (0, 1, 1) same-way second 1 record gate 2 2 success 1
+shifted trial (1, 0, 0) same-way second 0 record gate 2 2 success 1
+shifted trial (1, 0, 0) same-way second 1 record gate 2 2 success 1
+shifted trial (1, 0, 1) same-way second 0 record gate 3 2 success 1
+shifted trial (1, 0, 1) same-way second 1 record gate 3 2 success 1
+shifted trial (1, 1, 0) same-way second 0 record gate 4 3 success 1
+shifted trial (1, 1, 0) same-way second 1 record gate 2 1 success 0
+shifted trial (1, 1, 1) same-way second 0 record gate 4 3 success 1
+shifted trial (1, 1, 1) same-way second 1 record gate 2 1 success 0

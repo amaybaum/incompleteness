@@ -1,0 +1,9 @@
+start -8 control (-17,) initial (-17, -13, -14, -15, -16, -18, -19, -20, -21) offered 45927 hits 269 pairs 7 triples 0
+start -8 control (-15,) initial (-15, -13, -14, -16, -17, -18, -19, -20, -21) offered 45927 hits 162 pairs 0 triples 0
+start -8 control (-16,) initial (-16, -13, -14, -15, -17, -18, -19, -20, -21) offered 45927 hits 236 pairs 0 triples 0
+start -8 control (-18,) initial (-18, -13, -14, -15, -16, -17, -19, -20, -21) offered 45927 hits 267 pairs 0 triples 0
+start -8 control (-19,) initial (-19, -13, -14, -15, -16, -17, -18, -20, -21) offered 45927 hits 198 pairs 0 triples 0
+start -8 control (-17,) initial (-17, -14, -15, -16, -18, -19, -20) offered 109375 hits 271 pairs 3 triples 0
+start -8 control (-15,) initial (-15, -14, -16, -17, -18, -19, -20) offered 109375 hits 226 pairs 0 triples 0
+start -8 control (-16,) initial (-16, -14, -15, -17, -18, -19, -20) offered 109375 hits 272 pairs 0 triples 0
+start -8 control (-18,) initial (-18, -14, -15, -16, -17, -19, -20) offered 109375 hits 267 pairs 0 triples 0

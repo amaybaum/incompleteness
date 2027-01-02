@@ -1,0 +1,15 @@
+33 profiles 20679 common N 8
+pairs 5880 N common 24
+query 29 3 192 candidates 0
+query 29 3 192 candidates 2490
+shifts (4, 0, 0, 0, 0, 0) 4 (0, 4, 4, 0, 4) 0
+memory [[4, 5, 4, 4], [2, 3, 2, 2]] H [21, 21, 19, 18]
+plan 1
+query 33 3 192 candidates 9678
+shifts (4, 0, 0, 0, 0, 0) 4 (0, 5, 6, 0, 7) 0
+memory [[4, 4, 4, 4], [2, 2, 2, 2]] H [6, 10, 8, 10]
+plan 0
+query 41 3 192 candidates 1083
+shifts (4, 7, 0, 0, 2, 0) 3 (0, 0, 0, 3, 6) 0
+memory [[6, 6, 5, 6], [3, 4, 3, 4]] H [8, 6, 10, 6]
+plan 0

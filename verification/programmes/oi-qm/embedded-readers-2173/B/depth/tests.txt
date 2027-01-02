@@ -1,0 +1,6 @@
+t 29 charges 6 memory raw for 3 then 4 0211 6777 action 6666 0000 natural 6060
+yes 67 no 012 residues [18, 18, 19, 18] ordered interventions ['6666', '6666', '6676', '0000', '0000']
+t 33 charges 7 memory raw for 3 then 4 1011 7667 action 3233 5445 natural 5235
+yes 01 no 67 residues [10, 6, 8, 10] ordered interventions ['3223', '3233', '5445', '5455']
+t 41 charges 7 memory raw for 3 then 4 0112 5767 action 2333 4555 natural 4533
+yes 012 no 567 residues [7, 9, 9, 9] ordered interventions ['2333', '2333', '3333', '4444', '4555', '4555']

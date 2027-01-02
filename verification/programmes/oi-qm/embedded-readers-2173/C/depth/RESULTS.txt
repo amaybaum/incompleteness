@@ -1,0 +1,38 @@
+Lean command table from synthesis matches
+setting 0 stripes by stage [11, 18, 43, 27] contacts 396 unit increments 464
+setting 1 stripes by stage [11, 23, 43, 31] contacts 432 unit increments 516
+setting 2 stripes by stage [11, 20, 43, 30] contacts 416 unit increments 488
+all directions, nominal, translated exit 24 bands -68 16 additional delay checks 48
+two record exchanges, response to store, store to action incl clamp 96 192 384
+response exchange and clamp to action 192 / 192
+clock event relative tick, marker site, digit
+-4 -9 5
+0 -7 1
+4 -7 2
+9 -4 5
+11 -4 1
+21 0 5
+22 -1 2
+24 1 1
+31 2 4
+62 13 5
+clock co-installations 24 by five services
+repair 0 trials 1584 (choices,max neighbours) counts {(1, 0): 88, (1, 5): 8, (1, 6): 12, (2, 1): 164, (2, 2): 36, (2, 5): 16, (2, 6): 20, (3, 1): 20, (3, 6): 8, (4, 2): 20, (4, 6): 4}
+repair 1 trials 1728 (choices,max neighbours) counts {(1, 0): 52, (1, 1): 4, (1, 5): 8, (1, 6): 8, (2, 1): 188, (2, 2): 44, (2, 5): 12, (2, 6): 28, (3, 1): 36, (3, 2): 8, (3, 6): 24, (4, 2): 16, (4, 6): 4}
+repair 2 trials 1664 (choices,max neighbours) counts {(1, 0): 40, (1, 5): 16, (1, 6): 12, (2, 1): 192, (2, 2): 32, (2, 5): 12, (2, 6): 12, (3, 1): 44, (3, 2): 24, (3, 6): 16, (4, 2): 12, (4, 6): 4}
+late-script shift -2 /24 exact, action, shifted action 0 8 10
+late-script shift -1 /24 exact, action, shifted action 2 4 12
+late-script shift 0 /24 exact, action, shifted action 24 24 24
+late-script shift 1 /24 exact, action, shifted action 2 4 12
+late-script shift 2 /24 exact, action, shifted action 2 4 10
+late-script shift 4 /24 exact, action, shifted action 4 12 24
+start gap 43 /576 second origin, second action, both complete 576 576 576 third=first complete triple 144
+start gap 45 /576 second origin, second action, both complete 576 576 576 third=first complete triple 576
+start gap 46 /576 second origin, second action, both complete 156 90 0 third=first complete triple -
+start gap 47 /576 second origin, second action, both complete 576 576 576 third=first complete triple 576
+start gap 48 /576 second origin, second action, both complete 114 98 0 third=first complete triple -
+start gap 49 /576 second origin, second action, both complete 576 576 576 third=first complete triple -
+repeat four 47 alternate transverse shift 0 /24 24
+repeat four 47 alternate transverse shift 1 /24 24
+repeat four 48 alternate transverse shift 0 /24 0
+repeat four 48 alternate transverse shift 1 /24 24

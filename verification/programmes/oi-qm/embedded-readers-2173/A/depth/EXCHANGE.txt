@@ -1,0 +1,22 @@
+exchanged M, exact two-slice decoding 32/32. remote parity /32 by clamp onset {None: 32, 99: 26, 101: 32}
+exchanged L to 119, natural /16 and enlarged contexts /64 16 32
+port changes point late joint, gate of 32 10 12
+port changes stripe late joint, gate of 32 10 14
+port changes both late joint, gate of 32 32 32
+port changes earlier_stripe late joint, gate of 32 10 14
+port changes earlier_both late joint, gate of 32 10 14
+swap 98 [16] site M,L,late M,L,both /16 16 16 10 8 8
+swap 98 [16] stripe M,L,late M,L,both /16 16 16 10 9 8
+swap 98 [15, 16] site M,L,late M,L,both /16 16 16 9 13 9
+swap 98 [15, 16] stripe M,L,late M,L,both /16 16 16 14 12 12
+swap 98 [15, 16, 19] stripe M,L,late M,L,both /16 16 16 13 12 12
+swap 98 [15, 16, 20] stripe M,L,late M,L,both /16 16 16 15 14 14
+swap 98 [16, 19, 20] stripe M,L,late M,L,both /16 16 16 10 11 9
+swap 98 [15, 19, 20] stripe M,L,late M,L,both /16 4 8 5 7 4
+swap 98 [15, 16, 19, 20] site M,L,late M,L,both /16 16 16 8 10 8
+swap 98 [15, 16, 19, 20] stripe M,L,late M,L,both /16 16 16 16 16 16
+swap 98 [15, 16, 17, 18, 19, 20, 21, 22] stripe M,L,late M,L,both /16 16 16 14 14 14
+swap 118 [15, 16] stripe M,L,late M,L,both /16 16 16 14 12 12
+swap 118 [15, 16, 19, 20] stripe M,L,late M,L,both /16 16 16 16 16 16
+seams, extension identities and raw gates for 16 four-stripe transplants
+clipped core, cycles and transfers 16/16

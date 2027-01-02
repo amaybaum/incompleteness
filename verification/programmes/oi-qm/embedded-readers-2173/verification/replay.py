@@ -65,6 +65,7 @@ def formal(lean):
                 assert declared.keys()==req.keys()
                 if len(checked)!=body.count('#print axioms '):raise ValueError((k,len(checked),body.count('#print axioms ')))
                 results[str(p.relative_to(root))]=dict(sha256=digest(p),imports=deps,checked=checked,declarations=declared,warning_lines=warnings,exit=r.returncode)
+                if warnings:print('Lean warning lines',p.name,warnings,file=sys.stderr)
                 ready.append(k)
             assert ready
             for k in ready:del pending[k]
@@ -113,6 +114,29 @@ def tests():
         ('common/joint',['law.py'],'law.txt'),
     ]:
         answers[sub+'/'+target]=runrel(sub,cmd,target)
+    for line in (root/'common'/'DEPTH.txt').read_text().splitlines():
+        key,count,d=line.split()
+        manifest=root/key.split('/')[-2]/'depth'/'SHA256SUMS'
+        assert digest(manifest)==d
+        assert len(manifest.read_text().splitlines())+1==int(count)
+    for s,cmd,target in [
+        ('A/depth','screen','SCREEN'),('A/depth','checks','RESULTS'),
+        ('A/depth','traffic','TRAFFIC'),('A/depth','exchange','EXCHANGE'),
+        ('C/depth','replay','RESULTS'),('C/depth','survey','SURVEY'),
+        ('common/joint','gen','gen'),('common/joint','oracle','oracle'),
+    ]:
+        answers[s+'/'+target+'.txt']=runrel(s,[cmd+'.py'],target+'.txt')
+    for name in sorted((root/'B/depth').glob('*.py')):
+        stem='profiles' if name.stem=='explore' else name.stem
+        answers['B/depth/'+stem+'.txt']=runrel('B/depth',[name.name],stem+'.txt')
+    assert len(list((root/'B/depth').glob('*.py')))==28
+    if shutil.which('node'):
+        lab=root/'common'/'joint'
+        out=subprocess.check_output(['node','page.js'],cwd=lab)
+        assert out==(lab/'page.txt').read_bytes()
+    else:
+        raise SystemExit("Node is required to verify the interactive demo")
+    answers['common/joint/page.txt']='pass'
     return answers
 
 if __name__=='__main__':

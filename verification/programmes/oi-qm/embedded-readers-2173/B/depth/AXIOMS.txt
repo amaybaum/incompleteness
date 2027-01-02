@@ -1,0 +1,21 @@
+'PulseGate.store_sufficient' depends on axioms: [propext, Quot.sound]
+'PulseGate.store_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PulseGate.action_sufficient' depends on axioms: [propext, Quot.sound]
+'PulseGate.action_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PulseGate.scalar' depends on axioms: [propext, Quot.sound]
+'PulseGate.acquire' depends on axioms: [propext, Quot.sound]
+'PulseGate.bypass' does not depend on any axioms
+'PulseGate.exchange' depends on axioms: [propext, Quot.sound]
+'PulseGate.natural' depends on axioms: [propext, Quot.sound]
+'PulseGate.translate_needed' depends on axioms: [propext, Quot.sound]
+'PulseGate.marker' depends on axioms: [propext, Quot.sound]
+'PulseLimit.translate' depends on axioms: [propext, Quot.sound]
+'PulseLimit.cannot_blank' depends on axioms: [propext, Quot.sound]
+'PulseLimit.narrow' does not depend on any axioms
+'PulseLimit.conflict' does not depend on any axioms
+'PulseLimit.no_reader' does not depend on any axioms
+'PulseLeak.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PulseLeak.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PulseLeak.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PulseLeak.bit_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PulseLeak.bit_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

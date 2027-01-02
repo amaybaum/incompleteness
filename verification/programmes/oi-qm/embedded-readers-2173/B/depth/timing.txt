@@ -1,0 +1,18 @@
+setting 29 trigger 3333 1111 lead less distance 12
+first 29 (0, 1, -3) 26 history radius 4
+ alternative 33 nearest differing field (3, 23) last before contact (3, 25)
+ alternative 41 nearest differing field (3, 23) last before contact (3, 25)
+terminal 6727 1275
+setting 33 trigger 3333 5555 lead less distance 12
+first 33 (1, 2, -1) 30 history radius 9
+ alternative 29 nearest differing field (3, 27) last before contact (3, 29)
+ alternative 41 nearest differing field (9, 29) last before contact (9, 29)
+terminal 3045 7455
+setting 41 trigger 3333 4444 lead less distance 22
+first 41 (0, 3, -2) 39 history radius 5
+ alternative 29 nearest differing field (0, 33) last before contact (1, 38)
+ alternative 33 nearest differing field (3, 38) last before contact (3, 38)
+first 41 (1, 2, -2) 39 history radius 6
+ alternative 29 nearest differing field (0, 33) last before contact (1, 38)
+ alternative 33 nearest differing field (3, 38) last before contact (3, 38)
+terminal 1125 2333
