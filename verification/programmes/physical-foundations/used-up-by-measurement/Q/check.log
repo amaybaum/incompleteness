@@ -1,0 +1,106 @@
+== family.py
+rules 262144 ; different conditions 227 ; consistent rules 4
+parity of the six unlike entries among consistent rules: {(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)): 2, (np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)): 2}
+   with carriers up to 1 only: consistent 4096 parities 64
+   with carriers up to 2 only: consistent 8 parities 2
+2 rules: ('even', 'square sum', 0, 'exchanges (sX,sZ), 2 carriers', ((0, 0), (1, 1)), '3 carriers', ((0, 0), (1, 1)))
+2 rules: ('odd', 'square sum', 1, 'exchanges (sX,sZ), 2 carriers', ((0, 1), (1, 0)), '3 carriers', ((0, 1), (1, 0)))
+rules that differ by more than names of answers (two carriers): [2, 2]
+equation solver agrees with the full count for F
+F2: consistent pairs of rules 16 ; parities (carrier 1, carrier 2): {((1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1)): 8, ((0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0)): 8}
+[cpu 1.27 s; Q so far 377.38 s]
+== check.py
+ok   sense of turn fixed on one carrier QS=-1
+ok   2 carriers, 300 programs (1918, 394, 0)
+ok   3 carriers, 200 programs (1372, 182, 0)
+ok   P6 withheld: 4 carriers, 250 programs of 20 steps (questions, sure answers, mismatches) (2490, 158, 0)
+ok   control: the EVEN law does NOT agree with the quantum rule (2443, 264, 58)
+ok   even law: the half-step stops the dial between two answers 
+ok   P4 withheld: XX..X + ZZ..Z + YY..Y for 2,4,6,8 carriers = m mod 2 (odd), 0 (even); third answer never open {(2, 0): {(0, False)}, (2, 1): {(1, False)}, (4, 0): {(0, False)}, (4, 1): {(0, False)}, (6, 0): {(0, False)}, (6, 1): {(1, False)}, (8, 0): {(0, False)}, (8, 1): {(0, False)}}
+     matrices: 4 carriers: product of the three = 1.0
+     matrices: 6 carriers: product of the three = -1.0
+ok   three laboratories, asked one after another in ONE place: XZZ=ZXZ=ZZX=0 then X+X+X = 1 (odd), 0 (even) ({1}, {0})
+ok      own answers reach 3 of 4 settings 
+ok   2 carriers: 60 complete ledgers 60
+ok   3 carriers: 1080 complete ledgers 1080
+ok   P7 withheld: two-use test, quarter turns only: best S = 2, mean win rate 3/4 (2, 0.75)
+ok      target of #2171: c=4/5, s=3/5, D=3/5: S and win rate (Fraction(58, 25), Fraction(79, 100))
+ok   P5 withheld: E joined to T: XX,ZZ,YY tells 8 apart and has no constant; T with T: 4, constant 0 [(4, {0}), (8, {0, 1}), (8, {0, 1})]
+ok   15 ways to settle two carriers, 20 forbidden triples; by these alone one hidden state lies in at most this many ways 9
+ok      with one further question asked: at most this many of the 15 ways (5, 72)
+ok   two-use test, all ordinary courses: best 3 of 4; 4 of 4 if the first sign may still change, or if the marker reader hears the signal setting (3, 4, 4)
+all as expected
+[cpu 4.07 s; Q so far 381.45 s]
+== access.py
+complete descriptions: T 16 E 64 ledger 60
+ok   complete descriptions 16, 64, 60 
+tests of two questions: told apart with (fresh unknown pushes, one unknown push used twice, known pushes): {'T': (4, 4, 4), 'E': (4, 4, 4), 'ledger': (4, 4, 4)}
+chosen tests of three (fresh, returned, known) and X1,Z1,X2,Z2 with known pushes: {'T': (4, 4, 8, 16), 'E': (8, 8, 8, 16), 'ledger': (4, 4, 4, 4)}
+ok   ledger law: known, returned or fresh pushes, all tests of three questions: at most 4 told apart 4
+ok   toy T: known pushes read all 16 
+ok   E with fresh pushes: 8 
+ok   X1,Z1,X1 with ONE unknown push, then X2: toy T 8 (4 with fresh pushes), ledger 4 (4, 8, 4)
+ok   ledger law, linked pair: whoever knows the push digit chooses the partner's answer, so a message gets through 
+ok   letters alone (which questions were settled last): kinds of ledger an outside analyst sees 15
+ok   ledger law: the 15 ways of settling, answers lost, give equal record frequencies in all 3375 tests of three questions, though their hidden states never agree 
+ok   two boxes: sum of the six constants is 0 in the odd AND the even rule, so a certain pair beside a copy has a+b+c+d=0 (Bell value 2) 
+all as expected
+== boxes.py
+odd exchange (0, 1) preparations 420 start [((1, 1), 0), ((1, 2), 0), ((2, 1), 0), ((2, 2), 1), ((3, 3), 0)] faults {'R': 0, 'O': 0, 'C': 0, 'Hx': 0, 'Hpart': 0, 'rule': 0}
+   sizes [(3, 60), (5, 360)]
+   largest number told apart by tests of up to 2 questions <= 4
+even exchange (0, 0) preparations 420 start [((1, 1), 0), ((1, 2), 0), ((2, 1), 0), ((2, 2), 0), ((3, 3), 0)] faults {'R': 0, 'O': 0, 'C': 0, 'Hx': 0, 'Hpart': 0, 'rule': 0}
+   sizes [(3, 60), (5, 360)]
+   largest number told apart by tests of up to 2 questions <= 4
+[cpu 9.36 s; Q so far 393.69 s]
+== genbox.py
+[cpu 0.29 s; Q so far 393.98 s]
+== Bench.lean
+'benchmark' does not depend on any axioms
+'mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.32 s; Q so far 394.3 s]
+== CapWeak.lean
+'HDweak.capacity_and_half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 25.45 s; Q so far 419.75 s]
+== Capacity.lean
+'HD.third_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HD.capacity_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HD.exchange_reads_square' depends on axioms: [propext]
+'HD.no_list' depends on axioms: [propext]
+'HD.capacity_and_half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HD.parted_sum' depends on axioms: [propext]
+'HD.parted_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HD.halved_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HD.positive_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 34.19 s; Q so far 453.94 s]
+== Shuffle.lean
+Shuffle.lean:127:6: warning: try 'simp' instead of 'simpa'
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Q.no_common_state' depends on axioms: [propext]
+'Q.no_common_single' depends on axioms: [propext]
+'Q.no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q.no_shuffling_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q.fourth_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q.forced_to_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.47 s; Q so far 459.41 s]
+== Converse.lean
+'Q.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q.cap_of_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.89 s; Q so far 466.3 s]
+== Copies.lean
+'Q.no_double_knowledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q.two_boxes' does not depend on any axioms
+[cpu 5.33 s; Q so far 471.63 s]
+== BoxTable.lean
+[cpu 23.32 s; Q so far 494.95 s]
+== BoxA.lean
+[cpu 20.72 s; Q so far 515.67 s]
+== BoxB.lean
+[cpu 20.52 s; Q so far 536.19 s]
+== BoxC.lean
+[cpu 20.63 s; Q so far 556.82 s]
+== BoxD.lean
+[cpu 20.14 s; Q so far 576.96 s]
+== BoxWorld.lean
+'Q.Box.box_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.02 s; Q so far 581.98 s]

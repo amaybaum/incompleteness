@@ -1,0 +1,89 @@
+== Copies
+'Copies.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.majority_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Gate
+'Gate.eternal_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.source_untouched' depends on axioms: [propext]
+'Gate.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.one_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.and_for_ever' depends on axioms: [propext, Classical.choice, Quot.sound]
+== GateRod
+'GateRod.rod_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateRod.rod_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Word
+== Word4
+== Cover4
+'Word.lane_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Endless
+'Endless.and_all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+== AndSafe
+'AndSafe.rod_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndSafe.and_in_any_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Observer
+'Observer.selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.cnt_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.common_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.in_any_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Two
+'Two.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NoTrace
+'NoTrace.no_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoTrace.reading_disturbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Select
+'Select.not_affine' does not depend on any axioms
+'Select.at_most_six' does not depend on any axioms
+== chain_all.py
+one cycle, all 128 : bad 0
+two cycles, all 16384 : bad 0
+40 cycles, 64 random histories: bad 0
+== certificate.py
+pairs of cycles checked 16384 not a rigid sum 0
+== hand.py
+equal-delay code, hand 1 cycles: 0 wrong of 8
+equal-delay code, hand 2 cycles: 0 wrong of 64
+equal-delay code, hand 3 cycles: 0 wrong of 512
+equal-delay code, all in lanes, slots 4 ticks: 0 wrong of 512
+equal-delay code, all in lanes, slots 6 ticks: 0 wrong of 512
+plain code, hand 2 cycles: 16 wrong of 64
+plain code, all in lanes 2 cycles: 0 wrong of 64
+displaced hand (ticks, cells): cycle 1 right/missing/wrong, cycle 2 right/missing/wrong, of 64
+(0, 0) [[64, 0, 0], [64, 0, 0]]
+(1, 0) [[0, 64, 0], [0, 64, 0]]
+(-1, 0) [[0, 64, 0], [0, 64, 0]]
+(2, 0) [[0, 64, 0], [0, 64, 0]]
+(-2, 0) [[0, 64, 0], [0, 64, 0]]
+(0, 1) [[0, 64, 0], [0, 64, 0]]
+(0, -1) [[0, 64, 0], [0, 64, 0]]
+(0, 2) [[0, 64, 0], [0, 64, 0]]
+(1, 1) [[64, 0, 0], [64, 0, 0]]
+(1, -1) [[0, 64, 0], [0, 64, 0]]
+(2, 2) [[64, 0, 0], [64, 0, 0]]
+(-3, -3) [[64, 0, 0], [64, 0, 0]]
+(4, 0) [[0, 64, 0], [0, 64, 0]]
+(6, 0) [[0, 64, 0], [0, 64, 0]]
+(12, 0) [[24, 24, 16], [32, 32, 0]]
+== raw.py
+[(1, 0, 0, (0, 0, 1, 1)), (1, 0, 0, (0, 0, 1, 0))] answers [45, 95, 289, 339] acts [105, 363] ok
+[(0, 0, 1, (1, 0, 0, 0)), (0, 1, 1, (0, 0, 1, 1))] answers [21, 71, 277, 327] acts [95, 375] ok
+[(0, 1, 1, (1, 1, 0, 0)), (1, 1, 1, (1, 0, 1, 0))] answers [33, 83, 301, 351] acts [81, 411] ok
+[(0, 1, 1, (0, 0, 0, 0)), (1, 1, 1, (0, 0, 0, 1))] answers [33, 83, 301, 351] acts [131, 361] ok
+[(0, 0, 0, (1, 1, 0, 0)), (0, 1, 1, (1, 1, 1, 0))] answers [21, 71, 277, 327] acts [81, 325] ok
+[(1, 1, 0, (0, 0, 1, 0)), (1, 1, 0, (0, 1, 1, 1))] answers [45, 95, 289, 339] acts [119, 349] ok
+chain on the raw rule: bad 0 of 6
+one device, choice by hand, raw rule, stripes outside : bad 0 of 64
+one device, choice by hand, raw rule, random outside the rod : bad 0 of 64
+== raw2.py
+chain, random outside the rod of 11x5 columns: bad 0 of 3
+== far.py
+second device at height 250: bad 0 of 64
+== faults.py
+one device | question signal missing | cycles 0..3 right/missing/false: [[200, 0, 0], [104, 96, 0], [200, 0, 0], [200, 0, 0]]
+one device | fact signal missing | cycles 0..3 right/missing/false: [[200, 0, 0], [116, 84, 0], [200, 0, 0], [200, 0, 0]]
+one device | question signal 2 ticks late | cycles 0..3 right/missing/false: [[200, 0, 0], [107, 93, 0], [200, 0, 0], [200, 0, 0]]
+one device | fact signal 2 ticks late | cycles 0..3 right/missing/false: [[200, 0, 0], [94, 106, 0], [200, 0, 0], [200, 0, 0]]
+two devices | one question signal missing in cycle 1 | answers right/some missing/false [[48, 0, 0], [28, 8, 12], [24, 12, 12], [24, 22, 2]] | acts [[48, 0, 0], [30, 12, 6], [24, 21, 3], [24, 24, 0]]
+two devices | one fact signal missing in cycle 1 | answers right/some missing/false [[48, 0, 0], [23, 13, 12], [23, 9, 16], [23, 19, 6]] | acts [[48, 0, 0], [34, 7, 7], [23, 21, 4], [23, 25, 0]]
+two devices | one plan signal missing in cycle 1 | answers right/some missing/false [[48, 0, 0], [48, 0, 0], [33, 15, 0], [33, 15, 0]] | acts [[48, 0, 0], [33, 15, 0], [33, 7, 8], [33, 15, 0]]

@@ -1,0 +1,45 @@
+ok  s1 | 2 carriers: readable single functionals 9 = those with Q=0: True
+ok  s1 | y1 alone readable: False ; y1+y2 readable: True
+ok  s1 | C1>2 H1 C1>2 , then read q of carrier 2
+ok  s1 | pairing-preserving gates 720 , mixing a into b 684 , not seen by one direct reading 108 , of these seen when compared with "gate not done" 108
+ok  second family | laws 1327104: open 1327104
+ok  second family | survivors 0, undecided 0
+ok  second family | 2:1327072 3:32
+ok  third family | laws 5160960
+ok  third family | survivors 0 undecided 0
+ok  world Z | S with twisted links 4 , with untwisted links 2
+ok  world Z | compared: 179910 , different laws of B's complete results: 0
+ok  world Z | lab states 1501 0
+ok  world Z | 14845 4218
+ok  L* | x=3 9/4  x=4 3  x=2 2
+ok  L* | act 1212 , different 0
+ok  dependent pairs | exists: True
+ok  dependent pairs | S of each pair = 3
+ok  Silent.lean | S_le_p'
+ok  Silent.lean | two_pairs'
+ok  Silent.lean | message_certain'
+ok  Silent.lean | copying_shows_s'
+ok  Silent.lean | both_answers'
+ok  Silent.lean | undo_bound'
+ok  Silent.lean | order_needed'
+ok  Silent.lean | twins'
+ok  Silent.lean no error, no sorry
+ok  World.lean | one_bit'
+ok  World.lean | silent'
+ok  World.lean no error, no sorry
+all as expected
+ok  family, case 00 | survivor up to 3 carriers                           0           12          696          932
+ok  four carriers, case 00 | fallen 0
+ok  four carriers, case 00 | 4:0;
+ok  family, case 01 | survivor up to 3 carriers                           0           12          704          852
+ok  four carriers, case 01 | fallen 0
+ok  four carriers, case 01 | 4:0;
+ok  family, case 10 | survivor up to 3 carriers                           0            8          936          281
+ok  four carriers, case 10 | fallen 0
+ok  four carriers, case 10 | 4:0;
+ok  family, case 11 | survivor up to 3 carriers                           0            8          936          281
+ok  four carriers, case 11 | fallen 0
+ok  four carriers, case 11 | 4:0;
+all as expected
+NPairs.lean:
+'NP.many_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
