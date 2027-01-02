@@ -1,0 +1,15 @@
+README.md: OK
+REPORT.md: OK
+fault.py: OK
+fault.txt: OK
+live.py: OK
+live.txt: OK
+receiver.py: OK
+receiver.txt: OK
+replay.sh: OK
+rigidity.py: OK
+rigidity.txt: OK
+wider.cpp: OK
+wider.txt: OK
+All receiver checks passed.
+[cpu 1.286s rc=0; REPLAY used 15.391 of 260]

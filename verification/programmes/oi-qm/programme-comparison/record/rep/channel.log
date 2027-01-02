@@ -1,0 +1,15 @@
+README.md: OK
+REPORT.md: OK
+THREE.md: OK
+narrow.cpp: OK
+narrow.txt: OK
+physical.py: OK
+physical.txt: OK
+replay.sh: OK
+secondary.py: OK
+secondary.txt: OK
+three.py: OK
+Direct physical tests passed
+3 x 4 and 3 x 5 graph certificates passed
+Alternate 3 x 4 calculation passed
+[cpu 14.221s rc=0; REPLAY used 31.233 of 260]

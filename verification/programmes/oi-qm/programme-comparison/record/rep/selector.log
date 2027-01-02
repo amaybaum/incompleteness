@@ -1,0 +1,22 @@
+README.md: OK
+REPORT.md: OK
+census.cpp: OK
+census.txt: OK
+checks.txt: OK
+replay.sh: OK
+selector.py: OK
+W 132 histories, both implementations agree, all actions correct
+single outer site faults at ticks 0..3 with duplicated input 768
+failing (local bit, duplicated payload) on each D [(2, 1), (7, 1), (8, 1), (13, 1)]
+failing (local bit, duplicated payload) on each M [(1, 1), (2, 1), (3, 1), (6, 1), (9, 1), (12, 1), (13, 1), (14, 1)]
+tag 132 histories, both implementations agree, all actions correct
+first fixed tick histogram [(3, 55), (4, 73), (5, 4)] fixed states 16
+exact one-step returns 2504 of 2560 changed action after step 28
+single outer site faults at ticks 0..3 with duplicated input 768
+late 132 histories, both implementations agree, all actions correct
+marker transplants reversing action: 32
+first fixed tick histogram [(3, 61), (4, 71)] fixed states 8
+exact one-step returns 1024 of 1024 changed action after step 0
+arms 10404
+clean 540964 selects 498 raw 21218 best D 24 best core 16 best combined 40 example 1ff8 1ff8
+[cpu 3.569s rc=0; REPLAY used 14.105 of 260]

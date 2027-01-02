@@ -1,0 +1,2 @@
+mode 2 tried 129540360 ; marks cut AND healthy half usable: -1:129540360 | cut only:
+[cpu 24.021s rc=0; MAIN used 218.631 of 700]

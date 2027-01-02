@@ -1,0 +1,13 @@
+# start 2 reached 4 of 8 at tick 3
+# start 4 reached 3 of 8 at tick 3
+# start 6 reached 3 of 8 at tick 3
+# start 8 reached 3 of 8 at tick 3
+# start 10 reached 3 of 8 at tick 3
+# start 12 reached 3 of 8 at tick 3
+# start 14 reached 3 of 8 at tick 3
+# start 16 reached 3 of 8 at tick 3
+# start 18 reached 3 of 8 at tick 3
+# start 20 reached 3 of 8 at tick 3
+# start 22 reached 3 of 8 at tick 3
+# start 24 reached 3 of 8 at tick 3
+[cpu 0.393s rc=0; MAIN used 591.461 of 760]

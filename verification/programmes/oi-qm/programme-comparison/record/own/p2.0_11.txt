@@ -1,0 +1,2 @@
+mode 0 tried 10609 ; marks cut AND healthy half usable: -1:1936 0:8614 1:19 2:40 | cut only: 0:6903 3:176 4:777 5:52 6:506 7:213 8:46
+[cpu 24.025s rc=0; MAIN used 206.684 of 700]
