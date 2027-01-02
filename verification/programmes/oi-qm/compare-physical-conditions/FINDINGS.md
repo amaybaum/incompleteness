@@ -11,9 +11,9 @@ Suppose a cell has the state space, readings and composition rules specified in 
 Prepare four inputs. Compare each of the last three with the first. On some trials read three questions directly, including the question to be recorded. On others, record that question and check one extra joint outcome on the two outputs. Keep the experiment fixed across preparations.
 
 - Do the three direct readings vary in three independent directions?
-- Can the joint outcome vary independently of the recorded question's input probability?
+- Is it impossible to fit the four joint yes probabilities by one straight line as a function of the recorded question's input probability?
 
-**Both answers can be yes exactly when R4 and R5 hold together**, under those assumptions and with a suitable choice of preparations, contact and readings. The first answer tests dimension. The second rules out every mixture of separate cell states as an explanation for at least one sharp input's observed joint table. The same definite-answer mixture would otherwise have to explain every joint entry. No assumption that local readings identify every joint state is necessary.
+**Both answers can be yes exactly when R4 and R5 hold together**, under those assumptions and with a suitable choice of preparations, contact and readings. The first answer tests dimension. The second implies that some sharp input must have a joint table no product mixture matches. All four actual probes can be mixed. For each input the record statistics fix the weights of the only two possible definite-answer products. Those weights must work for every joint entry at that input. No assumption that local readings identify every joint state is necessary.
 
 A positive test certifies two mathematical hypotheses conditionally. Failure on a selected apparatus leaves other choices open. Four counts the different probe inputs and excludes calibration, the ready cell and repeated trials. The same four labels must specify the same preparations across settings. A noisy experiment cannot establish exact universal recording from these tables alone.
 
@@ -60,7 +60,7 @@ Four first accounts were recorded before synthesis. Three parallel leads started
 
 [Review A](review/A.md) · [Review B](review/B.md) · [Review C](review/C.md) · [Review D](review/D.md) · [Controller recheck](review/recheck-C.md)
 
-These are five nonauthor AI critiques and two targeted rechecks on local content identified by SHA-256. They do not replace a review against a pushed Git commit under §A.43. The author and synthesis files preserve the reviewed snapshots. Read the corrections first. Review is distinct from scientific acceptance. No priority claim or change to assumptions.
+Five nonauthor AI critiques and two targeted rechecks on local content identified by SHA-256 were followed by [independent checks on the published commit](review/PUSHED.md). The author and synthesis files preserve the reviewed snapshots. Read the corrections first. Review is distinct from scientific acceptance. No priority claim or change to assumptions.
 
 Run from this directory with Python 3.11 or later, NumPy (tested with 2.3.5) and Lean 4.33.0 on PATH.
 
