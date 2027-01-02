@@ -1,0 +1,17 @@
+ok   gate q=256 warm + wave
+ok   control: gate fails at q=16 0.609375
+ok   control: without wrap no gate {(0, 0): np.int64(375), (0, 1): np.int64(785), (1, 0): np.int64(785), (1, 1): np.int64(1194)}
+ok   reflecting rule keeps the energy
+ok   control: rounded rule heats
+ok   wave stays under the rounded rule, dies under the reflecting rule
+ok   {3}: order survives 15 % wrong cells, energy fixed 0.6123
+ok   {2,3,4}: order gone at 2 % 0.004
+ok   control: {3} at 30 % loses order
+ok   {3}: order forms from none -0.0088 0.4783
+ok   {3}: block of side 24 outlives side 12
+ok   {2,3,4}: block gone
+ok   collision has order three (reversible) and moves something
+ok   particles and momentum kept
+ok   gas sound speed near 1/sqrt 3 1.013
+ok   front reads the record 0.009 0.665
+all as expected

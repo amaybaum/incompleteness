@@ -1,0 +1,18 @@
+# D3 plan, written before any run
+**Proposition W.** There is a local, reversible, deterministic classical law with an exactly conserved positive energy in which a pulse writes a finite record, a later pulse reads it, isotropic sound exists, and all this works with a fixed share of wrong cells everywhere.
+**Smallest example tried:** law M. Cell: material bit m (never changes), spin s, rest energy bit r, six gas bits (one unit each), six signal places (none, up, down).
+Energy = unequal neighbouring spins of material cells + r + gas particles + signals.
+Tick: (1) gas collisions; (2) on alternate sublattices a material cell with exactly one signal, of colour other than s, swaps colour and spin if the gas can pay or take the energy in head-on pairs (odd remainder: r toggles); (3) a signal of colour other than s in material changes direction with a gas particle that meets it head-on; (4) everything moves.
+**Smallest counterexample looked for:** a count showing that writing breaks a conserved quantity, needs an outlet that is missing, or heats the place above the ordering temperature. Also: hold and write exclude each other at every size and temperature.
+**Rules fixed now.** Wrong share w: with chance w a cell (all its variables, m too) is replaced by a uniformly random one. Success of write/hold: sign of the block's mean spin equals the written colour at the end, and |mean| >= 1/2 of its value in a control block at rest. Read: transmitted signals against one fixed threshold set on separate trials. >= 20 trials for each w in 0, .05, .10, .15. Controls: no pulse; pulse of the wrong colour; coupling between spins switched off; bias in the surroundings.
+**Stop:** one device passing write, hold, read, rewrite and one gate with controls; or a proof of impossibility.
+
+## Second plan (after the redirection to priority 4; written before any run except the exactness test t0)
+**Proposition V.** One simple local reversible law has a stable ordered background that forms by itself from a disordered start, survives a fixed density of wrong cells, carries freely moving signals over distances much larger than any prepared structure, and coexists with a record that can be written and read.
+**Smallest example:** law M+ = law M with matter that hops. Energy = number of unequal neighbour pairs (three cell states: vacuum, matter up, matter down) + r + gas + signals. Extra step: in one of 12 patterns of non-touching neighbour pairs (one pattern per tick) the two cell states change places if the gas in the first cell can pay or take the energy.
+**Counterexample looked for:** no separation from random starts; signals scattered within a few cells; record life not growing faster than R^2; writing heats or fails; reading spoils the record; wrong cells destroy it.
+**Formation counts as success if** the largest body holds >= 60 % of the matter, the vacuum away from it holds < 5 % matter, and |mean spin| of the largest body >= 0.6. Thresholds for write, hold and read as in the first plan.
+**Stop** as assigned.
+
+## Final law and trial settings (fixed after the exploration, before the counted trials)
+The turning step (3) was changed once: with the first form (head-on exchange only) an opposed body let 75 to 85 % of a reading pulse through; the final form exchanges directions within the set of occupied directions. All counted trials use the final form. Body side 12, gas 0.27, write 400 ticks, rest 1,000 ticks, read 20 ticks, threshold 0.75 of the sent signals. Gate: reset 400, two pulses of filling 0.5 for 450 ticks, rest 100. Copy: unpolarised pulse for 1,000 ticks from body (side 16) to body (side 8).

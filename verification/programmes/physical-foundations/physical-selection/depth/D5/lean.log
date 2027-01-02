@@ -1,0 +1,22 @@
+Row.lean:401:61: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hz, and_false, ite_false, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Row.lean:434:22: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Row.lean:437:22: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Bound.cost_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.attained' depends on axioms: [propext, Classical.choice, Quot.sound]

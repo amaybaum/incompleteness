@@ -1,0 +1,18 @@
+Budget.lean:53:5: warning: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Budget.lean:53:18: warning: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Budget.storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.max_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

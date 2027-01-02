@@ -1,0 +1,15 @@
+device w 0.0 written, held 1000, read right of 80 [80 80 80] colours leaving during writing (sent colour, other) [39355.  1175.] 34
+device w 0.05 written, held 1000, read right of 80 [80 80 80] colours leaving during writing (sent colour, other) [40168.  1857.] 69
+device w 0.1 written, held 1000, read right of 80 [80 80 80] colours leaving during writing (sent colour, other) [38375.  2637.] 114
+device w 0.15 written, held 1000, read right of 80 [80 80 80] colours leaving during writing (sent colour, other) [36707.  3416.] 155
+control nopulse w .1 [0 0 0] of 80 198
+control mixed w .1 [0 0 0] of 80 242
+control J0 w .1 [ 0  0 36] of 80 295
+gate w 0.0 (reset to,x,y): right of 5 {(0, 0, 0): 5, (0, 0, 1): 5, (0, 1, 0): 5, (0, 1, 1): 5, (1, 0, 0): 5, (1, 0, 1): 5, (1, 1, 0): 5, (1, 1, 1): 5} total 40 of 40 307
+gate w 0.05 (reset to,x,y): right of 5 {(0, 0, 0): 5, (0, 0, 1): 5, (0, 1, 0): 5, (0, 1, 1): 5, (1, 0, 0): 5, (1, 0, 1): 5, (1, 1, 0): 5, (1, 1, 1): 5} total 40 of 40 321
+gate w 0.1 (reset to,x,y): right of 5 {(0, 0, 0): 5, (0, 0, 1): 5, (0, 1, 0): 5, (0, 1, 1): 5, (1, 0, 0): 5, (1, 0, 1): 3, (1, 1, 0): 5, (1, 1, 1): 5} total 38 of 40 340
+gate w 0.15 (reset to,x,y): right of 5 {(0, 0, 0): 5, (0, 0, 1): 5, (0, 1, 0): 5, (0, 1, 1): 5, (1, 0, 0): 5, (1, 0, 1): 4, (1, 1, 0): 5, (1, 1, 1): 5} total 39 of 40 356
+copy w 0.01 (a,old b): b=a, a kept, of 5 {(0, 0): [5, 5], (0, 1): [5, 5], (1, 0): [5, 5], (1, 1): [5, 5]} 372
+copy w 0.05 (a,old b): b=a, a kept, of 5 {(0, 0): [5, 5], (0, 1): [5, 5], (1, 0): [5, 5], (1, 1): [5, 5]} 388
+copy w 0.1 (a,old b): b=a, a kept, of 5 {(0, 0): [5, 5], (0, 1): [5, 5], (1, 0): [5, 5], (1, 1): [5, 5]} 405
+copy w 0.15 (a,old b): b=a, a kept, of 5 {(0, 0): [5, 5], (0, 1): [5, 5], (1, 0): [5, 5], (1, 1): [5, 5]} 426

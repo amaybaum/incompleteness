@@ -1,0 +1,15 @@
+== L7Cone
+== L7Bounded
+'L7.Carrier.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L7.Carrier.bounded'' depends on axioms: [propext, Classical.choice, Quot.sound]
+== L7Spectral
+'L7.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+== L7Dual
+'L7.selfdual_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+== L7Half
+'L7.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+== L7Final
+'L7.one_joint_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+== L7Example
+'L7.premises_hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+all built

@@ -1,0 +1,9 @@
+{234} backgrounds 490  every error stays 170  some leave 12  some leave none grows 6  all leave 2 N4 b1 a002 g1100
+{345} backgrounds 424  every error stays 58  some leave 26  some leave none grows 0  all leave 0 
+{3456} backgrounds 250  every error stays 63  some leave 10  some leave none grows 0  all leave 0 
+{456} backgrounds 399  every error stays 275  some leave 31  some leave none grows 0  all leave 0 
+{23} backgrounds 613  every error stays 70  some leave 12  some leave none grows 0  all leave 0 
+{34} backgrounds 613  every error stays 70  some leave 12  some leave none grows 0  all leave 0 
+{24} backgrounds 522  every error stays 19  some leave 0  some leave none grows 0  all leave 0 
+{2345} backgrounds 312  every error stays 43  some leave 8  some leave none grows 0  all leave 0 
+{12345} backgrounds 312  every error stays 36  some leave 0  some leave none grows 0  all leave 0 

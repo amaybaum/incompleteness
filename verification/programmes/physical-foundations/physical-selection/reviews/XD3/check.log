@@ -1,0 +1,11 @@
+ok   second program: same cell tables 0.1
+ok   second program: same states for 18 ticks 0.2
+ok   nothing changed together touches: sides 4, 8, 12 0.2
+ok   sides 6, 5 and 10: touching 0.3
+ok   run back exact for sides 8, 12; not for 6, 10 0.3
+ok   further conserved: number of signals, idle spin bits of the vacuum 0.4
+ok   sealed box 24^3: matter gathers, spin test of D3 fails {'share': 0.925, 'size': 1878, 'vac': 0.0142, 'mag': -0.005, 'T': 1.063} 6.5
+ok   record: balanced kept, 64 % up lost [(None, 1000), (None, 1000)] 9.7
+ok   write and read, values [0.98] [0.39] 10.2
+ok   rare errors that keep coming (0.1 % of cells every 50 ticks): record held -0.99 10.6
+all as expected

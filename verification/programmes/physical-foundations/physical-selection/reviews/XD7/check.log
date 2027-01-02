@@ -1,0 +1,35 @@
+--- E, R, the flow, and the factor, body by body
+ok   complex 3-level: flow exists  [dim g=17, inner point margin 0.174, flow residual 1.3e-15, trace of fixing part 2.7e-16, mean factor on Z 0.500000]
+ok   ball 2: flow exists  [dim g=4, inner point margin 0.500, flow residual 7.7e-16, trace of fixing part 0.0e+00, mean factor on Z 0.500000]
+ok   ball 3: flow exists  [dim g=7, inner point margin 0.500, flow residual 4.2e-16, trace of fixing part 1.0e-16, mean factor on Z 0.500000]
+ok   ball 5: flow exists  [dim g=16, inner point margin 0.500, flow residual 5.9e-16, trace of fixing part 1.6e-15, mean factor on Z 0.500000]
+ok   simplex 3: flow exists  [dim g=3, inner point margin 0.250, flow residual 0.0e+00, trace of fixing part 0.0e+00]
+ok   real 3-level: flow exists  [dim g=9, inner point margin 0.169, flow residual 1.1e-15, trace of fixing part 0.0e+00, mean factor on Z 0.500000]
+ok   octonionic 3-level: flow exists  [dim g=79, inner point margin 0.202, flow residual 6.2e-14, trace of fixing part 0.0e+00, mean factor on Z 0.500000]
+ok   glued discs: E and R hold, NO flow of any factor  [dim g=5, inner point margin 0.250, flow residual 2.9e-01, trace of fixing part 0.0e+00]
+ok   fourth-power body: E and R hold, NO flow of any factor  [dim g=1, inner point margin 0.500, flow residual 7.1e-01, trace of fixing part 0.0e+00]
+ok   pentagon: E and R hold, NO flow of any factor  [dim g=1, inner point margin 0.405, flow residual 8.2e-01, trace of fixing part 0.0e+00]
+ok   glued discs: the flow exists at the glued point alone, so G is needed at EVERY pure state
+ok   nothing turns Z for real and octonionic cells (so B = 1/2 there), something does for complex and balls  [{'complex 3-level': 1, 'ball 2': 0, 'ball 3': 1, 'ball 5': 6, 'simplex 3': 0, 'real 3-level': 0, 'octonionic 3-level': 0, 'glued discs': 0, 'fourth-power body': 0, 'pentagon': 0}]
+--- step 3 with the true quantum reading on two 3-level carriers
+ok   reading 'both yes': B has both partial traces 1/2, all slices in g  [dim Z=4, |B-1/2|=0.50]
+ok   reading 'first yes, second no': B has both partial traces 1/2, all slices in g  [dim Z=4, |B-1/2|=0.50]
+--- converse: the plain reading N0 (1/2 on Z x Z, 1 or 0 elsewhere) on separate starts and tests
+ok   complex 3-level: N0 never negative, and C^2 <= 4AB  [least 3.8e-05]
+ok   ball 2: N0 never negative, and C^2 <= 4AB  [least 5.6e-08]
+ok   ball 3: N0 never negative, and C^2 <= 4AB  [least 2.0e-04]
+ok   ball 5: N0 never negative, and C^2 <= 4AB  [least 1.4e-02]
+ok   simplex 3: N0 never negative, and C^2 <= 4AB  [least 0.0e+00]
+ok   real 3-level: N0 never negative, and C^2 <= 4AB  [least 2.5e-09]
+ok   octonionic 3-level: N0 never negative, and C^2 <= 4AB  [least 5.4e-03]
+--- sections 4 and 5 on complex 3-level, ball 5, simplex
+ok   complex 3-level: averages split, sum e_i = u, T well defined, beta symmetric, beta(e,h)=c_e h(a), tr T_h=0 on Z  [worst error 3.9e-14]
+ok   ball 5: averages split, sum e_i = u, T well defined, beta symmetric, beta(e,h)=c_e h(a), tr T_h=0 on Z  [worst error 2.9e-14]
+ok   simplex 3: averages split, sum e_i = u, T well defined, beta symmetric, beta(e,h)=c_e h(a), tr T_h=0 on Z  [worst error 0.0e+00]
+--- premises dropped one at a time
+ok   no R: box, question 1 at one corner only and never 0; its joint reading exists, S=4 is allowed  [e on corners [0.5, 0.75, 0.75, 1.0]]
+ok   no T: hexagon of states with the disc's tests passes E, R, G and is not self-dual
+--- section 7: counts, with the corner in place of the summand
+ok   rank r^2 and dimension d^2 leave only type 2
+ok   real two-level pair has 10 numbers, separate tests see 9
+all as expected

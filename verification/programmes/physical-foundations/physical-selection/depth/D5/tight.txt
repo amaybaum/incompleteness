@@ -1,0 +1,10 @@
+D=5 N=4 box 7x1 subsets 20 signals 0 capped 0
+D=5 N=4 box 6x2 subsets 165 signals 0 capped 0
+D=7 N=5 box 9x1 subsets 70 signals 0 capped 0
+D=7 N=5 box 8x2 subsets 1365 signals 6 capped 0
+D=9 N=6 box 11x1 subsets 252 signals 0 capped 0
+D=9 N=6 box 10x2 subsets 11628 signals 10 capped 0
+D=11 N=7 box 13x1 subsets 924 signals 0 capped 0
+D=11 N=7 box 12x2 subsets 100947 signals 22 capped 0
+D=13 N=8 box 15x1 subsets 3432 signals 0 capped 0
+D=13 N=8 box 14x2 subsets 888030 signals 50 capped 0

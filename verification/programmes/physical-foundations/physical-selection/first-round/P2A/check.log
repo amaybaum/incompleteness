@@ -1,0 +1,16 @@
+ok   control: ternary cross of the earlier record moves
+ok   {0,1,5}: 4 cells move (1,1,1) in 3 ticks
+ok   {0,1,4,5}: the same
+ok   {0,1,3,5}: 4 cells move 2 along an axis in 6 ticks
+ok   {0,1,3,4,5}: the same
+ok   {0,1,2,5}: 11 cells move 2 along an axis in 6 ticks
+ok   d=2 {0,1,3}: 2 cells move 2 along an axis in 6 ticks
+ok   d=2 {1,2}: 3 cells move (1,1) in 2 ticks
+ok   countercontrol: the 4-cell seed does not move under {2,3,4} or {0,2,5}
+ok   {0,1,5}: messenger turns off its path and leaves the 2-cell body changed
+ok   {0,1,4,5}: messenger turns off its path, body unchanged
+ok   32 laws are silent in every uniform history, box lemma holds on samples; {2,3,4} is one
+ok   counts 32 silent, 32 loud, 64 mixed
+ok   one additional star invariant for {1},{2},{3}, none for {0,1,5},{0,1,3,5},{2,3,4},{odd}
+ok   left xor right: 0101.. and 1010.. and 0000.. have one image (not reversible)
+all as expected

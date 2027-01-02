@@ -1,0 +1,8 @@
+S={1} bg 10 mixed seeds 800000 bounded 796423 movers
+S={12} bg 10 mixed seeds 800000 bounded 625651 movers
+S={13} bg 10 mixed seeds 800000 bounded 310372 movers
+S={123} bg 10 mixed seeds 800000 bounded 220390 movers
+S={14} bg 10 mixed seeds 800000 bounded 63691 movers
+S={124} bg 10 mixed seeds 800000 bounded 64070 movers
+S={134} bg 10 mixed seeds 800000 bounded 64059 movers
+S={1234} bg 10 mixed seeds 800000 bounded 63910 movers

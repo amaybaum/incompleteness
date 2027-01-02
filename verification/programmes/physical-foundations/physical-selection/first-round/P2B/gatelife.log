@@ -1,0 +1,11 @@
+q 128 (age/q^2, age, share right) [(0.001, 16, np.float64(1.0)), (0.003, 49, np.float64(1.0)), (0.01, 163, np.float64(0.85)), (0.03, 491, np.float64(0.75)), (0.06, 983, np.float64(0.64))]
+q 256 (age/q^2, age, share right) [(0.001, 65, np.float64(1.0)), (0.003, 196, np.float64(1.0)), (0.01, 655, np.float64(0.94)), (0.03, 1966, np.float64(0.67)), (0.06, 3932, np.float64(0.84))]
+q 512 (age/q^2, age, share right) [(0.001, 262, np.float64(1.0)), (0.003, 786, np.float64(0.85)), (0.01, 2621, np.float64(0.81)), (0.03, 7864, np.float64(0.63)), (0.06, 15728, np.float64(0.41))]
+tick 1 rms change near the gate / q 0.03439
+tick 2 rms change near the gate / q 0.03522
+tick 4 rms change near the gate / q 0.03457
+tick 8 rms change near the gate / q 0.02973
+tick 16 rms change near the gate / q 0.00799
+tick 32 rms change near the gate / q 0.00358
+tick 48 rms change near the gate / q 0.00191
+tick 64 rms change near the gate / q 0.00113
