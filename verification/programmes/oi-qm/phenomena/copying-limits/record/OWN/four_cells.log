@@ -1,0 +1,6 @@
+device as given: period, first tick at which it is copied: (12, {'a': 1, 'b': 6, 'parity': 6})
+one more excited slot anywhere in an 8x5x5 box:
+   copied: a,b returns within 60 2
+   limit by kind returns within 60 336
+   pair copied no return in 60 8
+   pair copied returns within 60 50
