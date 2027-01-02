@@ -1,0 +1,59 @@
+scalar comparisons 12288
+full histories, apertures, factorizations and responses 512
+program (0, 0) physical response 4333
+replace two sites by 00,01,10,11 ['4333', '4433', '4343', '4444']
+central control +0 through +4 ['4333', '4333', '3333', '3443', '4443']
+program (0, 1) physical response 4433
+replace two sites by 00,01,10,11 ['4433', '4433', '4433', '4433']
+one blank at zero, additions -1,0,1 ['4343', '4433', '4443']
+program (1, 0) physical response 4343
+replace two sites by 00,01,10,11 ['4343', '4343', '4343', '4343']
+program (1, 1) physical response 4444
+replace two sites by 00,01,10,11 ['4333', '4433', '4343', '4444']
+force gated bits 00,01,10,11 (0, 0) ['4333', '4333', '4333', '3333']
+force gated bits 00,01,10,11 (0, 1) ['4443', '4333', '4333', '3333']
+force gated bits 00,01,10,11 (1, 0) ['4443', '4333', '4333', '3333']
+force gated bits 00,01,10,11 (1, 1) ['4444', '3333', '3333', '3333']
+blank change -1 forced pair on -3 [(3, 3), (3, 3), (3, 4), (3, 4)]
+blank change 0 forced pair on -3 [(3, 3), (3, 3), (3, 3), (3, 3)]
+blank change 1 forced pair on -3 [(3, 3), (3, 3), (2, 3), (2, 3)]
+single faults per command 384
+faults (0, 0) changed, invalid rows 144 17 example ((-2, 0, 0, -2, 1), '3333')
+faults (0, 1) changed, invalid rows 175 17 example ((-2, 0, 0, -2, -1), '4344')
+faults (1, 0) changed, invalid rows 175 17 example ((-2, 0, 0, -4, 1), '4333')
+faults (1, 1) changed, invalid rows 141 8 example ((-2, 0, 0, -4, 1), '4433')
+first absent ['4333', '4433', '4333', '4433']
+second absent ['4333', '4333', '4343', '4343']
+no oscillators ['3333', '3333', '3333', '3333']
+reverse T ['4332', '4342', '4432', '4442']
+reverse S ['3333', '3333', '3333', '3333']
+no T ['3333', '3333', '3333', '3333']
+no S ['3333', '3333', '3333', '3333']
+off phase S ['3333', '3333', '3333', '3333']
+missing marker ['3333', '3333', '3343', '4444']
+late blank ['3333', '4333', '4333', '3333']
+second source launches, all simultaneous hits 1024
+radius seven idle at 38,39 of 64 0
+new receiver, ordered words 256 matches /64 each by new command [((0, 0), 9), ((0, 1), 6), ((1, 0), 6), ((1, 1), 5)]
+third source launches /64 each with no reinstall [16, 16] first miss [((0, 0), (0, 1), (0, 0), [2, 5])]
+extended pipeline distance, first epoch, ring width, each source hits, post-terminal hits 68 -190 828 6 2
+extended pipeline distance, first epoch, ring width, each source hits, post-terminal hits 116 -334 1308 10 3
+actual command scores 3/4 17/20 17/20 1/2 squared biases 123/100
+nominal command scores 1089/1600 12403/16000 12403/16000 809/1600 squared biases 23562459/32000000
+oscillator supply, age 84 z from -4 to 10 [0, -1, 0, 1, 0, -1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+oscillator supply, age 85 z from -4 to 10 [-1, 0, 1, 0, -1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+clock apertures, hits, next idle /12 24 288 0
+factory and timing ['4343', '4443', '4433']
+erase generated units 0 0 ['4343', '4443', '4433']
+erase generated units 0 1 ['3333', '4433', '4444']
+erase generated units 1 0 ['4343', '4343', '4333']
+erase generated units 1 1 ['2222', '3333', '3333']
+no turn ['3333', '3333', '3333']
+no place unit ['4433', '3333', '3333']
+other sector ['3333', '3333', '3333']
+factory 00 ['3333', '3333', '3333']
+factory 10 ['3333', '3333', '3333']
+factory 11 ['3333', '3333', '3333']
+place earlier ['2223', '2233', '2233']
+reverse place ['3333', '3333', '3333']
+insert generated units alone ['4433', '3333', '3333']

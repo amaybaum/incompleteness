@@ -1,0 +1,29 @@
+'Actuator.response' does not depend on any axioms
+'Actuator.checked' depends on axioms: [propext, Quot.sound]
+'Actuator.tested_ok' depends on axioms: [propext, Quot.sound]
+'Actuator.certifies' does not depend on any axioms
+'Actuator.Same.small' does not depend on any axioms
+'Actuator.Same.trans' does not depend on any axioms
+'Actuator.side_bound' depends on axioms: [propext, Quot.sound]
+'Actuator.next_same' depends on axioms: [propext, Quot.sound]
+'Actuator.mark_same' depends on axioms: [propext]
+'Actuator.put_same' depends on axioms: [propext]
+'Actuator.through_zero' depends on axioms: [propext, Quot.sound]
+'Actuator.read_same' depends on axioms: [propext, Quot.sound]
+'Actuator.chosen' depends on axioms: [propext, Quot.sound]
+'Actuator.command_sum' depends on axioms: [propext, Quot.sound]
+'Actuator.symbols' depends on axioms: [propext, Quot.sound]
+'Actuator.transfer_same' depends on axioms: [propext]
+'Actuator.switched' does not depend on any axioms
+'Actuator.two_sites' depends on axioms: [propext, Quot.sound]
+'Actuator.set_same' depends on axioms: [propext]
+'Actuator.ternary' does not depend on any axioms
+'Actuator.one_site' depends on axioms: [propext, Quot.sound]
+'Actuator.reversal' does not depend on any axioms
+'Actuator.strong_site' depends on axioms: [propext, Quot.sound]
+'Actuator.gates_cut' does not depend on any axioms
+'Actuator.gated' depends on axioms: [propext, Quot.sound]
+'Actuator.recover' depends on axioms: [propext, Quot.sound]
+'Actuator.reverse_cut' depends on axioms: [propext, Quot.sound]
+'Actuator.needed' does not depend on any axioms
+'Actuator.obstruction' depends on axioms: [propext, Quot.sound]

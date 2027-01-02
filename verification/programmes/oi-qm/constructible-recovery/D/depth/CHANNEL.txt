@@ -1,0 +1,6 @@
+ordered two-row tables 906 additional (fallback,random) [(1, 3), (2, 5), (2, 14)]
+subset controls 204
+smoothing tests 69
+illustrative rates, six decimals
+1.390160 1.390160 1.765535
+1.404538 1.531004 1.847997
