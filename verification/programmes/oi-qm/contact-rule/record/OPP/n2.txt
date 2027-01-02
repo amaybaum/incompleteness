@@ -1,0 +1,15 @@
+ok3 ord -> worst neg. chance L=4,12,40: 1.1e-15 1.6e-15 2.9e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew 0.000 const 0.000
+ok3 ord -> worst neg. chance L=4,12,40: 1.2e-15 1.3e-15 2.8e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.000 const 0.000
+ok3 ord -> worst neg. chance L=4,12,40: 7.8e-16 8.7e-16 1.4e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.000 const 0.000
+no3 -> worst neg. chance L=4,12,40: 2.2e-06 2.1e-06 3.4e-06 | nearest list member 0.00 (no3) | quantum-act test 0.000 0.000 skew -0.001 const 0.000
+no3 -> worst neg. chance L=4,12,40: 1.2e-15 1.8e-15 2.8e-15 | nearest list member 0.00 (no3) | quantum-act test 0.000 0.000 skew -0.000 const 0.000
+ok3 ord -> worst neg. chance L=4,12,40: 1.2e-15 1.4e-15 2.2e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew 0.000 const 0.000
+ok3 ord -> worst neg. chance L=4,12,40: 8.0e-16 7.1e-16 1.2e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew 0.000 const 0.000
+ok3 ord -> worst neg. chance L=4,12,40: 1.1e-15 1.4e-15 2.4e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.000 const 0.000
+ok3 ord -> worst neg. chance L=4,12,40: 7.2e-16 8.9e-16 1.6e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.000 const 0.000
+ok3 ord -> worst neg. chance L=4,12,40: 6.7e-16 8.9e-16 1.8e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.000 const 0.000
+no3 -> worst neg. chance L=4,12,40: 2.1e-06 2.0e-06 2.1e-06 | nearest list member 0.00 (no3) | quantum-act test 0.000 0.000 skew -0.000 const 0.000
+ok3 ord -> worst neg. chance L=4,12,40: 7.8e-16 1.4e-15 1.6e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.000 const 0.000
+no3 -> worst neg. chance L=4,12,40: 1.4e-15 2.7e-15 4.0e-15 | nearest list member 0.00 (no3) | quantum-act test 0.000 0.000 skew 0.000 const 0.000
+ok3 ord -> worst neg. chance L=4,12,40: 1.1e-15 1.3e-15 2.2e-15 | nearest list member 0.00 (ok3 ord) | quantum-act test 0.000 0.000 skew -0.000 const 0.000
+[cpu 5.192s rc=0; OPP used 112.7 of 160]

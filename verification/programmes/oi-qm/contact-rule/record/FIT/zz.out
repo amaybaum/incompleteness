@@ -1,0 +1,12 @@
+q 2 n 4 symmetric links: one-to-one True give and take True | one-way links: one-to-one True give and take False
+q 3 n 3 symmetric links: one-to-one True give and take True | one-way links: one-to-one True give and take False
+q 5 n 2 symmetric links: one-to-one True give and take True | one-way links: one-to-one True give and take False
+3 sites, q=3: tables 512 symmetric 64 give-and-take exactly when symmetric in 512
+switched link, kick on switch 0 : one-to-one True gives and takes for all three False
+switched link, kick on switch 1 : one-to-one True gives and takes for all three True
+linear from blank/even: (x,p,y) averages [(np.float64(-1.0), np.float64(-1.0), np.float64(1.0)), (np.float64(-1.0), np.float64(0.0), np.float64(0.0)), (np.float64(-1.0), np.float64(1.0), np.float64(-1.0)), (np.float64(0.0), np.float64(-1.0), np.float64(0.0)), (np.float64(0.0), np.float64(0.0), np.float64(-1.0)), (np.float64(0.0), np.float64(0.0), np.float64(0.0)), (np.float64(0.0), np.float64(0.0), np.float64(1.0)), (np.float64(0.0), np.float64(1.0), np.float64(0.0)), (np.float64(1.0), np.float64(-1.0), np.float64(-1.0)), (np.float64(1.0), np.float64(0.0), np.float64(0.0)), (np.float64(1.0), np.float64(1.0), np.float64(1.0))]
+N 4 largest r, y = x+p: 0.5 | y a digit of its own: 1.0
+N 8 largest r, y = x+p: 0.5 | y a digit of its own: 1.0
+N 12 largest r, y = x+p: 0.5 | y a digit of its own: 1.0
+N 16 largest r, y = x+p: 0.5 | y a digit of its own: 1.0
+[cpu 0.175s rc=0; FIT used 0.175 of 30]

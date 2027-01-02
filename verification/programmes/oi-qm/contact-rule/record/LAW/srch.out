@@ -1,0 +1,25 @@
+start 101 turn +1: smallest chance -0.1106, not reversible by 0.9611, distance from signed permutation 0.4707
+start 102 turn -1: smallest chance -0.1682, not reversible by 1.0445, distance from signed permutation 0.4952
+start 103 turn +1: smallest chance -0.1435, not reversible by 0.9385, distance from signed permutation 0.4938
+start 104 turn -1: smallest chance -0.1481, not reversible by 1.1387, distance from signed permutation 0.4996
+start 105 turn +1: smallest chance -0.2123, not reversible by 1.0049, distance from signed permutation 0.4842
+start 106 turn -1: smallest chance -0.0002, not reversible by 0.0004, distance from signed permutation 0.0210
+start 107 turn +1: smallest chance -0.1073, not reversible by 0.9219, distance from signed permutation 0.4862
+start 108 turn -1: smallest chance -0.1357, not reversible by 1.1051, distance from signed permutation 0.4926
+start 109 turn +1: smallest chance -0.2751, not reversible by 0.8326, distance from signed permutation 0.4823
+start 110 turn -1: smallest chance -0.1137, not reversible by 1.0243, distance from signed permutation 0.4809
+start 111 turn +1: smallest chance -0.1261, not reversible by 0.9773, distance from signed permutation 0.4984
+start 112 turn -1: smallest chance -0.1343, not reversible by 1.2165, distance from signed permutation 0.4625
+start 113 turn +1: smallest chance -0.1287, not reversible by 0.9691, distance from signed permutation 0.4874
+start 114 turn -1: smallest chance -0.0755, not reversible by 1.1061, distance from signed permutation 0.4972
+start 115 turn +1: smallest chance -0.0000, not reversible by 0.0001, distance from signed permutation 0.5000
+start 116 turn -1: smallest chance -0.1470, not reversible by 1.0767, distance from signed permutation 0.4911
+start 117 turn +1: smallest chance -0.1049, not reversible by 0.9525, distance from signed permutation 0.4697
+start 118 turn -1: smallest chance -0.1306, not reversible by 1.1890, distance from signed permutation 0.4998
+start 119 turn +1: smallest chance -0.1989, not reversible by 0.9250, distance from signed permutation 0.4749
+start 120 turn -1: smallest chance -0.1252, not reversible by 0.9746, distance from signed permutation 0.4800
+start 121 turn +1: smallest chance -0.1182, not reversible by 0.9631, distance from signed permutation 0.4938
+start 122 turn -1: smallest chance -0.1599, not reversible by 1.0091, distance from signed permutation 0.4826
+start 123 turn +1: smallest chance -0.1777, not reversible by 1.1247, distance from signed permutation 0.4954
+start 124 turn -1: smallest chance -0.1920, not reversible by 1.0352, distance from signed permutation 0.4950
+[cpu 27.689s rc=0; LAW used 103.593 of 150]

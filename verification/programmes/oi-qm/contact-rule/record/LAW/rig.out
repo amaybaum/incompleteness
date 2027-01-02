@@ -1,0 +1,50 @@
+turns +1 +1 reached 132, with exchange 0 : y1<-px 1y<-xy xy<-1y yx<-yy py<-yp yp<-py yy<-yx xp<-xp px<-y1
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<-px 1y<-xy xy<-1y yx<--yy py<--yp yp<--py yy<--yx xp<-xp px<-y1
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<-px 1y<--xy xy<--1y yx<-yy py<-yp yp<-py yy<-yx xp<-xp px<-y1
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<-px 1y<--xy xy<--1y yx<--yy py<--yp yp<--py yy<--yx xp<-xp px<-y1
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<--px 1y<-xy xy<-1y yx<-yy py<--yp yp<--py yy<-yx xp<-xp px<--y1
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<--px 1y<-xy xy<-1y yx<--yy py<-yp yp<-py yy<--yx xp<-xp px<--y1
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<--px 1y<--xy xy<--1y yx<-yy py<--yp yp<--py yy<-yx xp<-xp px<--y1
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<--px 1y<--xy xy<--1y yx<--yy py<-yp yp<-py yy<--yx xp<-xp px<--y1
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 60, with exchange 60 : y1<-yp 1y<-xy xy<-1y yx<-py py<-yx yp<-y1 yy<-px xp<-xp px<-yy
+   freedom to first order: with Z1 0, without Z1 3; three cells, contacts 12,23,13: 1080; 12,23 only: 1080
+turns -1 -1 reached 60, with exchange 60 : y1<-yp 1y<-xy xy<-1y yx<-py py<-yx yp<-y1 yy<--px xp<-xp px<--yy
+   freedom to first order: with Z1 0, without Z1 3; three cells, contacts 12,23,13: 1080; 12,23 only: 1080
+turns -1 -1 reached 60, with exchange 60 : y1<-yp 1y<-xy xy<-1y yx<--py py<--yx yp<-y1 yy<-px xp<-xp px<-yy
+   freedom to first order: with Z1 0, without Z1 3; three cells, contacts 12,23,13: 0; 12,23 only: 1080
+turns +1 +1 reached 60, with exchange 60 : y1<-yp 1y<-xy xy<-1y yx<--py py<--yx yp<-y1 yy<--px xp<-xp px<--yy
+   freedom to first order: with Z1 0, without Z1 3; three cells, contacts 12,23,13: 0; 12,23 only: 1080
+turns +1 +1 reached 132, with exchange 0 : y1<-yp 1y<-px xy<-yx yx<-xy py<-yy yp<-y1 yy<-py xp<-xp px<-1y
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<-yp 1y<-px xy<--yx yx<--xy py<--yy yp<-y1 yy<--py xp<-xp px<-1y
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<-yp 1y<--px xy<-yx yx<-xy py<--yy yp<-y1 yy<--py xp<-xp px<--1y
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<-yp 1y<--px xy<--yx yx<--xy py<-yy yp<-y1 yy<-py xp<-xp px<--1y
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns -1 -1 reached 60, with exchange 60 : y1<--yp 1y<--xy xy<--1y yx<-py py<-yx yp<--y1 yy<-px xp<-xp px<-yy
+   freedom to first order: with Z1 0, without Z1 3; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 60, with exchange 60 : y1<--yp 1y<--xy xy<--1y yx<-py py<-yx yp<--y1 yy<--px xp<-xp px<--yy
+   freedom to first order: with Z1 0, without Z1 3; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 60, with exchange 60 : y1<--yp 1y<--xy xy<--1y yx<--py py<--yx yp<--y1 yy<-px xp<-xp px<-yy
+   freedom to first order: with Z1 0, without Z1 3; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns -1 -1 reached 60, with exchange 60 : y1<--yp 1y<--xy xy<--1y yx<--py py<--yx yp<--y1 yy<--px xp<-xp px<--yy
+   freedom to first order: with Z1 0, without Z1 3; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<--yp 1y<-px xy<-yx yx<-xy py<-yy yp<--y1 yy<-py xp<-xp px<-1y
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<--yp 1y<-px xy<--yx yx<--xy py<--yy yp<--y1 yy<--py xp<-xp px<-1y
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<--yp 1y<--px xy<-yx yx<-xy py<--yy yp<--y1 yy<--py xp<-xp px<--1y
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+turns +1 +1 reached 132, with exchange 0 : y1<--yp 1y<--px xy<--yx yx<--xy py<-yy yp<--y1 yy<-py xp<-xp px<--1y
+   freedom to first order: with Z1 0, without Z1 0; three cells, contacts 12,23,13: 0; 12,23 only: 0
+survive one contact 507616; survive all words 24
+[cpu 5.821s rc=0; LAW used 60.503 of 150]
