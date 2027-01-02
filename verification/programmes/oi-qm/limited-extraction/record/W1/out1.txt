@@ -1,0 +1,76 @@
+== mode 2
+rule Q push 1 steps, smallest breaking d for N=2..8: 0 0 0 0 0 0 0
+rule Q push 2 steps, smallest breaking d for N=2..8: 0 0 0 0 0 0 0
+rule Q push 3 steps, smallest breaking d for N=2..8: 0 0 0 0 0 0 0
+rule Q' push 1 steps, smallest breaking d for N=2..8: 0 0 0 0 0 0 0
+rule Q' push 2 steps, smallest breaking d for N=2..8: -31 0 0 0 0 0 0
+rule Q' push 3 steps, smallest breaking d for N=2..8: -31 0 0 0 0 0 0
+[cpu 0.044s rc=0; W1 used 66.068 of 100]
+== mode 3
+wave->body rule Q bonding 1 body 1: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q bonding 1 body 2: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 188 | all one 12 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q bonding 1 body 3: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 194 | all one 6 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q bonding 1 body 4: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 195 | all one 5 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q bonding 0 body 1: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q bonding 0 body 2: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q bonding 0 body 3: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q bonding 0 body 4: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q' bonding 1 body 1: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q' bonding 1 body 2: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q' bonding 1 body 3: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q' bonding 1 body 4: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q' bonding 0 body 1: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q' bonding 0 body 2: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q' bonding 0 body 3: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+wave->body rule Q' bonding 0 body 4: shots 200 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 200 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+[cpu 1.185s rc=0; W1 used 67.253 of 100]
+== mode 4
+body->medium rule Q bonding 1 body 1: shots 115 | body whole, apart, momentum changed 41 (medium whole and waving too 41) | untouched 68 | all one 1 | other 5 | first case D=33 gap=31 P=-31 | bad 0
+body->medium rule Q bonding 1 body 2: shots 115 | body whole, apart, momentum changed 39 (medium whole and waving too 38) | untouched 60 | all one 2 | other 14 | first case D=33 gap=31 P=-62 | bad 0
+body->medium rule Q bonding 1 body 3: shots 115 | body whole, apart, momentum changed 43 (medium whole and waving too 43) | untouched 62 | all one 2 | other 8 | first case D=33 gap=31 P=-97 | bad 0
+body->medium rule Q bonding 1 body 4: shots 115 | body whole, apart, momentum changed 40 (medium whole and waving too 40) | untouched 66 | all one 4 | other 5 | first case D=33 gap=31 P=-130 | bad 0
+body->medium rule Q bonding 0 body 1: shots 115 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 115 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+body->medium rule Q bonding 0 body 2: shots 115 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 115 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+body->medium rule Q bonding 0 body 3: shots 115 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 115 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+body->medium rule Q bonding 0 body 4: shots 115 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 115 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+body->medium rule Q' bonding 1 body 1: shots 115 | body whole, apart, momentum changed 38 (medium whole and waving too 38) | untouched 76 | all one 1 | other 0 | first case D=33 gap=31 P=-31 | bad 0
+body->medium rule Q' bonding 1 body 2: shots 115 | body whole, apart, momentum changed 47 (medium whole and waving too 47) | untouched 65 | all one 3 | other 0 | first case D=33 gap=31 P=-62 | bad 0
+body->medium rule Q' bonding 1 body 3: shots 115 | body whole, apart, momentum changed 48 (medium whole and waving too 48) | untouched 66 | all one 1 | other 0 | first case D=33 gap=31 P=-97 | bad 0
+body->medium rule Q' bonding 1 body 4: shots 115 | body whole, apart, momentum changed 41 (medium whole and waving too 41) | untouched 71 | all one 3 | other 0 | first case D=33 gap=31 P=-130 | bad 0
+body->medium rule Q' bonding 0 body 1: shots 115 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 115 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+body->medium rule Q' bonding 0 body 2: shots 115 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 115 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+body->medium rule Q' bonding 0 body 3: shots 115 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 115 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+body->medium rule Q' bonding 0 body 4: shots 115 | body whole, apart, momentum changed 0 (medium whole and waving too 0) | untouched 115 | all one 0 | other 0 | first case D=0 gap=0 P=0 | bad 0
+[cpu 0.658s rc=0; W1 used 67.911 of 100]
+== mode 5
+gas rule Q dim 1 bonding 1: bonds at step 100: 62 ; bodies by size after 2000 steps (10 gases of 60): 1:598 2:1 | mean heat 5.1 | bad 0
+gas rule Q dim 1 bonding 0: bonds at step 100: 0 ; bodies by size after 2000 steps (10 gases of 60): 1:600 | mean heat 0.0 | bad 0
+gas rule Q dim 2 bonding 1: bonds at step 100: 1 ; bodies by size after 2000 steps (10 gases of 60): 1:600 | mean heat 1.6 | bad 0
+gas rule Q dim 2 bonding 0: bonds at step 100: 0 ; bodies by size after 2000 steps (10 gases of 60): 1:600 | mean heat 0.0 | bad 0
+gas rule Q' dim 1 bonding 1: bonds at step 100: 42 ; bodies by size after 2000 steps (10 gases of 60): 1:598 2:1 | mean heat 1.3 | bad 0
+gas rule Q' dim 1 bonding 0: bonds at step 100: 0 ; bodies by size after 2000 steps (10 gases of 60): 1:600 | mean heat 0.0 | bad 0
+gas rule Q' dim 2 bonding 1: bonds at step 100: 0 ; bodies by size after 2000 steps (10 gases of 60): 1:600 | mean heat 0.0 | bad 0
+gas rule Q' dim 2 bonding 0: bonds at step 100: 0 ; bodies by size after 2000 steps (10 gases of 60): 1:600 | mean heat 0.0 | bad 0
+[cpu 4.287s rc=0; W1 used 72.198 of 100]
+== mode 8
+projectile rule Q body 2: shots 4100, fewer bonds 0 (smallest d 0, below bound 0), all loose 0 (of which with no heat left 0; first d=0 g=0) run back 586 bad 0
+projectile rule Q body 3: shots 4100, fewer bonds 75 (smallest d 57, below bound 0), all loose 0 (of which with no heat left 0; first d=0 g=0) run back 1172 bad 0
+projectile rule Q body 4: shots 4100, fewer bonds 72 (smallest d 52, below bound 0), all loose 0 (of which with no heat left 0; first d=0 g=0) run back 1758 bad 0
+projectile rule Q' body 2: shots 4100, fewer bonds 0 (smallest d 0, below bound 0), all loose 0 (of which with no heat left 0; first d=0 g=0) run back 2344 bad 0
+projectile rule Q' body 3: shots 4100, fewer bonds 10 (smallest d 72, below bound 0), all loose 0 (of which with no heat left 0; first d=0 g=0) run back 2930 bad 0
+projectile rule Q' body 4: shots 4100, fewer bonds 7 (smallest d 65, below bound 0), all loose 0 (of which with no heat left 0; first d=0 g=0) run back 3516 bad 0
+[cpu 0.198s rc=0; W1 used 72.396 of 100]
+== mode 9
+inner motion rule Q dim 1 smallest v that lost a bond, N=2..8: 0 0 36 36 36 36 36
+inner motion rule Q dim 2 smallest v that lost a bond, N=2..8: 0 0 32 32 32 30 28
+inner motion rule Q' dim 1 smallest v that lost a bond, N=2..8: 0 0 36 36 36 36 34
+inner motion rule Q' dim 2 smallest v that lost a bond, N=2..8: 0 0 32 32 32 32 28
+bound checked on 1440660 states: violated 0 ; control with 2P^2/N violated 367800
+[cpu 0.264s rc=0; W1 used 72.66 of 100]
+== mode 10
+trace: speeds 31..90 with medium and hitter whole, apart, and medium pushed: 42 ; different inner states 41 ; unchanged one period later 42
+[cpu 0.021s rc=0; W1 used 72.681 of 100]
+== mode 11
+rule Q d=57 g=0 pieces (turned round): [x 452 p 0 H 387 group 0] [x 996 p 0 H 107 group 1] [x 919 p -23 H 170 group 1] [x 2587 p -34 H 0 group 3] -> bonds 2 triple whole 1 H 0 0 0 0 p -57 0 0 0 ; 10000 later whole 1, energy same 1
+rule Q' d=72 g=45 pieces (turned round): [x 3068 p -56 H 768 group 0] [x 1104 p -8 H 60 group 1] [x 772 p 0 H 0 group 2] [x 880 p -8 H 192 group 2] -> bonds 2 triple whole 1 H 0 0 0 0 p -72 0 0 0 ; 10000 later whole 1, energy same 1
+[cpu 0.01s rc=0; W1 used 72.691 of 100]

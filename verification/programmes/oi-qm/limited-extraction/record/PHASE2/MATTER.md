@@ -1,0 +1,5 @@
+# Frozen comparison, matter (coordinator, 13:09 UTC). First reports: M1.first.sha, M2.first.sha
+- M2 proves: one-to-one + exact additive energy whose bond part depends on present distance only + every particle steps by its velocity + every cold inner state takes up the weakest push cannot all hold for bodies with finitely many shapes. M1's rule escapes: its bond energy s.s'/2 depends on two successive stretches, and there is exactly one cold state per shape. (Coordinator's reading; to be checked.)
+- M2 Theorem 2: cold groups on a line, strict fixed distance, momentum not the sum of steps; energy k(1) for each N.
+- M1: plane, any number of particles, energy E >= P^2/2N - (N-1)D, held by energy, breaks under strong hits; no top speed, therefore no strict fixed distance; bent chains only; bonds stored in hooks; heat only when bonds open or close.
+- Common gap: a rule with a strict top speed and Newton's inertia for bodies of any size. Is this excluded? A top speed c and exact additive momentum and energy: loose particles have finitely many velocities; a body of N has P up to N c.

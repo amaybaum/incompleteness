@@ -1,0 +1,30 @@
+bijection [True, True, True, True] | broken copy [False, False, False, False]
+T3 late use k=3 (early dial, late dial): {'(None, 0)': '1', '(None, 1)': '1', '(None, 2)': '1', '(0, 0)': '1', '(0, 1)': '1/2', '(0, 2)': '1/2', '(1, 0)': '1/2', '(1, 1)': '1', '(1, 2)': '1/2', '(2, 0)': '1/2', '(2, 1)': '1/2', '(2, 2)': '1'}
+T1 n1k2 L 1 1/2  n1k3 1/4
+T1 n1k2 L 2 1/2  n1k3 1/4
+T1 n1k2 L 3 1/2  n1k3 1/4
+T1 n1k2 L 4 1/2  n1k3 1/4
+T1 n1k2 L 5 1/2  n1k3 1/4
+T1 n2k2 L 1 1/8
+T1 n2k2 L 2 1/4
+T1 n2k2 L 3 1/4
+T1 n2k2 L 4 1/4
+T2 n1k2 random wind L 1 1/2
+T2 n1k2 random wind L 2 1/2
+T2 n1k2 random wind L 3 1/2
+K1 ring1 n1k2 L 1 1/2  n1k3 L+2 3 1/2
+K1 ring1 n1k2 L 2 1/2  n1k3 L+2 4 1/2
+K1 ring1 n1k2 L 3 1  n1k3 L+2 5 1
+K2 ring3 n1k2 L 1 1/2
+K2 ring3 n1k2 L 2 1/2
+K2 ring3 n1k2 L 3 1/2
+K2 ring3 n1k2 L 4 1/2
+K2 ring3 n1k2 L 5 1
+K2 ring3 n1k2 L 6 1
+K3 downwind n1k2 L 1 1/2
+K3 downwind n1k2 L 2 1/2
+K3 downwind n1k2 L 3 1
+K4 two copies k2 L 1 1/2  k3 1/4
+K4 two copies k2 L 2 1  k3 1/2
+K4 two copies k2 L 3 1  k3 1/2
+[cpu 0.058s rc=0; S1 used 0.058 of 120]

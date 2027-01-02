@@ -1,0 +1,4 @@
+G: d=2 1 | d=3, decision 'a=0?' 7/9 L=9: 7/9 | record put back, only kept outcomes: 4/9 | control, decision telling all values: 1
+gentle world: 0 clean+2 unknown (Fraction(1, 4), 96) 1 clean+2 unknown (Fraction(1, 2), 2688) control 2 clean+1 unknown (Fraction(1, 1), 448)
+wind (c) ['1/4', '3/8', '9/16', '9/16', '9/16'] formula 9/16 (d) ['1/2', '1/2', '5/8', '5/8', '5/8'] formula 5/8 control no exchange 1
+[cpu 0.294s rc=0; K1 used 3.199 of 170]

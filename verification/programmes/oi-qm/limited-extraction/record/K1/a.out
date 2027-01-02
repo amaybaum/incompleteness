@@ -1,0 +1,8 @@
+pairing-preserving maps 720
+law as stated            one record+one unknown spare, L=0..6: 0.25 0.5 0.5 0.5 0.5 0.5 0.5
+law as stated            two records, L=0..5:                0.0625 0.125 0.25 0.25 0.25 0.25
+control: clean refill    one record+one unknown spare, L=0..6: 0.25 0.5 0.5 1
+control: clean refill    two records, L=0..5:                0.0625 0.125 0.25 0.5 0.5
+law + bare+=x(full)      one record+one unknown spare, L=0..6: 0.25 0.5 1 1
+law + bare+=x(full)      two records, L=0..5:                0.0625 0.125 0.25 0.5 1
+[cpu 0.306s rc=0; K1 used 4.212 of 170]

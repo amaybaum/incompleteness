@@ -1,0 +1,2 @@
+#include "old/r.h"
+int main(){for(int push=0;push<3;push++){S s={mk(0,0),mk(5,0),mk(5,5),mk(0,5)};link(s,0,1,0);link(s,1,2,1);link(s,3,2,0);link(s,0,3,1);s[0].y[0]-=push;int l=links(s);ll e=E2(s);for(int t=1;t<=1000;t++){step(s);if(t==10||t==100||t==1000)printf("old rule, square, push %d, t=%d: side now %d (rest 5), bonds %d of %d, energy off %lld\n",push,t,s[1].z[0]-s[0].z[0],links(s),l,E2(s)-e);}}}

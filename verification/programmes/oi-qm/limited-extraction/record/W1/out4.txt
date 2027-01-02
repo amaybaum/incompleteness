@@ -1,0 +1,3 @@
+lasting pairs rule Q H0 0: bonds at 12000: 0, unbroken to 20000: 0 (mean heat of owner 0)
+lasting pairs rule Q H0 300: bonds at 12000: 1, unbroken to 20000: 0 (mean heat of owner 0)
+[cpu 6.99s rc=0; W1 used 98.291 of 100]

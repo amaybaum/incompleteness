@@ -1,0 +1,4 @@
+4 runs, 256 contents, m=0,1: 512 wrong facts 0 wrong chain 0 | classes 32 sizes {16}
+controls of 128: no light -> wrong 128 | no turn -> always x 128 | no push -> chain stays 128
+300 crowds x 12 steps (flips left out): faults 0 largest step 4 slot exchanges 70
+[cpu 1.452s rc=0; K1 used 8.067 of 170]

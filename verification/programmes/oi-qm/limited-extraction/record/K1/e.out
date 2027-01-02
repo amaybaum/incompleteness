@@ -1,0 +1,6 @@
+bare+=x one-to-one True pairing kept True
+control: p,b exchanged one-to-one True pairing kept False
+n 1 original digit 3/4 random combination 2/3
+n 2 original digit 3/4 random combination 3/5
+n 3 original digit 3/4 random combination 5/9
+[cpu 0.024s rc=0; K1 used 6.615 of 170]

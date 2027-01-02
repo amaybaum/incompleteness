@@ -1,0 +1,15 @@
+plane rule Q L of 4: shots 18297, whole and pushed 2188 (in both directions 2101), body changed or joined 396, bad 0
+plane rule Q closed square: shots 18297, whole and pushed 0 (in both directions 0), body changed or joined 0, bad 0
+plane rule Q' L of 4: shots 18297, whole and pushed 1634 (in both directions 1546), body changed or joined 86, bad 0
+plane rule Q' closed square: shots 18297, whole and pushed 0 (in both directions 0), body changed or joined 0, bad 0
+[cpu 2.09s rc=0; W1 used 84.533 of 100]
+REFUSED: used 84.533 of 100; all 329.57 of 2700. Ask for fewer seconds
+  example m=3 D=21 g=55: end momenta A 0 body 34 B 29, wave energy(2E units) in B 664.9, heat total 587
+relay rule Q full: shots 200, body set moving whole 33, B whole with wave and body whole 10, and A whole too 10 | no-train runs still 5 of 5 | B touched without body 0 | bad 0
+relay rule Q bonding off: shots 200, body set moving whole 0, B whole with wave and body whole 0, and A whole too 0 | no-train runs still 5 of 5 | B touched without body 0 | bad 0
+relay rule Q no body: shots 200, body set moving whole 0, B whole with wave and body whole 0, and A whole too 0 | no-train runs still 5 of 5 | B touched without body 170 | bad 0
+  example m=3 D=21 g=37: end momenta A 0 body 6 B 57, wave energy(2E units) in B 1466.2, heat total 432
+relay rule Q' full: shots 200, body set moving whole 46, B whole with wave and body whole 13, and A whole too 13 | no-train runs still 5 of 5 | B touched without body 0 | bad 0
+relay rule Q' bonding off: shots 200, body set moving whole 0, B whole with wave and body whole 0, and A whole too 0 | no-train runs still 5 of 5 | B touched without body 0 | bad 0
+relay rule Q' no body: shots 200, body set moving whole 0, B whole with wave and body whole 0, and A whole too 0 | no-train runs still 5 of 5 | B touched without body 80 | bad 0
+[cpu 3.011s rc=0; W1 used 87.544 of 100]

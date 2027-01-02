@@ -1,0 +1,6 @@
+offered linear group 72, has gentle contact: 0
+orbits on nonzero differences: 9 6 (no union has 1, 3 or 7 elements => primitive)
+not affine 5840, certified to contain all even permutations 5840, not certified 0
+affine, pairing kept 12; affine, pairing broken 36 of which contain gentle contact 36; group sizes: 20160(x36)
+control: certificates found in the offered group alone: 0 of 200000
+[cpu 0.697s rc=0; K1 used 6.591 of 170]

@@ -1,0 +1,3 @@
+# W1 sheet 6 (a fault found by reading the code)
+q.c, rule Q only: candidates were also required to have |e|<=3w BEFORE the step but not after: one-sided, so not reversible for jumps larger than 2w. Python tests (T1,T2) don't have it. Fixed; modes 2,3,4,5,6,8,9,10,11,12 run again, with a full run-back test added to 6 and 8. Old numbers for these are void. Mode 7 not repeated (superseded by 5 and 12).
+T12 plane, rule Q and Q': random shots of one loose particle at (a) an L-shaped cold body of 4 (has free ends), (b) a closed square of 4 (no free end). Expect (a) momentum in both directions taken up in some shots; (b) never anything. Refute: one change in (b), none in (a).

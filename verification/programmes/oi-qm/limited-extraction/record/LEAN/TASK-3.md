@@ -1,0 +1,6 @@
+# LEAN, third task (30 minutes from your start; share stays 500 s, 213 used)
+From ../W1/THICK.md (section B), ../S1/REPAIR.md (section 2, 3), ../O1/ONELAW.md. Each its own file.
+1. **OnlyChains.lean**: (a) B1: a square whole-number matrix all of whose powers have bounded entries, and which is one-to-one, has a power equal to the identity; example and a control (unbounded). (b) B2: whole-number states, energy >= c per disturbed cell: at most E/c cells are disturbed. (c) B4, the part you can reach: for a symmetric whole-number matrix G with row sums 2 on a connected body, all other values strictly inside (-2,2): every row has square sum at most 3 and therefore exactly two entries 1 and the rest 0. Check W1's proof first; say if a step is missing.
+2. **Losses.lean**: S1's L5 (closed finite one-to-one world: whatever insiders could read at time t they can read again at t + T), and, if short, L4' as a count: with an outside of at most Q states, the records still possible for the insiders number at most Q.
+3. **OneLaw.lean**, only if time is left: the contact table of O1/ONELAW.md is its own inverse, and the counting form of its limit under the assumption that the fast partner meets nobody.
+Same rules; extend REPORT.md, hash again.

@@ -1,0 +1,2 @@
+# K2, last check (12 minutes; 132 of 215 s used). LEAN2.md, at most 30 lines, worst first.
+../LEAN/LocalLaw.lean, NoGentleBan.lean, OnlyChains.lean, Losses.lean, OneLaw.lean, and the changed ../LEAN/REPORT.md: do the statements say what REPORT claims? LocalLaw above all: is the limit now due to the contact and the wind (same law in the controls, same start)? Any hollow hypothesis? Recompile LocalLaw and NoGentleBan. Give for each file one quotable sentence.

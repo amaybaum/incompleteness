@@ -1,0 +1,3 @@
+# K2 sheet 3 (Lean critic, before reading the code)
+Weakest expected: (1) `one_law`: "one law" may hold a program that acts on the whole row, and the bound may be about a fixed start (so "any plan" = memory content); (2) `local_law`: insiders are nearly powerless; the bound may be quantified over a different class than the working half; (3) counting bounds may be over records with everything else fixed.
+Mutations: in Protect let the leaving digits be copied back/keep the old partner (no exchange) or stop the wind: expected that a proof breaks. In Scarce drop "record returned"; in RuleQ change a sign in the energy. Refuted if a mutated file still compiles with the same theorem.

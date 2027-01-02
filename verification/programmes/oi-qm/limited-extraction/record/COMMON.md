@@ -1,0 +1,12 @@
+# Rules for everyone
+- Work only in your own folder. Read only this file, your own TASK.md and files named there. No web, no GitHub, no git, no sub-agents. Don't look into other folders, not even their names.
+- Compute only through `../run.sh <NAME> <seconds, max 60> <command>` (compiling included; python3 with numpy, gcc, clang, lean exist). It meters and refuses beyond your share. Most of this is thinking; the share is small on purpose.
+- Before the first program, write SHEET-1.md: what you will test, what you expect, what would refute you. Hash it: `sha256sum SHEET-1.md > SHEET-1.sha`.
+- Keep apart, for every statement: PROVED (complete proof written out) / ALL CASES of a stated finite range / CALCULATED (sample or simulation) / GUESS. A failed search counts only for its stated range. Impossible for THIS construction and impossible for a CLASS are different; for a class list every assumption.
+- Every check needs a control that can fail.
+- Name everything put in by hand: clocks, orders, labels, prepared patterns, fresh supplies, independent coins, places where waste goes.
+- Never use quantum theory, its probabilities or its state spaces as an input. If you compare with it, say so and keep it apart.
+- Don't assume silently: finitely many states in total, reversibility, linearity, exact energy, flat fixed lattice, one universal speed, finitely many states per cell, equilibrium, independent preparations, unlimited fresh randomness. List those you use.
+- "I found nothing" and "this can't be done as stated" are full results.
+- REPORT.md: at most 120 lines, answers first, then proofs, then what is open, then what was put in by hand. Programs beside it. Final message: at most 25 lines.
+- Finish by the time in your task and report what you have.
