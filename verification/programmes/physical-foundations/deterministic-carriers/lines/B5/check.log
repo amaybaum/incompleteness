@@ -1,0 +1,69 @@
+1. Bits of departure from an independent start needed per run
+   mean CHSH 2.000: win share 0.7500, 0.0000 bits per run
+   mean CHSH 2.500: win share 0.8125, 0.0160 bits per run
+   mean CHSH 2.828: win share 0.8536, 0.0463 bits per run
+   mean CHSH 4.000: win share 1.0000, 0.4150 bits per run
+ok  quantum value 0.0463, value four 0.415 
+ok  the exponent is sharp: best local devices reach it 0.0488
+   one conserved sum of 1e80 two-valued cells: 133 bits = 2879 runs; a parity law: 1 bit = 21.6 runs
+2. Least dependence for a given table, settings uniform
+   quantum maximum: least information 0.0463, least distance to a local table 0.0463 bits
+   negative control 2.5: least information 0.0667, least distance to a local table 0.0667 bits
+   also not quantum: 1, 1, 1, 0.95: least information 0.0063, least distance to a local table 0.0063 bits
+   value four: least information 0.4150, least distance to a local table 0.4150 bits
+ok  0.0463 for the quantum maximum when the shared part may depend on both settings together 
+ok  least information = least distance to a local table 
+ok  tables outside quantum theory cost less than the quantum maximum 
+3. One parity law on an otherwise uniform start
+ok  all cells read: 4; one cell unread: at most 2 ['4', '2', '2']
+ok  best over every device 
+4. Conserved total of n two-valued cells, half filled; wings know the sum of all but `m` unread cells and the settings
+   n = 20 [(0, 4.0), (1, 4.0), (2, 3.4427), (10, 2.6654), (17, 2.3158)]
+   n = 100 [(0, 4.0), (1, 4.0), (10, 2.8664), (50, 2.3245), (97, 2.0606)]
+   n = 1000 [(0, 4.0), (1, 4.0), (100, 2.3007), (500, 2.1024), (997, 2.006)]
+ok  falls with the unread part 
+5. Local constraints: checks shared by a ball and a far shell
+ok  free charges between: 0; certain vacuum between and closed shell: 1; one unread free charge between: 0; region that does not enclose: 0 (0, 1, 0, 0)
+6. Settings mixed from k sources
+   needed correlation of the guess with each setting: 0.2346; bits known: 0.0802
+ok  known 0.080 when the settings are independent given the shared part 
+   k=1: each source known with correlation 0.23463 (wrong 38.268 %), 0.080 bits in all
+   k=2: each source known with correlation 0.48439 (wrong 25.781 %), 0.706 bits in all
+   k=5: each source known with correlation 0.74830 (wrong 12.585 %), 4.541 bits in all
+   k=10: each source known with correlation 0.86505 (wrong 6.748 %), 12.871 bits in all
+   k=100: each source known with correlation 0.98561 (wrong 0.720 %), 187.686 bits in all
+   k=1000: each source known with correlation 0.99855 (wrong 0.072 %), 1982.799 bits in all
+ok  identity for all parity devices 
+7. One-dimensional law with a source and two stations
+   chance that the own cell of a station changes the setting: 0, .05, .1, .25, .5 -> ['4', '199/50', '98/25', '7/2', '2']
+ok  S = 4 - 2(1-kappa)^2, exactly 2 with a fair own cell 
+8. Equilibrium (nearest-neighbour energy) on a ring of 5 rows: dependence of one spin on a full screen column
+   beta 0.1, kappa 0.395: ['6.1e-02', '7.4e-03', '9.0e-04', '1.1e-04', '1.3e-05', '1.6e-06', '2.0e-07', '2.4e-08']
+ok    within kappa^d 
+   beta 0.2, kappa 0.760: ['1.5e-01', '4.3e-02', '1.3e-02', '3.7e-03', '1.1e-03', '3.2e-04', '9.5e-05', '2.8e-05']
+ok    within kappa^d 
+   beta 0.25, kappa 0.924: ['2.0e-01', '8.0e-02', '3.2e-02', '1.3e-02', '5.2e-03', '2.1e-03', '8.4e-04', '3.4e-04']
+ok    within kappa^d 
+   chain, beta 0.5, distance 1, 2, 4, 8, 16: best CHSH [3.52319, 2.81695, 2.18204, 2.00832, 2.00002]
+ok  excess decays like 4 tanh^d 
+9. Reversible block laws (two cells of 4 values), 12 random ones: how much the cells within the other wing's reach say about a setting
+   bias 0.5, age 2, 2 cells out of reach: mean correlation 0.292
+   bias 0.5, age 3, 2 cells out of reach: mean correlation 0.432
+   bias 0.5, age 4, 2 cells out of reach: mean correlation 0.544
+   bias 0.5, age 5, 2 cells out of reach: mean correlation 0.632
+   bias 0.5, age 3, 3 cells out of reach: mean correlation 0.227
+   bias 0.5, age 4, 4 cells out of reach: mean correlation 0.227
+   bias 0.5, age 5, 5 cells out of reach: mean correlation 0.166
+   bias 0.2, age 2, 2 cells out of reach: mean correlation 0.471
+   bias 0.2, age 3, 2 cells out of reach: mean correlation 0.528
+   bias 0.2, age 4, 2 cells out of reach: mean correlation 0.631
+   bias 0.2, age 5, 2 cells out of reach: mean correlation 0.686
+   bias 0.2, age 3, 3 cells out of reach: mean correlation 0.369
+   bias 0.2, age 4, 4 cells out of reach: mean correlation 0.310
+   bias 0.2, age 5, 5 cells out of reach: mean correlation 0.262
+ok  falls when the out-of-reach part grows with the age 
+10. A condition on the end of the world, each part local to one wing
+ok  'the setting agrees with the message from the source' at both ends: S = 4, met by chance 1/4 
+ok  influence bound tanh(range/4) 
+   three-kind energy, six neighbours: bound applies above T = 2.97
+all as expected

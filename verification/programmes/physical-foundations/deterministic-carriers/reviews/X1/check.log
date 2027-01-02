@@ -1,0 +1,32 @@
+1. Tiny worlds: random law, independent biased start, best answers over all functions of what a wing may read
+ok   T1 disjoint pasts: at most 2 (227, np.float64(2.0))
+ok   T2 fresh cell, one-to-one: at most 2 (1500, np.float64(2.0))
+ok   laboratory present only for some shared histories, chance not depending on the setting: at most 2 1466
+ok   setting merely USES a fresh source: up to 4 mean 3.63
+ok   fair fresh settings, but aborted runs dropped, abort looks at the setting: up to 4 
+2. Smallest explicit cases, exact fractions
+ok   setting = own fair cell in half of the runs, shared bit in the other half: S = 7/2 > 2 7/2
+ok   fair fresh settings, run dropped unless setting = shared bit: S = 4 on the quarter kept 
+ok   shared bit plus fair own cell mod 2: at most 2 1
+ok   robust form S <= 2 + 16 eps/(1+eps)^2 [('0', 2.0), ('1/100', 2.0398), ('1/20', 2.195), ('1/10', 2.38), ('1/2', 3.5), ('1', 4.0)]
+3. Budget numbers
+ok   0.0463 bits, 21.6 runs per bit, 133.2 bits, 2,879 runs (0.046274, 21.610479093470385, 133.20287186023066, 2878.577877525729)
+   n=20: exact chance of >= 18 wins 9.13e-02, bound 2.35e-01
+ok      bound holds 
+   n=200: exact chance of >= 171 wins 2.10e-04, bound 1.35e-03
+ok      bound holds 
+   n=1000: exact chance of >= 854 wins 6.34e-16, bound 8.73e-15
+ok      bound holds 
+ok   Lean instance 0.56 0.5514
+ok   any value s of the sum: matching reference start gives K largest at half filling K(half)=17.75, K(s=20)=10.68
+   with the uniform reference instead, s=20 of 200 costs 110 bits (grows with the volume)
+ok   two runs with full memory: best chance of two wins 9/16 
+4. Equilibrium: three-valued cells, 2 x 5 strip, unequal pairs cost 1; screen = middle column; answers any function
+   T=1.2: kappa 1.18 >= 1, no claim; best S 2.49032
+ok      T=2.0: best S 2.14097 <= bound 40.77 (kappa 0.73) 
+ok      T=4.0: best S 2.03069 <= bound 12.02 (kappa 0.37) 
+ok      T=8.0: best S 2.00727 <= bound 4.52 (kappa 0.19) 
+ok   threshold 2.97 correct; exact influence gives a slightly lower one (2.972, 2.562)
+5. One shared value per world: ensemble value and value in one world differ
+ok   mean over worlds above 2, inside each world at most 2 ('18/5', '2')
+all as expected

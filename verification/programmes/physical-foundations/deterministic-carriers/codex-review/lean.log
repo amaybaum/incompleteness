@@ -1,0 +1,7 @@
+'Speed.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.lost_and_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+done
