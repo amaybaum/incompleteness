@@ -1,0 +1,139 @@
+contact is its own inverse
+v | E(0,Z) E(120,Z) E(0,H) E(120,H) | S | 1+9v/8 | p | (5+3v)/8 | 3p-7/8
+-1 | 1/2 1/2 -1/2 5/8 | -1/8 | -1/8 | 1/4 | 1/4 | -1/8
+0 | 1/2 1/2 1/16 1/16 | 1 | 1 | 5/8 | 5/8 | 1
+1/2 | 1/2 1/2 11/32 -7/32 | 25/16 | 25/16 | 13/16 | 13/16 | 25/16
+8/9 | 1/2 1/2 9/16 -7/16 | 2 | 2 | 23/24 | 23/24 | 2
+1 | 1/2 1/2 5/8 -1/2 | 17/8 | 17/8 | 1 | 1 | 17/8
+partial copy onto a marker with overlap 3/5 = dephasing with v = 3/5
+second body turns the device side into H = 1/4 + 3/4 X, for every state
+identity: 2p-1 = a0/3 + 2a120/3 + (2/3)(E(0,H)-E(120,H)) for every state of the pair, so for every kind of loss
+n = 1 : H_n = 1/4 + 3/4 X ; S_n = 1 + 9/8 v ; above 2 for v > 8/9  | body along 60 and 0 instead: v > 7/9
+n = 2 : H_n = 1/16 + 15/16 X ; S_n = 1 + 45/32 v ; above 2 for v > 32/45  | body along 60 and 0 instead: v > 31/45
+n = 3 : H_n = 1/64 + 63/64 X ; S_n = 1 + 189/128 v ; above 2 for v > 128/189  | body along 60 and 0 instead: v > 127/189
+n = 4 : H_n = 1/256 + 255/256 X ; S_n = 1 + 765/512 v ; above 2 for v > 512/765  | body along 60 and 0 instead: v > 511/765
+[cpu 0.08 s; F1 so far 129.74 s]
+device readings through one helper checked against matrices (36 cases)
+pointer, or one helper body            : 10 device readings; above 2 for v > 0.777778 ; largest S at v=1: 2.125000 ; settings (0, 60, (0, 0, 1), (1/4, 3/4, 0))
+the same, answer and pointer together    : 32 device readings; above 2 for v > 0.555556 ; largest S at v=1: 2.125000 ; settings (0, 60, (0, 0, 1), (3/8, 3/8, 1/2))
+the device may also be turned by 60 degrees: 88 device readings; above 2 for v > 0.384900 ; largest S at v=1: 2.399519 ; settings (0, 60, (0, 0, 1), (0, 0+(1/2)r3, 1/2))
+n helpers 1 fixed body directions 0,120: v > 8/9  body directions 60,0: v > 7/9
+n helpers 2 fixed body directions 0,120: v > 32/45  body directions 60,0: v > 31/45
+n helpers 3 fixed body directions 0,120: v > 128/189  body directions 60,0: v > 127/189
+n helpers 6 fixed body directions 0,120: v > 8192/12285  body directions 60,0: v > 8191/12285
+body directions +-t about the contact, same pointer and H: v > tan(t/2)/(3 sqrt3/8): {60: 0.8889, 40: 0.5604, 20: 0.2715, 10: 0.1347, 2: 0.0269}
+[cpu 0.13 s; F1 so far 129.87 s]
+kind (q = 1: no loss) | S and p at q=1/2 | F | best S | tie | fixed settings above 2 for q > ... (then p) | best settings above 2 for q >
+pointer copied, v                | 1.5625 0.8125 | 0.8125 | 2.1794 | 6.7e-16 | 0.8889 (0.9583) | 0.0000
+pointer flipped by chance, 1-2e  | 1.6250 1.0000 | 0.7500 | 2.0000 | 2.2e-16 | 0.8750 (1.0000) | 0.5000
+device blurred, share kept       | 1.0625 0.8125 | 0.6563 | 1.3229 | 6.7e-16 | 0.9412 (0.9779) | 0.7559
+pointer falls back to blank, 1-g | 1.5455 0.8902 | 0.8589 | 1.9365 | 8.9e-16 | 0.8842 (0.9776) | 0.5414
+body: copied along 60            | 1.5625 0.8125 | 0.8125 | 2.1794 | 2.2e-16 | 0.8889 (0.9583) | 0.0000
+body: copied along 0             | 1.6562 0.9062 | 0.7656 | 2.0463 | 4.4e-16 | 0.8667 (0.9750) | 0.4472
+body: blurred                    | 1.0625 0.7500 | 0.6563 | 1.3229 | 4.4e-16 | 0.9412 (0.9706) | 0.7559
+phase, cos                       | 1.5625 0.8125 | 0.8125 | 2.6458 | 6.7e-16 | 0.8889 (0.9583) | 0.0000
+contact of strength g (no: pointer turns by g; g=180 is the full contact), no loss, H as before, full-strength reverse of the same g:
+180 S fixed settings 2.125 best settings 2.6458
+150 S fixed settings 2.1502 best settings 2.6075
+120 S fixed settings 2.0368 best settings 2.5
+90 S fixed settings 1.8107 best settings 2.3452
+60 S fixed settings 1.5123 best settings 2.1794
+30 S fixed settings 1.1869 best settings 2.0496
+S from p for v: best settings 2*sqrt(1+(8p-5)^2/12): [(0.625, 2.0), (0.75, 2.0817), (0.875, 2.3094), (0.9583333333333334, 2.524), (1, 2.6458)]
+[cpu 0.67 s; F1 so far 130.54 s]
+all single chances 1/4
+start 00 | chance of agreeing answers at xy=0, xy=1: 1 0 | S = 4 | own side 1/2 for all settings: True
+start 01 | chance of agreeing answers at xy=0, xy=1: 0 1 | S = -4 | own side 1/2 for all settings: True
+start 10 | chance of agreeing answers at xy=0, xy=1: 0 1 | S = -4 | own side 1/2 for all settings: True
+start 11 | chance of agreeing answers at xy=0, xy=1: 1 0 | S = 4 | own side 1/2 for all settings: True
+fixed H x H: S = 2
+chances multiplied (division in between): S = 0
+v = 1 : S = 4 ; first step run backwards, share back at the start r = 1 ; S = (16r-4)/3: 4
+v = 1/2 : S = 2 ; first step run backwards, share back at the start r = 5/8 ; S = (16r-4)/3: 2
+v = 1/4 : S = 1 ; first step run backwards, share back at the start r = 7/16 ; S = (16r-4)/3: 1
+v = 0 : S = 0 ; first step run backwards, share back at the start r = 1/4 ; S = (16r-4)/3: 0
+second step used twice, y = 1, x = 0 : side B flips with chance 0
+second step used twice, y = 1, x = 1 : side B flips with chance 1
+sides with different settings in the two uses, y=1, x then x': {(0, 0): [Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], (0, 1): [Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)], (1, 0): [Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)], (1, 1): [Fraction(0, 1), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)]}
+uncopied test: share back after a division at the pointer: 3/4*3/4 + 1/4*1/4 = 5/8 ; p - 5/8 = 3v/8 ; S - 1 = 3(p - 5/8)
+[cpu 0.03 s; F1 so far 130.57 s]
+'Control.proper' depends on axioms: [propext]
+'Control.coherent' depends on axioms: [propext]
+'Control.own_sides' depends on axioms: [propext]
+'Control.S_coherent' depends on axioms: [propext]
+'Control.S_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Control.twice' depends on axioms: [propext]
+'Control.own_half_step' depends on axioms: [propext]
+[cpu 2.59 s; F1 so far 133.16 s]
+'Tie.unlinked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.own_23_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.own_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.unlinked_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.copied' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.88 s; F1 so far 140.04 s]
+'Bridge.contact_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.H_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.S_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.back_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.back_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 18.70 s; F1 so far 158.74 s]
+Chain.lean:46:71: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Chain.lean:46:71: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Bridge.yes_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.S_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.S_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above_iff_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.no_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.90 s; F1 so far 165.64 s]
+Model.lean:35:86: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Bridge.own_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 15.01 s; F1 so far 180.65 s]
+no sorry, no native_decide, no axiom in the files
+
+=== run again after the criticism: two labels corrected, numbers unchanged ===
+contact is its own inverse
+v | E(0,Z) E(120,Z) E(0,H) E(120,H) | S | 1+9v/8 | p | (5+3v)/8 | 3p-7/8
+-1 | 1/2 1/2 -1/2 5/8 | -1/8 | -1/8 | 1/4 | 1/4 | -1/8
+0 | 1/2 1/2 1/16 1/16 | 1 | 1 | 5/8 | 5/8 | 1
+1/2 | 1/2 1/2 11/32 -7/32 | 25/16 | 25/16 | 13/16 | 13/16 | 25/16
+8/9 | 1/2 1/2 9/16 -7/16 | 2 | 2 | 23/24 | 23/24 | 2
+1 | 1/2 1/2 5/8 -1/2 | 17/8 | 17/8 | 1 | 1 | 17/8
+partial copy onto a marker with overlap 3/5 = dephasing with v = 3/5
+second body turns the device side into H = 1/4 + 3/4 X, for every state
+identity: 2p-1 = a0/3 + 2a120/3 + (2/3)(E(0,H)-E(120,H)) for every state of the pair, so for every kind of loss
+n = 1 : H_n = 1/4 + 3/4 X ; S_n = 1 + 9/8 v ; above 2 for v > 8/9  | body along 60 and 120 instead of 0 and 120: v > 7/9
+n = 2 : H_n = 1/16 + 15/16 X ; S_n = 1 + 45/32 v ; above 2 for v > 32/45  | body along 60 and 120 instead of 0 and 120: v > 31/45
+n = 3 : H_n = 1/64 + 63/64 X ; S_n = 1 + 189/128 v ; above 2 for v > 128/189  | body along 60 and 120 instead of 0 and 120: v > 127/189
+n = 4 : H_n = 1/256 + 255/256 X ; S_n = 1 + 765/512 v ; above 2 for v > 512/765  | body along 60 and 120 instead of 0 and 120: v > 511/765
+[cpu 0.11 s; F1 so far 180.76 s]
+device readings through one helper checked against matrices (36 cases)
+directions below are counted FROM THE CONTACT (0 = 60 degrees, 60 = 120 degrees), except in the lines with n helpers
+pointer, or one helper body            : 10 device readings; above 2 for v > 0.777778 ; largest S at v=1: 2.125000 ; settings (0, 60, (0, 0, 1), (1/4, 3/4, 0))
+the same, answer and pointer together    : 32 device readings; above 2 for v > 0.555556 ; largest S at v=1: 2.125000 ; settings (0, 60, (0, 0, 1), (3/8, 3/8, 1/2))
+the device may also be turned by 60 degrees: 88 device readings; above 2 for v > 0.384900 ; largest S at v=1: 2.399519 ; settings (0, 60, (0, 0, 1), (0, 0+(1/2)r3, 1/2))
+n helpers 1 body along 0 and 120: v > 8/9  body along 60 and 120: v > 7/9
+n helpers 2 body along 0 and 120: v > 32/45  body along 60 and 120: v > 31/45
+n helpers 3 body along 0 and 120: v > 128/189  body along 60 and 120: v > 127/189
+n helpers 6 body along 0 and 120: v > 8192/12285  body along 60 and 120: v > 8191/12285
+body directions +-t about the contact, same pointer and H: v > tan(t/2)/(3 sqrt3/8): {60: 0.8889, 40: 0.5604, 20: 0.2715, 10: 0.1347, 2: 0.0269}
+[cpu 0.17 s; F1 so far 180.93 s]
+v = 0 | 60,120: 25/16 = 25/16 | 0,60: 23/16 = 23/16 | order 60,0: 25/16
+v = 7/9 | 60,120: 2 = 2 | 0,60: 15/8 = 15/8 | order 60,0: 9/8
+v = 1 | 60,120: 17/8 = 17/8 | 0,60: 2 = 2 | order 60,0: 1
+[cpu 0.15 s; F1 so far 181.08 s]
+v = 0 | body along 60,120: S = (25+9v)/16 = 25/16 | along 0,60: S = (23+9v)/16 = 23/16 | order 60,0: 25/16
+v = 7/9 | body along 60,120: S = (25+9v)/16 = 2 | along 0,60: S = (23+9v)/16 = 15/8 | order 60,0: 9/8
+v = 1 | body along 60,120: S = (25+9v)/16 = 17/8 | along 0,60: S = (23+9v)/16 = 2 | order 60,0: 1
+[cpu 0.26 s; F1 so far 181.34 s]

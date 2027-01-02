@@ -1,0 +1,15 @@
+world    S; p; p' (look at X beside the couple, groups yes/no); p' built: helper meets device, says 'no' (share), body back 'yes' (share); contact,device turned 60,contact; four contacts in a row
+None     17/8; 1; [1/2, 1/2] ; 3/8, 3/8; from 0: 13/16, from crosswise: 3/4; four: 1
+last     17/8; 1/4; [1/8, 1/8] ; 3/8, 3/32; from 0: 7/16, from crosswise: 1/4; four: 1/4
+mutual   17/8; 1/4; [1/2, 1/2] ; 3/8, 3/8; from 0: 13/16, from crosswise: 3/4; four: 1/4
+third    17/8; 1; [1/2, 1/2] ; 3/8, 3/8; from 0: 13/16, from crosswise: 3/4; four: 1/4
+turned   17/8; 1; [1/2, 1/2] ; 3/8, 3/8; from 0: 7/16, from crosswise: 1/4; four: 1
+blank device replaced by a fair mixture (quantum theory, no record): S, p, p':
+   9/8 1 [1/2, 1/2]
+JT list: 17 ; p = 1 or U fails: 15 ; left: ['W_t', 'loop']
+'Coin.undo' depends on axioms: [propext]
+'Coin.names_direction' does not depend on any axioms
+'Coin.full_return' does not depend on any axioms
+'Coin.copied' does not depend on any axioms
+'Coin.pointer' does not depend on any axioms
+'Coin.used' does not depend on any axioms

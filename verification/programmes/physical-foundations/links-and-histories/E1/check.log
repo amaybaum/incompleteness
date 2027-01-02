@@ -1,0 +1,66 @@
+== Recomb.lean
+'E1.three_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.same_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.tokens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.bad_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.48 s; E1 so far 72.82 s]
+== Common.lean
+'E1C.always' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1C.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1C.box_has_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1C.memory_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1C.memory_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.06 s; E1 so far 79.88 s]
+== Bits.lean
+'E1B.counts' does not depend on any axioms
+'E1B.one_to_one' does not depend on any axioms
+'E1B.indivisible' does not depend on any axioms
+[cpu 0.26 s; E1 so far 80.14 s]
+== Limit.lean
+'E1L.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.model_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.01 s; E1 so far 88.15 s]
+== Settings.lean
+Settings.lean:39:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'E1L.one_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 10.91 s; E1 so far 99.06 s]
+== balls.py
+1 TWO BALLS, masses 3 and 1, heavy one has all the energy
+  energy shares after one collision 1/4 3/4  after the second 1 0  a blind token with the same shares 5/8
+2 THREE WAYS: n balls, random masses and speeds, 12 random collisions, a way is shut by stopping its ball at the start
+  count like |speed|^1: third-order term non-zero in 49 of 200 networks; energy lost in 0 runs
+  count like |speed|^2: third-order term non-zero in 0 of 200 networks; energy lost in 0 runs
+  count like |speed|^3: third-order term non-zero in 101 of 200 networks; energy lost in 0 runs
+  count like |speed|^4: third-order term non-zero in 106 of 200 networks; energy lost in 0 runs
+3 RECOMBINATION (body yes along 0, contact along 60, device turned by phi, contact run back, asked 0)
+  cos phi=1: p=1
+  cos phi=0: p=5/8
+  cos phi=-1: p=1/4
+  cos phi=3/5: p=17/20
+  cos phi=-5/13: p=25/52
+  equals 5/8+3/8 cos phi: True
+  device copied, copier's partner kicks the stored sign at random: p= 5/8
+  copier kicks with chance 1/4: p= 13/16 = 5/8+3/8 v, v= 1/2
+  copier kicks with chance 1/2: p= 5/8 = 5/8+3/8 v, v= 0
+4 UNCOPIED TEST
+  ball world: 1/2 1/2 1/4 1/4  S= 1
+  joint ways, coherence 1 : ['1/2', '1/2', '5/8', '-1/2']  S= 17/8 True
+  joint ways, coherence 8/9 : ['1/2', '1/2', '9/16', '-7/16']  S= 2 True
+  joint ways, coherence 1/2 : ['1/2', '1/2', '11/32', '-7/32']  S= 25/16 True
+  joint ways, coherence 0 : ['1/2', '1/2', '1/16', '1/16']  S= 1 True
+5 PORTS: count function n^2+mn, allowed with every way open, shut or reversed
+  after splitting: x,x,y,y level 1, counts [Fraction(0, 1), Fraction(0, 1), Fraction(1, 2), Fraction(1, 2)]
+  after y meets x: counts [Fraction(1, 2), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 4), Fraction(1, 4)]
+  y-x meets x: counts ['1/8', '-1/8', '1/4', '1/4', '0', '0', '1/8', '1/8', '1/8', '1/8']  sum 1  (all runs counted, one port negative)
+6 PHASES: same one-stage chances, different two-stage chances (4 ways, all 1/4)
+   phases 1,1,1,1 -> [1.0, 0.0, 0.0, 0.0]
+   phases 1,i,i,1 -> [0.5000000000000001, 0.0, 0.0, 0.5000000000000001]
+[cpu 0.78 s; E1 so far 99.84 s]
+== gaps
+none

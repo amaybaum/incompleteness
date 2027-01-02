@@ -1,0 +1,41 @@
+two copies beside ANY pair of ways (weights w1,w2, together 0, free imaginary part): w(E)+w(E') = (w1+w2)/2 * (4-p^2-p'^2)/4, exact, 4 random cases
+the same sum with the weakened product rule (i),(ii) only: exact in 50 random cases, entries with both settings different arbitrary
+one copy with plans: weight of 'chi=-1' at S=3: 0 = (2+(z'-z)/2-S)/4 ; a dark pair gives z>=-1, z'<=1, so S<=3
+S=4, two copies, no dark pair, plans allowed: five exclusive answers (questions, answers) [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 0, 1), (1, 1, 0, 0)), ((0, 1, 1, 0), (0, 0, 1, 1)), ((1, 0, 1, 1), (1, 1, 0, 1)), ((1, 1, 0, 0), (0, 1, 1, 1))] ; weight of their union 5/4 ; of 'none of them' -1/4
+F2's own D for S = 4 : four fixed contexts ok; plans ok: False ; weight of 'none of them': 9/128
+F2's own D for S = 3 : four fixed contexts ok; plans ok: False ; weight of 'none of them': 47/256
+constants 2^(-4m-3) and 150*16^(1-m): hold for m=2..8
+FX's D for S=3 that obeys the plans, all combinations with -1,0,1 (F2's counting program prints):
+joint functional with S=3, one copy beside one dark pair: 43046721 vectors, negative ones 0, smallest 0
+v=0.0000 averages [0.5, 0.5, 0.0625, 0.0625] S 1.0 p 0.625
+v=0.5000 averages [0.5, 0.5, 0.34375, -0.21875] S 1.5625 p 0.8125
+v=0.8889 averages [0.5, 0.5, 0.5625, -0.4375] S 2.0 p 0.958333
+v=1.0000 averages [0.5, 0.5, 0.625, -0.5] S 2.125 p 1.0
+same Z and H, body at (60,120): S = 1.5625 + 0.5625 v, above 2 for v > 0.7778
+same Z and H, body at (0,60):   S = 1.4375 + 0.5625 v, above 2 for v > 1.0000
+same Z and H, body at (60,0):  S = 1.5625 + -0.5625 v (falls with v)
+pointer or one helper : S>2 for v > 0.777778, largest S at v=1 2.125000
+helper's answer and pointer : S>2 for v > 0.555556, largest S at v=1 2.125000
+device turned first : S>2 for v > 0.384900, largest S at v=1 2.399519
+2/(3 sqrt3) = 0.384900
+pointer flipped with chance 0: p=1.0000 S=2.1250 3p-7/8=2.1250 general identity=2.1250
+pointer flipped with chance 0.0625: p=1.0000 S=2.0000 3p-7/8=2.1250 general identity=2.0000
+pointer flipped with chance 0.2: p=1.0000 S=1.7250 3p-7/8=2.1250 general identity=1.7250
+best guess of the pointer: 0.7500 0.8191
+control, S from the four starts: [4.0, -4.0, -4.0, 4.0] own sides even: True
+U_xy twice: side b flips with chance {(0, 0): [0.0, 0.0, 0.0, 0.0], (0, 1): [0.0, 0.0, 0.0, 0.0], (1, 0): [0.0, 0.0, 0.0, 0.0], (1, 1): [1.0, 1.0, 1.0, 1.0]}
+half step on b, then U_xy: b flips with chance {(0, 0): [0.0, 0.0, 0.0, 0.0], (0, 1): [0.0, 0.0, 0.0, 0.0], (1, 0): [0.0, 0.0, 0.0, 0.0], (1, 1): [1.0, 1.0, 1.0, 1.0]}
+first use read and copied, then used again: b flips with chance [0.5, 0.5]
+marker test: chance 0.005362 = weight/|E| = 0.005362 ; all marker states add up to 1.000000
+ClosureFull.lean:209:0: warning: automatically included section variable(s) unused in theorem `ClosureFull.ind_prod`:
+'ClosureFull.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+General.lean:38:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+'Copies.limit_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.rule_is_the_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+sorry / native_decide / axiom declarations:
+ClosureFull.lean:0
+General.lean:0
+OneAnswer.lean:0
+Only.lean:0

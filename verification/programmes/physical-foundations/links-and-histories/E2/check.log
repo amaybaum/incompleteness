@@ -1,0 +1,78 @@
+== nine.py
+share of yes along 0 | quantum = world of logs? | locks, ages, lossy marks
+1 unmarked                                           1       same  | 1, 1, 1
+1' unmarked, phase 180 on A's way                    1/4     same 
+2 marked, device kept apart                          5/8     same  | 5/8, 5/8, 5/8
+3 marked, device touched by nobody, run back (6)     1       same  | 1, 5/8, 1/2
+4 marker copied, not run back                        5/8     same  | 5/8, 5/8, 5/8
+5 copied, run back, copy ignored                     5/8     same  | 5/8, 5/8, 1/2
+6 phase 53.1 (cos 3/5), run back                     17/20   same 
+6' phase 180, run back                               1/4     same 
+7 partial record kept (overlap 3/5), run back        17/20   same 
+7' partial record handed back first                  1       same 
+8 spread to two neighbours, run back                 19/25   same 
+8' one of them collected                             17/20   same 
+8'' both collected                                   1       same 
+9 run back with ANOTHER blank device                 5/8     same  | 5/8, 5/8, 5/8
+9' original device, used a second time               1       same  | 1, 5/8, 3/4
+
+chance of the old answer by start (yes, no); the table above gives the mean
+   kept                        locks (5/8, 5/8)  ages (5/8, 5/8)  lossy marks (5/8, 5/8)
+   run back                    locks (1, 1)  ages (5/8, 5/8)  lossy marks (1, 0)
+   copied, run back            locks (5/8, 5/8)  ages (5/8, 5/8)  lossy marks (3/4, 1/4)
+   copy handed back, run back  locks (1, 1)  ages (5/8, 5/8)  lossy marks (3/4, 3/4)
+   another blank device        locks (5/8, 5/8)  ages (5/8, 5/8)  lossy marks (5/8, 5/8)
+
+sorting by the copy M (run back first), groups with their share, then added up again
+  M looked at              share 3/4, yes 3/4 ; share 1/4, yes 1/4  | sum 5/8
+  M asked at right angles  share 1/2, yes 1 ; share 1/2, yes 1/4  | sum 5/8
+
+four averages of A and the kept copy M, after C has been run back (way = 60, int = 0)
+  copy M, C run back                       way.look 1  int.look 1/2  int.right 3/4  way.right 0  S = 9/4
+  device B itself, no copy, not run back   way.look 1  int.look 1/2  int.right 3/4  way.right 0  S = 9/4
+  with overlap c=3/5 of a further partial record: 1 1/2 9/20 0 S = 39/20
+
+150 drawn circuits of 9 acts, readings all noted by one observer: joint weight from his log alone wrong in 0 ; acts missing in his log, in all: 582
+== div.py
+case                                       p      l      formal  formal, every phase  real, every phase
+1 nothing in between                       1      2      no      no                   no
+2 device holds the way, kept apart         5/8    1/2    yes     yes                  yes
+3/6 device run back                        1      2      no      no                   no
+4 copied on M, M kept for good             5/8    1/2    yes     yes                  yes
+   copy handed back, device run back       1      2      no      no                   no
+7 partial record kept, overlap 3/5         17/20  7/5    no      no                   no
+8 two partial records                      19/25  26/25  no      no                   no
+   three partial records                   353/500 103/125 yes     yes                  no
+   all three collected                     1      2      no      no                   no
+   M asked at right angles, answer used    1      2      no      no                   no
+   no record, a coin turns the phase       5/8    1/2    yes     yes                  yes
+   no record, turned by 180 for sure       1/4    -1     yes     no                   no
+formal for every phase exactly if v<=1/3; real exactly if v=0. Boundary: p(v,phase 0) at v=1/3: 3/4
+   locks run back            1 l = 2 formal no
+   locks copied              5/8 l = 1/2 formal yes
+   ages always               5/8 l = 1/2 formal yes
+   lossy marks run back      1/2 l = 0 formal yes
+
+hand world (own contents): run back 1 | copied 5/8 | phase 53.1 17/20 | phase 180 1/4 | one partial 17/20 | two partial 19/25 | one handed back 17/20 | both 1
+three ways, signs (1, 1, 1) : open 1 | one way marked 5/9 5/9 5/9 | all marked 1/3 | third order by marks 0 | by blocking 0 | a blocked way swallows 1/3 of the runs
+three ways, signs (1, 1, -1) : open 1/9 | one way marked 1/9 1/9 5/9 | all marked 1/3 | third order by marks 0 | by blocking 0 | a blocked way swallows 1/3 of the runs
+key world: open 1 | one marked 1/2 1/2 1/2 | all 1/2 | third order 1/2
+== Log.lean
+'Logs.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logs.one_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logs.one_observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.counts' does not depend on any axioms
+'Model.eraser' does not depend on any axioms
+'Model.sorted' does not depend on any axioms
+'Model.copy_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.undone' does not depend on any axioms
+'Settled.not_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Small.lean
+'Divide.formal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divide.formal_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divide.real_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trade.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trade.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Third.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Third.key' depends on axioms: [propext, Classical.choice, Quot.sound]

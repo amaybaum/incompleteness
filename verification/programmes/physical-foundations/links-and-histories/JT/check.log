@@ -1,0 +1,60 @@
+1 QUANTUM THEORY WITH COHERENCE v (yardstick). H: device used on a fresh body; X: device asked at right angles
+  v=1: p=1 phases 180,90,53.1: [1/4, 5/8, 17/20] copied 5/8 | S: H 17/8  X 5/2  eraser 9/4 | 3p-7/8=17/8 4p-3/2=5/2 2p+1/4=9/4
+  v=8/9: p=23/24 phases 180,90,53.1: [7/24, 5/8, 33/40] copied 5/8 | S: H 2  X 7/3  eraser 13/6 | 3p-7/8=2 4p-3/2=7/3 2p+1/4=13/6
+  v=7/8: p=61/64 phases 180,90,53.1: [19/64, 5/8, 263/320] copied 5/8 | S: H 127/64  X 37/16  eraser 69/32 | 3p-7/8=127/64 4p-3/2=37/16 2p+1/4=69/32
+  v=1/2: p=13/16 phases 180,90,53.1: [7/16, 5/8, 59/80] copied 5/8 | S: H 25/16  X 7/4  eraser 15/8 | 3p-7/8=25/16 4p-3/2=7/4 2p+1/4=15/8
+  v=0: p=5/8 phases 180,90,53.1: [5/8, 5/8, 5/8] copied 5/8 | S: H 1  X 1  eraser 3/2 | 3p-7/8=1 4p-3/2=1 2p+1/4=3/2
+  the averages: {"(0, 'H')": 5/8, "(120, 'H')": -1/2, "(0, 'Z')": 1/2, "(0, 'X')": 3/4, "(60, 'Z')": 1, "(60, 'X')": 0, "(120, 'Z')": 1/2, "(120, 'X')": -3/4}  own averages 0,60,120: [1/4, 1/2, 1/4]
+2 ONE BODY WITH TWO PARTNERS: B copied onto M or not; S of A with B, S of A with M, settings X
+  no copy: 5/2 and 1/2  | full copy: 1 and 1  sum never above 4 in any silent world (D2 two_listeners; Toner)
+3 WORLD W_t plus the contact of the common experiment
+  t=1/4: least chance of three single answers: before 3/32, after one contact 1/16, after two contacts (Fraction(0, 1), (-1, 1, 1), ('X', 'Z', 'Z'))
+  t=3/8: least chance of three single answers: before 5/64, after one contact 1/32, after two contacts (Fraction(-1, 16), (-1, 1, 1), ('X', 'Z', 'Z'))
+  t=1/2: least chance of three single answers: before 1/16, after one contact 0, after two contacts (Fraction(-1, 8), (-1, 1, 1), ('X', 'Z', 'Z'))
+4 FINITE WORLDS. p: start yes, start no | copied | S of the uncopied test | bag test: largest difference apart; share of old answer after meeting again: sorted mixture, couple
+  locks: p=['1', '1'] copied=['5/8', '5/8'] averages ['1/2', '1/2', '1/4', '1/4'] S=1 bag: ['0', '5/8', '1']
+  ages: p=['5/8', '5/8'] copied=['5/8', '5/8'] averages ['1/2', '1/2', '1/4', '1/4'] S=1 bag: ['0', '5/8', '5/8']
+  lossy: p=['1', '0'] copied=['1', '0'] averages ['1/2', '1/2', '1/4', '1/4'] S=1 bag: ['0', '1', '1']
+  quantum bag: difference apart (0 against X): 3/4 rejoined: mixture 5/8 couple 1
+  reciprocal matter (90 degrees only): way fair; p uncopied 1 copied 1/2 table [['1', '0'], ['0', '1']] S 2
+  positive ways: p=5/8 always; S of the uncopied test = quantum value at v=0: 1
+  logs, two readers, own dice, common log: S = 1/4  waves (products of mean energies): the same; best of any own contents 2
+5 DIAL WORLDS: q sets the link, w sets the return. Same single-body counts, silent. (p, S with H, S with X)
+  w=0 q=0: p=5/8 S_H=1 S_X=1 own averages [1/4, 1/2, 1/4]
+  w=0 q=1: p=5/8 S_H=17/8 S_X=5/2 own averages [1/4, 1/2, 1/4]
+  w=1 q=0: p=1 S_H=1 S_X=1 own averages [1/4, 1/2, 1/4]
+  w=1 q=1: p=1 S_H=17/8 S_X=5/2 own averages [1/4, 1/2, 1/4]
+6 SILENCE ALONE, averages 1/4 and 1/4: E(0,W)-E(120,W) <= 3/2 so S <= 5/2 ; quantum with X: 5/2 ; own contents 2
+  other start angles, cos=c (c, ceiling 2c+2-2c^2, quantum 2c+2s^2): [('0', '2', '2'), ('3/5', '62/25', '62/25'), ('4/5', '58/25', '58/25')]
+7 THREE WAYS, all open, marks only, all runs counted: open - (one marked) + 2(all marked)
+  quantum, logs, waves, amounts (1, 1, 1) ['0', '0', '0', '0']
+  quantum, logs, waves, amounts (1, 2, 3) ['0', '0', '0', '0']
+  key world: 1/2
+8 WORLDS WITH S=4 AS FAMILIES OF ACTS
+  control V,U; act done twice after V: S=4; right side fair from every configuration: True; right side shows 0, for y=0 then y=1, each x=0,x=1: [['1/2', '1/2'], ['1/2', '1/2']]
+  control, configuration 00 as start (S is then that of one act); act done twice: S=0; right side fair from every configuration: True; right side shows 0, for y=0 then y=1, each x=0,x=1: [['1', '1'], ['1', '0']]
+  16x16 example; act done twice: S=4; right side fair from every configuration: True; right side shows 0, for y=0 then y=1, each x=0,x=1: [['1', '1'], ['1', '1']]
+  16x16 example; act on a linked start 00+11: S=4; right side fair from every configuration: True; right side shows 0, for y=0 then y=1, each x=0,x=1: [['1', '1'], ['1', '0']]
+9 DETERMINISTIC WORLD OF NAMES AND CALLS (D2's law, own program)
+  met 1x: S=4; second partner asked 1 shows 1 in ['1/2', '1/2'] of the runs for a=0, a=1
+  met 2x: S=4; second partner asked 1 shows 1 in ['0', '1'] of the runs for a=0, a=1
+10 FAIR COUPLE WITH S=4t (averages ZZ=ZX=XZ=t, XX=-t) plus an unknown average y of YY: which y keep all chances >= 0 after plans of n acts
+  t=1, S=4: y allowed after 0,1,2,3 acts: [('-1', '1'), ('1', '1'), ('1', '1'), ('1', '1')]
+  t=4/5, S=16/5: y allowed after 0,1,2,3 acts: [('-1', '1'), ('3/5', '1'), ('3/5', '1'), ('3/5', '1')]
+  t=3/4, S=3: y allowed after 0,1,2,3 acts: [('-1', '1'), ('1/2', '1'), ('1/2', '1'), ('1/2', '1')]
+  t=5/7, S=20/7: y allowed after 0,1,2,3 acts: [('-1', '1'), ('3/7', '1'), ('3/7', '1'), ('3/7', '1')]
+  t=7/10, S=14/5: y allowed after 0,1,2,3 acts: [('-1', '1'), ('2/5', '1'), ('2/5', '1'), ('2/5', '1')]
+  t=2/3, S=8/3: y allowed after 0,1,2,3 acts: [('-1', '1'), ('1/3', '1'), ('1/3', '1'), ('1/3', '1')]
+  t=1/2, S=2: y allowed after 0,1,2,3 acts: [('-1', '1'), ('0', '1'), ('0', '1'), ('0', '1')]
+   the same couple, one partner also asked along 60 deg from Z: chance of (yes, no) = (1 - t*(1+sqrt3)/2)/4, negative for S =4t > 2.9282 ; any direction: for S > 2sqrt2
+11 TIE  S = 3p - 7/8 (F1: a couple that meets again counts like a weighted mixture of unlinked couples)
+  quantum theory, v=1: p=1 S=17/8 predicted from p: 17/8 True
+  quantum theory, v=0; ages; positive ways: p=5/8 S=1 predicted from p: 1 True
+  locks; dial w=1 q=0: p=1 S=1 predicted from p: 17/8 False
+  dial w=0 q=1: p=5/8 S=17/8 predicted from p: 1 False
+[cpu 2.62 s; JT so far 10.85 s]
+'Ceiling.silent_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ceiling.quantum_counts' does not depend on any axioms
+'Ceiling.no_link' does not depend on any axioms
+[cpu 0.47 s; JT so far 11.32 s]
+JT/ACCOUNT0.md: OK

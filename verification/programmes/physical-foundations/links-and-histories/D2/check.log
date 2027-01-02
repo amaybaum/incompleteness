@@ -1,0 +1,54 @@
+== crowd.py
+q devices of equal contents, best mean S: 1: 4, 2: 3, 3: 3, 4: 11/4, 5: 11/4, 6: 21/8, 7: 21/8
+the same by trying every law, q=1,2: 4 3
+below 2+2/sqrt(q) for q=1..399: True
+smallest q with best mean S below 17/8: 164 ; below 2*sqrt2: 4 ; below 9/4: 42
+devices with m contents, n couples, 17/8 for all needs m >= n/256; e.g. n=2^40: at least 32 yes/no digits per device
+== calls.py
+1. S of couple 0 among three couples, all 360 orders of asking in which 0 comes before 1, and 2 with 1 first: [Fraction(4, 1)]
+   the same law without names (a stranger's call acts like the partner's): S with 0,1,2,3 strangers' calls between the two askings: ['4', '0', '2', '0']
+2. silence, two couples, all groups, orders, choices and omissions: (comparisons, differences) = (8064, 0)
+   control, r known beforehand (two bodies that met twice have r=0,h=0): (8064, 1832)
+3. how well body 1 tells the far choice a (1 = always) after n strangers' calls: ['1', '1/2', '1/2', '1/4', '1/4', '1/8', '1/8', '1/16', '1/16', '1/32', '1/32']
+4. cases where it does: given the complete configuration (b,r,h) 4 of 8; given everything but r 0 of 4
+5. notes : runs in which the far choice is read correctly: 2048 of 2048
+5. loop : runs in which the far choice is read correctly: 2048 of 2048
+== wave.py
+device used as a device: matrix [[0.25, 0.75], [0.75, 0.25]]
+body asked   0, device Z: average of product +0.5000; device mean before +0.5000, after (all answers) +0.5000; mean size of change 0.3750
+body asked 120, device Z: average of product +0.5000; device mean before +0.5000, after (all answers) +0.5000; mean size of change 0.3750
+body asked   0, device H: average of product +0.6250; device mean before +0.2500, after (all answers) +0.2500; mean size of change 0.5625
+body asked 120, device H: average of product -0.5000; device mean before +0.2500, after (all answers) +0.2500; mean size of change 0.5625
+S = 2.1250; sum of changes 1.8750; needed at least S-2 = 0.1250
+== Control.lean (core)
+'Control.marginal_A' does not depend on any axioms
+'Control.marginal_B' does not depend on any axioms
+'Control.four' does not depend on any axioms
+'Control.exposed' does not depend on any axioms
+'Control.hidden_beside_V' does not depend on any axioms
+== Budget.lean (Mathlib)
+'Budget.Law.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.Law.carried_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.loud_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.loud_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.two_listeners' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Crowd.lean (Mathlib)
+'Crowd.crowd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.shuffled' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Tensor.lean (Mathlib)
+'Tensor.family_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tensor.product_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Ceiling.lean (Mathlib)
+'Ceiling.zero_of_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ceiling.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Plane.lean (Mathlib)
+'Plane.unitary' does not depend on any axioms
+'Plane.marginals' depends on axioms: [propext]
+'Plane.four' depends on axioms: [propext]
+'Plane.plane_silent_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.plane_silent_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.linked_shows' depends on axioms: [propext, Classical.choice, Quot.sound]
+== words sorry / native_decide / axiom in the Lean files (should be none besides #print axioms)
+none
