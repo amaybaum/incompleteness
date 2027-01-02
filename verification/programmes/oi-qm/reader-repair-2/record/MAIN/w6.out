@@ -1,0 +1,2 @@
+loc_2x2x1_s0-0-4_r5R4D3_FF_2                 -> impossible | flips 8, variables 15641, clauses 890962, build 0.7s, total 24.5s
+[cpu 24.589s rc=0; MAIN used 2149.19 of 2200]

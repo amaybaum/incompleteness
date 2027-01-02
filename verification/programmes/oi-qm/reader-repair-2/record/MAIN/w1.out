@@ -1,0 +1,5 @@
+loc_2x2x1_s0-0-0_r4R3D1_FF_2                 -> impossible | flips 8, variables 5163, clauses 288270, build 0.2s, total 0.4s
+loc_2x2x1_s4-4-0_r4R3D1_FF_2                 -> impossible | flips 8, variables 5089, clauses 281806, build 0.2s, total 2.7s
+loc_2x2x1_s0-0-4_r4R3D1_FF_2                 -> impossible | flips 8, variables 5191, clauses 292274, build 0.4s, total 1.0s
+loc_2x2x1_s4-4-4_r4R3D1_FF_2                 -> impossible | flips 8, variables 5043, clauses 280414, build 0.2s, total 0.3s
+[cpu 4.599s rc=0; MAIN used 2044.42 of 2200]
