@@ -1,0 +1,23 @@
+# PRICE 2: check of ALT (own programs; ALT's not opened)
+
+**Verdict: all four points hold. The heading "simple contacts can give 2.5" is too strong: it takes a decision as well. Three things are added (marked new, or under 4).**
+
+1. **S = 2.5: confirmed.** ALL CASES: 512 plans per side with two shared pairs, maximum exactly 2.5. ALT's plan recalculated: 1, 1/2, 1/2, -1/2. Controls: no decisions 2; one pair plus blank cells 2.
+   - *Legal?* Yes, for one side alone: each step asks only the side's own cells, and the second question (x or p of cell 1; xp or xx) is compatible with the first. But the *choice* of the second question by a result isn't a simple contact. It is a decision, made by an already asked digit.
+   - *Complete?* Two asking steps are enough for two cells. A question that clashes with the first gives only a coin (PROVED). That more blank cells per side don't help is from memory.
+   - **New: a joint question is needed too.** With decisions but only questions of single cells: 2 (ALL CASES, 248 plans). A joint question on one side is enough for 2.5. So the extra comes from pair-joining *and* deciding, together.
+   - *Last round's report:* two sentences need an addition ("Bell's experiment then gives only 2", line 86; "simple contacts give at most 2", line 156): **"as long as no result decides the next question"**. No conclusion about 2.83 changes. BUILD's law may now be tested for S > 2, but only if its decision is itself a mechanism.
+   - *OI's Main:* nothing changes. Its bound 2 (Main 362-371, 394) comes from the causal cone and a common start, not from simple contacts, and it covers plans of any kind. Main 300-320 (simple-contact channels) makes no claim about S.
+2. **Two laws: confirmed** by another route (linear equations over 0/1 instead of listing). Two cells: 15 lines, 32 patterns. Three cells: 315 lines, 2 patterns. a(AB)+a(AC)+a(BC) = q is forced, and all pairs have the same q. Controls: neither q = 0 nor "sum = 0" is forced. The parity argument is right by hand: the turn on A alone carries xx, pp, yy to px, xp, yy, and its three flips add up to q. I didn't repeat four cells.
+3. **One link with S = 4: confirmed.** Least chance 0 on all 60 states. Two such links joined: -1/8 (136 of 3600 cases); control with two true pairs: 0. Halfway question: 1.2071 = (1+√2)/2. Overlap clash right by hand; the joint contradiction needs no independence (right by hand).
+   - **New:** one S = 4 link joined to one *true* pair stays at least 0. So true pairs around it don't expose it; only a second such link, an overlap or a halfway question does.
+4. **"Turns are rotations, never mirror images": right, and equivalent to the reversal** once turns of one cell are allowed (PROVED: exchanging two directions is a mirror; an odd number of flips makes it a rotation). So logically it is the same bit.
+   - *More than a restatement?* A little: it can be seen on one cell. Take a turn that exchanges x and p and leaves y. **Twice this turn: nothing changes (ordinary), or x and p are both flipped (quantum).** PROVED. That is a sharper form of the premise, but no reason for it.
+   - *The list of turns doesn't decide.* Both laws have 24 turns with the same multiplication table (calculated: same orders 1, 9, 8, 6; they are the rotations of the cube and the symmetries of a tetrahedron, known to be the same abstract group). Only the action on the three questions differs: 24 rotations, or 12 rotations and 12 mirrors.
+   - *Does OI supply it?* **Not as it stands: a new premise.** What OI has:
+     - The six link directions contain three directions that turn as a vector, and not the mirror version: "6 = T1(3) + E(2) + A1(1)" (SM 369), "n(A2) = n(T2) = 0" (SM 371). But these are directions in space, not the questions x and p of a cell.
+     - H-link takes the carrier to be "Oh-equivariant" (SM 355), so mirror images belong to its symmetry. "Never mirror images" would have to be added, or the questions must behave like an axis of rotation.
+     - The nearest candidate is the label "spin generator" (SM 440). Its link to physical spin is a hypothesis; for the free lattice it is "refuted", in a narrower form "open" (SM 440-444). Its matrices already contain the quantum sign, so using them would write it in.
+   - **New, main obstacle:** a rotation of the lattice turns *both* cells. For a pair the two mirrors then cancel, and both laws look the same (PROVED). The premise needs a turn of *one* linked cell alone. OI's symmetry doesn't give that; a contact would have to.
+
+**Limits.** Finite class of simple states with two values; more than two cells per side not checked. Expectations hashed before; all four came true. Processor time 1.3 s.

@@ -1,0 +1,8 @@
+'Two.table_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.one_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.two_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.both_occur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.definite_iff_no_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.control_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.all_pairs_alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 10.716s rc=0; LEAN used 86.67 of 270]

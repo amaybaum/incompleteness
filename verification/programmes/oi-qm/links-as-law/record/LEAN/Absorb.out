@@ -1,0 +1,15 @@
+Absorb.lean:178:16: warning: This simp argument is unused:
+  ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm ho]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Absorb.no_signals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Absorb.plans_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Absorb.example_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Absorb.example_BA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Absorb.value_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Absorb.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Absorb.control_no_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.314s rc=0; LEAN used 55.332 of 270]

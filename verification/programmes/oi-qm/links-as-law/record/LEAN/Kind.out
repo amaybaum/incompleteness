@@ -1,0 +1,6 @@
+'Kind.reversal_is_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kind.one_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kind.one_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kind.control_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kind.control_ordinary' depends on axioms: [propext, Quot.sound]
+[cpu 2.222s rc=0; LEAN used 133.92 of 270]

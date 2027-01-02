@@ -1,0 +1,4 @@
+'Odd'.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd'.odd_definite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Odd'.two_values_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.08s rc=0; LEAN used 75.954 of 270]

@@ -1,0 +1,5 @@
+'Joined.sum_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joined.agreement' depends on axioms: [propext, Quot.sound]
+'Joined.control_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joined.control_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.491s rc=0; LEAN used 129.412 of 270]

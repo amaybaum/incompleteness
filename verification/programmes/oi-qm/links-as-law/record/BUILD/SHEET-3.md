@@ -1,0 +1,1 @@
+Card 3, before calculating. Law gets one more kind: a bouncer that exchanges velocity with a half (elastic, one-to-one), because with two plain streams B1's decision can't reach a half that already passed. Expected: S = 2.5 inside the world with agreements 1, 1/2, 1/2, -1/2, additive law at most 2, far side blind. CRIT's signal: confirmed, 8 of 8 against 4 of 8.

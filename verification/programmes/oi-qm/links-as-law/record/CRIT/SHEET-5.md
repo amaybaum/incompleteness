@@ -1,0 +1,1 @@
+Card 3, before runs (paper check done first, so not blind for the algebra): all steps hold; formula becomes "at least" for plans with spoiling questions or helpers; leaves are 2^-j times simple projectors; ALT's plan gives 2.5; no random plan breaks a bound; k=1 gives 2.5858, k=4 the same as k=3.
