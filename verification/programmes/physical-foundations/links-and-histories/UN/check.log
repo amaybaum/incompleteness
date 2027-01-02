@@ -1,0 +1,45 @@
+== small.py
+1. C*C = 1: True
+2. uncopied test S = 17/8 ; return p = 1
+   X says yes share 1/2 body along 0: 1  along 120: -1/2  H average of device: 1
+   X says no  share 1/2 body along 0: -1/2  along 120: 1  H average of device: -1/2
+3. return after the crosswise look p' = 1 ; averages of H unchanged by the look: True ; with the pointer after the look: 0 0
+   return after a look at the pointer: 5/8
+4. YY in 'meet once more, ask ONE body': [0, 0, 0, 0] ; ask both: {('X', 'X'): 0, ('X', 'Z'): -4, ('Z', 'X'): 0, ('Z', 'Z'): 0}
+   the two halves YY = +1 and -1: alike apart True ; after one meeting, both asked (X,Z): -1 1
+   helper couple, partners apart, product of the two YY answers: 1 -1
+6. D1's class: p' = 5/8 + 3/8 m.alpha and S = 3p' - 7/8: True
+7. S with the partner 17/8 , with a stranger 1/4
+== All.lean (core Lean)
+'All.one_to_one' depends on axioms: [propext]
+'All.four' does not depend on any axioms
+'All.loud' does not depend on any axioms
+'All.apart_with_couple' does not depend on any axioms
+== Carry.lean
+'Carry.signed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.from_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.silence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sure_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+== D2/Crowd.lean
+'Crowd.crowd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.shuffled' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Look.lean
+'Look.tie_looked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Look.names_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Look.crowd_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Look.return_needs_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+== E1/Limit.lean, EX/Time.lean
+'E1L.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.model_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.corr_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.limit_in_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.fixed_by_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.silent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Join.lean
+'Join.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+== words that mustn't occur
+none

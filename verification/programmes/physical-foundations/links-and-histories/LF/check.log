@@ -1,0 +1,54 @@
+d0d46f6d46304190df4ee79d17e654e47ec1ba010a277691cf6bd01270d9fbe0  ACCOUNT0.md
+== audit.py
+changes q->m, m->k, q->k: 1/4 1/4 3/4 ; m sure after a start along m: True
+the two even mixtures agree in every look: True ; are the same spread: False
+their difference is a combination of looks: False
+[cpu 0.03 s; LF so far 205.08 s]
+== FH/First.lean (unchanged)
+8096134f705d3c33b4538d6a5dc0e3941f684aaa34abe39ea22389735f1c3591  -
+'First.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.28 s; LF so far 205.36 s]
+== AuditFair.lean
+'First.end_needed' does not depend on any axioms
+'First.start_needed' does not depend on any axioms
+'First.met' does not depend on any axioms
+'First.no_long_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.fair_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.41 s; LF so far 205.77 s]
+== CX/Starts.lean (unchanged)
+aa680373228d1af824174e7f77ef65bdc8976a55e48c84e7a1c53887355e6490  -
+'CX.starts_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CX.no_quantum_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.86 s; LF so far 209.63 s]
+== AuditStarts.lean
+'AuditStarts.starts_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditStarts.no_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.68 s; LF so far 211.31 s]
+== Tab.lean
+[cpu 3.13 s; LF so far 214.44 s]
+== Gone.lean
+[cpu 2.37 s; LF so far 216.81 s]
+== Mask.lean
+[cpu 1.81 s; LF so far 218.62 s]
+== Steps.lean
+[cpu 2.04 s; LF so far 220.66 s]
+== Filter.lean
+[cpu 3.52 s; LF so far 224.18 s]
+== Main.lean
+'Tab.quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.23 s; LF so far 228.41 s]
+== Model.lean
+'Tab.quantum_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.07 s; LF so far 231.48 s]
+== Sign.lean
+'Tab.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.27 s; LF so far 233.75 s]
+== Exact.lean
+'Tab.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tab.start_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tab.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tab.of_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tab.without_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.40 s; LF so far 237.15 s]
+no forbidden words
+ALL DONE

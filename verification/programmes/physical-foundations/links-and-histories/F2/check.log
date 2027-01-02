@@ -1,0 +1,34 @@
+random joint functional 0 : S = 4  weights of the two events / w: -23/28 -5/28
+random joint functional 1 : S = -13/10  weights of the two events / w: 8901/5600 -4659/5600
+random joint functional 2 : S = -1/10  weights of the two events / w: 4419/800 -729/160
+random joint functional 3 : S = 1/10  weights of the two events / w: 3693/5600 1837/5600
+random joint functional 4 : S = 7/10  weights of the two events / w: -137/7200 -1753/7200
+random joint functional 5 : S = 4/5  weights of the two events / w: 281/600 67/150
+formula weight(E)+weight(E') = w(4 - p^2 - p'^2)/4 <= w(8 - S^2)/8: exact in all six cases, complex free entries included
+one copy, 2 dark pairs: 17/6 = 2.833333333 <= largest S <= 3 = 3.000000000
+one copy, 3 dark pairs: 99/35 = 2.828571429 <= largest S <= 3 = 3.000000000
+one copy, 4 dark pairs: 577/204 = 2.828431373 <= largest S <= 17/6 = 2.833333333
+one copy, 5 dark pairs: 577/204 = 2.828431373 <= largest S <= 99/35 = 2.828571429
+one copy, 6 dark pairs: 3363/1189 = 2.828427250 <= largest S <= 577/204 = 2.828431373
+one copy, 7 dark pairs: 19601/6930 = 2.828427128 <= largest S <= 577/204 = 2.828431373
+1 imperfect pair(s), remaining darkness ratio 1/19: 4*weight = alpha^t Q(v) + gamma^t Q(|v|), checked exactly
+3 imperfect pair(s), remaining darkness ratio 1/19: 4*weight = alpha^t Q(v) + gamma^t Q(|v|), checked exactly
+3 imperfect pair(s), remaining darkness ratio 1/17: 4*weight = alpha^t Q(v) + gamma^t Q(|v|), checked exactly
+S=4 control, parts used forwards - 0 uncopied acts before the last one: no signal from any configuration
+S=4 control, parts used forwards - 1 uncopied acts before the last one: signal after ('U00',), start 00: ('right', 1, [1.0, 0.0])
+S=4 control, parts also run backwards - 0 uncopied acts before the last one: no signal from any configuration
+S=4 control, parts also run backwards - 1 uncopied acts before the last one: signal after ('V back',), start 00: ('right', 1, [1.0, 0.0])
+late change of x from 0 to 1 at y=1 (U11 U01^-1)*4 = [[0, 4, 0, 0], [4, 0, 0, 0], [0, 0, 0, 4], [0, 0, 4, 0]]
+joint functional with S=3, one copy beside one dark pair: 43046721 vectors, negative ones 0, smallest 0
+== Copies.lean
+'Copies.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.quantum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.ctx16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Closure.lean
+'Closure.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Words.lean
+'Words.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Words.idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Words.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+sorry / native_decide / axiom declarations in the Lean files: Copies.lean:0 Closure.lean:0 Words.lean:0 

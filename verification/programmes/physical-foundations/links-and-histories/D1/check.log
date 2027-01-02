@@ -1,0 +1,163 @@
+== planar2.py
+real quantum contacts of this shape (j named both ways): 16
+patterns 1024 survive two contacts 16 of them quantum contacts with rho=eta=+1: 16  quantum contact with other rho/eta: []
+(1, 1, '[[1, 0], [0, 1]]', '[[1, 0], [0, 1]]', 1, 1) -0.0 True
+(1, 1, '[[1, 0], [0, -1]]', '[[1, 0], [0, -1]]', 1, 1) -0.0 True
+(1, 1, '[[-1, 0], [0, 1]]', '[[-1, 0], [0, 1]]', 1, 1) -0.0 True
+(1, 1, '[[-1, 0], [0, -1]]', '[[-1, 0], [0, -1]]', 1, 1) -0.0 True
+(1, -1, '[[0, 1], [1, 0]]', '[[0, -1], [-1, 0]]', 1, 1) -0.0 True
+(1, -1, '[[0, 1], [-1, 0]]', '[[0, 1], [-1, 0]]', 1, 1) -0.0 True
+(1, -1, '[[0, -1], [1, 0]]', '[[0, -1], [1, 0]]', 1, 1) -0.0 True
+(1, -1, '[[0, -1], [-1, 0]]', '[[0, 1], [1, 0]]', 1, 1) -0.0 True
+(-1, 1, '[[0, 1], [1, 0]]', '[[0, 1], [1, 0]]', 1, 1) -0.0 True
+(-1, 1, '[[0, 1], [-1, 0]]', '[[0, -1], [1, 0]]', 1, 1) -0.0 True
+(-1, 1, '[[0, -1], [1, 0]]', '[[0, 1], [-1, 0]]', 1, 1) -0.0 True
+(-1, 1, '[[0, -1], [-1, 0]]', '[[0, -1], [-1, 0]]', 1, 1) -0.0 True
+(-1, -1, '[[1, 0], [0, 1]]', '[[-1, 0], [0, -1]]', 1, 1) -0.0 True
+(-1, -1, '[[1, 0], [0, -1]]', '[[-1, 0], [0, 1]]', 1, 1) -0.0 True
+(-1, -1, '[[-1, 0], [0, 1]]', '[[1, 0], [0, -1]]', 1, 1) -0.0 True
+(-1, -1, '[[-1, 0], [0, -1]]', '[[1, 0], [0, 1]]', 1, 1) -0.0 True
+[cpu 0.49 s; D1 so far 121.05 s]
+== witness.py
+patterns (j named once) 512 with an exact negative chance 504 survive 8 all survivors quantum with rho=eta=1: True
+weakest of the best violations: chance -0.32475952641916456
+[cpu 2.79 s; D1 so far 123.84 s]
+== extra.py
+reverse allowed roles exchanged survivors 8 not quantum 0
+reverse allowed fixed roles     survivors 8 not quantum 0
+no reverse      roles exchanged survivors 8 not quantum 0
+no reverse      fixed roles     survivors 8 not quantum 0
+F 1 1 v 1 S = 1+9v/8 = 2.125 | twice = nothing: True
+F 1 1 v 1 S = 1+9v/8 = 2.125 | twice = nothing: True
+F 1 -1 v 0 S = 1+9v/8 = 1.0 | twice = nothing: False
+F 1 -1 v 0 S = 1+9v/8 = 1.0 | twice = nothing: False
+F -1 1 v 0 S = 1+9v/8 = 1.0 | twice = nothing: True
+F -1 1 v 0 S = 1+9v/8 = 1.0 | twice = nothing: True
+F -1 -1 v -1 S = 1+9v/8 = -0.125 | twice = nothing: False
+F -1 -1 v -1 S = 1+9v/8 = -0.125 | twice = nothing: False
+same naming : lowest chance pair 1-3 alone -0.0000, after contacts 1-2, 2-3, 1-3 -0.0000
+pair 1-3 mirrored : lowest chance pair 1-3 alone -0.0000, after contacts 1-2, 2-3, 1-3 -0.1624
+[cpu 1.39 s; D1 so far 125.23 s]
+== kappa.py
+same roles 0 0 kappa in [1.0000, 1.0000]
+same roles 0 1 kappa in [0.6667, 1.0000]
+same roles 0 2 kappa in [0.6667, 1.0000]
+same roles 0 3 kappa in [1.0000, 1.0000]
+same roles 0 4 kappa in [0.6667, 1.0000]
+same roles 0 5 kappa in [0.6667, 1.0000]
+same roles 1 0 kappa in [0.9282, 1.0000]
+same roles 1 1 kappa in [0.9984, 1.0016]
+same roles 1 2 kappa in [0.9984, 1.0016]
+same roles 1 3 kappa in [0.9282, 1.0000]
+same roles 1 4 kappa in [0.9984, 1.0016]
+same roles 1 5 kappa in [0.9984, 1.0016]
+same roles 2 0 kappa in [0.9282, 1.0000]
+same roles 2 1 kappa in [0.9984, 1.0016]
+same roles 2 2 kappa in [0.9984, 1.0016]
+same roles 2 3 kappa in [0.9282, 1.0000]
+same roles 2 4 kappa in [0.9984, 1.0016]
+same roles 2 5 kappa in [0.9984, 1.0016]
+same roles 3 0 kappa in [1.0000, 1.0000]
+same roles 3 1 kappa in [0.6667, 1.0000]
+same roles 3 2 kappa in [0.6667, 1.0000]
+same roles 3 3 kappa in [1.0000, 1.0000]
+same roles 3 4 kappa in [0.6667, 1.0000]
+same roles 3 5 kappa in [0.6667, 1.0000]
+roles exchanged 0 0 kappa in [1.0000, 1.0000]
+roles exchanged 0 1 kappa in [0.9968, 1.0000]
+roles exchanged 0 2 kappa in [0.9968, 1.0000]
+roles exchanged 0 3 kappa in [1.0000, 1.0000]
+roles exchanged 0 4 kappa in [0.9968, 1.0000]
+roles exchanged 0 5 kappa in [0.9968, 1.0000]
+roles exchanged 1 0 kappa in [0.9968, 1.0000]
+roles exchanged 1 1 kappa in [0.9984, 1.0016]
+roles exchanged 1 2 kappa in [0.9984, 1.0016]
+roles exchanged 1 3 kappa in [0.9968, 1.0000]
+roles exchanged 1 4 kappa in [0.9984, 1.0016]
+roles exchanged 1 5 kappa in [0.9984, 1.0016]
+roles exchanged 2 0 kappa in [0.9968, 1.0000]
+roles exchanged 2 1 kappa in [0.9984, 1.0016]
+roles exchanged 2 2 kappa in [0.9984, 1.0016]
+roles exchanged 2 3 kappa in [0.9968, 1.0000]
+roles exchanged 2 4 kappa in [0.9984, 1.0016]
+roles exchanged 2 5 kappa in [0.9984, 1.0016]
+roles exchanged 3 0 kappa in [1.0000, 1.0000]
+roles exchanged 3 1 kappa in [0.9968, 1.0000]
+roles exchanged 3 2 kappa in [0.9968, 1.0000]
+roles exchanged 3 3 kappa in [1.0000, 1.0000]
+roles exchanged 3 4 kappa in [0.9968, 1.0000]
+roles exchanged 3 5 kappa in [0.9968, 1.0000]
+[cpu 0.42 s; D1 so far 125.65 s]
+== more.py
+steps 1 states 14 all on the circle True largest gap 36.87 degrees
+steps 2 states 48 all on the circle True largest gap 23.86 degrees
+steps 3 states 230 all on the circle True largest gap 6.48 degrees
+steps 4 states 1136 all on the circle True largest gap 2.32 degrees
+steps 5 states 5597 all on the circle True largest gap 0.75 degrees
+phase 0 S = 2.125000  1+9cos^2/8 = 2.125000
+phase 30 S = 1.843750  1+9cos^2/8 = 1.843750
+phase 60 S = 1.281250  1+9cos^2/8 = 1.281250
+phase 90 S = 1.000000  1+9cos^2/8 = 1.000000
+phase 180 S = 2.125000  1+9cos^2/8 = 2.125000
+[cpu 0.45 s; D1 so far 126.1 s]
+== Patterns.lean
+'only_quantum' depends on axioms: [propext, Quot.sound]
+'quantum_passes' does not depend on any axioms
+[cpu 13.78 s; D1 so far 139.88 s]
+== Steps.lean
+[cpu 23.66 s; D1 so far 163.54 s]
+'room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_table_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'real1_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'whole_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'uncopied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'model_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'model_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+== second part, run on its own (check.sh new)
+== three.py
+sign patterns 256, no negative chance after one contact: 8 [((1, 1, 1, 1, -1, -1, 1, 1), 'mirrored device'), ((1, 1, 1, -1, -1, 1, -1, -1), 'other'), ((1, 1, -1, 1, 1, -1, -1, -1), 'other'), ((1, 1, -1, -1, 1, 1, 1, 1), 'quantum'), ((-1, -1, 1, 1, 1, 1, -1, -1), 'other'), ((-1, -1, 1, -1, 1, -1, 1, 1), 'other'), ((-1, -1, -1, 1, -1, 1, 1, 1), 'other'), ((-1, -1, -1, -1, -1, -1, -1, -1), 'other')]
+mirrored device lowest chance in contact, turn, contact: (np.float64(-0.0), 'roles exchanged', 'y', 'body')
+other lowest chance in contact, turn, contact: (np.float64(-0.5), 'roles exchanged', 'z', 'device')
+other lowest chance in contact, turn, contact: (np.float64(-0.5), 'roles exchanged', 'z', 'device')
+quantum lowest chance in contact, turn, contact: (np.float64(-0.0), 'roles exchanged', 'y', 'body')
+other lowest chance in contact, turn, contact: (np.float64(-0.0), 'roles exchanged', 'y', 'body')
+other lowest chance in contact, turn, contact: (np.float64(-0.5), 'roles exchanged', 'z', 'body')
+other lowest chance in contact, turn, contact: (np.float64(-0.5), 'roles exchanged', 'z', 'body')
+other lowest chance in contact, turn, contact: (np.float64(-0.0), 'roles exchanged', 'y', 'body')
+[cpu 8.04 s; D1 so far 241.43 s]
+== loop.py
+quantum : one pair, both roles -0.000 | chain 1-2, 2-3 -0.000 | loop 1-2, 2-3, 1-3 -0.000
+mirrored device : one pair, both roles -0.000 | chain 1-2, 2-3 -0.000 | loop 1-2, 2-3, 1-3 -0.162
+[cpu 0.54 s; D1 so far 241.97 s]
+== Full.lean
+'Full.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.sure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 11.85 s; D1 so far 253.82 s]
+== Rigid.lean
+'Rigid.all_plans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigid.only_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.51 s; D1 so far 260.33 s]
+== undo.py (added after criticism, run on its own)
+random plans 4000 largest difference, in every later plan: {'yes': 0.0, 'no': 0.0, 'undo': 0.0} | plans where the world isn't quantum: 85
+S = 2.125000
+contact, contact : chance that the body, crosswise at the start, says yes along its start: world 1.0000 quantum 1.0000
+contact, device turned six times (once round), contact : chance that the body, crosswise at the start, says yes along its start: world 1.0000 quantum 1.0000
+contact, device turned 60, contact : chance that the body, crosswise at the start, says yes along its start: world 0.2500 quantum 0.7500
+[cpu 3.26 s; D1 so far 267.56 s]
+== Bridge, BridgeNote, Loop (run on their own; Rigid, Full and DX's Note compiled before)
+'Bridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 20.96 s; D1 so far 403.3 s]
+'Bridge.note_all_but_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.53 s; D1 so far 404.83 s]
+(0, 0)
+(8, 0)
+(8, 0)
+'Loop.mirrored_loop' depends on axioms: [propext, Classical.choice]
+'Loop.quantum_loop' depends on axioms: [propext, Classical.choice]
+'Loop.chain' depends on axioms: [propext, Classical.choice]
+[cpu 0.75 s; D1 so far 405.58 s]

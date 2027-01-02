@@ -1,0 +1,28 @@
+== Products.lean
+'E1P.acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1P.product_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1P.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1P.linked_signals' does not depend on any axioms
+[cpu 0.40 s; E1 so far 130.82 s]
+== reach.py
+0       amounts 2  dimensions 2 of 10  longest word needed 1  
+01FMZ   amounts 71+  dimensions 9 of 10  longest word needed 2 never seen: [{'12': '1', '03': '-1'}]
+C       amounts 1  dimensions 1 of 10  longest word needed 0  
+0C      amounts 6  dimensions 6 of 10  longest word needed 5  
+01C     amounts 9  dimensions 9 of 10  longest word needed 3 never seen: [{'23': '1', '01': '3'}]
+0CF     amounts 12  dimensions 8 of 10  longest word needed 4  
+01CF    amounts 18  dimensions 9 of 10  longest word needed 3 never seen: [{'23': '1', '01': '3'}]
+0CFZ    amounts 18  dimensions 9 of 10  longest word needed 4 never seen: [{'23': '1', '01': '3'}]
+01CZ    amounts 9  dimensions 9 of 10  longest word needed 3 never seen: [{'23': '1', '01': '3'}]
+01CFZ   amounts 18  dimensions 9 of 10  longest word needed 3 never seen: [{'23': '1', '01': '3'}]
+0CFM    amounts 431+  dimensions 10 of 10  longest word needed 4  
+01CFZM  amounts 617+  dimensions 10 of 10  longest word needed 2  
+ten amounts (0CFM): [('start', '1 0 0 0'), ('0', '1/2 0 3/2 0'), ('F', '0 1 0 0'), ('M', '1/2 1/2 0 0'), ('0C', '1/2 0 0 3/2'), ('0F', '0 1/2 0 3/2'), ('0M', '1/4 1/4 3/4 3/4'), ('0C0', '1/4 3/4 3/4 -3/4'), ('0CF', '0 1/2 3/2 0'), ('0CFM', '1/4 -1/4 3/4 3/4')]
+world silent on all product amounts: S=4 acts are +-Y(x)Y, see Products.lean
+[cpu 0.20 s; E1 so far 131.02 s]
+== Reach.lean
+'E1L.made_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.made_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 11.03 s; E1 so far 142.05 s]
+== gaps
+none

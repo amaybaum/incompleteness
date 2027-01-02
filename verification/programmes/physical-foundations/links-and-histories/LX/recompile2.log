@@ -1,0 +1,69 @@
+== FX/ClosureFull.lean [ml] sha 1fb1fbcb0b366df5
+ClosureFull.lean:209:0: warning: automatically included section variable(s) unused in theorem `ClosureFull.ind_prod`:
+  C
+  [Fintype κ]
+  [DecidableEq κ]
+  hW
+  dis
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit C [Fintype κ] [DecidableEq κ] hW dis in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ClosureFull.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 12.76 s; LX so far 271.84 s]
+exit 0
+== FX/Only.lean [ml] sha 195a2be86a845bbd
+Only.lean:1:0: error: unknown module prefix 'Tie'
+
+No directory 'Tie' or file 'Tie.olean' in the search path entries:
+SCRATCH/ml/.lake/packages/Cli/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/Qq/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/aesop/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/batteries/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/importGraph/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/mathlib/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/plausible/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/proofwidgets/.lake/build/lib/lean
+SCRATCH/ob/H/LX/tmp/FX
+SCRATCH/ob/H/LX/tmp/E1
+SCRATCH/ob/H/LX/tmp/EX
+SCRATCH/ob/H/LX/tmp/D1
+SCRATCH/ob/H/LX/tmp/D2
+SCRATCH/tools/lean/lean-4.33.0-linux/lib/lean
+[cpu 0.16 s; LX so far 272 s]
+exit 1
+== DX/Note.lean [ml] sha acb4d0367c7ebadc
+'Note.all_but_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.uncopied_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.not_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.27 s; LX so far 275.27 s]
+exit 0
+== UN/Carry.lean [ml] sha 45ff4f2541722ae8
+'Carry.signed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.from_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.silence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sure_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.93 s; LX so far 277.2 s]
+exit 0
+== UN/Join.lean [ml] sha aeb3c31f49701993
+'Join.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.43 s; LX so far 278.63 s]
+exit 0
+== UN/Look.lean [ml] sha bfaddbccb3857e81
+'Look.tie_looked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Look.names_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Look.crowd_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Look.return_needs_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.12 s; LX so far 281.75 s]
+exit 0
+== FX/General.lean [ml] sha 0a6d505a7f38dc74
+General.lean:38:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Copies.limit_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 9.76 s; LX so far 291.51 s]
+exit 0

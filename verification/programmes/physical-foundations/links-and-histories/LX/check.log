@@ -1,0 +1,503 @@
+joined from the real outputs of this session
+######## recompile.log
+== LF/Tab.lean [ml] sha 2fa0b212cda47b00
+[cpu 4.05 s; LX so far 4.05 s]
+exit 0
+== LF/Gone.lean [ml] sha 8dde9877763775cf
+[cpu 2.41 s; LX so far 6.46 s]
+exit 0
+== LF/Mask.lean [ml] sha a2f1f7a4d1d25e80
+[cpu 2.40 s; LX so far 8.86 s]
+exit 0
+== LF/Steps.lean [ml] sha 12ab3127708d82da
+[cpu 2.08 s; LX so far 10.94 s]
+exit 0
+== LF/Filter.lean [ml] sha 5fa69fc02b465b45
+[cpu 3.59 s; LX so far 14.53 s]
+exit 0
+== LF/Main.lean [ml] sha b0f7cbe5ae23e4c0
+'Tab.quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.26 s; LX so far 18.79 s]
+exit 0
+== LF/Model.lean [ml] sha 19a2b38286c77780
+== LF/Model.lean [ml] sha 19a2b38286c77780
+'Tab.quantum_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.18 s; LX so far 21.97 s]
+exit 0
+== LF/Sign.lean [ml] sha f8ce760dda0f7406
+'Tab.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.32 s; LX so far 24.29 s]
+exit 0
+== LF/Exact.lean [ml] sha e611f3a1e20650d8
+'Tab.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tab.start_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tab.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tab.of_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tab.without_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.47 s; LX so far 27.76 s]
+exit 0
+== LF/AuditFair.lean [core] sha 2ebbd6983ec972fc
+'First.end_needed' does not depend on any axioms
+'First.start_needed' does not depend on any axioms
+'First.met' does not depend on any axioms
+'First.no_long_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'First.fair_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 0.46 s; LX so far 28.22 s]
+exit 0
+== LF/AuditStarts.lean [ml] sha b18b0b8d9b5069ea
+'AuditStarts.starts_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditStarts.no_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.91 s; LX so far 30.13 s]
+exit 0
+== E1/Limit.lean [ml] sha 5199912f8a651b07
+'E1L.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.model_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.47 s; LX so far 38.6 s]
+exit 0
+== EX/Time.lean [ml] sha 9adb69f91826d4f9
+'E1L.corr_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.limit_in_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.fixed_by_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.silent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.18 s; LX so far 42.78 s]
+exit 0
+== JT/Ceiling.lean [core] sha cb77461641d2f493
+'Ceiling.silent_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ceiling.quantum_counts' does not depend on any axioms
+'Ceiling.no_link' does not depend on any axioms
+[cpu 0.51 s; LX so far 43.29 s]
+exit 0
+== D1/Patterns.lean [core] sha 3cc8206ad446ceb6
+'only_quantum' depends on axioms: [propext, Quot.sound]
+'quantum_passes' does not depend on any axioms
+[cpu 14.61 s; LX so far 57.9 s]
+exit 0
+== D1/Steps.lean [ml] sha 0d6ee8079c733761
+Steps.lean:85:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Steps.lean:87:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Steps.lean:88:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Steps.lean:85:41: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_table_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'real1_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'whole_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'uncopied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'model_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'model_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 24.14 s; LX so far 82.04 s]
+exit 0
+== F2/Copies.lean [ml] sha a5b3cd4fa2f84c2d
+Copies.lean:164:72: warning: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coef, of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_two, cons_val_three, head_cons,
+    tail_cons, empty_val', cons_val_fin_one, head_fin_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Copies.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.quantum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.ctx16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 13.26 s; LX so far 100.07 s]
+(LX restarted the queue here with a shorter list; Copies had finished, its exit line was lost)
+== D1/Rigid.lean [ml] sha 2ef3c100e7d2479a
+'Rigid.all_plans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigid.only_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.23 s; LX so far 108.3 s]
+exit 0
+== D1/Full.lean [ml] sha c5b3e16e0362d46e
+'Full.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.sure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Full.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 11.71 s; LX so far 125.08 s]
+exit 0
+== D2/Budget.lean [ml] sha 209906f78d3edc71
+'Budget.Law.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.Law.carried_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.loud_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.loud_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.two_listeners' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.31 s; LX so far 144.2 s]
+exit 0
+== F1/Tie.lean [ml] sha 5c0e7f3880803556
+'Tie.unlinked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.own_23_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.own_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.unlinked_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tie.copied' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.93 s; LX so far 153.13 s]
+exit 0
+== E2/Log.lean [core] sha a22ff4d804775154
+'Logs.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logs.one_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logs.one_observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.counts' does not depend on any axioms
+'Model.eraser' does not depend on any axioms
+'Model.sorted' does not depend on any axioms
+'Model.copy_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.undone' does not depend on any axioms
+'Settled.not_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.10 s; LX so far 157.23 s]
+exit 0
+== D2/Crowd.lean [ml] sha d167e28b078c860f
+Crowd.lean:23:0: warning: automatically included section variable(s) unused in theorem `Crowd.S_eq`:
+  [Fintype C]
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Crowd.crowd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.shuffled' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.62 s; LX so far 163.85 s]
+exit 0
+== D2/Ceiling.lean [ml] sha 3df77bdd6ab73d29
+'Ceiling.zero_of_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ceiling.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 4.05 s; LX so far 167.9 s]
+exit 0
+== F2/Closure.lean [ml] sha 21db9386a8fdf8f8
+'Closure.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 6.90 s; LX so far 174.8 s]
+exit 0
+== F1/Bridge.lean [ml] sha f0552244c399260f
+== E1/Reach.lean [ml] sha 3c116f63cf0bb4e4
+'Bridge.contact_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.H_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.S_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.back_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.back_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 20.97 s; LX so far 195.77 s]
+exit 0
+== F1/Chain.lean [ml] sha 1e176f8716298b2e
+Reach.lean:1:0: error: unknown module prefix 'Time'
+
+No directory 'Time' or file 'Time.olean' in the search path entries:
+SCRATCH/ml/.lake/packages/Cli/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/Qq/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/aesop/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/batteries/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/importGraph/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/mathlib/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/plausible/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/proofwidgets/.lake/build/lib/lean
+SCRATCH/ob/H/LX/tmp/E1
+SCRATCH/ob/H/LX/tmp/E1
+SCRATCH/tools/lean/lean-4.33.0-linux/lib/lean
+[cpu 0.15 s; LX so far 195.92 s]
+exit 1
+== E1/Products.lean [core] sha 9c00599b73bb42e2
+'E1P.acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1P.product_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1P.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1P.linked_signals' does not depend on any axioms
+[cpu 0.47 s; LX so far 196.39 s]
+exit 0
+Chain.lean:46:71: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Chain.lean:46:71: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Bridge.yes_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.S_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.S_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.above_iff_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.no_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 7.96 s; LX so far 204.35 s]
+exit 0
+== E1/Reach.lean [ml] sha 3c116f63cf0bb4e4
+'E1L.made_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.made_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 11.54 s; LX so far 225.59 s]
+exit 0
+######## recompile2.log
+== FX/ClosureFull.lean [ml] sha 1fb1fbcb0b366df5
+ClosureFull.lean:209:0: warning: automatically included section variable(s) unused in theorem `ClosureFull.ind_prod`:
+  C
+  [Fintype κ]
+  [DecidableEq κ]
+  hW
+  dis
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit C [Fintype κ] [DecidableEq κ] hW dis in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ClosureFull.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 12.76 s; LX so far 271.84 s]
+exit 0
+== FX/Only.lean [ml] sha 195a2be86a845bbd
+Only.lean:1:0: error: unknown module prefix 'Tie'
+
+No directory 'Tie' or file 'Tie.olean' in the search path entries:
+SCRATCH/ml/.lake/packages/Cli/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/Qq/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/aesop/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/batteries/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/importGraph/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/mathlib/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/plausible/.lake/build/lib/lean
+SCRATCH/ml/.lake/packages/proofwidgets/.lake/build/lib/lean
+SCRATCH/ob/H/LX/tmp/FX
+SCRATCH/ob/H/LX/tmp/E1
+SCRATCH/ob/H/LX/tmp/EX
+SCRATCH/ob/H/LX/tmp/D1
+SCRATCH/ob/H/LX/tmp/D2
+SCRATCH/tools/lean/lean-4.33.0-linux/lib/lean
+[cpu 0.16 s; LX so far 272 s]
+exit 1
+== DX/Note.lean [ml] sha acb4d0367c7ebadc
+'Note.all_but_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.uncopied_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Note.not_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.27 s; LX so far 275.27 s]
+exit 0
+== UN/Carry.lean [ml] sha 45ff4f2541722ae8
+'Carry.signed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.from_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.silence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sure_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.93 s; LX so far 277.2 s]
+exit 0
+== UN/Join.lean [ml] sha aeb3c31f49701993
+'Join.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.43 s; LX so far 278.63 s]
+exit 0
+== UN/Look.lean [ml] sha bfaddbccb3857e81
+'Look.tie_looked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Look.names_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Look.crowd_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Look.return_needs_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 3.12 s; LX so far 281.75 s]
+exit 0
+== FX/General.lean [ml] sha 0a6d505a7f38dc74
+General.lean:38:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Copies.limit_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 9.76 s; LX so far 291.51 s]
+exit 0
+######## recompile3.log
+== D1/Bridge.lean [ml] sha ef9fc0fefa7ae2d3
+Bridge.lean:208:147: warning: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [none_eq W g, r, update_self, update_of_ne g, update_of_ne g.symm, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, F, Full.B, v, cond_true, cond_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Bridge.lean:296:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Bridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 23.79 s; LX so far 341.01 s]
+exit 0
+== D1/BridgeNote.lean [ml] sha c75cb27e45be2152
+'Bridge.note_all_but_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.71 s; LX so far 342.72 s]
+exit 0
+== D1/Loop.lean [core] sha 83b469cd203ee3a0
+(0, 0)
+(8, 0)
+(8, 0)
+'Loop.mirrored_loop' depends on axioms: [propext, Classical.choice]
+'Loop.quantum_loop' depends on axioms: [propext, Classical.choice]
+'Loop.chain' depends on axioms: [propext, Classical.choice]
+[cpu 1.15 s; LX so far 343.87 s]
+exit 0
+######## BridgeFree.out
+== LX/BridgeFree.lean [Mathlib 4.33] sha 148bb5e4970b213a
+BridgeFree.lean:1:0: warning: 
+'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by
+
+import Mathlib.Analysis.Real.Sqrt
+BridgeFree.lean:45:107: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeFree.lean:45:107: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'LXBridge.bridge0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LXBridge.three_bodies' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.97 s; LX so far 373.12 s]
+exit 0
+######## BridgeLossy.out
+== LX/BridgeLossy.lean [Mathlib 4.33] sha 359641218056caed
+'LXLossy.lossy' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.00 s; LX so far 381.12 s]
+exit 0
+######## ExampleD2.out
+== LX/ExampleD2.lean [Mathlib 4.33] sha a29c548b4f303f3d
+'Ceiling.product_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.44 s; LX so far 310.53 s]
+exit 0
+######## Examples.first.out
+== LX/Examples.lean [Mathlib 4.33] sha 9aca695968078570
+line 5: 23447 Killed                  timeout 100 "$@"
+[cpu 14.08 s; LX so far 305.59 s]
+exit 137
+######## Examples.out
+== LX/Examples.lean [Mathlib 4.33] sha 867305bb6e21d7e1
+'ClosureFull.sums_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureFull.sums_dark' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.50 s; LX so far 308.09 s]
+exit 0
+######## JoinSeen.out
+== LX/JoinSeen.lean [Mathlib 4.33] sha 7614724447317ab7
+'Join.limit_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.00 s; LX so far 315.38 s]
+exit 0
+######## LinkD2.out
+== LX/LinkD2.lean [Mathlib 4.33] sha b8a8606f70f703ae
+'Budget.silent_no_dice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.dice_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.09 s; LX so far 244 s]
+exit 0
+######## LinkF2.first.out
+== LX/LinkF2.lean [Mathlib 4.33] sha ecca9b4f1f3f29c8
+LinkF2.lean:18:14: error: failed to synthesize
+  Decidable
+    (∀ (i j : Fin 4),
+      ∑ h, ∑ k, sg (ans i h) * N16 h k * sg (ans j k) =
+        !![25600, 0, 17920, 17920; 0, 25600, 17920, -17920; 17920, 17920, 25600, 0; 17920, -17920, 0, 25600] i j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'Copies.disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.meets_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[cpu 13.81 s; LX so far 138.89 s]
+exit 1
+######## LinkF2.killed.out
+== LX/LinkF2.lean [Mathlib 4.33] sha e27ab32619a25c92
+line 5: 21985 Killed                  timeout 100 "$@"
+[cpu 15.06 s; LX so far 259.06 s]
+exit 137
+######## LinkF2.out
+== LX/LinkF2.lean [Mathlib 4.33] sha a9e7fbf942a0fe67
+'Copies.disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 1.84 s; LX so far 317.22 s]
+exit 0
+######## LinkTie.out
+== LX/LinkTie.lean [Mathlib 4.33] sha 50fc389230af133f
+LinkTie.lean:13:51: warning: Unused tactic linter: `done` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LinkTie.lean:14:40: warning: Unused tactic linter: `done` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LinkTie.lean:15:6: warning: Unused tactic linter: `(norm_num [av, cc, hf, zz]; done)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LinkTie.lean:16:6: warning: Unused tactic linter: `(intro k _; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+LinkTie.lean:15:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+LinkTie.lean:16:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Tie.own_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.20 s; LX so far 213.9 s]
+exit 0
+######## Made.out
+== LX/Made.lean [Mathlib 4.33] sha 8526fdeb388b39c4
+'E1L.made_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.made_model_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.made_model_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.aQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.bQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.38 s; LX so far 241.91 s]
+exit 0
+######## Model145.out
+== LX/Model145.lean [Mathlib 4.33] sha d1c02a9aa924f065
+'Copies.r16_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.meets_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_partner_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 2.85 s; LX so far 313.38 s]
+exit 0
+######## Silent.out
+== LX/Silent.lean [Mathlib 4.33] sha 5d9422a1d2e8ca6e
+Silent.lean:11:14: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'E1L.seenA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.seenB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.silent_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 5.34 s; LX so far 209.69 s]
+exit 0
+######## loop_check.out
+mirrored after 1, 2, 3 contacts: [0.0, 0.015625, -0.162379763]  -3*sqrt(3)/32 = -0.162379763
+quantum  after 1, 2, 3 contacts: [0.0, 0.015625, 0.0]  -3*sqrt(3)/32 = -0.162379763
+[cpu 0.45 s; LX so far 381.57 s]
+######## copies identical with the authors' files now:
+same D1/Bridge.lean
+same D1/BridgeNote.lean
+same D1/Full.lean
+same D1/Loop.lean
+same D1/Patterns.lean
+same D1/Rigid.lean
+same D1/Steps.lean
+same D2/Budget.lean
+same D2/Ceiling.lean
+same D2/Crowd.lean
+same DX/Note.lean
+same E1/Limit.lean
+same E1/Products.lean
+same E1/Reach.lean
+same E2/Log.lean
+same EX/Time.lean
+same F1/Bridge.lean
+same F1/Chain.lean
+same F1/Tie.lean
+same F2/Closure.lean
+same F2/Copies.lean
+same FX/ClosureFull.lean
+same FX/General.lean
+same FX/Only.lean
+same JT/Ceiling.lean
+same LF/AuditFair.lean
+same LF/AuditStarts.lean
+same LF/Exact.lean
+same LF/Filter.lean
+same LF/Gone.lean
+same LF/Main.lean
+same LF/Mask.lean
+same LF/Model.lean
+same LF/Sign.lean
+same LF/Steps.lean
+same LF/Tab.lean
+same UN/Carry.lean
+same UN/Join.lean
+same UN/Look.lean

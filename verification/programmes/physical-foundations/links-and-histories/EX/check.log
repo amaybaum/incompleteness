@@ -1,0 +1,89 @@
+== own.py
+A. E2's numbers from the pair's correlation table (no amplitudes). Way axis z; old question at angle 60: cos=1/2, sin^2=3/4
+  p: run back 1 | copied 5/8 | phase 180 1/4 | cos 3/5 17/20 | overlaps 3/5; 9/25; 27/125: 17/20 19/25 353/500
+  v = 1 averages 1 1/2 3/4 0 S = 9/4
+  v = 8/9 averages 1 1/2 2/3 0 S = 13/6
+  v = 2/3 averages 1 1/2 1/2 0 S = 2
+  v = 3/5 averages 1 1/2 9/20 0 S = 39/20
+  sorted at right angles: old answer 1 and 1/4 ; sorted by way:  3/4 1/4
+  E2's theorem quantity V (average of s*x) in the row 'partial record 3/5': 7/10 , D = 4/5, V^2+D^2 = 113/100 ; device kept: V = 1/4 D = 1:  17/16
+  coin turns by 180, unused: 5/8 | the same coin used to turn back: 1
+B. a finite store of the phase. E2's hand with N=7 positions, v=8/9 (float): one turn keeps 0.8889 ; n turns keep v^n: [0.8889, 0.7901, 0.6243, 0.3897] ; cos(pi/7) = 0.901
+   exact cycle of N positions: turn by k/N of a circle keeps everything for ever; any other angle doesn't (roots of unity, proof in REPORT)
+C. 'sum at the port, no run lost, even split' with amounts = chances: both exits (x+y)/2, count = amount
+   lost in none of 25 cases: True ; square? w(2)= 2 instead of 4w(1)=4; parallelogram rule holds: False
+D. S=4 with amounts on pairs of ways, nothing lost in any of the four contexts (the U_xy of LIT, as acts on Z^4)
+   each act twice = nothing, symmetric (so it loses nothing), exchangeable within its context: True
+   start 00: averages 1 1 1 -1 S = 4
+   own averages, all four single starts: all zero: True
+   start 00+11: B's average for y=1, x=0 and 1: 1 -1  -> a message; 'silent for EVERY amount' fails
+E. fixed, exchangeable acts, nothing lost, all one-question counts >= 0, and yet S=4, if 'no negative count' is asked only there
+   16 counts: ['0', '1/2'] S = 4 | own counts {'1/2'}
+   A's part split three ways (untouched, A0, A1) and recombined, B asked B0, exit -: w = -2 (negative: this LOCAL port is what forbids it)
+== E2 Log.lean
+'Logs.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logs.one_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logs.one_observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.counts' does not depend on any axioms
+'Model.eraser' does not depend on any axioms
+'Model.sorted' does not depend on any axioms
+'Model.copy_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.undone' does not depend on any axioms
+'Settled.not_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+== E2 Small.lean
+'Divide.formal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divide.formal_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divide.real_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trade.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trade.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Third.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Third.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Check.lean (EX)
+'Clock.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clock.unheard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clock.observer'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Throw.throw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Throw.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Throw.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Throw.asked_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two.three_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Box.observer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Box.four' depends on axioms: [propext, Classical.choice]
+'Slant.slanted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Key.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+== E1 Recomb.lean
+'E1.three_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.same_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.tokens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.bad_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+== E1 Common.lean
+'E1C.always' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1C.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1C.box_has_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1C.memory_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1C.memory_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+== E1 Bits.lean
+'E1B.counts' does not depend on any axioms
+'E1B.one_to_one' does not depend on any axioms
+'E1B.indivisible' does not depend on any axioms
+== E1 Limit.lean
+'E1L.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.model_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+== E1 Settings.lean
+../E1/Settings.lean:39:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'E1L.one_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Time.lean (EX)
+'E1L.corr_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.limit_in_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.fixed_by_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1L.silent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+== sorry, native_decide, axiom in the Lean files:
+none
