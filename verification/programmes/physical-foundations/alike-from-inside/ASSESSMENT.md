@@ -128,7 +128,7 @@ Your broad hypothesis says: the states available to inhabitants are classes of r
 | **Supplied, essential** | half-known start, kept note | wiping; stock* | names, keys, "otherwise nothing happens"; stock* | endless counting, a stock* of age 0, marks act only at age 0, nobody has the backward act | tape and switch | coins, contents | wave law, balance |
 
 \* *The stock is essential only for the quantum numbers. Likeness holds with any stock.*
-*Also supplied, and essential:* remade answers: the table, in the law's dice, and a reader outside the matter. Square world: link, far flip, fresh digits, a balanced and exclusive start. Hidden partner: the quantum rules, the act J, a wiping rule. Friction: friction, zero temperature, the quantum numbers, a final look.
+*Also supplied, and essential:* remade answers: the table, in the law's dice, and a reader outside the matter. Square world: link, far flip, fresh digits, a balanced and exclusive start. Hidden partner: the quantum rules, the act J, a wiping rule. Friction: the energy of contact, zero temperature, the quantum numbers, contacts switched from outside, and a last look that tells the two ends of an axis apart.
 
 **Three origins (your mandatory criterion)**, for the restriction in question. + supported, − excluded, ? unresolved.
 
@@ -158,7 +158,7 @@ Your broad hypothesis says: the states available to inhabitants are classes of r
 | Lossy marks | different spreads; the old mark is gone | the three mixtures never differ | the tables are closed under contacts [Lean] |
 | Friction to an axis | the arrow moves to an axis | held devices: nothing; a recoiling one: the difference | half spheres can't see what opposite arrows share |
 | Locks | every old mark still exists | either the note or the old mark | keys don't depend on marks |
-| Ages | the same | the same | served bodies are never read again [Lean] |
+| Ages | every old mark still exists | either the note or the old mark | served bodies are never read again [Lean] |
 | Tape world | the switch's effect exists, covered by a digit | X stays open | each digit is used once |
 | Remade answers | an unused reading moves the spread by 5/16 | three averages | these three are closed |
 | Two heaps | each body's handedness | only whether two are equal | single bodies can't show it |
@@ -295,7 +295,7 @@ Both come before the sign and the limit of S. A complete observer made of the wo
 
 **Asked of you**
 - (a) Rank 1, then rank 2: yes or no.
-- (b) A limit. This round used about half of its computing allowance; what is left, about 2,400 seconds and 5 check starts, should be enough for both. This is an estimate from this round's counting tasks.
+- (b) A limit. This round used about half of its computing allowance; what is left, about 2,400 seconds and 4 check starts, should be enough for both. This is an estimate from this round's counting tasks.
 - (c) Whether a human specialist may be asked to read the theorems.
 
 Rank 1 can end in three ways: only quantum theory is left; a rival is left and shows which demand is missing; or neither is settled within the limit. Nothing of this has been started.
@@ -332,8 +332,8 @@ Rank 1 can end in three ways: only quantum theory is left; a rival is left and s
 28. **Most promising next investigation?** Rank 1 of section H, followed by Bell violations and Feynman histories.
 
 ## Resources and limits
-- *Computing:* About 2,490 of 4,925 seconds, by participant in `cpu-summary.txt`. *Automatic checks:* 3 of 8 starts, the final commit included. At most nine participants at a time, apart from about one minute with ten, which was noticed and corrected.
-- *What "first test passed" means:* directions 0°, 60°, 120° with six places. No such own-contents world was shown with free turning or weak readings. The value 17/8 is computed from the quantum rules; nobody here looked up an experiment. In all worlds someone outside chooses which bodies meet.
+- *Computing:* About 2,490 of 4,925 seconds, by participant in `cpu-summary.txt`. *Automatic checks:* 4 of 8 starts, the final commits included. At most nine participants at a time, apart from about one minute with ten, which was noticed and corrected.
+- *What "first test passed" means:* directions 0°, 60°, 120° with six places. No world with own contents was shown to pass with free turning or weak readings. The value 17/8 is computed from the quantum rules; nobody here looked up an experiment. In all worlds someone outside chooses which bodies meet.
 - *Interruption:* a usage limit stopped seven participants at once; no files were lost.
 - *Stopped early:* further mechanisms of protection inside single bodies, after the uncopied test excluded the whole class; further search for a law with sharpness limits.
 - *Scope:* "no example found" refers to the worlds named in the reports and to what is published as far as we looked.

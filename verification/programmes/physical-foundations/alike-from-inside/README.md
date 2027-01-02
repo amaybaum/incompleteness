@@ -4,7 +4,7 @@
 
 **Question.** Can an underlying physical law naturally make genuinely different hidden distributions look alike to every observer built from the same matter, and also give the odd quantum sign?
 
-**Result.** Read `ASSESSMENT.md`. In short: different hidden distributions can look alike to everybody inside, in explicit worlds, but the reason is supplied in each of them. That alone selects nothing. Worlds in which each body has its own hidden contents fail already with one body and one device. No law without the quantum wave passes all tests.
+**Result.** Read `ASSESSMENT.md`. In short: different hidden distributions can look alike to everybody inside, in explicit worlds, but the reason is supplied in each of them. That alone selects nothing. Worlds in which each body has its own hidden contents fail already with one body, one device and a helper, if a reading that nobody copied counts as in quantum theory. Of the laws we examined, none passes all tests without the quantum wave put in; no general proof excludes one.
 
 | Folder | What is in it |
 |---|---|
