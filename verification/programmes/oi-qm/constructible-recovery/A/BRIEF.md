@@ -1,0 +1,3 @@
+# A · Physical recovery of exported information
+
+Start with the second stationary location six sites right at ticks 4 and 22 under the qualified 48-tick request. Check the native coordinates carefully. Can inhabitants intercept, time, retain, deliver, compare and use both actual bits? Require a physical effect or a sharp obstruction. Vary stationary, moving, delayed, distributed and cooperative collections. Account for back-action, local service, previous histories, nearby material and the next frame. Seek the smallest intervention and controls for missed marks, replacement inputs and previous waste. Separate terminal success from repeated service and actual manufacture. Identify an invariant or a concrete raw update that Lean can check.

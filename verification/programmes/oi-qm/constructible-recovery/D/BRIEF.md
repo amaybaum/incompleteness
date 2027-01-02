@@ -1,0 +1,3 @@
+# D · Preparations and operational equivalence
+
+Compare independent and shared mask histories, correlated alternatives and selection on formation, maintenance and observations. Give decisive tests under repetition, feedback and access to records. Separate physical preparation from imported ensembles. Work backwards from the assisted full-archive task and forwards from preparation deficit. Test exact and approximate block simulation separately. Recheck the prior upper construction and lower bound, pursue Lean proof of substantive finite steps, and look for equality and strict separation in wider classes. Identify what still needs a physical implementation, a measure or an analytical proof.
