@@ -1,0 +1,8 @@
+M 3 guaranteed to 4  first failure: min 8  quarter 24  median 40  three quarters 56  none within 400 : 0 of 400
+M 7 guaranteed to 8  first failure: min 20  quarter 64  median 88  three quarters 116  none within 600 : 0 of 200
+M 15 guaranteed to 16  first failure: min 80  quarter 160  median 204  three quarters 244  none within 900 : 0 of 100
+M 31 guaranteed to 32  first failure: min 184  quarter 384  median 432  three quarters 540  none within 1200 : 0 of 60
+
+real	0m3.957s
+user	0m2.658s
+sys	0m0.131s

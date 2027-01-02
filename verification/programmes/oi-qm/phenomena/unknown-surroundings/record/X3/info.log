@@ -1,0 +1,13 @@
+rho 0.1 T 16 window 1 earlier bits 0 later bits 0 gap 4 samples 4194304: known 0.9672 | unknown 0.4682 (se 0.0004) .. 0.4694 | guess right 0.8487 | histories 4764
+rho 0.1 T 20 window 1 earlier bits 0 later bits 0 gap 4 samples 4194304: known 0.9762 | unknown 0.4718 (se 0.0004) .. 0.4779 | guess right 0.8484 | histories 33867
+rho 0.03 T 16 window 1 earlier bits 0 later bits 0 gap 4 samples 4194304: known 0.8595 | unknown 0.3568 (se 0.0004) .. 0.3572 | guess right 0.8257 | histories 1835
+rho 0.5 T 12 window 1 earlier bits 0 later bits 0 gap 4 samples 4194304: known 0.8438 | unknown 0.1574 (se 0.0003) .. 0.1575 | guess right 0.7056 | histories 512
+rho 0.1 T 8 window 9 earlier bits 0 later bits 0 gap 4 samples 8388608: known 0.9239 | unknown 0.4733 (se 0.0003) .. 0.5106 | guess right 0.8492 | histories 442286
+rho 0.1 T 12 window 1 earlier bits 1 later bits 0 gap 4 samples 4194304: known 0.9393 | unknown 0.3705 (se 0.0004) .. 0.3705 | guess right 0.8011 | histories 442
+rho 0.1 T 12 window 1 earlier bits 2 later bits 0 gap 4 samples 4194304: known 0.9391 | unknown 0.3694 (se 0.0004) .. 0.3700 | guess right 0.8009 | histories 445
+rho 0.1 T 12 window 1 earlier bits 0 later bits 2 gap 4 samples 4194304: known 0.9093 | unknown 0.3748 (se 0.0004) .. 0.3751 | guess right 0.7826 | histories 867
+rho 0.1 T 16 window 1 earlier bits 3 later bits 0 gap 4 samples 4194304: known 0.9660 | unknown 0.3826 (se 0.0004) .. 0.3835 | guess right 0.8041 | histories 4726
+rho 0.1 T 16 window 1 earlier bits 1 later bits 0 gap 12 samples 4194304: known 0.9673 | unknown 0.4684 (se 0.0004) .. 0.4693 | guess right 0.8490 | histories 4792
+rho 0.1 T 24 window 1 earlier bits 0 later bits 0 gap 4 samples 8388608: known 0.9806 | unknown 0.4692 (se 0.0003) .. 0.4861 | guess right 0.8458 | histories 201614
+rho 0.1 T 8 window 1 earlier bits 0 later bits 0 gap 4 samples 8388608: known 0.8575 | unknown 0.3789 (se 0.0003) .. 0.3790 | guess right 0.8374 | histories 32
+rho 0.1 T 16 window 1 earlier bits 0 later bits 3 gap 4 samples 4194304: known 0.9495 | unknown 0.3853 (se 0.0004) .. 0.3876 | guess right 0.7854 | histories 9950

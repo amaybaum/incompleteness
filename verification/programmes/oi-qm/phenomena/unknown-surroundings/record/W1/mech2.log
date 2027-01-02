@@ -1,0 +1,8 @@
+pairs 168
+   (0, 0, 'all leaves') 32
+   (1, 0, 'all leaves') 34
+   (1, 1, 'all leaves') 34
+   (2, 0, 'all leaves') 34
+   (2, 1, 'all leaves') 34
+pair + far mover (kind of pair, endless source afterwards?): {}
+{}

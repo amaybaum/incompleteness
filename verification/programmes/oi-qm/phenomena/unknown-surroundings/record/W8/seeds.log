@@ -1,0 +1,16 @@
+rho 0.004 seed 0 distance 70 (rho*D 0.28): reader active in 0 of 20 worlds, median tick -1 (range -1..-1), wall first 0, T 2000
+rho 0.004 seed 6 distance 70 (rho*D 0.28): reader active in 1 of 20 worlds, median tick 550 (range 550..550), wall first 1, T 2000
+rho 0.004 seed 10 distance 70 (rho*D 0.28): reader active in 14 of 20 worlds, median tick 450 (range 400..500), wall first 0, T 2000
+rho 0.004 seed 14 distance 70 (rho*D 0.28): reader active in 20 of 20 worlds, median tick 400 (range 350..450), wall first 0, T 2000
+rho 0.004 seed 18 distance 70 (rho*D 0.28): reader active in 20 of 20 worlds, median tick 400 (range 350..450), wall first 0, T 2000
+rho 0.004 seed 24 distance 70 (rho*D 0.28): reader active in 20 of 20 worlds, median tick 400 (range 350..400), wall first 0, T 2000
+rho 0.002 seed 0 distance 70 (rho*D 0.14): reader active in 0 of 16 worlds, median tick -1 (range -1..-1), wall first 0, T 2000
+rho 0.002 seed 10 distance 70 (rho*D 0.14): reader active in 4 of 16 worlds, median tick 750 (range 650..900), wall first 0, T 2000
+rho 0.002 seed 16 distance 70 (rho*D 0.14): reader active in 15 of 16 worlds, median tick 600 (range 550..750), wall first 0, T 2000
+rho 0.002 seed 22 distance 70 (rho*D 0.14): reader active in 16 of 16 worlds, median tick 550 (range 450..650), wall first 0, T 2000
+rho 0.002 seed 28 distance 70 (rho*D 0.14): reader active in 16 of 16 worlds, median tick 500 (range 450..600), wall first 0, T 2000
+rho 0.002 seed 36 distance 70 (rho*D 0.14): reader active in 16 of 16 worlds, median tick 450 (range 400..500), wall first 0, T 2000
+rho 0.001 seed 12 distance 70 (rho*D 0.07): reader active in 0 of 12 worlds, median tick -1 (range -1..-1), wall first 0, T 2000
+rho 0.001 seed 16 distance 70 (rho*D 0.07): reader active in 0 of 12 worlds, median tick -1 (range -1..-1), wall first 0, T 2000
+rho 0.001 seed 20 distance 70 (rho*D 0.07): reader active in 4 of 12 worlds, median tick 900 (range 800..950), wall first 1, T 2000
+rho 0.001 seed 26 distance 70 (rho*D 0.07): reader active in 12 of 12 worlds, median tick 750 (range 700..900), wall first 0, T 2000

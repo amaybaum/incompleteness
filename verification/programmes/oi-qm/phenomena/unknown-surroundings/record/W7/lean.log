@@ -1,0 +1,5 @@
+'Waves.wave_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waves.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waves.box_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waves.corner_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waves.line_resists' depends on axioms: [propext, Classical.choice, Quot.sound]

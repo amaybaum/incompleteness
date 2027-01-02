@@ -1,0 +1,22 @@
+ok   block: observer has 58 cells
+ok   block: slice 4 of s = b in all 1500 random surroundings, both values of b
+ok   block: partner has the same observer start except b
+ok   block: slices 1, 2, 3 of the partner equal everywhere in space except at n
+ok   block: partner of the partner is the start
+ok   block: b is visible again in slice 4 (s differs)
+ok   block: fixed n, the state of s at slice 2 is b or not b according to n
+ok   control: one ring cell unknown (0,1,1): right in 0.87 only
+ok   control: plug 0 instead of 1 in slice 1: still returned, but never lost (slice 2 of s is b)
+ok   endless ring: s = b, b', b+h1, b'+h0, b, ... at all 200 ticks, 240 stored bits, random outside
+ok   endless ring: opposite bits, other outside: observer the same at every slice 1, 2, 3 mod 4, different at 0 mod 4
+ok   warning control: the cell above n carries the same key; an observer that knows its start value never loses b
+ok   control: one wrong ring cell spoils the return
+ok   box: certificate in 0.1883 of the runs (3/16 = 0.1875), 0 wrong of 1130; without certificate right in 0.56
+ok   box: certificate chance the same for both bits (0.189, 0.188)
+ok   box: loss exact at slices 1, 2, 3 (pairing, all runs)
+ok   box: exact count 6 of 32
+ok   lane: after tick 12 the word at height L+1 = the word at height 0, L+1 ticks later, for all 256 hidden contents
+ok   lane: one bit is in the observer at four slices only, e-1, e and e+5, e+6, for every content (e between 62 and 66: hidden signals delay the word)
+ok   Lean: 13 theorems, standard axioms only
+13 s
+all as expected

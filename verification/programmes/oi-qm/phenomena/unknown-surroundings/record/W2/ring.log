@@ -1,0 +1,9 @@
+dev 1 rho 0.05 T 6000 NX 8 mode 4 D 99999 : q10 266 median 1705 q90 3722  survived 3/64  median*rho 85.250
+dev 1 rho 0.02 T 6000 NX 8 mode 4 D 99999 : q10 1626 median 4261 q90 1000000000000000000  survived 24/64  median*rho 85.220
+dev 1 rho 0.02 T 3000 NX 8 mode 0 D 0 : q10 2 median 14 q90 107  survived 0/64  median*rho 0.280
+dev 1 rho 0.02 T 6000 NX 8 mode 4 D 300 : q10 861 median 1606 q90 2818  survived 0/64  median*rho 32.120
+dev 0 rho 0.02 T 600 NX 14 mode 0 D 0 : q10 7 median 25 q90 25  survived 0/64  median*rho 0.500
+
+real	0m23.131s
+user	0m23.103s
+sys	0m0.024s

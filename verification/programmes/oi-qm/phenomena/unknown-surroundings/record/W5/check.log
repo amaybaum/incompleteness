@@ -1,0 +1,14 @@
+ok   closed field against the stepped line, 10 pairs of words 26730 cells
+ok   control: field of another word does not fit
+ok   keep and use, all 64 words of 6 bits, random outside; Q 4
+ok   keep and use, all 64 words of 6 bits, random outside; Q 5
+ok   keep and use, all 64 words of 6 bits, random outside; Q 8
+ok   64 random words of 12 bits
+ok   control: without the copy from below the answers fail
+ok   control: without the source they fail
+ok   control: copy in the other class fails
+ok   control: one ring column random, fails
+ok   Q = 3 fails (theorem asks Q >= 4)
+ok   erased: field within 8 cells of the source is the lone field
+ok   the train above depends on the up word only, the train below on the down word only; different words give different trains 63 63
+all as expected

@@ -1,0 +1,9 @@
+density 0.008 : wrong cells / density at tick 3 = 3.61 ; tick at which 10 % are wrong [np.int64(70), np.int64(70)]
+density 0.004 : wrong cells / density at tick 7 = 3.8 ; tick at which 10 % are wrong [np.int64(177), np.int64(172)]
+density 0.002 : wrong cells / density at tick 15 = 3.93 ; tick at which 10 % are wrong [np.int64(425), np.int64(405)]
+exponent between neighbours [1.32, 1.25]
+all as expected
+
+real	0m24.154s
+user	0m14.648s
+sys	0m0.070s

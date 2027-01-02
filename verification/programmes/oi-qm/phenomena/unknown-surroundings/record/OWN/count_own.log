@@ -1,0 +1,7 @@
+signals of the right class: 24 of 24 words (10 + 10 places, spacings 4, 6, 10) give height = from above - from below; outside random
+control, other classes of ticks: law fails in 11 of 12
+all as expected
+
+real	0m2.122s
+user	0m2.165s
+sys	0m0.188s

@@ -1,0 +1,4 @@
+'Front.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front.seed_never_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front.flat_front_stands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Front.wakes' depends on axioms: [propext, Classical.choice, Quot.sound]

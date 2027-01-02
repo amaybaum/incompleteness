@@ -1,0 +1,12 @@
+ok   mirror world: exactly reversed by the inverse map, 4 random starts
+ok   mirror world: d(2t+6)=n(t), d(2t+7)=d(t) for all late t: every past pair is seen again at twice its time, without end; no other shift fits
+ok   control: without the mirror nothing returns (no shift fits)
+ok   one flipped far message bit: the register differs at ticks [41, 87, 180, 366, 738, 1482] and at no other tick up to 1899
+ok   places n..2n-1 bring every old bit exactly once and as many new ones: the window law is met with equality
+ok   all 16 machines with 2 states: distinguishable histories / (|O| |I|^L) at most 1, reached
+ok   all 729 machines with 3 states, friendliest law: lasting with a chance that does not fade iff a universal state is reachable (207 do)
+ok   background: every cell has 2, 3 or 4 unlike neighbours (so it runs unchanged); line of 46 cells, box (12, 8, 20), periodic
+ok   random message on the line runs unchanged for 276 ticks; the window z=8 shows it at three cells, delays 0, 11, 20 ticks
+ok   control: two extra wrong cells destroy the picture
+ok   reader with the word w(2t)=a(t), w(2t+1)=w(t): 40 readings right, contact silent otherwise; bit a(1) read at places 2, 5, 11, 23
+all as expected

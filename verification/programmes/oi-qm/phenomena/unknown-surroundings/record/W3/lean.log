@@ -1,0 +1,8 @@
+'Reach.out_of_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.return_needs_preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.difference_is_decoded' depends on axioms: [propext]
+'Turn.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.no_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.archive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.lost_for_good' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Bounded.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return.inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trivial.new_and_previous_without_counter' depends on axioms: [propext, Classical.choice, Quot.sound]

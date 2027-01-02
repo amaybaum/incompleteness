@@ -1,0 +1,40 @@
+turn k=2 sets=2500 margin=5 heights 3..20: clean reads True; side wall touched near the window in 0.000
+  strict                         reads: returns 0 (beside only 0), nothing returns 1123 | misreads: returns 1147, nothing returns 230
+  constant shift allowed         reads: returns 0 (beside only 0), nothing returns 1123 | misreads: returns 1147, nothing returns 230
+  last 14 bits, constant shift   reads: returns 0 (beside only 0), nothing returns 1123 | misreads: returns 1147, nothing returns 230
+  something arrives 1446: of these with past in it 1061. P(reads strict | arrival with past)=0.000, P(reads | arrival without past)=0.403; tolerant 0.000, 0.403
+endless k=2 sets=2500 margin=5 heights 3..20: clean reads True; side wall touched near the window in 0.000
+  strict                         reads: returns 0 (beside only 0), nothing returns 1048 | misreads: returns 1324, nothing returns 128
+  constant shift allowed         reads: returns 264 (beside only 0), nothing returns 1156 | misreads: returns 1060, nothing returns 20
+  last 14 bits, constant shift   reads: returns 265 (beside only 0), nothing returns 1156 | misreads: returns 1059, nothing returns 20
+  something arrives 1218: of these with past in it 1089. P(reads strict | arrival with past)=0.000, P(reads | arrival without past)=0.008; tolerant 0.102, 0.845
+turn k=3 sets=2500 margin=5 heights 3..20: clean reads True; side wall touched near the window in 0.000
+  strict                         reads: returns 0 (beside only 0), nothing returns 751 | misreads: returns 1526, nothing returns 223
+  constant shift allowed         reads: returns 1 (beside only 0), nothing returns 751 | misreads: returns 1525, nothing returns 223
+  last 14 bits, constant shift   reads: returns 1 (beside only 0), nothing returns 751 | misreads: returns 1525, nothing returns 223
+  something arrives 1793: of these with past in it 1436. P(reads strict | arrival with past)=0.000, P(reads | arrival without past)=0.375; tolerant 0.001, 0.375
+endless k=3 sets=2500 margin=5 heights 3..20: clean reads True; side wall touched near the window in 0.000
+  strict                         reads: returns 0 (beside only 0), nothing returns 709 | misreads: returns 1653, nothing returns 138
+  constant shift allowed         reads: returns 267 (beside only 0), nothing returns 807 | misreads: returns 1386, nothing returns 40
+  last 14 bits, constant shift   reads: returns 267 (beside only 0), nothing returns 807 | misreads: returns 1386, nothing returns 40
+  something arrives 1540: of these with past in it 1401. P(reads strict | arrival with past)=0.000, P(reads | arrival without past)=0.007; tolerant 0.089, 0.712
+turn k=5 sets=2500 margin=5 heights 3..20: clean reads True; side wall touched near the window in 0.000
+  strict                         reads: returns 0 (beside only 0), nothing returns 300 | misreads: returns 2031, nothing returns 169
+  constant shift allowed         reads: returns 0 (beside only 0), nothing returns 300 | misreads: returns 2031, nothing returns 169
+  last 14 bits, constant shift   reads: returns 0 (beside only 0), nothing returns 300 | misreads: returns 2031, nothing returns 169
+  something arrives 2217: of these with past in it 1979. P(reads strict | arrival with past)=0.000, P(reads | arrival without past)=0.290; tolerant 0.000, 0.290
+endless k=5 sets=2500 margin=5 heights 3..20: clean reads True; side wall touched near the window in 0.000
+  strict                         reads: returns 0 (beside only 0), nothing returns 318 | misreads: returns 2066, nothing returns 116
+  constant shift allowed         reads: returns 221 (beside only 0), nothing returns 393 | misreads: returns 1845, nothing returns 41
+  last 14 bits, constant shift   reads: returns 228 (beside only 0), nothing returns 393 | misreads: returns 1838, nothing returns 41
+  something arrives 1973: of these with past in it 1855. P(reads strict | arrival with past)=0.000, P(reads | arrival without past)=0.017; tolerant 0.065, 0.653
+turn k=1 sets=2592 margin=7 heights 3..20: clean reads True; side wall touched near the window in 0.000
+  strict                         reads: returns 0 (beside only 0), nothing returns 2385 | misreads: returns 160, nothing returns 47
+  constant shift allowed         reads: returns 0 (beside only 0), nothing returns 2385 | misreads: returns 160, nothing returns 47
+  last 14 bits, constant shift   reads: returns 0 (beside only 0), nothing returns 2385 | misreads: returns 160, nothing returns 47
+  something arrives 216: of these with past in it 141. P(reads strict | arrival with past)=0.000, P(reads | arrival without past)=0.373; tolerant 0.000, 0.373
+endless k=1 sets=2592 margin=7 heights 3..20: clean reads True; side wall touched near the window in 0.000
+  strict                         reads: returns 0 (beside only 0), nothing returns 2362 | misreads: returns 206, nothing returns 24
+  constant shift allowed         reads: returns 50 (beside only 0), nothing returns 2382 | misreads: returns 156, nothing returns 4
+  last 14 bits, constant shift   reads: returns 50 (beside only 0), nothing returns 2382 | misreads: returns 156, nothing returns 4
+  something arrives 184: of these with past in it 160. P(reads strict | arrival with past)=0.000, P(reads | arrival without past)=0.000; tolerant 0.125, 0.833

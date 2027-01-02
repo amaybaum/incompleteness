@@ -1,0 +1,35 @@
+'Copies.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.clean_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.majority_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Copies.no_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Copies compiled
+'Line2.two_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Line2 compiled
+Field compiled
+StepOut compiled
+StepMid0 compiled
+StepMid1 compiled
+StepMid2 compiled
+StepMid3 compiled
+StepMid4 compiled
+StepMid5 compiled
+StepMid6 compiled
+StepMid7 compiled
+Step compiled
+'Count.line_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+Law compiled
+'Count.any_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.any_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.keep_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.track_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.track_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+Use compiled
+'Count.keep_and_any_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.count_any_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rod compiled
+
+real	4m40.660s
+user	5m30.567s
+sys	0m6.541s

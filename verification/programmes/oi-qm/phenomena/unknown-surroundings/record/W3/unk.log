@@ -1,0 +1,51 @@
+rho 0.003 T 8 rhoT 0.024 window 1 mode 0 samples 1536000: known 0.08467  unknown between 0.01831 (+-0.00017) and 0.01813  best guess right 0.5326  histories 14
+rho 0.003 T 16 rhoT 0.048 window 1 mode 0 samples 1536000: known 0.18760  unknown between 0.04507 (+-0.00026) and 0.04513  best guess right 0.5739  histories 89
+rho 0.003 T 24 rhoT 0.072 window 1 mode 0 samples 1536000: known 0.27536  unknown between 0.06919 (+-0.00033) and 0.06969  best guess right 0.6081  histories 435
+rho 0.003 T 32 rhoT 0.096 window 1 mode 0 samples 1536000: known 0.35063  unknown between 0.09222 (+-0.00038) and 0.09290  best guess right 0.6374  histories 1315
+rho 0.003 T 48 rhoT 0.144 window 1 mode 0 samples 1536000: known 0.47067  unknown between 0.13408 (+-0.00045) and 0.13614  best guess right 0.6819  histories 5405
+rho 0.01 T 8 rhoT 0.080 window 1 mode 0 samples 1536000: known 0.25847  unknown between 0.06312 (+-0.00032) and 0.06322  best guess right 0.6004  histories 16
+rho 0.01 T 16 rhoT 0.160 window 1 mode 0 samples 1536000: known 0.50095  unknown between 0.14721 (+-0.00048) and 0.14803  best guess right 0.6971  histories 386
+rho 0.01 T 24 rhoT 0.240 window 1 mode 0 samples 1536000: known 0.64676  unknown between 0.21326 (+-0.00056) and 0.21422  best guess right 0.7499  histories 2716
+rho 0.01 T 32 rhoT 0.320 window 1 mode 0 samples 1536000: known 0.74401  unknown between 0.26417 (+-0.00061) and 0.26872  best guess right 0.7788  histories 11527
+rho 0.01 T 48 rhoT 0.480 window 1 mode 0 samples 1536000: known 0.85899  unknown between 0.33307 (+-0.00066) and 0.35946  best guess right 0.7980  histories 68960
+rho 0.03 T 8 rhoT 0.240 window 1 mode 0 samples 1536000: known 0.58802  unknown between 0.19077 (+-0.00054) and 0.19048  best guess right 0.7346  histories 24
+rho 0.03 T 16 rhoT 0.480 window 1 mode 0 samples 1536000: known 0.85891  unknown between 0.35532 (+-0.00069) and 0.35605  best guess right 0.8246  histories 1297
+rho 0.03 T 24 rhoT 0.720 window 1 mode 0 samples 1536000: known 0.93909  unknown between 0.42152 (+-0.00069) and 0.42980  best guess right 0.8290  histories 17239
+rho 0.03 T 32 rhoT 0.960 window 1 mode 0 samples 1536000: known 0.96913  unknown between 0.44268 (+-0.00066) and 0.47616  best guess right 0.8250  histories 85200
+rho 0.03 T 48 rhoT 1.440 window 1 mode 0 samples 1536000: known 0.98636  unknown between 0.41570 (+-0.00059) and 0.58692  best guess right 0.7889  histories 478938
+rho 0.1 T 8 rhoT 0.800 window 1 mode 0 samples 1536000: known 0.85880  unknown between 0.37932 (+-0.00070) and 0.37950  best guess right 0.8369  histories 31
+rho 0.1 T 16 rhoT 1.600 window 1 mode 0 samples 1536000: known 0.96914  unknown between 0.46782 (+-0.00068) and 0.46927  best guess right 0.8475  histories 3764
+rho 0.1 T 24 rhoT 2.400 window 1 mode 0 samples 1536000: known 0.98353  unknown between 0.45981 (+-0.00067) and 0.49635  best guess right 0.8397  histories 85127
+rho 0.1 T 32 rhoT 3.200 window 1 mode 0 samples 1536000: known 0.98792  unknown between 0.41728 (+-0.00063) and 0.56926  best guess right 0.8065  histories 408222
+rho 0.1 T 48 rhoT 4.800 window 1 mode 0 samples 1536000: known 0.99169  unknown between 0.32032 (+-0.00056) and 0.73377  best guess right 0.7242  histories 1217670
+rho 0.3 T 8 rhoT 2.400 window 1 mode 0 samples 1536000: known 0.82575  unknown between 0.29503 (+-0.00065) and 0.29494  best guess right 0.7873  histories 32
+rho 0.3 T 16 rhoT 4.800 window 1 mode 0 samples 1536000: known 0.94950  unknown between 0.34983 (+-0.00067) and 0.35334  best guess right 0.8050  histories 6073
+rho 0.3 T 24 rhoT 7.200 window 1 mode 0 samples 1536000: known 0.97345  unknown between 0.33001 (+-0.00065) and 0.41469  best guess right 0.7868  histories 204594
+rho 0.3 T 32 rhoT 9.600 window 1 mode 0 samples 1536000: known 0.98315  unknown between 0.27179 (+-0.00059) and 0.58010  best guess right 0.7311  histories 869095
+rho 0.3 T 48 rhoT 14.400 window 1 mode 0 samples 1536000: known 0.99094  unknown between 0.19143 (+-0.00049) and 0.78283  best guess right 0.6509  histories 1776366
+rho 0.5 T 8 rhoT 4.000 window 1 mode 0 samples 1536000: known 0.74901  unknown between 0.12827 (+-0.00046) and 0.12778  best guess right 0.6873  histories 32
+rho 0.5 T 16 rhoT 8.000 window 1 mode 0 samples 1536000: known 0.91676  unknown between 0.16211 (+-0.00050) and 0.16552  best guess right 0.7022  histories 6714
+rho 0.5 T 24 rhoT 12.000 window 1 mode 0 samples 1536000: known 0.95964  unknown between 0.14365 (+-0.00046) and 0.24603  best guess right 0.6810  histories 261556
+rho 0.5 T 32 rhoT 16.000 window 1 mode 0 samples 1536000: known 0.97709  unknown between 0.10630 (+-0.00040) and 0.47632  best guess right 0.6320  histories 1077021
+rho 0.5 T 48 rhoT 24.000 window 1 mode 0 samples 1536000: known 0.99054  unknown between 0.07564 (+-0.00034) and 0.74898  best guess right 0.5828  histories 2041867
+rho 0.1 T 16 rhoT 1.600 window 1 mode 0 samples 25600000: known 0.96932  unknown between 0.46842 (+-0.00017) and 0.46889  best guess right 0.8477  histories 5855
+rho 0.1 T 24 rhoT 2.400 window 1 mode 0 samples 25600000: known 0.98340  unknown between 0.47380 (+-0.00016) and 0.48203  best guess right 0.8471  histories 287560
+rho 0.1 T 32 rhoT 3.200 window 1 mode 0 samples 25600000: known 0.98782  unknown between 0.45229 (+-0.00016) and 0.51757  best guess right 0.8318  histories 2733291
+rho 0.03 T 24 rhoT 0.720 window 1 mode 0 samples 25600000: known 0.93916  unknown between 0.42531 (+-0.00017) and 0.42722  best guess right 0.8308  histories 62216
+rho 0.03 T 32 rhoT 0.960 window 1 mode 0 samples 25600000: known 0.96914  unknown between 0.45357 (+-0.00016) and 0.46548  best guess right 0.8318  histories 478957
+rho 0.03 T 48 rhoT 1.440 window 1 mode 0 samples 20480000: known 0.98641  unknown between 0.44033 (+-0.00017) and 0.54072  best guess right 0.8085  histories 3693506
+rho 0.03 T 24 rhoT 0.720 window 1 mode 0 samples 1536000: known 0.93934  unknown between 0.42215 (+-0.00069) and 0.42968  best guess right 0.8293  histories 17161 | one cell at one tick right 0.6289 (tick 7), "anything seen" right 0.8177
+rho 0.03 T 24 rhoT 0.720 window 1 mode 1 samples 1536000: known 0.83601  unknown between 0.24603 (+-0.00059) and 0.31898  best guess right 0.7566  histories 183879 | one cell at one tick right 0.6138 (tick 6), "anything seen" right 0.7201
+rho 0.1 T 16 rhoT 1.600 window 1 mode 1 samples 1536000: known 0.91555  unknown between 0.28575 (+-0.00063) and 0.29349  best guess right 0.7769  histories 12979 | one cell at one tick right 0.6531 (tick 6), "anything seen" right 0.6894
+rho 0.1 T 24 rhoT 2.400 window 1 mode 1 samples 10240000: known 0.96369  unknown between 0.27051 (+-0.00024) and 0.33948  best guess right 0.7645  histories 1048158 | one cell at one tick right 0.6534 (tick 6), "anything seen" right 0.6504
+rho 0.003 T 64 rhoT 0.192 window 1 mode 0 samples 10240000: known 0.56498  unknown between 0.17290 (+-0.00020) and 0.17555  best guess right 0.7156  histories 46885 | one cell at one tick right 0.5166 (tick 12), "anything seen" right 0.7156
+rho 0.003 T 64 rhoT 0.192 window 1 mode 1 samples 10240000: known 0.48979  unknown between 0.12867 (+-0.00017) and 0.15296  best guess right 0.6738  histories 461879 | one cell at one tick right 0.5162 (tick 12), "anything seen" right 0.6714
+rho 0.1 T 8 rhoT 0.800 window 9 mode 0 samples 10240000: known 0.92506  unknown between 0.48907 (+-0.00026) and 0.51077  best guess right 0.8537  histories 349071 | one cell at one tick right 0.5000 (tick 0), "anything seen" right 0.5000
+rho 0.1 T 10 rhoT 1.000 window 9 mode 0 samples 10240000: known 0.96895  unknown between 0.52042 (+-0.00026) and 0.60817  best guess right 0.8554  histories 1502243 | one cell at one tick right 0.5000 (tick 0), "anything seen" right 0.5000
+rho 0.03 T 12 rhoT 0.360 window 9 mode 0 samples 10240000: known 0.77977  unknown between 0.46026 (+-0.00022) and 0.49483  best guess right 0.8066  histories 623941 | one cell at one tick right 0.5000 (tick 0), "anything seen" right 0.5000
+rho 0.03 T 16 rhoT 0.480 window 9 mode 0 samples 10240000: known 0.86852  unknown between 0.45747 (+-0.00023) and 0.60818  best guess right 0.8034  histories 2830975 | one cell at one tick right 0.5000 (tick 0), "anything seen" right 0.5000
+rho 0.03 T 24 rhoT 0.720 window 1 mode 0 samples 1024000: known 0.94112  unknown between 0.42482 (+-0.00084) and 0.43415  best guess right 0.8299  histories 16039 | one cell at one tick right 0.6283 (tick 7), "anything seen" right 0.8208
+rho 0.1 T 16 rhoT 1.600 window 1 mode 0 samples 1024000: known 0.96767  unknown between 0.46750 (+-0.00084) and 0.47094  best guess right 0.8488  histories 3664 | one cell at one tick right 0.6739 (tick 6), "anything seen" right 0.8072
+rho 0.1 T 12 rhoT 1.200 window 1 mode 0 samples 25600000: known 0.94532  unknown between 0.45281 (+-0.00017) and 0.45272  best guess right 0.8463  histories 469 | one cell at one tick right 0.6741 (tick 7), "anything seen" right 0.8242
+rho 0.1 T 20 rhoT 2.000 window 1 mode 0 samples 40960000: known 0.97875  unknown between 0.47367 (+-0.00013) and 0.47506  best guess right 0.8482  histories 56587 | one cell at one tick right 0.6740 (tick 7), "anything seen" right 0.7730
+rho 0.03 T 40 rhoT 1.200 window 1 mode 0 samples 40960000: known 0.98112  unknown between 0.45820 (+-0.00012) and 0.49435  best guess right 0.8265  histories 2511192 | one cell at one tick right 0.6290 (tick 7), "anything seen" right 0.7674

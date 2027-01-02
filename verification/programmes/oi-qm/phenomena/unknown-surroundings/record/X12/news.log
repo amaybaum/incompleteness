@@ -1,0 +1,20 @@
+kind 0 dirt 0 rho 0.01 D 30 T 900 dev 0: noticed 1.000 of 64 worlds, median first tick 45
+kind 0 dirt 0 rho 0.01 D 100 T 900 dev 0: noticed 0.984 of 64 worlds, median first tick 173
+kind 0 dirt 0 rho 0.01 D 301 T 900 dev 0: noticed 1.000 of 64 worlds, median first tick 597
+kind 0 dirt 0 rho 0.01 D 600 T 900 dev 0: noticed 0.000 of 64 worlds, median first tick -1
+kind 1 dirt 0 rho 0.01 D 30 T 900 dev 0: noticed 0.859 of 64 worlds, median first tick 41
+kind 1 dirt 0 rho 0.01 D 100 T 900 dev 0: noticed 0.547 of 64 worlds, median first tick 248
+kind 1 dirt 0 rho 0.01 D 301 T 900 dev 0: noticed 0.062 of 64 worlds, median first tick 890
+kind 1 dirt 0 rho 0.01 D 600 T 900 dev 0: noticed 0.000 of 64 worlds, median first tick -1
+kind 0 dirt 0 rho 0.005 D 30 T 900 dev 0: noticed 1.000 of 64 worlds, median first tick 32
+kind 0 dirt 0 rho 0.005 D 100 T 900 dev 0: noticed 1.000 of 64 worlds, median first tick 154
+kind 0 dirt 0 rho 0.005 D 301 T 900 dev 0: noticed 0.938 of 64 worlds, median first tick 487
+kind 0 dirt 0 rho 0.005 D 600 T 900 dev 0: noticed 0.016 of 64 worlds, median first tick 882
+kind 1 dirt 0 rho 0.005 D 30 T 900 dev 0: noticed 0.812 of 64 worlds, median first tick 30
+kind 1 dirt 0 rho 0.005 D 100 T 900 dev 0: noticed 0.641 of 64 worlds, median first tick 123
+kind 1 dirt 0 rho 0.005 D 301 T 900 dev 0: noticed 0.203 of 64 worlds, median first tick 556
+kind 1 dirt 0 rho 0.005 D 600 T 900 dev 0: noticed 0.000 of 64 worlds, median first tick -1
+
+real	0m6.654s
+user	0m6.594s
+sys	0m0.054s

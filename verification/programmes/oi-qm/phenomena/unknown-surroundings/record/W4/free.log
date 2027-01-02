@@ -1,0 +1,50 @@
+  tick   120  signal at its place 1.000 (chance mark 0.000)  difference 1.000  -ln/(rho D) -nan | all readings right 1.000  -ln/(rho D) -nan
+rho 0.01 K 16 worlds 2560
+  tick     5  signal at its place 0.732 (chance mark 0.027)  difference 0.705  -ln/(rho D) 7.0 | all readings right 0.907  -ln/(rho D) 2.0
+  tick    10  signal at its place 0.501 (chance mark 0.031)  difference 0.470  -ln/(rho D) 7.6 | all readings right 0.647  -ln/(rho D) 4.4
+  tick    15  signal at its place 0.361 (chance mark 0.038)  difference 0.323  -ln/(rho D) 7.5 | all readings right 0.372  -ln/(rho D) 6.6
+  tick    20  signal at its place 0.262 (chance mark 0.046)  difference 0.216  -ln/(rho D) 7.7 | all readings right 0.232  -ln/(rho D) 7.3
+  tick    25  signal at its place 0.210 (chance mark 0.050)  difference 0.160  -ln/(rho D) 7.3 | all readings right 0.127  -ln/(rho D) 8.2
+  tick    30  signal at its place 0.182 (chance mark 0.064)  difference 0.118  -ln/(rho D) 7.1 | all readings right 0.066  -ln/(rho D) 9.1
+  tick    35  signal at its place 0.154 (chance mark 0.069)  difference 0.085  -ln/(rho D) 7.1 | all readings right 0.031  -ln/(rho D) 9.9
+  tick    40  signal at its place 0.137 (chance mark 0.075)  difference 0.061  -ln/(rho D) 7.0 | all readings right 0.016  -ln/(rho D) 10.3
+rho 0.003 K 16 worlds 1920
+  tick    15  signal at its place 0.693 (chance mark 0.015)  difference 0.678  -ln/(rho D) 8.6 | all readings right 0.675  -ln/(rho D) 8.7
+  tick    30  signal at its place 0.485 (chance mark 0.015)  difference 0.470  -ln/(rho D) 8.4 | all readings right 0.315  -ln/(rho D) 12.9
+  tick    45  signal at its place 0.355 (chance mark 0.016)  difference 0.339  -ln/(rho D) 8.0 | all readings right 0.124  -ln/(rho D) 15.4
+  tick    60  signal at its place 0.263 (chance mark 0.018)  difference 0.245  -ln/(rho D) 7.8 | all readings right 0.046  -ln/(rho D) 17.1
+  tick    75  signal at its place 0.209 (chance mark 0.022)  difference 0.187  -ln/(rho D) 7.5 | all readings right 0.017  -ln/(rho D) 18.1
+  tick    90  signal at its place 0.161 (chance mark 0.021)  difference 0.141  -ln/(rho D) 7.3 | all readings right 0.005  -ln/(rho D) 19.5
+  tick   105  signal at its place 0.132 (chance mark 0.031)  difference 0.101  -ln/(rho D) 7.3 | all readings right 0.002  -ln/(rho D) 20.5
+  tick   120  signal at its place 0.113 (chance mark 0.035)  difference 0.078  -ln/(rho D) 7.1 | all readings right 0.001  -ln/(rho D) 19.1
+rho 0.003 K 24 worlds 896
+  tick    15  signal at its place 0.710 (chance mark 0.009)  difference 0.701  -ln/(rho D) 7.9 | all readings right 0.652  -ln/(rho D) 9.5
+  tick    30  signal at its place 0.496 (chance mark 0.015)  difference 0.481  -ln/(rho D) 8.1 | all readings right 0.342  -ln/(rho D) 11.9
+  tick    45  signal at its place 0.349 (chance mark 0.015)  difference 0.335  -ln/(rho D) 8.1 | all readings right 0.125  -ln/(rho D) 15.4
+  tick    60  signal at its place 0.282 (chance mark 0.020)  difference 0.262  -ln/(rho D) 7.4 | all readings right 0.040  -ln/(rho D) 17.9
+  tick    75  signal at its place 0.214 (chance mark 0.011)  difference 0.203  -ln/(rho D) 7.1 | all readings right 0.009  -ln/(rho D) 21.0
+  tick    90  signal at its place 0.177 (chance mark 0.020)  difference 0.157  -ln/(rho D) 6.8 | all readings right 0.002  -ln/(rho D) 22.6
+  tick   105  signal at its place 0.150 (chance mark 0.021)  difference 0.128  -ln/(rho D) 6.5 | all readings right 0.002  -ln/(rho D) 19.4
+  tick   120  signal at its place 0.102 (chance mark 0.020)  difference 0.081  -ln/(rho D) 7.0 | all readings right 0.002  -ln/(rho D) 17.0
+rho 0.001 K 16 worlds 768
+  tick    40  signal at its place 0.729 (chance mark 0.003)  difference 0.727  -ln/(rho D) 8.0 | all readings right 0.562  -ln/(rho D) 14.4
+  tick    80  signal at its place 0.522 (chance mark 0.003)  difference 0.520  -ln/(rho D) 8.2 | all readings right 0.228  -ln/(rho D) 18.5
+  tick   120  signal at its place 0.379 (chance mark 0.003)  difference 0.376  -ln/(rho D) 8.1 | all readings right 0.085  -ln/(rho D) 20.6
+  tick   160  signal at its place 0.297 (chance mark 0.000)  difference 0.297  -ln/(rho D) 7.6 | all readings right 0.023  -ln/(rho D) 23.5
+  tick   200  signal at its place 0.225 (chance mark 0.007)  difference 0.219  -ln/(rho D) 7.6 | all readings right 0.008  -ln/(rho D) 24.3
+  tick   240  signal at its place 0.176 (chance mark 0.010)  difference 0.165  -ln/(rho D) 7.5 | all readings right 0.005  -ln/(rho D) 21.9
+  tick   280  signal at its place 0.135 (chance mark 0.005)  difference 0.130  -ln/(rho D) 7.3 | all readings right 0.003  -ln/(rho D) 21.3
+  tick   320  signal at its place 0.116 (chance mark 0.010)  difference 0.105  -ln/(rho D) 7.0 | all readings right 0.001  -ln/(rho D) 20.8
+rho 0.0003 K 16 worlds 384
+  tick    80  signal at its place 0.779 (chance mark 0.005)  difference 0.773  -ln/(rho D) 10.7 | all readings right 0.646  -ln/(rho D) 18.2
+  tick   160  signal at its place 0.641 (chance mark 0.003)  difference 0.638  -ln/(rho D) 9.4 | all readings right 0.354  -ln/(rho D) 21.6
+  tick   240  signal at its place 0.526 (chance mark 0.005)  difference 0.521  -ln/(rho D) 9.1 | all readings right 0.224  -ln/(rho D) 20.8
+  tick   320  signal at its place 0.443 (chance mark 0.003)  difference 0.440  -ln/(rho D) 8.5 | all readings right 0.128  -ln/(rho D) 21.4
+  tick   400  signal at its place 0.367 (chance mark 0.003)  difference 0.365  -ln/(rho D) 8.4 | all readings right 0.078  -ln/(rho D) 21.2
+  tick   480  signal at its place 0.315 (chance mark 0.003)  difference 0.312  -ln/(rho D) 8.1 | all readings right 0.052  -ln/(rho D) 20.5
+  tick   560  signal at its place 0.260 (chance mark 0.005)  difference 0.255  -ln/(rho D) 8.1 | all readings right 0.026  -ln/(rho D) 21.7
+  tick   640  signal at its place 0.227 (chance mark 0.003)  difference 0.224  -ln/(rho D) 7.8 | all readings right 0.010  -ln/(rho D) 23.8
+
+real	0m12.543s
+user	0m12.082s
+sys	0m0.448s

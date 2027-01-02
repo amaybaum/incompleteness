@@ -1,0 +1,8 @@
+rho 0.002, way 2500 = 40/(8 rho) = 5/rho, 128 x 64 periodic
+seed: t 17500 front 2460 ones-inside 0.498
+seed: t 18000 front 2499 ones-inside 0.500
+no seed: t 0 front -1 ones-inside 0.001
+no seed: t 19000 front -1 ones-inside 0.002
+rho 0.001, way 2500 = 20/(8 rho) = 2.5/rho, 64 x 64 periodic
+seed: t 25000 front 2479 ones-inside 0.500
+seed: t 26000 front 2499 ones-inside 0.489

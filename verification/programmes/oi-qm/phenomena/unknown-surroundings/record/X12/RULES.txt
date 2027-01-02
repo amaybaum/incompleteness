@@ -1,0 +1,8 @@
+Fixed before any run.
+R1 Tube test: world = diagonal layers, inside it a rod of 3x4 stripe columns (two inner columns), wrong cells of density rho EVERYWHERE except the 3 cells of source E and |z|<=2 of the rod.
+   "Safety without a clean ring" is granted if the median life of E is at least 5 times that in dirty stripes at two densities.
+   "News" is granted if flipping one inner cell at distance D = 3/rho changes the history of the device cells in at least 1/4 of the worlds.
+   Counterexample to W2 answer 5 only if both hold at the same density and the life grows with 1/rho at least as fast as 1/rho.
+R2 Lifetimes: W2 numbers are confirmed if my medians lie within a factor 1.5; exponent claims only from >= 3 densities with bootstrap errors.
+R3 Local cleaning: found if some cell has first order coefficient N(t)+N(t+1) < 2 (single marks that make it wrong at t, t+1).
+R4 Survivors: compare density of start marks per column between survivors and all worlds; report ratio with errors.

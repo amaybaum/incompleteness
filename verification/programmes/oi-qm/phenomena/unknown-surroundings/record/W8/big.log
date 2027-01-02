@@ -1,0 +1,10 @@
+t 0 reader ones 0.003, fire round the seed 8 blocks, reach 8; hot blocks elsewhere 0
+t 500 reader ones 0.003, fire round the seed 745 blocks, reach 72; hot blocks elsewhere 0
+t 1000 reader ones 0.003, fire round the seed 5574 blocks, reach 152; hot blocks elsewhere 0
+t 1500 reader ones 0.003, fire round the seed 18458 blocks, reach 216; hot blocks elsewhere 0
+t 2000 reader ones 0.003, fire round the seed 44552 blocks, reach 296; hot blocks elsewhere 0
+t 2500 reader ones 0.003, fire round the seed 86400 blocks, reach 360; hot blocks elsewhere 0
+t 3000 reader ones 0.003, fire round the seed 150326 blocks, reach 440; hot blocks elsewhere 0
+t 3500 reader ones 0.003, fire round the seed 239686 blocks, reach 504; hot blocks elsewhere 0
+t 4000 reader ones 0.003, fire round the seed 359817 blocks, reach 584; hot blocks elsewhere 0
+t 4500 reader ones 0.496, fire round the seed 513426 blocks, reach 648; hot blocks elsewhere 0

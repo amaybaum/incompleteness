@@ -1,0 +1,3 @@
+every 5 -th bit: [1, 6, 11, 16, 21] extra delays [0, 0, 0, 0, 0] (True, [64, 64, 64, 64, 64], 26)
+every 6 -th bit: [1, 7, 13, 19] extra delays [0, 0, 0, 0] (True, [64, 64, 64, 64], 26)
+every 7 -th bit: [1, 8, 15] extra delays [0, 0, 0] (True, [64, 64, 64], 26)

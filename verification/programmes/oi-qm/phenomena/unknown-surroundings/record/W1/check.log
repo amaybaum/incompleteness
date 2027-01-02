@@ -1,0 +1,19 @@
+ok   stripes, flat, diag solve the raw rule
+ok   neighbour sums: flat 0, diag 3, stripes 2 and 4
+ok   mean number of wrong cells, 16 cells, rho 0.1, exact: never below 1.6 (min 1.6000, max 4.4784)
+ok   control, irreversible majority: mean falls to 0.224 per slice of 0.8
+ok   dense one-way row: record of a site = row read backwards (27 ones in 61)
+ok   control, forbidden distance: record differs
+ok   wall between fair random matter: wall exact, inside does not depend on outside, 60 ticks
+ok   control, one wrong cell in the wall: outside leaks in (1329 cell-ticks differ)
+ok   flat, diag: wrong cells never leave the threshold-2 closure (closure fills 0.8 to 1.1 %)
+ok   stripes: wrong cells never leave the threshold-3 closure of columns
+ok   stripes, rho 0.002: rate/rho = 3.94 for ticks 8 to 25 (4 expected)
+ok   stripes, rho 0.008: 10 % wrong at tick 71 (sim.cpp: 70)
+ok   diag, rho 0.01: 0.0103 wrong at tick 90
+ok   flat, rho 0.003: 0.0031 wrong at tick 90
+ok   close pairs in the start slices: at most four movers per slice at the end, never a source (17 pairs)
+ok   Quiet.lean compiles, standard axioms
+ok   Wall.lean compiles, standard axioms
+ok   Never.lean compiles, standard axioms
+all as expected
