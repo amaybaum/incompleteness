@@ -1,0 +1,5 @@
+# D · Operational closure and quantum selection
+
+**Goal link** — #2175 D, #1973. Derive necessary and sufficient operational distinctions from the available equipment. Can manufacture, information, causality and compatibility jointly select a quantum regime within a classical world?
+
+Compare general upper invariants and explicit lower capabilities. Include adaptive tests, arbitrary finite enlargement, timing, cooperation, discarded records, references and instruments built after the initial preparation. Test any criterion against the G/H joint channel of #2174. Distinguish a mathematical terminal list, single-site physical signals and a manufactured comparator. Consider quantitative bounds on partial access, physical generation of source laws, and operational reversibility. Probe the one-qubit cut, larger carrier and competing classical and post-quantum explanations. Address states, effects, controls, sequential operation, composition and stability to extensions from the surrounding classical sector. State exact evidential and proof boundaries. Follow the common protocol.
