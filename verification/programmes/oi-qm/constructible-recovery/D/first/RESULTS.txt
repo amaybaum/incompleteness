@@ -1,0 +1,6 @@
+iid exact K, n=0..9, all prefix/hazard checks [1, 4, 12, 40, 134, 455, 1545, 5253, 17858, 60717]
+support 1 cases 4 peak ceiling 16 exact K 16
+support 2 cases 6 peak ceiling 8 exact K 8
+support 3 cases 4 peak ceiling 6 exact K 8
+support 4 cases 1 peak ceiling 4 exact K 4
+clean/fair mixture peak n=1..6 ['17/20', '31/40', '59/80', '23/32', '227/320', '451/640']

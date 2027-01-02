@@ -1,0 +1,35 @@
+directed order 00 01 10 11 = asked then unasked
+plain 4433 4433 band 16 clear/8 8 next/64 64
+cold 2345 2345 band 23 clear/8 0 next/64 22
+  new install/64 ordinary, joint, both 20 12 2
+late 1234 1234 band 16 clear/8 0 next/64 2
+  new install/64 ordinary, joint, both 2 6 0
+echo 2413 2413 band 18 clear/8 0 next/64 6
+  new install/64 ordinary, joint, both 6 8 2
+turn 3223 3223 band 16 clear/8 0 next/64 32
+middle 7245 7245 band 16 clear/8 0 next/64 8
+  new install/64 ordinary, joint, both 8 6 2
+controls/8 ordinary and same designated terminal digit
+cold {'dt': 1} 8 2
+cold {'dt': 2} 8 4
+cold {'polarity': -1} 8 4
+cold {'missing': True} 8 1
+late {'dt': 1} 8 2
+late {'dt': 2} 8 0
+late {'polarity': -1} 8 2
+late {'missing': True} 8 2
+echo {'dt': 1} 8 2
+echo {'dt': 2} 8 4
+echo {'polarity': -1} 8 4
+echo {'missing': True} 8 1
+middle {'dt': 1} 8 0
+middle {'dt': 2} 8 0
+middle {'polarity': -1} 8 0
+middle {'missing': True} 8 1
+previous 000 cold 0 t22 t24 terminal 3333 3133 2345
+previous 000 late 0 t22 t24 terminal 3434 3432 1234
+previous 000 echo 0 t22 t24 terminal 4433 2112 2413
+previous 000 echo -14 t22 t24 terminal 3333 1313 2413
+opposite-sector crossing all even sites unchanged, 4/4
+bank: bounds -23..18, t29 5624, blank 3, t30 1567 and 4 copies 4523
+64 ordered two-frame histories, both ordinary replies and all bank outputs

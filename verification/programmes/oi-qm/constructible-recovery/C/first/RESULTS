@@ -1,0 +1,17 @@
+ordinary first and second requests, all scripts 64 joint archive assertions 256
+controlled residuals, terminal inverse and leaked drive checks 128
+adaptive extra drive, sloped forward and backward replays 8
+tiny graph, four loads and all stocks. Each tree has 260 admissible leaves. Outside by one, 512 possible leaves per load
+tiny graph, complete terminal codes 262144
+selection by terminal field, (m,all hit) counts [((1, False), 8192), ((1, True), 8192), ((2, False), 12288), ((2, True), 4096)]
+selection with old truth, (first error,count) [(0, 131072)]
+A external flip 0 D 0.778071905 marginals 3/4 3/4 joint 1/2 minimax TV 0
+B external flip 0 D 0.778071905 marginals 3/4 3/4 joint 3/5 minimax TV 1/10
+A external flip 3/20 D 0.778071905 marginals 27/40 27/40 joint 17/40 minimax TV 0
+B external flip 3/20 D 0.778071905 marginals 27/40 27/40 joint 21/40 minimax TV 1/40
+independent external flip 0 D 0.780319391 marginals 17/20 17/20 joint 289/400 minimax TV 89/400
+common external flip 0 D 1.390159695 marginals 17/20 17/20 joint 17/20 minimax TV 7/20
+tags 2 denominator 8 cases 6435 triples needed 1264 positive TV 4272
+tags 3 denominator 5 cases 4368 triples needed 312 positive TV 4152
+perfect tag 3/10 and uniform remainder. Minimax TV 1/30
+scalar projection inequality, integer vectors 83521

@@ -1,0 +1,12 @@
+# Four returns before comparison
+
+The [digest list](SEALS.txt) records the private handoff directory, file count including SHA256SUMS, and SHA-256 of that file in each corresponding public first directory. Each returned only filenames, the seal and cost. The coordinating writer took D and sealed it before reading any other return. D's formal development then began independently. After verifying all four seals the writer compared the reports. The shared design, briefs and screened prior Codex evidence were visible. This was separation of first attempts, without blinding to the prior research. The sealed reports retain preliminary claims. The later opposition and synthesis govern conclusions.
+
+| Line | First result worth attacking | Next decisive test |
+|---|---|---|
+| [A](../A/first/REPORT.md) | A small prepared disturbance can make the unrequested bit contribute to a later response at the station itself | Make interception passive or timed by the material, test physical use, earlier waste and continued service. Challenge collection over the entire outgoing train. |
+| [B](../B/first/REPORT.md) | One instrument's scheduled outgoing wave can reduce control of another to one late site | Generate the symbol locally, check the causal clock and charge any earlier programmed choices. Seek the simplest reuse or obstruction. |
+| [C](../C/first/REPORT.md) | At a full uniform reversible launch, selection on the final field cannot help under a prescribed script. A retained earlier witness changes the problem | Attack with adaptive stopping, biased stock, the new sensors and the comparison between a visible and a hidden preparation tag. |
+| [D](../D/first/REPORT.md) | The cost of a whole history can differ at fixed single-use performance. Peak probability alone can miss an exact dimension obstruction | Verify the [independent-mask code](../D/orders/README.md), go beyond independent sources and connect the cost to which preparation records a physical receiver can use. |
+
+Continue the original priorities. Assign the largest local experiment allowance to A. Give D formal work early because it has a self-contained finite target. A second installation can consume precisely the preparation cost that C charges. A physical field output only refutes a claimed operational representation if it is available under that representation's experiment contract. Check that additional controls or hidden references have not silently changed the task.

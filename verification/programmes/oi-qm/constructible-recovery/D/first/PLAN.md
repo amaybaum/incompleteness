@@ -1,0 +1,8 @@
+# D · Pre-calculation tests
+
+The writer takes D with direct exposure to the owner's brief, governance, qualified #2171 including RATE, S section 4, RESPONSE and the original S recheck. No exposure to the new A, B or C returns. Logical independence between the four new first accounts, conditional on shared earlier material. No new external source.
+
+1. Attack identification by single-frame performance. Compare fresh common masks, one mask forever, and a latent regime mixture of clean and uniformly masked streams. Predict identical single-frame marginals at mixing weight 3/10 but different joint operational tests. Look for a strict separation between mean preparation expense and vanishing-error simulation even when every one-frame common flip has error 3/20.
+2. Test the conjecture that the peak constraint alone gives exact simulation. At two frames, try uniform masks on three words. Predict a parity-by-parity support obstruction. Check all finite two-frame subsets up to symmetry, and compare classical and unassisted quantum dimension. Test both the cost and achievability. Try an exact general criterion using distributions of possible decoder outputs.
+3. Rebuild S's 3/20 simulator with exact arithmetic on small n. Try replacing the separation step by a constructive, proof-friendly flow or averaging algorithm, including rank ties and n=0. Explore whether the finite and asymptotic statements admit reusable Lean implications beyond this specific prior.
+4. Compare interventions with independent fresh labels, externally known test inputs and passive observation of unknown inputs. Derive requirements on physical sources and the effect of conditioning on formation or survival. Treat marginal tests as necessary only within their comparison class.
