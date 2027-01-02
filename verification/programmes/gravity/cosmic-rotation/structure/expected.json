@@ -1,0 +1,202 @@
+{
+  "correlation": {
+    "active": 5308416,
+    "blank": 8847360,
+    "mirrors": 2,
+    "planes": 32,
+    "selected_step_disagreements": 10616832,
+    "sign_pairs": 4,
+    "ticks": 96
+  },
+  "em": {
+    "distinct_templates": 768,
+    "longitudinal_gauss_failures": 252,
+    "longitudinal_profiles": 256,
+    "rounded_maxwell_trials": 12288,
+    "selected_profile_failures": 11520
+  },
+  "intrinsic": {
+    "local_update_identities": {
+      "clock_lag_0": {
+        "failed": 0,
+        "satisfied": 18432
+      },
+      "clock_lag_1": {
+        "failed": 768,
+        "satisfied": 17664
+      },
+      "flat_lag_0": {
+        "failed": 0,
+        "satisfied": 18432
+      }
+    },
+    "plateau_DFT_i_j_real_imag": [
+      [
+        [
+          0,
+          2,
+          48,
+          0
+        ],
+        [
+          1,
+          3,
+          0,
+          8
+        ],
+        [
+          2,
+          0,
+          -16,
+          0
+        ],
+        [
+          3,
+          1,
+          0,
+          -8
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          -16,
+          0
+        ],
+        [
+          1,
+          1,
+          8,
+          0
+        ],
+        [
+          2,
+          0,
+          -48,
+          0
+        ],
+        [
+          3,
+          3,
+          8,
+          0
+        ]
+      ]
+    ],
+    "projective_rows": 4,
+    "sharp_example": {
+      "max_absolute_plane_sum": 16,
+      "sites": 64
+    },
+    "single_site_decodings": 1296
+  },
+  "phase": {
+    "collision": [
+      [
+        -1,
+        -1,
+        -11,
+        2
+      ],
+      [
+        -1,
+        1,
+        -11,
+        2
+      ],
+      [
+        1,
+        -1,
+        -5,
+        2
+      ],
+      [
+        1,
+        1,
+        -5,
+        2
+      ]
+    ],
+    "combined": {
+      "failures_at_27": 128,
+      "trials": 256,
+      "two_slice_checks": 8704
+    },
+    "junction": {
+      "cases": 28,
+      "failures_at_27": 16,
+      "peak": 3
+    },
+    "raw": {
+      "20": {
+        "absent": {
+          "moved": [
+            0,
+            0
+          ],
+          "record_agreements": 256,
+          "trials": 256
+        },
+        "blank": {
+          "moved": [
+            0,
+            0
+          ],
+          "record_agreements": 256,
+          "trials": 256
+        },
+        "common": {
+          "moved": [
+            128,
+            128
+          ],
+          "record_agreements": 128,
+          "trials": 256
+        },
+        "inverted": {
+          "moved": [
+            128,
+            128
+          ],
+          "record_agreements": 128,
+          "trials": 256
+        }
+      },
+      "8": {
+        "absent": {
+          "moved": [
+            0,
+            0
+          ],
+          "record_agreements": 128,
+          "trials": 128
+        },
+        "blank": {
+          "moved": [
+            0,
+            0
+          ],
+          "record_agreements": 128,
+          "trials": 128
+        },
+        "common": {
+          "moved": [
+            64,
+            64
+          ],
+          "record_agreements": 64,
+          "trials": 128
+        },
+        "inverted": {
+          "moved": [
+            64,
+            64
+          ],
+          "record_agreements": 64,
+          "trials": 128
+        }
+      }
+    }
+  }
+}

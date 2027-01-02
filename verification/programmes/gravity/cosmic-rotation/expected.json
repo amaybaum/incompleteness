@@ -1,0 +1,162 @@
+{
+  "alternative": {
+    "chi2_early_minus_common": 0.724424,
+    "common": 0.206929,
+    "contrast_z": 0.599843,
+    "max_likelihood_ratio": 1.436503,
+    "radio_sigma": 0.460977,
+    "se": 0.072516,
+    "weight": 0.024746,
+    "z": 2.853563
+  },
+  "contrast": "3/20",
+  "lattice": {
+    "centers": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    "frames": 48,
+    "response": {
+      "rounded": {
+        "TV": "1/128",
+        "improper": [
+          112,
+          144,
+          820,
+          144,
+          72,
+          244,
+          0,
+          0
+        ],
+        "proper": [
+          112,
+          144,
+          832,
+          144,
+          72,
+          232,
+          0,
+          0
+        ]
+      },
+      "rounded_mirror": {
+        "TV": "1/128",
+        "improper": [
+          112,
+          144,
+          832,
+          144,
+          72,
+          232,
+          0,
+          0
+        ],
+        "proper": [
+          112,
+          144,
+          820,
+          144,
+          72,
+          244,
+          0,
+          0
+        ]
+      },
+      "selected": {
+        "TV": "0",
+        "improper": [
+          0,
+          72,
+          144,
+          1104,
+          144,
+          72,
+          0,
+          0
+        ],
+        "proper": [
+          0,
+          72,
+          144,
+          1104,
+          144,
+          72,
+          0,
+          0
+        ]
+      },
+      "selected_mirror": {
+        "TV": "0",
+        "improper": [
+          0,
+          72,
+          144,
+          1104,
+          144,
+          72,
+          0,
+          0
+        ],
+        "proper": [
+          0,
+          72,
+          144,
+          1104,
+          144,
+          72,
+          0,
+          0
+        ]
+      }
+    },
+    "sums": [
+      -288,
+      288
+    ]
+  },
+  "original": {
+    "chi2_early_minus_common": 1.553108,
+    "common": 0.282245,
+    "contrast_z": 0.572458,
+    "max_likelihood_ratio": 2.173968,
+    "radio_sigma": 0.35,
+    "se": 0.056259,
+    "weight": 0.025837,
+    "z": 5.016901
+  },
+  "slow_roll_fraction": [
+    0.294516,
+    0.571829,
+    0.799062,
+    0.944915
+  ],
+  "with_radio_prior": {
+    "chi2_early_minus_common": 0.893231,
+    "common": 0.280057,
+    "contrast_z": 0.43704,
+    "max_likelihood_ratio": 1.563013,
+    "radio_sigma": 0.460977,
+    "se": 0.056569,
+    "weight": 0.015059,
+    "z": 4.950699
+  }
+}
