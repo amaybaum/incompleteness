@@ -1,0 +1,24 @@
+Whole.lean:96:0: warning: automatically included section variable(s) unused in theorem `Frame.fresh_diff`:
+  [DecidableEq W]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq W] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Whole.lean:716:84: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Whole.lean:716:84: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Whole.lean:714:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Stir.same_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.tick_injective' depends on axioms: [propext, Quot.sound]
+'Stir.ideal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.whole_in_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.protection_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.control_no_stirring' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 11.904s rc=0; LEAN used 66.832 of 180]

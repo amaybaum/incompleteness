@@ -1,0 +1,11 @@
+P1 cube cone (cases, disagreements) (1344, 0)  round cone (1344, 0)
+free exit None | stream in its own lane None | stream shares the lane: opened at tick 4 | same, used cells marked closed None
+outpost at D: opened at tick {5: 5, 10: 10, 20: 20, 40: 40} | pursuer at top speed, sent 1 / 5 ticks later None None
+ring of L sites: opened at tick {5: 5, 10: 10, 20: 20, 40: 40}
+P4 torus: speeds and sizes 3420 returns later than L ticks: 0
+P5 dimension 1 share back in B after 20,200,2000,20000 ticks [0.445, 0.816, 0.944, 0.981] | control no scattering: 0 by construction
+P5 dimension 2 share back in B after 20,200,2000,20000 ticks [0.204, 0.399, 0.522, 0.605] | control no scattering: 0 by construction
+P5 dimension 3 share back in B after 20,200,2000,20000 ticks [0.104, 0.169, 0.19, 0.197] | control no scattering: 0 by construction
+P6 HPP gas, r=3, tau 5 B exactly restored in % of 100 runs, by radius of reversal {0: np.int64(0), 3: np.int64(0), 5: np.int64(0), 6: np.int64(0), 7: np.int64(0), 8: np.int64(100), 9: np.int64(100), 29: np.int64(100)} | r+tau = 8
+P6 HPP gas, r=3, tau 10 B exactly restored in % of 100 runs, by radius of reversal {0: np.int64(0), 3: np.int64(0), 10: np.int64(0), 11: np.int64(0), 12: np.int64(0), 13: np.int64(100), 14: np.int64(100), 29: np.int64(100)} | r+tau = 13
+[cpu 15.215s rc=0; OPP used 15.215 of 130]

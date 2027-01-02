@@ -1,0 +1,13 @@
+N=12 control fixed schedule, one running digit: first dependent output (at most N+1) predicted in 1.000
+N=12 fresh a, attacker keeps 3 equations (39 bits): right 0.501 over the first 48 uses (0.5 = guessing)
+N=12 fresh a, attacker keeps 6 equations (78 bits): right 0.508 over the first 48 uses (0.5 = guessing)
+N=12 fresh a, attacker keeps 9 equations (117 bits): right 0.554 over the first 48 uses (0.5 = guessing)
+N=12 fresh a, attacker keeps 10 equations (130 bits): right 0.603 over the first 48 uses (0.5 = guessing)
+N=12 fresh a, attacker keeps 12 equations (156 bits): right 0.875 over the first 48 uses (0.5 = guessing)
+N=16 control fixed schedule, one running digit: first dependent output (at most N+1) predicted in 1.000
+N=16 fresh a, attacker keeps 4 equations (68 bits): right 0.500 over the first 64 uses (0.5 = guessing)
+N=16 fresh a, attacker keeps 8 equations (136 bits): right 0.502 over the first 64 uses (0.5 = guessing)
+N=16 fresh a, attacker keeps 12 equations (204 bits): right 0.524 over the first 64 uses (0.5 = guessing)
+N=16 fresh a, attacker keeps 14 equations (238 bits): right 0.601 over the first 64 uses (0.5 = guessing)
+N=16 fresh a, attacker keeps 16 equations (272 bits): right 0.875 over the first 64 uses (0.5 = guessing)
+[cpu 0.166s rc=0; MAIN used 0.337 of 140]

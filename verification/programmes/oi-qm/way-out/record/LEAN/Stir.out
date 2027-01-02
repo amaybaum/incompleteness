@@ -1,0 +1,19 @@
+Stir.lean:94:0: warning: automatically included section variable(s) unused in theorem `Frame.fresh_diff`:
+  [DecidableEq W]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq W] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Stir.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.few_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.one_for_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.next_stirring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.good_stirrings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.protection_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.protection_in_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.limit_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.one_law_with_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stir.ideal_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+[cpu 8.136s rc=0; LEAN used 24.929 of 180]

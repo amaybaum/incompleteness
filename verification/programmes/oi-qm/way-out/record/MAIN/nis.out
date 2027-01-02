@@ -1,0 +1,6 @@
+states 2 largest difference over 12 random plans, all 2^20 keys: 0.0001
+states 4 largest difference over 12 random plans, all 2^20 keys: 0.0073
+states 8 largest difference over 12 random plans, all 2^20 keys: 0.0049
+largest bias of a bit / of a pair: 0.0 0.03125
+CONTROL known maps: later bits foretold with one running digit: 12 of 12
+[cpu 3.465s rc=0; MAIN used 24.005 of 140]
