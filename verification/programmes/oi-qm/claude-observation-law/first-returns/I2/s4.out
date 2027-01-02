@@ -1,0 +1,42 @@
+B prebuilt all-correct 240/240 (6 carriers)
+B clouds formed 698 ; formed and last 4 outputs = inputs one earlier 94 ; any 200 of 4096
+[cpu 1.169s rc=0; I2 used 44.399 of 360]
+C prebuilt pairs delayed by two 144/144
+C cloud pairs: last 3 outputs = inputs two earlier 224/6000 (chance floor 1/8 of multi-output runs)
+[cpu 1.572s rc=0; I2 used 45.971 of 360]
+A centre 0 rho 0.000 samples 1500 formed 258 work&formed 194 scored-any 450
+[cpu 0.744s rc=0; I2 used 46.715 of 360]
+A centre 1 rho 0.000 samples 64 formed 20 work&formed 17 scored-any 27
+[cpu 0.042s rc=0; I2 used 46.757 of 360]
+A centre 2 rho 0.000 samples 64 formed 23 work&formed 14 scored-any 27
+[cpu 0.042s rc=0; I2 used 46.799 of 360]
+A centre 3 rho 0.000 samples 1500 formed 1500 work&formed 1500 scored-any 1500
+[cpu 0.936s rc=0; I2 used 47.735 of 360]
+A centre 0 rho 0.003 samples 1500 formed 171 work&formed 70 scored-any 301
+[cpu 0.728s rc=0; I2 used 48.463 of 360]
+A centre 0 rho 0.010 samples 1500 formed 80 work&formed 11 scored-any 85
+[cpu 0.727s rc=0; I2 used 49.19 of 360]
+A centre 0 rho 0.030 samples 1500 formed 6 work&formed 0 scored-any 3
+[cpu 1.519s rc=0; I2 used 50.709 of 360]
+A centre 0 rho 0.100 samples 1500 formed 0 work&formed 0 scored-any 0
+[cpu 0.893s rc=0; I2 used 51.602 of 360]
+A centre 0 rho 0.750 samples 1500 formed 0 work&formed 0 scored-any 0
+[cpu 1.035s rc=0; I2 used 52.637 of 360]
+A centre 1 rho 0.010 samples 1500 formed 151 work&formed 27 scored-any 114
+[cpu 1.538s rc=0; I2 used 54.175 of 360]
+A centre 2 rho 0.010 samples 1500 formed 183 work&formed 31 scored-any 131
+[cpu 0.785s rc=0; I2 used 54.96 of 360]
+A centre 3 rho 0.003 samples 1500 formed 1088 work&formed 644 scored-any 774
+[cpu 0.772s rc=0; I2 used 55.732 of 360]
+A centre 3 rho 0.010 samples 1500 formed 476 work&formed 83 scored-any 155
+[cpu 0.742s rc=0; I2 used 56.474 of 360]
+A centre 3 rho 0.100 samples 1500 formed 0 work&formed 0 scored-any 0
+[cpu 0.732s rc=0; I2 used 57.206 of 360]
+N rho 0.050 slots 60 samples 2000 alive 1855
+[cpu 0.297s rc=0; I2 used 57.503 of 360]
+N rho 0.100 slots 60 samples 2000 alive 1484
+[cpu 0.338s rc=0; I2 used 57.841 of 360]
+N rho 0.200 slots 60 samples 2000 alive 677
+[cpu 0.299s rc=0; I2 used 58.14 of 360]
+N rho 0.400 slots 60 samples 2000 alive 226
+[cpu 0.295s rc=0; I2 used 58.435 of 360]

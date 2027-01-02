@@ -1,0 +1,213 @@
+vacuum ok 1 d 0 c 0
+prebuilt 3 ok 1 d 1 c 0
+prebuilt 4 ok 1 d 1 c 0
+prebuilt 5 ok 1 d 1 c 0
+prebuilt 6 ok 1 d 1 c 0
+law 362 clouds 4096 formed 607 formed&long 373 unformed&long 248
+ c0 formed by d: 0 93 234 39 7 0 0 0 0  unformed by d: 7 49 120 65 7 0 0 0 0
+ c1 formed by d: 0 0 0 0 0 0 0 0 0  unformed by d: 0 0 0 0 0 0 0 0 0
+[cpu 4.104s rc=0; I2 used 62.539 of 360]
+vacuum ok 1 d 0 c 0
+prebuilt 3 ok 1 d 1 c 0
+prebuilt 4 ok 1 d 1 c 0
+prebuilt 5 ok 1 d 1 c 0
+prebuilt 6 ok 1 d 1 c 0
+law 366 clouds 4096 formed 698 formed&long 117 unformed&long 161
+ c0 formed by d: 0 82 0 0 0 0 0 0 0  unformed by d: 7 6 10 0 0 0 0 0 0
+ c1 formed by d: 0 0 30 3 2 0 0 0 0  unformed by d: 0 33 75 27 3 0 0 0 0
+[cpu 3.796s rc=0; I2 used 66.335 of 360]
+vacuum ok 1 d 0 c 0
+prebuilt 3 ok 1 d 1 c 0
+prebuilt 4 ok 1 d 1 c 0
+prebuilt 5 ok 1 d 1 c 0
+prebuilt 6 ok 1 d 1 c 0
+law 355 clouds 4096 formed 555 formed&long 86 unformed&long 24
+ c0 formed by d: 0 86 0 0 0 0 0 0 0  unformed by d: 8 6 10 0 0 0 0 0 0
+ c1 formed by d: 0 0 0 0 0 0 0 0 0  unformed by d: 0 0 0 0 0 0 0 0 0
+[cpu 5.82s rc=0; I2 used 72.155 of 360]
+vacuum ok 1 d 0 c 0
+law -2 clouds 4096 formed 0 formed&long 0 unformed&long 720
+ c0 formed by d: 0 0 0 0 0 0 0 0 0  unformed by d: 160 480 80 0 0 0 0 0 0
+ c1 formed by d: 0 0 0 0 0 0 0 0 0  unformed by d: 0 0 0 0 0 0 0 0 0
+[cpu 3.773s rc=0; I2 used 75.928 of 360]
+vacuum ok 1 d 0 c 0
+law -1 clouds 4096 formed 0 formed&long 0 unformed&long 1024
+ c0 formed by d: 0 0 0 0 0 0 0 0 0  unformed by d: 1024 0 0 0 0 0 0 0 0
+ c1 formed by d: 0 0 0 0 0 0 0 0 0  unformed by d: 0 0 0 0 0 0 0 0 0
+[cpu 3.77s rc=0; I2 used 79.698 of 360]
+law 362 cloud pairs 3000: left formed 345 right formed 343 both 101 both&long 28
+ c0 by d: 0 0 2 9 17 0 0 0 0
+ c1 by d: 0 0 0 0 0 0 0 0 0
+[cpu 0.747s rc=0; I2 used 80.445 of 360]
+law 366 cloud pairs 3000: left formed 359 right formed 348 both 44 both&long 2
+ c0 by d: 0 0 0 0 0 0 0 0 0
+ c1 by d: 0 0 0 2 0 0 0 0 0
+[cpu 0.687s rc=0; I2 used 81.132 of 360]
+body 3 (span 0..1) in 1: tau 8 out 1 new span -1..0 adj 1
+body 3 (span 0..1) in 3: tau 8 out 1 new span -2..0 adj 0
+body 4 (span 0..2) in 1: tau 8 out 3 new span -1..0 adj 1
+body 4 (span 0..2) in 3: tau 8 out 3 new span -2..0 adj 0
+body 5 (span 1..2) in 1: tau 10 out 1 new span 0..1 adj 1
+body 5 (span 1..2) in 3: tau 10 out 1 new span -1..1 adj 0
+body 6 (span 0..2) in 1: tau 10 out 1 new span -1..1 adj 0
+body 6 (span 0..2) in 3: tau 10 out 1 new span -2..1 adj 0
+body 7 (span 0..3) in 1: tau 10 out 3 new span -1..1 adj 0
+body 7 (span 0..3) in 3: tau 10 out 3 new span -2..1 adj 0
+body 8 (span 1..3) in 1: tau 10 out 3 new span 0..1 adj 1
+body 8 (span 1..3) in 3: tau 10 out 3 new span -1..1 adj 0
+body 11 (span 1..3) in 1: tau 10 out 1 new span 0..2 adj 0
+body 11 (span 1..3) in 3: tau 10 out 1 new span -1..2 adj 0
+body 12 (span 0..3) in 1: tau 10 out 1 new span -1..2 adj 0
+body 12 (span 0..3) in 3: tau 10 out 1 new span -2..2 adj 0
+body 13 (span 0..4) in 1: tau 10 out 3 new span -1..2 adj 0
+body 13 (span 0..4) in 3: tau 10 out 3 new span -2..2 adj 0
+body 14 (span 1..4) in 1: tau 10 out 3 new span 0..2 adj 0
+body 14 (span 1..4) in 3: tau 10 out 3 new span -1..2 adj 0
+body 23 (span 1..4) in 1: tau 12 out 1 new span 0..3 adj 0
+body 23 (span 1..4) in 3: tau 12 out 1 new span -1..3 adj 0
+[cpu 0.013s rc=0; I2 used 81.975 of 360]
+body 3 (span 0..1) in 1: tau 8 out 1 new span -1..0 adj 1
+body 3 (span 0..1) in 3: tau 8 out 1 new span -2..0 adj 0
+body 4 (span 0..2) in 1: tau 8 out 3 new span -1..0 adj 1
+body 4 (span 0..2) in 3: tau 8 out 3 new span -2..0 adj 0
+body 5 (span 1..2) in 1: tau 10 out 1 new span 0..1 adj 1
+body 5 (span 1..2) in 3: tau 10 out 1 new span -1..1 adj 0
+body 6 (span 0..2) in 1: tau 10 out 1 new span -1..1 adj 0
+body 6 (span 0..2) in 3: tau 10 out 1 new span -2..1 adj 0
+body 7 (span 0..3) in 1: tau 10 out 3 new span -1..1 adj 0
+body 7 (span 0..3) in 3: tau 10 out 3 new span -2..1 adj 0
+body 8 (span 1..3) in 1: tau 10 out 3 new span 0..1 adj 1
+body 8 (span 1..3) in 3: tau 10 out 3 new span -1..1 adj 0
+body 11 (span 1..3) in 1: tau 10 out 1 new span 0..2 adj 0
+body 11 (span 1..3) in 3: tau 10 out 1 new span -1..2 adj 0
+body 12 (span 0..3) in 1: tau 10 out 1 new span -1..2 adj 0
+body 12 (span 0..3) in 3: tau 10 out 1 new span -2..2 adj 0
+body 13 (span 0..4) in 1: tau 10 out 3 new span -1..2 adj 0
+body 13 (span 0..4) in 3: tau 10 out 3 new span -2..2 adj 0
+body 14 (span 1..4) in 1: tau 10 out 3 new span 0..2 adj 0
+body 14 (span 1..4) in 3: tau 10 out 3 new span -1..2 adj 0
+body 23 (span 1..4) in 1: tau 12 out 1 new span 0..3 adj 0
+body 23 (span 1..4) in 3: tau 12 out 1 new span -1..3 adj 0
+[cpu 0.012s rc=0; I2 used 81.987 of 360]
+law 362 damage cases 375: SWAP body at rest afterwards 20, long service with stored value 24
+[cpu 0.7s rc=0; I2 used 82.687 of 360]
+law 366 damage cases 375: SWAP body at rest afterwards 182, long service with stored value 24
+[cpu 0.366s rc=0; I2 used 83.053 of 360]
+law 355 damage cases 375: SWAP body at rest afterwards 42, long service with stored value 24
+[cpu 0.419s rc=0; I2 used 83.472 of 360]
+offset -20 safe 24/24
+offset -18 safe 24/24
+offset -16 safe 24/24
+offset -14 safe 24/24
+offset -12 safe 24/24
+offset -10 safe 24/24
+offset -8 safe 24/24
+offset -6 safe 24/24
+offset -4 safe 24/24
+offset -2 safe 16/24
+offset 0 safe 6/24
+offset 2 safe 3/24
+offset 4 safe 2/24
+offset 6 safe 9/24
+offset 8 safe 24/24
+offset 10 safe 24/24
+offset 12 safe 24/24
+offset 14 safe 24/24
+offset 16 safe 24/24
+offset 18 safe 24/24
+offset 20 safe 24/24
+[cpu 0.047s rc=0; I2 used 83.519 of 360]
+S law 362 centre 0 rho 0.000 n 1000 formed 137 formed&long 84 long(d>0) 139
+[cpu 1s rc=0; I2 used 84.519 of 360]
+S law 362 centre 1 rho 0.000 n 1000 formed 368 formed&long 290 long(d>0) 554
+[cpu 1.449s rc=0; I2 used 85.968 of 360]
+S law 362 centre 2 rho 0.000 n 1000 formed 430 formed&long 333 long(d>0) 474
+[cpu 1.012s rc=0; I2 used 86.98 of 360]
+S law 362 centre 3 rho 0.000 n 1000 formed 1000 formed&long 1000 long(d>0) 1000
+[cpu 1.486s rc=0; I2 used 88.466 of 360]
+S law 362 centre 0 rho 0.003 n 1000 formed 100 formed&long 4 long(d>0) 10
+[cpu 1.684s rc=0; I2 used 90.15 of 360]
+S law 362 centre 3 rho 0.003 n 1000 formed 623 formed&long 60 long(d>0) 60
+[cpu 1.126s rc=0; I2 used 91.276 of 360]
+S law 362 centre 0 rho 0.010 n 1000 formed 31 formed&long 0 long(d>0) 0
+[cpu 1.277s rc=0; I2 used 92.553 of 360]
+S law 362 centre 3 rho 0.010 n 1000 formed 202 formed&long 0 long(d>0) 0
+[cpu 0.991s rc=0; I2 used 93.544 of 360]
+S law 362 centre 0 rho 0.030 n 1000 formed 1 formed&long 0 long(d>0) 0
+[cpu 1.268s rc=0; I2 used 94.812 of 360]
+S law 362 centre 3 rho 0.030 n 1000 formed 17 formed&long 0 long(d>0) 0
+[cpu 1.068s rc=0; I2 used 95.88 of 360]
+S law 362 centre 0 rho 0.100 n 1000 formed 0 formed&long 0 long(d>0) 0
+[cpu 1.416s rc=0; I2 used 97.296 of 360]
+S law 362 centre 3 rho 0.100 n 1000 formed 0 formed&long 0 long(d>0) 0
+[cpu 0.963s rc=0; I2 used 98.259 of 360]
+S law 362 centre 0 rho 0.750 n 1000 formed 0 formed&long 0 long(d>0) 0
+[cpu 0.944s rc=0; I2 used 99.203 of 360]
+S law 362 centre 3 rho 0.750 n 1000 formed 0 formed&long 0 long(d>0) 0
+[cpu 0.952s rc=0; I2 used 100.155 of 360]
+S law 362 centre 1 rho 0.010 n 1000 formed 74 formed&long 0 long(d>0) 0
+[cpu 1.188s rc=0; I2 used 101.343 of 360]
+S law 362 centre 2 rho 0.010 n 1000 formed 90 formed&long 0 long(d>0) 0
+[cpu 1.2s rc=0; I2 used 102.543 of 360]
+size law 362 n 2 samples 2000 formed 106 formed&long 106
+size law 362 n 4 samples 2000 formed 255 formed&long 207
+size law 362 n 6 samples 2000 formed 309 formed&long 195
+size law 362 n 8 samples 2000 formed 218 formed&long 91
+size law 362 n 10 samples 2000 formed 174 formed&long 65
+size law 362 n 12 samples 2000 formed 93 formed&long 29
+noise law 362 body length 2 rho 0.10 samples 2000 alive after 60 slots 1671
+noise law 362 body length 3 rho 0.10 samples 2000 alive after 60 slots 1671
+noise law 362 body length 4 rho 0.10 samples 2000 alive after 60 slots 1671
+noise law 366 body length 2 rho 0.10 samples 2000 alive after 60 slots 1484
+noise law 366 body length 3 rho 0.10 samples 2000 alive after 60 slots 1479
+noise law 366 body length 4 rho 0.10 samples 2000 alive after 60 slots 1474
+ring values 111 + stored 1: reads 11111111111111111111
+ring values 311 + stored 1: reads 13111311131113111311
+ring values 131 + stored 1: reads 11311131113111311131
+ring values 331 + stored 1: reads 13113113113113113113
+ring values 113 + stored 1: reads 11131113111311131113
+ring values 313 + stored 1: reads 13131313131313131313
+ring values 133 + stored 1: reads 11311311311311311311
+ring values 333 + stored 1: reads 13131313131313131313
+[cpu 0.016s rc=0; I2 used 137.538 of 360]
+vacuum ok 1 d 0 c 0
+prebuilt 3 ok 1 d 1 c 0
+prebuilt 4 ok 1 d 1 c 0
+prebuilt 5 ok 1 d 1 c 0
+prebuilt 6 ok 1 d 1 c 0
+law 354 clouds 4096 formed 487 formed&long 351 unformed&long 275
+ c0 formed by d: 0 95 216 34 6 0 0 0 0  unformed by d: 9 60 136 64 6 0 0 0 0
+ c1 formed by d: 0 0 0 0 0 0 0 0 0  unformed by d: 0 0 0 0 0 0 0 0 0
+[cpu 5.599s rc=0; I2 used 145.627 of 360]
+vacuum ok 1 d 0 c 0
+prebuilt 3 ok 1 d 1 c 0
+prebuilt 4 ok 1 d 1 c 0
+prebuilt 5 ok 1 d 1 c 0
+prebuilt 6 ok 1 d 1 c 0
+law 994 clouds 4096 formed 487 formed&long 351 unformed&long 275
+ c0 formed by d: 0 95 216 34 6 0 0 0 0  unformed by d: 9 60 136 64 6 0 0 0 0
+ c1 formed by d: 0 0 0 0 0 0 0 0 0  unformed by d: 0 0 0 0 0 0 0 0 0
+[cpu 4.474s rc=0; I2 used 150.101 of 360]
+law 354 cloud pairs 3000: left formed 212 right formed 172 both 50 both&long 20
+ c0 by d: 0 0 2 5 11 1 1 0 0
+ c1 by d: 0 0 0 0 0 0 0 0 0
+law 354 damage cases 375: SWAP body at rest afterwards 20, long service with stored value 24
+noise law 354 body length 2 rho 0.10 samples 2000 alive after 60 slots 1761
+S law 354 centre 0 rho 0.000 n 1000 formed 119 formed&long 83 long(d>0) 149
+S law 354 centre 3 rho 0.000 n 1000 formed 1000 formed&long 1000 long(d>0) 1000
+S law 354 centre 0 rho 0.003 n 1000 formed 108 formed&long 7 long(d>0) 15
+S law 354 centre 3 rho 0.003 n 1000 formed 623 formed&long 60 long(d>0) 60
+S law 354 centre 0 rho 0.010 n 1000 formed 39 formed&long 0 long(d>0) 0
+S law 354 centre 3 rho 0.010 n 1000 formed 211 formed&long 0 long(d>0) 0
+S law 354 centre 0 rho 0.100 n 1000 formed 0 formed&long 0 long(d>0) 0
+S law 354 centre 3 rho 0.100 n 1000 formed 0 formed&long 0 long(d>0) 0
+S law 354 centre 0 rho 0.750 n 1000 formed 0 formed&long 0 long(d>0) 0
+S law 354 centre 3 rho 0.750 n 1000 formed 0 formed&long 0 long(d>0) 0
+S law 354 centre 1 rho 0.000 n 1000 formed 341 formed&long 290 long(d>0) 554
+[cpu 0.984s rc=0; I2 used 172.13 of 360]
+S law 354 centre 2 rho 0.000 n 1000 formed 579 formed&long 333 long(d>0) 474
+[cpu 0.976s rc=0; I2 used 173.106 of 360]
+noise law 354 body length 2 rho 0.05 samples 2000 alive after 60 slots 1920
+[cpu 0.423s rc=0; I2 used 173.529 of 360]
+noise law 354 body length 2 rho 0.20 samples 2000 alive after 60 slots 1374
+[cpu 0.42s rc=0; I2 used 173.949 of 360]

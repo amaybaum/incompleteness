@@ -1,0 +1,9 @@
+ring values 111 + stored 1: reads 11111111111111111111
+ring values 311 + stored 1: reads 13111311131113111311
+ring values 131 + stored 1: reads 11311131113111311131
+ring values 331 + stored 1: reads 13311331133113311331
+ring values 113 + stored 1: reads 11131113111311131113
+ring values 313 + stored 1: reads 13131313131313131313
+ring values 133 + stored 1: reads 11331133113311331133
+ring values 333 + stored 1: reads 13331333133313331333
+[cpu 0.013s rc=0; I2 used 137.551 of 360]

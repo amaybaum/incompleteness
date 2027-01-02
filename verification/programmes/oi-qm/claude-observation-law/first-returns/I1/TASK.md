@@ -1,0 +1,3 @@
+# I1 (30 % of the effort, 400 processor seconds)
+**Question.** What local interaction can keep an object together while allowing it to exchange energy, move and survive impact?
+**Minimum useful return.** Construct a localised carrier, a collision and a recovery on ONE background, or prove a scoped obstruction. Separate true binding from stationary patterns, imposed walls and translation without interaction. Consider: does binding need an energy, a mass, a threshold, discreteness, a non-uniform vacuum? What is the binding's cost and its lifetime (exact, or growing with resources)? Reversibility means that shed debris goes somewhere: account for it.

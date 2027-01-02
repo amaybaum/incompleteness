@@ -1,0 +1,16 @@
+law 366 n 6 clouds 4096: swap bodies 12 of 40; prebuilt ok 12/12; vacuum reads 1 1 | any known rest body 1168 formed SWAP 698 working&formed 487 (scored working without formed 714) | of these already at rest at start: formed 21 working 21
+[cpu 2.235s rc=0; I2 used 25.554 of 360]
+law 362 n 6 clouds 4096: swap bodies 12 of 40; prebuilt ok 12/12; vacuum reads 1 1 | any known rest body 1134 formed SWAP 607 working&formed 93 (scored working without formed 237) | of these already at rest at start: formed 21 working 21
+[cpu 1.911s rc=0; I2 used 27.465 of 360]
+law 355 n 6 clouds 4096: swap bodies 12 of 40; prebuilt ok 12/12; vacuum reads 1 1 | any known rest body 2107 formed SWAP 555 working&formed 212 (scored working without formed 758) | of these already at rest at start: formed 21 working 21
+[cpu 2.903s rc=0; I2 used 30.368 of 360]
+law 978 n 6 clouds 4096: swap bodies 12 of 40; prebuilt ok 12/12; vacuum reads 1 1 | any known rest body 2107 formed SWAP 555 working&formed 240 (scored working without formed 939) | of these already at rest at start: formed 21 working 21
+[cpu 2.091s rc=0; I2 used 32.459 of 360]
+law 998 n 6 clouds 4096: swap bodies 12 of 40; prebuilt ok 12/12; vacuum reads 1 1 | any known rest body 1168 formed SWAP 698 working&formed 491 (scored working without formed 743) | of these already at rest at start: formed 21 working 21
+[cpu 3.184s rc=0; I2 used 35.643 of 360]
+law 1002 n 6 clouds 4096: swap bodies 12 of 40; prebuilt ok 12/12; vacuum reads 1 1 | any known rest body 1134 formed SWAP 607 working&formed 93 (scored working without formed 237) | of these already at rest at start: formed 21 working 21
+[cpu 3.103s rc=0; I2 used 38.746 of 360]
+law -1 n 6 clouds 4096: swap bodies 0 of 1; prebuilt ok 0/0; vacuum reads 1 1 | any known rest body 0 formed SWAP 0 working&formed 0 (scored working without formed 0) | of these already at rest at start: formed 0 working 0
+[cpu 2.152s rc=0; I2 used 40.898 of 360]
+law -2 n 6 clouds 4096: swap bodies 0 of 40; prebuilt ok 0/0; vacuum reads 1 1 | any known rest body 564 formed SWAP 0 working&formed 0 (scored working without formed 768) | of these already at rest at start: formed 0 working 0
+[cpu 1.975s rc=0; I2 used 42.873 of 360]

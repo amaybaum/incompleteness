@@ -1,0 +1,99 @@
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed1 mz1 P=27.832 |a0|/(NB/2)=1079.2653 def0
+MOM rule0 L16 start 0.025146 change 0.010010 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed2 mz1 P=27.832 |a0|/(NB/2)=721.6464 def0
+MOM rule0 L16 start 0.033691 change 0.002197 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed3 mz1 P=27.832 |a0|/(NB/2)=319.7446 def0
+MOM rule0 L16 start 0.006104 change 0.014404 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed4 mz1 P=27.832 |a0|/(NB/2)=338.6625 def0
+MOM rule0 L16 start 0.011963 change 0.015625 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed5 mz1 P=27.832 |a0|/(NB/2)=349.6036 def0
+MOM rule0 L16 start -0.007324 change 0.007080 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed6 mz1 P=27.832 |a0|/(NB/2)=584.0197 def0
+MOM rule0 L16 start -0.013184 change -0.019531 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed7 mz1 P=27.832 |a0|/(NB/2)=143.7819 def0
+MOM rule0 L16 start -0.008545 change -0.003418 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed8 mz1 P=27.832 |a0|/(NB/2)=683.2787 def0
+MOM rule0 L16 start 0.025635 change 0.031494 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed9 mz1 P=27.832 |a0|/(NB/2)=90.9871 def0
+MOM rule0 L16 start -0.016113 change -0.011719 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed10 mz1 P=27.832 |a0|/(NB/2)=1410.4297 def0
+MOM rule0 L16 start -0.016602 change 0.006348 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed11 mz1 P=27.832 |a0|/(NB/2)=542.8461 def0
+MOM rule0 L16 start 0.013184 change 0.006104 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed12 mz1 P=27.832 |a0|/(NB/2)=509.8783 def0
+MOM rule0 L16 start -0.010986 change -0.057617 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed13 mz1 P=27.832 |a0|/(NB/2)=303.6631 def0
+MOM rule0 L16 start -0.022949 change 0.007568 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed14 mz1 P=27.832 |a0|/(NB/2)=485.2734 def0
+MOM rule0 L16 start -0.032471 change 0.016846 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed15 mz1 P=27.832 |a0|/(NB/2)=1396.9826 def0
+MOM rule0 L16 start 0.007812 change -0.018799 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed16 mz1 P=27.832 |a0|/(NB/2)=645.2510 def0
+MOM rule0 L16 start -0.021484 change 0.003174 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed17 mz1 P=27.832 |a0|/(NB/2)=926.0444 def0
+MOM rule0 L16 start 0.003662 change 0.023682 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed18 mz1 P=27.832 |a0|/(NB/2)=1002.4185 def0
+MOM rule0 L16 start 0.025146 change -0.030518 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed19 mz1 P=27.832 |a0|/(NB/2)=995.4158 def0
+MOM rule0 L16 start 0.010010 change 0.018555 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed20 mz1 P=27.832 |a0|/(NB/2)=935.7869 def0
+MOM rule0 L16 start 0.005615 change -0.018311 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed21 mz1 P=27.832 |a0|/(NB/2)=302.7194 def0
+MOM rule0 L16 start -0.024658 change 0.015869 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed22 mz1 P=27.832 |a0|/(NB/2)=207.4667 def0
+MOM rule0 L16 start -0.007568 change -0.029785 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed23 mz1 P=27.832 |a0|/(NB/2)=374.2805 def0
+MOM rule0 L16 start -0.005615 change 0.014404 RETURN exact T=28
+# rule0 q10000 box 16x16x16 B0.0001 w1 seed24 mz1 P=27.832 |a0|/(NB/2)=1312.1596 def0
+MOM rule0 L16 start 0.028076 change 0.023438 RETURN exact T=28
+# rule1 q4096 box 16x16x16 B0.0001 w1 seed1 mz1 P=27.832 |a0|/(NB/2)=1079.2653 def0
+MOM rule1 L16 start 0.025146 change 0.000000 RETURN exact T=28
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed1 mz1 P=55.485 |a0|/(NB/2)=363.3311 def0
+MOM rule0 L32 start 0.000854 change 0.011108 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed2 mz1 P=55.485 |a0|/(NB/2)=184.6243 def0
+MOM rule0 L32 start 0.010620 change -0.018250 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed3 mz1 P=55.485 |a0|/(NB/2)=916.7578 def0
+MOM rule0 L32 start 0.006012 change -0.002228 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed4 mz1 P=55.485 |a0|/(NB/2)=453.2030 def0
+MOM rule0 L32 start 0.005890 change -0.024170 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed5 mz1 P=55.485 |a0|/(NB/2)=781.8978 def0
+MOM rule0 L32 start 0.000824 change 0.010040 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed6 mz1 P=55.485 |a0|/(NB/2)=530.5058 def0
+MOM rule0 L32 start 0.001038 change 0.009033 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed7 mz1 P=55.485 |a0|/(NB/2)=918.1277 def0
+MOM rule0 L32 start -0.001190 change -0.000488 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed8 mz1 P=55.485 |a0|/(NB/2)=580.6614 def0
+MOM rule0 L32 start 0.003967 change -0.014008 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed9 mz1 P=55.485 |a0|/(NB/2)=31.2845 def0
+MOM rule0 L32 start -0.007751 change 0.018158 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed10 mz1 P=55.485 |a0|/(NB/2)=169.6793 def0
+MOM rule0 L32 start 0.002289 change -0.003540 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed11 mz1 P=55.485 |a0|/(NB/2)=267.9057 def0
+MOM rule0 L32 start 0.005402 change 0.016052 RETURN exact T=55
+# rule0 q10000 box 32x32x32 B0.0001 w1 seed12 mz1 P=55.485 |a0|/(NB/2)=398.7314 def0
+MOM rule0 L32 start -0.011566 change 0.011871 RETURN exact T=55
+# rule1 q4096 box 32x32x32 B0.0001 w1 seed1 mz1 P=55.485 |a0|/(NB/2)=363.3311 def0
+MOM rule1 L32 start 0.000854 change 0.000000 RETURN exact T=55
+# rule0 q10000 box 64x64x64 B0.0001 w1 seed1 mz1 P=110.881 |a0|/(NB/2)=206.4106 def0
+MOM rule0 L64 start -0.000740 change -0.001087 RETURN exact T=111
+# rule0 q10000 box 64x64x64 B0.0001 w1 seed2 mz1 P=110.881 |a0|/(NB/2)=358.1390 def0
+MOM rule0 L64 start -0.000511 change 0.002636 RETURN exact T=111
+# rule0 q10000 box 64x64x64 B0.0001 w1 seed3 mz1 P=110.881 |a0|/(NB/2)=119.5829 def0
+MOM rule0 L64 start 0.000816 change -0.000042 RETURN exact T=111
+# rule0 q10000 box 64x64x64 B0.0001 w1 seed4 mz1 P=110.881 |a0|/(NB/2)=306.1888 def0
+MOM rule0 L64 start 0.001148 change -0.005955 RETURN exact T=111
+# rule0 q10000 box 64x64x64 B0.0001 w1 seed5 mz1 P=110.881 |a0|/(NB/2)=368.5690 def0
+MOM rule0 L64 start 0.002148 change -0.003967 RETURN exact T=111
+# rule0 q10000 box 64x64x64 B0.0001 w1 seed6 mz1 P=110.881 |a0|/(NB/2)=207.8373 def0
+MOM rule0 L64 start -0.002308 change -0.003208 RETURN exact T=111
+# rule1 q4096 box 64x64x64 B0.0001 w1 seed1 mz1 P=110.881 |a0|/(NB/2)=206.4106 def0
+MOM rule1 L64 start -0.000740 change 0.000000 RETURN exact T=111
+# rule0 q10000 box 128x128x128 B0.0001 w1 seed1 mz1 P=221.717 |a0|/(NB/2)=53.4522 def0
+MOM rule0 L128 start 0.000468 change 0.003335 RETURN exact T=222
+# rule0 q10000 box 128x128x128 B0.0001 w1 seed2 mz1 P=221.717 |a0|/(NB/2)=304.4151 def0
+MOM rule0 L128 start -0.000468 change 0.000852 RETURN exact T=222
+# rule0 q10000 box 128x128x128 B0.0001 w1 seed3 mz1 P=221.717 |a0|/(NB/2)=98.2042 def0
+MOM rule0 L128 start -0.001172 change 0.003726 RETURN exact T=222
+# rule1 q4096 box 128x128x128 B0.0001 w1 seed1 mz1 P=221.717 |a0|/(NB/2)=53.4522 def0
+MOM rule1 L128 start 0.000468 change 0.000000 RETURN exact T=222
+[cpu 2.137s rc=0; B1a used 162.664 of 300]

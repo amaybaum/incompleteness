@@ -1,0 +1,11 @@
+# Task A: a reversible step for three bound particles (counting only)
+Your name for the meter is A (60 s). Read the first part (rules) of `../COMMON.md`; the lattice rule there is not needed.
+**Question.** Is there a local step with exact reversal, exact energy with binding, and exact momentum, in which three particles really make or break bonds?
+**Setting** (choose the smallest version that isn't trivial, say what you choose; two dimensions, square lattice; one dimension only as a warm-up).
+- A particle sits on a cell (at most one per cell, or say otherwise) and has a velocity: rest or one of the four unit steps. Momentum = velocity, exactly added up. Kinetic energy 0 at rest, a fixed amount when moving.
+- Two particles on neighbouring cells form a bond of energy -b. Total energy = kinetic + bonds + heat, where heat is a number of units >= 0 stored in the block without momentum. Heat may also be zero: that case must be treated.
+- One step = the local block chooses new velocities and heat, then all particles move. Moving changes the bonds. So the energy before is counted with the old positions, the energy after with the new ones. The step must be one-to-one on ALL states of the block, for each fixed surrounding (occupied or empty neighbour cells outside the block, whose bonds to the block count).
+**Counting condition.** For each surrounding, each (energy, momentum, particle number) class must have as many incoming as outgoing states. If so, a one-to-one step exists; if not, none exists in this setting.
+**Must hold.** Genuine bond changes: at least one pair of states linked by the step has a different number of bonds. Bond energy accounted exactly. Exclude trivial permutations: identity, mere relabelling, steps where the interaction never changes an outcome compared with free motion, and steps that avoid the question by leaving every critical state still at no cost.
+**Wanted.** (a) One explicit step, written as a table, with an independent check of all conditions by exhaustion; or (b) a proof that none exists in a stated class, with the smallest violated count; or (c) exactly where the obstruction sits (edge of a cluster, zero heat, overlapping bonds) and the smallest change that removes it. Say how neighbouring blocks could be applied without conflict, or that this is open.
+No dynamics of bodies, no push test: that is for later.

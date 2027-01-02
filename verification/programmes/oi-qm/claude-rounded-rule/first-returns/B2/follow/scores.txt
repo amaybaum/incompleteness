@@ -1,0 +1,24 @@
+mv1.txt: E0 6.0 n 128 pass 70 (54.7%) [inside box 5 of 16] intact 83 compact 71 edge 0 meanwidth 19.0 meanE/E0 217.75
+mv0.txt: E0 7.0 n 90 pass 11 (12.2%) [inside box 2 of 6] intact 11 compact 1 edge 0 meanwidth 22.3 meanE/E0 341.28
+mv4.txt: E0 10.0 n 160 pass 33 (20.6%) [inside box 1 of 24] intact 50 compact 33 edge 0 meanwidth 22.5 meanE/E0 254.00
+mv6.txt: E0 11.0 n 128 pass 38 (29.7%) [inside box 6 of 16] intact 63 compact 38 edge 0 meanwidth 21.5 meanE/E0 172.26
+mv8.txt: E0 16.7 n 300 pass 55 (18.3%) [inside box 2 of 72] intact 61 compact 0 edge 0 meanwidth 22.8 meanE/E0 159.41
+mv14.txt: E0 13.0 n 300 pass 126 (42.0%) [inside box 5 of 72] intact 158 compact 126 edge 0 meanwidth 21.4 meanE/E0 126.08
+mv15.txt: E0 11.0 n 126 pass 11 (8.7%) [inside box 2 of 10] intact 9 compact 11 edge 0 meanwidth 24.0 meanE/E0 299.30
+mv23.txt: E0 12.0 n 350 pass 170 (48.6%) [inside box 15 of 90] intact 183 compact 124 edge 0 meanwidth 20.8 meanE/E0 152.11
+mv13.txt: E0 13.0 n 250 pass 97 (38.8%) [inside box 6 of 54] intact 122 compact 99 edge 0 meanwidth 21.0 meanE/E0 147.87
+mv16.txt: E0 14.0 n 250 pass 137 (54.8%) [inside box 9 of 54] intact 155 compact 137 edge 0 meanwidth 19.4 meanE/E0 83.06
+mv56.txt: E0 15.0 n 162 pass 7 (4.3%) [inside box 2 of 14] intact 9 compact 0 edge 0 meanwidth 24.9 meanE/E0 217.45
+mv5.txt: E0 15.3 n 160 pass 32 (20.0%) [inside box 3 of 24] intact 44 compact 32 edge 0 meanwidth 22.8 meanE/E0 189.12
+mv27.txt: E0 19.7 n 450 pass 61 (13.6%) [inside box 0 of 126] intact 65 compact 0 edge 0 meanwidth 24.9 meanE/E0 166.10
+mv2.txt: E0 23.7 n 200 pass 32 (16.0%) [inside box 0 of 36] intact 32 compact 32 edge 0 meanwidth 23.6 meanE/E0 156.76
+mv12.txt: E0 24.0 n 432 pass 226 (52.3%) [inside box 23 of 128] intact 263 compact 226 edge 0 meanwidth 20.4 meanE/E0 43.73
+mv3.txt: E0 26.0 n 250 pass 36 (14.4%) [inside box 0 of 54] intact 36 compact 36 edge 0 meanwidth 24.1 meanE/E0 140.87
+mv26.txt: E0 29.7 n 432 pass 223 (51.6%) [inside box 17 of 128] intact 246 compact 224 edge 0 meanwidth 20.5 meanE/E0 53.78
+mv35.txt: E0 31.0 n 300 pass 113 (37.7%) [inside box 6 of 72] intact 131 compact 113 edge 0 meanwidth 21.8 meanE/E0 78.62
+mv9.txt: E0 39.7 n 672 pass 226 (33.6%) [inside box 31 of 240] intact 241 compact 226 edge 0 meanwidth 23.3 meanE/E0 68.52
+mv7.txt: E0 29.7 n 504 pass 189 (37.5%) [inside box 23 of 160] intact 199 compact 190 edge 0 meanwidth 22.4 meanE/E0 82.87
+mv58.txt: E0 37.0 n 924 pass 448 (48.5%) [inside box 97 of 360] intact 468 compact 301 edge 0 meanwidth 22.9 meanE/E0 48.03
+mv57.txt: E0 36.0 n 1512 pass 1021 (67.5%) [inside box 353 of 700] intact 1037 compact 1062 edge 0 meanwidth 22.1 meanE/E0 29.38
+mv55.txt: E0 47.3 n 1152 pass 482 (41.8%) [inside box 135 of 504] intact 507 compact 489 edge 0 meanwidth 23.3 meanE/E0 49.00
+[cpu 8.741s rc=0; B2 used 284.218 of 320]

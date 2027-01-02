@@ -1,0 +1,70 @@
+# rule0 q10000 box 8x8x1024 B4 w0 seed2 mz8 P=221.717 |a0|/(NB/2)=0.9559 def0
+T=998 maxdev=82 var=1652.17 (must stay below q/2)
+SPEC m=1..1 k=0.0061 total/s2=0.0000 res/s2=0.0000 nres=2
+SPEC m=2..2 k=0.0123 total/s2=0.0000 res/s2=0.0000 nres=2
+SPEC m=3..3 k=0.0184 total/s2=0.0000 res/s2=0.0000 nres=2
+SPEC m=4..6 k=0.0307 total/s2=0.0000 res/s2=0.0000 nres=6
+wave mode m=8: res(+w) 31.149 res(-w) 36.568
+SPEC m=6..8 k=0.0430 total/s2=315.2427 res/s2=152.3646 nres=6
+wave mode m=8: res(+w) 31.149 res(-w) 36.568
+SPEC m=8..10 k=0.0552 total/s2=315.2427 res/s2=152.3646 nres=6
+SPEC m=11..13 k=0.0736 total/s2=0.0000 res/s2=0.0000 nres=6
+SPEC m=16..21 k=0.1135 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=23..28 k=0.1565 total/s2=161.8746 res/s2=358.0230 nres=12
+SPEC m=32..37 k=0.2117 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=45..50 k=0.2915 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=63..68 k=0.4019 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=89..94 k=0.5614 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=125..130 k=0.7823 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=176..181 k=1.0953 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=248..253 k=1.5370 total/s2=160.5087 res/s2=243.3287 nres=12
+SPEC m=350..355 k=2.1629 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=494..499 k=3.0465 total/s2=0.0000 res/s2=0.0000 nres=12
+ RETURN exact T=998
+# rule0 q10000 box 8x8x1024 B4 w0 seed2 mz8 P=221.717 |a0|/(NB/2)=0.9559 def0
+T=111 maxdev=10 var=15.55 (must stay below q/2)
+SPEC m=1..1 k=0.0061 total/s2=0.0000 res/s2=0.0000 nres=2
+SPEC m=2..2 k=0.0123 total/s2=0.0000 res/s2=0.0000 nres=2
+SPEC m=3..3 k=0.0184 total/s2=0.0000 res/s2=0.0000 nres=2
+SPEC m=4..6 k=0.0307 total/s2=0.0000 res/s2=0.0000 nres=6
+wave mode m=8: res(+w) 2.8612 res(-w) 7.9215
+SPEC m=6..8 k=0.0430 total/s2=155.4330 res/s2=24.2612 nres=6
+wave mode m=8: res(+w) 2.8612 res(-w) 7.9215
+SPEC m=8..10 k=0.0552 total/s2=155.4330 res/s2=24.2612 nres=6
+SPEC m=11..13 k=0.0736 total/s2=0.0000 res/s2=0.0000 nres=6
+SPEC m=16..21 k=0.1135 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=23..28 k=0.1565 total/s2=96.1813 res/s2=32.5027 nres=12
+SPEC m=32..37 k=0.2117 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=45..50 k=0.2915 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=63..68 k=0.4019 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=89..94 k=0.5614 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=125..130 k=0.7823 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=176..181 k=1.0953 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=248..253 k=1.5370 total/s2=71.9848 res/s2=45.1278 nres=12
+SPEC m=350..355 k=2.1629 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=494..499 k=3.0465 total/s2=0.0000 res/s2=0.0000 nres=12
+ RETURN exact T=111
+# rule0 q10000 box 8x8x1024 B64 w0 seed2 mz8 P=221.717 |a0|/(NB/2)=1.0012 def0
+T=998 maxdev=61 var=603.45 (must stay below q/2)
+SPEC m=1..1 k=0.0061 total/s2=0.0000 res/s2=0.0000 nres=2
+SPEC m=2..2 k=0.0123 total/s2=0.0000 res/s2=0.0000 nres=2
+SPEC m=3..3 k=0.0184 total/s2=0.0000 res/s2=0.0000 nres=2
+SPEC m=4..6 k=0.0307 total/s2=0.0000 res/s2=0.0000 nres=6
+wave mode m=8: res(+w) 46.753 res(-w) 203.57
+SPEC m=6..8 k=0.0430 total/s2=360.6766 res/s2=563.2282 nres=6
+wave mode m=8: res(+w) 46.753 res(-w) 203.57
+SPEC m=8..10 k=0.0552 total/s2=360.6766 res/s2=563.2282 nres=6
+SPEC m=11..13 k=0.0736 total/s2=0.0000 res/s2=0.0000 nres=6
+SPEC m=16..21 k=0.1135 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=23..28 k=0.1565 total/s2=172.9503 res/s2=24.7715 nres=12
+SPEC m=32..37 k=0.2117 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=45..50 k=0.2915 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=63..68 k=0.4019 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=89..94 k=0.5614 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=125..130 k=0.7823 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=176..181 k=1.0953 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=248..253 k=1.5370 total/s2=174.6470 res/s2=336.5988 nres=12
+SPEC m=350..355 k=2.1629 total/s2=0.0000 res/s2=0.0000 nres=12
+SPEC m=494..499 k=3.0465 total/s2=0.0000 res/s2=0.0000 nres=12
+ RETURN exact T=998
+[cpu 1.012s rc=0; B1a used 201.235 of 300]

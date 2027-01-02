@@ -1,0 +1,10 @@
+A 30.0 linear norm 69277.29 cold D 1.9661
+cold projection 1.041
+A 3.0 linear norm 789.77 cold D 8.0822
+cold projection -0.001
+warm D 0.00064 +- 0.00075 projection 1.0050 +- 0.0029
+warm D -0.01151 +- 0.01310 projection 0.9935 +- 0.0174
+random D 0.00031 +- 0.00045 projection 1.0007 +- 0.0029
+[cpu 4.606s rc=0; MAIN used 31.633 of 50]
+random D 0.00080 +- 0.00606 projection 1.0177 +- 0.0104
+[cpu 13.486s rc=0; MAIN used 21.119 of 50]

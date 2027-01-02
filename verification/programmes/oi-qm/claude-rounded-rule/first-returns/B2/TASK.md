@@ -1,0 +1,16 @@
+# Task B2: is there compact matter, and can it move?
+Your name for the meter is B2 (320 s). Read `../COMMON.md` first. `rounded.c` is an old program: blocks of 2x2x2 cells with random values -A..A, A = 1, 2, 3, 6, 40 starts each, background away from the ends of the alphabet, box 80^3, 36 ticks. Its record says only: "1 of 160 stays compact; the others heat up and spread".
+**Definitions, fixed now**
+- Energy: E of COMMON.md, cell by cell. Sound-crossing time of a body of width W: W sqrt(3).
+- Compact (exact): the pattern repeats exactly, perhaps displaced, for ever.
+- Localized (approximate): at least half of the start energy stays inside a ball of fixed radius around the energy centre.
+- Moving body: localized, and its centre travels at least three of its own widths during at least ten sound-crossing times. It must keep its width. A wave packet or a cloud of fragments that spreads doesn't count; neither does a standing pattern that only oscillates; neither does one that is localized for less than ten crossing times.
+- Survival of a hit: three sound-crossing times after the collision there is still a localized body, with at least half of its energy before the hit inside the same radius; if it was moving, its velocity along the old direction is still at least half as large.
+- Levels. M0: nothing compact except patterns in which every cell only flips its sign. M1: a compact or localized body that does more than that but doesn't move. M2: a moving body that passes in at least 90 % of 100 slightly disturbed starts. M3: M2, and it survives at least half of the hits by small carriers. The one half is a screening value, no more.
+**Do, in this order**
+1. Regenerate the start that stayed compact. Say exactly what it is: its two slices, its period, whether its cells influence each other at all, how it reacts to changing one cell by one (all cells near it, both slices). Follow it at least 5,000 ticks. Is anything holding it together?
+2. Paper: obstructions. Can a pattern that repeats itself displaced exist on this rule? What does the front of a compact pattern do, what minimum strength or size follows, what happens at small values? Give complete short proofs, or say what is missing. Also look at the approximate case.
+3. Search for exact movers and exact compact patterns: small starts, exhaustively where possible (symmetric ones too), away from the ends of the alphabet AND with the background at an end of the alphabet (c = 0 or q-1, small q from 5 upwards, several q): there the wrap-around gives a strong, completely different force.
+4. Search for approximate bodies: strong and extended starts (values up to hundreds or more, widths 2 to about 10), at rest and pushed, lumps and shells, also at the ends of the alphabet. Breathers in lattices of this kind often need a minimum energy, so weak starts alone prove little.
+5. Only if a body of level M1 or higher exists: hits by small carriers and by a second body, in cold and warm surroundings. State number and variety of the hits (direction, offset, strength, timing).
+State for every search its exact range and what it can't see. Give the level reached for each background separately, and the conditions (background, heat, alphabet, strength) under which it holds.

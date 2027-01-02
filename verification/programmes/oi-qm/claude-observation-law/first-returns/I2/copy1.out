@@ -1,0 +1,8 @@
+SUM 0..1024 FORM 358 COPY 0 COPYF 0 | controls: injectivity violations 0 reversal failures 0
+[cpu 4.541s rc=0; I2 used 122.244 of 360]
+SUM 1024..2048 FORM 335 COPY 0 COPYF 0 | controls: injectivity violations 0 reversal failures 0
+[cpu 2.396s rc=0; I2 used 124.64 of 360]
+SUM 2048..3072 FORM 379 COPY 0 COPYF 0 | controls: injectivity violations 0 reversal failures 0
+[cpu 6.097s rc=0; I2 used 130.737 of 360]
+SUM 3072..4096 FORM 335 COPY 0 COPYF 0 | controls: injectivity violations 0 reversal failures 0
+[cpu 2.325s rc=0; I2 used 133.062 of 360]

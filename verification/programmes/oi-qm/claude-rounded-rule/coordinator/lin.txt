@@ -1,0 +1,8 @@
+A 30.0 linear norm 69277.29 cold D 1.9661
+A 3.0 linear norm 789.77 cold D 8.0822
+warm D -0.0007 +- 0.0008 projection 1.0070 +- 0.0090 noise per cell 2.710
+warm D 0.2046 +- 0.0670 projection 0.9275 +- 0.0637 noise per cell 2.700
+random D 0.0041 +- 0.0005 projection 1.0137 +- 0.0053 noise per cell 1.701
+random D 0.3070 +- 0.0421 projection 1.1203 +- 0.0472 noise per cell 1.698
+[cpu 1.418s rc=0; MAIN used 15.594 of 50]
+[cpu 1.433s rc=0; MAIN used 3.027 of 50]

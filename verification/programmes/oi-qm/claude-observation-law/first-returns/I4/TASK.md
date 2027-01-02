@@ -1,0 +1,3 @@
+# I4 (15 % of the effort, 200 processor seconds)
+**Question.** What parts of the past remain recoverable during sustained observation, and what does that imply for measurement?
+**Minimum useful return.** Trace the apparatus, supply, clocks, references, environment, waste and later readers. Determine what changes under enlargement (a larger apparatus), joint access, repeated use and selection on the recorded past. Give a matched separating experiment or a bound. Include equalities: when does a restriction on the reader hide exactly as much as quantum complementarity would, when less, when more? Give a non-quantum model that shares the restriction, if there is one.

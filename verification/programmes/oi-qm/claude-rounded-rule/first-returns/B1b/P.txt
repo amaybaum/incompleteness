@@ -1,0 +1,45 @@
+H box 192 96 96 q 4096 B 2 w 1 lam 16 sigma 16 vg 0.5699 Epacket 4679.88 Etot0 2.37146e+06 predicted d^2=1.583e-05 t
+t 0 own-lengths 0.00 overlap 0.8794 0.0213 d 0.1225 centre 95.9 (sharp 0.93) linear 96.0 (0.93) heat 0.00000 u2 0.6941 max 3
+t 100 own-lengths 2.14 overlap 0.8968 -0.0237 d 0.1059 centre 187.3 (sharp 0.31) linear 152.3 (0.93) heat 0.07417 u2 6.737 max 13
+t 200 own-lengths 4.28 overlap 0.8764 -0.0399 d 0.1298 centre 15.1 (sharp 0.13) linear 16.6 (0.93) heat 0.07414 u2 12.64 max 18
+t 300 own-lengths 6.42 overlap 0.8541 -0.0458 d 0.1529 centre 106.6 (sharp 0.56) linear 72.8 (0.93) heat 0.07410 u2 19.24 max 22
+t 400 own-lengths 8.56 overlap 0.8816 -0.0791 d 0.1424 centre 53.8 (sharp 0.29) linear 129.1 (0.93) heat 0.07411 u2 24.94 max 25
+t 500 own-lengths 10.70 overlap 0.8437 -0.0964 d 0.1836 centre 17.2 (sharp 0.68) linear 185.3 (0.93) heat 0.07406 u2 30.35 max 28
+t 600 own-lengths 12.83 overlap 0.8438 -0.0833 d 0.1770 centre 144.9 (sharp 0.60) linear 49.6 (0.92) heat 0.07405 u2 35.42 max 31
+t 700 own-lengths 14.97 overlap 0.8306 -0.0804 d 0.1875 centre 50.6 (sharp 0.21) linear 105.9 (0.92) heat 0.07405 u2 40.15 max 32
+t 800 own-lengths 17.11 overlap 0.8278 -0.0844 d 0.1918 centre 125.4 (sharp 0.54) linear 162.2 (0.92) heat 0.07403 u2 46.6 max 32
+return 1
+H box 192 96 96 q 4096 B 8 w 1 lam 16 sigma 16 vg 0.5699 Epacket 74878.1 Etot0 2.46558e+06 predicted d^2=9.893e-07 t
+t 0 own-lengths 0.00 overlap 0.9929 0.0022 d 0.0074 centre 96.0 (sharp 0.93) linear 96.0 (0.93) heat 0.00000 u2 1.086 max 9
+t 100 own-lengths 2.14 overlap 0.9878 -0.0025 d 0.0124 centre 152.9 (sharp 0.74) linear 152.3 (0.93) heat 0.07406 u2 7.081 max 16
+t 200 own-lengths 4.28 overlap 0.9836 -0.0028 d 0.0167 centre 18.1 (sharp 0.65) linear 16.6 (0.93) heat 0.07402 u2 13.2 max 19
+t 300 own-lengths 6.42 overlap 0.9878 -0.0007 d 0.0122 centre 86.0 (sharp 0.51) linear 72.8 (0.93) heat 0.07401 u2 20.57 max 21
+t 400 own-lengths 8.56 overlap 0.9911 -0.0086 d 0.0124 centre 130.4 (sharp 0.65) linear 129.1 (0.93) heat 0.07403 u2 29.09 max 26
+t 500 own-lengths 10.70 overlap 0.9968 -0.0003 d 0.0032 centre 182.7 (sharp 0.69) linear 185.3 (0.93) heat 0.07400 u2 39.5 max 28
+t 600 own-lengths 12.83 overlap 0.9931 0.0142 d 0.0158 centre 41.6 (sharp 0.54) linear 49.6 (0.92) heat 0.07400 u2 49.68 max 32
+t 700 own-lengths 14.97 overlap 0.9883 0.0113 d 0.0163 centre 108.1 (sharp 0.36) linear 105.9 (0.92) heat 0.07404 u2 62.19 max 40
+t 800 own-lengths 17.11 overlap 0.9797 0.0124 d 0.0238 centre 162.6 (sharp 0.24) linear 162.2 (0.92) heat 0.07410 u2 78.55 max 41
+return 1
+H box 192 96 96 q 4096 B 2 w 0 lam 16 sigma 16 vg 0.5699 Epacket 4679.88 Etot0 15862.7 predicted d^2=1.583e-05 t
+t 0 own-lengths 0.00 overlap 0.8870 0.0001 d 0.1130 centre 95.9 (sharp 0.95) linear 96.0 (0.93) heat 0.00000 u2 0.02874 max 2
+t 100 own-lengths 2.14 overlap 0.4406 0.0479 d 0.5615 centre 109.4 (sharp 0.69) linear 152.3 (0.93) heat 0.01269 u2 1.081 max 15
+t 200 own-lengths 4.28 overlap 0.0189 0.0492 d 0.9823 centre 108.8 (sharp 0.69) linear 16.6 (0.93) heat 0.03041 u2 5.32 max 21
+t 300 own-lengths 6.42 overlap 0.0087 0.1720 d 1.0061 centre 70.1 (sharp 0.71) linear 72.8 (0.93) heat 0.04429 u2 11.49 max 30
+t 400 own-lengths 8.56 overlap -0.0562 0.1424 d 1.0658 centre 41.8 (sharp 0.34) linear 129.1 (0.93) heat 0.05148 u2 19.74 max 29
+t 500 own-lengths 10.70 overlap -0.1548 0.1120 d 1.1602 centre 165.0 (sharp 0.35) linear 185.3 (0.93) heat 0.05593 u2 31.52 max 31
+t 600 own-lengths 12.83 overlap -0.1024 -0.0705 d 1.1047 centre 154.9 (sharp 0.21) linear 49.6 (0.92) heat 0.05880 u2 47.71 max 47
+t 700 own-lengths 14.97 overlap -0.1341 -0.1338 d 1.1420 centre 72.5 (sharp 0.55) linear 105.9 (0.92) heat 0.06103 u2 72.24 max 53
+t 800 own-lengths 17.11 overlap -0.2143 -0.0453 d 1.2151 centre 177.2 (sharp 0.35) linear 162.2 (0.92) heat 0.06261 u2 99.75 max 52
+return 1
+H box 192 96 96 q 4096 B 8 w 0 lam 16 sigma 16 vg 0.5699 Epacket 74878.1 Etot0 109964 predicted d^2=9.893e-07 t
+t 0 own-lengths 0.00 overlap 0.9948 -0.0031 d 0.0060 centre 96.0 (sharp 0.94) linear 96.0 (0.93) heat 0.00000 u2 0.4225 max 8
+t 100 own-lengths 2.14 overlap 0.8279 -0.0884 d 0.1935 centre 138.3 (sharp 0.59) linear 152.3 (0.93) heat 0.02431 u2 2.532 max 19
+t 200 own-lengths 4.28 overlap 0.5853 -0.0580 d 0.4187 centre 175.3 (sharp 0.31) linear 16.6 (0.93) heat 0.04150 u2 8.04 max 24
+t 300 own-lengths 6.42 overlap 0.6000 -0.0590 d 0.4043 centre 157.8 (sharp 0.34) linear 72.8 (0.93) heat 0.05222 u2 17.27 max 28
+t 400 own-lengths 8.56 overlap 0.5934 -0.0653 d 0.4118 centre 49.7 (sharp 0.59) linear 129.1 (0.93) heat 0.05762 u2 26.57 max 36
+t 500 own-lengths 10.70 overlap 0.5736 -0.0836 d 0.4345 centre 29.3 (sharp 0.30) linear 185.3 (0.93) heat 0.06097 u2 33.73 max 40
+t 600 own-lengths 12.83 overlap 0.5891 -0.0779 d 0.4182 centre 171.7 (sharp 0.62) linear 49.6 (0.92) heat 0.06318 u2 46.94 max 56
+t 700 own-lengths 14.97 overlap 0.5817 -0.0927 d 0.4285 centre 98.3 (sharp 0.39) linear 105.9 (0.92) heat 0.06474 u2 56.48 max 55
+t 800 own-lengths 17.11 overlap 0.6048 -0.0822 d 0.4037 centre 75.6 (sharp 0.45) linear 162.2 (0.92) heat 0.06576 u2 60.42 max 48
+return 1
+[cpu 23.541s rc=0; B1b used 181.14 of 250]
