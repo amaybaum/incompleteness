@@ -1,0 +1,5 @@
+# Composed-record check
+
+The compact pair of arrangements arose by hand. In a further finite enumeration of integer rows with two tags I found rows (1,4,4,0) and (3,1,1,0) against (4,1,1,3) and (4,0,0,1), of total mass fourteen. These appear to preserve conditional coordinate scores. A smaller bounded scan did not identify simultaneous preservation of the joint untagged responses. No impossibility is inferred. I then combined three copies with two relabelled first rows and two padding rows, with tags assigned so that even and odd sums of the changes each cancel.
+
+Before testing the combination I predict all proper raw-coordinate marginals on the entire post-load slice pair match, including the other five data contacts. The triple of the two centres and one opposite-sign position should separate the stock arrangements. Their full-array qubit errors should be zero versus 3/64 on loads and zero versus 3/160 on common-flip labels. Try a single-site later read after the three cones first meet. The point (0,0,-1) at +1 can involve at most four of the eight varied contacts. No assumed common simulation of the enlarged menu follows from matching these marginals.

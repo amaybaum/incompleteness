@@ -1,0 +1,93 @@
+old responses U V uniform trit flag [(4, 4, 3, 3), (4, 3, 4, 3), (5, 4, 4, 3), (5, 4, 4, 3), (3, 4, 3, 3)]
+with no control [(3, 3, 3, 3)]
+omit one U [((3, 3, 3, 3), 1), ((4, 4, 3, 3), 15)]
+unit change U 5 [((0, 0, 0, 2, 1), (4, 3, 3, 3)), ((0, 0, 1, 1, 1), (4, 3, 3, 3)), ((0, 0, 3, 1, 1), (4, 3, 3, 3))]
+omit one V [((3, 3, 3, 3), 1), ((4, 3, 4, 3), 15)]
+unit change V 5 [((0, 0, 0, -2, 1), (4, 3, 3, 3)), ((0, 0, 1, -1, 1), (4, 3, 3, 3)), ((0, 0, 3, -1, 1), (4, 3, 3, 3))]
+one-site time, total, U, V, binary contrast, both-addresses, full-addresses -2 560 11 11 10 8 0
+one-site time, total, U, V, binary contrast, both-addresses, full-addresses -1 448 23 23 4 4 0
+one-site time, total, U, V, binary contrast, both-addresses, full-addresses 0 336 9 9 1 0 0
+one-site time, total, U, V, binary contrast, both-addresses, full-addresses 1 224 0 0 0 0 0
+one-site time, total, U, V, binary contrast, both-addresses, full-addresses 2 119 0 0 0 0 0
+one-site time, total, U, V, binary contrast, both-addresses, full-addresses 3 42 0 0 0 0 0
+one-site time, total, U, V, binary contrast, both-addresses, full-addresses 4 7 0 0 0 0 0
+single-site exceptions at -2, address 0 1 -1 with all levels (-3, -2, -1, 0, 1, 2, 3, 4) [(3, 3, 3, 3), (2, 3, 3, 4), (3, 3, 3, 3), (3, 3, 3, 3), (4, 4, 3, 3), (5, 4, 3, 3), (4, 3, 4, 3), (4, 4, 4, 4)]
+menu N ((4, 4, 3, 3), (4, 3, 4, 3), (4, 3, 3, 3))
+menu P ((4, 4, 3, 3), (4, 3, 4, 3), (4, 3, 3, 3))
+levels (-3, -2, -1, 0, 1, 2, 3, 4) [(3, 2, 3, 2), (3, 3, 3, 3), (3, 3, 3, 2), (4, 3, 3, 3), (4, 4, 3, 3), (4, 3, 4, 3), (5, 3, 5, 3), (5, 5, 5, 5)]
+menu Q ((4, 4, 3, 3), (4, 3, 4, 3), (4, 3, 3, 3))
+levels (-3, -2, -1, 0, 1, 2, 3, 4) [(4, 3, 4, 3), (3, 3, 3, 2), (4, 4, 3, 3), (4, 3, 3, 3), (3, 3, 3, 2), (3, 3, 3, 2), (3, 4, 2, 4), (4, 4, 4, 4)]
+menu R ((4, 4, 3, 3), (4, 3, 4, 3), (4, 3, 3, 3))
+menu G ((4, 4, 3, 3), (4, 3, 4, 3), (4, 3, 3, 3))
+levels (-3, -2, -1, 0, 1, 2, 3, 4) [(3, 3, 3, 3), (3, 3, 3, 4), (3, 3, 3, 3), (3, 3, 3, 3), (4, 4, 3, 3), (4, 3, 3, 3), (4, 3, 4, 3), (4, 4, 4, 4)]
+menu H ((4, 4, 3, 3), (4, 3, 4, 3), (4, 3, 3, 3))
+levels (-3, -2, -1, 0, 1, 2, 3, 4) [(2, 2, 2, 2), (3, 3, 3, 3), (4, 3, 3, 3), (3, 3, 3, 3), (3, 3, 3, 3), (4, 3, 4, 3), (4, 4, 4, 4), (4, 4, 3, 3)]
+U hits /80 68
+V hits /80 68
+OR hits /80 60
+P U relative times [-2, -1, 0, 1, 2] [(3, 3, 3, 3), (4, 3, 3, 3), (4, 4, 3, 3), (4, 3, 3, 3), (3, 3, 3, 2)]
+one-unit disturbances, changed of 384 79 example [((-2, 0, 0, -4, 1), (4, 4, 2, 2))]
+P V relative times [-2, -1, 0, 1, 2] [(3, 4, 3, 4), (4, 3, 3, 3), (4, 3, 4, 3), (4, 3, 3, 3), (3, 4, 2, 3)]
+one-unit disturbances, changed of 384 111 example [((-2, 0, 0, -2, 1), (5, 3, 4, 3))]
+P OR relative times [-2, -1, 0, 1, 2] [(4, 3, 3, 3), (4, 3, 3, 3), (4, 3, 3, 3), (4, 3, 3, 3), (4, 3, 3, 3)]
+one-unit disturbances, changed of 384 88 example [((-2, 0, 0, -4, 1), (4, 3, 3, 2))]
+P omit guard 0 [(3, 3, 3, 3), (4, 4, 4, 4), (3, 3, 3, 3)]
+G U relative times [-2, -1, 0, 1, 2] [(3, 3, 3, 3), (3, 3, 3, 3), (4, 4, 3, 3), (3, 3, 3, 3), (3, 3, 3, 3)]
+one-unit disturbances, changed of 384 90 example [((-2, 0, 0, -2, -1), (3, 3, 3, 3))]
+G V relative times [-2, -1, 0, 1, 2] [(3, 3, 3, 3), (3, 3, 3, 3), (4, 3, 4, 3), (3, 3, 3, 3), (4, 4, 3, 3)]
+one-unit disturbances, changed of 384 132 example [((-2, 0, 0, -2, -1), (4, 3, 3, 3))]
+G OR relative times [-2, -1, 0, 1, 2] [(4, 4, 4, 4), (3, 3, 3, 3), (4, 3, 3, 3), (3, 3, 3, 3), (3, 3, 4, 4)]
+one-unit disturbances, changed of 384 155 example [((-2, 0, 0, -2, -1), (3, 3, 3, 3))]
+G omit guard 0 [(4, 4, 3, 3), (4, 3, 4, 3), (5, 4, 3, 3)]
+H U relative times [-2, -1, 0, 1, 2] [(4, 3, 4, 3), (3, 3, 3, 3), (4, 4, 3, 3), (3, 3, 3, 3), (2, 2, 2, 2)]
+one-unit disturbances, changed of 384 131 example [((-2, 0, 0, -2, -1), (3, 3, 4, 4))]
+H V relative times [-2, -1, 0, 1, 2] [(4, 3, 3, 3), (3, 3, 3, 3), (4, 3, 4, 3), (3, 3, 3, 3), (2, 2, 2, 2)]
+one-unit disturbances, changed of 384 127 example [((-2, 0, 0, -4, 1), (4, 3, 3, 3))]
+H OR relative times [-2, -1, 0, 1, 2] [(3, 3, 4, 4), (3, 3, 3, 3), (4, 3, 3, 3), (3, 3, 3, 3), (3, 3, 3, 3)]
+one-unit disturbances, changed of 384 129 example [((-2, 0, 0, -4, 1), (4, 3, 2, 2))]
+H omit guard 0 [(4, 4, 4, 4), (4, 3, 4, 4), (4, 3, 3, 3)]
+H omit guard 1 [(4, 4, 3, 3), (3, 3, 3, 3), (4, 3, 3, 3)]
+H omit guard 2 [(4, 4, 4, 3), (4, 3, 4, 4), (4, 3, 3, 3)]
+raw scalar comparisons 7680
+N after ordinary prefix 96 /96
+N idle /12, next correct table entries /48 per command [('OR', 6), ('U', 6), ('V', 6), ('idle', 0)]
+P after ordinary prefix 96 /96
+P idle /12, next correct table entries /48 per command [('OR', 9), ('U', 7), ('V', 9), ('idle', 0)]
+Q after ordinary prefix 96 /96
+Q idle /12, next correct table entries /48 per command [('OR', 8), ('U', 10), ('V', 5), ('idle', 0)]
+R after ordinary prefix 96 /96
+R idle /12, next correct table entries /48 per command [('OR', 6), ('U', 8), ('V', 8), ('idle', 0)]
+G after ordinary prefix 96 /96
+G idle /12, next correct table entries /48 per command [('OR', 7), ('U', 11), ('V', 13), ('idle', 0)]
+H after ordinary prefix 96 /96
+H idle /12, next correct table entries /48 per command [('OR', 8), ('U', 17), ('V', 9), ('idle', 0)]
+H installed in preceding ordinary frame, late symbol only 96
+P repair U sites by load [30, 49, 27, 46] distinct 4 max |w|, |addition| 6 2
+P repair V sites by load [90, 44, 86, 40] distinct 4 max |w|, |addition| 6 3
+P repair OR sites by load [32, 41, 41, 25] distinct 4 max |w|, |addition| 6 2
+relay phases (4, None) stripe through zero, prior and spare tests 64 (4, 4, 3, 3)
+without local oscillator (3, 3, 3, 3)
+idle with first prior and zero spares 0 /4
+relay phases (None, 4) stripe through zero, prior and spare tests 64 (4, 3, 4, 3)
+without local oscillator (3, 3, 3, 3)
+idle with first prior and zero spares 0 /4
+relay phases (4, 8) stripe through zero, prior and spare tests 128 (4, 4, 4, 3)
+without local oscillator (3, 3, 3, 3)
+idle with first prior and zero spares 0 /4
+relay phases (10, 4) stripe through zero, prior and spare tests 128 (4, 4, 3, 3)
+without local oscillator (3, 3, 3, 3)
+relay phases (4, 10) stripe through zero, prior and spare tests 128 (4, 3, 4, 3)
+without local oscillator (3, 3, 3, 3)
+late command, one fixed early source, phase 4
+addition, correct, table -1 64 (4, 3, 4, 3)
+addition, correct, table 0 64 (4, 4, 3, 3)
+addition, correct, table 1 64 (4, 3, 3, 3)
+pre-command values in all branches [(3, 192)]
+mistime at -6 [(3, 3, 3, 3), (3, 2, 2, 2)]
+mistime at -2 [(4, 4, 4, 4), (4, 3, 3, 3)]
+mistime at 2 [(4, 3, 3, 3), (4, 4, 4, 3)]
+second phase 4 with first phase 4 (3, 3, 3, 3)
+second phase 6 with first phase 4 (3, 3, 3, 3)
+second phase 8 with first phase 4 (4, 4, 4, 3)
+second phase 10 with first phase 4 (4, 3, 4, 3)
+second phase 12 with first phase 4 (4, 4, 4, 3)

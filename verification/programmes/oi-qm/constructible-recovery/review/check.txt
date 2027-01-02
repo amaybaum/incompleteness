@@ -1,0 +1,4 @@
+delete (-4,0,0,-4) False ['4333', '4433', '4343', '4444']
+delete (-4,0,0,-4) True ['3333', '3333', '3343', '4444']
+fixed 01 signed control ['4343', '4433', '4443']
+01, previous 000, fixed earlier changes verified for four loads

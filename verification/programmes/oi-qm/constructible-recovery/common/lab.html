@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>When a second answer comes back · OI</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f1eb;color:#132e36;margin:0;font:16px/1.46 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #92a4a5;padding-bottom:13px}header strong,.eyebrow{letter-spacing:.14em;font:700 12px/1.3 ui-monospace,monospace;text-transform:uppercase}h1{font:normal clamp(37px,5vw,63px)/1.05 Georgia,serif;letter-spacing:-.039em;max-width:800px;margin:26px 0 16px}p{max-width:850px;margin:8px 0 16px}.layout{display:grid;grid-template-columns:285px 1fr;gap:19px;margin-top:23px}.panel{background:#fff;border-radius:12px;padding:23px;box-shadow:0 2px 7px #0c344509}h2{font-size:19px;line-height:1.2;margin:0 0 13px}button,select{font:600 15px/1.1 system-ui;cursor:pointer;border:1px solid #bdcacc;min-height:38px;border-radius:6px;background:white;color:#14363d;padding:8px}button:hover,select:hover{border-color:#117065}button[aria-pressed=true]{background:#126559;color:white;border-color:#126559}.row{display:flex;flex-wrap:wrap;gap:5px}button{flex:1}label,.label{display:block;font-weight:600;font-size:14px;margin:20px 0 7px}select{width:100%;height:43px}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:#126559}input[type=range]{width:100%;margin:16px 0 6px;accent-color:#f9b95e}.small{font-size:14px;color:#415e62}.plot{background:#0e2c35;color:white;min-width:0}.plot .small{color:#c1d3d6}.plothead{display:flex;align-items:center;justify-content:space-between;gap:15px}.plothead b{font:600 36px/1 monospace;color:#ffcc73}.plot h2{margin-bottom:4px}canvas{width:100%;height:auto;display:block;margin:8px 0 3px;cursor:crosshair}.plot button{font-family:monospace;color:#ebf6f5;background:#1d424c;border:1px solid transparent}.plot button[aria-pressed=true]{color:#142f38;background:#fcbe6d}.split{display:grid;grid-template-columns:1fr 1fr;gap:23px;margin-top:18px}.big{font:600 25px/1.2 ui-monospace,monospace;margin:5px 0 10px;color:#0d675b}.legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font:13px/1.1 monospace;margin-top:9px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}table{width:100%;border-collapse:collapse;font:16px/1.4 ui-monospace,monospace;text-align:center}td,th{border-bottom:1px solid #d7e4e1;padding:7px}tr.hit{background:#e3f3ed;font-weight:bold}td.hit{background:#fbe1b9;color:#153336;font-weight:bold}summary{font-weight:bold;cursor:pointer;margin-top:4px}.band{margin:21px 0;padding:20px;border-left:5px solid #126559;background:#e2ebe6}.band p{margin-bottom:0}footer{color:#506065;font-size:13px;margin:18px 0 30px}code{font-size:.9em}a{color:#145d58}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #db7722;outline-offset:2px}
+@media(max-width:770px){.layout,.split{grid-template-columns:1fr;gap:12px}main{padding:15px}.panel{padding:15px}.layout{margin-top:12px}label,.label{margin:12px 0 6px}.legend{gap:9px}header{font-size:13px}td,th{padding:5px}h1{margin-top:20px}}
+</style>
+<main>
+<header><strong>OI / Observation laboratory</strong><span>WP-2 &nbsp; · &nbsp; Research #2173</span></header>
+<h1>When a second answer comes back</h1>
+<p>Start with two bits. One instrument appears to return just the first. Change the prepared equipment or simply wait. The colours show where the physical digits go. Compare all four inputs below the plot.</p>
+<div class="layout">
+<section class="panel">
+<h2>Set the experiment</h2>
+<label for="mode">Installation</label><select id="mode"><option value="wait">Fixed incoming program</option><option value="single">One unit · binary test</option><option value="split">Return and split at 42</option><option value="echo">Early return at 32</option><option value="ordinary">Ordinary station</option></select>
+<label for="dir" id="dirlabel">Earlier program</label><select id="dir"></select>
+<div class="label">Loaded pair x y</div><div class="row" id="bits"></div>
+<label><input type="checkbox" id="prev"> Include earlier use</label>
+<div id="describe" class="small"></div>
+<label for="lane">Displayed cells</label><select id="lane"><option value="0">Receiver axis (0,0)</option><option value="7">Binary port (1,3,−3)</option><option value="8">Auxiliary axis (2,0)</option><option value="12">Neighbour (3,0)</option><option value="1">Neighbour (0,1)</option></select>
+</section>
+<section class="plot panel">
+<div class="plothead"><div><h2>Signal paths</h2><div class="small">Axial position → &nbsp; Time ↓</div></div><div><span class="eyebrow">Tick &nbsp;</span><b id="time"></b></div></div>
+<canvas id="view" width="1320" height="578" aria-label="Space and time map of raw digits, with selected tick highlighted. Use the slider to read exact values."></canvas>
+<div id="legend" class="legend"></div>
+<input aria-label="Observation time" type="range" id="slider" min="-54" max="43" step="1" value="12">
+<div class="row" id="times"></div>
+</section></div>
+<div class="split">
+<section class="panel"><h2>Read the selected cell</h2>
+<div class="eyebrow" id="where"></div><div id="readout" aria-live="polite" class="big"></div>
+<p id="explain"></p>
+<div class="small">Every entry comes from the raw update. The display grants an outside view of the field. A physical observer must separately build a detector, coordinate the time and use the result.</div></section>
+<section class="panel"><h2>How many inputs can it distinguish?</h2><table><thead id="th"></thead><tbody id="body"></tbody></table><div class="small" style="margin-top:9px">Raw digit at the outlined position on the displayed row. A unique digit for each pair allows full recovery by a calibrated reader.</div></section>
+</div>
+<div class="band"><h2>A conditional test of one qubit</h2>
+<p>For the strongest two-level test choose <b>One unit</b> and the binary port. At ticks 29, 33 and 41 the digits are always 3 or 4. They encode the second bit, disagreement and the first bit. With the shared flip described below, parity remains exact.</p><p>Choose the fixed 01 program at the receiver axis. On fresh trials ask whether the digit equals 3. At tick 4 a yes means x is one. At 6 a no means y is one. At 10 a yes flags the pair 10. With an independent 15% chance of flipping both original labels, the corresponding first, second and parity scores are <strong>85%, 85% and 75%</strong>. A single unassisted qubit with the first two scores permits only 57.07% on parity.</p>
+<p>These are separate choices on a common preparation. A clock, reliable yes/no reading and accounting for non-arrivals are essential. A field simulation alone does not show that inhabitants have that equipment.</p></div>
+<details class="panel"><summary>What is supplied in each installation?</summary>
+<p>Start with two quiet slices of 3. Every digit uses six neighbours. The updated digit is <code>(floor((1 + sum)/3) − previous + drive) mod 8</code>. The transverse cell is 4 by 4, with 128 axial sites and quiet ends for this display. Spares are zero. Earlier use sends pair 10 to the right at epoch −48. Programs are chosen before loading. No noise or detector is added to the field.</p>
+<p>The ordinary installation receives marks at −4, data at −3 and steering at 0. The one-unit test subtracts one at (2,2,0) at −6. The return and split test subtracts one at (2,0,0) at −54 and uses stations at ±24. The early return experiment also receives two localized units at −54 and incoming commands from prepared stations at ±30. The fixed program has auxiliary stations at ±20 and two offsets at −8 and −7. It has no steering at 0. Comparing their records tests different physical setups. Their manufacture and regeneration remain open.</p></details>
+<footer>Conditional model study · Draft #2174 · January 2027 · Offline calculation, no data sent</footer>
+</main>
+<script id="solver">
+"use strict";
+function simulate(mode,dir,pair,previous){
+ const size=128, count=16*size,quiet=()=>new Uint8Array(count).fill(3);
+ const idx=(i,j,w)=>((i&3)*4+(j&3))*size+(w&127);
+ const commands=new Map();
+ function put(t,i,j,w,c){if(!commands.has(t))commands.set(t,[]);commands.get(t).push([idx(i,j,w),c])}
+ function station(t,h,plane,x,y,s){
+   function stripe(t,w,v){for(let j=0;j<4;j++)put(t,plane-j,j,w,j%2?-v:v)}
+   for(const [c,d] of [[h-3,x],[h+3,y]]){
+     for(const a of [-1,1]){stripe(t-4,c+a,1);if(s)stripe(t,c+a,-a*s)}
+     stripe(t-3,c,1-d)
+   }
+ }
+ if(previous)station(-48,0,0,1,0,1);
+ if(mode==="single")put(-6,2,2,0,-1);
+ if(mode==="split"){
+   put(-54,2,0,0,-1);
+   for(const s of [-1,1])station(-48,s*24,2,0,0,-s)
+ }
+ if(mode==="echo"){
+   for(const s of [-1,1]){put(-54,2,0,s*6,1);station(-48,s*30,2,0,0,-s)}
+ }
+ if(mode==="wait"){
+   station(-46,-20,2,0,dir>>1,1);station(-46,20,2,dir&1,0,-1);
+   put(-8,1,3,0,1);put(-7,1,2,0,-1);
+ }
+ station(0,0,0,pair>>1,pair&1,mode==="wait"?0:dir?-1:1);
+ let older=quiet(),now=quiet(),trace={};
+ for(let t=-54;t<=43;t++){
+   const z=new Uint8Array(count);
+   for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let w=0;w<size;w++){
+     const k=idx(i,j,w);
+     const n=now[idx(i-1,j,w)]+now[idx(i+1,j,w)]+now[idx(i,j-1,w)]+now[idx(i,j+1,w)]+now[idx(i,j,w-1)]+now[idx(i,j,w+1)];
+     z[k]=(Math.floor((n+1)/3)-older[k])&7
+   }
+   for(let [k,d] of commands.get(t)||[])z[k]=(z[k]+d)&7;
+   for(let k=0;k<16;k++)if(z[k*size+63]!==3||z[k*size+64]!==3)throw Error("axial boundary");
+   trace[t]=z;older=now;now=z
+ }
+ return trace
+}
+</script><script>
+"use strict";
+const el=id=>document.getElementById(id),bin=n=>n.toString(2).padStart(2,"0"), colours=["#cc7385","#a689dc","#5799e0","#173e49","#51d1bc","#eec064","#ff8c59","#eb627a"];
+const inputs=[0,1,2,3], ticks=[4,6,10,12,16,32];
+let trace=[],pair=2,mode,dir,where,t,chosen;
+function choices(id,items,n,fn){const holder=el(id);holder.replaceChildren();items.forEach(([x,label])=>{const b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",String(x===n));b.onclick=()=>fn(x);holder.appendChild(b)})}
+function select(){
+ mode=el("mode").value;
+ el("dirlabel").textContent=mode==="wait"?"Earlier program":"Request at tick 0";
+ el("dir").innerHTML=mode==="wait"?'<option value="1">01 · First</option><option value="2">10 · Second</option><option value="0">00 · Either</option><option value="3">11 · Constant</option>':'<option value="0">First bit</option><option value="1">Second bit</option>';
+ el("slider").value=mode==="wait"?12:mode==="echo"?32:mode==="single"?33:mode==="split"?42:4;
+ el("lane").value=mode==="single"?7:0;
+ el("dir").disabled=mode==="single"||mode==="split";
+ if(el("dir").disabled)el("dir").value=0;
+ const menu=mode==="split"?[4,22,38,42,43]:mode==="single"?[4,14,29,33,41]:[4,6,10,12,16,32];
+ ticks.splice(0,ticks.length,...menu);choices("times",ticks.map(k=>[k,k]),12,setTick);run()
+}
+function run(){
+ dir=Number(el("dir").value);
+ trace=inputs.map(v=>simulate(mode,dir,v,el("prev").checked));
+ el("describe").textContent=mode==="single"?"One initial decrement preserves the ordinary first answer. Watch the binary port at ticks 29, 33 and 41.":mode==="split"?"One unit and two earlier stations produce a joint digit at 42. At 43 the two answers travel to opposite neighbours.":mode==="wait"?"Two earlier instruments send a fixed program. No drive arrives after the data load at tick −3.":mode==="echo"?"Two prepared sites and incoming pulses turn the departing signal into a joint return.":"The original command sends both packets in the same direction. Follow the other bit at six sites from the centre.";
+ render()
+}
+function setTick(z){el("slider").value=z;render()}
+function render(){
+ t=Number(el("slider").value);where=Number(el("lane").value);
+ let v=trace[pair], digit=(p,k,w=0)=>trace[p][k][where*128+(w&127)];
+ el("time").textContent=t;
+ el("where").textContent="("+Math.floor(where/4)+","+where%4+","+(where===7?"−3":"0")+") · load "+bin(pair);
+ const offset=where===7?-3:0, vals=inputs.map(p=>digit(p,t,offset)),n=new Set(vals).size;
+ el("readout").textContent="Digit "+vals[pair]+" · "+n+" of 4 codes";
+ el("explain").textContent=n===4?"Each input has its own digit here. A full digit reader could recover both loaded bits.":n===1?"The four inputs agree here. This reading alone reveals neither bit.":"This reading narrows the possibilities. For the highlighted digit the possible loads are "+inputs.filter(p=>vals[p]===vals[pair]).map(bin).join(", ")+".";
+ const shown=[...new Set(ticks.concat([t]))].sort((a,b)=>a-b);
+ el("th").innerHTML="<tr><th>Tick</th>"+inputs.map(i=>"<th>"+bin(i)+"</th>").join("")+"</tr>";
+ el("body").innerHTML=shown.map(k=>'<tr class="'+(k===t?'hit':'')+'"><th>'+k+'</th>'+inputs.map(i=>'<td class="'+(i===pair&&k===t?'hit':'')+'">'+digit(i,k,offset)+'</td>').join("")+"</tr>").join("");
+ for(const b of el("bits").children)b.setAttribute("aria-pressed",String(b.textContent===bin(pair)));
+ for(const b of el("times").children)b.setAttribute("aria-pressed",String(Number(b.textContent)===t));
+ if(mode==="single"&&where===7&&[29,33,41].includes(t))el("explain").textContent+=({29:" Digit 3 means y is zero.",33:" Digit 3 means the bits differ.",41:" Digit 3 means x is one."})[t];
+ if(mode==="split"&&where===0&&t===43)el("explain").textContent="Adjacent raw digits at positions −1 and +1 are "+digit(pair,t,-1)+" and "+digit(pair,t,1)+". The left digit equals 4 − 2x, the right equals 1 + y.";
+ const ctx=el("view").getContext("2d");
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,660,289);ctx.font="13px monospace";
+ const sx=50,sy=25,dx=8,dy=2.6,xx=w=>sx+(w+37)*dx,yy=k=>sy+(k+54)*dy;
+ for(let k=-54;k<=43;k++)for(let w=-37;w<=37;w++){
+   ctx.fillStyle=colours[digit(pair,k,w)];ctx.fillRect(xx(w),yy(k),dx,dy+.3)
+ }
+ ctx.fillStyle="#bfd8dc";ctx.textAlign="center";
+ for(let w of [-30,-20,-10,0,10,20,30])ctx.fillText(String(w),xx(w)+dx/2,15);
+ ctx.textAlign="right";for(let k of [-54,-40,-24,-8,4,16,32,43])ctx.fillText(String(k),40,yy(k)+5);
+ ctx.lineWidth=1;ctx.strokeStyle="#dfeee695";ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(xx(offset)+4,sy);ctx.lineTo(xx(offset)+4,yy(44));ctx.stroke();
+ ctx.setLineDash([]);ctx.strokeStyle="#ffda95";ctx.strokeRect(sx-1,yy(t)-.7,dx*75+2,dy+1.4);
+ ctx.lineWidth=2;ctx.strokeStyle="#ffffff";ctx.strokeRect(xx(offset)-2,yy(t)-4,12,dy+8)
+}
+choices("bits",inputs.map(i=>[i,bin(i)]),pair,i=>{pair=i;render()});
+choices("times",ticks.map(k=>[k,k]),12,setTick);
+el("legend").innerHTML=colours.map((c,i)=>'<span><i class="dot" style="background:'+c+'"></i>'+i+(i===3?' quiet':'')+'</span>').join("");
+el("slider").oninput=render;el("lane").onchange=render;el("mode").onchange=select;el("dir").onchange=run;el("prev").onchange=run;
+el("view").onclick=e=>{const r=el("view").getBoundingClientRect();setTick(Math.floor(((e.clientY-r.top)*289/r.height-25)/2.6)-54)};
+select()
+</script></html>

@@ -1,0 +1,52 @@
+separated 1 pair first eligible 1/4 last eligible 1/4 original first 1/4
+separated 1 bit first eligible 1/2 last eligible 1/2 original first 1/2
+separated 2 pair first eligible 7/16 last eligible 1/4 original first 2/5
+separated 2 bit first eligible 3/4 last eligible 1/2 original first 27/40
+separated 6 pair first eligible 3367/4096 last eligible 1/4 original first 3623/5120
+separated 6 bit first eligible 63/64 last eligible 1/2 original first 537/640
+two cuts pair first decisions tested 16 best 7/16 2/5
+two cuts bit first decisions tested 16 best 3/4 27/40
+number retained and all hit [((1, True), 4), ((2, False), 12)]
+adaptive products 512 sum of individual totals 32768
+robustness, exact upper equality 288 other cases 2688
+denominator 2 attempts 2 assignments 1 extremal 1 bits 1.000000000
+denominator 2 attempts 3 assignments 2 extremal 2 bits 1.500000000
+denominator 2 attempts 4 assignments 24 extremal 6 bits 1.750000000
+denominator 2 attempts 5 assignments 20736 extremal 24 bits 1.875000000
+including first error, denominator 2 attempts 4 assignments 82944 extremal 24
+asymptotic limit, denominator 2 2.000000000
+denominator 4 attempts 2 assignments 1 extremal 1 bits 0.811278124
+denominator 4 attempts 3 assignments 2 extremal 2 bits 1.419736718
+denominator 4 attempts 4 assignments 24 extremal 6 bits 1.876080663
+denominator 4 attempts 5 assignments 20736 extremal 24 bits 2.218338622
+including first error, denominator 4 attempts 4 assignments 82944 extremal 24
+asymptotic limit, denominator 4 3.245112498
+terminal replays 128 fibre size 16, two terminal states per request word
+loaded pairs, earliest 7/16, last 1/4, earliest original label 2/5
+first bit, earliest 3/4, last 1/2, earliest original label 27/40
+A, echo and late on all 64 two-frame scripts
+echo bank, 24 specified terminal digits in two adjacent slices
+late, 7 specified terminal digits plus one earlier on a sloped chart
+B, single-site pulse, correct outputs 192 precommand stripe + blank 73
+B, repair P, distinct programs by setting [4, 4, 4] restored pair read back
+preparations with ordinary prefix 256 same marker without correction 0
+observed maxima (number, absolute size) at -5 and -4 [8, 4, 32, 3]
+post-load pairs recovered after late return 256
+same spectrum nonzero values Counter({1: 9, 4: 6, 3: 3, 5: 2, 6: 2}) local deficit 0.820367085
+same tag weights [9, 9, 9, 5, 10, 5, 12, 5]
+all three proper marginals identical per load, triple TV 3/8
+aggregate error masses 29 8 8 19 out of 64, marginal hit 37/64
+A mask 0 TV 0 cross-tag blocks 60
+A mask 3/20 TV 0 cross-tag blocks 6
+B mask 0 TV 3/64 cross-tag blocks 60
+B mask 3/20 TV 3/160 cross-tag blocks 78
+probe (w,i,j) (-1, 0, 0) tick 1 request 0 four contacts, even-load A minus B [0, 0, 0, 0, 0, 0, 0, 0] over 8192
+probe (w,i,j) (-1, 0, 0) tick 1 request 1 four contacts, even-load A minus B [0, 0, 0, 0, 0, 0, 0, 0] over 8192
+probe (w,i,j) (0, 3, 0) tick 1 request 0 four contacts, even-load A minus B [0, 0, 3, -2, -1, 0, 0, 0] over 8192
+dense checks 4096 request 0
+probe (w,i,j) (0, 3, 0) tick 1 request 1 four contacts, even-load A minus B [0, 0, 3, -2, -1, 0, 0, 0] over 8192
+dense checks 4096 request 1
+probe (w,i,j) (0, 0, 1) tick 1 request 0 four contacts, even-load A minus B [0, 0, 3, -2, -1, 0, 0, 0] over 8192
+probe (w,i,j) (0, 0, 1) tick 1 request 1 four contacts, even-load A minus B [0, 0, 3, -2, -1, 0, 0, 0] over 8192
+up to 22 per row, multiset matches 755500 separations 5952 also positive after masking 896
+also preserving aggregate in restricted search through 17 0

@@ -1,0 +1,31 @@
+import ActuatorLimit
+
+#print axioms Actuator.response
+#print axioms Actuator.checked
+#print axioms Actuator.tested_ok
+#print axioms Actuator.certifies
+#print axioms Actuator.Same.small
+#print axioms Actuator.Same.trans
+#print axioms Actuator.side_bound
+#print axioms Actuator.next_same
+#print axioms Actuator.mark_same
+#print axioms Actuator.put_same
+#print axioms Actuator.through_zero
+#print axioms Actuator.read_same
+#print axioms Actuator.chosen
+#print axioms Actuator.command_sum
+#print axioms Actuator.symbols
+#print axioms Actuator.transfer_same
+#print axioms Actuator.switched
+#print axioms Actuator.two_sites
+#print axioms Actuator.set_same
+#print axioms Actuator.ternary
+#print axioms Actuator.one_site
+#print axioms Actuator.reversal
+#print axioms Actuator.strong_site
+#print axioms Actuator.gates_cut
+#print axioms Actuator.gated
+#print axioms Actuator.recover
+#print axioms Actuator.reverse_cut
+#print axioms Actuator.needed
+#print axioms Actuator.obstruction

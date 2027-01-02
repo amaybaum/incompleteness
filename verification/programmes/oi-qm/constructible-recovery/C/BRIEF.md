@@ -1,0 +1,3 @@
+# C · Limits under physical improvement
+
+Test the strongest candidate restrictions against physical sensors, returning disturbances, cooperation, feedback, delayed comparisons and growth. Charge both initial and incoming organization, joint independence conditions, memory and comparison costs, manufacture and recycling. Check access to old inputs and waste. Seek a sharp obstruction robust over a defined class, and an explicit counterexample outside it. Vary the premises one at a time. Separate absolute, fixed-budget, rate, apparatus-specific and imposed limitations. Determine whether resource accounting can actually select the geometry or composition of the observed tests. Seek a Lean implication that remains useful under arbitrary finite enlargement.

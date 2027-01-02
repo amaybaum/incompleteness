@@ -1,0 +1,48 @@
+denominator 10 triples / both T values / tight 19448 18876 120
+finite odds (7, 5, 8) 3 variable False paid / cap 274098176000 274098176000
+finite odds (7, 5, 8) 3 variable True paid / cap 252065996800 274098176000
+finite odds (6, 7, 2) 2 variable False paid / cap 8408530944 8408530944
+finite odds (6, 7, 2) 2 variable True paid / cap 8408530944 8408530944
+singleton numerators / 2059 [[0, 0, 0], [0, 0, 729], [729, 0, 0], [0, 729, 0]]
+initial deficit 3.586675750, consumed 0.564837185, sum of true positives 1.062166100
+bias length 0.306620942
+joint example price 0.451205059, loaded success 5/8, common-flip success 88/160
+partial setting leak with a bit, hits at each label /20 (17, 17, 20)
+input gain 1.0, optimum TV 0.120119073
+input gain 0.7, optimum TV 0.165881950
+ordinary request 0 two coordinates / triple 10 0
+ordinary request 1 two coordinates / triple 10 0
+K 48 trials ['4433', '4343', '3434', '4334', '4433']
+W 192 trials ['4433', '3232', '4232', '6453', '6442']
+K one tick early and late ['3333', '3333', '3333', '3333', '3333', '3333']
+W one tick early and late ['3333', '3333', '3333', '3333', '3333', '3333']
+combined installation K first and K tables ['4433', '4343', '3434', '4334', '4433'] A tables ['3333', '7531', '1030', '6637']
+combined installation central first and K tables ['4433', '4343', '5555', '5555', '4455'] A tables ['4433', '4321', '4422', '1212']
+combined installation both first and K tables ['4433', '4343', '3333', '5555', '1122'] A tables ['2433', '6133', '0733', '6744']
+8x8, four ordinary launch copies, defects 4 ['4433', '4343', '3434', '4334', '4433']
+8x8, four ordinary launch copies, defects 1 ['4433', '4343', '3233', '3233', '3133']
+W 4 codes 34 single / any / full 0 0 0
+  outside the source, single sites, delays 2 through 4 0 []
+W 6 codes 23 single / any / full 0 20 20
+  outside the source, single sites, delays 2 through 4 0 []
+W 10 codes 234 single / any / full 0 37 11
+  outside the source, single sites, delays 2 through 4 0 []
+W 12 codes 3456 single / any / full 0 32 0
+  outside the source, single sites, delays 2 through 4 0 []
+  W at (+i,-i,+j) on 13, (+i) on 15 0123
+W 16 codes 246 single / any / full 0 27 9
+  outside the source, single sites, delays 2 through 4 0 []
+A0 32 codes 1234 single / any / full 0 0 0
+  outside the source, single sites, delays 2 through 4 0 []
+A1 32 codes 1234 single / any / full 0 0 0
+  outside the source, single sites, delays 2 through 4 0 []
+A both requests together at (+i) on 33, (+i,+w,-w) on 35, (+i) on 37 0123
+K 29 codes 34 single / any / full 0 0 0
+  changed neighbours on flipping K [2, 1, 0, 5]
+  outside the source, single sites, delays 2 through 4 0 []
+K 33 codes 34 single / any / full 0 0 0
+  changed neighbours on flipping K [3, 1, 0, 5]
+  outside the source, single sites, delays 2 through 4 0 []
+K 41 codes 34 single / any / full 0 0 0
+  changed neighbours on flipping K [1, 2, 0, 2]
+  outside the source, single sites, delays 2 through 4 0 []

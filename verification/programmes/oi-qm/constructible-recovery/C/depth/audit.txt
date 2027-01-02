@@ -1,0 +1,17 @@
+#print axioms RecoveryFibre.terminal_bijection
+#print axioms RecoveryFibre.at_terminal
+#print axioms RecoveryFibre.terminal_fibres
+#print axioms RecoveryFibre.any_stop
+#print axioms RecoveryFibre.stop_attainment
+#print axioms RecoveryFibre.sizes
+#print axioms RecoveryFibre.Rounded.evolve
+#print axioms RecoveryFibre.Rounded.physical_residual
+#print axioms RecoveryFibre.Rounded.timed_exact
+#print axioms RecoveryFibre.Rounded.two_stops
+#print axioms RecoveryFibre.weighted_fibres
+#print axioms RecoveryFibre.robustness
+#print axioms RecoveryFibre.product_law
+#print axioms RecoveryFibre.reward_formula
+#print axioms RecoveryFibre.retained_bound
+#print axioms RecoveryFibre.Rounded.tag_invariant
+#print axioms RecoveryFibre.Rounded.known_old_bit

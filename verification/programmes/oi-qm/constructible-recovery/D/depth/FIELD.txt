@@ -1,0 +1,5 @@
+support G [0, 1, 2, 18, 4, 5, 36, 52, 8, 129, 10, 146, 72, 193, 104, 240]
+support H [0, 3, 5, 6, 9, 10, 12, 15, 16, 48, 80, 96, 128, 160, 192, 240]
+both rails show some error, out of 16 8
+both rails show some error, out of 16 0
+two-slice checks 512

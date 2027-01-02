@@ -1,0 +1,3 @@
+# B · Manufacture and renewal
+
+Reconstruct the disagreement control at (−1,1,2) and whole stripe variant. Keep the other one-contact flag distinct. Work backwards to the smallest device exceeding the unassisted parity ceiling at the actual two ordinary accuracies, 0.57071068 at 0.85 each using the original common flip and independent choice. Show how commands, clocks, timing and control differences can arise from material. Test localization, disturbance and previous frames. Count correlations, alternative arms, precision and any prearrangement. Seek a causal obstruction or a constructive path from weaker supplies, including repair and contribution to another instrument. Identify the decisive implication for formal verification.

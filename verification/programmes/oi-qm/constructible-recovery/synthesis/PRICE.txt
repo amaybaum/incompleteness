@@ -1,0 +1,9 @@
+sorted thresholds 1771
+four-pattern laws 21250
+two 85% requirements, parity bias 0 0.780319391
+two 85% requirements, parity bias 49/100 0.780319391
+two 85% requirements, parity bias 1/2 0.78059015
+two 85% requirements, parity bias 1 1.390159695
+sphere threshold 0.596511902
+three binary TV 0.120119073
+high branches 256

@@ -1,0 +1,38 @@
+# C | Formal scope and reproduction
+
+Use Lean 4.33.0, Std only, and Python 3.10 or later. From this directory run the commands below. Compare the printed output with AXIOMS.txt and RESULTS.txt respectively. The source can also be checked alone with lean -j1 Fibre.lean. The separate audit is a list of Lean commands appended on standard input.
+
+    cat Fibre.lean audit.txt | lean -j1 --stdin
+    python3 -IB timing.py
+    python3 -IB memory.py
+    python3 -IB replay.py
+    python3 -IB joint.py
+    python3 -IB discovery.py
+
+## Lean declarations
+
+The source namespace is RecoveryFibre. Scripts other than the data word are fixed and can be treated separately for each value. The type of the stock S is arbitrary. Counts take an explicit complete list l of its elements without duplicates. These are essential assumptions. A smaller list of hand-picked good launches cannot play that role. The count is over box l (words n), one occurrence per stock and n-pair word, with no weighting unless explicitly specified.
+
+| Lines in Fibre.lean | What is checked |
+|---|---|
+| 1-81 | Turn includes both inverse laws. A Round acquires the present pair by an input-dependent Turn. Its guess accepts the resulting stock and all later pairs. first computes the two errors and reverses them by the same XOR. remaining carries such a pair while applying the suffix script. history is their composition and terminal_bijection gives both inverse laws. |
+| 82-154 | All pair words with no repetitions, cardinality 4^n, transport of any complete stock list by a Turn, and equality of every terminal event count to the corresponding plain count. |
+| 155-231 | The selected positions and their desired errors are masks and patterns depending arbitrarily on the terminal stock. terminal_fibres gives an exact integer equality for each stratum of k selected positions. |
+| 232-305 | allMiss_count and terminal_misses for a fixed predicate on pairs. any_stop bounds any event implying at least one successful candidate. stop_attainment needs the exact reverse implication too. sizes gives the two bad-alphabet counts. |
+| 306-409 | Rounded.evolve constructs the reversible modular update from any six neighbour maps. The next prescribed drive can be any nonnegative residue representative. physical_residual uses the two specified positive centre drives. Other additions are allowed. timed_exact proves the actual branch rule from the first post-load state. two_stops gives 7 and 12 successes per 16 launches on average times the full stock cardinality, for any fixed intervening reversible dynamics and both fresh pairs. |
+| 410-527 | weighted_fibres permits an arbitrary integer reference weight for each terminal stock. robustness bounds the positive excess of 2^k times selected hits over retained mass by (2^k-1) times positive weight discrepancy plus negative discrepancy. Equal total masses identify either discrepancy with the unnormalized TV. |
+| 528-705 | Tickets choose four multipliers at every post-load state and future word with integral sum 4c. product_law sums rewards exactly, including arbitrary terminal weights. Divide by c^n for a positive common denominator. tickets_valid and reward_formula specialize to actual retention masks. retained_bound gives the count for reaching at least m selections with every selected pair correct, optionally intersected with a terminal field test. |
+| 706-end | Rounded.tag_invariant proves the opposite-sign tag modulo eight. known_old_bit proves uniqueness of a data bit at a known active old digit given the current neighbour sum and driven result, for either sign. |
+
+A script represents all prescribed reversible steps between successive cuts by the appropriate composed Turn. If a terminal reversible evolution follows the last cut, include it in the last Turn and undo it for guesses as needed. The general counting lemmas apply to any such construction. The specific two-stop calculation permits arbitrary between, and the transfer to the terminal state after a last direction command uses its fixed-drive permutation. No use is made of executing the mathematical inverse inside the alleged observer.
+
+The checked material does not mechanize the entire schedule identification, cone embedding, arbitrary measurable side records, entropy interpretation, limit passage, chart extension, timing majorization, tagged qubit proof or a detector's physical availability. The audit reports only the standard foundations propext, Classical.choice and Quot.sound or subsets. Development failures included missing library names in a probe, simplification of product types and typed word recursion, rewrite order in counts, a Boolean equality that needed conversion to propositions, and a dependent generalization in reward_formula. These were resolved in the source. No native decision, proof placeholder or added axiom is used.
+
+## Finite evidence
+
+* timing.py enumerates the separated residual experiment for n through six, both pair and bit. It checks the two-time choice rules depending only on the second error, retention bias, 512 products and mass transfers at two terminal fields.
+* memory.py tests majorization at exact optima using deterministic assignments from success patterns. It includes 20,736 last-four assignments for five opportunities with the first error unavailable, and 82,944 assignments when all four errors are exposed on four opportunities, for either benchmark chance. Randomization, extra contextual information, large n and entropy conversion use the proof.
+* replay.py uses absolute digits and two consecutive field arrays. For the variable-time control it starts from two prescribed terminal arrays on a period-129 torus and explicitly constructs all sixteen inverse launches on each fibre and each request word. It replays forward and checks the final equality and counts. Array equalities are on that torus. These eight fibres illustrate the general theorem. They do not enumerate all stocks.
+* The same script measures A on period 225, B on period 177 and representative local preparations on period 169. The forward endpoints compared are protected on the quiet or locally perturbed cylinder by unit speed and the stated start offsets. In the A tests the furthest sampled age position is 22 and the latest tick is 81 from an initial -6 pair. The B source starts 20 layers away at the previous epoch. Its compared local endpoints require less than radius 88. For local preparation, the old signed contacts, marker corrections and late return are finite torus tests. A complete post-load array is recovered there by exact inversion, with no claim that a full cylinder was scanned. For open-axis local observations pad any finite cones.
+* joint.py checks the complete three-digit law via 512 triples and four loads, its marginal cancellations, and simultaneous one-bit channel constructions. It calculates the selected later apertures by their exact cones and additionally compares dense raw runs on a width-13 axis for the separating site. Eight choices per contact give 4096 assignments of the four relevant sites, with inactive coordinates varied on the dense cross-check. The time range to +1 from -5 protects the local result. The remaining five unforced contact coordinates in the three-digit calculation are independently uniform by construction.
+* discovery.py preserves the bounded row-pair search behind the example separately from the proof. The signed-score function uses 120 times the per-row gap in integer weight units. Separations there refer to the tagged formula. No negative control from this scan is used as a universal assertion.
