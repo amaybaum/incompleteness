@@ -1,0 +1,7 @@
+# C · Predictions and prospective tests
+
+Coordinator delegated the finite-resource line of #2177, serving #1973 M1–M5. Exposure before writing this note includes the owner's full instructions and proposed examples, inherited summaries and extracts of the accepted #2177 record (including the γ/18 controls), and Main §3.2. No other line's current work consulted.
+
+A single quantum explanation must respect shared preparations, interfaces and interventions across all realizable schedules. Prediction — fitting the square and all one-step marginals permits unit-scale errors after a short continuation. Try a shared memory with a delayed or relational reveal and match it to a closed one-qubit wire. Conversely, seek a history-uniform upper bound from recursive couplings with the *same* quantum candidate. Include settings, timing, classical flags and all auxiliary systems at the physical cut. Finite time by itself imposes no density bound.
+
+Probe whether approximate sharpness against all allowed refinements controls R2 for adaptive tests. Seek matching failures with a later joint query. Try to disprove uniform error amplification in the presence of a trial-shared bad flag. Test whether the calibrated γ/18 distance changes under a common channel. Examine fixed-dimension compactness versus completeness of a dense family. Prioritize the smallest finite discriminator and the weakest hypotheses that suffice for a complete-history claim. Distinguish permissions in an abstract model from apparatus construction.

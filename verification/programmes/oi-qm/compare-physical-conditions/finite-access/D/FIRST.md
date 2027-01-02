@@ -1,0 +1,7 @@
+# D · Prospective tests for #2177
+
+Coordinator, 2 January 2027. I wrote the previous criterion and have read the owner's proposed I3 signs, thresholds and bounds, the accepted interface and its reviews. No new parallel reports read. Baseline 46d6c5d3ff651a854656e11e2c66137551ff8cca. Goal #1973 M2–M4.
+
+* Native route. Test if the exact witness reduces to a simpler native predicate than translating the whole chart API. A common list across joint readings and the choice of a transverse axis are the two likely bottlenecks. Try avoiding a rotated basis by taking a kernel of the recorded question, or a direct span argument. Failure criterion is an added assumption not supplied by Common and StrongLink, or a reliance on tomography.
+* Discrimination. Independently derive a single-qubit witness from two contractions with a dimension-two state space. Check arbitrary biased effects and prior shared randomness. Test whether a smaller colliding-input example forces a strong bound from approximate sharpness. Look for a matched classical multiple-carrier control or a leak that breaks it. The owner numbers are hypotheses. A sign or a factor of two would change the required apparatus accuracy.
+* Verification. Inspect native interfaces and build path. Prefer checked reductions with explicit holes in the paper correspondence over untested assertions. Separate kernel claims and physical inclusion.
