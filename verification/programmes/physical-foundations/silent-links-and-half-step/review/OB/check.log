@@ -1,0 +1,30 @@
+ok   A toy rule: 60 preparations; answers come, repeatable, open, order-free
+ok   A toy rule: overlap never grows under a question, and sums to 60/4: so capacity 4 for tests of EVERY length
+ok   A toy rule: exchange with turned answers (0,0) exists and is unique
+ok   A toy rule: exchange with turned answers (0,1) does not exist
+ok   A toy rule: exchange with turned answers (1,0) does not exist
+ok   A toy rule: exchange with turned answers (1,1) exists and is unique
+ok   A toy rule: six constants [0, 0, 0, 0, 0, 0]
+ok   A Pauli rule: 60 preparations; answers come, repeatable, open, order-free
+ok   A Pauli rule: overlap never grows under a question, and sums to 60/4: so capacity 4 for tests of EVERY length
+ok   A Pauli rule: exchange with turned answers (0,0) does not exist
+ok   A Pauli rule: exchange with turned answers (0,1) exists and is unique
+ok   A Pauli rule: exchange with turned answers (1,0) exists and is unique
+ok   A Pauli rule: exchange with turned answers (1,1) does not exist
+ok   A Pauli rule: six constants [0, 0, 0, 0, 1, 0]
+ok   B1 context memory: toy rule plus an act that reads the past gives a half-step on all 36 unlinked preparations; for each of 24 linked ones the order "act / question on the other carrier" matters for at least one of 3 questions
+ok   B2 dead Y (every question with a letter Y answers 0): repeatable, order-free, capacity 4, exact half-step on carrier 1; ONLY openness fails, and only for questions with Y
+ok   B2 no sign: XX, ZZ, YY have no constant; all answers stored
+ok   B3 kinds (hand of a carrier = its kind): inside each pair of kinds repeatable, open, order-free, capacity 4
+ok   B3 inside each pair of kinds the six constants add up to 0, and the exact half-step changes the kind: counting inside kinds lets it escape
+ok   B4 refusal: joint questions refuse on unlike hands. Single questions never refuse, exact half-step; on answered runs repeatable, open, order-free, capacity 4, both lines 0
+ok   B5 clock: at every moment repeatable, open, order-free, capacity 4, all six sums 0; a half-step of one tick is exact and leads to the next moment
+ok   B5 it fails only in this: during the tick the Y answer of the OTHER carrier turns although nobody asks
+ok   B6 noise: if each answer is wrong with chance 1/100, no two preparations are told apart with certainty (capacity 1, void), while world E still names 8 messages with chance > 0.97 (limit for capacity 4: 1/2)
+ok   B7 toy world, ONE carrier, the same unknown push digit used in X, Z, X with fresh dials: 4 preparations told apart, not 2
+ok   C the 48 symmetries of the cube of definite answers: none done twice is an exchange of X and Z that keeps Y (half-step or mirror)
+ok   C their orders are 1, 2, 3, 4, 6; a root of the half-step would need order 8
+ok   D token world, X certain (0), then a half-step by a mover with KNOWN push: known dial start: Z and Y are both certain afterwards (openness fails)
+ok   D the same with an unknown dial start: the dial says nothing about Y
+28 checks, 4 s
+all as expected

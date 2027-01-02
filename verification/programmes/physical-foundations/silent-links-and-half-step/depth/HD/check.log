@@ -1,0 +1,27 @@
+ok   T: repeatable, open, order-free on every content
+ok   E: the same
+ok   E' (single questions turn their two digits separately): the same
+ok   one carrier, tests of up to 4 questions: T, E, E' tell apart 2 preparations
+ok   two carriers, all tests of up to 3 questions: T 4
+ok   E and E' 8 (XX, ZZ, YY); 5-question samples: T 4, E 8, E' at most 8
+ok   T, three carriers, 5-question samples: 8
+ok   T: six constants, sum 0, no half-step map of the contents
+ok   E, E': half-step on one carrier; the lines XX,ZZ,YY and ZX,XZ,YY have no constant
+ok   quantum: excluded = anticommuting (so an excluded answer is fair, open), compatible = commuting (order-free)
+ok   quantum: six constants [0, 0, 0, 0, 1, 0], sum 1
+ok   quantum: quarter turn about Y is a half-step
+ok   no disturbance: two preparations, XX = ZZ = 0, YY free: capacity 2, no constant
+ok   YY a fresh coin each time: only repeatability fails; no constant
+ok   E with joint questions that spoil compatible ones: only order-freedom fails; capacity 4 for all tests of up to 2 questions and a sample of 3; records of XX,ZZ,YY have no constant
+ok   told apart only pair by pair (a different test for each pair): E 8 for one carrier, 64 = 8*8 for two: no force
+ok   a mark seen only by comparison with a standard carrier survives single questions in E (1), not in E' (1/2)
+ok   E: the sender can set the mark: the half-step on one carrier turns the sum of XX, ZZ, YY in every content
+ok   T: the silent mirror is not another act done twice (24 permutations; all noisy acts by the determinant, Lean)
+ok   T with a clock digit on the carrier: the silent mirror IS an act done twice
+ok   room, 2 and 3 carriers, ANY starting sheet, half-steps mixed in: answers forced by the quantum rule or fair; at most n free ones, so at most 2^n told apart
+ok   room: XX,ZZ,YY always 1; ZX,XZ,YY always 0 (quantum sign)
+ok   room, three carriers in one place: XZZ, ZXZ, ZZX, XXX always add up to 1
+ok   parted carriers with own answers: no list x1,z1,x2,z2,x3,z3 gives sum 1
+ok   stored digits: both lines read the SAME mark (the relative hand); a rule that settles it to one value cannot serve both signs
+25 checks, 23 s
+all as expected

@@ -1,0 +1,40 @@
+ok   cube: 24 proper turns; toy acts 24; common 12
+ok   mirror M is improper, order 2, in the toy group only
+ok   half step H is a proper turn, square = kick of Y, not in the toy group
+ok   roots of the kick of Y: both groups have 2; toy roots all turn Y, quantum roots all keep Y
+ok   g -> det(g) g maps the toy group onto the quantum group, keeps composition, kicks and exchanges
+ok   groups with all six exchanges and the bound: exactly the toy group and the turns of the cube | 16 groups, 10 within the bound
+     sizes within the bound [4, 8, 8, 8, 8, 8, 8, 12, 24, 24] ; M and H together generate 16 acts, inversion of all answers included: True
+ok   toy carrier (4 states): square roots of the kick of Y = 2, every one turns Y in every state
+ok   definite answers x,y,z closed under kicks: 4 states; with a half step: 8 states; with M instead: 4
+ok   lines: toy rule even/even, Pauli rule odd/even | {0: ({0}, {0}), 1: ({1}, {0})}
+ok   exchange by tests alone: toy gives M (or M with the kick), Pauli gives H; fixed by the records | (({0}, [(0, 0, 0), (1, 0, 1)], True), ({1}, [(0, 0, 1), (1, 0, 0)], True))
+ok   world E, one carrier: every program of tests and proper turns gives the statistics of one spin-1/2 with its six standard states | 4300 programs
+ok   world E: the half step is exact on all 8 states
+ok   world E, two carriers: tests repeat; h=1 turns exactly the answers of excluded tests (all 64 contents, 15x15)
+ok   world E: "same hand or not" is read by XX,ZZ,YY, no test changes it, one half step does
+ok   world E: M keeps the hand; three joint digits known at once, against 2 in the toy and Pauli worlds
+ok   toy carrier = the half of world E with x+y+z=0: closed under all tests and M, not under H
+ok   toy law with parted carriers = sign-free rule, three carriers (random programs of 5 joint tests, all contents)
+ok   three-party line XXX,XYY,YXY,YYX: Pauli odd, toy even (own digits per carrier always give even)
+ok   opposite in all three questions: Pauli all three pairs; toy none. Equal in all three: toy all, Pauli none
+ok   toy carriers of two hands: at most 2 of the 3 pairs can be all-opposite, all 3 can be all-equal | {0: 3, 1: 2}
+ok   two carriers: 720 exchanges x 16 kicks in both worlds
+     acts by order, toy   {1: 1, 2: 375, 3: 800, 4: 2280, 5: 2304, 6: 3360, 8: 1440, 12: 960}
+     acts by order, Pauli {1: 1, 2: 375, 3: 800, 4: 2280, 5: 2304, 6: 3360, 8: 1440, 12: 960}
+     exchanges (order k, some realisation returns after k rounds): toy {(1, True): 1, (2, True): 75, (3, True): 80, (4, True): 180, (5, True): 144, (6, True): 240}  Pauli {(1, True): 1, (2, True): 75, (3, True): 80, (4, True): 180, (5, True): 144, (6, True): 240}
+ok   two carriers: acts of each order are equally many in both worlds
+ok   two carriers: three exchanges about XX,YY,ZZ, each undone by repetition, order irrelevant: toy possible, Pauli impossible | ((64, [8, 8, 8]), (0, [8, 8, 8]))
+ok   exchanges can be realised without left-over kicks: toy n=1,2 yes; Pauli n=1 yes, n=2 no
+ok   three questions with one helper exchange X and Z and keep Y: one answer of X,Z turned in total for Pauli, none or both for toy | {0: {((2, 1, 0), (0, 0, 0)), ((2, 1, 0), (1, 0, 1))}, 1: {((2, 1, 0), (1, 0, 0)), ((2, 1, 0), (0, 0, 1))}}
+ok   the same twice with equal records: toy nothing, Pauli = the disturbance of Y | {0: {((0, 1, 2), (0, 0, 0))}, 1: {((0, 1, 2), (1, 0, 1))}}
+ok   world E (all hands): the same twice with equal records changes nothing | {(0, 0, 0)}
+ok   with one helper of unknown content, one or two questions never do it
+ok   world E': one carrier again exactly like one spin-1/2 with six states, half step included | 429 programs
+ok   world E': compatible questions never disturb each other; the hand is no immune digit (some questions change it)
+ok   world E': three questions twice with equal records: X sometimes returns, sometimes turned (never surely turned) | {(1, 0), (0, 0)}
+ok   toy carrier with a clock digit of m values: the kick of Y is m equal steps, each keeps Y (m = 2..9)
+ok   one quarter turn of ALL carriers keeps every relative hand; of one carrier alone it changes it
+ok   contents with Y certain, 4 per room, K exchanges them in pairs inside each answer: no exact half step; 8 contents: yes
+time 8.9 s
+all as expected

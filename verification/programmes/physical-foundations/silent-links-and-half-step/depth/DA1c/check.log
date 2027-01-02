@@ -1,0 +1,16 @@
+ok   bounded reading: 1239 random laws with S > 2 for late asks; each gives a message of the stated size (1106 by one exchange, 326 by B's notes)
+     contents of the half |H|, cells per answer k: exchanges m = 2|H|k, runs for 1 % error at 2.83
+         4   1:    8  one exchange 2.20e+05   B's notes 215
+         5   2:   20  one exchange 1.37e+06   B's notes 215
+        16  10:  320  one exchange 3.52e+08   B's notes 215
+ok   runs: 3436 m^2 for an exchange, 215 for B's notes
+ok   round news: 40140 cells that need reading all lie in B's laboratory of radius (t - s1)|b|/t; largest share of it 1.000 [numerical]
+ok   waste: from any cell of a cluster of 20 cells a free cell is at most 20 steps away (largest found 3)
+ok   two contents are told apart by at most |H|-1 contacts (largest found {4: 3, 5: 3, 6: 4, 8: 4}); so a plan needs at most (|H|-1)^2 contacts
+     P with look-back 1: reads up to 5 cells; needs up to 20 exchanges; works for delays up to 1 only
+     P with look-back 3: reads up to 25 cells; needs up to 100 exchanges; works for delays up to 3 only
+     P with look-back 10: reads up to 221 cells; needs up to 884 exchanges; works for delays up to 10 only
+     |H|=5, k=2: a message remains if 8 m d + 4 D d < 0.83, that is error d per known cell or device below 0.0037
+ok   error allowance
+time 1 s
+all as expected

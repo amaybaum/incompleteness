@@ -1,0 +1,21 @@
+ok   P: whatever three contacts follow A's ask (12167 plans, erasing and exchanging x included), the link still finds x
+ok   P: S = 4 for late asks after such acts, every run counted
+ok   P: B's complete history is the same for x = 0, 1 and for no link (61854 plans: read, copy, undo, put back, ask again)
+ok   P, control: if the link writes the answer but leaves the half as it was, a later look at the half is a message
+ok   P: 'read, copy, undo' gives back the half exactly and keeps a note, but the past isn't undone
+ok   P: the ask with its link is one-to-one for each past; all contacts are one-to-one
+ok   P: with m known beforehand to anybody the link is off, so S = 2 there (T5 `known` agrees)
+ok   R: A's whole region has the same chances before and after B's ask (144 plans), S = 4, B's half holds only m
+ok   line: a change at A's first news is noticed nowhere beyond its own news; one place further in it is
+ok   line: asking a half is one-to-one from content to (rest, note) and one contact reads it completely
+ok   a one-to-one law with a dead digit whose merged law is still one-to-one exists (L5 needs S > 2)
+     change 0.41421; least information, even settings 0.1276 bit; settings 9 to 1: 0.0462 bit; runs 53.7, 859 N^2
+ok   0.414 and 0.128 bit are right for even settings; 0.128 isn't a bound for uneven settings
+ok   a carrier's old direction isn't recoverable after a question: exit (a) is open for quantum tables too
+ok   ring of 7 digits, window of 3: the next digit is a fair chance event at every tick, though the world is finite and one-to-one
+ok   ...and it isn't a veil in S3's sense: the condition must hold for each earlier visible state, so forgotten digits count
+ok   largest silent S for n even contents: ['2', '4', '10/3', '4', '18/5'], own count, influence both ways
+ok   S1 T4: in 80 random cases exactly one side holds (start w in 63)
+ok   S5 budget: 1 start: S = 2; 2 even starts: one silent run with S = 4
+time 1 s
+all as expected

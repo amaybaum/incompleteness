@@ -1,0 +1,29 @@
+ok   world A: S = [4, 4, 4, 4] when B asks 0, 1, 2, 3 ticks after A
+ok   world A: whole history of every laboratory of 6 known cells is silent about A (1210104 cases, all swaps included)
+     (one-to-one, each two live contents told apart, all read by one plan): lossy (False, True, False) | rest kept but dead (True, True, False) | rest kept and shown (True, True, True)
+ok   lossy half and half with a dead rest can't be read, a half whose rest can be shown can
+ok   400 random one-to-one tables without dead contents: each is read completely by one plan
+     largest S: both single questions silent 4.0 | also a bad reading of 'would the answers differ' (0.45 / 0.55) 2.0
+ok   one digit decides: 4 without, 2 with even a bad reading of it
+ok   if one of the four contents never occurs in either case, S stays 2: the half needs four live contents
+ok   world C: one-to-one True, silent for A and B with a fair cell; with a known cell A sees a change with chance [0.5, 0.5] (never without B's question)
+     line: B at (8,) asks at 4, slice 3: cells to read 6, undecided (on A's first news) 1, all read notes meet beyond A's news: True
+     line: B at (8,) asks at 4, slice 1: cells to read 10, undecided (on A's first news) 1, all read notes meet beyond A's news: True
+     plane, round news: B at (8, 0) asks at 4, slice 3: cells to read 6, undecided (on A's first news) 0, all read notes meet beyond A's news: True
+     plane, round news: B at (8, 0) asks at 4, slice 1: cells to read 30, undecided (on A's first news) 0, all read notes meet beyond A's news: True
+     plane, lattice news: B at (8, 0) asks at 4, slice 3: cells to read 24, undecided (on A's first news) 1, all read notes meet beyond A's news: False
+     plane, lattice news: B at (5, 5) asks at 4, slice 3: cells to read 12, undecided (on A's first news) 2, all read notes meet beyond A's news: True
+     plane, lattice news: B at (5, 5) asks at 4, slice 1: cells to read 44, undecided (on A's first news) 2, all read notes meet beyond A's news: False
+     space, round news: B at (6, 0, 0) asks at 3, slice 2: cells to read 2, undecided (on A's first news) 0, all read notes meet beyond A's news: True
+ok   round news in plane and space: no undecided cell; notes can be collected
+ok   line: one undecided cell (on A's first news); the rest can be collected
+ok   diamond-shaped lattice news: one or two undecided cells, and the notes can't all be collected in one place in 2 of 3 cases
+ok   quantum: all but B's half replaced, S = 2.8284; B's half alone doesn't show x; joint note of both questions has quality 0.7071, so S = 2.0000
+     S=2.100: digit 'differ' moves by 0.050; hidden link to x at least 0.0018 bit per use
+     S=2.500: digit 'differ' moves by 0.250; hidden link to x at least 0.0456 bit per use
+     S=2.828: digit 'differ' moves by 0.414; hidden link to x at least 0.1276 bit per use
+     S=3.000: digit 'differ' moves by 0.500; hidden link to x at least 0.1887 bit per use
+     S=4.000: digit 'differ' moves by 1.000; hidden link to x at least 1.0000 bit per use
+ok   hidden link at 2.83 is 0.128 bit
+time 3 s
+all as expected
