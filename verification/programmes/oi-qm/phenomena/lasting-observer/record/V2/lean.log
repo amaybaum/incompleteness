@@ -1,0 +1,8 @@
+'Past.past_states_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.past_states_outside_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.outside_is_register' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.private_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.private_fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small.showing_needs_copy' does not depend on any axioms
+'Small.step_one_to_one' depends on axioms: [propext]
+'Small.summary_kept' depends on axioms: [propext, Quot.sound]

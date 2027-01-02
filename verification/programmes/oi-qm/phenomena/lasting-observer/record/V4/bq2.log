@@ -1,0 +1,13 @@
+D8_3_H64.bg d=1e-05 e/d=0.0001 bit0 live 312 quiet 4168 | T*d >12.000 (T=1200000) bound live 8.9, all cells 11.6 | at the end wrong share live 0.069 quiet 0.0378
+D8_3_H256.bg d=1e-05 e/d=0.001 bit0 live 1080 quiet 15688 | T*d 0.509 (T=50889) bound live 10.2, all cells 12.9 | at the end wrong share live 0.111 quiet 0.0393
+D8_3_H256.bg d=1e-05 e/d=0.0001 bit0 live 1080 quiet 15688 | T*d 3.287 (T=328667) bound live 10.2, all cells 12.9 | at the end wrong share live 0.111 quiet 0.0347
+D8_3_H256.bg d=1e-05 e/d=3e-05 bit0 live 1080 quiet 15688 | T*d 9.340 (T=934000) bound live 10.2, all cells 12.9 | at the end wrong share live 0.111 quiet 0.0294
+quiet noise only
+D8_3_H64.bg d=0 e/d=-1 bit0 live 312 quiet 4168 | T*d 0.000 (T=93833) bound live 8.9, all cells 11.6 | at the end wrong share live 0.092 quiet 0.1022
+M=0 lanes noisy too (length M each side)
+D8_3_H64.bg d=1e-05 bit0 seed5 n=312 bound*d=8.94 | T*d rule10%: >15.00 [>15.00,>15.00] ratio -1.00 | rules 2/5/20%: >15.00 >15.00 >15.00 | last correct 0.998
+D8_3_H64.bg d=1e-05 bit1 seed5 n=312 bound*d=8.94 | T*d rule10%: 2.77 [2.57,2.96] ratio 0.31 | rules 2/5/20%: 3.24 3.24 1.54 | last correct 0.529
+D8_3_H64.bg d=1e-05 bit0 seed5 n=312 bound*d=8.94 | T*d rule10%: >15.00 [>15.00,>15.00] ratio -1.00 | rules 2/5/20%: >15.00 >15.00 >15.00 | last correct 0.992
+D8_3_H64.bg d=1e-05 bit1 seed5 n=312 bound*d=8.94 | T*d rule10%: 2.69 [2.51,2.84] ratio 0.30 | rules 2/5/20%: 3.15 3.15 1.51 | last correct 0.541
+D8_3_H64.bg d=1e-05 bit0 seed5 n=312 bound*d=8.94 | T*d rule10%: >15.00 [>15.00,>15.00] ratio -1.00 | rules 2/5/20%: >15.00 >15.00 >15.00 | last correct 0.959
+D8_3_H64.bg d=1e-05 bit1 seed5 n=312 bound*d=8.94 | T*d rule10%: 2.97 [2.87,3.12] ratio 0.33 | rules 2/5/20%: 3.64 3.64 1.69 | last correct 0.492

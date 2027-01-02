@@ -1,0 +1,13 @@
+ok   background is exact (raw rule, 100 ticks)
+ok   random content + 2 % noise in all live device cells: no cell off the live set is ever wrong
+ok   lanes: every mark moves outwards one cell per tick (nothing returns)
+ok   control: noise on the other device cells does disturb cells off the live set
+ok   25 random single errors all leave the device (longest stay 31 ticks)
+ok   raw 3-D run and the lifetime program agree at 14 ticks
+ok   closed wire of 12 cells in an exact background of all space: one mover goes round for 1,200 ticks, 100 turns
+ok   the same background without the mover stays exact
+ok   dual-rail NOT: 20 of 20 random bits have passed, each as one mover on the other rail (wires of 34 and 34 cells)
+ok   two endless readers facing one lane keep a mover between them for 200 ticks: 9 of 18 placements
+ok   control: without the mover the space between them stays empty
+32 s
+all as expected

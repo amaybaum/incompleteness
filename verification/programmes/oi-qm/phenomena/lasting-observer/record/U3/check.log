@@ -1,0 +1,18 @@
+ok   24 random worlds: entropy produced = information on the errors (law route = history route); both export bounds smallest slack 0.0002
+ok   sharper cell bound n[h(a*p)-h(a)] holds in the same worlds smallest slack 0.0002
+ok   exchange with fresh cells: cost per bit of knowledge falls to d(2-d) [0.0808, 0.0468, 0.0407, 0.0397, 0.0396]
+ok   repetition 3, d=0.1: outside knows nothing of M, all errors exported I(out;M)=0.0e+00 I(obs;M)=0.8506 per tick 0.817 bits, bound 0.190, flip/tick 7.3e-03
+ok     private part shrinks no slower than allowed by d^n 0.88081 <= 0.99700
+ok   repetition 5, d=0.1: outside knows nothing of M, all errors exported I(out;M)=-4.4e-16 I(obs;M)=0.9764 per tick 1.425 bits, bound 0.190, flip/tick 1.2e-03
+ok     private part shrinks no slower than allowed by d^n 0.98631 <= 0.99998
+ok   at most one error in three cells per tick: exact for ever, export = error word, same for both messages 
+ok   control, irreversible step (overwrite by majority): record kept, nothing exported 
+ok   control, biased errors (cell reset to 0): record 000 known for ever with an idle outside, although d(2-d)J0 = 0.57 > 0 
+ok   control, errors already listed outside: exact repair, entropy of outside unchanged H(list) stays 2.888
+ok   pad: one unbiased error exported with the message as key, outside alone tells nothing about it 
+ok     the key works once: over T ticks at most one bit is hidden [(0.0, 1.0), (1.0, 2.0), (4.0, 5.0)]
+ok   control, unbounded clean archive: every past error can be fetched later, one at a time 
+ok   reachable region growing like t^3: readable share of all errors in it goes to 0 0.0176 at 10^4 ticks
+ok   raw rule, clean stripes ahead: the two waste signals run at one cell per tick, nothing comes back 
+ok   control, one prepared mark ahead: a trace of the waste signal comes back through the start region (two programs) 
+all as expected

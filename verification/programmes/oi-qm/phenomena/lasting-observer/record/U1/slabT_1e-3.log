@@ -1,0 +1,20 @@
+L4 H2 d0.001 n=32  T(2/3)=2176 mean=2876+-192(sd 1535) died=64 bound=6661 ratio=0.33
+   cold: worst fraction of worlds over threshold 0.078, mean density 0.0010 over 7041 ticks
+L8 H2 d0.001 n=128  T(2/3)=9280 mean=10455+-427(sd 3416) died=64 bound=8047 ratio=1.15
+   cold: worst fraction of worlds over threshold 0.016, mean density 0.0010 over 24833 ticks
+L16 H2 d0.001 n=512  T(2/3)=30592 mean=33663+-858(sd 6864) died=64 bound=9432 ratio=3.24
+   cold: worst fraction of worlds over threshold 0.000, mean density 0.0010 over 66433 ticks
+L32 H2 d0.001 n=2048  T(2/3)=111424 mean=116869+-1985(sd 15877) died=64 bound=10818 ratio=10.30
+   cold: worst fraction of worlds over threshold 0.000, mean density 0.0010 over 161089 ticks
+L64 H2 d0.001 n=8192  T(2/3)=382784 mean=373458+-2976(sd 17605) died=35 bound=12203 ratio=31.37
+   cold: worst fraction of worlds over threshold 0.000, mean density 0.0010 over 400000 ticks
+L4 H4 d0.001 n=64  T(2/3)=3712 mean=4438+-234(sd 1876) died=64 bound=7354 ratio=0.50
+   cold: worst fraction of worlds over threshold 0.156, mean density 0.0037 over 8961 ticks
+L8 H4 d0.001 n=256  T(2/3)=13824 mean=16019+-648(sd 5181) died=64 bound=8739 ratio=1.58
+   cold: worst fraction of worlds over threshold 0.078, mean density 0.0036 over 33217 ticks
+L16 H4 d0.001 n=1024  T(2/3)=42048 mean=47155+-1579(sd 12628) died=64 bound=10125 ratio=4.15
+   cold: worst fraction of worlds over threshold 0.031, mean density 0.0038 over 92353 ticks
+L32 H4 d0.001 n=4096  T(2/3)=110656 mean=140751+-7062(sd 56495) died=64 bound=11511 ratio=9.61
+   cold: worst fraction of worlds over threshold 0.000, mean density 0.0039 over 299585 ticks
+L64 H4 d0.001 n=16384  T(2/3)=-1 mean=277606+-23867(sd 53369) died=5 bound=12896 ratio=-0.00
+   cold: worst fraction of worlds over threshold 0.000, mean density 0.0039 over 400000 ticks

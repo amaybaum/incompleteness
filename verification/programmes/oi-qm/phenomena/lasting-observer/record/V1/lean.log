@@ -1,0 +1,3 @@
+'Forget.rounded_surface_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forget.rounded_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Biased.area_biased' depends on axioms: [propext, Classical.choice, Quot.sound]

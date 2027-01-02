@@ -1,0 +1,19 @@
+== Waste
+'Waste.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waste.train_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waste.spaced_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waste.never_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waste.E_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waste.E_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waste.E_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waste.lone_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Amnesia
+'Amnesia.out_of_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amnesia.reader_out_of_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amnesia.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amnesia.amnesia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amnesia.archive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amnesia.record_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+== m/Share
+'Share.exact_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Share.counting' depends on axioms: [propext, Classical.choice, Quot.sound]

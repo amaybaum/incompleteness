@@ -1,0 +1,2 @@
+d=0.001 L=5 dL=0.01 S=32 msg=1 gap=2 helper=1 cap=0.01 | 0.060 0.062 0.060 0.073 0.065 0.065 0.074 0.077 (error density over time) | share of limit: knowledge>=0.0032 message 0.0001 (304 bits)
+d=0.001 L=5 dL=0.01 S=32 msg=1 gap=2 helper=0 cap=0.01 | 0.501 0.492 0.501 0.500 0.505 0.499 0.507 0.491 (error density over time) | share of limit: knowledge>=0.0000 message 0.0000 (0 bits)

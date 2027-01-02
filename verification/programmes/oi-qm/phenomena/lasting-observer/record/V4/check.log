@@ -1,0 +1,15 @@
+ok   background D8_3 is exact under the raw 3-D rule (60 ticks)
+ok   full raw 3-D arrays and the fast program give the same number of wrong slots at 15 ticks: [110, 92, 87, 88, 86, 77]
+ok   H=256: every quiet cell has 2 like + 2 unlike quiet neighbours; 4 lanes below, isolated; live 1080 of 16768 device cells (93.6 % assumed free of errors)
+ok   H=384: every quiet cell has 2 like + 2 unlike quiet neighbours; 4 lanes below, isolated; live 1592 of 24960 device cells (93.6 % assumed free of errors)
+ok   H=512: every quiet cell has 2 like + 2 unlike quiet neighbours; 4 lanes below, isolated; live 2104 of 33152 device cells (93.7 % assumed free of errors)
+ok   constant for "right in 2/3 of the cases for both bits": 24.48
+ok   bit 1 from random filling: T*d = 10.6 (H=256, d=1e-5, bound 10.2), 17.2 (H=384, d=6e-6, bound 10.6)
+ok   bit 0 at H=512, d=1e-5 is lost at T*d = 0.23
+ok   single errors: live 120 of 120 leave, at most 4 wrong slots; quiet cells: 9 of 1288 leave
+ok   one thousandth of the error rate on quiet cells: bit 0 at H=256 lost after 0.53/d
+ok   bit 1 written by a short train of signals: T*d = 0.23 (H=64), 0.20 (H=256)
+ok   4x4x2 box at tick 4,000: open space 0.992 read 1; outflow right at the box 0.004; outside emptied every 100 ticks 0.000; box itself emptied at 3,000: 0.992; bit 0 misread at 7,500: 0.029
+ok   majority on stripes: use (111) leaves 8 marks; a following use (000) should add one helper (9), found 32
+49 s
+all as expected

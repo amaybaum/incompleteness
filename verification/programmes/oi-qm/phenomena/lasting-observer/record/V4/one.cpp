@@ -1,0 +1,7 @@
+#include "full.h"
+// every single error of the device, live and quiet cells apart: does it leave, stay for ever, grow?  one file M T
+int main(int c,char**v){BG b=rd(v[1]);int M=atoi(v[2]);long T=atol(v[3]);for(int kind=0;kind<2;kind++){vector<int>cs;{Full D(b,M);for(int i=0;i<D.N;i++)if(D.devc[i]&&D.live[i]==(kind==0))cs.push_back(i);}
+  int gone=0,stay=0,grow=0,mx=0;long worst=0;vector<int>fin;int st1=0;long smallStay=0;for(size_t s=0;s<cs.size();s+=512){Full D(b,M);D.clean();for(size_t j=s;j<cs.size()&&j<s+512;j++)D.flip(D.w,cs[j],j-s);
+   vector<int>k0,k1,k2,dv(512);vector<long>last(512,0);vector<int>half(512,0),end(512,0);for(long t=1;t<=T;t++){D.step();if(t<=400||t>T-8||t==T/2){D.count(k0,0);D.count(k1,1);D.count(k2,2);for(int j=0;j<512;j++){int m=k0[j]+k1[j]+k2[j];dv[j]=k0[j]+k1[j];mx=max(mx,k0[j]+k1[j]);if(m)last[j]=t;if(t==T/2)half[j]=m;end[j]=m;}}}
+   for(size_t j=s;j<cs.size()&&j<s+512;j++){if(!end[j-s]){gone++;worst=max(worst,last[j-s]);}else if(end[j-s]>1.5*half[j-s]&&end[j-s]>20)grow++;else stay++;if(end[j-s])fin.push_back(end[j-s]);st1+=end[j-s]==1;}}
+  sort(fin.begin(),fin.end());printf("%s %s cells %zu: gone %d (longest %ld), never gone %d (one frozen wrong slot: %d; growing in second half: %d), most wrong slots at once %d, median wrong slots at the end of the stayers %d\n",v[1],kind?"QUIET":"live",cs.size(),gone,worst,stay+grow,st1,grow,mx,fin.size()?fin[fin.size()/2]:0);fflush(stdout);}}
